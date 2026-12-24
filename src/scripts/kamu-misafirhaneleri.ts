@@ -3,25 +3,7 @@ export {};
 import { aracSonucu } from './arac-kullanim';
 import { seciliIlKaydet, seciliIlOku } from '../lib/secili-il';
 
-interface Tesis {
-  ad: string;
-  kurum: string;
-  ilce: string;
-  adres: string;
-  telefon: string;
-  web: string;
-  kurumWeb?: string;
-  sosyal: string;
-  fiyat: string;
-  puan: string;
-  googleMaps: string;
-  yandexMaps?: string;
-  haritaDogrulandi?: boolean;
-  lat?: number;
-  lng?: number;
-  kaynak: string;
-  dogrulama: string;
-}
+import { tesisSatiri, type Tesis } from '../lib/misafirhane-satiri';
 
 interface IlVeri {
   plaka: string;
@@ -50,50 +32,30 @@ if (root) {
   let seciliPlaka = '54'; // Varsayılan: Sakarya (veya ?il= parametresi)
   let seciliKurum = '';
 
-  function alanAdi(url: string): string {
-    try {
-      return new URL(url).hostname.replace(/^www\./, '');
-    } catch {
-      return '';
+  const devam = root.querySelector<HTMLButtonElement>('[data-km-devam]')!;
+  const haritaPanel = root.querySelector<HTMLElement>('.km-harita-panel')!;
+  const sutunlar = root.querySelector<HTMLElement>('.km-sutunlar')!;
+  const adim = 30;
+  let sonuclar: { t: Tesis; il: IlVeri }[] = [];
+  let gosterilen = 0;
+
+  function sonrakiSayfa() {
+    const satirlar = sonuclar.slice(gosterilen, gosterilen + adim);
+    elKartlar.insertAdjacentHTML('beforeend', satirlar.map(({ t, il }) => tesisSatiri(t, il.ad)).join(''));
+    gosterilen += satirlar.length;
+    devam.hidden = gosterilen >= sonuclar.length;
+    devam.textContent = `Daha fazla göster (${gosterilen} / ${sonuclar.length})`;
+  }
+
+  devam.addEventListener('click', () => {
+    const ilk = gosterilen;
+    sonrakiSayfa();
+    const satir = elKartlar.children[ilk] as HTMLElement | undefined;
+    if (satir) {
+      satir.tabIndex = -1;
+      satir.focus({ preventScroll: true });
     }
-  }
-
-  function tesisKartiHtml(t: Tesis, ilAd?: string): string {
-    const telHtml = t.telefon
-      ? `<p class="km-meta"><strong>Telefon:</strong> <a href="tel:${t.telefon.split('/')[0].replace(/[^+\d]/g, '')}">${t.telefon}</a></p>`
-      : '';
-    const konumPrefix = t.ilce ? `${t.ilce} · ` : '';
-    const webHost = t.web ? alanAdi(t.web) : '';
-    const kurumHost = t.kurumWeb ? alanAdi(t.kurumWeb) : '';
-    const webHtml = t.web
-      ? `<a href="${t.web}" target="_blank" rel="noopener noreferrer" title="${t.web}">Tesis Web Sitesi (${webHost}) ↗</a>`
-      : t.kurumWeb
-        ? `<a href="${t.kurumWeb}" target="_blank" rel="noopener noreferrer" title="${t.kurumWeb}">Kurum Portalı (${kurumHost}) ↗</a>`
-        : '';
-    const gmLabel = t.haritaDogrulandi ? 'Google Maps Konumu ↗' : "Google Maps'te Ara ↗";
-    const ymLabel = t.haritaDogrulandi ? 'Yandex Harita Konumu ↗' : "Yandex'te Ara ↗";
-    const puanMetni =
-      t.haritaDogrulandi && t.puan.includes('Google Maps canlı')
-        ? 'Doğrulanmış harita konumu (canlı puanı haritada gör)'
-        : t.puan;
-
-    return `<article class="km-kart">
-      <div class="km-kart__ust">
-        <h3>${t.ad}${ilAd ? ` (${ilAd})` : ''}</h3>
-        <span class="km-rozet">${t.kurum}</span>
-      </div>
-      <p class="km-meta">${konumPrefix}${t.adres}</p>
-      ${telHtml}
-      <p class="km-fiyat"><strong>2026 Örnek Fiyat:</strong> ${t.fiyat}</p>
-      <p class="km-meta"><strong>Konum &amp; Puan:</strong> ${puanMetni}</p>
-      <div class="km-linkler">
-        ${webHtml}
-        ${t.sosyal ? `<a href="${t.sosyal}" target="_blank" rel="noopener noreferrer">Sosyal / Duyuru ↗</a>` : ''}
-        <a href="${t.googleMaps}" target="_blank" rel="noopener noreferrer">${gmLabel}</a>
-        ${t.yandexMaps ? `<a href="${t.yandexMaps}" target="_blank" rel="noopener noreferrer">${ymLabel}</a>` : ''}
-      </div>
-    </article>`;
-  }
+  });
 
   function guncelle() {
     const q = elAra.value.trim().toLocaleLowerCase('tr-TR');
@@ -101,6 +63,8 @@ if (root) {
       g.classList.toggle('is-selected', g.dataset.plaka === seciliPlaka && !q);
     });
 
+    haritaPanel.hidden = !!q;
+    devam.hidden = true;
     if (q) {
       const bulunan: { t: Tesis; il: IlVeri }[] = [];
       for (const il of iller) {
@@ -113,9 +77,11 @@ if (root) {
       }
       elBaslik.textContent = `Arama Sonuçları (${bulunan.length})`;
       elLink.hidden = true;
-      elKartlar.innerHTML = bulunan.length
-        ? bulunan.slice(0, 30).map((x) => tesisKartiHtml(x.t, x.il.ad)).join('')
-        : '<p class="km-meta">Aramanıza uygun kamu misafirhanesi bulunamadı.</p>';
+      sonuclar = bulunan;
+      gosterilen = 0;
+      sutunlar.hidden = !bulunan.length;
+      elKartlar.innerHTML = bulunan.length ? '' : '<p class="km-meta">Aramanıza uygun kamu misafirhanesi bulunamadı.</p>';
+      sonrakiSayfa();
       if (bulunan.length) aracSonucu(root!, [q, seciliKurum]);
       return;
     }
@@ -127,8 +93,9 @@ if (root) {
     elLink.hidden = false;
     aracSonucu(root!, [il.plaka, seciliKurum]);
     elLink.href = `/kamu-misafirhaneleri/${il.slug}/`;
+    sutunlar.hidden = !filtreli.length;
     elKartlar.innerHTML = filtreli.length
-      ? filtreli.map((t) => tesisKartiHtml(t)).join('')
+      ? filtreli.map((t) => tesisSatiri(t, il.ad)).join('')
       : `<p class="km-meta">${il.ad} için "${seciliKurum}" kategorisinde kayıt bulunamadı; "Tümü" seçeneğini deneyin.</p>`;
   }
 

@@ -1,0 +1,146 @@
+---
+/* Zaman ve hava değiştiğinde yalnız renkler, gök katmanları ve yağış değişir. */
+const evler = [[536,147,0.66],[554,148,0.84],[585,147,0.97],[612,145,0.76],[649,149,1],[682,144,0.68],[715,142,0.92],[740,142,0.73]];
+const agaclar = [[4,173,2.3],[46,168,1.6],[82,167,1.2],[120,165,1.5],[151,167,1],[210,169,0.7],[490,152,0.6],[516,150,0.9],[580,149,0.6],[646,151,0.64],[706,149,1],[768,150,1.45],[800,155,1.15],[854,154,1.85],[892,151,2.25],[965,160,2.45]];
+---
+<div class="hava-resim" data-hv-resim aria-hidden="true">
+  <svg viewBox="0 0 1000 220" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs>
+      <linearGradient id="hv-gok" x2="0" y2="1">
+        <stop stop-color="var(--gok)"/>
+        <stop offset=".75" stop-color="var(--ufuk)"/>
+      </linearGradient>
+      <linearGradient id="hv-su" x2="0" y2="1">
+        <stop stop-color="var(--ufuk)"/><stop offset="1" stop-color="var(--su)"/>
+      </linearGradient>
+      <linearGradient id="hv-yamac" x2="0" y2="1">
+        <stop stop-color="var(--yamac)"/><stop offset="1" stop-color="var(--uzak)"/>
+      </linearGradient>
+      <pattern id="hv-yildiz" width="214" height="77" patternUnits="userSpaceOnUse">
+        <path fill="#fff4cf" d="M17 24h1v1h-1zM51 45h2v2h-2zM118 31h1v1h-1zM170 61h1v1h-1zM195 7h1.6v1.6H195zM82 10h1v1h-1z"/>
+      </pattern>
+      <pattern id="hv-damla" width="47" height="50" patternUnits="userSpaceOnUse">
+        <path stroke="white" stroke-width="1.2" d="M6 4l-3 10M32 13l-4 13M17 31l-3 10M43 39l-2 7"/>
+      </pattern>
+      <pattern id="hv-kar" width="82" height="50" patternUnits="userSpaceOnUse" fill="white">
+        <circle cx="5" cy="29" r="1.5"/><circle cx="28" cy="7" r="2.2"/><circle cx="58" cy="17" r="1.2"/><circle cx="71" cy="41" r="2"/>
+      </pattern>
+      <g id="hv-cam">
+        <path d="M0 0v-10m0-43L-8-34l4-1-9 15 7-2L-17-6h34L6-22l7 2-9-15 4 1Z" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+        <path d="M0-51L-8-34l4-1-9 15 7-2L-17-6H0Z" fill="#fff" opacity=".08"/>
+      </g>
+      <g id="hv-ev">
+        <path fill="var(--ev)" d="M0 0v-14l9-8 10 8V0Z"/><path fill="var(--duvar)" d="M19-14h14V0H19Z"/>
+        <path fill="var(--cati)" d="M-3-13L8-24h17l11 11H18l-9-8-8 8Z"/>
+        <path fill="var(--isik)" d="M4-11h3v5H4zM11-11h3v5h-3zM22-10h3v4h-3zM28-10h3v4h-3z"/>
+      </g>
+      <path id="hv-bulut" d="M0 38q6-11 34-9Q53 9 88 19q28-33 89-12 18 4 24 16 43-6 66 9 30-2 57 6Z"/>
+    </defs>
+    <path fill="url(#hv-gok)" d="M0 0h1000v220H0z"/>
+    <path class="yildiz" fill="url(#hv-yildiz)" d="M0 0h1000v128H0z"/>
+    <g class="gok-cismi">
+      <g class="gunes">
+        <circle r="50" opacity=".12"/><circle r="35" opacity=".23"/><circle r="24"/>
+      </g>
+      <path class="ay" d="M5-19a20 20 0 1 0 14 31A22 22 0 0 1 5-19Z"/>
+    </g>
+    <g class="bulut" fill="var(--bulut)">
+      <use href="#hv-bulut" transform="translate(-30 17) scale(.8 .64)"/>
+      <use href="#hv-bulut" transform="translate(621 7) scale(1.25 .95)"/>
+      <use href="#hv-bulut" transform="translate(416 53) scale(.51 .35)"/>
+    </g>
+    <g class="ortulu" fill="var(--bulut)">
+      <path d="M-80 0H1100V33Q986 16 923 41T711 33Q640 21 536 58Q488 73 422 47Q383 26 281 46Q199 63 143 38T-80 58Z"/>
+      <use href="#hv-bulut" transform="translate(72 13) scale(1.65 1.43)" opacity=".65"/>
+      <use href="#hv-bulut" transform="translate(505 22) scale(1.85 1.58)" opacity=".72"/>
+    </g>
+    <path class="simsek" fill="#fff9cc" d="M470 36l-22 36h15l-18 36 35-44h-18l24-28Z"/>
+    <path fill="var(--uzak)" d="M0 93L86 74 191 97 228 84 284 98 321 87 343 91 407 71 452 94 480 84 520 96 599 62 644 76 682 71 755 105 832 67 1000 92V160H0Z"/>
+    <path fill="var(--ufuk)" opacity=".62" d="M369 83l38-12 33 17-29-10-6 5-8-3Zm172 4 58-25 45 14-34-4 5 9-20-12-20 11 3-6Z"/>
+    <path fill="url(#hv-yamac)" d="M0 64L58 82 126 78 179 97 241 100 334 119 419 105 460 117 520 116 582 108 637 111 724 89 771 91 835 78 892 80 1000 44V157H0Z"/>
+    <path class="sis" d="M0 92q174 17 354 7t348 0 298-6v28q-190-12-361 1t-312-3-327-1Z" fill="var(--ufuk)" opacity=".72"/>
+    <path fill="var(--orman)" opacity=".78" d="M0 79Q128 95 197 116T398 144Q613 124 682 115T851 93L1000 72V164H0Z"/>
+    <path fill="url(#hv-su)" d="M0 146H1000V220H0Z"/>
+    <path fill="var(--orman)" opacity=".34" d="M0 146h317l81 5-182 15-216 39ZM476 151l524-5v50l-203-20-114-9 9-5-130-5Z"/>
+    <g class="yansima" stroke="var(--isik)" opacity=".55" stroke-linecap="round">
+      <path d="M0 0h8m4 1h12m11 3h4m6 3h12m-41 2h26m6 3h10m-65 0h34m-38 5H2m14 0h32m-40 6h24m7 2h28m-81 4H4m10 4h44"/>
+    </g>
+    <g stroke="var(--ufuk)" opacity=".74" stroke-width="1.5" stroke-linecap="round">
+      <path d="M165 182h70m13 0h22m-63 11h98m-54 11h24m16-24h51m-7-11h29m142 19h74m-54 15h99m-124-34h64m32 4h57m30 13h34m-63 10h55M338 210h74"/>
+    </g>
+    <path fill="var(--orman)" d="M470 153q28-12 70-10l89-5 126-7q55-22 128-23l117-27v86l-220-13Z"/>
+    {evler.map(([x,y,s]) => <use href="#hv-ev" transform={`translate(${x} ${y}) scale(${s})`}/>)}
+    <g transform="translate(632 148)">
+      <path fill="var(--ev)" d="M-6 0v-46H6V0Z"/><path fill="var(--duvar)" d="M2 0v-46h4V0Z"/>
+      <path fill="var(--cati)" d="M-9-45l9-19 9 19Zm1 9h16v2H-8Z"/><circle cy="-40" r="3.6" fill="var(--isik)"/>
+      <path stroke="var(--orman)" d="M0-42v2l2 1"/>
+    </g>
+    <path fill="var(--on)" d="M0 129q96 0 141 19l151 26H0ZM467 154q52-6 128-6t145-6l137-30 123-2v65l-178-13-81-6Z"/>
+    <g color="var(--on)">
+      {agaclar.map(([x,y,s]) => <use href="#hv-cam" transform={`translate(${x} ${y}) scale(${s})`}/>)}
+    </g>
+    <g fill="var(--on)">
+      <path d="M0 167q150 5 195 38l67 15H0ZM686 220q79-28 151-28l163-32v60Z"/>
+      <path d="M758 181h142v5H758zm7-5h4v21h-4zm29 0h4v18h-4zm44 0h4v20h-4z"/>
+      <path d="M379 177h49l-7 6h-35Z"/><path d="M404 174h-21l21-32Zm3 0v-27l14 27Z" fill="var(--yelken)"/>
+    </g>
+    <g color="var(--on)">
+      <use href="#hv-cam" transform="translate(956 220) scale(3.6)"/>
+      <use href="#hv-cam" transform="translate(35 223) scale(2.5)"/>
+    </g>
+    <path class="sis" d="M0 129q105 14 232 0t274 0 289-3 205 1v44q-125-15-289 2t-395-4-316 6Z" fill="var(--ufuk)" opacity=".52"/>
+    <rect class="yagmur" x="-10" y="-60" width="1050" height="300" fill="url(#hv-damla)"/>
+    <rect class="kar" x="-20" y="-60" width="1050" height="300" fill="url(#hv-kar)"/>
+  </svg>
+</div>
+<style>
+  .hava-resim {
+    position: relative;
+    min-height: 182px;
+    overflow: hidden;
+    background: var(--gok);
+    --gok: #64aada; --ufuk: #ffedc5; --bulut: #fffaf2; --su: #5695aa;
+    --uzak: #88a7b2; --yamac: #527e83; --orman: #366561; --on: #173f43;
+    --ev: #ffefc9; --duvar: #c9a579; --cati: #a34e32; --isik: #4a504e; --yelken: #fffbee;
+  }
+  svg { position: absolute; inset: 0; }
+  [data-zaman="alaca"] {
+    --gok: #7c83b1; --ufuk: #ffbd7a; --su: #866680; --bulut: #ffdab2;
+    --uzak: #b98982; --yamac: #735974; --orman: #54465d; --on: #282b46; --isik: #ffe388;
+  }
+  .hava-resim:not([data-hava="acik"],[data-hava="parcali"]) {
+    --gok: #67829a; --ufuk: #dae4e3; --bulut: #9aafbc; --su: #648494;
+    --uzak: #94a9af; --yamac: #617d88; --orman: #435f67; --on: #203944;
+  }
+  .hava-resim[data-hava="kar"] { --yamac: #f1f6fa; --uzak: #cad8e0; --cati: #f5fbff; --isik: #fbc65d; }
+  .hava-resim[data-zaman="gece"] {
+    --gok: #101d39; --ufuk: #6e8bab; --su: #193553; --bulut: #364c6a;
+    --uzak: #536884; --yamac: #2d4864; --orman: #233751; --on: #0b1e31;
+    --ev: #546278; --duvar: #35465d; --cati: #192c41; --isik: #ffd686; --yelken: #adc0d1;
+  }
+  [data-zaman="gece"][data-hava="kar"] { --cati: #aabad5; --yamac: #8396b3; }
+  .gok-cismi { transform: translate(var(--x, 360px), var(--y, 50px)); fill: #fff4bb; }
+  .ay, .yildiz, .bulut, .ortulu, .sis, .yagmur, .kar, .simsek { display: none; }
+  [data-zaman="gece"] :is(.ay, .yildiz), [data-hava="sis"] .sis,
+  [data-hava="firtina"] .simsek, [data-hava="kar"] .kar,
+  :is([data-hava="yagmur"],[data-hava="firtina"]) .yagmur,
+  [data-hava]:not([data-hava="acik"]) .bulut { display: block; }
+  [data-zaman="gece"] .gunes { display: none; }
+  :is([data-hava="acik"], [data-hava="parcali"]) .yansima { stroke: #fff9cb; }
+  .hava-resim:not([data-hava="acik"],[data-hava="parcali"]) .ortulu { display: block; }
+  .hava-resim:not([data-hava="acik"],[data-hava="parcali"]) :is(.gok-cismi,.yildiz) { display: none; }
+  .yansima { transform: translate(calc(var(--x, 360px) - 24px), 155px); }
+  .yagmur { opacity: .43; }
+  .kar { opacity: .86; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bulut { animation: ruzgar var(--ruzgar, 32s) ease-in-out infinite alternate; }
+    .yagmur { animation: yagis .46s linear infinite; }
+    .kar { animation: yagis 3s linear infinite; }
+    .yansima { animation: parilti 3s ease-in-out infinite alternate; }
+    [data-duraklat] * { animation-play-state: paused; }
+  }
+  @keyframes ruzgar { from { translate: -48px 0; } to { translate: 48px 0; } }
+  @keyframes yagis { to { translate: 0 50px; } }
+  @keyframes parilti { to { opacity: .16; } }
+  @media (max-width: 720px) { .hava-resim { min-height: clamp(118px, 29vw, 174px); } }
+</style>

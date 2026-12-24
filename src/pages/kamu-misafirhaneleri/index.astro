@@ -1,4 +1,5 @@
 ---
+import MisafirhaneSutunlari from '../../components/MisafirhaneSutunlari.astro';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import Layout from '../../layouts/Layout.astro';
@@ -51,7 +52,7 @@ const jsonLd = [
       </nav>
       <div class="dir__head">
         <h1>Türkiye Kamu Misafirhaneleri Haritası (2026)</h1>
-        <p>Haritadan dilediğiniz ili seçerek <strong>81 ildeki</strong> Polisevi, Öğretmenevi, Hakimevi, DSİ ve Orman misafirhanelerinin 2026 örnek fiyatlarını, resmî web adreslerini, sosyal medya kanallarını ve Google Maps değerlendirmelerini inceleyin.</p>
+        <p>Haritadan bir il seçin veya tesis adıyla arayın. Rezervasyon öncesinde güncel ücreti ve müsaitliği tesisten teyit edin.</p>
       </div>
     </div>
   </header>
@@ -59,35 +60,17 @@ const jsonLd = [
   <div class="container page km-sayfa" data-km-app>
     <script id="km-veri" type="application/json" set:html={JSON.stringify(veri.iller)}></script>
 
-    <!-- 4 KPI Özeti -->
-    <section class="km-kpi-grid" aria-label="Misafirhane özeti">
-      <div class="panel km-kpi" data-solid>
-        <span class="km-kpi__etiket">Kapsanan il</span>
-        <strong class="km-kpi__deger num">{veri.toplamIl}</strong>
-        <span class="km-kpi__alt">Türkiye geneli</span>
-      </div>
-      <div class="panel km-kpi" data-solid>
-        <span class="km-kpi__etiket">Toplam tesis</span>
-        <strong class="km-kpi__deger num">{veri.toplamTesis}</strong>
-        <span class="km-kpi__alt">polisevi, öğretmenevi, hakimevi</span>
-      </div>
-      <div class="panel km-kpi" data-solid>
-        <span class="km-kpi__etiket">Tesis web adresi</span>
-        <strong class="km-kpi__deger num">{veri.toplamWeb ?? 0}</strong>
-        <span class="km-kpi__alt">doğrudan bağlantı</span>
-      </div>
-      <div class="panel km-kpi" data-solid>
-        <span class="km-kpi__etiket">Doğrulanmış harita</span>
-        <strong class="km-kpi__deger num">{veri.toplamHarita ?? 0}</strong>
-        <span class="km-kpi__alt">Google &amp; Yandex konumu</span>
-      </div>
-    </section>
-
     <!-- Arama ve Kurum Filtresi -->
     <section class="panel km-arac" data-solid aria-label="Misafirhane arama ve filtre">
       <div class="km-arac__satir">
+        <div class="km-ozet">
+          <span><b>{veri.toplamIl}</b> il</span>
+          <span><b>{veri.toplamTesis.toLocaleString('tr-TR')}</b> tesis</span>
+          <span><b>{veri.toplamWeb ?? 0}</b> tesis bağlantısı</span>
+          <span><b>{(veri.toplamHarita ?? 0).toLocaleString('tr-TR')}</b> doğrulanmış konum</span>
+        </div>
         <label class="visually-hidden" for="km-ara">İl veya tesis ara</label>
-        <input id="km-ara" type="search" data-km-ara placeholder="İl, ilçe veya tesis ara (örn. Sakarya, Hakimevi, Polisevi, DSİ)…" autocomplete="off" />
+        <input id="km-ara" type="search" data-km-ara placeholder="İl, ilçe veya tesis adıyla ara…" autocomplete="off" />
         <div class="km-filtre" role="group" aria-label="Kurum türü">
           {['', 'Öğretmenevi', 'Polisevi', 'Hakimevi', 'Sendika', 'Orduevi / Askerî', 'DSİ', 'Orman / Tarım', 'Üniversite', 'Ulaştırma / KGM'].map((k) => (
             <button type="button" class="km-pill" data-km-kurum={k} aria-pressed={k === '' ? 'true' : 'false'}>
@@ -115,12 +98,14 @@ const jsonLd = [
     </section>
 
     <!-- Seçili İl Tesis Kartları (Tam genişlik ızgara) -->
-    <section class="panel km-detay" data-solid aria-live="polite" aria-label="Seçili ilin misafirhaneleri">
+    <section class="panel km-detay km-rehber" id="tesisler" data-solid aria-label="Seçili ilin misafirhaneleri">
       <div class="panel__head">
-        <h2 data-km-il-baslik>Sakarya Kamu Misafirhaneleri</h2>
+        <h2 aria-live="polite" data-km-il-baslik>Sakarya Kamu Misafirhaneleri</h2>
         <a class="btn btn--quiet btn--kucuk" data-km-il-link href="/kamu-misafirhaneleri/sakarya/">İl sayfasını aç →</a>
       </div>
+      <MisafirhaneSutunlari />
       <div class="km-kartlar" data-km-kartlar></div>
+      <button type="button" class="btn btn--quiet" data-km-devam hidden>Daha fazla göster</button>
     </section>
 
     <!-- 2026 Resmî HMB Tebliğ Özeti -->
@@ -184,13 +169,13 @@ const jsonLd = [
 .km-sayfa .panel__head{padding:0 0 12px;margin-bottom:14px;border-bottom:1px solid var(--color-rule);gap:10px;flex-wrap:wrap;}
 .km-muted{font-size:12.5px;color:var(--color-ink-2);}
 
-.km-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
-@media(max-width:860px){.km-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-.km-kpi{display:grid;gap:4px;}
-.km-kpi__etiket{font-size:12.5px;color:var(--color-ink-2);font-weight:500;}
-.km-kpi__deger{font-size:26px;line-height:1.1;color:var(--color-ink);}
-.km-kpi__alt{font-size:12px;color:var(--color-ink-2);}
-
+.km-ozet{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-lg);font-size:var(--text-sm);color:var(--color-ink-2);}
+.km-ozet b{color:var(--color-ink);font-weight:650;}
+.km-sayfa :global([hidden]){display:none!important;}
+.km-sayfa>*{min-width:0;}
+#tesisler{scroll-margin-top:6rem;}
+.km-sayfa .km-detay .panel__head{border:0;margin:0;}
+.km-detay [data-km-devam]{margin:var(--space-sm) auto 0;}
 .km-arac__satir{display:grid;gap:12px;}
 .km-arac input{width:100%;min-height:44px;padding:0 14px;border:1px solid var(--color-rule);border-radius:10px;background:var(--color-paper);color:var(--color-ink);font:inherit;font-size:14.5px;}
 .km-arac input:focus{outline:none;border-color:var(--color-accent);box-shadow:var(--shadow-focus);}
@@ -213,19 +198,6 @@ const jsonLd = [
 .km-harita-kap :global(g[id^="il-"]:hover path),.km-harita-kap :global(g[id^="il-"]:focus-visible path){fill:color-mix(in srgb,var(--color-accent) 52%,var(--color-paper-2));}
 .km-harita-kap :global(g[id^="il-"].is-selected path){fill:var(--color-accent);stroke:light-dark(#132036,#ffffff);stroke-width:2;}
 .km-tooltip{position:absolute;pointer-events:none;z-index:10;padding:6px 10px;border-radius:7px;background:var(--color-banner);color:var(--color-on-dark);font-size:12px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.22);white-space:nowrap;}
-
-.km-kartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
-@media(max-width:1080px){.km-kartlar{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:680px){.km-kartlar{grid-template-columns:minmax(0,1fr);}}
-.km-kartlar :global(.km-kart){padding:14px 16px;background:var(--color-paper);border:1px solid var(--color-rule);border-radius:10px;display:flex;flex-direction:column;gap:8px;}
-.km-kartlar :global(.km-kart__ust){display:flex;justify-content:space-between;align-items:start;gap:8px;}
-.km-kartlar :global(.km-kart h3){margin:0;font-size:15px;font-weight:700;line-height:1.35;color:var(--color-ink);max-width:none;}
-.km-kartlar :global(.km-rozet){font-size:11px;padding:2px 8px;border-radius:999px;background:var(--color-accent-soft);color:var(--color-accent-text);white-space:nowrap;font-weight:700;}
-.km-kartlar :global(.km-meta){margin:0;font-size:12.5px;color:var(--color-ink-2);line-height:1.5;max-width:none;}
-.km-kartlar :global(.km-fiyat){margin:0;font-size:13px;color:var(--color-ink);background:var(--color-paper-2);padding:7px 10px;border-radius:7px;border:1px solid var(--color-rule);max-width:none;}
-.km-kartlar :global(.km-linkler){display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px;font-size:12px;}
-.km-kartlar :global(.km-linkler a){text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--color-rule);background:var(--color-paper-2);color:var(--color-ink);font-weight:600;transition:border-color .12s ease,color .12s ease;}
-.km-kartlar :global(.km-linkler a:hover){border-color:var(--color-accent);color:var(--color-accent-text);}
 
 .km-teblig-govde{display:grid;gap:12px;}
 .km-teblig-not,.km-teblig-alt{margin:0;max-width:none;font-size:13.5px;line-height:1.55;color:var(--color-ink-2);}

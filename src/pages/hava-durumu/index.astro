@@ -1,4 +1,5 @@
 ---
+import HavaManzarasi from '../../components/HavaManzarasi.astro';
 import Layout from '../../layouts/Layout.astro';
 import CanliBilgiSekmeleri from '../../components/CanliBilgiSekmeleri.astro';
 import trHarita from '../../data/tr-iller-harita.json';
@@ -65,39 +66,40 @@ const hizliIller = hizliPlakalar
       </div>
     </section>
 
-    <!-- Anlık hava kartı -->
-    <section class="panel hv-hero" data-solid aria-live="polite">
-      <div class="hv-hero__sol">
-        <div class="hv-hero__ikon" data-hv-ikon aria-hidden="true"></div>
-        <div>
-          <div class="hv-hero__yer" data-hv-yer>Ankara</div>
-          <div class="hv-hero__sicaklik-satir">
-            <strong class="hv-hero__derece num" data-hv-sicaklik>—°</strong>
-            <div>
-              <strong class="hv-hero__durum" data-hv-durum-ad>—</strong>
-              <p class="hv-hero__alt" data-hv-hissedilen-ozet>—</p>
-            </div>
+    <section class="panel hv-hero" data-solid aria-label="Hava durumu ve tahmin">
+      <div class="hv-pano">
+        <div class="hv-ozet" aria-live="polite" aria-atomic="true">
+          <strong data-hv-yer>Ankara</strong>
+          <span data-hv-zaman></span>
+          <div class="hv-okuma">
+            <strong class="num" data-hv-sicaklik>—°</strong>
+            <strong data-hv-durum-ad>—</strong>
           </div>
+          <span data-hv-hissedilen-ozet>—</span>
+        </div>
+        <div class="hv-sahne">
+          <HavaManzarasi />
+          <button type="button" class="hv-oynat" data-hv-oynat aria-label="Hareketi duraklat" title="Hareketi duraklat">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+              <path d="M3 2h3v12H3zM10 2h3v12h-3Z"/><path d="M4 2l10 6-10 6Z"/>
+            </svg>
+          </button>
         </div>
       </div>
-      <div class="hv-hero__sag">
-        <div class="hv-mini">
-          <span>Bugün en düşük / yüksek</span>
-          <strong class="num" data-hv-minmax>—</strong>
+      <div class="hv-zaman" data-hv-kontrol hidden>
+        <label for="hv-surgusu" data-hv-aralik>Saatlik tahmin</label>
+        <div class="hv-olcek">
+          <input id="hv-surgusu" type="range" min="0" max="23" step="1" value="0" />
+          <div class="hv-isaretler num" aria-hidden="true" data-hv-isaretler></div>
         </div>
-        <div class="hv-mini">
-          <span>Gündoğumu / Günbatımı</span>
-          <strong class="num" data-hv-gun>—</strong>
-        </div>
-        <div class="hv-mini">
-          <span>Gün uzunluğu</span>
-          <strong class="num" data-hv-gun-uzun>—</strong>
-        </div>
-        <div class="hv-mini">
-          <span>Hava kalitesi (AQI)</span>
-          <strong data-hv-aqi>Yükleniyor…</strong>
-        </div>
+        <button type="button" class="hv-don" data-hv-don>Şimdi</button>
       </div>
+      <dl class="hv-bilgi">
+        <div><dt>En düşük / yüksek</dt><dd data-hv-minmax>—</dd></div>
+        <div><dt>Gün doğumu / batımı</dt><dd data-hv-gun>—</dd></div>
+        <div><dt>Gündüz süresi</dt><dd data-hv-gun-uzun>—</dd></div>
+        <div><dt>Anlık hava kalitesi (AQI)</dt><dd data-hv-aqi>—</dd></div>
+      </dl>
     </section>
 
     <!-- Öne çıkan KPI'lar -->
@@ -306,27 +308,73 @@ const hizliIller = hizliPlakalar
     font-weight: 600;
   }
 
-  .hv-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: 20px;
-    background: linear-gradient(135deg, #141414 0%, #35161e 100%) !important;
-    color: #f8fafc;
-    border-color: #4a2029 !important;
-    padding: 22px 24px !important;
+  .hv-page .hv-hero { padding: 0; overflow: hidden; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+  .hv-pano { display: grid; grid-template-columns: clamp(302px, 28%, 382px) minmax(0,1fr); }
+  .hv-ozet { padding: 18px 22px; display: grid; gap: 3px; align-content: center; font-size: 14px; color: var(--color-ink-2); }
+  [data-hv-yer] { font-size: 21px; color: var(--color-ink); }
+  [data-hv-zaman] { font-size: 13px; }
+  .hv-okuma { display: flex; gap: 14px; align-items: center; margin: 8px 0; color: var(--color-ink); font-size: 16px; line-height: 1.2; }
+  [data-hv-sicaklik] { font-size: 48px; line-height: 1.05; white-space: nowrap; }
+  .hv-sahne { display: grid; position: relative; }
+  .hv-oynat {
+    position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; padding: 0;
+    display: grid; place-items: center; border-radius: 50%; border: 1px solid #ffffff80;
+    background: #0b1e31bd; color: white; cursor: pointer;
   }
-  @media (max-width: 860px) { .hv-hero { grid-template-columns: 1fr; } }
-  .hv-hero__sol { display: flex; align-items: center; gap: 18px; }
-  .hv-hero__ikon { width: 72px; height: 72px; flex: none; display: grid; place-items: center; }
-  .hv-hero__yer { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 6px; }
-  .hv-hero__sicaklik-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-  .hv-hero__derece { font-size: 48px; line-height: 1; font-weight: 700; color: #fff; }
-  .hv-hero__durum { display: block; font-size: 18px; color: #f0f0f0; }
-  .hv-hero__alt { margin: 3px 0 0; font-size: 13.5px; color: #c4c4c4; }
-  .hv-hero__sag { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: center; }
-  .hv-mini { padding: 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); display: grid; gap: 3px; }
-  .hv-mini span { font-size: 12px; color: #d4d4d4; }
-  .hv-mini strong { font-size: 15px; color: #fff; font-weight: 700; }
+  .hv-oynat:hover { background: #0b1e31; }
+  .hv-oynat:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+  .hv-oynat:not([data-durdu]) path:last-child, .hv-oynat[data-durdu] path:first-child { display: none; }
+  @media (prefers-reduced-motion: reduce) { .hv-oynat { display: none; } }
+  .hv-zaman:not([hidden]) {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center;
+    padding: 9px 22px 12px; border-top: 1px solid var(--color-rule); font-size: 14px; font-weight: 600;
+  }
+  .hv-olcek { min-width: 0; position: relative; }
+  .hv-olcek input[type="range"] {
+    appearance: none; width: 100%; height: 34px; cursor: pointer;
+    display: block; margin: 0; padding: 0; border: 0; background: none;
+    --dolgu: linear-gradient(to right, var(--color-accent) var(--oran), var(--color-rule) var(--oran));
+  }
+  .hv-olcek input::-webkit-slider-runnable-track { height: 3px; background: var(--dolgu); }
+  .hv-olcek input::-moz-range-track { height: 3px; background: var(--dolgu); }
+  .hv-olcek input::-webkit-slider-thumb {
+    appearance: none; margin-top: -7px; width: 17px; height: 17px;
+    background: var(--color-paper); border: 5px solid var(--color-accent); border-radius: 50%;
+  }
+  .hv-olcek input::-moz-range-thumb {
+    width: 7px; height: 7px; background: var(--color-paper); border: 5px solid var(--color-accent); border-radius: 50%;
+  }
+  .hv-olcek::after {
+    content: ""; position: absolute; top: 23px; inset-inline: 8px; height: 5px; pointer-events: none;
+    background: repeating-linear-gradient(to right, var(--color-ink-2) 0 1px, transparent 1px var(--adim));
+    opacity: .5;
+  }
+  .hv-isaretler { position: relative; margin: 0 8px; font-weight: 500; font-size: 12px; height: 18px; color: var(--color-ink-2); }
+  .hv-isaretler :global(span) { position: absolute; translate: -50%; white-space: nowrap; }
+  .hv-isaretler :global(span:first-child) { translate: -8px; }
+  .hv-isaretler :global(span:last-child) { translate: calc(-100% + 8px); }
+  .hv-don { padding: 6px 14px; border-radius: 6px; background: var(--color-paper); border: 1px solid var(--color-rule); color: var(--color-accent-text); font: inherit; cursor: pointer; }
+  .hv-don:hover { border-color: currentColor; }
+  .hv-bilgi { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid var(--color-rule); margin: 0; padding: 13px 0; }
+  .hv-bilgi div { display: flex; justify-content: center; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 0 6px; }
+  .hv-bilgi div + div { border-left: 1px solid var(--color-rule); }
+  .hv-bilgi dt { font-size: 13px; color: var(--color-ink-2); }
+  .hv-bilgi dd { font-size: 15px; margin: 0; font-weight: 700; }
+  @media (max-width: 1220px) { .hv-bilgi div { flex-direction: column; align-items: center; text-align: center; } }
+  @media (max-width: 720px) {
+    .hv-pano { grid-template-columns: 1fr; }
+    .hv-ozet { padding: 12px 16px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px; }
+    .hv-okuma { grid-column: 1/-1; margin: 3px 0; }
+    [data-hv-hissedilen-ozet] { grid-column: 1/-1; }
+    [data-hv-sicaklik] { font-size: 38px; }
+    [data-hv-yer] { font-size: 18px; overflow-wrap: anywhere; }
+    [data-hv-zaman] { max-width: 160px; text-align: end; font-size: 12px; }
+    .hv-zaman:not([hidden]) { grid-template-columns: 1fr auto; gap: 2px; padding: 9px 16px 12px; }
+    .hv-olcek { grid-column: 1/-1; grid-row: 2; }
+    .hv-bilgi { grid-template-columns: 1fr 1fr; row-gap: 10px; }
+    .hv-bilgi div + div:nth-child(3) { border: 0; }
+  }
+  @media (max-width: 420px) { .hv-isaretler :global(span:nth-child(even):not(:last-child)) { display: none; } }
 
   .hv-kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 1020px) { .hv-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

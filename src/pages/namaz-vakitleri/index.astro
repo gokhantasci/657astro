@@ -66,45 +66,81 @@ const hizliIller = hizliPlakalar
       </div>
     </section>
 
-    <!-- Sıradaki vakit geri sayım + tarih -->
-    <section class="panel nmz-hero" data-solid aria-live="polite">
-      <div class="nmz-hero__sol">
-        <div class="nmz-hero__ust">
-          <strong class="nmz-hero__yer" data-nmz-yer>Ankara</strong>
-          <span class="nmz-hero__tarih" data-nmz-tarih>—</span>
+    <!-- Günlük cetvel ve sıradaki vakte geri sayım -->
+    <section class="panel nmz-hero" data-solid aria-label="Günlük vakit cetveli">
+      <div class="nmz-gun">
+        <div class="nmz-baslik">
+          <strong data-nmz-yer>Ankara</strong>
+          <span data-nmz-tarih>—</span>
+          <span data-nmz-hicri>—</span>
         </div>
-        <div class="nmz-hero__vakit-satir">
-          <div>
-            <span class="nmz-hero__etiket" data-nmz-sonraki-ad>Sıradaki vakit</span>
-            <strong class="nmz-hero__saat num" data-nmz-sonraki-saat>--:--</strong>
+        <div class="nmz-cetvel" data-nmz-cetvel hidden>
+          <div class="nmz-gok" aria-hidden="true">
+            <svg class="nmz-manzara" viewBox="0 0 960 110" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="nmz-ufuk" x2="0" y2="1">
+                  <stop stop-color="#fff" stop-opacity="0"/>
+                  <stop offset="1" stop-color="#ffdaa0" stop-opacity=".55"/>
+                </linearGradient>
+              </defs>
+              <rect width="960" height="110" fill="url(#nmz-ufuk)"/>
+              <path d="M0 71L48 64 78 72 111 64 168 81 215 74 258 86 345 70 387 76 430 66 481 74 496 73 520 78 568 75 584 79 617 72 678 82 750 60 787 67 831 49 882 62 922 50 960 58V110H0Z" fill="#3d5267" opacity=".28"/>
+              <path d="M0 80L51 75 77 81 116 76 162 83 230 78 320 92 398 84 470 89 525 81 569 84 633 77 688 87 735 77 781 80 839 68 864 73 894 64 921 62 960 69V110H0Z" fill="#34445b" opacity=".55"/>
+              <path d="M0 84Q70 74 175 87T375 94T605 93T812 87T960 80V110H0Z" fill="#15263a"/>
+              <path data-nmz-yay fill="none" stroke="#73440e" stroke-width="1.4" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <svg class="nmz-gece" viewBox="0 0 134 90" fill="#15263a">
+              <path fill="#fff2cf" d="M33 6a11 11 0 1 0 12 15A12 12 0 0 1 27 6Z"/>
+              <path fill="#fff" d="M7 33h2v2h-2zM54 15h1v1h-1zM86 24h2v2h-2zM99 9h1.5v1.5H101zM13 12h1v1h-1zM51 37h1v1h-1z"/>
+              <path d="M23 90V72q0-8 11-11 3-5 9-5 1-14 19-21l1-8 1 8q18 7 19 21 7 0 10 6 11 3 11 10V90Z"/>
+              {[14, 109].map(x => <path transform={`translate(${x} 0)`} d="M0 90V49l-2-4h2V33l-1-2h1L2 14l2 17h1l-1 2v12h2l-2 4v41Z"/>)}
+              {[42,50,58,66,74,82].map(x => <rect x={x} y="64" width="2.5" height="6" rx="1.25" fill="#fad295"/>)}
+            </svg>
+            <div class="nmz-ibre"></div>
+            <span class="nmz-gunes" data-nmz-gunes hidden></span>
+            <span class="nmz-simdi num" data-nmz-simdi></span>
+            <div class="nmz-cizgiler">
+              {Array.from({length: 97}, (_, i) => <i class:list={{tam: i % 4 === 0, ana: i % 12 === 0}}></i>)}
+            </div>
           </div>
-          <div class="nmz-geri-sayim">
-            <span class="nmz-hero__etiket">Kalan süre</span>
-            <strong class="nmz-geri-deger num" data-nmz-kalan>--:--:--</strong>
+          <div class="nmz-eksen num" aria-hidden="true">
+            {['00','03','06','09','12','15','18','21','24'].map(s => <span>{s}</span>)}
           </div>
-        </div>
-        <div class="nmz-progress" aria-hidden="true">
-          <div class="nmz-progress__fill" data-nmz-ilerleme></div>
+          <div class="nmz-evreler">
+            {['Sabah', 'Öğle', 'Akşam'].map((ad, i) => (
+              <div>
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+                  {i === 1 ? <><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></>
+                  : <><path d="M2 17h20M6 21h12M7 17a5 5 0 0 1 10 0M4 10l1.5 1.5M20 10l-1.5 1.5M12 2v7"/><path d={i === 0 ? 'M9 5l3-3 3 3' : 'M9 6l3 3 3-3'}/></>}
+                </svg>
+                <span>{ad}{i === 0 && <span class="nmz-dogus"> · Gün doğumu</span>}</span>
+                <strong class="num" data-nmz-evre>—</strong>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-      <div class="nmz-hero__sag">
-        <div class="nmz-mini">
-          <span>Hicri tarih</span>
-          <strong data-nmz-hicri>—</strong>
+      <div class="nmz-sayac">
+        <div class="nmz-hedef" aria-live="polite">
+          <strong data-nmz-sonraki-ad>Sıradaki vakit</strong>
+          <strong class="num" data-nmz-sonraki-saat>--:--</strong>
         </div>
-        <div class="nmz-mini">
-          <span>Cuma vakti</span>
-          <strong class="num" data-nmz-cuma>—</strong>
+        <div role="timer" aria-label="Kalan süre" aria-live="off">
+          <span class="nmz-okuma" data-nmz-kalan>--:--:--</span>
+          <div class="nmz-saat num" aria-hidden="true">
+            {['Saat','Dakika','Saniye'].map(ad => (
+              <div><b data-nmz-rakam>–</b><b data-nmz-rakam>–</b><span>{ad}</span></div>
+            ))}
+          </div>
         </div>
-        <div class="nmz-mini">
-          <span>Yarın İmsak</span>
-          <strong class="num" data-nmz-yarin-imsak>—</strong>
-        </div>
-        <div class="nmz-mini">
-          <span>Yarın Akşam</span>
-          <strong class="num" data-nmz-yarin-aksam>—</strong>
-        </div>
+        <div class="nmz-progress" aria-hidden="true"><div data-nmz-ilerleme></div></div>
       </div>
+      <dl class="nmz-bilgi">
+        <div><dt>Gündüz süresi</dt><dd data-nmz-gunduz>—</dd></div>
+        <div><dt>Cuma vakti</dt><dd data-nmz-cuma>—</dd></div>
+        <div><dt>Yarın imsak</dt><dd data-nmz-yarin-imsak>—</dd></div>
+        <div><dt>Yarın akşam</dt><dd data-nmz-yarin-aksam>—</dd></div>
+      </dl>
     </section>
 
     <!-- Günlük 6 vakit -->
@@ -287,42 +323,138 @@ const hizliIller = hizliPlakalar
     font-weight: 600;
   }
 
-  .nmz-hero {
+  .nmz-page .nmz-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 20px;
-    background: linear-gradient(135deg, #132036 0%, #1d3254 100%) !important;
-    color: #f8fafc;
-    border-color: #1e3a5f !important;
-    padding: 22px 24px !important;
+    grid-template-columns: minmax(0, 1fr) 324px;
+    gap: 18px 24px;
+    padding: 18px 22px 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
   }
-  @media (max-width: 860px) { .nmz-hero { grid-template-columns: 1fr; } }
-  .nmz-hero__ust { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; margin-bottom: 14px; }
-  .nmz-hero__yer { font-size: 22px; font-weight: 700; color: #fff; }
-  .nmz-hero__tarih { font-size: 13.5px; color: #cbd5e1; }
-  .nmz-hero__vakit-satir { display: flex; flex-wrap: wrap; gap: 20px 36px; align-items: flex-end; }
-  .nmz-hero__etiket { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; font-weight: 600; margin-bottom: 4px; }
-  .nmz-hero__saat { font-size: 38px; line-height: 1; font-weight: 700; color: #fff; }
-  .nmz-geri-deger { font-size: 38px; line-height: 1; font-weight: 700; color: #7dd3fc; font-variant-numeric: tabular-nums; }
-  .nmz-progress { margin-top: 18px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
-  .nmz-progress__fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #34d399); border-radius: 999px; transition: width 0.6s ease; }
-
-  .nmz-hero__sag {
+  .nmz-baslik, .nmz-hedef, .nmz-evreler, .nmz-evreler > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nmz-baslik {
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--color-ink-2);
+  }
+  .nmz-baslik strong { font-size: 21px; color: var(--color-ink); }
+  [data-nmz-hicri] { margin-inline-start: auto; }
+  .nmz-gok {
+    position: relative;
+    height: 110px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: linear-gradient(to right,
+      #10243d, #364668 calc(var(--imsak) - 3%), #f3b378 calc(var(--sabah) - 2%), #ffe3a4 var(--sabah),
+      #a0d2e8 calc(var(--sabah) + 8%), #86c4e2 var(--ogle),
+      #f5c78f calc(var(--aksam) - 6%), #ff9960 var(--aksam), #534666 var(--yatsi), #10243d);
+  }
+  .nmz-manzara, .nmz-cizgiler { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .nmz-gece { position: absolute; left: 2%; bottom: 14%; width: min(24%, 138px); }
+  .nmz-cizgiler { display: flex; align-items: flex-end; justify-content: space-between; }
+  .nmz-cizgiler i { width: 1px; height: 4px; background: #ffffff80; }
+  .nmz-cizgiler .tam { height: 8px; background: #fff; }
+  .nmz-cizgiler .ana { height: 13px; }
+  .nmz-ibre, .nmz-gunes, .nmz-simdi { position: absolute; left: var(--simdi); translate: -50% 0; }
+  .nmz-ibre { top: 0; bottom: 0; width: 2px; background: white; box-shadow: 0 0 0 1px #11213988; }
+  .nmz-gunes { translate: -50% -50%; width: 19px; height: 19px; border-radius: 50%; background: #ffbe27; border: 2px solid white; box-shadow: 0 0 0 4px #ffb62355, 0 0 16px #ffd471; }
+  .nmz-simdi {
+    left: clamp(28px, var(--simdi), 100% - 28px);
+    top: 6px;
+    border-radius: 4px;
+    background: #12243a;
+    color: white;
+    border: 1px solid #ffffff80;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 1px 6px;
+  }
+  .nmz-eksen { display: grid; grid-template-columns: repeat(16, 1fr); font-size: 12px; margin: 4px 0 10px; color: var(--color-ink-2); }
+  .nmz-eksen span { justify-self: center; }
+  .nmz-eksen span:not(:first-child):not(:last-child) { grid-column: span 2; }
+  .nmz-eksen span:first-child { justify-self: start; }
+  .nmz-eksen span:last-child { justify-self: end; }
+  .nmz-evreler { justify-content: space-between; font-size: 14px; }
+  .nmz-evreler svg { color: light-dark(#a35b08, #fbc070); }
+  .nmz-evreler strong { font-size: 16px; }
+  .nmz-sayac {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
     align-content: center;
+    gap: 15px;
+    padding-inline-start: 24px;
+    border-inline-start: 1px solid var(--color-rule);
   }
-  .nmz-mini {
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    display: grid;
-    gap: 3px;
+  .nmz-hedef { justify-content: space-between; font-size: 16px; }
+  [data-nmz-sonraki-saat] { font-size: 24px; color: var(--color-accent); }
+  .nmz-okuma { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nmz-saat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .nmz-saat > div { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 3px; text-align: center; }
+  .nmz-saat > div + div::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 23px;
+    width: 4px;
+    height: 4px;
+    background: var(--color-ink-2);
+    border-radius: 50%;
+    box-shadow: 0 13px var(--color-ink-2);
   }
-  .nmz-mini span { font-size: 12px; color: #cbd5e1; }
-  .nmz-mini strong { font-size: 16px; color: #fff; font-weight: 700; }
+  .nmz-saat b {
+    position: relative;
+    background: linear-gradient(#393b40, #252629 50%, #17181b 50%, #292a2d);
+    border-radius: 5px;
+    color: #fffdf6;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 62px;
+    box-shadow: inset 0 1px #ffffff40, 0 2px 2px #0003;
+  }
+  .nmz-saat b::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: #000a;
+    box-shadow: 0 1px #ffffff24;
+  }
+  .nmz-saat span { grid-column: 1/-1; font-size: 12px; color: var(--color-ink-2); }
+  .nmz-progress { height: 3px; background: var(--color-rule); }
+  .nmz-progress div { height: 100%; background: var(--color-accent); }
+  .nmz-bilgi { display: grid; grid-column: 1/-1; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 14px 0; margin: 0; border-top: 1px solid var(--color-rule); }
+  .nmz-bilgi > div { display: flex; align-items: baseline; justify-content: center; gap: 2px 10px; flex-wrap: wrap; }
+  .nmz-bilgi > div + div { border-inline-start: 1px solid var(--color-rule); }
+  .nmz-bilgi dt { font-size: 13px; color: var(--color-ink-2); }
+  .nmz-bilgi dd { margin: 0; font-size: 15px; font-weight: 700; }
+  @media (max-width: 1100px) {
+    .nmz-dogus { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .nmz-bilgi > div { flex-direction: column; align-items: center; }
+  }
+  @media (max-width: 900px) {
+    .nmz-page .nmz-hero { grid-template-columns: minmax(0, 1fr); padding: 14px 14px 0; gap: 14px; }
+    .nmz-sayac { border: 0; border-top: 1px solid var(--color-rule); padding: 12px 0 0; grid-template-columns: 1fr minmax(245px, 310px); }
+    .nmz-hedef { flex-direction: column; justify-content: center; gap: 2px; }
+    .nmz-progress { grid-column: 1/-1; }
+  }
+  @media (max-width: 580px) {
+    .nmz-sayac { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .nmz-hedef { flex-direction: row; justify-content: space-between; }
+    .nmz-saat, .nmz-hedef, .nmz-progress { width: min(100%, 308px); margin: auto; }
+    .nmz-baslik { font-size: 12px; }
+    .nmz-baslik strong { width: 100%; font-size: 18px; }
+    [data-nmz-hicri] { margin: 0; }
+    .nmz-bilgi { grid-template-columns: 1fr 1fr; }
+    .nmz-bilgi > div + div:nth-child(3) { border: 0; }
+    .nmz-evreler > div { display: grid; grid-template-columns: auto auto; gap: 0 4px; font-size: 13px; }
+    .nmz-evreler svg { width: 17px; }
+    .nmz-evreler strong { grid-column: 1/-1; text-align: center; }
+  }
 
   .nmz-vakit-grid {
     display: grid;
