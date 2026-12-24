@@ -7,6 +7,8 @@ const KAYNAK = 'https://657.com.tr/_657-servis/veri/';
 export const DOSYALAR = ['personel-kaynaklari', 'haberler', 'haber-akisi', 'duyuru-ozeti'];
 const EN_FAZLA_YAS_MS = 60 * 60_000;
 
+const kurumSayisi = k => Object.values(k ?? {}).reduce((n, v) => n + (Array.isArray(v) ? v.length : 0), 0);
+
 /** Eski, eksik veya birbiriyle uyuşmayan kopya yazılmaz; hata iletisi döner, sorun yoksa null. */
 export function yedekSorunu(yeni, eski, simdi = Date.now()) {
   const { 'haber-akisi': akis, 'duyuru-ozeti': ozet, haberler, 'personel-kaynaklari': personel } = yeni;
@@ -17,7 +19,7 @@ export function yedekSorunu(yeni, eski, simdi = Date.now()) {
   if (akis.kontrolTarihi !== ozet.kontrolTarihi) return 'özet ile tam dosya ayrı turlardan';
   if (Date.parse(akis.kontrolTarihi) <= Date.parse(eski['haber-akisi'].kontrolTarihi)) return 'depodaki kopya daha yeni';
   if (haberler.length < eski.haberler.length * 0.9 || akis.haberler.length !== haberler.length) return 'liste eksik';
-  if (Object.keys(personel ?? {}).length < Object.keys(eski['personel-kaynaklari']).length * 0.9) return 'kurum listesi eksik';
+  if (kurumSayisi(personel) < kurumSayisi(eski['personel-kaynaklari']) * 0.9) return 'kurum listesi eksik';
   const { adet, toplam } = kaynakKontrol(akis.kaynaklar, eski['haber-akisi'].kaynaklar);
   if (adet * 100 < toplam * 70) return `kaynak başarısı düşük (${adet}/${toplam})`;
   return null;
