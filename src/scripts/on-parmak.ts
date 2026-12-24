@@ -284,6 +284,7 @@ if (root) {
   const elKbToggleBtn = root.querySelector<HTMLButtonElement>('[data-op-kb-toggle]');
   const elModalKlavyeChk = root.querySelector<HTMLInputElement>('[data-op-modal-klavye]');
   const elTamEkranBtn = root.querySelector<HTMLButtonElement>('[data-op-tamekran]')!;
+  const elTamEkranAcBtn = root.querySelector<HTMLButtonElement>('[data-op-tamekran-ac]');
   const elTamEkranCikBtn = root.querySelector<HTMLButtonElement>('[data-op-tamekran-cik]');
   const elSinavKapatBtn = root.querySelector<HTMLButtonElement>('[data-op-sinav-kapat]');
   const elSahne = root.querySelector<HTMLElement>('[data-op-sahne]')!;
@@ -3377,6 +3378,7 @@ if (root) {
     elSahne.classList.toggle('is-tamekran', fallbackTamEkran);
     elTamEkranBtn.setAttribute('aria-pressed', String(aktif));
     elTamEkranBtn.textContent = aktif ? 'Tam ekrandan çık' : 'Tam ekran';
+    if (elTamEkranAcBtn) elTamEkranAcBtn.hidden = aktif;
     if (elTamEkranCikBtn) elTamEkranCikBtn.hidden = !aktif;
   }
 
@@ -3720,6 +3722,8 @@ if (root) {
     else void tamEkranaGir();
   });
 
+  // Yazmaya hemen dönülebilsin diye odak yazma alanına verilir.
+  elTamEkranAcBtn?.addEventListener('click', () => void tamEkranaGir().then(() => elGiris.focus()));
   elTamEkranCikBtn?.addEventListener('click', () => void tamEkrandanCik());
   elSinavKapatBtn?.addEventListener('click', () => sinavModundanCik());
   document.addEventListener('fullscreenchange', () => {

@@ -28,6 +28,26 @@ class KlavyeYarisTest(unittest.TestCase):
         del yazilan[90]
         self.assertEqual(puanla(' '.join(metin), ' '.join(yazilan)), (277, 2))
 
+    def test_siralama_adi_sablondan_secilir(self):
+        ilk = self.post('ad', 1000).get_json()
+        self.assertIn('Şaşkın', ilk['sifatlar'])
+        self.assertIn('Serçe', ilk['isimler'])
+        r = self.post('ad', 1000, sifat='Şaşkın', isim='Serçe', numara='139329')
+        self.assertEqual((r.status_code, r.get_json()['ad']), (200, 'Şaşkın Serçe 139329'))
+        # Seçilen ad her yerde görünür ve sonradan değiştirilebilir.
+        self.assertEqual(self.post('yaris/basla', 1000).get_json()['ad'], 'Şaşkın Serçe 139329')
+        self.assertEqual(self.post('ad', 1000, sifat='Usta', isim='Uğur Böceği', numara='').get_json()['ad'], 'Usta Uğur Böceği')
+        self.assertEqual(self.post('ad', 1000).get_json()['ad'], 'Usta Uğur Böceği')
+
+    def test_siralama_adi_serbest_metin_ve_yinelenen_ad_almaz(self):
+        for sifat, isim, numara in (('Kötü', 'Serçe', '1'), ('Usta', '<b>', '1'), ('Usta', 'Serçe', '1234567'),
+                                    ('Usta', 'Serçe', '12a'), ('Usta', 'Serçe', 12), ('Usta', 'Serçe', '１２'), ([], 'Serçe', '')):
+            self.assertEqual(self.post('ad', 1000, sifat=sifat, isim=isim, numara=numara).status_code, 400)
+        self.assertEqual(self.post('ad', 1000, sifat='Usta', isim='Serçe', numara='7').status_code, 200)
+        r = self.client.post('/api/klavye/ad', headers=self.headers,
+                             json=dict(kimlik='baska-kimlik-000000001', sifat='Usta', isim='Serçe', numara='7'))
+        self.assertEqual(r.status_code, 409)
+
     def post(self, path, at, **veri):
         with patch('klavye_yaris.time.time', return_value=at):
             return self.client.post('/api/klavye/' + path, json={'kimlik': KIMLIK, **veri}, headers=self.headers)

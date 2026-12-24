@@ -11,6 +11,7 @@ import os
 import random
 import re
 import secrets
+import sqlite3
 import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
@@ -31,6 +32,16 @@ SIFATLAR = ('Çevik', 'Sakin', 'Dikkatli', 'Kararlı', 'Hızlı', 'Usta', 'Aziml
             'Neşeli', 'Sabırlı', 'Keskin', 'Parlak', 'Güçlü', 'Zarif', 'Atak', 'Bilge')
 ADLAR = ('Turna', 'Atmaca', 'Sincap', 'Kartal', 'Ceylan', 'Yunus', 'Martı', 'Leylek',
          'Kirpi', 'Tay', 'Kumru', 'Vaşak', 'Serçe', 'Baykuş', 'Karaca', 'Şahin')
+
+# Kişinin seçebileceği sözcükler. İlk 16'şar sözcük otomatik adları da üretir, sıraları değişmez;
+# yenileri sona eklenir. Her sıfat her adla yan yana gelebildiğinden yalnız olumlu ya da nötr sözcükler.
+SECILEN_SIFATLAR = SIFATLAR + (
+    'Şaşkın', 'Cesur', 'Coşkun', 'Çalışkan', 'Dalgın', 'Dingin', 'Gezgin', 'Gözüpek', 'Güleç', 'Hevesli',
+    'İnatçı', 'Kıvrak', 'Meraklı', 'Minik', 'Mutlu', 'Nazik', 'Özgür', 'Sessiz', 'Şanslı', 'Uyanık', 'Yorulmaz')
+SECILEN_ADLAR = ADLAR + (
+    'Arı', 'Aslan', 'Balina', 'Bülbül', 'Doğan', 'Geyik', 'Kanarya', 'Kaplan', 'Kaplumbağa', 'Karınca',
+    'Kelebek', 'Kırlangıç', 'Kuğu', 'Kunduz', 'Kurt', 'Panda', 'Papağan', 'Penguen', 'Tavşan', 'Tilki', 'Uğur Böceği')
+NUMARA_RE = re.compile(r'[0-9]{0,6}', re.ASCII)
 
 
 def takma_ad(ozet):
@@ -124,7 +135,16 @@ def register_klavye_yaris(app, db, limited):
             CREATE TABLE IF NOT EXISTS klavye_metin_oturum (id TEXT PRIMARY KEY, kod TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS klavye_metin_skor (kod TEXT NOT NULL, kimlik TEXT NOT NULL,
                 dogru INTEGER NOT NULL, yanlis INTEGER NOT NULL, t REAL NOT NULL);
-            CREATE INDEX IF NOT EXISTS klavye_metin_skor_kod ON klavye_metin_skor(kod, t, kimlik);''')
+            CREATE INDEX IF NOT EXISTS klavye_metin_skor_kod ON klavye_metin_skor(kod, t, kimlik);
+            CREATE TABLE IF NOT EXISTS klavye_ad (kimlik TEXT PRIMARY KEY, sifat TEXT NOT NULL, isim TEXT NOT NULL,
+                numara TEXT NOT NULL, t REAL NOT NULL, UNIQUE (sifat, isim, numara));''')
+
+    def gorunen_adlar(conn, kimlikler):
+        """Seçilmiş ad varsa o, yoksa kimlikten türetilen otomatik ad."""
+        kimlikler = list(set(kimlikler))
+        secilen = {r['kimlik']: f"{r['sifat']} {r['isim']} {r['numara']}".strip() for r in conn.execute(
+            f"SELECT * FROM klavye_ad WHERE kimlik IN ({','.join('?' * len(kimlikler))})", kimlikler)}
+        return {k: secilen.get(k) or takma_ad(k) for k in kimlikler}
 
     def metin_liderleri(conn, kod, donem, simdi):
         return conn.execute('''
@@ -188,7 +208,8 @@ def register_klavye_yaris(app, db, limited):
             conn.execute('INSERT INTO klavye_yaris VALUES (?, ?, ?, ?)', (yaris, kimlik, simdi, metin))
             if kod:
                 conn.execute('INSERT INTO klavye_metin_oturum VALUES (?, ?)', (yaris, kod))
-        return jsonify(id=yaris, metin=metin, sure=SURE, ad=takma_ad(kimlik), tekrar=True)
+            ad = gorunen_adlar(conn, [kimlik])[kimlik]
+        return jsonify(id=yaris, metin=metin, sure=SURE, ad=ad, tekrar=True)
 
     @app.route('/api/klavye/yaris/bitir', methods=['POST', 'OPTIONS'])
     def klavye_bitir():
@@ -242,7 +263,8 @@ def register_klavye_yaris(app, db, limited):
                             ilk10.append({'donem': donem, 'sira': sira})
             elif listede:
                 conn.execute('INSERT INTO klavye_skor VALUES (?, ?, ?, ?)', (kimlik, dogru, yanlis, simdi))
-        return jsonify(dogru=dogru, yanlis=yanlis, listede=listede, ad=takma_ad(kimlik), ilk10=ilk10)
+            ad = gorunen_adlar(conn, [kimlik])[kimlik]
+        return jsonify(dogru=dogru, yanlis=yanlis, listede=listede, ad=ad, ilk10=ilk10)
 
     @app.route('/api/klavye/metin-liderlik', methods=['GET'])
     def klavye_metin_liderlik():
@@ -250,11 +272,12 @@ def register_klavye_yaris(app, db, limited):
         kod = metin_kodu(secili_metin(request.args.get('metinIdx', type=int)))
         simdi = time.time()
         with db() as conn:
-            return jsonify(donemler={
-                donem: [{'ad': takma_ad(r['kimlik']), 'dogru': (r['puan'] + 999999) // 1000000}
-                        for r in metin_liderleri(conn, kod, donem, simdi)[:3]]
-                for donem in donemler
-            })
+            liderler = {donem: metin_liderleri(conn, kod, donem, simdi)[:3] for donem in donemler}
+            adlar = gorunen_adlar(conn, [r['kimlik'] for liste in liderler.values() for r in liste])
+        return jsonify(donemler={
+            donem: [{'ad': adlar[r['kimlik']], 'dogru': (r['puan'] + 999999) // 1000000} for r in liste]
+            for donem, liste in liderler.items()
+        })
 
     @app.route('/api/klavye/metin-liderlik/ben', methods=['POST'])
     def klavye_metin_siram():
@@ -281,7 +304,40 @@ def register_klavye_yaris(app, db, limited):
                     )
                 ''', (kod, t0, puan, puan, kimlik)).fetchone()[0]
                 siralar[donem] = {'sira': onceki + 1, 'dogru': (puan + 999999) // 1000000}
-        yanit = jsonify(ad=takma_ad(kimlik), siralar=siralar)
+            ad = gorunen_adlar(conn, [kimlik])[kimlik]
+        yanit = jsonify(ad=ad, siralar=siralar, adSecilir=True)
+        yanit.headers['Cache-Control'] = 'private, no-store'
+        return yanit
+
+    @app.route('/api/klavye/ad', methods=['POST', 'OPTIONS'])
+    def klavye_adi():
+        """Sözcükler listeden, numara en çok 6 rakam; serbest metin kabul edilmez."""
+        if request.method == 'OPTIONS':
+            return '', 204
+        veri, kimlik = govde()
+        limited('klavye-ad-oku', 120, 600)
+        if 'sifat' in veri:
+            sifat, isim, numara = veri['sifat'], veri.get('isim'), veri.get('numara', '')
+            if (sifat not in SECILEN_SIFATLAR or isim not in SECILEN_ADLAR
+                    or not isinstance(numara, str) or not NUMARA_RE.fullmatch(numara)):
+                abort(400)
+            limited('klavye-ad-yaz', 30, 600)
+            dolu = jsonify(hata='Bu adı başka biri kullanıyor. Numarayı ya da sözcüklerden birini değiştirin.'), 409
+            istenen = f'{sifat} {isim} {numara}'
+            try:
+                with db() as conn:
+                    # Sıralamada otomatik adıyla duran birinin adı da alınamaz.
+                    if any(takma_ad(r['kimlik']) == istenen for r in conn.execute(
+                            'SELECT kimlik FROM klavye_metin_skor UNION SELECT kimlik FROM klavye_skor') if r['kimlik'] != kimlik):
+                        return dolu
+                    conn.execute('INSERT INTO klavye_ad VALUES (?, ?, ?, ?, ?) ON CONFLICT(kimlik) DO UPDATE SET '
+                                 'sifat = excluded.sifat, isim = excluded.isim, numara = excluded.numara, t = excluded.t',
+                                 (kimlik, sifat, isim, numara, time.time()))
+            except sqlite3.IntegrityError:
+                return dolu
+        with db() as conn:
+            ad = gorunen_adlar(conn, [kimlik])[kimlik]
+        yanit = jsonify(ad=ad, sifatlar=SECILEN_SIFATLAR, isimler=SECILEN_ADLAR)
         yanit.headers['Cache-Control'] = 'private, no-store'
         return yanit
 
@@ -296,5 +352,6 @@ def register_klavye_yaris(app, db, limited):
                 'SELECT kimlik, MAX(dogru * 1000000 - yanlis) AS s, dogru, yanlis FROM klavye_skor '
                 'WHERE t >= ? GROUP BY kimlik ORDER BY s DESC LIMIT 20',
                 (donem_baslangici(donem, time.time()),)).fetchall()
+            adlar = gorunen_adlar(conn, [r['kimlik'] for r in satirlar])
         return jsonify(donem=donem, liste=[
-            {'ad': takma_ad(r['kimlik']), 'dogru': r['dogru'], 'yanlis': r['yanlis']} for r in satirlar])
+            {'ad': adlar[r['kimlik']], 'dogru': r['dogru'], 'yanlis': r['yanlis']} for r in satirlar])

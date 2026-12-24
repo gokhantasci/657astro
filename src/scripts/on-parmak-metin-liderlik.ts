@@ -4,7 +4,7 @@ const dialog = document.querySelector<HTMLDialogElement>('[data-op-liderlik]');
 const donemAdlari = { gun: 'Bugün', hafta: 'Bu hafta', ay: 'Bu ay', tum: 'Tüm zamanlar' } as const;
 type Donem = keyof typeof donemAdlari;
 type Lider = { ad: string; dogru: number };
-type KisiselSiralama = { ad: string; siralar: Record<Donem, { sira: number; dogru: number } | null> };
+type KisiselSiralama = { ad: string; adSecilir?: boolean; siralar: Record<Donem, { sira: number; dogru: number } | null> };
 
 if (dialog) {
   const modal = dialog;
@@ -81,19 +81,27 @@ if (dialog) {
   function kisiselCiz() {
     if (!kisiselSonuc) return;
     const kayit = kisiselSonuc.siralar[seciliDonem];
-    kimlikCiz(kisiselSonuc.ad);
+    kimlikCiz(kisiselSonuc.ad, kisiselSonuc.adSecilir);
     kisisel.textContent = kayit
       ? `Sizin sıranız: ${kayit.sira}. · ${puanYazisi(kayit.dogru)}`
       : 'Bu dönemde sıralama kaydınız yok.';
     kendiSatiriniIsaretle();
   }
 
-  function kimlikCiz(ad: string) {
+  function kimlikCiz(ad: string, secilir = false) {
     bilinenAd = ad;
     rumuz.textContent = ad;
+    bul('[data-ml-ad-ac]').hidden = !secilir;
     document.querySelectorAll<HTMLElement>('[data-ml-kimlik]').forEach(el => {
       el.hidden = false;
       el.textContent = `Sıralama adınız: ${ad}`;
+      if (!secilir) return;
+      const degistir = document.createElement('button');
+      degistir.type = 'button';
+      degistir.className = 'ml-ad-degistir';
+      degistir.dataset.mlAdAc = '';
+      degistir.textContent = 'Değiştir';
+      el.append(degistir);
     });
   }
 
@@ -122,7 +130,7 @@ if (dialog) {
 
   function kimlikYukle(metinIdx: number) {
     if (bilinenAd || kimlikIstek) return;
-    kimlikIstek = kisiselVeri(metinIdx).then(sonuc => kimlikCiz(sonuc.ad)).catch(() => {}).finally(() => { kimlikIstek = undefined; });
+    kimlikIstek = kisiselVeri(metinIdx).then(sonuc => kimlikCiz(sonuc.ad, sonuc.adSecilir)).catch(() => {}).finally(() => { kimlikIstek = undefined; });
   }
   document.addEventListener('op:liderlik-kimlik', event => kimlikYukle((event as CustomEvent<number>).detail));
 
@@ -213,6 +221,20 @@ if (dialog) {
   bul('[data-ml-kapat]').addEventListener('click', () => modal.close());
   modal.addEventListener('close', () => {
     nesil++;
+  });
+
+  // Ad değişince listelerdeki eski adlar da yenilenir.
+  document.addEventListener('op:siralama-adi', event => {
+    kimlikCiz((event as CustomEvent<string>).detail, true);
+    if (onizleme && onizlemeIdx !== undefined) {
+      const acik = onizlemeIdx;
+      onizlemeIdx = undefined;
+      document.dispatchEvent(new CustomEvent('op:liderlik-onizleme', { detail: acik }));
+    }
+    if (modal.open) {
+      void yenile(nesil);
+      void kisiselSiraYukle(nesil);
+    }
   });
 
   // Normal çalışma sıralamaya işlendiğinde sayfadaki ve penceredeki listeler yenilenir.

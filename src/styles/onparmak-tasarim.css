@@ -787,6 +787,7 @@ html[data-sub-tema="onparmak"] .op-sahne[data-oturum-modu="sinav"]:not(.is-tam-e
 html[data-sub-tema="onparmak"] .op-sahne[data-oturum-modu="sinav"] [data-op-ses-btn],
 html[data-sub-tema="onparmak"] .op-sahne[data-oturum-modu="sinav"] [data-op-saat-ses-btn],
 html[data-sub-tema="onparmak"] .op-sahne[data-oturum-modu="sinav"] [data-op-kb-toggle],
+html[data-sub-tema="onparmak"] .op-sahne[data-oturum-modu="sinav"] [data-op-tamekran-ac],
 html[data-sub-tema="onparmak"] .op-sahne[data-oturum-modu="sinav"] [data-op-bitir] {
   display: none !important;
 }

@@ -7,8 +7,8 @@ const donemler = [['gun', 'Bugün'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['t
     <button type="button" class="btn btn--quiet" data-ml-kapat autofocus>Kapat</button>
   </header>
   <p class="op-liderlik-ad" data-ml-metin></p>
-  <div class="op-liderlik-kisisel"><span class="op-liderlik-kisisel-etiket">Sıralama adınız</span><strong data-ml-rumuz>Yükleniyor…</strong><p data-ml-kisisel role="status"></p></div>
-  <p class="op-liderlik-ad">Bu metinde yaptığınız 3 dakikalık çalışmalar kendiliğinden sıralamaya işlenir; en iyi sonucunuz tutulur. Yazdıklarınız puanlama için sunucuya gönderilir, yalnızca doğru ve yanlış kelime sayısı otomatik takma adla saklanır. Duraklatılan çalışma sayılmaz.</p>
+  <div class="op-liderlik-kisisel"><span class="op-liderlik-kisisel-etiket">Sıralama adınız</span><div class="op-liderlik-rumuz"><strong data-ml-rumuz>Yükleniyor…</strong><button type="button" class="btn btn--quiet" data-ml-ad-ac hidden>Adı değiştir</button></div><p data-ml-kisisel role="status"></p></div>
+  <p class="op-liderlik-ad">Bu metinde yaptığınız 3 dakikalık çalışmalar kendiliğinden sıralamaya işlenir; en iyi sonucunuz tutulur. Yazdıklarınız puanlama için sunucuya gönderilir, yalnızca doğru ve yanlış kelime sayısı sıralama adınızla saklanır. Duraklatılan çalışma sayılmaz.</p>
   <div class="op-liderlik-sekmeler" role="group" aria-label="Dönem">
     {donemler.map(([id, ad]) => (
       <button type="button" data-ml-sekme={id} aria-pressed={id === 'tum' ? 'true' : 'false'}>{ad}</button>
@@ -22,7 +22,26 @@ const donemler = [['gun', 'Bugün'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['t
   ))}
   <p class="op-liderlik-durum" data-ml-durum role="status"></p>
 </dialog>
-<script>import '../scripts/on-parmak-metin-liderlik';</script>
+<dialog class="op-liderlik op-ad" data-ml-ad-pencere aria-labelledby="op-ad-baslik">
+  <form data-ml-ad-form>
+    <h2 id="op-ad-baslik">Sıralama adınızı seçin</h2>
+    <p class="op-ad-onizleme" data-ml-ad-onizleme aria-live="polite"></p>
+    <div class="op-ad-alanlar">
+      <label>Sıfat<select name="sifat" required></select></label>
+      <label>İsim<select name="isim" required></select></label>
+      <label>Numara<input name="numara" inputmode="numeric" pattern="[0-9]{0,6}" maxlength="6" autocomplete="off" placeholder="İsteğe bağlı" aria-describedby="op-ad-not" /></label>
+    </div>
+    <p class="op-liderlik-ad" id="op-ad-not">Numara en çok 6 rakam olabilir. Adınızı sıralamaya bakan herkes görür; önceki sonuçlarınız da bu adla listelenir.</p>
+    <p class="op-ad-hata" data-ml-ad-hata role="alert"></p>
+    <div class="op-ad-dugmeler">
+      <button type="button" class="btn btn--quiet" data-ml-ad-rastgele>Rastgele</button>
+      <button type="button" class="btn btn--quiet" data-ml-ad-vazgec>Vazgeç</button>
+      <button type="submit" class="btn">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+<script>import '../scripts/on-parmak-metin-liderlik';
+import '../scripts/on-parmak-siralama-adi';</script>
 <style is:global>
   .op-liderlik { width: min(36rem, calc(100% - 2rem)); max-height: 88vh; overflow: auto; box-sizing: border-box; padding: 20px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 12px; background: var(--op-panel, var(--color-paper)); color: var(--color-ink); }
   .op-liderlik::backdrop { background: rgb(0 0 0 / .58); }
@@ -47,6 +66,19 @@ const donemler = [['gun', 'Bugün'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['t
   .op-liderlik-kisisel { display:grid;gap:4px;margin:8px 0 12px;padding:12px;border:1px solid var(--op-line,var(--color-rule));border-radius:8px;background:var(--op-tint,var(--color-paper-2)); }
   .op-liderlik-kisisel-etiket { font-size:.75rem;color:var(--op-muted,var(--color-ink)); }
   .op-liderlik-kisisel strong { color:var(--op-accent,var(--color-ink)); }
+  .op-liderlik-rumuz { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px; }
+  .op-ad form { display:grid;gap:16px; }
+  .op-ad-onizleme { margin:0;font-size:1.5rem;font-weight:700;line-height:1.25;color:var(--op-accent,var(--color-ink));overflow-wrap:anywhere; }
+  .op-ad-alanlar { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px; }
+  .op-ad-alanlar label { display:grid;gap:6px;font-size:var(--text-sm);font-weight:600; }
+  .op-ad-alanlar :is(select,input) { width:100%;min-height:44px;padding:8px 10px;box-sizing:border-box;font:inherit;font-size:1rem;font-weight:400;color:var(--color-ink);background:var(--op-panel,var(--color-paper));border:1px solid var(--op-line,var(--color-rule));border-radius:6px; }
+  .op-ad .op-liderlik-ad { margin:0; }
+  .op-ad-hata { margin:0;font-weight:600;color:var(--op-bad,#b4232f); }
+  .op-ad-hata:empty { display:none; }
+  .op-ad-dugmeler { display:flex;flex-wrap:wrap;gap:8px; }
+  .op-ad-dugmeler [type='submit'] { margin-inline-start:auto; }
+  .ml-ad-degistir { min-height:32px;margin-inline-start:8px;padding:2px 6px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer; }
+  @media (max-width:480px) { .op-ad-alanlar { grid-template-columns:minmax(0,1fr); } }
   .op-liderlik-kisisel p { margin:0;font-size:.85rem; }
   .op-liderlik-liste li { display:grid;grid-template-columns:1.75rem minmax(0,1fr) max-content;gap:2px 10px;padding:9px 5px; }
   .op-liderlik-liste li::before { grid-row:span 2; }
