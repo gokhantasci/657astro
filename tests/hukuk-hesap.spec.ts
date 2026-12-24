@@ -41,6 +41,14 @@ test('feragatte harç celsesi ile ücretin ön incelemesi birbirinden bağımsı
  expect([r.harc,r.bakiye,r.davali,r.davaciyaGider]).toEqual([2277,1545,22500,0]);
  expect(kararHesap({...g,tur:'feragat',ilkCelse:false,onIncelemeOnce:true},h,v).harc).toBe(4554);
 });
+test('nafaka artırımında harç ve ücret yalnız artan farktan hesaplanır',()=>{
+ const n=kararHesap({...g,tur:'nafaka-tam',mahkeme:'aile',dava:15000,mevcutNafaka:5000},h,v);
+ expect(n.kabul).toBe(120000);expect(n.harc).toBe(1365.6);
+ expect(n.dayanak[0]).toContain('× 12 = 120.000,00 TL');
+ const dusuk=kararHesap({...g,tur:'nafaka-tam',mahkeme:'aile',dava:500},h,v);
+ expect(dusuk.dayanak.join(' ')).toContain('AAÜT 13/2');
+ expect(()=>kararHesap({...g,tur:'nafaka-tam',mahkeme:'aile',dava:4000,mevcutNafaka:5000},h,v)).toThrow('hâlen ödenen');
+});
 test('nafaka, maddi ve manevi tazminatın ayrı kuralları',()=>{
  const n=kararHesap({...g,tur:'nafaka-kismen',mahkeme:'aile',dava:10000,kabul:6000},h,v);
  expect(n.kabul).toBe(72000);expect(n.harc).toBe(819.36);expect(n.davaci).toBe(45000);expect(n.davali).toBe(0);
