@@ -2,6 +2,14 @@
  "guncelleme": "2026-12-24",
  "duyurular": [
   {
+   "id": "2026-12-24-yargilama-gideri-3.7.0",
+   "tarih": "2026-12-24",
+   "baslik": "Yargılama Gideri 3.7.0: UYAP ekranında doğru tebligat hesabı",
+   "metin": "UYAP’ın tebligat sorgulama ekranı eski tebligatlara da bugünkü ücreti yazıyor. Program açıkken ekranda çıkan “Doğru hesapla” düğmesi listeyi tarihindeki ücretle hesaplar.",
+   "baglanti": "",
+   "uygulama": "yargilama-gideri"
+  },
+  {
    "id": "2026-12-24-derdest-1.5.2",
    "tarih": "2026-12-24",
    "baslik": "Ceza Hesap, Udf Dönüştürücü ve Derdest güncellendi",
@@ -450,6 +458,14 @@
    }
   ],
   "yargilama-gideri": [
+   {
+    "surum": "3.7.0",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP’ın tebligat sorgulama ekranında “Doğru hesapla” düğmesi: listenin tamamını, her tebligatın kendi tarihindeki ücretle hesaplar",
+     "UYAP’tan dışa aktarılan tebligat listesi kendiliğinden tanınır; UYAP toplamı ile doğru toplam yan yana gösterilir"
+    ]
+   },
    {
     "surum": "3.6.2",
     "tarih": "2026-12-24",
