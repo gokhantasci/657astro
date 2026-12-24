@@ -1,14 +1,14 @@
 {
   "product": "657 Başlat",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "fileName": "657-baslat.exe",
-  "url": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.2.4",
+  "url": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.2.5",
   "checksumUrl": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe.sha256",
-  "bytes": 1126400,
-  "mib": 1.07,
-  "sha256": "24654d7b93ba02df29a49cf4de81a94596f198130797b32c5d34d838c0a9c7e6",
+  "bytes": 1228288,
+  "mib": 1.17,
+  "sha256": "2df2eb2deddfb62c1383709d1d25c0da87d679a5506b3f94b0eece3547399fed",
   "releasedAt": "2026-12-24",
   "runtime": ".NET Framework 4.6.2 (WPF)",
   "minWindows": "Windows 7 SP1 / 10 / 11",
-  "notes": "Açılışta yeni sürüm inerken ilerleme penceresi gösterilir | Sunucu yanıt vermezse beklemeden eldeki sürümle açılır"
+  "notes": "Çarpıya basınca kapanmaz, sağ alttaki simgeye küçülür; simgenin sağ tuş menüsünden kapatılır | UYAP'ta tevdi listesi hazırlarken telefon barkod okuyucu olur: düğmeye basın, kare kodu okutun | Okutulan ve UYAP'ta işaretlenen sayılır, tutmazsa ya da bağlantı koparsa uyarı çıkar"
 }

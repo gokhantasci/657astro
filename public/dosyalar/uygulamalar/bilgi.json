@@ -61,6 +61,15 @@
  "gecmis": {
   "657-baslat": [
    {
+    "surum": "1.2.5",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "Çarpıya basınca kapanmaz, sağ alttaki simgeye küçülür; simgenin sağ tuş menüsünden kapatılır",
+     "UYAP'ta tevdi listesi hazırlarken telefon barkod okuyucu olur: düğmeye basın, kare kodu okutun",
+     "Okutulan ve UYAP'ta işaretlenen sayılır, tutmazsa ya da bağlantı koparsa uyarı çıkar"
+    ]
+   },
+   {
     "surum": "1.2.4",
     "tarih": "2026-12-24",
     "notlar": [
@@ -605,6 +614,14 @@
   ],
   "yargilama-gideri": [
    {
+    "surum": "3.9.0",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP'ta tevdi listesi hazırlarken telefon barkod okuyucu olur: düğmeye basın, kare kodu okutun",
+     "Okutulan ve UYAP'ta işaretlenen sayılır, tutmazsa ya da bağlantı koparsa uyarı çıkar"
+    ]
+   },
+   {
     "surum": "3.8.9",
     "tarih": "2026-12-24",
     "notlar": [
@@ -755,13 +772,6 @@
     "notlar": [
      "Günlük bildirim artık ana pencere tamamen açıldıktan sonra (350 ms gecikmeyle) gösterilir."
     ]
-   },
-   {
-    "surum": "3.3.3",
-    "tarih": "2026-12-13",
-    "notlar": [
-     "Ortak günlük özel gün ve geri sayım bildirimi (%LOCALAPPDATA%\\657\\daily-notice.txt)."
-    ]
    }
   ],
   "mevzuat-657": [
@@ -885,6 +895,14 @@
   ],
   "barkod": [
    {
+    "surum": "2.2.6",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP'ta tevdi listesi hazırlarken telefon barkod okuyucu olur: düğmeye basın, kare kodu okutun",
+     "Okutulan ve UYAP'ta işaretlenen sayılır, tutmazsa ya da bağlantı koparsa uyarı çıkar"
+    ]
+   },
+   {
     "surum": "2.2.5",
     "tarih": "2026-12-24",
     "notlar": [
@@ -942,6 +960,14 @@
   ],
   "derdest": [
    {
+    "surum": "1.5.3",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "Açılışta yeni sürümü kendisi indirir ve ilerleme penceresi gösterir",
+     "Sunucu yanıt vermezse beklemeden eldeki sürümle açılır"
+    ]
+   },
+   {
     "surum": "1.5.2",
     "tarih": "2026-12-24",
     "notlar": [
@@ -969,6 +995,14 @@
    }
   ],
   "dolap": [
+   {
+    "surum": "1.4.1",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP'ta tevdi listesi hazırlarken telefon barkod okuyucu olur: düğmeye basın, kare kodu okutun",
+     "Okutulan ve UYAP'ta işaretlenen sayılır, tutmazsa ya da bağlantı koparsa uyarı çıkar"
+    ]
+   },
    {
     "surum": "1.4.0",
     "tarih": "2026-12-24",
