@@ -351,7 +351,7 @@ class OneriTest(unittest.TestCase):
         from app import kisisel_maskele
         for metin in ('100 000 001 46', '100-000-001-46', 'TR33 0006 1005 1978 6457 8413 26', 'TR33-0006-1005-1978-6457-8413-26',
                       '0312 417 77 70', '+90 (532) 111 22 33', 'Esas No: 2026/123', 'E. 2026/123', 'soruşturma no 2026 / 4567',
-                      '2026/45 D.İş', '2026/12 numaralı', 'Karar numarası 2025/9'):
+                      '2026/45 D.İş', '2026/12 numaralı', '2026/123 E. 2026/456 K.', '2026/123 Esas 2026/456 Karar', 'E. 2026/123 K. 2026/456', 'Karar numarası 2025/9'):
             sonuc = kisisel_maskele(f'Şu kayıt {metin} hakkında')
             self.assertNotRegex(sonuc, r'\d{2}', metin)
         for metin in ('2026/2 dönem maaşı 45.000,50 TL', '1.250.000 TL alacak', '01.01.2027 tarihi', '657 sayılı Kanun m. 104', '3/1 derece'):
