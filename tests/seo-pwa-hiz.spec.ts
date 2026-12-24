@@ -18,7 +18,7 @@ test.describe('SEO, Sitemap, PWA ve Sayfa Hızı Denetimi — On Parmak & GYS', 
       'https://onparmak.657.com.tr/oyunlar/',
       'https://onparmak.657.com.tr/arsiv/',
       'https://onparmak.657.com.tr/zorluk-siralamasi/',
-      'https://onparmak.657.com.tr/canli-sinav/',
+      'https://onparmak.657.com.tr/duello/',
       'https://onparmak.657.com.tr/kriterler/',
     ]) {
       expect(opXml, yol).toContain(`<loc>${yol}</loc>`);
