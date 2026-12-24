@@ -24,12 +24,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node --test tests/personel-haberleri.node.mjs tests/haber-tarama.node.mjs tests/x-haberler.node.mjs
+      - run: node --test tests/personel-haberleri.node.mjs tests/haber-tarama.node.mjs tests/x-haberler.node.mjs tests/duyuru-yedegi.node.mjs
       # Bağlantı sorunu yaşayan çalıştırıcıda 40 dakika boyunca aynı adresleri bekleme.
       - id: tara
         continue-on-error: ${{ !inputs.son }}
         run: |
-          timeout --kill-after=15s 12m node scripts/haberler.mjs
+          node scripts/duyuru-yedegi-al.mjs || timeout --kill-after=15s 12m node scripts/haberler.mjs
         env:
           X_HABER_FEED_URL: https://kickhex.net/657-x-feed.json
       - name: Başarısız turu bildir
