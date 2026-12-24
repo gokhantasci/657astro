@@ -467,6 +467,14 @@
   ],
   "yargilama-gideri": [
    {
+    "surum": "3.8.1",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP’taki tebligat listesi artık okunuyor: “Liste boş ya da okunamadı” hatası giderildi",
+     "“Doğru hesapla” düğmesi Tebligat Tutar Toplamı’nın solunda, yalnız öndeki ekran doğruysa çıkar"
+    ]
+   },
+   {
     "surum": "3.8.0",
     "tarih": "2026-12-24",
     "notlar": [
@@ -702,6 +710,14 @@
    }
   ],
   "dolap": [
+   {
+    "surum": "1.3.1",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP’ta açılan dosya artık tanınıyor: kart “Toplam Hedef Süre”nin yanında çıkıyor",
+     "Karar no, durum ve tebligat dönüşü güncellemesi UYAP’ın gerçek ekran yapısında çalışıyor"
+    ]
+   },
    {
     "surum": "1.3.0",
     "tarih": "2026-12-24",
