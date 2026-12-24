@@ -467,6 +467,13 @@
   ],
   "yargilama-gideri": [
    {
+    "surum": "3.8.3",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP’taki “Doğru hesapla” düğmesi yanındaki çarpıyla kapatılır, “UYAP’ta göster” ile yeniden açılır"
+    ]
+   },
+   {
     "surum": "3.8.2",
     "tarih": "2026-12-24",
     "notlar": [
@@ -718,6 +725,16 @@
    }
   ],
   "dolap": [
+   {
+    "surum": "1.3.4",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP’ta tebligat listesini açınca karar öncesi ve sonrası masraf safahata yazılır, yeni tebligat çıkınca aynı kayıt güncellenir",
+     "Karar tarihi dosyada tutulur, UYAP ekranından kendiliğinden dolar",
+     "UYAP kartından eklenen dosyaya, ayarda açıksa otomatik hatırlatma da eklenir",
+     "UYAP kartı karttan, tepsi menüsünden ya da Ayarlar’dan kapatılıp açılır"
+    ]
+   },
    {
     "surum": "1.3.3",
     "tarih": "2026-12-24",
