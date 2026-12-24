@@ -224,6 +224,8 @@ def create_app(overrides=None):
     from klavye_yaris import register_klavye_yaris
     from kayip_sayfa import register_kayip_sayfa
     from uygulama_nabiz import register_uygulama_nabiz
+    from istekler import register_istekler
+    from adliye_duello import register_adliye_duello
     app.config['ORIGINS'] = list(set(app.config['ORIGINS']) | {'https://udf.657.com.tr','https://webeditor.657.com.tr','https://gys.657.com.tr','https://onparmak.657.com.tr'})
     register_udf_metrics(app, db, limited)
     register_klavye_metrics(app, db, limited)
@@ -232,6 +234,8 @@ def create_app(overrides=None):
     register_klavye_yaris(app, db, limited)
     register_kayip_sayfa(app, db, limited, admin)
     register_uygulama_nabiz(app, db, limited)
+    register_istekler(app, db, limited, admin)
+    register_adliye_duello(app, db, limited)
 
     @app.after_request
     def headers(response):

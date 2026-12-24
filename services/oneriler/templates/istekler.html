@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}
+<h1>İstek ve öneriler</h1>
+{% for s in satirlar %}<section id="i{{ s.id }}">
+<div class="head"><h2>{{ s.baslik }}</h2><span>{{ s.uygulama }} · {{ s.katilan }} kişi · {{ s.tarih }}{% if s.ad %} · {{ s.ad }}{% endif %}</span></div>
+{% if not s.onay %}<p role="alert">Onay bekliyor; yalnız gönderen görüyor.</p>{% endif %}
+<p>{{ s.metin }}</p>
+{% for y in s.yorumlar %}<p><strong>{{ 'Operatör notu' if y.operator else (y.ad or 'Kullanıcı') }}:</strong> {{ y.metin }}</p>
+{% if not y.onay %}<form method="post" action="{{ url_for('istek_islem', ident=s.id, islem='yorum-onayla') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><input type="hidden" name="yorum" value="{{ y.id }}"><button>Yorumu yayımla</button> <button class="secondary" formaction="{{ url_for('istek_islem', ident=s.id, islem='yorum-reddet') }}">Yorumu reddet</button></form>{% endif %}{% endfor %}
+{% if not s.onay %}<form method="post" action="{{ url_for('istek_islem', ident=s.id, islem='onayla') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Yayımla</button> <button class="secondary" formaction="{{ url_for('istek_islem', ident=s.id, islem='reddet') }}">Reddet</button></form>{% endif %}
+{% if s.onay == 1 %}<form method="post" action="{{ url_for('istek_islem', ident=s.id, islem='durum') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><fieldset><legend>Durum</legend>{% for k, ad in durumlar.items() %}<label><input type="radio" name="durum" value="{{ k }}" {{ 'checked' if s.durum == k }}> {{ ad }}</label>{% endfor %}</fieldset><button>Durumu kaydet</button></form>{% endif %}
+<form method="post" action="{{ url_for('istek_islem', ident=s.id, islem='not') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><label>Operatör notu<textarea name="metin" rows="2" maxlength="800" required></textarea></label><button>Notu ekle</button></form>
+</section>{% else %}<p>Henüz istek yok.</p>{% endfor %}{% endblock %}

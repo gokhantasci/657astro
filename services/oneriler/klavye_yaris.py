@@ -77,6 +77,7 @@ def register_klavye_yaris(app, db, limited):
         if aday and Path(aday).is_file():
             metinler = json.loads(Path(aday).read_text(encoding='utf-8'))['metinler']
             break
+    app.config['KLAVYE_METINLERI'] = metinler
     # Grup sırası ve yinelenen katalog satırları puanın kimliğini değiştirmez.
     def metin_kodu(metin):
         normal = ' '.join(unicodedata.normalize('NFC', metin).split())
