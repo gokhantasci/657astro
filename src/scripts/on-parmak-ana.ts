@@ -1,3 +1,4 @@
+import { tekrarYazisi } from '../lib/onparmak-tekrar';
 import { yerindeListe } from './arama-konumu';
 import type { KlavyeDuzeni } from '../lib/klavye-analiz';
 import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
@@ -78,9 +79,14 @@ if (root) {
     return `${num} - ${ad} (${o.k} kelime)`;
   }
 
+  const elTekrar = root.querySelector<HTMLElement>('[data-ana-tekrar]');
   function araSenkronla() {
     const s = secenekler.find((x) => x.idx === aktifMetinIdx);
     elAra.value = s ? s.etiket : '';
+    if (elTekrar) {
+      elTekrar.textContent = tekrarYazisi(aktifGrupId, aktifMetinIdx + 1);
+      elTekrar.hidden = !elTekrar.textContent;
+    }
     const oge = veri?.gruplar.find(g => g.id === aktifGrupId)?.ogeler[aktifMetinIdx];
     if (oge) document.dispatchEvent(new CustomEvent('op:liderlik-onizleme', { detail: oge.t }));
   }

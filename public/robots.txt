@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /modeller/
 Disallow: /api/
+# Eski siteden kalan sayfalama adresleri (yalnız 403 dönüyor)
+Disallow: /*_page=
 
 # Yapay zekâ arama ve yanıt motorları (AIO / GEO / AEO)
 User-agent: OAI-SearchBot

@@ -29,6 +29,8 @@ function hedef(host, yol) {
   if (yol === '/') return app + '/';
   if (yol === '/sitemap.xml') return app + '/sitemap.xml';
   if (yol === '/robots.txt') return app + '/robots.txt';
+  if (yol === '/657a9c4e2b8f1d0e5a7c3b9f4e2d8a1c.txt') return yol;
+  if (yol === '/llms.txt' && host === 'onparmak.657.com.tr') return app + '/llms.txt';
 
   if (host === 'gys.657.com.tr') {
     const profil = gysEskiProfilHedefi(yol);
@@ -41,6 +43,8 @@ function hedef(host, yol) {
   } else {
     if (yol === '/dersler') return { yonlendir: '/dersler/' };
     if (yol.startsWith('/dersler/')) return app + yol;
+    if (/^\/arsiv\/[a-z0-9-]+$/.test(yol)) return { yonlendir: yol + '/' };
+    if (/^\/arsiv\/[a-z0-9-]+\/$/.test(yol)) return app + yol;
     if (ONPARMAK_DIZIN.test(yol)) return app + yol;
   }
 

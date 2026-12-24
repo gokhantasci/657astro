@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import klavyeOzet from '../../data/klavye-ozet.json';
+import { ARSIV_SAYFALARI, TEKRAR_YOLU } from '../../lib/onparmak-arsiv-sayfalari';
 
 const KOK = 'https://onparmak.657.com.tr';
 
@@ -16,6 +17,8 @@ const YOLLAR: Array<{ yol: string; oncelik: string; siklik: string }> = [
   { yol: '/egzersizler/', oncelik: '0.8', siklik: 'weekly' },
   { yol: '/oyunlar/', oncelik: '0.8', siklik: 'weekly' },
   { yol: '/arsiv/', oncelik: '0.9', siklik: 'monthly' },
+  { yol: TEKRAR_YOLU, oncelik: '0.9', siklik: 'monthly' },
+  ...ARSIV_SAYFALARI.map((s) => ({ yol: `/arsiv/${s.slug}/`, oncelik: '0.8', siklik: 'monthly' })),
   { yol: '/metin-yazdir/', oncelik: '0.8', siklik: 'monthly' },
   { yol: '/zorluk-siralamasi/', oncelik: '0.8', siklik: 'monthly' },
   { yol: '/duello/', oncelik: '0.8', siklik: 'daily' },

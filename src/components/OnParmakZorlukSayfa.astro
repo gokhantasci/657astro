@@ -6,6 +6,7 @@ import OnParmakAktif from './OnParmakAktif.astro';
 import veri from '../data/klavye-zorluk-ve-sik-200.json';
 import { ZORLUK_KRITERLERI } from '../lib/klavye-zorluk';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
+import { tekrarYazisi } from '../lib/onparmak-tekrar';
 import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
 
 interface Props {
@@ -36,6 +37,7 @@ const kabukProps = standalone
   : { title, description, path, keywords: anahtarlar };
 
 const yillar = [...new Set(veri.siraliMetinler.map((m) => String(m.yil)))].sort((a, b) => Number(b) - Number(a));
+const tekrar = (m: { grupId: string; metinId: string }) => tekrarYazisi(m.grupId, Number(m.metinId.split('-').pop()));
 const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
 ---
 <Kabuk {...kabukProps}>
@@ -203,7 +205,7 @@ const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
                 <td class="num">{idx + 1}</td>
                 <td>
                   <strong>{m.ad}</strong>
-                  <small class="zr-alt" style="display:block;">{m.grupBaslik}</small>
+                  <small class="zr-alt" style="display:block;">{m.grupBaslik}{tekrar(m) && `. ${tekrar(m)}.`}</small>
                 </td>
                 <td>
                   <span class={`zr-rozet zr-rozet--${m.seviye === 'Çok Zor' ? 'cok-zor' : m.seviye === 'Zor' ? 'zor' : m.seviye === 'Orta' ? 'orta' : 'kolay'}`}>{m.seviye}</span>
@@ -219,6 +221,7 @@ const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
           </tbody>
         </table>
       </div>
+      <p class="zr-devam"><button type="button" class="btn btn--quiet" data-zr-devam hidden></button></p>
     </section>
   </div>
 </Kabuk>
@@ -234,7 +237,13 @@ const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
     const durum = kok.querySelector<HTMLElement>('[data-zr-durum]')!;
     const satirlar = [...kok.querySelectorAll<HTMLTableRowElement>('[data-zr-satir]')];
 
-    const uygula = () => {
+    // Liste HTML'de tamdır; ekranda ilk 40 satır açılır, kalanı düğmeyle gelir.
+    const ADIM = 40;
+    let sinir = ADIM;
+    const devam = kok.querySelector<HTMLButtonElement>('[data-zr-devam]')!;
+    devam.addEventListener('click', () => { sinir += ADIM; uygula(false); });
+    const uygula = (bastan: unknown = true) => {
+      if (bastan !== false) sinir = ADIM;
       const q = ara.value.trim().toLocaleLowerCase('tr-TR');
       const sVal = sev.value;
       const kVal = kurum.value;
@@ -246,11 +255,14 @@ const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
           (!kVal || tr.dataset.kurum === kVal) &&
           (!yVal || tr.dataset.yil === yVal) &&
           (!q || (tr.dataset.arama ?? '').includes(q));
-        tr.hidden = !uy;
         if (uy) gorunen++;
+        tr.hidden = !uy || gorunen > sinir;
       }
-      durum.textContent = `${gorunen} / ${satirlar.length} metin en zordan en kolaya sıralı gösteriliyor.`;
+      durum.textContent = gorunen === satirlar.length ? `${gorunen} metin, en zordan en kolaya.` : `${satirlar.length} metinden ${gorunen} tanesi eşleşti.`;
+      devam.hidden = gorunen <= sinir;
+      devam.textContent = `Sonraki ${Math.min(ADIM, gorunen - sinir)} metni göster`;
     };
+    uygula();
 
     ara.addEventListener('input', uygula);
 
@@ -321,6 +333,7 @@ const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
         if (tbody) {
           for (const tr of satirlar) tbody.appendChild(tr);
         }
+        uygula();
         siraBtns.forEach((b) => {
           const on = b === btn;
           b.dataset.active = String(on);
@@ -359,5 +372,7 @@ const kurumlar = [...new Set(veri.siraliMetinler.map((m) => m.kurum))].sort();
 .zr-rozet--zor{background:var(--color-warning-soft);color:var(--color-warning);}
 .zr-rozet--orta{background:var(--color-info-soft);color:var(--color-info);}
 .zr-rozet--kolay{background:var(--color-green-soft);color:var(--color-green);}
+.zr-devam{margin:0;padding:var(--space-md);text-align:center;}
+.zr-devam:has([hidden]){display:none;}
 @media(max-width:960px){.zr-ikili{grid-template-columns:minmax(0,1fr);}}
 </style>

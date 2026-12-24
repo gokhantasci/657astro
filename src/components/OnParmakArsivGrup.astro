@@ -1,0 +1,88 @@
+---
+import SubdomainLayout from '../layouts/SubdomainLayout.astro';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
+import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
+
+export interface MetinSatiri { grup: string; no: number; etiket: string; giris: string; kelime: number; not: string }
+interface Props {
+  yol: string; title: string; description: string; h1: string; giris: string; kirinti: string;
+  bolumler: { baslik: string; kaynak?: string; satirlar: MetinSatiri[] }[];
+  baglar: { ad: string; yol: string }[];
+}
+const { yol, title, description, h1, giris, kirinti, bolumler, baglar } = Astro.props;
+const KOK = 'https://onparmak.657.com.tr';
+const url = KOK + yol;
+const calis = (s: MetinSatiri) => `/sinav/?grup=${s.grup}&metin=${s.no}`;
+const hepsi = bolumler.flatMap((b) => b.satirlar);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [['On Parmak Klavye', '/'], ['Metin Arşivi', '/arsiv/'], [kirinti, yol]].map(([name, y], i) => ({ '@type': 'ListItem', position: i + 1, name, item: KOK + y })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: h1, description, url, inLanguage: 'tr-TR', isAccessibleForFree: true,
+    mainEntity: { '@type': 'ItemList', numberOfItems: hepsi.length, itemListElement: hepsi.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.giris, url: KOK + calis(s) })) },
+  },
+];
+---
+<SubdomainLayout title={title} description={description} canonical={url} brand="On Parmak Klavye" brandTag="KLAVYE · 657"
+  themeVariant="onparmak" manifest="/onparmak-manifest.webmanifest" nav={ONPARMAK_NAV} moreNav={ONPARMAK_MORE_NAV}
+  keywords={hizmetAnahtarKelimeleri('onparmak')} jsonLd={jsonLd}>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="op-crumb"><a href="/">657 / On Parmak</a> / <a href="/arsiv/">Metin Arşivi</a> / {kirinti}</div>
+      <h1>{h1}</h1>
+      <p>{giris}</p>
+    </div>
+  </header>
+  <div class="container page ag-sayfa">
+    {bolumler.map((b) => (
+      <section class="panel" data-solid>
+        <div class="op-ph">
+          <h2>{b.baslik}</h2>
+          {b.kaynak ? <a class="op-link-accent" href={b.kaynak} target="_blank" rel="noopener">Resmî duyuru</a> : <small>{b.satirlar.length} metin</small>}
+        </div>
+        <ol class="ag-liste">
+          {b.satirlar.map((s) => (
+            <li class="ag-satir">
+              <span class="ag-no num">{s.etiket}</span>
+              <div class="ag-metin">
+                <a href={calis(s)}>{s.giris}</a>
+                <small>{s.kelime} kelime{s.not && <span class="ag-tekrar"> · {s.not}</span>}</small>
+              </div>
+              <div class="ag-eylem">
+                <a class="op-kb-btn" href={`/metin-yazdir/?grup=${s.grup}&metin=${s.no}`} aria-label={`${s.etiket}. metni oku veya yazdır`}>Oku</a>
+                <a class="op-btn-primary" href={calis(s)} aria-label={`${s.etiket}. metinle çalış`}>Çalış</a>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <nav class="ag-baglar" aria-label="Öteki metin sayfaları">
+      {baglar.map((b) => <a href={b.yol}>{b.ad}</a>)}
+    </nav>
+  </div>
+</SubdomainLayout>
+
+<style>
+.ag-sayfa{display:grid;gap:18px;}
+.op-ph h2{margin:0;font:inherit;}
+.ag-liste{list-style:none;margin:0;padding:0;}
+.ag-satir{margin:0;display:grid;grid-template-columns:2.2ch minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 16px;border-top:1px solid var(--op-line);background:var(--op-panel);}
+.ag-satir:first-child{border-top:0;}
+.ag-no{color:var(--op-muted);font-size:13px;text-align:right;}
+.ag-metin{min-width:0;display:grid;gap:3px;}
+.ag-metin a{color:var(--op-heading);font-weight:600;font-size:14px;line-height:1.45;text-decoration:none;}
+.ag-metin a:hover{color:var(--op-accent);text-decoration:underline;}
+.ag-metin small{color:var(--op-muted);font-size:12.5px;line-height:1.45;}
+.ag-eylem{display:flex;gap:8px;}
+.ag-eylem a{padding:7px 13px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;}
+.ag-baglar{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;}
+.ag-baglar a{color:var(--op-accent);padding-block:4px;}
+@media(max-width:640px){
+  .ag-satir{grid-template-columns:2.2ch minmax(0,1fr);align-items:start;gap:8px 12px;}
+  .ag-eylem{grid-column:2;}
+  .ag-eylem a{min-height:40px;padding-inline:18px;}
+}
+</style>

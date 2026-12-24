@@ -3,21 +3,20 @@ import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
 import klavyeOzet from '../../../data/klavye-ozet.json';
 import { CALISMA_METNI, SINAV_METNI } from '../../../lib/onparmak-metin-sayilari';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
+import { TEKRAR_YOLU, arsivYolu } from '../../../lib/onparmak-arsiv-sayfalari';
+import { TEKIL_SINAV_METNI, TEKRAR_EDEN_METIN, digerSinavlar } from '../../../lib/onparmak-tekrar';
 import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
 
 const title = `Resmî Kâtiplik Sınav Metinleri Arşivi (2019–2026 · ${SINAV_METNI} Metin) | onparmak.657.com.tr`;
 const description = `Adalet Bakanlığı PGM, CTE ve HSK’nın 2019–2026 yılları arasında yayımladığı ${SINAV_METNI} zabıt kâtipliği sınav metni ve çalışma paketleri.`;
 const keywords = hizmetAnahtarKelimeleri('onparmak');
 
-const yilSayfalari = [
-  { yil: '2026', ad: '2026 PGM & CTE Sınav Metinleri (60 Metin)', yol: 'https://657.com.tr/2026-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/' },
-  { yil: '2025', ad: '2025 PGM Görevde Yükselme Metinleri', yol: 'https://657.com.tr/2025-yili-zabit-katibi-uygulamali-sinav-metinleri/' },
-  { yil: '2023', ad: '2023 PGM & CTE Sınav Metinleri (60 Metin)', yol: 'https://657.com.tr/2023-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/' },
-  { yil: '2022', ad: '2022 PGM, CTE & HSK Sınav Metinleri (70 Metin)', yol: 'https://657.com.tr/2022-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/' },
-  { yil: '2021', ad: '2021 PGM & CTE Sınav Metinleri (190 Metin)', yol: 'https://657.com.tr/2021-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/' },
-  { yil: '2020', ad: '2020 HSK VHKİ Sınav Metinleri (10 Metin)', yol: 'https://657.com.tr/2020-yili-hsk-uygulamali-sinav-metinleri/' },
-  { yil: '2019', ad: '2019 CTE Sınav Metinleri (30 Metin)', yol: 'https://657.com.tr/2019-yili-cte-uygulamali-sinav-metinleri/' },
+const sinavMi = (g: { kurum: string }) => ['PGM', 'CTE', 'HSK'].includes(g.kurum);
+const bolumler = [
+  { ad: 'Resmî sınav metinleri', gruplar: klavyeOzet.gruplar.filter(sinavMi), birim: 'sınav metni' },
+  { ad: 'Çalışma metinleri', gruplar: klavyeOzet.gruplar.filter((g) => !sinavMi(g)), birim: 'çalışma metni' },
 ];
+const tekrarSayisi = (g: { id: string; adet: number }) => Array.from({ length: g.adet }, (_, i) => digerSinavlar(g.id, i + 1).length > 0).filter(Boolean).length;
 ---
 <SubdomainLayout
   title={title}
@@ -56,19 +55,26 @@ const yilSayfalari = [
       </div>
       <div class="ar-sonuc-liste" data-ar-sonuc-liste></div>
     </section>
+    <a class="panel ar-tekrar" href={TEKRAR_YOLU}>
+      <span><strong>{TEKRAR_EDEN_METIN} metin birden fazla sınavda çıktı</strong><small>{TEKIL_SINAV_METNI} farklı metin içinden, hangi sınavlarda çıktığıyla birlikte</small></span>
+      <span aria-hidden="true">›</span>
+    </a>
+    {bolumler.map((b) => (
     <section class="panel" data-solid>
       <div class="op-ph">
-        <span>Metin koleksiyonları</span>
-        <small>{klavyeOzet.gruplar.length} grup · {klavyeOzet.toplamMetin} metin</small>
+        <h2>{b.ad}</h2>
+        <small>{b.gruplar.length} grup, {b.gruplar.reduce((t, g) => t + g.adet, 0)} metin</small>
       </div>
       <div class="op-ogrenme-liste" data-ar-gruplar>
-        {klavyeOzet.gruplar.map((g) => (
+        {b.gruplar.map((g) => {
+          const yol = arsivYolu(g.id);
+          const n = yol ? tekrarSayisi(g) : 0;
+          return (
           <div class="ar-grup" data-ar-grup-id={g.id} data-ar-grup-ad={g.baslik}>
             <div class="ar-grup__satir">
-              <span class="op-ogrenme-ico op-ogrenme-ico--exm" aria-hidden="true">▤</span>
               <div class="op-ogrenme-item__metin">
-                <strong>{g.baslik}</strong>
-                <small>{g.adet} çalışma metni</small>
+                {yol ? <a class="ar-grup__ad" href={yol}>{g.baslik}</a> : <strong>{g.baslik}</strong>}
+                <small>{g.adet} {b.birim}{n > 0 && `, ${n === g.adet ? 'hepsi' : n} başka sınavda da çıktı`}</small>
               </div>
               <div class="ar-grup__eylem">
                 <button type="button" class="op-kb-btn ar-btn-kucuk" data-ar-ac={g.id} aria-expanded="false">Metinleri gör</button>
@@ -78,28 +84,11 @@ const yilSayfalari = [
             </div>
             <div class="ar-grup__ic" data-ar-ic={g.id} hidden></div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </section>
-
-    <section class="panel" data-solid>
-      <div class="op-ph">
-        <span>Yıllara göre resmî arşiv yazıları</span>
-        <small>657.com.tr</small>
-      </div>
-      <div class="op-ogrenme-liste">
-        {yilSayfalari.map((y) => (
-          <a class="op-ogrenme-item" href={y.yol} target="_blank" rel="noopener">
-            <span class="op-ogrenme-ico op-ogrenme-ico--exm">{y.yil.slice(2)}</span>
-            <span class="op-ogrenme-item__metin">
-              <strong>{y.ad}</strong>
-              <small>Tam metin inceleme ve PDF / indirme bağlantıları</small>
-            </span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-    </section>
+    ))}
   </div>
 
   <script>import '../../../scripts/on-parmak-arsiv';</script>
@@ -107,6 +96,13 @@ const yilSayfalari = [
 
 <style>
 .ar-sayfa{display:grid;gap:18px;}
+.op-ph h2{margin:0;font:inherit;}
+.ar-tekrar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;text-decoration:none;color:var(--op-heading);}
+.ar-tekrar:hover{border-color:var(--op-accent);}
+.ar-tekrar span:first-child{display:grid;gap:3px;}
+.ar-tekrar small{color:var(--op-muted);font-size:13px;}
+.ar-grup__ad{display:block;color:var(--op-heading);font-weight:600;font-size:14px;text-decoration:none;}
+.ar-grup__ad:hover{color:var(--op-accent);text-decoration:underline;}
 .ar-ara-kap{min-width:240px;max-width:320px;width:100%;}
 .ar-ara{width:100%;border:1px solid var(--op-line);border-radius:6px;background:var(--op-panel);color:var(--op-fg);padding:9px 12px;font-size:14px;}
 .ar-ara:focus{outline:2px solid var(--op-accent);outline-offset:1px;border-color:var(--op-accent);}

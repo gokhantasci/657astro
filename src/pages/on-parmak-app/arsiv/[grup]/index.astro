@@ -1,0 +1,57 @@
+---
+import { readFileSync } from 'node:fs';
+import OnParmakArsivGrup, { type MetinSatiri } from '../../../../components/OnParmakArsivGrup.astro';
+import { ARSIV_SAYFALARI, TEKRAR_YOLU, grupBilgisi } from '../../../../lib/onparmak-arsiv-sayfalari';
+import { TEKIL_SINAV_METNI, TEKRAR_EDEN_METIN, digerSinavlar, sinavKisaAd, tekrarKumeleri, tekrarYazisi } from '../../../../lib/onparmak-tekrar';
+
+export function getStaticPaths() {
+  return [...ARSIV_SAYFALARI.map((s) => s.slug), 'tekrar-eden-metinler'].map((grup) => ({ params: { grup } }));
+}
+const { grup } = Astro.params;
+const veri = JSON.parse(readFileSync('public/veri/klavye-metinleri.json', 'utf8')) as { metinler: string[]; gruplar: { id: string; ogeler: { ad: string; k: number; t: number }[] }[] };
+const satir = (g: string, no: number, etiket = String(no), not = tekrarYazisi(g, no)): MetinSatiri => {
+  const o = veri.gruplar.find((x) => x.id === g)!.ogeler[no - 1];
+  const ilk = veri.metinler[o.t].replace(/\s+/g, ' ').trim().split(' ').slice(0, 14).join(' ');
+  return { grup: g, no, etiket, giris: `${ilk.charAt(0).toLocaleUpperCase('tr-TR')}${ilk.slice(1)}…`, kelime: o.k, not };
+};
+
+const tekrarSayfasi = { ad: 'Birden fazla sınavda çıkan metinler', yol: TEKRAR_YOLU };
+const kisaAd = (s: (typeof ARSIV_SAYFALARI)[number]) => (s.slug === 'hsk' ? 'HSK' : sinavKisaAd(s.gruplar.length > 1 ? 'cte-2021' : s.gruplar[0]));
+const obur = ARSIV_SAYFALARI.filter((s) => s.slug !== grup).map((s) => ({ ad: `${kisaAd(s)} metinleri`, yol: `/arsiv/${s.slug}/` }));
+let props;
+if (grup === 'tekrar-eden-metinler') {
+  const kumeler = tekrarKumeleri();
+  const boylar = [...new Set(kumeler.map((k) => k.length))].sort((a, b) => b - a);
+  const son = grupBilgisi('pgm-2026');
+  const eski = Array.from({ length: son.adet }, (_, i) => digerSinavlar('pgm-2026', i + 1)).filter((l) => l.some(([g]) => !g.endsWith('2026'))).length;
+  props = {
+    yol: TEKRAR_YOLU,
+    kirinti: 'Tekrar eden metinler',
+    title: 'Kâtiplik Sınavında En Çok Çıkan Klavye Metinleri | onparmak.657.com.tr',
+    h1: 'Birden fazla sınavda çıkan klavye metinleri',
+    description: `Adalet Bakanlığı ve HSK klavye sınavlarının ${TEKIL_SINAV_METNI} farklı metninden ${TEKRAR_EDEN_METIN} tanesi birden fazla sınavda çıktı. Hangi metin hangi sınavlarda soruldu, tek listede. Ücretsiz, üyeliksiz.`,
+    giris: `2019–2026 arasında yayımlanan ${TEKIL_SINAV_METNI} farklı metnin ${TEKRAR_EDEN_METIN} tanesi birden fazla sınavda çıktı. 2026 zabıt kâtibi sınavındaki ${son.adet} metnin ${eski === son.adet ? 'hepsi' : `${eski} tanesi`} önceki yılların sınavlarında da vardı.`,
+    bolumler: boylar.map((n) => ({
+      baslik: `${n} sınavda çıkanlar`,
+      satirlar: kumeler.filter((k) => k.length === n).map((k, i) => satir(k[0][0], k[0][1], String(i + 1), k.map(([g]) => sinavKisaAd(g)).join(', '))),
+    })),
+    baglar: obur,
+  };
+} else {
+  const s = ARSIV_SAYFALARI.find((x) => x.slug === grup)!;
+  const gruplar = s.gruplar.map(grupBilgisi);
+  const adet = gruplar.reduce((t, g) => t + g.adet, 0);
+  const tekrarli = gruplar.reduce((t, g) => t + Array.from({ length: g.adet }, (_, i) => digerSinavlar(g.id, i + 1).length > 0).filter(Boolean).length, 0);
+  props = {
+    yol: `/arsiv/${s.slug}/`,
+    kirinti: kisaAd(s),
+    title: `${s.baslik} | onparmak.657.com.tr`,
+    h1: s.h1,
+    description: `${s.baslik.replace(/ \(PGM\)/, '')}: resmî ${adet} metnin tamamı. Tarayıcıda 3 dakikalık sınav süresiyle yazın, okuyun ya da A4 yazdırın. Ücretsiz, üyeliksiz.`,
+    giris: `${adet} resmî metin. ${tekrarli === adet ? 'Hepsi' : tekrarli ? `${tekrarli} tanesi` : 'Hiçbiri'} başka sınavlarda ${tekrarli ? 'da çıktı' : 'çıkmadı'}. Bir metne tıklayınca 3 dakikalık çalışma açılır; üyelik gerekmez.`,
+    bolumler: gruplar.map((g) => ({ baslik: g.baslik, kaynak: g.kaynak, satirlar: Array.from({ length: g.adet }, (_, i) => satir(g.id, i + 1)) })),
+    baglar: [tekrarSayfasi, ...(s.yazi ? [{ ad: 'Metinlerin tam hâli ve PDF’i', yol: s.yazi }] : []), { ad: 'Değerlendirme kriterleri', yol: '/kriterler/' }, ...obur],
+  };
+}
+---
+<OnParmakArsivGrup {...props} />

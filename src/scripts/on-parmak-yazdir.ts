@@ -1,4 +1,4 @@
-export {};
+import { tekrarYazisi } from '../lib/onparmak-tekrar';
 
 interface MetinOge {
   ad: string;
@@ -148,6 +148,7 @@ if (root) {
     let baslik = '';
     let altBaslik = '';
     let ham = '';
+    let tekrar = '';
 
     if (aktifMod === 'ozel') {
       baslik = elOzelBaslik.value.trim() || 'Özel Çalışma Metni';
@@ -159,6 +160,7 @@ if (root) {
         aktifSecimAnahtar = `${secili.grupId}::${secili.idx}`;
         baslik = `${secili.grupAd} — ${secili.idx + 1}. Metin`;
         altBaslik = secili.grupAd;
+        tekrar = tekrarYazisi(secili.grupId, secili.idx + 1);
         ham = veri.metinler[secili.metinIdx] ?? '';
       }
     }
@@ -167,6 +169,11 @@ if (root) {
     const kelimeler = islenen ? islenen.split(/\s+/).filter(Boolean).length : 0;
     const karakterler = islenen.length;
 
+    const elTekrar = document.querySelector<HTMLElement>('[data-my-tekrar]');
+    if (elTekrar) {
+      elTekrar.textContent = tekrar && `Bu metin ${tekrar}.`;
+      elTekrar.hidden = !tekrar;
+    }
     elKagitBaslik.textContent = baslik || 'Çalışma Metni';
     elKagitSayac.textContent = islenen
       ? `${kelimeler.toLocaleString('tr-TR')} kelime · ${karakterler.toLocaleString('tr-TR')} karakter · ${tercih.punto} pt`

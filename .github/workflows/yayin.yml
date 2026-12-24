@@ -157,5 +157,17 @@ jobs:
               });
               console.log('IndexNow HTTP:', res.status, 'URLs:', urlList.length);
             }
-            run().catch(e=>{console.error(e); process.exit(1);});
+            // Alt alan adının anahtarı kendi kökünden okunur.
+            async function onparmak(){
+              const h='onparmak.657.com.tr';
+              const x = await fetch('https://'+h+'/sitemap.xml').then(r=>r.text());
+              const urlList = [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+              const res = await fetch('https://api.indexnow.org/indexnow', {
+                method:'POST',
+                headers:{'Content-Type':'application/json; charset=utf-8'},
+                body:JSON.stringify({host:h, key, keyLocation:'https://'+h+'/'+key+'.txt', urlList})
+              });
+              console.log('IndexNow onparmak HTTP:', res.status, 'URLs:', urlList.length);
+            }
+            run().then(onparmak).catch(e=>{console.error(e); process.exit(1);});
           "

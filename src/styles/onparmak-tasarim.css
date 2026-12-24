@@ -384,6 +384,14 @@ html[data-sub-tema="onparmak"] .portal-sayfa-basligi p {
   align-items: center;
   gap: 16px;
 }
+@media (max-width: 640px) {
+  /* Sınav sayfasının başlığına dokunmaz: yalnız arama kutusu ve klavye seçimi olan başlıklar. */
+  .op-hero:has(> .ar-ara-kap, > .op-kb-row) { flex-wrap: wrap; }
+  .op-hero:has(> .ar-ara-kap, > .op-kb-row) > :first-child { flex: 1 1 100%; }
+  .op-hero > .ar-ara-kap { flex: 1 1 100%; max-width: none; }
+}
+/* Metnin çıktığı öteki sınavlar: küçük, sessiz satır */
+.op-tekrar { display: block; margin: 6px 0 0; color: var(--op-muted); font-size: 12.5px; line-height: 1.45; }
 .op-hero__tiles {
   display: flex;
   gap: 8px;

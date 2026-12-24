@@ -68,7 +68,7 @@ const hedefEgzersizler = Object.entries(HEDEF_EGZERSIZLER).map(([id, egzersiz]) 
 
     <section class="panel" data-solid aria-labelledby="op-hedef-egzersiz">
       <div class="op-ph"><h2 id="op-hedef-egzersiz">Belirli bir beceriyi çalış</h2></div>
-      <div class="op-ogrenme-liste">
+      <div class="op-ogrenme-liste ex-liste">
         {hedefEgzersizler.map((e) => (
           <a class="op-ogrenme-item" data-ex-link data-ex-base={e.href} href={e.href}>
             <span class="op-ogrenme-item__metin"><strong>{e.ad}</strong><small>{e.aciklama}</small></span>
@@ -83,7 +83,7 @@ const hedefEgzersizler = Object.entries(HEDEF_EGZERSIZLER).map(([id, egzersiz]) 
         <span>Çalışma yöntemleri</span>
         <small>{egzersizler.length} egzersiz</small>
       </div>
-      <div class="op-ogrenme-liste">
+      <div class="op-ogrenme-liste ex-liste">
         {egzersizler.map((e) => (
           <a class="op-ogrenme-item" data-ex-link data-ex-base={e.href} href={e.href}>
             <span class="op-ogrenme-ico op-ogrenme-ico--ex">↗</span>
@@ -102,6 +102,7 @@ const hedefEgzersizler = Object.entries(HEDEF_EGZERSIZLER).map(([id, egzersiz]) 
 </SubdomainLayout>
 
 <style>
+@media(min-width:900px){.ex-liste{display:grid;grid-template-columns:1fr 1fr;}.ex-liste>:global(:nth-child(odd)){border-right:1px solid var(--op-line);}}
 #op-hedef-egzersiz { margin: 0; font: inherit; }
 :global(.op-egz-rozet){display:inline-flex;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;background:var(--op-tint);color:var(--op-accent);border:1px solid var(--op-line);}
 </style>

@@ -1,4 +1,4 @@
-export {};
+import { digerSinavlar, tekrarYazisi } from '../lib/onparmak-tekrar';
 
 interface MetinOge {
   ad: string;
@@ -103,7 +103,7 @@ if (root) {
         ${satirlar
           .map(
             (m) =>
-              `<a class="ar-metin-link" href="${base}?grup=${encodeURIComponent(g.id)}&metin=${m.i + 1}"><span>${esc(m.ad)}</span><small>${m.k} kel.</small></a>`
+              `<a class="ar-metin-link" href="${base}?grup=${encodeURIComponent(g.id)}&metin=${m.i + 1}"><span>${esc(m.ad)}</span><small title="${tekrarYazisi(g.id, m.i + 1)}">${digerSinavlar(g.id, m.i + 1).length ? `${digerSinavlar(g.id, m.i + 1).length + 1} sınavda · ` : ''}${m.k} kel.</small></a>`
           )
           .join('')}
       </div>
@@ -184,7 +184,7 @@ if (root) {
               <a class="ar-sonuc-item" href="${base}?grup=${encodeURIComponent(s.grupId)}&metin=${s.idx + 1}">
                 <div class="ar-sonuc-ust">
                   <strong>${esc(s.ad)}</strong>
-                  <small>${esc(s.grupAd)} · ${s.k} kelime →</small>
+                  <small>${esc(s.grupAd)} · ${s.k} kelime${tekrarYazisi(s.grupId, s.idx + 1) && ` · ${tekrarYazisi(s.grupId, s.idx + 1)}`} →</small>
                 </div>
                 <div class="ar-sonuc-ozet">${s.kesit}</div>
               </a>`

@@ -151,6 +151,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     </section>
 
     <div class="my-onizleme-kap">
+      <p class="op-tekrar my-tekrar" data-my-tekrar hidden></p>
       <article class="my-kagit" data-my-kagit aria-label="A4 baskı önizlemesi">
         <header class="my-kagit__ust">
           <div class="my-kagit__meta" data-my-kagit-meta>
@@ -217,6 +218,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   border-radius: 8px;
   box-shadow: none;
 }
+.my-tekrar { margin: 0 0 8px; }
+@media print { .my-tekrar { display: none; } }
 .my-kagit__ust {
   display: flex;
   align-items: flex-start;
