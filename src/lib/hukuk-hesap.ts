@@ -19,27 +19,30 @@ export function vekalet(tutar:number,mahkeme:string,t:VekaletTarifesi,parasal=tr
  if(['icra-is','icra-durusmali'].includes(mahkeme))return kurus(Math.min(tutar,m.maktu,nisbiVekalet(tutar,t).tutar));
  return kurus(Math.min(tutar,Math.max(m.maktu,nisbiVekalet(tutar,t).tutar)));
 }
-export type KararTuru='tam-kabul'|'kismen-kabul'|'red'|'husumet'|'acilmamis'|'feragat'|'sulh'|'davayi-kabul'|'nafaka-tam'|'nafaka-kismen'|'maddi-tazminat'|'manevi-tazminat';
+export type KararTuru='tam-kabul'|'kismen-kabul'|'red'|'husumet'|'acilmamis'|'feragat'|'sulh'|'davayi-kabul'|'nafaka-tam'|'nafaka-kismen'|'kira-tahliye'|'kira-tespit'|'maddi-tazminat'|'manevi-tazminat';
 export interface KararGirdi {
  tur:KararTuru;tarih:string;mahkeme:string;parasal:boolean;dava:number;kabul:number;
  davaciVekil:boolean;davaliVekil:boolean;onIncelemeOnce:boolean;ilkCelse:boolean;
  pesin:number;tamamlama:number;islah:number;basvuru:number;kesifHarci?:number;kesif:number;bilirkisi:number;posta:number;davaliGider:number;arabuluculuk:number;
  harcMuaf:boolean;giderDavacida:boolean;sulhDavaliPay:number;
  davaciCok?:boolean;davaliCok?:boolean;
- /** Nafaka artırım davasında hâlen ödenen aylık tutar; harç ve ücret yalnız artan farktan hesaplanır. */
+ /** Nafaka artırım ve kira tespit davasında hâlen ödenen aylık tutar; harç ve ücret yalnız artan farktan hesaplanır. */
  mevcutNafaka?:number;
 }
+/** Aylık tutarın on iki katı üzerinden hesaplanan davalar (Harçlar K. 17, AAÜT 9/1). */
+export const yillikMi=(tur:KararTuru)=>/^(nafaka|kira)-/.test(tur);
 export function kararHesap(g:KararGirdi,h:HarcTarifesi,v:VekaletTarifesi){
  pozitif(g.dava,g.kabul,g.pesin,g.tamamlama,g.islah,g.basvuru,g.kesifHarci??0,g.kesif,g.bilirkisi,g.posta,g.davaliGider,g.arabuluculuk,g.sulhDavaliPay);
  if(g.sulhDavaliPay>100)throw new Error('Davalı payı %100’ü geçemez.');
  const nafaka=g.tur.startsWith('nafaka');
- const parasal=nafaka||g.parasal;
- const mevcut=nafaka?g.mevcutNafaka??0:0;pozitif(mevcut);
- if(mevcut>0&&(g.dava<=mevcut||(g.tur==='nafaka-kismen'&&g.kabul<mevcut)))throw new Error('Artırım davasında talep ve kabul edilen aylık nafaka, hâlen ödenen nafakadan yüksek olmalı.');
- const dava=kurus((g.dava-mevcut)*(nafaka?12:1));
+ const yillik=yillikMi(g.tur),kira=yillik&&!nafaka,parasal=yillik||g.parasal;
+ const mevcut=yillik&&g.tur!=='kira-tahliye'?g.mevcutNafaka??0:0;pozitif(mevcut);
+ if(g.tur==='kira-tespit'&&mevcut===0)throw new Error('Kira tespitinde hâlen ödenen aylık kirayı girin.');
+ if(mevcut>0&&(g.dava<=mevcut||(['nafaka-kismen','kira-tespit'].includes(g.tur)&&g.kabul<mevcut)))throw new Error(`Talep ve kabul edilen aylık ${kira?'kira':'nafaka'}, hâlen ödenen tutardan düşük olamaz.`);
+ const dava=kurus((g.dava-mevcut)*(yillik?12:1));
  const ret=['red','husumet','acilmamis','feragat'].includes(g.tur);
- const tam=['tam-kabul','nafaka-tam','davayi-kabul'].includes(g.tur);
- const kabul=ret?0:tam?dava:kurus((g.kabul-mevcut)*(nafaka?12:1));
+ const tam=['tam-kabul','nafaka-tam','kira-tahliye','davayi-kabul'].includes(g.tur);
+ const kabul=ret?0:tam?dava:kurus((g.kabul-mevcut)*(yillik?12:1));
  if(kabul>dava)throw new Error('Kabul edilen tutar dava değerini geçemez.');
  const red=kurus(dava-kabul),maktu=vekalet(0,g.mahkeme,v,false);
  let davaci=0,davali=0;
@@ -73,14 +76,14 @@ export function kararHesap(g:KararGirdi,h:HarcTarifesi,v:VekaletTarifesi){
  harc=g.harcMuaf?0:kurus(harc);
  // Sonucun hangi matrah ve maddeden çıktığını kullanıcı kendisi denetleyebilsin.
  const dayanak:string[]=[];
- if(nafaka){
-  dayanak.push(mevcut>0?`Yıllık fark: (${tl(tam?g.dava:g.kabul)} − ${tl(mevcut)}) × 12 = ${tl(kabul)}.`:`Bir yıllık nafaka: ${tl(tam?g.dava:g.kabul)} × 12 = ${tl(kabul)}.`);
+ if(yillik){
+  dayanak.push(mevcut>0?`Yıllık fark: (${tl(tam?g.dava:g.kabul)} − ${tl(mevcut)}) × 12 = ${tl(kabul)}.`:`Bir yıllık ${kira?'kira bedeli':'nafaka'}: ${tl(tam?g.dava:g.kabul)} × 12 = ${tl(kabul)}.`);
   const oranli=kurus(kabul*oran/1000);
   dayanak.push(g.harcMuaf?'Harç: seçiminize göre karar harcı alınmaz.':`Harç: ${tl(kabul)} × binde ${oran.toLocaleString('tr-TR')} = ${tl(oranli)}${oranli<h.maktu?`; en az maktu harç alınır: ${tl(h.maktu)}`:''}.`);
   if(g.davaciVekil&&kabul>0){
    const n=nisbiVekalet(kabul,v).tutar;
    dayanak.push(`Vekâlet ücreti: üçüncü kısma göre ${tl(n)}${n<maktu?`; mahkemenin maktu ücreti ${tl(maktu)} (AAÜT 9/1)`:''}${davaci<Math.max(n,maktu)?`; ücret kabul edilen tutarı geçemez: ${tl(davaci)} (AAÜT 13/2)`:''}.`);
-   if(davaci<maktu)dayanak.push(`AAÜT 9/1 nafakada ücretin maktudan az olamayacağını söyler; mahkeme 13/2 sınırını uygulamazsa ücret ${tl(maktu)} olur.`);
+   if(davaci<maktu)dayanak.push(`AAÜT 9/1 ${kira?'kira davasında':'nafakada'} ücretin maktudan az olamayacağını söyler; mahkeme 13/2 sınırını uygulamazsa ücret ${tl(maktu)} olur.`);
   }
  }
  const odenen=kurus(g.pesin+g.tamamlama+g.islah),bakiye=kurus(Math.max(0,harc-odenen)),iade=kurus(Math.max(0,odenen-harc));

@@ -49,6 +49,14 @@ test('feragatte maktu ret harcı, açılmamış sayılmada yarıdan sonra tavan'
  const maktu=v.mahkemeler.find(m=>m.id==='asliye')!.maktu,tam=nisbiVekalet(900000,v).tutar;
  expect(kararHesap({...b,tur:'acilmamis'},h,v).davali).toBe(Math.min(maktu,tam/2));
 });
+test('kira tahliye yıllık bedelden, kira tespit yıllık farktan hesaplanır',()=>{
+ const b={...g,mahkeme:'sulh',pesin:0} as const,maktu=v.mahkemeler.find(m=>m.id==='sulh')!.maktu;
+ const t=kararHesap({...b,tur:'kira-tahliye',dava:30000},h,v);
+ expect([t.kabul,t.harc]).toEqual([360000,24591.6]);expect(t.davaci).toBe(Math.max(maktu,nisbiVekalet(360000,v).tutar));
+ const k=kararHesap({...b,tur:'kira-tespit',dava:30000,kabul:25000,mevcutNafaka:15000},h,v);
+ expect([k.kabul,k.red,k.harc]).toEqual([120000,60000,8197.2]);expect(k.davali).toBe(Math.min(60000,maktu));
+ expect(()=>kararHesap({...b,tur:'kira-tespit',dava:30000,kabul:25000},h,v)).toThrow('hâlen ödenen');
+});
 test('nafaka artırımında harç ve ücret yalnız artan farktan hesaplanır',()=>{
  const n=kararHesap({...g,tur:'nafaka-tam',mahkeme:'aile',dava:15000,mevcutNafaka:5000},h,v);
  expect(n.kabul).toBe(120000);expect(n.harc).toBe(1365.6);

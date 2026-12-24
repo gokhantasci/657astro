@@ -1,5 +1,5 @@
 import {aracSonucu,otomatikHesapla} from './arac-kullanim';
-import {kararHesap,type KararGirdi,type HarcTarifesi,type VekaletTarifesi} from '../lib/hukuk-hesap';
+import {kararHesap,yillikMi,type KararGirdi,type HarcTarifesi,type VekaletTarifesi} from '../lib/hukuk-hesap';
 import {tl,sayiOku,gun} from '../lib/bicim';
 const form=document.querySelector<HTMLFormElement>('#hukuk-form');
 if(form){
@@ -7,14 +7,14 @@ if(form){
  const out=(id:string)=>document.querySelector<HTMLElement>(`[data-h-${id}]`)!;
  const alan=(id:string)=>form.elements.namedItem(id) as HTMLInputElement|HTMLSelectElement;
  const val=(id:string)=>alan(id).value;
- let sonNafaka=false;
+ let sonOzel='';
  function turAlanlari(){
   if(!alan('tur'))return d.g.tur;
-  const tur=val('tur') as KararGirdi['tur'],nafaka=tur.startsWith('nafaka');
-  if(nafaka&&!sonNafaka){alan('mahkeme').value='aile';alan('parasal').value='1';}
-  if(!nafaka&&sonNafaka)alan('mahkeme').value='asliye';sonNafaka=nafaka;
-  for(const [id,show]of Object.entries({kabul:['kismen-kabul','nafaka-kismen','maddi-tazminat','manevi-tazminat'].includes(tur),mevcutNafaka:nafaka,onIncelemeOnce:['acilmamis','feragat','sulh','davayi-kabul'].includes(tur),ilkCelse:['feragat','sulh','davayi-kabul'].includes(tur),sulhDavaliPay:tur==='sulh',parasal:!nafaka}))alan(id).closest<HTMLElement>('.maas-alan')!.hidden=!show;
-  form!.querySelector('label[for="dava"]')!.textContent=nafaka?'Talep edilen aylık nafaka (TL)':'Dava değeri (TL)';form!.querySelector('label[for="kabul"]')!.textContent=nafaka?'Kabul edilen aylık nafaka (TL)':'Kabul edilen tutar (TL)';
+  const tur=val('tur') as KararGirdi['tur'],nafaka=tur.startsWith('nafaka'),yillik=yillikMi(tur),ad=nafaka?'nafaka':'kira';
+  const ozel=nafaka?'aile':yillik?'sulh':'';
+  if(ozel!==sonOzel){alan('mahkeme').value=ozel||'asliye';if(ozel)alan('parasal').value='1';sonOzel=ozel;}
+  for(const [id,show]of Object.entries({kabul:['kismen-kabul','nafaka-kismen','kira-tespit','maddi-tazminat','manevi-tazminat'].includes(tur),mevcutNafaka:nafaka||tur==='kira-tespit',onIncelemeOnce:['acilmamis','feragat','sulh','davayi-kabul'].includes(tur),ilkCelse:['feragat','sulh','davayi-kabul'].includes(tur),sulhDavaliPay:tur==='sulh',parasal:!nafaka}))alan(id).closest<HTMLElement>('.maas-alan')!.hidden=!show;
+  form!.querySelector('label[for="dava"]')!.textContent=tur==='kira-tahliye'?'Aylık kira bedeli (TL)':yillik?`Talep edilen aylık ${ad} (TL)`:'Dava değeri (TL)';form!.querySelector('label[for="kabul"]')!.textContent=yillik?`Kabul edilen aylık ${ad} (TL)`:'Kabul edilen tutar (TL)';form!.querySelector('label[for="mevcutNafaka"]')!.textContent=nafaka?'Artırım davasıysa hâlen ödenen aylık nafaka (TL)':'Hâlen ödenen aylık kira (TL)';
   return tur;
  }
  function hesapla(){try{

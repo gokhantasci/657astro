@@ -10,6 +10,8 @@ export const kararAraclari:{tur:KararTuru;ad:string;path:string;aciklama:string}
  {tur:'davayi-kabul',ad:'Davayı kabul: harç ve vekâlet hesabı',path:'/davayi-kabul-hesaplama/',aciklama:'Davalının kabulünde Harçlar Kanunu 22 ve AAÜT 6 hesabı.'},
  {tur:'nafaka-tam',ad:'Nafaka davasında tam kabul hesabı',path:'/nafaka-tam-kabul-hesaplama/',aciklama:'Hükmedilen aylık nafakanın yıllık karşılığından harç ve ücret.'},
  {tur:'nafaka-kismen',ad:'Nafaka davasında kısmen kabul hesabı',path:'/nafaka-kismen-kabul-hesaplama/',aciklama:'Kabul edilen nafaka için ücret; reddedilen kısımda ücret yok.'},
+ {tur:'kira-tahliye',ad:'Kira tahliye davasında harç ve vekâlet',path:'/kira-tahliye-davasi-hesaplama/',aciklama:'Bir yıllık kira bedelinden karar harcı, vekâlet ücreti ve gider.'},
+ {tur:'kira-tespit',ad:'Kira tespit davasında harç ve vekâlet',path:'/kira-tespit-davasi-hesaplama/',aciklama:'Tespit edilen kira ile ödenen kira arasındaki yıllık farktan hesap.'},
  {tur:'maddi-tazminat',ad:'Maddi tazminat vekâlet hesabı',path:'/maddi-tazminat-vekalet-hesaplama/',aciklama:'Kısmi ret üst sınırı ve tam ret maktu ücret kuralı.'},
  {tur:'manevi-tazminat',ad:'Manevi tazminat vekâlet hesabı',path:'/manevi-tazminat-vekalet-hesaplama/',aciklama:'08-01-2026 değişikliğiyle manevi tazminat kabul/ret hesabı.'}
 ];
