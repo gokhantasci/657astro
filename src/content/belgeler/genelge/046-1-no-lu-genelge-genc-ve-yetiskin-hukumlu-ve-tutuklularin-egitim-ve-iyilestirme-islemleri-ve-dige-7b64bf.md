@@ -8,33 +8,35 @@ sayfa: 18
 
 <section class="kaynak-sayfa" id="belge-sayfa-1" data-kaynak-sayfa="1">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-T.C. ADALET BAKANLII Ceza ve Tevkifevleri Genel Müdürlüü Say : B.03.0.CTE.0.00.09.00 / … … / … /2007 Konu : Genç ve Yetikin Hükümlü ve
+T.C. ADALET BAKANLIĞI Ceza ve Tevkifevleri Genel Müdürlüğü Sayı : B.03.0.CTE.0.00.09.00 / … … / … /2007
 
-Tutuklularn Eitim ve yiletirilme lemleri ve Dier Hükümler.
+Konu : Genç ve Yetişkin Hükümlü ve
+
+Tutukluların Eğitim ve İyileştirilme İşlemleri ve Diğer Hükümler.
 
 **GENELGE No : 46/1**
 
-13/12/2004 tarihli ve 5275 sayl Ceza ve Güvenlik Tedbirlerinin nfaz Hakknda Kanun gereince, ceza infaz kurumlarnda genç ve yetikin hükümlü ve tutuklulara uygulanacak eitim ve iyiletirme çalmalarna ilikin usul ve esaslar göstermek, mevzuatn uygulanmasn kolaylatrmak ve uygulamada ortaya çkan sorunlar gidermek amacyla bu Genelge hazrlanmtr.
+13/12/2004 tarihli ve 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun gereğince, ceza infaz kurumlarında genç ve yetişkin hükümlü ve tutuklulara uygulanacak eğitim ve iyileştirme çalışmalarına ilişkin usul ve esasları göstermek, mevzuatın uygulanmasını kolaylaştırmak ve uygulamada ortaya çıkan sorunları gidermek amacıyla bu Genelge hazırlanmıştır.
 
-**BRNC BÖLÜM Ceza nfaz Kurumlarndaki Genç ve Yetikin Hükümlü ve Tutuklularn**
+**BİRİNCİ BÖLÜM Ceza İnfaz Kurumlarındaki Genç ve Yetişkin Hükümlü ve Tutukluların**
 
-Eitim ve yiletirme Faaliyetlerine likin Mevzuat LGL MEVZUAT
+Eğitim ve İyileştirme Faaliyetlerine İlişkin Mevzuat İLGİLİ MEVZUAT
 
-(1) Anayasa’nn 42’nci maddesine göre “Kimse, eitim ve öretim hakkndan yoksun braklamaz. Örenim hakknn kapsam kanunla tespit edilir ve düzenlenir.” Bu Anayasal hak hiç üphe yok ki kurum yaantsnn gerektirdii doal snrlamalar dnda tutuklu ve hükümlüler için de geçerlidir.
+(1) Anayasa’nın 42’nci maddesine göre “Kimse, eğitim ve öğretim hakkından yoksun bırakılamaz. Öğrenim hakkının kapsamı kanunla tespit edilir ve düzenlenir.” Bu Anayasal hak hiç şüphe yok ki kurum yaşantısının gerektirdiği doğal sınırlamalar dışında tutuklu ve hükümlüler için de geçerlidir.
 
-(2) 13.12.2004 tarih ve 5275 sayl Ceza ve Güvenlik Tedbirlerinin nfaz Hakknda Kanunun 3,6,7,26,60,61,62,65,73,75,76,77,87,88 ve 89. maddelerinde hükümlü ve tutuklularn eitim ve iyiletirme faaliyetleri düzenlenmitir.
+(2) 13.12.2004 tarih ve 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanunun 3,6,7,26,60,61,62,65,73,75,76,77,87,88 ve 89. maddelerinde hükümlü ve tutukluların eğitim ve iyileştirme faaliyetleri düzenlenmiştir.
 
-(3) Gözlem ve Snflandrma Merkezleri Yönetmeliinde hükümlülere uygulanacak eitim ve iyiletirme programlar hakknda düzenlemeler yaplmtr.
+(3) Gözlem ve Sınıflandırma Merkezleri Yönetmeliğinde hükümlülere uygulanacak eğitim ve iyileştirme programları hakkında düzenlemeler yapılmıştır.
 
-## KNC BÖLÜM
+## İKİNCİ BÖLÜM
 
-Eitim lkeleri ETM LKELER
+Eğitim İlkeleri EĞİTİM İLKELERİ
 
-(1) Hükümlü ve tutuklularn maddî ve manevî kalknmalar için eitim ve öretim faaliyetlerinin gereklilii ve yarar bütün dünyaca kabul edilmitir. Bu faaliyetler, en etkili iyiletirme arac olduu kadar, kurum rejiminin gerektirdii disiplin ve düzene en iyi uyan yaay sistemidir.
+(1) Hükümlü ve tutukluların maddî ve manevî kalkınmaları için eğitim ve öğretim faaliyetlerinin gerekliliği ve yararı bütün dünyaca kabul edilmiştir. Bu faaliyetler, en etkili iyileştirme aracı olduğu kadar, kurum rejiminin gerektirdiği disiplin ve düzene en iyi uyan yaşayış sistemidir.
 
-(2) Eitime yönelik çalmalardan beklenen; hükümlü ve tutuklularn doru davran, tutum ve alkanlklar benimseyerek, yeniden suç ilemelerini önleyecek ahlâkî deerler kazanmalarn salamak, kurum hayatn normal hayata yaknlatrarak, bu kiilerin salverilmelerinden sonra topluma uyumlarn kolaylatrmak ve d olaylara, tahriklere kar sabrl, dayankl ve soukkanl hâle getirmektir.
+(2) Eğitime yönelik çalışmalardan beklenen; hükümlü ve tutukluların doğru davranış, tutum ve alışkanlıkları benimseyerek, yeniden suç işlemelerini önleyecek ahlâkî değerler kazanmalarını sağlamak, kurum hayatını normal hayata yakınlaştırarak, bu kişilerin salıverilmelerinden sonra topluma uyumlarını kolaylaştırmak ve dış olaylara, tahriklere karşı sabırlı, dayanıklı ve soğukkanlı hâle getirmektir.
 
 1 / 18
 
@@ -44,49 +46,49 @@ Eitim lkeleri ETM LKELER
 
 <section class="kaynak-sayfa" id="belge-sayfa-2" data-kaynak-sayfa="2">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-(3) Avrupa Konseyi Bakanlar Komitesinin R (89) 12 sayl “Ceza nfaz Kurumlarndaki Eitim” konulu tavsiye karar ile ceza infaz kurumlarndaki eitim hakknda üye devletlerce benimsenmesi önerilen aadaki temel ilkelere uyulur;
+(3) Avrupa Konseyi Bakanlar Komitesinin R (89) 12 sayılı “Ceza İnfaz Kurumlarındaki Eğitim” konulu tavsiye kararı ile ceza infaz kurumlarındaki eğitim hakkında üye devletlerce benimsenmesi önerilen aşağıdaki temel ilkelere uyulur;
 
-a) Bütün hükümlü ve tutuklularn, meslekî eitim, yaratc ve kültürel faaliyetler, bedensel eitim, spor, sosyal eitim ve kütüphane tesislerini ihtiva edecek ekilde tasarlanm bir eitime sahip olmas salanacaktr.
+a) Bütün hükümlü ve tutukluların, meslekî eğitim, yaratıcı ve kültürel faaliyetler, bedensel eğitim, spor, sosyal eğitim ve kütüphane tesislerini ihtiva edecek şekilde tasarlanmış bir eğitime sahip olması sağlanacaktır.
 
-b) Hükümlü ve tutuklulara verilecek eitimin, d dünyada ayn ya gruplarna salanan eitimle ayn olmas salanacak ve örenme frsatlarnn alan olabildiince geni tutulacaktr.
+b) Hükümlü ve tutuklulara verilecek eğitimin, dış dünyada aynı yaş gruplarına sağlanan eğitimle aynı olması sağlanacak ve öğrenme fırsatlarının alanı olabildiğince geniş tutulacaktır.
 
-c) Ceza infaz kurumlarnda eitim; kiinin sosyal, ekonomik ve kültürel artlarn aklda tutarak onu bir bütün hâlinde gelitirmeyi hedefleyecektir.
+c) Ceza infaz kurumlarında eğitim; kişinin sosyal, ekonomik ve kültürel şartlarını akılda tutarak onu bir bütün hâlinde geliştirmeyi hedefleyecektir.
 
-ç) Ceza infaz kurumlar sisteminin yönetimine katlanlarn ve ceza infaz kurumlarn yönetenlerin hepsi eitimi mümkün olabildiince daha fazla destekleyecek ve kolaylatracaktr.
+ç) Ceza infaz kurumları sisteminin yönetimine katılanların ve ceza infaz kurumlarını yönetenlerin hepsi eğitimi mümkün olabildiğince daha fazla destekleyecek ve kolaylaştıracaktır.
 
-d) Hükümlü ve tutuklularn, eitimin bütün yönlerine aktif olarak katlmasn tevik etmek için her türlü çaba gösterilecektir.
+d) Hükümlü ve tutukluların, eğitimin bütün yönlerine aktif olarak katılmasını teşvik etmek için her türlü çaba gösterilecektir.
 
-e) Ceza infaz kurumlar eitimcilerinin, uygun yetikin eitim metotlarn benimsemelerinin salanmas için gelitirme programlar temin edilecektir.
+e) Ceza infaz kurumları eğitimcilerinin, uygun yetişkin eğitim metotlarını benimsemelerinin sağlanması için geliştirme programları temin edilecektir.
 
-f) Özel zorluklar olan hükümlü ve tutuklulara ve özellikle okuma yazma problemi olanlara özel itina gösterilecektir.
+f) Özel zorlukları olan hükümlü ve tutuklulara ve özellikle okuma yazma problemi olanlara özel itina gösterilecektir.
 
-g) Meslekî eitim, bireyin daha geni olarak gelitirilmesine olduu kadar, i piyasasndaki ihtiyaçlar da dikkate alnarak düzenlenecektir.
+g) Meslekî eğitim, bireyin daha geniş olarak geliştirilmesine olduğu kadar, iş piyasasındaki ihtiyaçlar da dikkate alınarak düzenlenecektir.
 
-h) Hükümlü ve tutuklular haftada en az bir kez, iyi düzenlenmi bir kütüphaneye gidebilmelidir.
+h) Hükümlü ve tutuklular haftada en az bir kez, iyi düzenlenmiş bir kütüphaneye gidebilmelidir.
 
-) Hükümlü ve tutuklularn beden eitimi çalmalar yapmalar ve spor faaliyetlerine katlmalar tevik edilmelidir.
+ı) Hükümlü ve tutukluların beden eğitimi çalışmaları yapmaları ve spor faaliyetlerine katılmaları teşvik edilmelidir.
 
-i) Yaratc ve kültürel faaliyetlere önemli bir rol verilecektir. Çünkü, bu faaliyetler hükümlü ve tutuklularn kendilerini ifade etmelerinde ve gelitirmelerinde özel bir potansiyele sahiptir.
+i) Yaratıcı ve kültürel faaliyetlere önemli bir rol verilecektir. Çünkü, bu faaliyetler hükümlü ve tutukluların kendilerini ifade etmelerinde ve geliştirmelerinde özel bir potansiyele sahiptir.
 
-j) Sosyal eitim, topluma geri dönmesini kolaylatrmak amacyla, hükümlü ve tutuklularn ceza infaz kurumlarndaki günlük yaamn idare etmesini salayacak uygulanabilir unsurlar içine almaldr.
+j) Sosyal eğitim, topluma geri dönmesini kolaylaştırmak amacıyla, hükümlü ve tutukluların ceza infaz kurumlarındaki günlük yaşamını idare etmesini sağlayacak uygulanabilir unsurları içine almalıdır.
 
-k) Mümkün olan her durumda hükümlülerin ceza infaz kurumlar dnda eitime katlmasna izin verilmelidir.
+k) Mümkün olan her durumda hükümlülerin ceza infaz kurumları dışında eğitime katılmasına izin verilmelidir.
 
-l) Eitimin ceza infaz kurumlar içerisinde verilmesi gereken hâllerde, kurum dndan da destek alnmaldr.
+l) Eğitimin ceza infaz kurumları içerisinde verilmesi gereken hâllerde, kurum dışından da destek alınmalıdır.
 
-m) Hükümlü ve tutuklularn salverilme sonrasnda da eitimlerine devam etmelerini salayacak tedbirler alnmaldr.
+m) Hükümlü ve tutukluların salıverilme sonrasında da eğitimlerine devam etmelerini sağlayacak tedbirler alınmalıdır.
 
-n) Hükümlü ve tutuklularn uygun eitim almalarn salayacak malî kaynak, alet, donanm ve öretim personeli hazr bulundurulmaldr.
+n) Hükümlü ve tutukluların uygun eğitim almalarını sağlayacak malî kaynak, alet, donanım ve öğretim personeli hazır bulundurulmalıdır.
 
 ## ÜÇÜNCÜ BÖLÜM
 
-**Eitim-Öretim Çalmalar, Sosyal-Kültürel ve Sportif Faaliyetler**
+**Eğitim-Öğretim Çalışmaları, Sosyal-Kültürel ve Sportif Faaliyetler**
 
 A- Genel Esaslar
 
-(1) Standartlar sistemi; ceza infaz kurumlarndaki eitim ve iyiletirme çalmalarnn her kurum için nitelik ve saysal olarak belirlenen esaslar çerçevesinde yaplmasn ve verimlilik esasna göre not verilerek takibini ifade eder. Eitim-öretim çalmalar ile sosyal-
+(1) Standartlar sistemi; ceza infaz kurumlarındaki eğitim ve iyileştirme çalışmalarının her kurum için nitelik ve sayısal olarak belirlenen esaslar çerçevesinde yapılmasını ve verimlilik esasına göre not verilerek takibini ifade eder. Eğitim-öğretim çalışmaları ile sosyal-
 
 2 / 18
 
@@ -96,23 +98,23 @@ A- Genel Esaslar
 
 <section class="kaynak-sayfa" id="belge-sayfa-3" data-kaynak-sayfa="3">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-kültürel ve sportif faaliyetler Standartlar Sistemi çerçevesinde Genel Müdürlük tarafndan hazrlanarak kurumlara gönderilen “eitim haritas” kapsamnda yürütülecektir. Bu hizmet, eitim ve öretim servisi personeli ile bu konuda eitime katlan personel tarafndan verilecektir.
+kültürel ve sportif faaliyetler Standartlar Sistemi çerçevesinde Genel Müdürlük tarafından hazırlanarak kurumlara gönderilen “eğitim haritası” kapsamında yürütülecektir. Bu hizmet, eğitim ve öğretim servisi personeli ile bu konuda eğitime katılan personel tarafından verilecektir.
 
-(2) Kurumlarda bulunan dershanelerde öretmen masas, örenci sralar ile yaz tahtas bulundurulacak, yaz tahtasnn üst ksmna Atatürk'ün portresi, onun üstüne ay yldz saa bakacak ekilde Türk Bayra, Atatürk'ün portresinin duruuna göre sana stiklâl Mar, soluna Atatürk'ün Gençlie Hitabesi aslacaktr.
+(2) Kurumlarda bulunan dershanelerde öğretmen masası, öğrenci sıraları ile yazı tahtası bulundurulacak, yazı tahtasının üst kısmına Atatürk'ün portresi, onun üstüne ay yıldız sağa bakacak şekilde Türk Bayrağı, Atatürk'ün portresinin duruşuna göre sağına İstiklâl Marşı, soluna Atatürk'ün Gençliğe Hitabesi asılacaktır.
 
-(3) Eitim-öretim çalmalar ile sosyal-kültürel ve sportif faaliyetlerin hükümlü, tutuklu ve personele duyurulmas: Eitim ve öretim servisi tarafndan “eitim haritas” dorultusunda hazrlanan her döneme ilikin plânlamalar, bir önceki dönemin son haftasna kadar bitirilecektir. Eitim kurulunda deerlendirilen plânn uygulamaya konulmas kararlatrldnda; eitim-öretim çalmalar ile sosyal-kültürel ve sportif faaliyetlere ilikin programn bir sureti eitim çizelgesi ekinde Genel Müdürlüe, birer sureti de bilgi sahibi olunmas, uygulama aamasnda aksaklklar olmamas ve desteklenmesi için bir önceki dönemin son haftasnda I. müdüre, II. müdürler ile güvenlik ve gözetim servisine gönderilecektir. Bir sureti de tüm infaz ve koruma memurlar ile infaz ve koruma bamemurlarna duyurulmas, personelin konuya duyarl olmas ve ileyie katkda bulunmas amacyla personel ilân panosuna aslacaktr. Tüm oda veya koulara onaylanan programn birer sureti datlarak hükümlü ve tutuklular plânlamalardan haberdar edilecektir.
+(3) Eğitim-öğretim çalışmaları ile sosyal-kültürel ve sportif faaliyetlerin hükümlü, tutuklu ve personele duyurulması: Eğitim ve öğretim servisi tarafından “eğitim haritası” doğrultusunda hazırlanan her döneme ilişkin plânlamalar, bir önceki dönemin son haftasına kadar bitirilecektir. Eğitim kurulunda değerlendirilen plânın uygulamaya konulması kararlaştırıldığında; eğitim-öğretim çalışmaları ile sosyal-kültürel ve sportif faaliyetlere ilişkin programın bir sureti eğitim çizelgesi ekinde Genel Müdürlüğe, birer sureti de bilgi sahibi olunması, uygulama aşamasında aksaklıklar olmaması ve desteklenmesi için bir önceki dönemin son haftasında I. müdüre, II. müdürler ile güvenlik ve gözetim servisine gönderilecektir. Bir sureti de tüm infaz ve koruma memurları ile infaz ve koruma başmemurlarına duyurulması, personelin konuya duyarlı olması ve işleyişe katkıda bulunması amacıyla personel ilân panosuna asılacaktır. Tüm oda veya koğuşlara onaylanan programın birer sureti dağıtılarak hükümlü ve tutuklular plânlamalardan haberdar edilecektir.
 
-(4) Eitim-öretim çalmalar ile sosyal-kültürel ve sportif faaliyetlere katlacak hükümlü tutuklularn seçimi: Çalmalara kimlerin katlabilecei, kime, nasl, ne zaman ve hangi yolla bavurulabilecei, çalmalar ve faaliyetlerde uyulmas gereken kurallar idare ve gözlem kurulunca belirlenecek talimatname ve onaylanan program sureti ile birlikte tüm kou ve odalara aslacaktr. Talimatnamede belirlenmi kurallar çerçevesinde hükümlü ve tutuklu bavurular, yazl olarak alnacaktr. Bavurular; II. müdür, öretmen, güvenlik ve gözetim servisinde görev yapan bir infaz ve koruma bamemuru ile eitim ve öretim servisinde görevli personelden oluturulan bir ekip tarafndan deerlendirilip, katlmclar belirlenecektir. Güvenlik ve gözetim servisi personeli, hasmllk gibi güvenlikle ilgili konularda yardmc olacak, gerekli olduunda ilgili servislerden görü alnacaktr. Belirlenen katlmc listeleri idare ve gözlem kurulunun onayna sunulacaktr.
+(4) Eğitim-öğretim çalışmaları ile sosyal-kültürel ve sportif faaliyetlere katılacak hükümlü tutukluların seçimi: Çalışmalara kimlerin katılabileceği, kime, nasıl, ne zaman ve hangi yolla başvurulabileceği, çalışmalar ve faaliyetlerde uyulması gereken kurallar idare ve gözlem kurulunca belirlenecek talimatname ve onaylanan program sureti ile birlikte tüm koğuş ve odalara asılacaktır. Talimatnamede belirlenmiş kurallar çerçevesinde hükümlü ve tutuklu başvuruları, yazılı olarak alınacaktır. Başvurular; II. müdür, öğretmen, güvenlik ve gözetim servisinde görev yapan bir infaz ve koruma başmemuru ile eğitim ve öğretim servisinde görevli personelden oluşturulan bir ekip tarafından değerlendirilip, katılımcılar belirlenecektir. Güvenlik ve gözetim servisi personeli, hasımlılık gibi güvenlikle ilgili konularda yardımcı olacak, gerekli olduğunda ilgili servislerden görüş alınacaktır. Belirlenen katılımcı listeleri idare ve gözlem kurulunun onayına sunulacaktır.
 
-(5) Hükümlü ve tutuklularn eitim-öretim çalmalar ile sosyal-kültürel ve sportif faaliyetlere çkarlmas: dare ve gözlem kurulu tarafndan onaylanan katlmc listeleri, çalma ve faaliyetlerin tarih ve yeri de belirtilerek, uygulanmak üzere kurum I. müdürü, II. müdürler ile güvenlik ve gözetim servisine gönderilecektir. Kurum I. müdürü onaylanan programn aksatlmadan yürütülmesinden, eitimden sorumlu II. müdür ortaya çkabilecek tüm aksaklklarn giderilmesinden ve hükümlü-tutuklularn çalma veya faaliyet yerinde, zamannda hazr edilmelerinden sorumlu olacaktr. Dier II. müdürler ile güvenlik ve gözetim servisi personeli, çalma ve faaliyetlerin aksatlmadan yürütülmesine yardmc olacaklardr.
+(5) Hükümlü ve tutukluların eğitim-öğretim çalışmaları ile sosyal-kültürel ve sportif faaliyetlere çıkarılması: İdare ve gözlem kurulu tarafından onaylanan katılımcı listeleri, çalışma ve faaliyetlerin tarih ve yeri de belirtilerek, uygulanmak üzere kurum I. müdürü, II. müdürler ile güvenlik ve gözetim servisine gönderilecektir. Kurum I. müdürü onaylanan programın aksatılmadan yürütülmesinden, eğitimden sorumlu II. müdür ortaya çıkabilecek tüm aksaklıkların giderilmesinden ve hükümlü-tutukluların çalışma veya faaliyet yerinde, zamanında hazır edilmelerinden sorumlu olacaktır. Diğer II. müdürler ile güvenlik ve gözetim servisi personeli, çalışma ve faaliyetlerin aksatılmadan yürütülmesine yardımcı olacaklardır.
 
-(6)Hükümlü ve tutuklularn bo zamanlarn eitim-öretim, sosyal-kültürel ve sportif faaliyetlerle deerlendirmeleri salanarak, toplumca kabul edilebilir düünce ve davranlar benimsemelerine, kendilerini topluma yararl insanlar olarak yetitirmelerine yardmc olunacaktr.
+(6)Hükümlü ve tutukluların boş zamanlarını eğitim-öğretim, sosyal-kültürel ve sportif faaliyetlerle değerlendirmeleri sağlanarak, toplumca kabul edilebilir düşünce ve davranışları benimsemelerine, kendilerini topluma yararlı insanlar olarak yetiştirmelerine yardımcı olunacaktır.
 
-(7) Hükümlülerin iyi hâllî olup olmadna, dier hususlarn yan sra uygulanan eitim çalmalar sonucunda elde edilen verilere göre karar verilecektir. Bu nedenle, gözlem ve snflandrma çalmalar kapsamnda, her alt ayda bir ortaya çkan sonuç hükümlülerin gözlem ve snflandrma formuna ilenecektir.
+(7) Hükümlülerin iyi hâllî olup olmadığına, diğer hususların yanı sıra uygulanan eğitim çalışmaları sonucunda elde edilen verilere göre karar verilecektir. Bu nedenle, gözlem ve sınıflandırma çalışmaları kapsamında, her altı ayda bir ortaya çıkan sonuç hükümlülerin gözlem ve sınıflandırma formuna işlenecektir.
 
-(8) Tutuklular için de, uygulanan eitim programlarndan sonra elde edilen veriler, her alt ayda bir deerlendirilerek gözlem ve snflandrma formuna kaydedilecek ve ileride hükümlü konumuna geçmeleri durumunda iyi hâlliliin tespitinde dikkate alnacaktr.
+(8) Tutuklular için de, uygulanan eğitim programlarından sonra elde edilen veriler, her altı ayda bir değerlendirilerek gözlem ve sınıflandırma formuna kaydedilecek ve ileride hükümlü konumuna geçmeleri durumunda iyi hâlliliğin tespitinde dikkate alınacaktır.
 
 3 / 18
 
@@ -122,31 +124,31 @@ kültürel ve sportif faaliyetler Standartlar Sistemi çerçevesinde Genel Müd�
 
 <section class="kaynak-sayfa" id="belge-sayfa-4" data-kaynak-sayfa="4">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-(9) Her türlü aratrma, anket, tez hazrlama ve benzerî çalmalar Bakanlk iznine tâbidir. Ceza infaz kurumlar araclyla yaplacak bavurularda; aratrmann amac, hedeflenen sonucu, çalmann yaplaca tarih aral, çalmann yaplaca ceza infaz kurumlar, kuruma gelecek kiilerin ad, soyad ve unvanlar belirtilerek ve kullanlacak materyalin örnei eklenerek Genel Müdürlüe gönderilecektir. Eitim ve iyiletirme çalmalaryla ilgili ziyaretler ve basn kurulularnn haber, röportaj, çekim vb. talepleri için Cumhuriyet basavclnn görüü ile birlikte, Bakanlktan izin istenecektir.
+(9) Her türlü araştırma, anket, tez hazırlama ve benzerî çalışmalar Bakanlık iznine tâbidir. Ceza infaz kurumları aracılığıyla yapılacak başvurularda; araştırmanın amacı, hedeflenen sonucu, çalışmanın yapılacağı tarih aralığı, çalışmanın yapılacağı ceza infaz kurumları, kuruma gelecek kişilerin adı, soyadı ve unvanları belirtilerek ve kullanılacak materyalin örneği eklenerek Genel Müdürlüğe gönderilecektir. Eğitim ve iyileştirme çalışmalarıyla ilgili ziyaretler ve basın kuruluşlarının haber, röportaj, çekim vb. talepleri için Cumhuriyet başsavcılığının görüşü ile birlikte, Bakanlıktan izin istenecektir.
 
-(10) Ceza infaz kurumu idaresi tarafndan hükümlü ve tutuklularn dördüncü, beinci ve altnc bölümlerde açklanan programlara katlmalar salanacaktr. Hükümlüler hakknda verilen iyi hâl kararlarnda, dier hususlarn yan sra bu programlara katlp, baarl olanlarn durumlar lehlerine deerlendirilecektir.
+(10) Ceza infaz kurumu idaresi tarafından hükümlü ve tutukluların dördüncü, beşinci ve altıncı bölümlerde açıklanan programlara katılmaları sağlanacaktır. Hükümlüler hakkında verilen iyi hâl kararlarında, diğer hususların yanı sıra bu programlara katılıp, başarılı olanların durumları lehlerine değerlendirilecektir.
 
-**B- Yüksek Güvenlikli Ceza nfaz Kurumlarndaki Eitim-Öretim Çalmalar, Sosyal-**
+**B- Yüksek Güvenlikli Ceza İnfaz Kurumlarındaki Eğitim-Öğretim Çalışmaları, Sosyal-**
 
-Kültürel ve Sportif Faaliyetlere likin Esaslar
+Kültürel ve Sportif Faaliyetlere İlişkin Esaslar
 
-(1) Üçüncü Bölümde düzenlenen “Genel Esaslar” çerçevesinde; yüksek güvenlikli kapal ceza infaz kurumlarnda ve kapal ceza infaz kurumlarnn yüksek güvenlikli bölümlerinde kalan hükümlü ve tutuklular, bireysel veya 10 kiiyi amayacak gruplar hâlinde eitim-öretim, sosyal-kültürel ve sportif çalmalardan yararlandrlacaktr.
+(1) Üçüncü Bölümde düzenlenen “Genel Esaslar” çerçevesinde; yüksek güvenlikli kapalı ceza infaz kurumlarında ve kapalı ceza infaz kurumlarının yüksek güvenlikli bölümlerinde kalan hükümlü ve tutuklular, bireysel veya 10 kişiyi aşmayacak gruplar hâlinde eğitim-öğretim, sosyal-kültürel ve sportif çalışmalardan yararlandırılacaktır.
 
-(2) Yüksek güvenlikli kapal ceza infaz kurumlarnda ve kapal ceza infaz kurumlarnn yüksek güvenlikli bölümlerinde kalan hükümlü ve tutuklulardan;
+(2) Yüksek güvenlikli kapalı ceza infaz kurumlarında ve kapalı ceza infaz kurumlarının yüksek güvenlikli bölümlerinde kalan hükümlü ve tutuklulardan;
 
-a)Arlatrlm müebbet hapis cezas alm hükümlüler, öncelikle bireyselletirilmi eitim-öretim, sosyal-kültürel ve sportif programlardan faydalandrlacaktr. Uygulanan programlar sonucunda gösterdii gayret ve iyi hâle göre, idare ve gözlem kurulu kararyla sadece kendileriyle ayn ünitede kalan hükümlülerle birlikte grup hâlinde eitim-öretim, sosyal-kültürel ve sportif faaliyetlerden yararlandrlacaklardr.
+a)Ağırlaştırılmış müebbet hapis cezası almış hükümlüler, öncelikle bireyselleştirilmiş eğitim-öğretim, sosyal-kültürel ve sportif programlardan faydalandırılacaktır. Uygulanan programlar sonucunda gösterdiği gayret ve iyi hâle göre, idare ve gözlem kurulu kararıyla sadece kendileriyle aynı ünitede kalan hükümlülerle birlikte grup hâlinde eğitim-öğretim, sosyal-kültürel ve sportif faaliyetlerden yararlandırılacaklardır.
 
-(b) Yüksek güvenlikli ceza infaz kurumlar ile kapal ceza infaz kurumlarnn yüksek güvenlikli bölümlerinde bulunan dier hükümlü ve tutuklular, eitim-öretim, sosyal-kültürel ve sportif faaliyetlere, güvenlik bakmndan tehlike yaratmad ölçüde bir araya getirilerek yararlandrlacaklardr.
+(b) Yüksek güvenlikli ceza infaz kurumları ile kapalı ceza infaz kurumlarının yüksek güvenlikli bölümlerinde bulunan diğer hükümlü ve tutuklular, eğitim-öğretim, sosyal-kültürel ve sportif faaliyetlere, güvenlik bakımından tehlike yaratmadığı ölçüde bir araya getirilerek yararlandırılacaklardır.
 
-(3) Ceza infaz kurumu idaresi tarafndan, “standartlar sistemi” çerçevesinde “eitim haritas”nda belirlenen programlara hükümlü ve tutuklularn katlmalar tevik edilecektir. Kurumlarn bu çalmalar; gerçekletirilen eitim-öretim, sosyal-kültürel ve sportif faaliyetlerin saysna, niteliine ve katlm saysna göre Genel Müdürlük tarafndan not verilerek takip edilecektir.
+(3) Ceza infaz kurumu idaresi tarafından, “standartlar sistemi” çerçevesinde “eğitim haritası”nda belirlenen programlara hükümlü ve tutukluların katılmaları teşvik edilecektir. Kurumların bu çalışmaları; gerçekleştirilen eğitim-öğretim, sosyal-kültürel ve sportif faaliyetlerin sayısına, niteliğine ve katılım sayısına göre Genel Müdürlük tarafından not verilerek takip edilecektir.
 
-DÖRDÜNCÜ BÖLÜM Eitim-Öretim Çalmalar A- Yetikin I. ve II. Kademe Eitimi Baar Kurslar
+DÖRDÜNCÜ BÖLÜM Eğitim-Öğretim Çalışmaları A- Yetişkin I. ve II. Kademe Eğitimi Başarı Kursları
 
-(1) Ceza infaz kurumlarnda okuma yazma bilmeyen veya yetikin II. kademe eitimi baar belgesi bulunmayan 65 ya alt, salk durumu elverili genç ve yetikin hükümlü ve tutuklular için yetikin I.ve II. kademe eitimi baar kurslar açlacaktr.
+(1) Ceza infaz kurumlarında okuma yazma bilmeyen veya yetişkin II. kademe eğitimi başarı belgesi bulunmayan 65 yaş altı, sağlık durumu elverişli genç ve yetişkin hükümlü ve tutuklular için yetişkin I.ve II. kademe eğitimi başarı kursları açılacaktır.
 
-(2) Bu eitim, kurumda okuma yazma bilmeyen ve II. kademe yetikin eitimi baar belgesi veya ilkokul diplomas bulunmayan hükümlü ve tutuklu kalmayana kadar kurum idaresinin desteiyle, öretmen tarafndan sürdürülecektir. 21.2.2000 tarihli “Millî Eitim Bakanl ile Adalet Bakanl birliinde Ceza nfaz Kurumlar ve Tutukevlerindeki Hükümlü ve Tutuklulara Yönelik Çeitli Eitim Faaliyetlerinin Düzenlenmesine Dair birlii Protokolü” uyarnca yetikin I. kademe eitimi okuma yazma kursu, asgârî 10 kursiyer
+(2) Bu eğitim, kurumda okuma yazma bilmeyen ve II. kademe yetişkin eğitimi başarı belgesi veya ilkokul diploması bulunmayan hükümlü ve tutuklu kalmayana kadar kurum idaresinin desteğiyle, öğretmen tarafından sürdürülecektir. 21.2.2000 tarihli “Millî Eğitim Bakanlığı ile Adalet Bakanlığı İşbirliğinde Ceza İnfaz Kurumları ve Tutukevlerindeki Hükümlü ve Tutuklulara Yönelik Çeşitli Eğitim Faaliyetlerinin Düzenlenmesine Dair İşbirliği Protokolü” uyarınca yetişkin I. kademe eğitimi okuma yazma kursu, asgârî 10 kursiyer
 
 4 / 18
 
@@ -156,35 +158,35 @@ DÖRDÜNCÜ BÖLÜM Eitim-Öretim Çalmalar A- Yetikin I. ve II. Kademe E
 
 <section class="kaynak-sayfa" id="belge-sayfa-5" data-kaynak-sayfa="5">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-olmasna baklmakszn -bir kursiyer bile olsa- açlacaktr. Yetikin II. kademe eitimi baar kursu ise en az 5 kursiyer ile açlacaktr.
+olmasına bakılmaksızın -bir kursiyer bile olsa- açılacaktır. Yetişkin II. kademe eğitimi başarı kursu ise en az 5 kursiyer ile açılacaktır.
 
-(3) Kurslar, kadrolu öretmenler tarafndan, kadrolu öretmen bulunmamas veya ihtiyac karlamamas hâlinde il veya ilçe halk eitim müdürlüklerinden temin edilen öretmenlerle açlacaktr.
+(3) Kurslar, kadrolu öğretmenler tarafından, kadrolu öğretmen bulunmaması veya ihtiyacı karşılamaması hâlinde il veya ilçe halk eğitim müdürlüklerinden temin edilen öğretmenlerle açılacaktır.
 
-(4) Bu programlarda okutulacak kitaplar, Millî Eitim Bakanl Eitim Teknolojileri Genel Müdürlüünden salanacaktr. Ders kitaplarnn salanamamas hâlinde, durum Bakanla bildirilecektir.
+(4) Bu programlarda okutulacak kitaplar, Millî Eğitim Bakanlığı Eğitim Teknolojileri Genel Müdürlüğünden sağlanacaktır. Ders kitaplarının sağlanamaması hâlinde, durum Bakanlığa bildirilecektir.
 
-B- Açk lköretim Okulu ve Açk Öretim Lisesi
+B- Açık İlköğretim Okulu ve Açık Öğretim Lisesi
 
-(1) Açk lköretim Okulu ve Açk Öretim Lisesine aadaki artlar tayan kiiler bavurabilecektir:
+(1) Açık İlköğretim Okulu ve Açık Öğretim Lisesine aşağıdaki şartları taşıyan kişiler başvurabilecektir:
 
-a) Açk lköretim Okuluna, yetikin II. kademe eitimi baar kursunu tamamlayp baar belgesi alan, ilkokulu bitiren, ortaokul 1,2,3. veya ilköretim okulu 6,7,8. snflardan ayrlan, ortaokulu dardan bitirme snavlarna kaytlyken terk eden genç ve yetikinler bavurabilir. Bu nedenle, kuruma gelen tüm hükümlü ve tutuklularn örenim durumlar tespit edilerek, yukarda belirtilen artlar tayanlara Açk lköretim Okuluna bavuru hakknda bilgi verilerek, okula devam etmeleri salanacaktr.
+a) Açık İlköğretim Okuluna, yetişkin II. kademe eğitimi başarı kursunu tamamlayıp başarı belgesi alan, ilkokulu bitiren, ortaokul 1,2,3. veya ilköğretim okulu 6,7,8. sınıflardan ayrılan, ortaokulu dışarıdan bitirme sınavlarına kayıtlıyken terk eden genç ve yetişkinler başvurabilir. Bu nedenle, kuruma gelen tüm hükümlü ve tutukluların öğrenim durumları tespit edilerek, yukarıda belirtilen şartları taşıyanlara Açık İlköğretim Okuluna başvuru hakkında bilgi verilerek, okula devam etmeleri sağlanacaktır.
 
-b) Açk Öretim Lisesine, ortaokul veya ilköretim mezunu ya da lise 1.2.3. snflardan ayrlan genç ve yetikin hükümlü ve tutuklular bavurabilir. Yukarda belirtilen artlar tayanlara Açk Öretim Lisesine bavuru hakknda bilgi verilerek, okula devam etmeleri özendirilecektir.
+b) Açık Öğretim Lisesine, ortaokul veya ilköğretim mezunu ya da lise 1.2.3. sınıflardan ayrılan genç ve yetişkin hükümlü ve tutuklular başvurabilir. Yukarıda belirtilen şartları taşıyanlara Açık Öğretim Lisesine başvuru hakkında bilgi verilerek, okula devam etmeleri özendirilecektir.
 
-(2) Açk lköretim Okulunda her türlü hizmet ücretsiz verilir. Açk Öretim Lisesinde ise diploma gideri dnda ücret alnmayacaktr.
+(2) Açık İlköğretim Okulunda her türlü hizmet ücretsiz verilir. Açık Öğretim Lisesinde ise diploma gideri dışında ücret alınmayacaktır.
 
-(3) Bavuru için okul müdürlüklerine, örenim durumunu gösterir belgenin asl veya daha sonra asl gönderilmek üzere kurum onayl fotokopisi, nüfus cüzdan örnei veya tasdikli fotokopisi ile yeni çekilmi bir adet vesikalk fotoraf gönderilecektir.
+(3) Başvuru için okul müdürlüklerine, öğrenim durumunu gösterir belgenin aslı veya daha sonra aslı gönderilmek üzere kurum onaylı fotokopisi, nüfus cüzdanı örneği veya tasdikli fotokopisi ile yeni çekilmiş bir adet vesikalık fotoğraf gönderilecektir.
 
-4\) Örencilerin kayt ilemleri yaknlarndan biri tarafndan yaplabilir. Kayt ilemi örencinin bulunduu kurumun bal olduu il/ilçede gerçekletirilecektir. lemlerin örencinin yaknlar tarafndan yaplamamas hâlinde kayt, kurum idaresince görevlendirilecek bir personel tarafndan il/ilçe halk eitim müdürlükleri araclyla yaplacaktr.
+4\) Öğrencilerin kayıt işlemleri yakınlarından biri tarafından yapılabilir. Kayıt işlemi öğrencinin bulunduğu kurumun bağlı olduğu il/ilçede gerçekleştirilecektir. İşlemlerin öğrencinin yakınları tarafından yapılamaması hâlinde kayıt, kurum idaresince görevlendirilecek bir personel tarafından il/ilçe halk eğitim müdürlükleri aracılığıyla yapılacaktır.
 
-(5) Örencilerin kitaplar okul müdürlükleri tarafndan adreslerine postalanmaktadr. Kayt ve bavurular il/ilçe halk eitim müdürlükleri araclyla internet üzerinden yaplacaktr. Personel, kayt ve bavurularda kodlamaya dikkat edecektir.
+(5) Öğrencilerin kitapları okul müdürlükleri tarafından adreslerine postalanmaktadır. Kayıt ve başvurular il/ilçe halk eğitim müdürlükleri aracılığıyla internet üzerinden yapılacaktır. Personel, kayıt ve başvurularda kodlamaya dikkat edecektir.
 
-(6) Snav yaplacak merkezlerin belirlenmesi ve snav evraknn gönderilmesi için yeni kayt olan ve okula devam eden örenciler, dönem snavlarndan önce kurum içinde yaplacak tarama ile tespit edilecektir.
+(6) Sınav yapılacak merkezlerin belirlenmesi ve sınav evrakının gönderilmesi için yeni kayıt olan ve okula devam eden öğrenciler, dönem sınavlarından önce kurum içinde yapılacak tarama ile tespit edilecektir.
 
-(7) Snav merkezi olmayan kurumlardan snava katlacak örencilere ilikin bilgileri içeren Yetikin ve Genç Açk lköretim Okulu Tutuklu/Hükümlü Durum Bildirme Formu (Ek 1-A ve Ek 1-B sayl Form), Yetikin ve Genç Açk Öretim Lisesi Tutuklu/Hükümlü Durum Bildirme Formu (Ek 2-A ve Ek 2-B sayl Form) ile snav merkezi olan kurumlardan snava katlacak örencilerin saysn gösterir liste düzenlenerek snavlarn yaplaca tarihten YRM GÜN ÖNCE Genel Müdürlükte olacak ekilde gönderilecektir. Örencilerin snava katlmalarnn salanmas için Genel Müdürlük tarafndan izin verilecektir. Ayrca snavlara günübirlik olarak katlmak isteyen örencilerin bildirimlerinde “Günübirlik” ibaresi mutlaka belirtilecektir.
+(7) Sınav merkezi olmayan kurumlardan sınava katılacak öğrencilere ilişkin bilgileri içeren Yetişkin ve Genç Açık İlköğretim Okulu Tutuklu/Hükümlü Durum Bildirme Formu (Ek 1-A ve Ek 1-B sayılı Form), Yetişkin ve Genç Açık Öğretim Lisesi Tutuklu/Hükümlü Durum Bildirme Formu (Ek 2-A ve Ek 2-B sayılı Form) ile sınav merkezi olan kurumlardan sınava katılacak öğrencilerin sayısını gösterir liste düzenlenerek sınavların yapılacağı tarihten YİRMİ GÜN ÖNCE Genel Müdürlükte olacak şekilde gönderilecektir. Öğrencilerin sınava katılmalarının sağlanması için Genel Müdürlük tarafından izin verilecektir. Ayrıca sınavlara günübirlik olarak katılmak isteyen öğrencilerin bildirimlerinde “Günübirlik” ibaresi mutlaka belirtilecektir.
 
-(8) Snav merkezi olan kurumlardan snava katlacak örencilerin, isimleri belirtilmeksizin sadece saylar Genel Müdürlüe bildirilecektir. Bu örencilerin snava
+(8) Sınav merkezi olan kurumlardan sınava katılacak öğrencilerin, isimleri belirtilmeksizin sadece sayıları Genel Müdürlüğe bildirilecektir. Bu öğrencilerin sınava
 
 5 / 18
 
@@ -194,31 +196,31 @@ b) Açk Öretim Lisesine, ortaokul veya ilköretim mezunu ya da lise 1.2.3. s
 
 <section class="kaynak-sayfa" id="belge-sayfa-6" data-kaynak-sayfa="6">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-katlmlar için Genel Müdürlükten snava katlm için izin yazs gönderilmeyecek, kurum idaresi tarafndan snava katlmalar dorudan salanacaktr.
+katılımları için Genel Müdürlükten sınava katılım için izin yazısı gönderilmeyecek, kurum idaresi tarafından sınava katılmaları doğrudan sağlanacaktır.
 
-(9) Kuruma yeni gelen hükümlü veya tutuklu olduu takdirde; bulunduu kurumda snava katlacak örencilerin saysn gösterir liste ile snava katlmak için baka bir kuruma sevki gereken örencilere ilikin bilgileri içeren form düzenlenerek, snavdan önceki haftann ilk i günü saat 12:00’a kadar bildirim yaplabilecek, bu tarihten sonra gelen örenciler yedek kutulardan snava alnacaktr. Yedek kutulardan snava alnan örencilerin cevap katlarna yazdklar örenci numaralarnn ve kodlamalarnn doruluu, snav sorumlusu kurum personeli tarafndan mutlaka kontrol edilecektir.
+(9) Kuruma yeni gelen hükümlü veya tutuklu olduğu takdirde; bulunduğu kurumda sınava katılacak öğrencilerin sayısını gösterir liste ile sınava katılmak için başka bir kuruma sevki gereken öğrencilere ilişkin bilgileri içeren form düzenlenerek, sınavdan önceki haftanın ilk iş günü saat 12:00’a kadar bildirim yapılabilecek, bu tarihten sonra gelen öğrenciler yedek kutulardan sınava alınacaktır. Yedek kutulardan sınava alınan öğrencilerin cevap kağıtlarına yazdıkları öğrenci numaralarının ve kodlamalarının doğruluğu, sınav sorumlusu kurum personeli tarafından mutlaka kontrol edilecektir.
 
-(10) Snavlar, snav merkezleri olarak belirlenmi ceza infaz kurumlarna gönderilecek olan snav komisyonlar tarafndan yaplacaktr.
+(10) Sınavlar, sınav merkezleri olarak belirlenmiş ceza infaz kurumlarına gönderilecek olan sınav komisyonları tarafından yapılacaktır.
 
-(11) Snav merkezi olan kurumlar, snavlarn ve kayt ilemlerinin düzenli yürütülmesi amacyla il millî eitim müdürlükleri ve il/ilçe halk eitim müdürlükleri ile i birlii yapacaktr.
+(11) Sınav merkezi olan kurumlar, sınavların ve kayıt işlemlerinin düzenli yürütülmesi amacıyla il millî eğitim müdürlükleri ve il/ilçe halk eğitim müdürlükleri ile iş birliği yapacaktır.
 
-C- Açk Öretim Fakültesi (AÖF)
+C- Açık Öğretim Fakültesi (AÖF)
 
-(1) Açk Öretim Fakültesi snavlar, Açk Öretim Fakültesi Dekanl ile i birlii yaplarak ceza infaz kurumlarna gönderilen snav komisyonlar tarafndan gerçekletirilecektir.
+(1) Açık Öğretim Fakültesi sınavları, Açık Öğretim Fakültesi Dekanlığı ile iş birliği yapılarak ceza infaz kurumlarına gönderilen sınav komisyonları tarafından gerçekleştirilecektir.
 
-(2) Kayt ilemi örencinin bulunduu kurumun bal olduu il merkezinde yaplacaktr.
+(2) Kayıt işlemi öğrencinin bulunduğu kurumun bağlı olduğu il merkezinde yapılacaktır.
 
-(3) Açk Öretim Fakültesini kazanan hükümlü ve tutuklu örencilerin kayt ilemleri yaknlarndan biri tarafndan yaplabilir. lemlerin örencinin yaknlar tarafndan yaplamamas hâlinde, örencinin bulunduu kurum tarafndan snav merkezi olan kuruma bilgi verilerek, gerekli belgeleri gönderecek ve kayt ilemi il merkezlerindeki snav merkezi olan ceza infaz kurumlarndan yaplacak müracaatlarla birlikte, snav merkezi olan kurum idaresince görevlendirilecek bir personel tarafndan gerçekletirilecektir.
+(3) Açık Öğretim Fakültesini kazanan hükümlü ve tutuklu öğrencilerin kayıt işlemleri yakınlarından biri tarafından yapılabilir. İşlemlerin öğrencinin yakınları tarafından yapılamaması hâlinde, öğrencinin bulunduğu kurum tarafından sınav merkezi olan kuruma bilgi verilerek, gerekli belgeleri gönderecek ve kayıt işlemi il merkezlerindeki sınav merkezi olan ceza infaz kurumlarından yapılacak müracaatlarla birlikte, sınav merkezi olan kurum idaresince görevlendirilecek bir personel tarafından gerçekleştirilecektir.
 
-(4) Kuruma AÖF örencisi olan yeni bir yetikin ve genç hükümlü ve tutuklu geldiinde, hangi ceza infaz kurumundan geldii de bildirilip, Yetikin ve Genç Açk Öretim Fakültesi Tutuklu/Hükümlü Snav Bavuru Formu (Ek 3-A ve Ek 3-B sayl Form) düzenlenerek Genel Müdürlüe gönderilecektir.
+(4) Kuruma AÖF öğrencisi olan yeni bir yetişkin ve genç hükümlü ve tutuklu geldiğinde, hangi ceza infaz kurumundan geldiği de bildirilip, Yetişkin ve Genç Açık Öğretim Fakültesi Tutuklu/Hükümlü Sınav Başvuru Formu (Ek 3-A ve Ek 3-B sayılı Form) düzenlenerek Genel Müdürlüğe gönderilecektir.
 
-(5) Açk Öretim Fakültesi Dekanl ile varlan mutabakat gereince, Genel Müdürlük tarafndan süresinde bildirilmeyen hükümlü ve tutuklu örenciler kurumlarda snavlara alnmamaktadr. Bu sebeple AÖF’ye yeni kayt olan hükümlü ve tutuklu örenciler ile her yl ara, yl sonu ve bütünleme snavlar öncesinde kurum içinde yaplacak taramalarla tespit edilen AÖF örencisi yetikin ve genç hükümlü ve tutuklulara ilikin bilgileri içeren (Ek 3-A ve Ek 3-B sayl Form) her bir örenci için ayr ayr düzenlenerek, en geç snavlarn yaplaca tarihten BR AY ÖNCE, Genel Müdürlüün Eitim Birimine faksla gönderilecektir. Kuruma yeni gelen hükümlü ve tutuklu olduu takdirde snavdan 21 gün öncesine kadar faks ve telefonla bildirim yaplabilir. AÖF Dekanl snava 21 günden az süre kaldnda yaplan snav bildirimlerini kesinlikle kabul etmemektedir. Bu süre geçtikten sonra hükümlü veya tutuklularn snava katlmas mümkün olmayacaktr.
+(5) Açık Öğretim Fakültesi Dekanlığı ile varılan mutabakat gereğince, Genel Müdürlük tarafından süresinde bildirilmeyen hükümlü ve tutuklu öğrenciler kurumlarda sınavlara alınmamaktadır. Bu sebeple AÖF’ye yeni kayıt olan hükümlü ve tutuklu öğrenciler ile her yıl ara, yıl sonu ve bütünleme sınavları öncesinde kurum içinde yapılacak taramalarla tespit edilen AÖF öğrencisi yetişkin ve genç hükümlü ve tutuklulara ilişkin bilgileri içeren (Ek 3-A ve Ek 3-B sayılı Form) her bir öğrenci için ayrı ayrı düzenlenerek, en geç sınavların yapılacağı tarihten BİR AY ÖNCE, Genel Müdürlüğün Eğitim Birimine faksla gönderilecektir. Kuruma yeni gelen hükümlü ve tutuklu olduğu takdirde sınavdan 21 gün öncesine kadar faks ve telefonla bildirim yapılabilir. AÖF Dekanlığı sınava 21 günden az süre kaldığında yapılan sınav bildirimlerini kesinlikle kabul etmemektedir. Bu süre geçtikten sonra hükümlü veya tutukluların sınava katılması mümkün olmayacaktır.
 
-(6) Snav merkezi olan kurumun müdürü, AÖF ile ilgili her hususta, il snav yöneticisi ile i birlii yapacaktr.
+(6) Sınav merkezi olan kurumun müdürü, AÖF ile ilgili her hususta, il sınav yöneticisi ile iş birliği yapacaktır.
 
-**D- Açk lköretim Okulu, Açk Öretim Lisesi ve Açk Öretim Fakültesine likin Ortak Hükümler**
+**D- Açık İlköğretim Okulu, Açık Öğretim Lisesi ve Açık Öğretim Fakültesine İlişkin Ortak Hükümler**
 
 6 / 18
 
@@ -228,27 +230,27 @@ C- Açk Öretim Fakültesi (AÖF)
 
 <section class="kaynak-sayfa" id="belge-sayfa-7" data-kaynak-sayfa="7">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-(1) Hükümlü ve tutuklu örenciler; yol ve dier artlar göz önünde bulundurularak, kapal kurumlardan d güvenlik görevlisi muhafazasnda, açk kurumlardan sivil giyimli iç güvenlik görevlisi nezaretinde, snavdan en az iki saat önce, snava katlacaklar ceza infaz kurumunda bulunacak ekilde sevk edilecek, snavdan sonra bekletilmeden kurumlarna iade edilecektir. Açk ceza infaz kurumundan gelen hükümlüler snav saatine kadar mümkün olduunca dier hükümlü ve tutuklulardan ayr yerlerde barndrlacaktr.
+(1) Hükümlü ve tutuklu öğrenciler; yol ve diğer şartlar göz önünde bulundurularak, kapalı kurumlardan dış güvenlik görevlisi muhafazasında, açık kurumlardan sivil giyimli iç güvenlik görevlisi nezaretinde, sınavdan en az iki saat önce, sınava katılacakları ceza infaz kurumunda bulunacak şekilde sevk edilecek, sınavdan sonra bekletilmeden kurumlarına iade edilecektir. Açık ceza infaz kurumundan gelen hükümlüler sınav saatine kadar mümkün olduğunca diğer hükümlü ve tutuklulardan ayrı yerlerde barındırılacaktır.
 
-(2) Kayt ve snav harçlarn, yol masraflarn ödeyemeyecek durumdaki hükümlü ve tutuklularn, bu tür masraflarnn karlanmas için, il veya ilçe sosyal yardmlama ve dayanma vakfndan, gönüllü kurum ve kurululardan yardm istenecektir. Gerekirse yol masraflar eitim kurulu kararyla emanet para faizi hesabndan veya kurum olanaklaryla karlanacak, hükümlü ve tutuklu örenciler maddî nedenlerle madur edilmeyecektir.
+(2) Kayıt ve sınav harçlarını, yol masraflarını ödeyemeyecek durumdaki hükümlü ve tutukluların, bu tür masraflarının karşılanması için, il veya ilçe sosyal yardımlaşma ve dayanışma vakfından, gönüllü kurum ve kuruluşlardan yardım istenecektir. Gerekirse yol masrafları eğitim kurulu kararıyla emanet para faizi hesabından veya kurum olanaklarıyla karşılanacak, hükümlü ve tutuklu öğrenciler maddî nedenlerle mağdur edilmeyecektir.
 
-(3) Snavlarn yapld ceza infaz kurumlarnda, kurum idaresince, gerek snav yapmak için kuruma gelen snav komisyonuna, gerekse snava katlan örencilere, gerekli her türlü yardm ve kolaylk gösterilecek, snavlarn huzur içinde yaplmas salanacaktr. Snavlarn belirli merkezlerde yapld göz önüne alnarak, kurumun fizikî artlar el verdiince, bu snavlar için gelen örencilerin kalabilecekleri ve snavlara rahatça hazrlanabilecekleri bir kou veya oda ile snavn yaplabilecei bir dershane düzenlenecektir.
+(3) Sınavların yapıldığı ceza infaz kurumlarında, kurum idaresince, gerek sınav yapmak için kuruma gelen sınav komisyonuna, gerekse sınava katılan öğrencilere, gerekli her türlü yardım ve kolaylık gösterilecek, sınavların huzur içinde yapılması sağlanacaktır. Sınavların belirli merkezlerde yapıldığı göz önüne alınarak, kurumun fizikî şartları el verdiğince, bu sınavlar için gelen öğrencilerin kalabilecekleri ve sınavlara rahatça hazırlanabilecekleri bir koğuş veya oda ile sınavın yapılabileceği bir dershane düzenlenecektir.
 
-(4) Örencilerin salverilmeleri hâlinde ikamet edeceklerini belirttikleri adresleri, ilgili okullara kurum idaresi tarafndan bildirilecektir. Ayrca örenciler, salverildikten sonra adres ve snav yeri deiikliklerini okul müdürlüklerine bildirmeleri hususunda uyarlacaktr.
+(4) Öğrencilerin salıverilmeleri hâlinde ikamet edeceklerini belirttikleri adresleri, ilgili okullara kurum idaresi tarafından bildirilecektir. Ayrıca öğrenciler, salıverildikten sonra adres ve sınav yeri değişikliklerini okul müdürlüklerine bildirmeleri hususunda uyarılacaktır.
 
-(5) Sevk ve nakil tarihinin snav tarihine yakn olmas durumunda, toplu sevk, aça ayrlma ve kendi istekleriyle nakil hâllerinde, örencinin madur olmamas için, sevk ve nakil ilemi snavlardan sonra yaplacaktr. AO, AÖL snavlar ile ÖSYM ve MEB tarafndan yaplan dier snavlara 1 hafta, AÖF snavlarna 21 gün, i ve meslek kurslar ile Yetikin I. ve II. Kademe Eitimi Baar kurs sonu snavlarna 1 ay kala sevk ve nakil yaplmayacaktr. Disiplin, duruma, hastalk, güvenlik ve zorunlu nedenlerle nakil yapmak gerekiyorsa, örencinin sevki yaplacak ve ayn gün Genel Müdürlüe bilgi verilecektir.
+(5) Sevk ve nakil tarihinin sınav tarihine yakın olması durumunda, toplu sevk, açığa ayrılma ve kendi istekleriyle nakil hâllerinde, öğrencinin mağdur olmaması için, sevk ve nakil işlemi sınavlardan sonra yapılacaktır. AİO, AÖL sınavları ile ÖSYM ve MEB tarafından yapılan diğer sınavlara 1 hafta, AÖF sınavlarına 21 gün, iş ve meslek kursları ile Yetişkin I. ve II. Kademe Eğitimi Başarı kurs sonu sınavlarına 1 ay kala sevk ve nakil yapılmayacaktır. Disiplin, duruşma, hastalık, güvenlik ve zorunlu nedenlerle nakil yapmak gerekiyorsa, öğrencinin sevki yapılacak ve aynı gün Genel Müdürlüğe bilgi verilecektir.
 
-(6) Snava katlmayan örencilerden snava katlmama nedenlerini belirten bir dilekçe alnacak veya tutanak tutulacaktr. Snavdan sonra, snava girecei bildirilmesine ramen snava giremeyen örencilerin snava katlmama nedenleri konusunda Genel Müdürlüe bilgi verilecektir. Snav tarihinden önce salverilen örenci, snav giri belgesinde yazl snav merkezinde snava girebilecektir.
+(6) Sınava katılmayan öğrencilerden sınava katılmama nedenlerini belirten bir dilekçe alınacak veya tutanak tutulacaktır. Sınavdan sonra, sınava gireceği bildirilmesine rağmen sınava giremeyen öğrencilerin sınava katılmama nedenleri konusunda Genel Müdürlüğe bilgi verilecektir. Sınav tarihinden önce salıverilen öğrenci, sınav giriş belgesinde yazılı sınav merkezinde sınava girebilecektir.
 
-(7) AÖF snav sonuç belgesinin ve Açk lköretim Okulu ile Açk Öretim Lisesi snav giri ve snav sonuç belgelerinin zamannda kuruma ulamamas hâlinde, internetten yararlanlarak bu belgeler temin edilecek, örencilerin madur olmamalar için gerekli her türlü önlem alnacaktr.
+(7) AÖF sınav sonuç belgesinin ve Açık İlköğretim Okulu ile Açık Öğretim Lisesi sınav giriş ve sınav sonuç belgelerinin zamanında kuruma ulaşmaması hâlinde, internetten yararlanılarak bu belgeler temin edilecek, öğrencilerin mağdur olmamaları için gerekli her türlü önlem alınacaktır.
 
-(8) Kayt ilemleri her öretim yl banda AÖF ve Millî Eitim Bakanl tarafndan hazrlanan i takvimi veya yönerge esaslarna göre yürütülecektir. Kuruma ulamamas hâlinde, kurum idaresi ve öretmeni tarafndan i takvimi veya yönerge zamannda temin edilecektir.
+(8) Kayıt işlemleri her öğretim yılı başında AÖF ve Millî Eğitim Bakanlığı tarafından hazırlanan iş takvimi veya yönerge esaslarına göre yürütülecektir. Kuruma ulaşmaması hâlinde, kurum idaresi ve öğretmeni tarafından iş takvimi veya yönerge zamanında temin edilecektir.
 
-(9) Bir hükümlü veya tutuklunun örenci olduu hâlde, kurum idaresi tarafndan zamannda Genel Müdürlüe bildirilmemesi veya hükümlü ve tutuklulara snavlar hakknda bilgi verilmemesi gibi durumlarda sorumlular hakknda adlî ve idarî ilem yaplacaktr.
+(9) Bir hükümlü veya tutuklunun öğrenci olduğu hâlde, kurum idaresi tarafından zamanında Genel Müdürlüğe bildirilmemesi veya hükümlü ve tutuklulara sınavlar hakkında bilgi verilmemesi gibi durumlarda sorumlular hakkında adlî ve idarî işlem yapılacaktır.
 
-(10) Snavlar için kurumlara snav komisyonu gönderilmesi, sadece hükümlü veya tutuklu olan örenciler için geçerli bir uygulamadr. Hükümlü veya tutuklu olmad hâlde, kurumda yaplan snavlara katld belirlenen ceza infaz kurumu personelinin snavlar iptal edilerek haklarnda soruturma açlacaktr. Kurum personelinin, kurumda yaplan snavlara girmesine engel olmayan sorumlular hakknda da adlî ve idarî ilem yaplacaktr.
+(10) Sınavlar için kurumlara sınav komisyonu gönderilmesi, sadece hükümlü veya tutuklu olan öğrenciler için geçerli bir uygulamadır. Hükümlü veya tutuklu olmadığı hâlde, kurumda yapılan sınavlara katıldığı belirlenen ceza infaz kurumu personelinin sınavları iptal edilerek haklarında soruşturma açılacaktır. Kurum personelinin, kurumda yapılan sınavlara girmesine engel olmayan sorumlular hakkında da adlî ve idarî işlem yapılacaktır.
 
 7 / 18
 
@@ -258,37 +260,37 @@ Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
 <section class="kaynak-sayfa" id="belge-sayfa-8" data-kaynak-sayfa="8">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-**E- Örenci Seçme ve Yerletirme Merkezi ve Millî Eitim Bakanl Tarafndan Yaplan Snavlar**
+**E- Öğrenci Seçme ve Yerleştirme Merkezi ve Millî Eğitim Bakanlığı Tarafından Yapılan Sınavlar**
 
 
 
-(1) Örenci Seçme ve Yerletirme Merkezi (ÖSYM) ve Millî Eitim Bakanl tarafndan düzenlenen ÖSS, YDS, KPSS ve benzerî snavlar, snav merkezi olan ceza infaz kurumlarnda yaplacaktr.
+(1) Öğrenci Seçme ve Yerleştirme Merkezi (ÖSYM) ve Millî Eğitim Bakanlığı tarafından düzenlenen ÖSS, YDS, KPSS ve benzerî sınavlar, sınav merkezi olan ceza infaz kurumlarında yapılacaktır.
 
-(2) Hükümlü ve tutuklularn snav bavurular yaknlar tarafndan yaplabilir, yaplamamas hâlinde, bavuru ceza infaz kurumlarnn bulunduu mahalde yaplabiliyorsa kurum tarafndan görevlendirilen bir personel tarafndan gerçekletirilir. Sadece il merkezlerinde bavuru yaplyorsa, örencinin bulunduu kurum tarafndan snav merkezi olan kuruma bilgi verilerek, gerekli belgeleri gönderecek ve bavuru ilemi il merkezlerindeki snav merkezi olan ceza infaz kurumlarndan yaplacak müracaatlarla birlikte, snav merkezi olan kurum idaresince görevlendirilecek bir personel tarafndan gerçekletirilecektir.
+(2) Hükümlü ve tutukluların sınav başvuruları yakınları tarafından yapılabilir, yapılamaması hâlinde, başvuru ceza infaz kurumlarının bulunduğu mahalde yapılabiliyorsa kurum tarafından görevlendirilen bir personel tarafından gerçekleştirilir. Sadece il merkezlerinde başvuru yapılıyorsa, öğrencinin bulunduğu kurum tarafından sınav merkezi olan kuruma bilgi verilerek, gerekli belgeleri gönderecek ve başvuru işlemi il merkezlerindeki sınav merkezi olan ceza infaz kurumlarından yapılacak müracaatlarla birlikte, sınav merkezi olan kurum idaresince görevlendirilecek bir personel tarafından gerçekleştirilecektir.
 
-(3)Snavlarn bavuru tarihi kurum öretmeni, yokluunda ise eitimden sorumlu personel tarafndan takip edilecektir.
+(3)Sınavların başvuru tarihi kurum öğretmeni, yokluğunda ise eğitimden sorumlu personel tarafından takip edilecektir.
 
-(4) Snavlar, belirlenen snav merkezlerindeki ceza infaz kurumlarna gelen snav komisyonlar tarafndan yaplmaktadr. Bu nedenle, snavlara katlacaklara ilikin T.C. kimlik numaras, ad soyad, baba ad, doum yeri ve tarihine ilikin bilgileri içeren liste snavdan en az 20 gün önce Genel Müdürlükte olacak ekilde gönderilecektir. Kuruma yeni gelen hükümlü ve tutuklu olduu takdirde snavdan önceki son i gününe kadar bildirim yaplabilecektir.
+(4) Sınavlar, belirlenen sınav merkezlerindeki ceza infaz kurumlarına gelen sınav komisyonları tarafından yapılmaktadır. Bu nedenle, sınavlara katılacaklara ilişkin T.C. kimlik numarası, adı soyadı, baba adı, doğum yeri ve tarihine ilişkin bilgileri içeren liste sınavdan en az 20 gün önce Genel Müdürlükte olacak şekilde gönderilecektir. Kuruma yeni gelen hükümlü ve tutuklu olduğu takdirde sınavdan önceki son iş gününe kadar bildirim yapılabilecektir.
 
-(5) “Açk lköretim Okulu, Açk Öretim Lisesi ve Açk Öretim Fakültesine likin Ortak Hükümler” bal altndaki 2, 5 ve 6’nc maddeler bu snavlar için de geçerli olacaktr.
+(5) “Açık İlköğretim Okulu, Açık Öğretim Lisesi ve Açık Öğretim Fakültesine İlişkin Ortak Hükümler” başlığı altındaki 2, 5 ve 6’ıncı maddeler bu sınavlar için de geçerli olacaktır.
 
-F- Yüksek Öretim Çalmalar
+F- Yüksek Öğretim Çalışmaları
 
-(1) Herhangi bir yüksek öretim kurumuna devam ederken tutuklanan veya hüküm giyen örencilerin ya da ceza infaz kurumundayken üniversite snavn kazanan hükümlü ve tutuklularn kapal ceza infaz kurumlarndan, okullarnn kabul etmesi durumunda, d güvenlik görevlisi muhafazasnda, açk ceza infaz kurumlarndan iç güvenlik görevlisi nezaretinde ara, yl sonu, bütünleme ve mazeret snavlarna katlmalar salanacaktr. Talebi olmas hâlinde okullarnn kabul etmesi kouluyla kayt dondurma ilemi yaplmas için giriimlerde de bulunulacaktr.
+(1) Herhangi bir yüksek öğretim kurumuna devam ederken tutuklanan veya hüküm giyen öğrencilerin ya da ceza infaz kurumundayken üniversite sınavını kazanan hükümlü ve tutukluların kapalı ceza infaz kurumlarından, okullarının kabul etmesi durumunda, dış güvenlik görevlisi muhafazasında, açık ceza infaz kurumlarından iç güvenlik görevlisi nezaretinde ara, yıl sonu, bütünleme ve mazeret sınavlarına katılmaları sağlanacaktır. Talebi olması hâlinde okullarının kabul etmesi koşuluyla kayıt dondurma işlemi yapılması için girişimlerde de bulunulacaktır.
 
-(2) Örencinin snava girecei yere sevk edilmesi için gerekli süre de dikkate alnarak, snavdan en az on gün önce akademik takvim, örenci belgesi ve örencinin dilekçesi bir üst yazyla Genel Müdürlüün Eitim Birimine fakslanacaktr.
+(2) Öğrencinin sınava gireceği yere sevk edilmesi için gerekli süre de dikkate alınarak, sınavdan en az on gün önce akademik takvim, öğrenci belgesi ve öğrencinin dilekçesi bir üst yazıyla Genel Müdürlüğün Eğitim Birimine fakslanacaktır.
 
-(3) “Açk lköretim Okulu, Açk Öretim Lisesi ve Açk Öretim Fakültesine likin Ortak Hükümler” bal altndaki 2, 5 ve 6’nc maddeler bu snavlar için de geçerli olacaktr.
+(3) “Açık İlköğretim Okulu, Açık Öğretim Lisesi ve Açık Öğretim Fakültesine İlişkin Ortak Hükümler” başlığı altındaki 2, 5 ve 6’ncı maddeler bu sınavlar için de geçerli olacaktır.
 
-(4) Açk ceza infaz kurumlarnda bulunan hükümlüler, kurumla ayn Büyükehir belediyesi veya belediye snrlar içinde olan herhangi bir yüksek öretim kurumunda okuma hakkn kazandklarnda, okullarnn kabul etmesi hâlinde, talepleri dorultusunda, okullarna devam etmeleri ve örgün eitimden yararlanmalar salanacaktr. Açk ceza infaz kurumu hükümlülerinin okullarna devam etmeleri salanrken aadaki kurallara uyulacaktr:
+(4) Açık ceza infaz kurumlarında bulunan hükümlüler, kurumla aynı Büyükşehir belediyesi veya belediye sınırları içinde olan herhangi bir yüksek öğretim kurumunda okuma hakkını kazandıklarında, okullarının kabul etmesi hâlinde, talepleri doğrultusunda, okullarına devam etmeleri ve örgün eğitimden yararlanmaları sağlanacaktır. Açık ceza infaz kurumu hükümlülerinin okullarına devam etmeleri sağlanırken aşağıdaki kurallara uyulacaktır:
 
-a. Okullarndan alnan akademik takvim, ders ve snav programna göre okula gitmeleri salanacak, bunun dndaki süreleri örenci kurumda geçirecektir. Bu nedenle her hafta örencilerin okullarndan devam veya devamszlk durumunu gösteren belge alnarak kontrol edilecektir.
+a. Okullarından alınan akademik takvim, ders ve sınav programına göre okula gitmeleri sağlanacak, bunun dışındaki süreleri öğrenci kurumda geçirecektir. Bu nedenle her hafta öğrencilerin okullarından devam veya devamsızlık durumunu gösteren belge alınarak kontrol edilecektir.
 
-b.Okula gidi ve gelilerinin sorumluluu ile her türlü masraflar örencilere ait olup, belirlenmi saatlerde çklar ve girileri takip edilecektir.
+b.Okula gidiş ve gelişlerinin sorumluluğu ile her türlü masrafları öğrencilere ait olup, belirlenmiş saatlerde çıkışları ve girişleri takip edilecektir.
 
-c. Örencinin rapor ve izin dnda devamszlk yapmasna müsaade edilmeyecektir.
+c. Öğrencinin rapor ve izin dışında devamsızlık yapmasına müsaade edilmeyecektir.
 
 8 / 18
 
@@ -298,33 +300,33 @@ c. Örencinin rapor ve izin dnda devamszlk yapmasna müsaade edilmeyecekt
 
 <section class="kaynak-sayfa" id="belge-sayfa-9" data-kaynak-sayfa="9">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-d.Örencinin, yaz tatili ile ara tatillerde, gerekli görülmesi hâlinde iyurdu çalmalarna katlmalar salanacaktr.
+d.Öğrencinin, yaz tatili ile ara tatillerde, gerekli görülmesi hâlinde işyurdu çalışmalarına katılmaları sağlanacaktır.
 
-(5)Uzaktan eitime katlacak örenciler, personel nezaretinde internetten yararlandrlacaklardr.
+(5)Uzaktan eğitime katılacak öğrenciler, personel nezaretinde internetten yararlandırılacaklardır.
 
-G- Hazrlk Kurslar
+G- Hazırlık Kursları
 
-(1) Hükümlü veya tutuklu örencileri AO, AÖL, ÖSS, AÖF gibi snavlara hazrlamak, baar oranlarn artrmak ve bu tür snavlarda gerekli olan bilgiyi ve motivasyonu salamak için hazrlk kurslar açlacak, halk eitim müdürlüü ile i birlii yaplarak temin edilen öretmenler ile gerekli yeterlilie sahip kurum personeli ek ders ücreti karl çaltrlacaktr.
+(1) Hükümlü veya tutuklu öğrencileri AİO, AÖL, ÖSS, AÖF gibi sınavlara hazırlamak, başarı oranlarını artırmak ve bu tür sınavlarda gerekli olan bilgiyi ve motivasyonu sağlamak için hazırlık kursları açılacak, halk eğitim müdürlüğü ile iş birliği yapılarak temin edilen öğretmenler ile gerekli yeterliliğe sahip kurum personeli ek ders ücreti karşılığı çalıştırılacaktır.
 
-H- Din Hizmetleri ve Ahlâkî Geliim
+H- Din Hizmetleri ve Ahlâkî Gelişim
 
-(1) Hükümlü ve tutuklular, ceza infaz kurumunda, mensup bulunduu dinin ibadetlerini, düzeni bozmayacak ve çalmay engellemeyecek biçimde serbestçe yerine getirebilir ve ibadette kullanlan eyay, dinî yaam bakmndan zorunlu olan kitap ve eserleri temin ve bulunduu yerlerde muhafaza edebilir.
+(1) Hükümlü ve tutuklular, ceza infaz kurumunda, mensup bulunduğu dinin ibadetlerini, düzeni bozmayacak ve çalışmayı engellemeyecek biçimde serbestçe yerine getirebilir ve ibadette kullanılan eşyayı, dinî yaşamı bakımından zorunlu olan kitap ve eserleri temin ve bulunduğu yerlerde muhafaza edebilir.
 
-(2) Din ve ahlâk bilgisi dersi, 30.3.2001 tarihinde imzalanan “Adalet Bakanl ile Diyanet leri Bakanl Arasnda Tutuklu ve Hükümlülerin Dinî ve Ahlâkî Gelimelerini Salamaya Yönelik birlii Protokol”ü ve 26.9.2002 tarihli “Adalet Bakanlna Bal Ceza ve Tutukevlerindeki Tutuklu ve Hükümlülere Verilecek Din ve Ahlâk Bilgisi Müfredat” da dikkate alnarak ilenecektir.
+(2) Din ve ahlâk bilgisi dersi, 30.3.2001 tarihinde imzalanan “Adalet Bakanlığı ile Diyanet İşleri Başkanlığı Arasında Tutuklu ve Hükümlülerin Dinî ve Ahlâkî Gelişmelerini Sağlamaya Yönelik İşbirliği Protokol”ü ve 26.9.2002 tarihli “Adalet Bakanlığına Bağlı Ceza ve Tutukevlerindeki Tutuklu ve Hükümlülere Verilecek Din ve Ahlâk Bilgisi Müfredatı” da dikkate alınarak işlenecektir.
 
-(3) Yabanc hükümlü ve tutuklularn mensup bulunduu dinin görevlilerince ziyaret edilmesi ve onlarla iletiim kurulmas için ‘Hükümlü ve Tutuklularn Ziyaret Edilmeleri Hakknda Yönetmelik’in 29’uncu maddesi uyarnca ilem yaplacaktr.
+(3) Yabancı hükümlü ve tutukluların mensup bulunduğu dinin görevlilerince ziyaret edilmesi ve onlarla iletişim kurulması için ‘Hükümlü ve Tutukluların Ziyaret Edilmeleri Hakkında Yönetmelik’in 29’uncu maddesi uyarınca işlem yapılacaktır.
 
 I- Kütüphane Faaliyetleri
 
-(1) Kütüphane faaliyetleri, Ceza nfaz Kurumlar Kütüphane ve Kitaplk Yönergesine göre yürütülecektir.
+(1) Kütüphane faaliyetleri, Ceza İnfaz Kurumları Kütüphane ve Kitaplık Yönergesine göre yürütülecektir.
 
-- Eitimde Teknolojik mkânlardan Yararlanlmas
+İ- Eğitimde Teknolojik İmkânlardan Yararlanılması
 
-(1) Eitimde teknolojik imkânlarn kullanlmas amacyla kurumun uygun bir bölümü televizyon, projeksiyon cihaz, VCD ve örenci sras gibi eitim araçlaryla donatlp, hazrlanacak programlarla, hükümlü ve tutuklularn belirli saatlerde bu snflardan yararlanmalar salanacaktr. Söz konusu snflarda kullanlmak üzere, gerekli olan araçlarn öncelikle yerel olanaklarla karlanmasna çallacaktr. Bu amaçla Açk lköretim Okulu, Açk Öretim Lisesi, Açk Öretim Fakültesi ve üniversiteye giri snavlarna hazrlanmaya yönelik dersler için, il millî eitim müdürlükleri ve il veya ilçe halk eitim müdürlükleri, Açk Öretim Fakültesi rtibat Bürolar ve özel dershanelerle i birlii yaplacaktr. Hükümlü ve tutuklular tarafndan salanan ve kurum idarelerince denetimleri yaplan bilgisayar, kasetçalar, cd çalar, kaset, cd gibi eitim amaçl kullanlacak ders araçlarnn oda veya koulara götürülmesine izin verilmeyecek, bu snflarda eitim ve öretim servisi tarafndan hazrlanacak programlar çerçevesinde kullanlmasna müsaade edilecektir. Merkezî yayn sisteminden de ayn amaç dorultusunda yararlanlacaktr.
+(1) Eğitimde teknolojik imkânların kullanılması amacıyla kurumun uygun bir bölümü televizyon, projeksiyon cihazı, VCD ve öğrenci sırası gibi eğitim araçlarıyla donatılıp, hazırlanacak programlarla, hükümlü ve tutukluların belirli saatlerde bu sınıflardan yararlanmaları sağlanacaktır. Söz konusu sınıflarda kullanılmak üzere, gerekli olan araçların öncelikle yerel olanaklarla karşılanmasına çalışılacaktır. Bu amaçla Açık İlköğretim Okulu, Açık Öğretim Lisesi, Açık Öğretim Fakültesi ve üniversiteye giriş sınavlarına hazırlanmaya yönelik dersler için, il millî eğitim müdürlükleri ve il veya ilçe halk eğitim müdürlükleri, Açık Öğretim Fakültesi İrtibat Büroları ve özel dershanelerle iş birliği yapılacaktır. Hükümlü ve tutuklular tarafından sağlanan ve kurum idarelerince denetimleri yapılan bilgisayar, kasetçalar, cd çalar, kaset, cd gibi eğitim amaçlı kullanılacak ders araçlarının oda veya koğuşlara götürülmesine izin verilmeyecek, bu sınıflarda eğitim ve öğretim servisi tarafından hazırlanacak programlar çerçevesinde kullanılmasına müsaade edilecektir. Merkezî yayın sisteminden de aynı amaç doğrultusunda yararlanılacaktır.
 
-(2) Eitim ve öretim servisi ile psiko-sosyal yardm servisi personelinin kurumda bulunan elektronik ortamdan yararlanmas salanacak, ilgili mevzuat ve bu Genelge uyarnca
+(2) Eğitim ve öğretim servisi ile psiko-sosyal yardım servisi personelinin kurumda bulunan elektronik ortamdan yararlanması sağlanacak, ilgili mevzuat ve bu Genelge uyarınca
 
 9 / 18
 
@@ -334,39 +336,39 @@ I- Kütüphane Faaliyetleri
 
 <section class="kaynak-sayfa" id="belge-sayfa-10" data-kaynak-sayfa="10">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-yapm olduklar çalmalar ile düzenlemi olduklar çizelgeler, elektronik ortamda saklanacaktr. Eitim ve öretim servisi ile psiko-sosyal yardm servisinde internet balants olan en az bir bilgisayar olacaktr.
+yapmış oldukları çalışmalar ile düzenlemiş oldukları çizelgeler, elektronik ortamda saklanacaktır. Eğitim ve öğretim servisi ile psiko-sosyal yardım servisinde internet bağlantısı olan en az bir bilgisayar olacaktır.
 
-J- Diploma, Sertifika vb. Törenlerin Yaplmas
+J- Diploma, Sertifika vb. Törenlerin Yapılması
 
-(1) Her düzeydeki eitim çalmalar ile kurslarn desteklenerek hükümlü ve tutuklularn motive edilmesi amacyla; diplomalar ile kurslara ilikin belge ve sertifikalar, düzenlenecek törenler ile verilecektir.
+(1) Her düzeydeki eğitim çalışmaları ile kursların desteklenerek hükümlü ve tutukluların motive edilmesi amacıyla; diplomalar ile kurslara ilişkin belge ve sertifikalar, düzenlenecek törenler ile verilecektir.
 
-(2) Törenlere; hâkim, Cumhuriyet savclar, mülkî amir, kurum amirleri ve ceza infaz kurumlar ve tutukevleri izleme kurullar bakan ve üyeleri ile dereceye giren hükümlü ve tutuklu yaknlarnn katlmnn salanmas konusunda gerekli organizasyonlar kurum idaresince yaplacaktr.
+(2) Törenlere; hâkim, Cumhuriyet savcıları, mülkî amir, kurum amirleri ve ceza infaz kurumları ve tutukevleri izleme kurulları başkan ve üyeleri ile dereceye giren hükümlü ve tutuklu yakınlarının katılımının sağlanması konusunda gerekli organizasyonlar kurum idaresince yapılacaktır.
 
-**BENC BÖLÜM  ve Meslek Eitimi**
+**BEŞİNCİ BÖLÜM İş ve Meslek Eğitimi**
 
-**A- ve Meslek Eitimi**
+**A-İş ve Meslek Eğitimi**
 
 
 
-(1)  ve meslek eitimi, hükümlü ve tutuklularn verimli, üretken bireyler olarak toplum yaamna uyumlarn salamak, salverilmelerinden sonra gelir getirecek bir meslek edinmelerine yardmc olmak amacyla uygulanacaktr.
+(1) İş ve meslek eğitimi, hükümlü ve tutukluların verimli, üretken bireyler olarak toplum yaşamına uyumlarını sağlamak, salıverilmelerinden sonra gelir getirecek bir meslek edinmelerine yardımcı olmak amacıyla uygulanacaktır.
 
-(2) Kurumlarda her eitim döneminde “eitim haritas”nda belirlenmi oran ve nitelikte i ve meslek eitimi kursu açlacak ve hükümlü ile tutuklularn söz konusu kurslara katlmalar salanacaktr.
+(2) Kurumlarda her eğitim döneminde “eğitim haritası”nda belirlenmiş oran ve nitelikte iş ve meslek eğitimi kursu açılacak ve hükümlü ile tutukluların söz konusu kurslara katılmaları sağlanacaktır.
 
-(3) Hükümlü ve tutuklularn yeteneklerine uygun meslek kurslarnn seçimi eitim kurulunun kararyla yaplacaktr.
+(3) Hükümlü ve tutukluların yeteneklerine uygun meslek kurslarının seçimi eğitim kurulunun kararıyla yapılacaktır.
 
-(4) Kurslarn halk eitim müdürlükleri, üniversiteler, belediyeler, ticaret ve sanayi odalar, meslek federasyonlar, sivil toplum kurulular gibi kurum ve kurulular ile i birlii yaplarak açlmas salanacaktr.
+(4) Kursların halk eğitim müdürlükleri, üniversiteler, belediyeler, ticaret ve sanayi odaları, meslek federasyonları, sivil toplum kuruluşları gibi kurum ve kuruluşlar ile iş birliği yapılarak açılması sağlanacaktır.
 
-(5) Kurs öretmeni temin edilirken; halk eitim müdürlüklerinin yan sra kurum personelinden, serbest meslek erbabndan, resmî veya özel kurulularn personelinden gerekli yeterlilie sahip olanlarn halk eitim müdürlüü i birlii ile “usta öretici” olarak görevlendirilmeleri salanacaktr.
+(5) Kurs öğretmeni temin edilirken; halk eğitim müdürlüklerinin yanı sıra kurum personelinden, serbest meslek erbabından, resmî veya özel kuruluşların personelinden gerekli yeterliliğe sahip olanların halk eğitim müdürlüğü iş birliği ile “usta öğretici” olarak görevlendirilmeleri sağlanacaktır.
 
-(6) 21.02.2000 tarihinde yürürlüe giren Millî Eitim Bakanl le Adalet Bakanl birliinde Ceza nfaz Kurumlar ve Tutukevlerindeki Hükümlü ve Tutuklulara Yönelik Çeitli Eitim Faaliyetlerinin Düzenlenmesine Dair  Birlii Protokolü ile Maliye Bakanl Bütçe ve Malî Kontrol Genel Müdürlüünün 21.11.2003 tarih ve 27733 sayl, Millî Eitim Bakanl Çraklk ve Yaygn Eitim Genel Müdürlüünün 11.8.2003 tarih ve 3787 sayl yazlarnda belirtildii üzere usta öreticilerin sigorta primleri halk eitim müdürlükleri tarafndan ödenecektir.
+(6) 21.02.2000 tarihinde yürürlüğe giren Millî Eğitim Bakanlığı İle Adalet Bakanlığı İşbirliğinde Ceza İnfaz Kurumları ve Tutukevlerindeki Hükümlü ve Tutuklulara Yönelik Çeşitli Eğitim Faaliyetlerinin Düzenlenmesine Dair İş Birliği Protokolü ile Maliye Bakanlığı Bütçe ve Malî Kontrol Genel Müdürlüğünün 21.11.2003 tarih ve 27733 sayılı, Millî Eğitim Bakanlığı Çıraklık ve Yaygın Eğitim Genel Müdürlüğünün 11.8.2003 tarih ve 3787 sayılı yazılarında belirtildiği üzere usta öğreticilerin sigorta primleri halk eğitim müdürlükleri tarafından ödenecektir.
 
-(7) 7 Ekim 1996 gün ve 2463 sayl MEB Tebliler Dergisinde yaymlanan Çraklk ve Yaygn Eitim Genel Müdürlüünün 3.9.1996 gün ve 4331 sayl Genelgesinin 17. maddesi uyarnca; halk eitim müdürlüklerinden “kadrolu” ve “ücretli” öreticilerin yan sra, öreticilik yapma artlarn haiz gönüllü öreticilerden ücretsiz yararlanlacaktr.
+(7) 7 Ekim 1996 gün ve 2463 sayılı MEB Tebliğler Dergisinde yayımlanan Çıraklık ve Yaygın Eğitim Genel Müdürlüğünün 3.9.1996 gün ve 4331 sayılı Genelgesinin 17. maddesi uyarınca; halk eğitim müdürlüklerinden “kadrolu” ve “ücretli” öğreticilerin yanı sıra, öğreticilik yapma şartlarını haiz gönüllü öğreticilerden ücretsiz yararlanılacaktır.
 
-(8) Kurumlara çeitli d kaynaklarla kazandrlan meslekî eitim atölyeleri Genel Müdürlük Yetikin Eitim-Öretim ube Müdürlüünden izin alnmadan amaçlar dnda kullanlmayacaktr.
+(8) Kurumlara çeşitli dış kaynaklarla kazandırılan meslekî eğitim atölyeleri Genel Müdürlük Yetişkin Eğitim-Öğretim Şube Müdürlüğünden izin alınmadan amaçları dışında kullanılmayacaktır.
 
-(9) Sosyal Riski Azaltma Projesi, Türkiye  Kurumu Genel Müdürlüü, yerel imkânlar kullanlarak oluturulan meslekî eitim atölyeleri, i ve meslek kurslar, sosyal ve
+(9) Sosyal Riski Azaltma Projesi, Türkiye İş Kurumu Genel Müdürlüğü, yerel imkânlar kullanılarak oluşturulan meslekî eğitim atölyeleri, iş ve meslek kursları, sosyal ve
 
 10 / 18
 
@@ -376,9 +378,9 @@ J- Diploma, Sertifika vb. Törenlerin Yaplmas
 
 <section class="kaynak-sayfa" id="belge-sayfa-11" data-kaynak-sayfa="11">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-kültürel kurslar, hobi çalmalarnda üretilen ürünlerin satndan elde edilen gelir yurtlar Yüksek Kurulunun 28.02.2007 gün ve 12 sayl karar dorultusunda hükümlü ve tutuklu eitiminde kullanlmak üzere iyurdu hesabna ba olarak aktarlacaktr. yurdu hesabna aktarlan toplam gelir, Aralk ve Mays aylarnda Eitim Ödenei Çizelgesi (Ek 6 Sayl Çizelge) doldurularak Genel Müdürlük Yetikin Eitim-Öretim ube Müdürlüüne bildirilecektir.
+kültürel kurslar, hobi çalışmalarında üretilen ürünlerin satışından elde edilen gelir İşyurtları Yüksek Kurulunun 28.02.2007 gün ve 12 sayılı kararı doğrultusunda hükümlü ve tutuklu eğitiminde kullanılmak üzere işyurdu hesabına bağış olarak aktarılacaktır. İşyurdu hesabına aktarılan toplam gelir, Aralık ve Mayıs aylarında Eğitim Ödeneği Çizelgesi (Ek 6 Sayılı Çizelge) doldurularak Genel Müdürlük Yetişkin Eğitim-Öğretim Şube Müdürlüğüne bildirilecektir.
 
 **ALTINCI BÖLÜM Sosyal ve Kültürel Faaliyetler**
 
@@ -386,19 +388,19 @@ kültürel kurslar, hobi çalmalarnda üretilen ürünlerin satndan elde e
 
 
 
-(1) Eitim kurulunun belirledii esaslar çerçevesinde, sosyal ve kültürel faaliyetler, kurum öretmeni ve sosyal hizmet uzman tarafndan birlikte yürütülecektir. Öretmen veya sosyal hizmet uzmannn bulunmamas hâlinde psikolog, eitimden sorumlu II.müdür veya idare memuru, bunlarn da olmamas durumunda bu faaliyetler, infaz ve koruma bamemuru veya infaz ve koruma memuru tarafndan yaplacaktr.
+(1) Eğitim kurulunun belirlediği esaslar çerçevesinde, sosyal ve kültürel faaliyetler, kurum öğretmeni ve sosyal hizmet uzmanı tarafından birlikte yürütülecektir. Öğretmen veya sosyal hizmet uzmanının bulunmaması hâlinde psikolog, eğitimden sorumlu II.müdür veya idare memuru, bunların da olmaması durumunda bu faaliyetler, infaz ve koruma başmemuru veya infaz ve koruma memuru tarafından yapılacaktır.
 
 B- Konferans ve Seminerler
 
-(1) Hükümlülerin ve tutuklularn, kiisel, sosyal, kültürel, meslekî, ahlâkî ve salk yönünden gelimelerini salayacak, insan haklarna saygy, yurt ve ulus sevgisini gelitirecek, aile balarn güçlendirecek nitelikte konferans veya seminerler düzenlenecektir. Konumaclar, dardan temin edilecektir.
+(1) Hükümlülerin ve tutukluların, kişisel, sosyal, kültürel, meslekî, ahlâkî ve sağlık yönünden gelişmelerini sağlayacak, insan haklarına saygıyı, yurt ve ulus sevgisini geliştirecek, aile bağlarını güçlendirecek nitelikte konferans veya seminerler düzenlenecektir. Konuşmacılar, dışarıdan temin edilecektir.
 
-(2) Eitim kurulunun görüü alnmak suretiyle mümkün olduunca çok sayda hükümlü ve tutuklunun katlabilmesi için gerektiinde konferanslar gruplar hâlinde tekrar edilerek düzenlenecektir. Kurumun fizikî yaps, kapasitesi ve güvenlii gibi kstaslar deerlendirilerek kurumun en üst amirince katlmclarn ve oluturulacak gruplarn says belirlenecektir.
+(2) Eğitim kurulunun görüşü alınmak suretiyle mümkün olduğunca çok sayıda hükümlü ve tutuklunun katılabilmesi için gerektiğinde konferanslar gruplar hâlinde tekrar edilerek düzenlenecektir. Kurumun fizikî yapısı, kapasitesi ve güvenliği gibi kıstaslar değerlendirilerek kurumun en üst amirince katılımcıların ve oluşturulacak grupların sayısı belirlenecektir.
 
-(3) Konferans metinlerinin birer nüshas, konumacnn konferans metnini vermemesi hâlinde ise eitim kurulu üyelerinden birinin konferansa ait genel bilgilere ve içeriine ilikin düzenledii rapor klasörde muhafaza edilecektir. Bu klasör, adalet müfettilerinin ve Genel Müdürlük kontrolörlerinin denetimine hazr hâlde bulundurulacaktr. Önceden hazrlanp, hükümlü ve tutuklulara verilmi konferans metinleri, eitim kurulunun kararyla yetkin bir personel tarafndan tekrarlanabilecektir.
+(3) Konferans metinlerinin birer nüshası, konuşmacının konferans metnini vermemesi hâlinde ise eğitim kurulu üyelerinden birinin konferansa ait genel bilgilere ve içeriğine ilişkin düzenlediği rapor klasörde muhafaza edilecektir. Bu klasör, adalet müfettişlerinin ve Genel Müdürlük kontrolörlerinin denetimine hazır hâlde bulundurulacaktır. Önceden hazırlanıp, hükümlü ve tutuklulara verilmiş konferans metinleri, eğitim kurulunun kararıyla yetkin bir personel tarafından tekrarlanabilecektir.
 
-C- Spor Çalmalar
+C- Spor Çalışmaları
 
-(1) 11.12.2001 tarihinde imzalanan “Gençlik ve Spordan Sorumlu Devlet Bakanl ile Adalet Bakanl Arasnda Ceza nfaz Kurumlar ve Tutukevlerinde Spor ve Dier Serbest Zaman Etkinliklerine Yönelik birlii Protokol”ü gereince, Gençlik ve Spor l Müdürlükleriyle i birlii yaplarak kurumlara antrenör, hakem, uzman, spor malzemesi, spor programlar temin edilecektir. Bu ekilde çözüm üretilemedii takdirde, il veya ilçe millî eitim müdürlükleriyle temasa geçilerek ek ders ücreti karlnda beden eitimi öretmeni veya kurum personelinin görevlendirilmesi salanacaktr. Bunun da mümkün olmamas hâlinde emekli beden eitimi öretmeni, beden eitimi öretmeni yetitiren okullardan mezun olmu öretmen adaylar veya bu niteliklere sahip kiiler araclyla hükümlü ve tutuklulara spor yaptrlacak ve kurum içi turnuvalar düzenlenecektir. Kurumlarn ihtiyaç duyduu malzemelerin listesi, Gençlik ve Spor Genel Müdürlüü araclyla temin edilebilmesi için her yl Kasm ay sonuna kadar Genel Müdürlüe gönderilecektir.
+(1) 11.12.2001 tarihinde imzalanan “Gençlik ve Spordan Sorumlu Devlet Bakanlığı ile Adalet Bakanlığı Arasında Ceza İnfaz Kurumları ve Tutukevlerinde Spor ve Diğer Serbest Zaman Etkinliklerine Yönelik İşbirliği Protokol”ü gereğince, Gençlik ve Spor İl Müdürlükleriyle iş birliği yapılarak kurumlara antrenör, hakem, uzman, spor malzemesi, spor programları temin edilecektir. Bu şekilde çözüm üretilemediği takdirde, il veya ilçe millî eğitim müdürlükleriyle temasa geçilerek ek ders ücreti karşılığında beden eğitimi öğretmeni veya kurum personelinin görevlendirilmesi sağlanacaktır. Bunun da mümkün olmaması hâlinde emekli beden eğitimi öğretmeni, beden eğitimi öğretmeni yetiştiren okullardan mezun olmuş öğretmen adayları veya bu niteliklere sahip kişiler aracılığıyla hükümlü ve tutuklulara spor yaptırılacak ve kurum içi turnuvalar düzenlenecektir. Kurumların ihtiyaç duyduğu malzemelerin listesi, Gençlik ve Spor Genel Müdürlüğü aracılığıyla temin edilebilmesi için her yıl Kasım ayı sonuna kadar Genel Müdürlüğe gönderilecektir.
 
 11 / 18
 
@@ -408,31 +410,31 @@ C- Spor Çalmalar
 
 <section class="kaynak-sayfa" id="belge-sayfa-12" data-kaynak-sayfa="12">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-(2) Müdürlük tekilât olan ceza infaz kurumlarnda, sportif faaliyetler, ilgili federasyonlar bata olmak üzere, sivil toplum örgütleri ile kamu kurum ve kurulularnn i birliiyle gelitirilecektir.
+(2) Müdürlük teşkilâtı olan ceza infaz kurumlarında, sportif faaliyetler, ilgili federasyonlar başta olmak üzere, sivil toplum örgütleri ile kamu kurum ve kuruluşlarının iş birliğiyle geliştirilecektir.
 
-D- Dier Sosyal ve Kültürel Çalmalar
+D- Diğer Sosyal ve Kültürel Çalışmalar
 
-(1) Tiyatro, konser, sinema gösterimi, resim, karikatür, halk oyunlar, müzik, el sanatlar, sergi, bilgi yarmalar, münazara, satranç-dama vb. çalmalar yaplacak ve önemli gün ve haftalarn kutlanmas salanacaktr.
+(1) Tiyatro, konser, sinema gösterimi, resim, karikatür, halk oyunları, müzik, el sanatları, sergi, bilgi yarışmaları, münazara, satranç-dama vb. çalışmalar yapılacak ve önemli gün ve haftaların kutlanması sağlanacaktır.
 
-E- Sosyal ve Kültürel Çalmalara likin Ortak Hükümler
+E- Sosyal ve Kültürel Çalışmalara İlişkin Ortak Hükümler
 
-(1) Sosyal ve kültürel çalmalar, eitim kurulunun kararyla, Bakanlktan veya Cumhuriyet basavclndan ayrca izin alnmadan yaplacaktr.
+(1) Sosyal ve kültürel çalışmalar, eğitim kurulunun kararıyla, Bakanlıktan veya Cumhuriyet başsavcılığından ayrıca izin alınmadan yapılacaktır.
 
-(2) Açk ceza infaz kurumu hükümlülerinin sosyal-kültürel ve sportif faaliyetlere katlmak için kurum dna çkarlabilmeleri, etkinlik belediye ve büyükehir belediyesi snrlar içinde ise idare ve gözlem kurulunun bu konuda karar vermesi, belediye ve büyükehir belediyesi snrlar dnda ise Cumhuriyet basavclnn uygun görüü ile Bakanlktan izin alnmas suretiyle gerçekletirilecektir.
+(2) Açık ceza infaz kurumu hükümlülerinin sosyal-kültürel ve sportif faaliyetlere katılmak için kurum dışına çıkarılabilmeleri, etkinlik belediye ve büyükşehir belediyesi sınırları içinde ise idare ve gözlem kurulunun bu konuda karar vermesi, belediye ve büyükşehir belediyesi sınırları dışında ise Cumhuriyet başsavcılığının uygun görüşü ile Bakanlıktan izin alınması suretiyle gerçekleştirilecektir.
 
-**YEDNC BÖLÜM Eitim Faaliyetlerine likin Çizelgeler**
+**YEDİNCİ BÖLÜM Eğitim Faaliyetlerine İlişkin Çizelgeler**
 
-A- Hükümlü ve Tutuklu Eitim Takip Çizelgesi
+A- Hükümlü ve Tutuklu Eğitim Takip Çizelgesi
 
-(1) Yetikin ve Genç Hükümlü ve Tutuklu Eitim Takip Çizelgesi (Ek 1-A ve Ek 1-B sayl çizelge), kuruma gelen her hükümlü ve tutukluya bir örenci numaras verilerek eitim servisinde muhafaza edilecek, hükümlü ve tutuklularn eitim-öretim, sosyal- kültürel ve sportif faaliyetlere katlmlar günü gününe çizelgeye ilenecektir. Kiisel gelimeleri 6 aylk periyotlarda takip edilecek, çizelgeye kaydedilecek ve imzalanacaktr. Söz konusu çizelgeler hükümlü ve tutuklularn nakillerinde infaz dosyasna taklarak gidecekleri ceza infaz kurumuna gönderilecek veya salverildiklerinde infaz dosyasyla birlikte kaldrlacaktr. Müdürü bulunan kurumlarda çizelgenin sorumluluu kurum öretmeni ve eitimden sorumlu II. müdüre, müdürü bulunmayan kurumlarda eitimden sorumlu memura ve kurumun en üst amirine verilecek, denetimlerde çizelgeler de dikkate alnacaktr.
+(1) Yetişkin ve Genç Hükümlü ve Tutuklu Eğitim Takip Çizelgesi (Ek 1-A ve Ek 1-B sayılı çizelge), kuruma gelen her hükümlü ve tutukluya bir öğrenci numarası verilerek eğitim servisinde muhafaza edilecek, hükümlü ve tutukluların eğitim-öğretim, sosyal- kültürel ve sportif faaliyetlere katılımları günü gününe çizelgeye işlenecektir. Kişisel gelişmeleri 6 aylık periyotlarda takip edilecek, çizelgeye kaydedilecek ve imzalanacaktır. Söz konusu çizelgeler hükümlü ve tutukluların nakillerinde infaz dosyasına takılarak gidecekleri ceza infaz kurumuna gönderilecek veya salıverildiklerinde infaz dosyasıyla birlikte kaldırılacaktır. Müdürü bulunan kurumlarda çizelgenin sorumluluğu kurum öğretmeni ve eğitimden sorumlu II. müdüre, müdürü bulunmayan kurumlarda eğitimden sorumlu memura ve kurumun en üst amirine verilecek, denetimlerde çizelgeler de dikkate alınacaktır.
 
-**B- Eitim Çizelgesi**
+**B- Eğitim Çizelgesi**
 
 
 
-(1) Yetikin ve Genç Hükümlü ve Tutuklu Eitim Çizelgeleri (Ek 2-A ve Ek 2-B sayl çizelge), eitim ve iyiletirme faaliyetlerinin deerlendirilmesi, takip edilmesi ve yönlendirmelerin yaplabilmesi için müdürü bulunan ceza infaz kurumlarnda (Ocak-ubat- Mart), (Nisan-Mays-Haziran), (Temmuz-Austos-Eylül), (Ekim-Kasm-Aralk); müdürü bulunmayan ceza infaz kurumlarnda ise (Ocak-ubat-Mart-Nisan-Mays-Haziran), (Temmuz-Austos-Eylül-Ekim-Kasm-Aralk) olmak üzere belirlenmi dönemlerin bitimini müteakip Genel Müdürlüe gönderilecektir. Çizelge, kurum öretmeni ve eitimden sorumlu II. müdür tarafndan imzalanacak, kurum müdürü de çizelgedeki bilgilerin doruluunu onaylayacaktr. Müdürü bulunmayan kurumlarda eitimden sorumlu memur tarafndan imzalanacak ve kurumun en üst amiri tarafndan da bilgilerin doruluu onaylanacaktr.
+(1) Yetişkin ve Genç Hükümlü ve Tutuklu Eğitim Çizelgeleri (Ek 2-A ve Ek 2-B sayılı çizelge), eğitim ve iyileştirme faaliyetlerinin değerlendirilmesi, takip edilmesi ve yönlendirmelerin yapılabilmesi için müdürü bulunan ceza infaz kurumlarında (Ocak-Şubat- Mart), (Nisan-Mayıs-Haziran), (Temmuz-Ağustos-Eylül), (Ekim-Kasım-Aralık); müdürü bulunmayan ceza infaz kurumlarında ise (Ocak-Şubat-Mart-Nisan-Mayıs-Haziran), (Temmuz-Ağustos-Eylül-Ekim-Kasım-Aralık) olmak üzere belirlenmiş dönemlerin bitimini müteakip Genel Müdürlüğe gönderilecektir. Çizelge, kurum öğretmeni ve eğitimden sorumlu II. müdür tarafından imzalanacak, kurum müdürü de çizelgedeki bilgilerin doğruluğunu onaylayacaktır. Müdürü bulunmayan kurumlarda eğitimden sorumlu memur tarafından imzalanacak ve kurumun en üst amiri tarafından da bilgilerin doğruluğu onaylanacaktır.
 
 12 / 18
 
@@ -442,31 +444,31 @@ A- Hükümlü ve Tutuklu Eitim Takip Çizelgesi
 
 <section class="kaynak-sayfa" id="belge-sayfa-13" data-kaynak-sayfa="13">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-C- Eitim Çalmalarna likin Deerlendirme Çizelgesi
+C- Eğitim Çalışmalarına İlişkin Değerlendirme Çizelgesi
 
-(1) Yetikin ve Genç Hükümlü ve Tutuklulara Yönelik Eitim Çalmalarna likin Deerlendirme Çizelgeleri (Ek 3-A ve Ek 3-B sayl çizelge), kurumda yürütülen eitim faaliyetlerinin deerlendirilmesi için her yl Ocak aynn 15’ine kadar Genel Müdürlüün Yetikin Eitim-Öretim ube Müdürlüüne gönderilecektir. Deerlendirme çizelgesi, kurum öretmeni ve eitimden sorumlu II. müdür tarafndan imzalanacak ve kurumun en üst amiri tarafndan da bilgilerin doruluu onaylanacaktr.
+(1) Yetişkin ve Genç Hükümlü ve Tutuklulara Yönelik Eğitim Çalışmalarına İlişkin Değerlendirme Çizelgeleri (Ek 3-A ve Ek 3-B sayılı çizelge), kurumda yürütülen eğitim faaliyetlerinin değerlendirilmesi için her yıl Ocak ayının 15’ine kadar Genel Müdürlüğün Yetişkin Eğitim-Öğretim Şube Müdürlüğüne gönderilecektir. Değerlendirme çizelgesi, kurum öğretmeni ve eğitimden sorumlu II. müdür tarafından imzalanacak ve kurumun en üst amiri tarafından da bilgilerin doğruluğu onaylanacaktır.
 
-**SEKZNC BÖLÜM Psiko-Sosyal Yardm Servisi Çalmalar ve lgili Çizelgeler**
+**SEKİZİNCİ BÖLÜM Psiko-Sosyal Yardım Servisi Çalışmaları ve İlgili Çizelgeler**
 
-A- Psiko-sosyal Yardm Servisi Çalma Esaslar
+A- Psiko-sosyal Yardım Servisi Çalışma Esasları
 
-(1)Psiko-sosyal yardm servisi çalmalar “Standartlar Sistemi” çerçevesinde oluturulup, kurumlara gönderilen “yiletirme Haritas” kapsamnda yürütülecektir. Psikolog ve sosyal çalmacnn görev yapt psiko-sosyal yardm servisinde, psiko-sosyal yardm programlar eitimini alan personel de çalacaktr.
+(1)Psiko-sosyal yardım servisi çalışmaları “Standartlar Sistemi” çerçevesinde oluşturulup, kurumlara gönderilen “İyileştirme Haritası” kapsamında yürütülecektir. Psikolog ve sosyal çalışmacının görev yaptığı psiko-sosyal yardım servisinde, psiko-sosyal yardım programları eğitimini alan personel de çalışacaktır.
 
-(2) Personel ile hükümlü ve tutuklularn ruh ve beden salna ilikin koruyucu, gelitirici programlar aratran, uygulayan ve psikolojik destek ve müdahalede bulunan psiko-sosyal yardm servisi için bamsz bir “grup çalma odas” oluturulacaktr.
+(2) Personel ile hükümlü ve tutukluların ruh ve beden sağlığına ilişkin koruyucu, geliştirici programları araştıran, uygulayan ve psikolojik destek ve müdahalede bulunan psiko-sosyal yardım servisi için bağımsız bir “grup çalışma odası” oluşturulacaktır.
 
-(3) Kuruma yeni gelen hükümlü ve tutukluya psiko – sosyal yardm servisi tarafndan sunulan hizmetler anlatlacaktr. Dilekçe ile psiko-sosyal yardm servisine bavuruda bulunan, psiko-sosyal yardm servisinin gerekli gördüü veya kurum idaresi ve kurum personelinin yönlendirdii hükümlü ve tutuklularn tamam ile bireysel görümelerin yaplmas salanacaktr. Grup çalmalarna katlacak hükümlü ve tutuklular, psiko-sosyal yardm servisinin teklifi üzerine idare ve gözlem kurulunun onay ile belirlenecektir.
+(3) Kuruma yeni gelen hükümlü ve tutukluya psiko – sosyal yardım servisi tarafından sunulan hizmetler anlatılacaktır. Dilekçe ile psiko-sosyal yardım servisine başvuruda bulunan, psiko-sosyal yardım servisinin gerekli gördüğü veya kurum idaresi ve kurum personelinin yönlendirdiği hükümlü ve tutukluların tamamı ile bireysel görüşmelerin yapılması sağlanacaktır. Grup çalışmalarına katılacak hükümlü ve tutuklular, psiko-sosyal yardım servisinin teklifi üzerine idare ve gözlem kurulunun onayı ile belirlenecektir.
 
-(4) Hükümlü ve tutuklularn psiko – sosyal yardm servisi çalmalarndan yararlandrlmas: Bireysel görüme yaplacak hükümlü ve tutuklularn listesi güvenlik ve gözetim servisi aracl ile gelen dilekçelere göre plânlanarak ayn gün içinde eitimden sorumlu II. müdür ile güvenlik ve gözetim servisine bildirilecektir. Grup çalmalarna katlacak hükümlü ve tutuklularn listesi ise bir hafta öncesinden, çalmann tarih ve yeri belirtilerek kurum I. müdürü ile II. müdürlere ve güvenlik ve gözetim servisine gönderilecektir. Bir sureti de güvenlik ve gözetim servisi personeline duyurulmas, personelin konuya duyarl olmas ve ileyie katkda bulunmas amacyla personel ilân panosuna aslacaktr. Kurum I. müdürü grup çalmasnn aksatlmadan yürütülmesinden, eitimden sorumlu II. müdür ortaya çkabilecek tüm aksaklklarn giderilmesinden ve hükümlü ile tutuklularn çalma yerinde ve zamannda hazr edilmesinden sorumludur. Dier II. müdürler ile güvenlik ve gözetim servisi personeli çalmalarn aksatlmadan yürütülmesine yardmc olacaktr.
+(4) Hükümlü ve tutukluların psiko – sosyal yardım servisi çalışmalarından yararlandırılması: Bireysel görüşme yapılacak hükümlü ve tutukluların listesi güvenlik ve gözetim servisi aracılığı ile gelen dilekçelere göre plânlanarak aynı gün içinde eğitimden sorumlu II. müdür ile güvenlik ve gözetim servisine bildirilecektir. Grup çalışmalarına katılacak hükümlü ve tutukluların listesi ise bir hafta öncesinden, çalışmanın tarih ve yeri belirtilerek kurum I. müdürü ile II. müdürlere ve güvenlik ve gözetim servisine gönderilecektir. Bir sureti de güvenlik ve gözetim servisi personeline duyurulması, personelin konuya duyarlı olması ve işleyişe katkıda bulunması amacıyla personel ilân panosuna asılacaktır. Kurum I. müdürü grup çalışmasının aksatılmadan yürütülmesinden, eğitimden sorumlu II. müdür ortaya çıkabilecek tüm aksaklıkların giderilmesinden ve hükümlü ile tutukluların çalışma yerinde ve zamanında hazır edilmesinden sorumludur. Diğer II. müdürler ile güvenlik ve gözetim servisi personeli çalışmaların aksatılmadan yürütülmesine yardımcı olacaktır.
 
-**B- Yüksek Güvenlikli Ceza nfaz Kurumlarnda Psiko-sosyal Yardm Servisi Çalmalarna likin Esaslar**
+**B- Yüksek Güvenlikli Ceza İnfaz Kurumlarında Psiko-sosyal Yardım Servisi Çalışmalarına İlişkin Esaslar**
 
 
 
-(1) Sekizinci Bölümde düzenlenen “Psiko-sosyal Yardm Servisi Çalma Esaslar” çerçevesinde; yüksek güvenlikli kapal ceza infaz kurumlarnda ve kapal ceza infaz kurumlarnn yüksek güvenlikli bölümlerinde kalan hükümlüler, bireysel veya 10 kiiyi amayacak ekilde grup hâlinde psiko-sosyal yardm çalmalarndan yararlandrlacaktr.
+(1) Sekizinci Bölümde düzenlenen “Psiko-sosyal Yardım Servisi Çalışma Esasları” çerçevesinde; yüksek güvenlikli kapalı ceza infaz kurumlarında ve kapalı ceza infaz kurumlarının yüksek güvenlikli bölümlerinde kalan hükümlüler, bireysel veya 10 kişiyi aşmayacak şekilde grup hâlinde psiko-sosyal yardım çalışmalarından yararlandırılacaktır.
 
-(2) Yüksek güvenlikli kapal ceza infaz kurumlarnda ve kapal ceza infaz kurumlarnn yüksek güvenlikli bölümlerinde kalan hükümlü ve tutuklulardan;
+(2) Yüksek güvenlikli kapalı ceza infaz kurumlarında ve kapalı ceza infaz kurumlarının yüksek güvenlikli bölümlerinde kalan hükümlü ve tutuklulardan;
 
 13 / 18
 
@@ -476,27 +478,27 @@ A- Psiko-sosyal Yardm Servisi Çalma Esaslar
 
 <section class="kaynak-sayfa" id="belge-sayfa-14" data-kaynak-sayfa="14">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-a)Arlatrlm müebbet hapis cezas alm hükümlülere öncelikle bireyselletirilmi psiko-sosyal yardm programlar uygulanacaktr. Uygulanan programlar sonucunda bu çalmalarda gösterdii gayret ve iyi hâle göre idare ve gözlem kurulu kararyla sadece kendileriyle ayn ünitede kalan hükümlülerle birlikte snrl olarak, grup hâlinde psiko-sosyal yardm programlarna katlmalarna izin verilecektir.
+a)Ağırlaştırılmış müebbet hapis cezası almış hükümlülere öncelikle bireyselleştirilmiş psiko-sosyal yardım programları uygulanacaktır. Uygulanan programlar sonucunda bu çalışmalarda gösterdiği gayret ve iyi hâle göre idare ve gözlem kurulu kararıyla sadece kendileriyle aynı ünitede kalan hükümlülerle birlikte sınırlı olarak, grup hâlinde psiko-sosyal yardım programlarına katılmalarına izin verilecektir.
 
-(b) Yüksek güvenlikli ceza infaz kurumlar ile kapal ceza infaz kurumlarnn yüksek güvenlikli bölümlerinde bulunan dier hükümlü ve tutuklular psiko-sosyal yardm çalmalarna, güvenlik bakmndan tehlike yaratmad ölçüde bir araya getirilerek katlacaklardr.
+(b) Yüksek güvenlikli ceza infaz kurumları ile kapalı ceza infaz kurumlarının yüksek güvenlikli bölümlerinde bulunan diğer hükümlü ve tutuklular psiko-sosyal yardım çalışmalarına, güvenlik bakımından tehlike yaratmadığı ölçüde bir araya getirilerek katılacaklardır.
 
-(3) Standartlar sistemi çerçevesinde iyiletirme haritasnda belirlenen programlara hükümlü ve tutuklularn katlmalar, ceza infaz kurumu idaresi tarafndan tevik edilecektir. Kurumlarn bu çalmalar; gerçekletirilen psiko-sosyal yardm faaliyetlerinin saysna, niteliine ve katlm saysna göre Genel Müdürlük tarafndan not verilerek takip edilecektir.
+(3) Standartlar sistemi çerçevesinde iyileştirme haritasında belirlenen programlara hükümlü ve tutukluların katılmaları, ceza infaz kurumu idaresi tarafından teşvik edilecektir. Kurumların bu çalışmaları; gerçekleştirilen psiko-sosyal yardım faaliyetlerinin sayısına, niteliğine ve katılım sayısına göre Genel Müdürlük tarafından not verilerek takip edilecektir.
 
-C- Psiko-Sosyal Yardm Servisi Çalmalarna likin Çizelgeler
+C- Psiko-Sosyal Yardım Servisi Çalışmalarına İlişkin Çizelgeler
 
-(1) Yetikin ve Genç Psiko-sosyal Yardm Servisi Çalmalarna likin Çizelge (Ek 4- A ve Ek 4-B sayl çizelge): Bu çizelge, psiko-sosyal yardm servisi çalmalarnn deerlendirilmesi, takip edilmesi ve yönlendirmelerin yaplmas için müdürü bulunan ceza infaz kurumlarnda (Ocak-ubat-Mart), (Nisan-Mays-Haziran), (Temmuz-Austos-Eylül), (Ekim-Kasm-Aralk); olmak üzere belirlenmi dönemleri müteakip Genel Müdürlüe gönderilecektir. Psikolog ve sosyal çalmac ile eitimden sorumlu II.müdür tarafndan doldurulup imzalanacak ve kurum müdürü de çizelgedeki bilgilerin doruluunu onaylayacaktr.
+(1) Yetişkin ve Genç Psiko-sosyal Yardım Servisi Çalışmalarına İlişkin Çizelge (Ek 4- A ve Ek 4-B sayılı çizelge): Bu çizelge, psiko-sosyal yardım servisi çalışmalarının değerlendirilmesi, takip edilmesi ve yönlendirmelerin yapılması için müdürü bulunan ceza infaz kurumlarında (Ocak-Şubat-Mart), (Nisan-Mayıs-Haziran), (Temmuz-Ağustos-Eylül), (Ekim-Kasım-Aralık); olmak üzere belirlenmiş dönemleri müteakip Genel Müdürlüğe gönderilecektir. Psikolog ve sosyal çalışmacı ile eğitimden sorumlu II.müdür tarafından doldurulup imzalanacak ve kurum müdürü de çizelgedeki bilgilerin doğruluğunu onaylayacaktır.
 
-(2) Yetikin ve Genç Hükümlü ve Tutuklulara Yönelik Psiko-sosyal Yardm Çalmalarna likin Deerlendirme Çizelgesi (Ek 5 sayl çizelge): Kurumda yürütülen psiko-sosyal yardm servisi çalmalarnn deerlendirilmesi için her yl Ocak aynn 15’ine kadar Genel Müdürlüün yiletirme ubesine gönderilecektir. Deerlendirme çizelgesi, psikolog ve sosyal çalmac ile eitimden sorumlu II.müdür tarafndan imzalanacak ve kurum müdürü tarafndan da bilgilerin doruluu onaylanacaktr.
+(2) Yetişkin ve Genç Hükümlü ve Tutuklulara Yönelik Psiko-sosyal Yardım Çalışmalarına İlişkin Değerlendirme Çizelgesi (Ek 5 sayılı çizelge): Kurumda yürütülen psiko-sosyal yardım servisi çalışmalarının değerlendirilmesi için her yıl Ocak ayının 15’ine kadar Genel Müdürlüğün İyileştirme Şubesine gönderilecektir. Değerlendirme çizelgesi, psikolog ve sosyal çalışmacı ile eğitimden sorumlu II.müdür tarafından imzalanacak ve kurum müdürü tarafından da bilgilerin doğruluğu onaylanacaktır.
 
-D- Psiko-Sosyal Yardm Servisi Çalmalarna likin Formlar
+D- Psiko-Sosyal Yardım Servisi Çalışmalarına İlişkin Formlar
 
-(1) Gözlem ve snflandrma formunun psikolog ve sosyal çalmaclar tarafndan doldurulmas gereken bölümlerinin “Gözlem ve Snflandrma Merkezleri Yönetmelii” dorultusunda kurum müdürünün denetim ve takibinde doldurulmas salanacaktr.
+(1) Gözlem ve sınıflandırma formunun psikolog ve sosyal çalışmacılar tarafından doldurulması gereken bölümlerinin “Gözlem ve Sınıflandırma Merkezleri Yönetmeliği” doğrultusunda kurum müdürünün denetim ve takibinde doldurulması sağlanacaktır.
 
-(2) Yetikin ve Genç Hükümlü ve Tutuklu Analarnn Yannda Kalan Çocuklarla lgili Form (Ek 4-A ve Ek 4-B sayl form): Hükümlü ve tutuklu analarnn yannda kalan çocuklarn durumunu bildirmek için kuruma geldii gün sosyal çalmac ve psikolog tarafndan doldurulacak, Genel Müdürlüün yiletirme ubesine gönderilecektir. Çocuklarn durumunda anasnn salverilmesi, yaknlarna teslim edilmesi, kree balamas vb. deiiklikler olmas hâlinde söz konusu form tekrar gönderilecektir. 23.7.2002 tarihinde imzalanan “Sosyal Hizmetler ve Çocuk Esirgeme Kurumundan Sorumlu Devlet Bakanl ile Adalet Bakanl birlii Protokol”ü uyarnca, anasnn yannda kalan çocuklarn kurum d kre seçeneklerinden yararlandrlmas salanacaktr.
+(2) Yetişkin ve Genç Hükümlü ve Tutuklu Analarının Yanında Kalan Çocuklarla İlgili Form (Ek 4-A ve Ek 4-B sayılı form): Hükümlü ve tutuklu analarının yanında kalan çocukların durumunu bildirmek için kuruma geldiği gün sosyal çalışmacı ve psikolog tarafından doldurulacak, Genel Müdürlüğün İyileştirme Şubesine gönderilecektir. Çocukların durumunda anasının salıverilmesi, yakınlarına teslim edilmesi, kreşe başlaması vb. değişiklikler olması hâlinde söz konusu form tekrar gönderilecektir. 23.7.2002 tarihinde imzalanan “Sosyal Hizmetler ve Çocuk Esirgeme Kurumundan Sorumlu Devlet Bakanlığı ile Adalet Bakanlığı İşbirliği Protokol”ü uyarınca, anasının yanında kalan çocukların kurum dışı kreş seçeneklerinden yararlandırılması sağlanacaktır.
 
-(3) Hükümlü Tutuklu Ön Görüme Tanma ve Takip Formu (EK 5A ve 5B sayl form): Kuruma yeni gelen hükümlü ve tutuklular tanmak ve gelecekte bu bilgilerden yararlanmak amacyla, kendileriyle ön görüme yaplarak gerekli bilgiler formun tanma bölümüne ilenecektir. Hükümlü ve tutuklularla yaplan bireysel görümeler, daha sonraki
+(3) Hükümlü Tutuklu Ön Görüşme Tanıma ve Takip Formu (EK 5A ve 5B sayılı form): Kuruma yeni gelen hükümlü ve tutukluları tanımak ve gelecekte bu bilgilerden yararlanmak amacıyla, kendileriyle ön görüşme yapılarak gerekli bilgiler formun tanıma bölümüne işlenecektir. Hükümlü ve tutuklularla yapılan bireysel görüşmeler, daha sonraki
 
 14 / 18
 
@@ -506,29 +508,29 @@ D- Psiko-Sosyal Yardm Servisi Çalmalarna likin Formlar
 
 <section class="kaynak-sayfa" id="belge-sayfa-15" data-kaynak-sayfa="15">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-görümeler için kaynak oluturmas ve kurumlarda sürekliliin salanmas için kayt altna alnacak ve formun takip bölümüne ilenecektir.
+görüşmeler için kaynak oluşturması ve kurumlarda sürekliliğin sağlanması için kayıt altına alınacak ve formun takip bölümüne işlenecektir.
 
-(4) Grup Çalmalar Deerlendirme Formu (EK 6A ve 6B sayl form): Grup oturumlar tamamlandktan sonra grubun oluturulma amacna uygun olarak ulalmak istenen hedeflere ne derece ulald, programn ne derece baarl olduu hakknda genel bir deerlendirme yaplarak forma ilenecektir.
+(4) Grup Çalışmaları Değerlendirme Formu (EK 6A ve 6B sayılı form): Grup oturumları tamamlandıktan sonra grubun oluşturulma amacına uygun olarak ulaşılmak istenen hedeflere ne derece ulaşıldığı, programın ne derece başarılı olduğu hakkında genel bir değerlendirme yapılarak forma işlenecektir.
 
-(5) Kriz Durumlar Müdahale Formu (EK 7 sayl form): Bu forma; hükümlü ve tutuklulara acil müdahale gerektiren durumlarla ilgili, yaplacak görümeleri ve yönlendirmeleri belirtir bilgiler yazlacaktr. Tüm kriz durumlarndan sonra krizin niteliine göre en geç üç gün içerisinde hükümlü ve tutuklularla görüme yaplarak kriz durumlar müdahale formu doldurulacaktr.
+(5) Kriz Durumları Müdahale Formu (EK 7 sayılı form): Bu forma; hükümlü ve tutuklulara acil müdahale gerektiren durumlarla ilgili, yapılacak görüşmeleri ve yönlendirmeleri belirtir bilgiler yazılacaktır. Tüm kriz durumlarından sonra krizin niteliğine göre en geç üç gün içerisinde hükümlü ve tutuklularla görüşme yapılarak kriz durumları müdahale formu doldurulacaktır.
 
-(6) Bu baln 3 ve 5 numaral bentlerinde belirtilen formlar, hükümlü ve tutuklularn sevk ve nakillerinde kapal zarfa konulup, mühürlenecek ve hükümlü veya tutuklunun salk dosyas ile birlikte ayn anda gönderilecektir. Hükümlü ve tutuklu, baka bir kuruma sevk veya nakil edildiinde ise ayn ilemler tekrar edilip süreklilik salanacaktr. Bu formlar, hükümlü ve tutuklularn salverilmelerinde kapal zarfa konulup, mühürlenecek ve infaz dosyasna taklarak saklanacaktr. E- Formlar ve Çizelgelerin Yenilenmesi
+(6) Bu başlığın 3 ve 5 numaralı bentlerinde belirtilen formlar, hükümlü ve tutukluların sevk ve nakillerinde kapalı zarfa konulup, mühürlenecek ve hükümlü veya tutuklunun sağlık dosyası ile birlikte aynı anda gönderilecektir. Hükümlü ve tutuklu, başka bir kuruma sevk veya nakil edildiğinde ise aynı işlemler tekrar edilip süreklilik sağlanacaktır. Bu formlar, hükümlü ve tutukluların salıverilmelerinde kapalı zarfa konulup, mühürlenecek ve infaz dosyasına takılarak saklanacaktır. E- Formlar ve Çizelgelerin Yenilenmesi
 
-(1) Ekli listelerde yer alan formlar ve çizelgeler ihtiyaç duyulmas halinde Genel Müdürlükçe yeniden belirlenebilecektir.
+(1) Ekli listelerde yer alan formlar ve çizelgeler ihtiyaç duyulması halinde Genel Müdürlükçe yeniden belirlenebilecektir.
 
-**DOKUZUNCU BÖLÜM Eitim Servisi Çalanlarna likin Hususlar**
+**DOKUZUNCU BÖLÜM Eğitim Servisi Çalışanlarına İlişkin Hususlar**
 
-A- Kurum Öretmenlerinin Görevleri
+A- Kurum Öğretmenlerinin Görevleri
 
-(1) Mevzuatta belirtilenlerin yan sra, kuruma ilk geldii andan itibaren hükümlü ve tutuklularn örenim durumlarn tespit edecek, eitim-öretim haklar, kurumda yürütülen eitim-öretim, sosyal-kültürel faaliyetler hakknda bilgi verecek, faaliyetlere katlmalarn tevik edecek, kamu kurum ve kurulular, sivil toplum kurulular gibi kurum ve kurulularla irtibata geçerek eitim-öretim, meslekî eitim, sosyal ve kültürel faaliyetleri daha verimli hâle getirecektir.
+(1) Mevzuatta belirtilenlerin yanı sıra, kuruma ilk geldiği andan itibaren hükümlü ve tutukluların öğrenim durumlarını tespit edecek, eğitim-öğretim hakları, kurumda yürütülen eğitim-öğretim, sosyal-kültürel faaliyetler hakkında bilgi verecek, faaliyetlere katılmalarını teşvik edecek, kamu kurum ve kuruluşları, sivil toplum kuruluşları gibi kurum ve kuruluşlarla irtibata geçerek eğitim-öğretim, meslekî eğitim, sosyal ve kültürel faaliyetleri daha verimli hâle getirecektir.
 
-(2) Kurum öretmenlerinin eitim ve öretim ile sosyal ve kültürel faaliyetleri yürütmek için gerekli olan telefon, faks, internet ve kurum aracn kullanmalar ve yardmc personelden yararlanmalar kurum idaresi tarafndan salanacak ve onlarn bu çalmalarna destek olunacaktr.
+(2) Kurum öğretmenlerinin eğitim ve öğretim ile sosyal ve kültürel faaliyetleri yürütmek için gerekli olan telefon, faks, internet ve kurum aracını kullanmaları ve yardımcı personelden yararlanmaları kurum idaresi tarafından sağlanacak ve onların bu çalışmalarına destek olunacaktır.
 
-B- lköretim Müfettilerinin Kurum Öretmenlerini Teftii
+B- İlköğretim Müfettişlerinin Kurum Öğretmenlerini Teftişi
 
-(1) 21.2.2000 tarihli “Millî Eitim Bakanl ile Adalet Bakanl birliinde Ceza nfaz Kurumlar ve Tutukevlerindeki Hükümlü ve Tutuklulara Yönelik Çeitli Eitim Faaliyetlerinin Düzenlenmesine Dair birlii Protokolü’nün 5. maddesi uyarnca ceza infaz kurumlarnn kadrolu öretmenlerinin gerek kendilerini gelitirebilmeleri, gerekse eitim hizmetlerinin kalitesinin artrlabilmesi için ilköretim müfettileri tarafndan periyodik olarak tefti ve denetimleri yaplacak, ihtiyaç hâlinde çeitli kurs ve seminerlere alnmalar salanacaktr. Kurumun en üst amirleri, öretmenlerin, her yl en geç Eylül aynn birinci haftas sonuna kadar, denetimlerinin yaplmas konusunda il millî eitim müdürlüklerine bavuracak, ayrca Millî Eitim Bakanl il müdürlüklerince il veya ilçelerde açlacak kurs ve seminerlere katlmalar için giriimde bulunulacaktr.
+(1) 21.2.2000 tarihli “Millî Eğitim Bakanlığı ile Adalet Bakanlığı İşbirliğinde Ceza İnfaz Kurumları ve Tutukevlerindeki Hükümlü ve Tutuklulara Yönelik Çeşitli Eğitim Faaliyetlerinin Düzenlenmesine Dair İşbirliği Protokolü’nün 5. maddesi uyarınca ceza infaz kurumlarının kadrolu öğretmenlerinin gerek kendilerini geliştirebilmeleri, gerekse eğitim hizmetlerinin kalitesinin artırılabilmesi için ilköğretim müfettişleri tarafından periyodik olarak teftiş ve denetimleri yapılacak, ihtiyaç hâlinde çeşitli kurs ve seminerlere alınmaları sağlanacaktır. Kurumun en üst amirleri, öğretmenlerin, her yıl en geç Eylül ayının birinci haftası sonuna kadar, denetimlerinin yapılması konusunda il millî eğitim müdürlüklerine başvuracak, ayrıca Millî Eğitim Bakanlığı il müdürlüklerince il veya ilçelerde açılacak kurs ve seminerlere katılmaları için girişimde bulunulacaktır.
 
 15 / 18
 
@@ -538,43 +540,43 @@ B- lköretim Müfettilerinin Kurum Öretmenlerini Teftii
 
 <section class="kaynak-sayfa" id="belge-sayfa-16" data-kaynak-sayfa="16">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
 ## ONUNCU BÖLÜM
 
-**Dier ler**
+**Diğer İşler**
 
-A- Sesleni Gazetesi’nin Yaym
+A- Sesleniş Gazetesi’nin Yayımı
 
-(1) 8.8.2001 tarihli Bakan Onayyla ayda bir yaymlanan “Sesleni Gazetesi”nde; Bakanlk, Genel Müdürlük ve tara haberleri ile röportajlarn yan sra, hükümlü ve tutuklularn sanat ve edebiyat yeteneklerini gelitirici ve elendirici de olmas amacyla an, iir, öykü, karikatür, spor, bulmaca gibi köelere yer verilmesi ve daha çok hükümlü ve tutuklular tarafndan üretilen eserlerin yaymlanmas öngörülmütür. Bu nedenle;
+(1) 8.8.2001 tarihli Bakan Onayıyla ayda bir yayımlanan “Sesleniş Gazetesi”nde; Bakanlık, Genel Müdürlük ve taşra haberleri ile röportajların yanı sıra, hükümlü ve tutukluların sanat ve edebiyat yeteneklerini geliştirici ve eğlendirici de olması amacıyla anı, şiir, öykü, karikatür, spor, bulmaca gibi köşelere yer verilmesi ve daha çok hükümlü ve tutuklular tarafından üretilen eserlerin yayımlanması öngörülmüştür. Bu nedenle;
 
-a) Kurumlardaki tüm personel ile hükümlü ve tutuklulara Gazete hakknda duyuru yaplacaktr.
+a) Kurumlardaki tüm personel ile hükümlü ve tutuklulara Gazete hakkında duyuru yapılacaktır.
 
-b) Personel ile hükümlü ve tutuklularn Gazeteye katklar salanacaktr.
+b) Personel ile hükümlü ve tutukluların Gazeteye katkıları sağlanacaktır.
 
-c) Gazeteyle ilgili her türlü yazma dorudan Ankara Açk Ceza nfaz Kurumu Müdürlüü ile yaplacak ve eserler de bu kuruma gönderilecektir.
+c) Gazeteyle ilgili her türlü yazışma doğrudan Ankara Açık Ceza İnfaz Kurumu Müdürlüğü ile yapılacak ve eserler de bu kuruma gönderilecektir.
 
-ç) Kuruma gönderilen Gazetelerin aylk bir nüshas biriktirilecek, yl sonunda ciltlenerek kurum kütüphanesi ya da kitaplnda muhafaza edilecektir.
+ç) Kuruma gönderilen Gazetelerin aylık bir nüshası biriktirilecek, yıl sonunda ciltlenerek kurum kütüphanesi ya da kitaplığında muhafaza edilecektir.
 
-d) Gazetenin bütün hükümlü ve tutuklular tarafndan okunmasn salayacak ekilde datm yaplacaktr.
+d) Gazetenin bütün hükümlü ve tutuklular tarafından okunmasını sağlayacak şekilde dağıtımı yapılacaktır.
 
-e) Kuruma gönderilen Gazetenin yetersiz olmas hâlinde, Ankara Açk Ceza nfaz Kurumu Müdürlüünden yeterli sayda Gazete istenecektir.
+e) Kuruma gönderilen Gazetenin yetersiz olması hâlinde, Ankara Açık Ceza İnfaz Kurumu Müdürlüğünden yeterli sayıda Gazete istenecektir.
 
-f) Sesleni Gazetesi’nde yaymlanmak üzere gönderilecek yazlar eitim servisi tarafndan incelenerek imlâ hatas ve anlatm bozukluklar gibi eksiklikler giderildikten sonra Ankara Açk Ceza nfaz Kurumuna gönderilecektir.
+f) Sesleniş Gazetesi’nde yayımlanmak üzere gönderilecek yazılar eğitim servisi tarafından incelenerek imlâ hatası ve anlatım bozuklukları gibi eksiklikler giderildikten sonra Ankara Açık Ceza İnfaz Kurumuna gönderilecektir.
 
-g) Gazetede yaymlanmas için gönderilen eserler, güncelliini yitirmeden en ksa sürede Ankara Açk Ceza nfaz Kurumuna ulatrlacaktr.
+g) Gazetede yayımlanması için gönderilen eserler, güncelliğini yitirmeden en kısa sürede Ankara Açık Ceza İnfaz Kurumuna ulaştırılacaktır.
 
-**B-Yardm Kurulular**
+**B-Yardım Kuruluşları**
 
-(1) 9.12.2004 tarih ve 25665 sayl Resmî Gazetede yaymlanarak yürürlüe giren 5263 sayl Sosyal Yardmlama ve Dayanma Genel Müdürlüü Tekilât ve Görevleri Hakknda Kanun uyarnca, yoksul veya madur vatandalar ile ailelerine yardm yaplmaktadr.
+(1) 9.12.2004 tarih ve 25665 sayılı Resmî Gazetede yayımlanarak yürürlüğe giren 5263 sayılı Sosyal Yardımlaşma ve Dayanışma Genel Müdürlüğü Teşkilâtı ve Görevleri Hakkında Kanun uyarınca, yoksul veya mağdur vatandaşlar ile ailelerine yardım yapılmaktadır.
 
-(2) Hükümlü ve tutuklularn kendileri ve/veya aileleri için sosyal yardmlama ve dayanma vakfndan ceza infaz kurumlar araclyla aynî veya nakdî yardm talep etmeleri hâlinde aadaki esaslara göre ilem yaplacaktr:
+(2) Hükümlü ve tutukluların kendileri ve/veya aileleri için sosyal yardımlaşma ve dayanışma vakfından ceza infaz kurumları aracılığıyla aynî veya nakdî yardım talep etmeleri hâlinde aşağıdaki esaslara göre işlem yapılacaktır:
 
-a) Sosyal yardmlama ve dayanma vakflarndan yardm talebinde bulunulurken, ilgiliden ve infaz dosyasndan alnacak bilgi, ikamet ettii muhtarlktan alnacak fakirlik il muhaberi, isim, adres belirtilecektir. Bavuru aile için yaplacaksa yardm alacak olann hükümlü veya tutuklu ile olan yaknlk derecesi de bildirilecektir.
+a) Sosyal yardımlaşma ve dayanışma vakıflarından yardım talebinde bulunulurken, ilgiliden ve infaz dosyasından alınacak bilgi, ikamet ettiği muhtarlıktan alınacak fakirlik il muhaberi, isim, adres belirtilecektir. Başvuru aile için yapılacaksa yardım alacak olanın hükümlü veya tutuklu ile olan yakınlık derecesi de bildirilecektir.
 
-b) Yardm hükümlü veya tutuklu için isteniyorsa kurumun bulunduu, ailesi için isteniyorsa ikamet ettikleri il veya ilçedeki sosyal yardmlama ve dayanma vakf bakanlklarna kurum müdürlükleri tarafndan dorudan bavuru yaplacaktr.
+b) Yardım hükümlü veya tutuklu için isteniyorsa kurumun bulunduğu, ailesi için isteniyorsa ikamet ettikleri il veya ilçedeki sosyal yardımlaşma ve dayanışma vakfı başkanlıklarına kurum müdürlükleri tarafından doğrudan başvuru yapılacaktır.
 
-(3) Sivil toplum kurulular ile balantlarn kurulmas, mevcut ilikilerin gelitirilmesi için eitim servisi, psiko-sosyal yardm servisi görevlileri ve eitimden sorumlu II. müdür görevlendirilecektir. Ceza infaz kurumlarnda yürütülen eitim çalmalarnn desteklenmesi ve sosyal kültürel faaliyetlerin düzenlenmesi, i ve meslek eitimi kurslarna katlan maddî durumu yetersiz hükümlü ve tutuklulara malzeme temin edilmesi, ihtiyac olan hükümlü ve tutuklulara yardm yaplmas ve yararl görülen dier konularda eitim kurulu karar alnarak sivil toplum kurulular ile i birlii yaplacaktr.
+(3) Sivil toplum kuruluşları ile bağlantıların kurulması, mevcut ilişkilerin geliştirilmesi için eğitim servisi, psiko-sosyal yardım servisi görevlileri ve eğitimden sorumlu II. müdür görevlendirilecektir. Ceza infaz kurumlarında yürütülen eğitim çalışmalarının desteklenmesi ve sosyal kültürel faaliyetlerin düzenlenmesi, iş ve meslek eğitimi kurslarına katılan maddî durumu yetersiz hükümlü ve tutuklulara malzeme temin edilmesi, ihtiyacı olan hükümlü ve tutuklulara yardım yapılması ve yararlı görülen diğer konularda eğitim kurulu kararı alınarak sivil toplum kuruluşları ile iş birliği yapılacaktır.
 
 16 / 18
 
@@ -584,21 +586,21 @@ b) Yardm hükümlü veya tutuklu için isteniyorsa kurumun bulunduu, ailesi i�
 
 <section class="kaynak-sayfa" id="belge-sayfa-17" data-kaynak-sayfa="17">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-**C- Kamu Kurum ve Kurulularndan Temin Edilecek Broür, Afi ile Kitap ve Kitapçklar**
+**C- Kamu Kurum ve Kuruluşlarından Temin Edilecek Broşür, Afiş ile Kitap ve Kitapçıklar**
 
 
 
-(1) Ceza infaz kurumlarnda bulunan hükümlü ve tutuklu, ziyaretçi ve personeli bilgilendirmek, bilinçlendirmek amacyla; sigara, alkol, uyuturucu ve madde bamll, bulac hastalklar, ruh sal bozukluklar (depresyon, anksiyete), trafik, eitim vb. konularda aydnlatc, açklayc broür ve afiler temin edilerek kurumda ilgililerin kolaylkla ulaabilecekleri kütüphane, ziyaretçi mahalli ve ortak kullanma açk yerlere konulacaktr.
+(1) Ceza infaz kurumlarında bulunan hükümlü ve tutuklu, ziyaretçi ve personeli bilgilendirmek, bilinçlendirmek amacıyla; sigara, alkol, uyuşturucu ve madde bağımlılığı, bulaşıcı hastalıklar, ruh sağlığı bozuklukları (depresyon, anksiyete), trafik, eğitim vb. konularda aydınlatıcı, açıklayıcı broşür ve afişler temin edilerek kurumda ilgililerin kolaylıkla ulaşabilecekleri kütüphane, ziyaretçi mahalli ve ortak kullanıma açık yerlere konulacaktır.
 
-(2) Broür, afi, kitap ve kitapçklar kamu kurum ve kurulularnn il temsilciliklerinden veya kamu yararna çalan sivil toplum kurulularndan temin edilecektir.
+(2) Broşür, afiş, kitap ve kitapçıklar kamu kurum ve kuruluşlarının il temsilciliklerinden veya kamu yararına çalışan sivil toplum kuruluşlarından temin edilecektir.
 
-ONBRNC BÖLÜM Yürürlükten Kaldrlan Genelge
+ONBİRİNCİ BÖLÜM Yürürlükten Kaldırılan Genelge
 
-(1) Ceza infaz kurumlarnda genç ve yetikin hükümlü ve tutuklulara uygulanacak eitim ve iyiletirme çalmalarna ilikin usul ve esaslar göstermek, mevzuatn uygulanmasn kolaylatrmak ve uygulamada ortaya çkan sorunlar gidermek amacyla çkarlan 23/07/2007 tarihli ve 46/1 sayl Genelge yürürlüe girdiinden, 01/01/2006 tarihli ve 46 no’lu Genelge yürürlükten kaldrlmtr.
+(1) Ceza infaz kurumlarında genç ve yetişkin hükümlü ve tutuklulara uygulanacak eğitim ve iyileştirme çalışmalarına ilişkin usul ve esasları göstermek, mevzuatın uygulanmasını kolaylaştırmak ve uygulamada ortaya çıkan sorunları gidermek amacıyla çıkarılan 23/07/2007 tarihli ve 46/1 sayılı Genelge yürürlüğe girdiğinden, 01/01/2006 tarihli ve 46 no’lu Genelge yürürlükten kaldırılmıştır.
 
-Bilgi edinilmesini, Genelgenin; yarg çevrenizdeki Cumhuriyet basavclklar ile Cumhuriyet savclarna ve ceza infaz kurumu müdürlüklerine bildirilmesini, oda ve koulara aslmak suretiyle hükümlü ve tutuklulara duyurulmasn, gereinin yerine getirilip getirilmediinin izlenerek ve denetlenerek aksine davrananlar hakknda kanunî ilem yaplmasn, bilgileri bakmndan da infaz hâkimlikleri ile izleme kurullarna gönderilmesini önemle rica ederim. Fahri KASIRGA Bakan .../07/2007 D.Bakan B.ESER .../07/2007 G.Müd.Yrd. A. ÇELK .../07/2007 G.Müdür K.PEK .../07/2007 Müs.Yrd. A.HAMSC .../07/2007 Müstear O.BÖLÜKBAI
+Bilgi edinilmesini, Genelgenin; yargı çevrenizdeki Cumhuriyet başsavcılıkları ile Cumhuriyet savcılarına ve ceza infaz kurumu müdürlüklerine bildirilmesini, oda ve koğuşlara asılmak suretiyle hükümlü ve tutuklulara duyurulmasını, gereğinin yerine getirilip getirilmediğinin izlenerek ve denetlenerek aksine davrananlar hakkında kanunî işlem yapılmasını, bilgileri bakımından da infaz hâkimlikleri ile izleme kurullarına gönderilmesini önemle rica ederim. Fahri KASIRGA Bakan .../07/2007 D.Başkanı B.ESER .../07/2007 G.Müd.Yrd. A. ÇELİK .../07/2007 G.Müdür K.İPEK .../07/2007 Müs.Yrd. A.HAMSİCİ .../07/2007 Müsteşar O.BÖLÜKBAŞI
 
 17 / 18
 
@@ -608,9 +610,9 @@ Bilgi edinilmesini, Genelgenin; yarg çevrenizdeki Cumhuriyet basavclklar i
 
 <section class="kaynak-sayfa" id="belge-sayfa-18" data-kaynak-sayfa="18">
 
-Say: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
+Sayı: B.03.0.CTE.0.00.09.00 / 010.06.02/ 12
 
-EKLER: EK 1 A Sayl Form (Açk lköretim Okulu Formu) EK 1 B Sayl Form (Genç) EK 2 A Sayl Form (Açk Öretim lisesi Formu) EK 2 B Sayl Form (Genç Açk Öretim Lisesi Formu) EK 3 A Sayl Form (Açk Öretim Fakültesi Formu) EK 3 B Sayl Form (Genç) EK 4 A Sayl Form (Anasnn Yannda Kalan Çocuklara likin Form) EK 4 B Sayl Form (Genç) EK 5 A Sayl Form (Yetikin Hükümlü-Tutuklu Ön Görüme Tanma Takip Formu) EK 5 B Sayl Form (Genç Hükümlü-Tutuklu Ön Görüme Tanma Takip Formu) EK 6 A Sayl Form (Genç Hükümlü ve Tutuklu Grup Çalmalar Deerlendirme Formu) EK 6 B Sayl Form (Genç Hükümlü ve Tutuklu Grup Çalmalar Deerlendirme Formu) EK 7 Sayl Form (Kriz Durumlar Müdahale Formu) EK 1 A Sayl Çizelge (Hükümlü ve Tutuklulara Ait Sosyal-Kültürel Faaliyetlere Katlm Çizelgesi) EK 1 B Sayl Çizelge (Genç Hükümlü ve Tutuklulara Ait Sosyal-Kültürel Faaliyetlere Katlm Çizelgesi) EK 2 A Sayl Çizelge (Eitim Çizelgesi) EK 2B Sayl Çizelge (Genç Eitim Çizelgesi) EK 3 A Sayl Çizelge (Deerlendirme Çizelgesi) EK 3 B Sayl Çizelge (Genç Deerlendirme Çizelgesi) EK 4 A Sayl Çizelge (Yetikin Hükümlü ve Tutuklulara Yönelik Psiko-Sosyal Yardm Servisi Çizelgesi) EK 4 B Sayl Çizelge (Genç Hükümlü ve Tutuklulara Yönelik Psiko-Sosyal Yardm Servisi Çizelgesi) EK 5 Sayl Çizelge (Psiko-Sosyal Yardm Servisi Deerlendirme Çizelgesi) EK 6 Sayl Çizelge ( ve Meslek Kurslarndan Elde Edilen Gelirlere likin Çizelge) Datm: Tüm Cumhuriyet Basavclklarna
+EKLER: EK 1 A Sayılı Form (Açık İlköğretim Okulu Formu) EK 1 B Sayılı Form (Genç) EK 2 A Sayılı Form (Açık Öğretim lisesi Formu) EK 2 B Sayılı Form (Genç Açık Öğretim Lisesi Formu) EK 3 A Sayılı Form (Açık Öğretim Fakültesi Formu) EK 3 B Sayılı Form (Genç) EK 4 A Sayılı Form (Anasının Yanında Kalan Çocuklara İlişkin Form) EK 4 B Sayılı Form (Genç) EK 5 A Sayılı Form (Yetişkin Hükümlü-Tutuklu Ön Görüşme Tanıma Takip Formu) EK 5 B Sayılı Form (Genç Hükümlü-Tutuklu Ön Görüşme Tanıma Takip Formu) EK 6 A Sayılı Form (Genç Hükümlü ve Tutuklu Grup Çalışmaları Değerlendirme Formu) EK 6 B Sayılı Form (Genç Hükümlü ve Tutuklu Grup Çalışmaları Değerlendirme Formu) EK 7 Sayılı Form (Kriz Durumları Müdahale Formu) EK 1 A Sayılı Çizelge (Hükümlü ve Tutuklulara Ait Sosyal-Kültürel Faaliyetlere Katılım Çizelgesi) EK 1 B Sayılı Çizelge (Genç Hükümlü ve Tutuklulara Ait Sosyal-Kültürel Faaliyetlere Katılım Çizelgesi) EK 2 A Sayılı Çizelge (Eğitim Çizelgesi) EK 2B Sayılı Çizelge (Genç Eğitim Çizelgesi) EK 3 A Sayılı Çizelge (Değerlendirme Çizelgesi) EK 3 B Sayılı Çizelge (Genç Değerlendirme Çizelgesi) EK 4 A Sayılı Çizelge (Yetişkin Hükümlü ve Tutuklulara Yönelik Psiko-Sosyal Yardım Servisi Çizelgesi) EK 4 B Sayılı Çizelge (Genç Hükümlü ve Tutuklulara Yönelik Psiko-Sosyal Yardım Servisi Çizelgesi) EK 5 Sayılı Çizelge (Psiko-Sosyal Yardım Servisi Değerlendirme Çizelgesi) EK 6 Sayılı Çizelge (İş ve Meslek Kurslarından Elde Edilen Gelirlere İlişkin Çizelge) Dağıtım: Tüm Cumhuriyet Başsavcılıklarına
 
 18 / 18
 

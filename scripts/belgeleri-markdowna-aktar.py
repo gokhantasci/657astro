@@ -45,6 +45,59 @@ def visible_span_text(span):
         out.extend(c['c'] for c in group if c['bbox'][2]-c['bbox'][0]>.01 or c.get('synthetic') or unicodedata.category(c['c'][0]).startswith('M') or abs(c['origin'][0]-origin[0])>.01 or abs(c['origin'][1]-origin[1])>.01)
     return ''.join(out)
 
+# Acrobat PDFMaker 7 ile üretilen eski genelgelerde bu altı harfin ToUnicode
+# karşılığı yoktur; metin çıkarımında düşerler ("Arşivlerin" -> "Arivlerin").
+# Glif adları Monotype sıra numarasıdır; çizimleri Windows'taki aynı yazı
+# tiplerinin harfleriyle karşılaştırılarak doğrulandı (K-1329).
+EKSIK_GLIF={'g213':'ı','g246':'Ğ','g247':'ğ','g248':'İ','g249':'Ş','g250':'ş',
+            'g314':'→','g413':'ē','g460':'ū'}
+
+def turkce_haritayi_onar(doc):
+    onarilan=set();bilinmeyen=set()
+    for page in doc:
+        for font in page.get_fonts(full=True):
+            if font[0] in onarilan:continue
+            onarilan.add(font[0])
+            enc=doc.xref_get_key(font[0],'Encoding');cmap=doc.xref_get_key(font[0],'ToUnicode')
+            if enc[0]!='xref' or cmap[0]!='xref':continue
+            fark=re.search(r'\[(.*?)\]',doc.xref_object(int(enc[1].split()[0])),re.S)
+            if not fark:continue
+            kod=0;ek=[]
+            for x in fark[1].split():
+                if not x.startswith('/'):kod=int(x);continue
+                if re.fullmatch(r'/g\d+',x):
+                    harf=EKSIK_GLIF.get(x[1:])
+                    if harf:ek.append((kod,ord(harf)))
+                    else:bilinmeyen.add((font[3],kod,x))
+                kod+=1
+            if not ek:continue
+            xref=int(cmap[1].split()[0]);akis=doc.xref_stream(xref).decode('latin-1')
+            blok=f'{len(ek)} beginbfchar\n'+''.join(f'<{k:02x}> <{u:04X}>\n' for k,u in ek)+'endbfchar\n'
+            akis=re.sub(r'begincodespacerange <[0-9a-f]+>','begincodespacerange <00>',akis,count=1).replace('endcmap',blok+'endcmap',1)
+            doc.update_stream(xref,akis.encode('latin-1'))
+    if bilinmeyen:print('Karşılığı bilinmeyen glif:',sorted(bilinmeyen),flush=True)
+    return pymupdf.open(stream=doc.tobytes(),filetype='pdf')
+
+def hucre_satirlari(page,table):
+    # table.extract() yeni PyMuPDF sürümlerinde noktalama işaretlerini satır
+    # sonuna kaydırıyor; hücre metni sayfadaki harf sırasından kurulur.
+    satirlar=[[c for span in line['spans'] for c in span['chars']] for b in page.get_text('rawdict')['blocks'] if b['type']==0 for line in b['lines']]
+    def metin(kutu):
+        if not kutu:return ''
+        x0,y0,x1,y1=kutu;out=[]
+        for satir in satirlar:
+            harfler=[c for c in satir if x0<=(c['bbox'][0]+c['bbox'][2])/2<x1 and y0<=(c['bbox'][1]+c['bbox'][3])/2<y1]
+            if harfler:out.append((round(harfler[0]['origin'][1]/3),harfler[0]['bbox'][0],visible_span_text({'chars':harfler})))
+        return '\n'.join(t for _,_,t in sorted(out,key=lambda o:o[:2]))
+    satir_metinleri=[[metin(h) for h in row.cells] for row in table.rows]
+    # Tablo çerçevesinin içinde olup hiçbir hücreye düşmeyen satırlar kaybolmaz.
+    kutular=[h for row in table.rows for h in row.cells if h];x0,y0,x1,y1=table.bbox;artik=[]
+    for satir in satirlar:
+        disarida=[c for c in satir if x0<=(c['bbox'][0]+c['bbox'][2])/2<x1 and y0<=(c['bbox'][1]+c['bbox'][3])/2<y1 and not any(k[0]<=(c['bbox'][0]+c['bbox'][2])/2<k[2] and k[1]<=(c['bbox'][1]+c['bbox'][3])/2<k[3] for k in kutular)]
+        yazi=visible_span_text({'chars':disarida}).strip() if disarida else ''
+        if yazi:artik.append((disarida[0]['origin'][1],yazi))
+    return satir_metinleri,artik
+
 def native_page(page,number,book=False,repair_cmap=False):
     blocks=[]
     if book and number==1 and page.get_images():
@@ -57,7 +110,9 @@ def native_page(page,number,book=False,repair_cmap=False):
     # tablo oluşturulmaz. Hücre içerikleri kaynak sırasıyla aktarılır.
     found=page.find_tables(strategy='lines_strict').tables
     for table in found:
-        rows=table.extract()
+        # Büyük tablonun içinde ayrıca bulunan parça aynı satırları yineler.
+        if repair_cmap and any(o is not table and o.bbox[0]<=table.bbox[0] and o.bbox[1]<=table.bbox[1] and o.bbox[2]>=table.bbox[2] and o.bbox[3]>=table.bbox[3] for o in found):continue
+        rows,artik=hucre_satirlari(page,table) if repair_cmap else (table.extract(),[])
         if len(rows)<2 or max(map(len,rows),default=0)<2:continue
         data=[]
         for row in rows:
@@ -65,12 +120,16 @@ def native_page(page,number,book=False,repair_cmap=False):
         data.insert(1,'| '+' | '.join('---' for _ in rows[0])+' |')
         tables.append(table.bbox)
         blocks.append((table.bbox[1],'\n'.join(data)))
+        blocks.extend((y,escape(yazi)) for y,yazi in artik)
     source_blocks=page.get_text('rawdict' if repair_cmap else 'dict')['blocks']
     if repair_cmap:
         for b in source_blocks:
             if b['type']!=0:continue
             for line in b['lines']:
-                for span in line['spans']:span['text']=visible_span_text(span)
+                for span in line['spans']:
+                    # Tabloya yazılan harf paragrafta yinelenmez (blok tablonun dışına taşabiliyor).
+                    span['chars']=[c for c in span['chars'] if not any(t[0]<=(c['bbox'][0]+c['bbox'][2])/2<t[2] and t[1]<=(c['bbox'][1]+c['bbox'][3])/2<t[3] for t in tables)]
+                    span['text']=visible_span_text(span)
                 # MuPDF bozuk çoklu eşlemenin ardından glifin üstüne sahte
                 # boşluk ekleyebiliyor. Fiziksel harfler bitişikse bunu taşıma.
                 spans=line['spans']
@@ -119,7 +178,7 @@ def native_page(page,number,book=False,repair_cmap=False):
         if repair_cmap:
             paragraphs=[[]]
             for line in lines:
-                if paragraphs[-1] and re.match(r'^(?:\(?\d+[.)-]|[a-zçğıöşü]\))\s*',line.strip()):paragraphs.append([])
+                if paragraphs[-1] and re.match(r'^(?:\(?\d+[.)-]|[a-zçğıöşü]\)|[A-ZÇĞİÖŞÜ]\.\s|Konu\s*:)\s*',line.strip()):paragraphs.append([])
                 paragraphs[-1].append(line)
             if len(paragraphs)>1:body='\n\n'.join(escape(join_lines(part)) for part in paragraphs)
         # Kaynaktaki 1-, a), (1) numaraları Markdown tarafından yeniden
@@ -136,7 +195,7 @@ def write(tur,id,title,sha,body,pages):
     target.write_text('---\n'+'\n'.join(k+': '+json.dumps(v,ensure_ascii=False) for k,v in meta.items())+'\n---\n\n'+body.strip()+'\n',encoding='utf-8')
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--genelge-cache',type=Path);ap.add_argument('--kontrollu-ocr',type=Path);ap.add_argument('--yalniz-genelge',action='store_true');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--genelge-cache',type=Path);ap.add_argument('--kontrollu-ocr',type=Path);ap.add_argument('--yalniz-genelge',action='store_true');ap.add_argument('--belge',action='append',help='yalnız bu kimlikle başlayan genelgeler');args=ap.parse_args()
     dpb=json.loads((ROOT/'src/data/dpb-gorusleri.json').read_text(encoding='utf-8'))
     for r in ([] if args.yalniz_genelge else dpb):
         pdf=ROOT/'public'/r['dosya'].lstrip('/');assert hashlib.sha256(pdf.read_bytes()).hexdigest()==r['sha256'],r['id']
@@ -150,15 +209,21 @@ def main():
     for r in rows:
         if r['sha256'] in seen:continue
         seen.add(r['sha256'])
+        if args.belge and not r['id'].startswith(tuple(args.belge)):continue
         key=hashlib.sha256(r['kaynak'].encode()).hexdigest()[:12]
         pdf=args.genelge_cache/(key+'.pdf')
         assert hashlib.sha256(pdf.read_bytes()).hexdigest()==r['sha256'],r['id']
-        d=pymupdf.open(pdf);pages=[]
+        d=turkce_haritayi_onar(pymupdf.open(pdf));pages=[]
         for n,p in enumerate(d,1):
             if r['sayfalar'][n-1]['yontem']=='pdf':pages.append(native_page(p,n,repair_cmap=True))
             else:
                 file=args.kontrollu_ocr/r['sha256']/f'{n}.md' if args.kontrollu_ocr else None
-                if not file or not file.exists():pending.append((r['id'],n));break
+                if not file or not file.exists():
+                    # Taranmış sayfa: daha önce kontrol edilip yayımlanan bölüm korunur.
+                    eski=OUT/'genelge'/(r['id']+'.md')
+                    bolum=re.search(rf'<section class="kaynak-sayfa" id="belge-sayfa-{n}".*?</section>',eski.read_text(encoding='utf-8'),re.S) if args.belge and eski.exists() else None
+                    if bolum:pages.append(bolum[0]);continue
+                    pending.append((r['id'],n));break
                 pages.append(f'<section class="kaynak-sayfa" id="belge-sayfa-{n}" data-kaynak-sayfa="{n}">\n\n'+file.read_text(encoding='utf-8').strip()+f'\n\n<div class="kaynak-sayfa-no">{n}</div>\n\n</section>')
         else:
             write('genelge',r['id'],r['baslik'],r['sha256'],'\n\n'.join(pages),len(d));done+=1

@@ -8,13 +8,15 @@ sayfa: 1
 
 <section class="kaynak-sayfa" id="belge-sayfa-1" data-kaynak-sayfa="1">
 
-**T.C. ADALET BAKANLII Hukuk leri Genel Müdürlüü**
+**T.C. ADALET BAKANLIĞI Hukuk İşleri Genel Müdürlüğü**
 
-**Say :B.03.0.HG.0.00.00.03/010.06.02/27 / /2006 Konu :Gidi-dönü ücretli müzekkereler**
+Sayı :B.03.0.HİG.0.00.00.03/010.06.02/27 / /2006
+
+Konu :Gidiş-dönüş ücretli müzekkereler
 
 **GENELGE No:**
 
-PTT Genel Müdürlüü Yönetim Kurulunun 15/09/2006 tarih ve 312 sayl kararyla Mektup Postas Gönderileri Yönetmeliinin 63 üncü maddesinde uygulamada yaanan tereddütleri ortadan kaldracak ekilde deiiklik yaplm olduundan, uygulama birliinin salanmas amacyla çkarlm olan 30/01/2006 tarih ve 111 sayl Genelgemiz yürürlükten kaldrlmtr.
+PTT Genel Müdürlüğü Yönetim Kurulunun 15/09/2006 tarih ve 312 sayılı kararıyla Mektup Postası Gönderileri Yönetmeliğinin 63 üncü maddesinde uygulamada yaşanan tereddütleri ortadan kaldıracak şekilde değişiklik yapılmış olduğundan, uygulama birliğinin sağlanması amacıyla çıkarılmış olan 30/01/2006 tarih ve 111 sayılı Genelgemiz yürürlükten kaldırılmıştır.
 
 Bilgi edinilmesini rica ederim.
 
@@ -22,7 +24,7 @@ Bilgi edinilmesini rica ederim.
 
 **Bakan**
 
-/11/2006 D.Bk. :Ö.KÜÇÜKYURT .../11/2006 Gn.Md.Yrd. :H.UURLU .../11/2006 Gn.Md. :A.TOSUN .../11/2006 Müst. Yrd. :S.GÜVEN .../11/2006 Müstear :F.KASIRGA
+/11/2006 D.Bşk. :Ö.KÜÇÜKYURT .../11/2006 Gn.Md.Yrd. :H.UĞURLU .../11/2006 Gn.Md. :A.TOSUN .../11/2006 Müst. Yrd. :S.GÜVEN .../11/2006 Müsteşar :F.KASIRGA
 
 <div class="kaynak-sayfa-no" aria-label="Kaynak PDF sayfası 1">1</div>
 

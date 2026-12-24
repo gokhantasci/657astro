@@ -10,15 +10,17 @@ sayfa: 2
 
 **T.C.**
 
-## A D A L E T B A K A N L I  I
+## A D A L E T B A K A N L I Ğ I
 
-**Adlî Sicil ve statistik Genel Müdürlüü**
+**Adlî Sicil ve İstatistik Genel Müdürlüğü**
 
-Say : B.03.0.AG.0.00.00.03/ 11 Konu : 5237 Sayl Türk Ceza Kanununun 51 ve 191. Maddelerin
+Sayı : B.03.0.AİG.0.00.00.03/ 11
+
+Konu : 5237 Sayılı Türk Ceza Kanununun 51 ve 191. Maddelerin
 
 22 / 01/2008
 
-e likin Kararlara Ait Bildirme Fileri
+e İlişkin Kararlara Ait Bildirme Fişleri
 
 ## GENELGE
 
@@ -26,31 +28,31 @@ e likin Kararlara Ait Bildirme Fileri
 
 **o:**
 
-5352 sayl Adli Sicil Kanunu ve bu Kanunun 15. maddesine istinaden çkarlan Adli Sicil Yönetmelii uyarnca belirlenen bildirme filerinin tanziminde
+5352 sayılı Adli Sicil Kanunu ve bu Kanunun 15. maddesine istinaden çıkarılan Adli Sicil Yönetmeliği uyarınca belirlenen bildirme fişlerinin tanziminde
 
-farkl ve yanl uygulamalar yaplarak bir takm klik, aksaklk ve gecikmelere sebebiyet verildii;
+farklı ve yanlış uygulamalar yapılarak bir takım klik, aksaklık ve gecikmelere sebebiyet verildiği;
 
-eksi B 5237 sayl Türk Ceza Kanununun 51. maddesi uyarnca verilen mahkûmiyetlerin ertelenmesine ilikin kararlarn ceza fileri düzenlenerek adli sicile kaydedildii halde, infaz takiben adli sicile kaydedilmesi gereken yerine getirme filerinin usulüne uygun tanzim edilerek sisteme kaydedilmedii, ayn Kanunun 191. maddesi gereince verilen tedaviye ve denetimli serbestlik tedbirine ilikin kararlarla ilgili olarak kimi adliyelerce ceza fii, kimile
+eksi B 5237 sayılı Türk Ceza Kanununun 51. maddesi uyarınca verilen mahkûmiyetlerin ertelenmesine ilişkin kararların ceza fişleri düzenlenerek adli sicile kaydedildiği halde, infazı takiben adli sicile kaydedilmesi gereken yerine getirme fişlerinin usulüne uygun tanzim edilerek sisteme kaydedilmediği, aynı Kanunun 191. maddesi gereğince verilen tedaviye ve denetimli serbestlik tedbirine ilişkin kararlarla ilgili olarak kimi adliyelerce ceza fişi, kimile
 
 u cümleden olarak;
 
-rince de tali karar fii doldurularak Cumhuriyet basavclklarna gönderildii müahede edilmitir.
+rince de tali karar fişi doldurularak Cumhuriyet başsavcılıklarına gönderildiği müşahede edilmiştir.
 
-Bilindii üzere; 5237 sayl Türk Ceza Kanununun 51. maddesi, hapis cezalarnn ertelenmesi, sebep ve sonuçlarn, 191. maddesi ise kullanmak için uyuturucu veya
+Bilindiği üzere; 5237 sayılı Türk Ceza Kanununun 51. maddesi, hapis cezalarının ertelenmesi, sebep ve sonuçlarını, 191. maddesi ise kullanmak için uyuşturucu veya
 
-uyarc madde satn almak, kabul etmek veya bulundurmak suçuna ilikin düzenlemeyi içermektedir.
+uyarıcı madde satın almak, kabul etmek veya bulundurmak suçuna ilişkin düzenlemeyi içermektedir.
 
-Öte yandan; 5352 sayl Adlî Sicil Kanununun 1. maddesi, Kanunun amaç ve kapsamnn, kesinlemi ceza ve güvenlik tedbirlerine mahkûmiyete ilikin bilgilerin otomatik ileme tâbi bir sistem kullanlarak toplanmasna, snflandrlmasna, deerlendirilmesine, muhafaza edilmesine ve gerektiinde en seri ve salkl biçimde ilgililere bildirilmesine dair usul ve esaslar, “Adlî sicil kaytlarnn tutulmas” balkl 2. maddesi, mahkemeler tarafndan verilmi kesinlemi mahkûmiyet kararlarnn merkezi adlî sicilde tutulacan, “Adlî sicile kaydedilecek bilgiler” balkl 4. maddesi, Türk Mahkemeleri tarafndan vatanda veya yabanc hakknda verilmi ve kesinlemi mahkûmiyet hükümlerinin adlî sicile kaydedileceini belirtmi, bu balamda adlî sicile ne tür kararlarn kaydedileceini birer birer saym, “Dier bilgilerin kayd” kenar balkl 6. maddesi, kesinlemi mahkûmiyet kararlar dndaki adli sicile kaydedilecek bilgileri, “Adlî sicil bilgilerinin silinmesi” kenar balkl 9. maddesi, adlî sicil kaytlarnn silinmesine ilikin usul ve esaslar hüküm altna alm, Adlî Sicil Yönetmeliinin 3. maddesinin 1/5, 6 ve 7. bentleri bildirme filerini, 6. maddesi hizmetin yürütülmesind
+Öte yandan; 5352 sayılı Adlî Sicil Kanununun 1. maddesi, Kanunun amaç ve kapsamının, kesinleşmiş ceza ve güvenlik tedbirlerine mahkûmiyete ilişkin bilgilerin otomatik işleme tâbi bir sistem kullanılarak toplanmasına, sınıflandırılmasına, değerlendirilmesine, muhafaza edilmesine ve gerektiğinde en seri ve sağlıklı biçimde ilgililere bildirilmesine dair usul ve esasları, “Adlî sicil kayıtlarının tutulması” başlıklı 2. maddesi, mahkemeler tarafından verilmiş kesinleşmiş mahkûmiyet kararlarının merkezi adlî sicilde tutulacağını, “Adlî sicile kaydedilecek bilgiler” başlıklı 4. maddesi, Türk Mahkemeleri tarafından vatandaş veya yabancı hakkında verilmiş ve kesinleşmiş mahkûmiyet hükümlerinin adlî sicile kaydedileceğini belirtmiş, bu bağlamda adlî sicile ne tür kararların kaydedileceğini birer birer saymış, “Diğer bilgilerin kaydı” kenar başlıklı 6. maddesi, kesinleşmiş mahkûmiyet kararları dışındaki adli sicile kaydedilecek bilgileri, “Adlî sicil bilgilerinin silinmesi” kenar başlıklı 9. maddesi, adlî sicil kayıtlarının silinmesine ilişkin usul ve esasları hüküm altına almış, Adlî Sicil Yönetmeliğinin 3. maddesinin 1/5, 6 ve 7. bentleri bildirme fişlerini, 6. maddesi hizmetin yürütülmesind
 
 e izlenecek yöntemi, 11. maddesi de adli sicil bilgilerinin silinmesine dair usulü belirlem tir.
 
-i Yukarda zikredilen yasa ve yönetmelik hü nazar
+iş Yukarıda zikredilen yasa ve yönetmelik hü nazar
 
-kümleri ile, 5352 sayl Adlî Sicil Kanununun tamam a alnarak birlikte deerlendirildiinde;
+kümleri ile, 5352 sayılı Adlî Sicil Kanununun tamamı a alınarak birlikte değerlendirildiğinde;
 
-Türk Ceza Kanununun 51. maddesi; denetim süresinin yükümlülüklere uygun geçirilmesi dolaysyla cezann infaz edilmi saylaca ve yine yükümlülük belirlenmeden denetim süresinin iyi halli olarak
+Türk Ceza Kanununun 51. maddesi; denetim süresinin yükümlülüklere uygun geçirilmesi dolayısıyla cezanın infaz edilmiş sayılacağı ve yine yükümlülük belirlenmeden denetim süresinin iyi halli olarak
 
-geçirilmesi dolaysyla cezann infaz edilmi saylaca eklinde ikili bir düzenlemeye yer vermitir.
+geçirilmesi dolayısıyla cezanın infaz edilmiş sayılacağı şeklinde ikili bir düzenlemeye yer vermiştir.
 
 1/2
 
@@ -60,58 +62,56 @@ geçirilmesi dolaysyla cezann infaz edilmi saylaca eklinde ikili bir dü
 
 <section class="kaynak-sayfa" id="belge-sayfa-2" data-kaynak-sayfa="2">
 
-Say :
+Sayı :
 
-B.03.0.AG.0.00.00.03/ 11
+B.03.0.AİG.0.00.00.03/ 11
 
-Kesinlemi her ceza ve güvenlik tedbiri mahkûmiyeti için bir ceza fiinin, kararn infazn takiben de bir yerine getirme fiinin düzenlenerek adli sicile kayd gerekmekte olup, ertelenmi mahkûmiyet kararlarnda, yükümlülük belirlenmi ise bu yükümlülüün usulüne uygun yerine getirildiinin
+Kesinleşmiş her ceza ve güvenlik tedbiri mahkûmiyeti için bir ceza fişinin, kararın infazını takiben de bir yerine getirme fişinin düzenlenerek adli sicile kaydı gerekmekte olup, ertelenmiş mahkûmiyet kararlarında, yükümlülük belirlenmiş ise bu yükümlülüğün usulüne uygun yerine getirildiğinin
 
-, herhangi bir yükümlülük belirlenmeden sadece denetim süresi belirlenmi ise bu sürenin iyi halli geçirildiinin tespiti halinde, ceza infaz edilmi saylacandan, buna ilikin olarak Cumhu
+, herhangi bir yükümlülük belirlenmeden sadece denetim süresi belirlenmiş ise bu sürenin iyi halli geçirildiğinin tespiti halinde, ceza infaz edilmiş sayılacağından, buna ilişkin olarak Cumhu
 
-riyet basavclklarnca düzenlenecek yerine getirme fiinin adli sicile kaydedilmesi zorunludur.
+riyet başsavcılıklarınca düzenlenecek yerine getirme fişinin adli sicile kaydedilmesi zorunludur.
 
-Bir hükmün adlî sicile kaydedilebilmesi için mahkemeler tarafndan verilmi kesinlemi mahkûmiyet hükmü olmas veya Adlî Sicil Kanununda belirtilen adlî sicile kaydedilecek bilgiler arasnda bulunmas
+Bir hükmün adlî sicile kaydedilebilmesi için mahkemeler tarafından verilmiş kesinleşmiş mahkûmiyet hükmü olması veya Adlî Sicil Kanununda belirtilen adlî sicile kaydedilecek bilgiler arasında bulunmas
 
- gerekir. Türk Ceza Kanununun 191/2. maddesi uyarnca hüküm vermeden önce verilen tedaviye ve denetimli serbestlik tedbirine ilikin kararlarn, kesinlemi mahkûmiyet hükmü niteliin e adlî sicile kaydedilecek bilgi vasf tamad cihetle, adlî sicile kaydedilmesi mümkün deildir.
+ı gerekir. Türk Ceza Kanununun 191/2. maddesi uyarınca hüküm vermeden önce verilen tedaviye ve denetimli serbestlik tedbirine ilişkin kararların, kesinleşmiş mahkûmiyet hükmü niteliğin e adlî sicile kaydedilecek bilgi vasfı taşımadığı cihetle, adlî sicile kaydedilmesi mümkün değildir.
 
-de olmad v
+de olmadığı v
 
 Bu itibarla;
 
-1\) Türk Ceza Kanununun 51. maddesi gereince verilen cezann ertelenmesine ilikin kesinlemi mahkûmiyet kararlar ile ilgili olarak bir ceza fiinin düzenlenerek adli sicile kaydedilecei, kararda belirtilen süre ve artlarn gerçeklemesi durumunda cezann infaz edil
+1\) Türk Ceza Kanununun 51. maddesi gereğince verilen cezanın ertelenmesine ilişkin kesinleşmiş mahkûmiyet kararları ile ilgili olarak bir ceza fişinin düzenlenerek adli sicile kaydedileceği, kararda belirtilen süre ve şartların gerçekleşmesi durumunda cezanın infaz edil
 
-mi saylaca  ve infaz edilmi hükümlere ilikin kaytlarn Genel Müdürlüümüzce silinerek ariv kaydna
+miş sayılaca ı ve infaz edilmiş hükümlere ilişkin kayıtların Genel Müdürlüğümüzce silinerek arşiv kaydına
 
- alnaca, bu tür kararlarn infaznn takibi, infaznn yapld veya infaz edilmi sayld tarihten itibaren mutlaka bir yerine getirme fiinin düzenlenerek adli sicile kaydedilmesi gerektii,
-
-
-
-2\) Türk Ceza Kanununun 191/2. maddesi uyarnca hükümd li ile kaydedilecek dier bilgiler vasfnda bulunmad, dolaysyla buna dair bir bildirme fiinin (ceza, yerine getirme ve tali karar fii) düzenlenmesine gerek olmad,
-
-en önce verilen tedaviye ve denetim serbestlik tedbirine ilikin kararlarn kesinlemi mahkûmiyet hükmü nitelii tamad ve adlî sic
+ğ alınacağı, bu tür kararların infazının takibi, infazının yapıldığı veya infaz edilmiş sayıldığı tarihten itibaren mutlaka bir yerine getirme fişinin düzenlenerek adli sicile kaydedilmesi gerektiği,
 
 
 
-3\) Türk Ceza Kanununun 191/6 li olup bir “ceza fii” ile adlî sicile kaydedilmesi gerektii cihetle, bu file balantl olarak adlî sicile intikali zorunlu bilgilerden olduu,
+2\) Türk Ceza Kanununun 191/2. maddesi uyarınca hükümd li ile kaydedilecek diğer bilgiler vasfında bulunmadığı, dolayısıyla buna dair bir bildirme fişinin (ceza, yerine getirme ve tali karar fişi) düzenlenmesine gerek olmadığı,
 
-. maddesi gereince hüküm verildikten sonra tedaviye ve denetim serbestlik tedbirine karar verilmesi halinde, bu tür kararlarn kesinlemi mahkûmiyetin sonucu
+en önce verilen tedaviye ve denetim serbestlik tedbirine ilişkin kararların kesinleşmiş mahkûmiyet hükmü niteliği taşımadığı ve adlî sic
 
-Hususlarnn bilinmesi, lüzumsuz yazma, zaman ve i kayb
 
-na sebebiyet verilmemesi, durumun bilgileri bakmndan mahkemelere duyurulmas,
 
-K
+3\) Türk Ceza Kanununun 191/6 li olup bir “ceza fişi” ile adlî sicile kaydedilmesi gerektiği cihetle, bu fişle bağlantılı olarak adlî sicile intikali zorunlu bilgilerden olduğu,
 
-onularnda gereken dikkat ve özenin gösterilmesini rica ederim.
+. maddesi gereğince hüküm verildikten sonra tedaviye ve denetim serbestlik tedbirine karar verilmesi halinde, bu tür kararların kesinleşmiş mahkûmiyetin sonucu
+
+Hususlarının bilinmesi, lüzumsuz yazışma, zaman ve iş kaybına sebebiyet verilmemesi, durumun bilgileri bakımından mahkemelere duyurulması,
+
+Konularında gereken dikkat ve özenin gösterilmesini rica ederim.
 
 **Mehmet Ali ŞAHİN**
 
 Bakan
-… / 01 / 2008 Tet. Hâk. : B. ALBAYR … / 01 / 2008 Dai. Bk. : R. KARAKAY … / 01 / 2008 Gen.Müd.Yrd. : N. ÖZKAN
 
-A
-
-… / 01 / 2008 Genel Müdür : A. DURAN … / 01 / 2008 Müstear Yrd. : S. GÜVEN … / 01 / 2008 Müstear : F. KASIRGA
+… / 01 / 2008 Tet. Hâk. : B. ALBAYRAK  
+… / 01 / 2008 Dai. Bşk. : R. KARAKAYA  
+… / 01 / 2008 Gen.Müd.Yrd. : N. ÖZKAN  
+… / 01 / 2008 Genel Müdür : A. DURAN  
+… / 01 / 2008 Müsteşar Yrd. : S. GÜVEN  
+… / 01 / 2008 Müsteşar : F. KASIRGA
 
 2/2
 
