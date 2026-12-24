@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import Icon from '../../../components/Icon.astro';
 import SayfaOkunmaRozeti from '../../../components/SayfaOkunmaRozeti.astro';
+import TarifeMenu from '../../../components/TarifeMenu.astro';
 import { tarifeler, tarifeYol } from '../../../lib/tarife-arsivi';
 import { okunma } from '../../../lib/okunma';
 ---
@@ -31,7 +32,9 @@ import { okunma } from '../../../lib/okunma';
     </div>
   </header>
 
-  <div class="container page tarife-bolum">
+  <div class="container page tarife-yerlesim">
+  <TarifeMenu path="/bolum/tarifeler/" />
+  <div class="tarife-bolum">
     <div class="tarife-toolbar">
       <div class="tarife-search">
         <Icon name="search" size={18} />
@@ -71,6 +74,7 @@ import { okunma } from '../../../lib/okunma';
       <p class="tarife-not" data-belge-sayac-durum role="status">Görüntülenmeler yükleniyor…</p>
       <SayfaOkunmaRozeti path="/bolum/tarifeler/" icerde />
     </div>
+  </div>
   </div>
 </Layout>
 

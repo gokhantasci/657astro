@@ -112,7 +112,10 @@ const ana = [
   { href: '/asistan/', label: 'Asistan' },
 ];
 const aktifAlan=araclar.find(a=>a.path===path)?.category;
-const aktifMenu=(href:string)=>href===path||(href==='/kamu-misafirhaneleri/'&&path.startsWith('/kamu-misafirhaneleri/'))||(href==='/deprem/'&&(path.startsWith('/deprem/')||path.startsWith('/namaz-vakitleri/')||path.startsWith('/hava-durumu/')))||(href==='/dosyalar/'&&path.startsWith('/dosyalar/'))||(href==='/bolum/tarifeler/'&&path.startsWith('/tarifeler/'))||(href==='/mevzuat/'&&path.startsWith('/mevzuat/'))||(href==='/bolum/maas/'&&(aktifAlan==='maas'||path.startsWith('/unvan-maaslari/')))||(href==='/bolum/harc/'&&['yargi','hukuk'].includes(aktifAlan??''))||(href==='/bolum/teftis/'&&aktifAlan==='teftis')||(href==='/yazilar/'&&path.startsWith('/yazilar/'))||(href==='/hukuk-sozlugu/'&&(path.startsWith('/kelime/')||path.startsWith('/hukuk-sozlugu/')));
+// Alt sayfalar, araçlar ve yazılar da üst menüde bağlı oldukları bölümü işaretler.
+const menuAltlari:Record<string,string[]>={'/deprem/':['/namaz-vakitleri/','/hava-durumu/'],'/bolum/tarifeler/':['/tarifeler/'],'/araclar/':['/hesaplamalar/','/bolum/maas/','/bolum/harc/','/bolum/teftis/','/unvan-maaslari/']};
+const menuHedefi=ana.find(({href})=>[href,...menuAltlari[href]??[]].some(x=>path.startsWith(x)))?.href??(aktifAlan?'/araclar/':type==='article'?'/yazilar/':'');
+const aktifMenu=(href:string)=>href===menuHedefi?(href===path?'page':'true'):undefined;
 // WordPress adresleri korunur.
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${site}/#kurulus`, name: ayarlar.site.name, url: `${site}/`, logo: `${site}/logo.png`, description: ayarlar.site.aciklama, email: ayarlar.site.eposta,
@@ -210,7 +213,7 @@ const ld = [
    <div class="container bar__inner">
     <a class="wordmark" href="/" aria-label="657.com.tr anasayfa"><span class="wordmark__mark">657</span><span class="wordmark__rest">.com.tr</span></a>
     <nav class="bar__nav" aria-label="Ana menü">
-     {ana.map(l => <a href={l.href} aria-current={aktifMenu(l.href) ? 'page' : undefined}>{l.label}</a>)}
+     {ana.map(l => <a href={l.href} aria-current={aktifMenu(l.href)}>{l.label}</a>)}
     </nav>
     {path !== '/' && (
      <a class="pill" href="/araclar/#ara" data-ara>
@@ -228,7 +231,7 @@ const ld = [
      <details class="menu">
       <summary aria-label="Menü"><Icon name="menu" size={22}/></summary>
       <nav class="menu__panel" aria-label="Mobil menü">
-       {ana.map(l => <a href={l.href} aria-current={aktifMenu(l.href)?'page':undefined}>{l.label}</a>)}
+       {ana.map(l => <a href={l.href} aria-current={aktifMenu(l.href)}>{l.label}</a>)}
        {kurumsal.slice(0, 3).filter(l => !ana.some(a => a.href === l.href)).map(l => <a href={l.href}>{l.label}</a>)}
       </nav>
      </details>
