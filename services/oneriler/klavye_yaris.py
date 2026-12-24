@@ -38,10 +38,26 @@ def takma_ad(ozet):
     return f'{SIFATLAR[b[0] % len(SIFATLAR)]} {ADLAR[b[1] % len(ADLAR)]} {(b[2] * 256 + b[3]) % 90 + 10}'
 
 
+def tekrarli_puanla(hedef, kelimeler):
+    """Süre bitmeden metin bitince metin baştan yazılır. Aynı bölümler tekrarlandığından en uzun
+    ortak parça aranamaz; en çok doğru kelimeyi veren sıralı eşleşme hesaplanır."""
+    hedef = (hedef * (len(kelimeler) // len(hedef) + 2))[:len(kelimeler) + 60]
+    onceki = [0] * (len(kelimeler) + 1)
+    for h in hedef:
+        satir = [0]
+        for j, k in enumerate(kelimeler):
+            satir.append(onceki[j] + 1 if h == k else max(onceki[j + 1], satir[j]))
+        onceki = satir
+    return onceki[-1], len(kelimeler) - onceki[-1]
+
+
 def puanla(metin, yazilan):
     """Sırayı koruyarak doğru kelimeleri sayar; atlanan kelime sonrasını bozmaz."""
     kelimeler = yazilan.split()
-    hedef = metin.split()[:len(kelimeler) + 60]
+    hedef = metin.split()
+    if hedef and len(kelimeler) > len(hedef):
+        return tekrarli_puanla(hedef, kelimeler)
+    hedef = hedef[:len(kelimeler) + 60]
     dogru = sum(b.size for b in SequenceMatcher(None, hedef, kelimeler, autojunk=False).get_matching_blocks())
     return dogru, len(kelimeler) - dogru
 
@@ -163,7 +179,7 @@ def register_klavye_yaris(app, db, limited):
             conn.execute('INSERT INTO klavye_yaris VALUES (?, ?, ?, ?)', (yaris, kimlik, simdi, metin))
             if kod:
                 conn.execute('INSERT INTO klavye_metin_oturum VALUES (?, ?)', (yaris, kod))
-        return jsonify(id=yaris, metin=metin, sure=SURE, ad=takma_ad(kimlik))
+        return jsonify(id=yaris, metin=metin, sure=SURE, ad=takma_ad(kimlik), tekrar=True)
 
     @app.route('/api/klavye/yaris/bitir', methods=['POST', 'OPTIONS'])
     def klavye_bitir():

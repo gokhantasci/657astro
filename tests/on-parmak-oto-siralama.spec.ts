@@ -46,3 +46,24 @@ test('duraklatılan çalışma sıralamaya gönderilmez', async ({ page }) => {
   await expect(page.locator('[data-op-siralama-durum]')).toHaveText('Duraklatılan çalışma sıralamaya işlenmez.');
   expect(istekler.map((i) => i.yol)).toEqual(['basla']);
 });
+
+test('süre bitmeden metin biterse aynı metin baştan başlar, ikinci tur da puanlanır', async ({ page }) => {
+  const istekler = await hazirla(page);
+  const alan = page.locator('[data-op-hedef]');
+  const metin = (await alan.locator('.op-w').allTextContents()).join(' ');
+  const giris = page.locator('[data-op-giris]');
+  await page.clock.runFor(60_000);
+  await giris.fill(metin + ' ');
+  await expect(alan.locator('.op-tur')).toContainText('2. tur');
+  await expect(page.locator('[data-op-bitir]')).toBeEnabled();
+  await giris.fill(`${metin} ${metin.split(' ').slice(0, 5).join(' ')} `);
+  await page.clock.runFor(125_000);
+  const adet = metin.split(' ').length;
+  await expect(page.locator('[data-op-c-dogru]')).toHaveText(String(adet + 5));
+  await expect(page.locator('[data-op-c-yanlis]')).toHaveText('0');
+  // Tekrar turunu tanımayan sunucuya yalnız ilk tur gider.
+  await expect.poll(() => istekler.at(-1)?.veri.yazilan).toBe(metin);
+  await page.locator('[data-op-sifirla]').first().click();
+  await expect(alan.locator('.op-tur')).toHaveCount(0);
+  await expect(alan.locator('.op-w')).toHaveCount(adet);
+});

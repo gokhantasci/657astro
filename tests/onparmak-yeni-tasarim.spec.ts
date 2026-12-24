@@ -120,7 +120,7 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
   test('Hız Testi (/on-parmak-app/hiz-testi/) satır içi ve Zen modlarında çalışır, geçmişe kaydeder', async ({ page }) => {
     await mockApi(page);
     await page.goto('/on-parmak-app/hiz-testi/');
-    await expect(page.locator('#htMode')).toBeVisible();
+    await expect(page.locator('[data-ht-mode="text"]')).toBeVisible();
 
     // Satır üzerinde (Monkeytype) modunda başlat
     await page.locator('[data-ht-style="satirici"]').click();
@@ -133,7 +133,7 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
 
     // Zen modu: doğruluk '—' olmalı
     await page.locator('[data-ht-back]').click();
-    await page.locator('#htMode').selectOption('free');
+    await page.locator('[data-ht-mode="free"]').click();
     await page.locator('[data-ht-start]').click();
     await page.locator('#htInput').fill('serbest deneme metni');
     await page.locator('[data-ht-finish]').click();
@@ -147,7 +147,7 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
   test('Hız testi sonradan düzeltilen hatalı kelimeyi bulur ve süresiz tekrar başlatır', async ({ page }) => {
     await mockApi(page);
     await page.goto('/on-parmak-app/hiz-testi/');
-    await page.locator('#htMode').selectOption('custom');
+    await page.locator('[data-ht-mode="custom"]').click();
     await page.locator('[data-ht-style="klasik"]').click();
     await page.locator('#htCustom').fill('ışık masa ışık');
     await page.locator('[data-ht-start]').click();

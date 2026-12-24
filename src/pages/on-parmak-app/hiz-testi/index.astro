@@ -26,7 +26,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       <div class="dir__head">
         <div class="op-eyebrow">HIZ VE DOĞRULUK ÖLÇÜMÜ</div>
         <h1>Klavye hız testi</h1>
-        <p>Kendi çalışma biçimini seç.</p>
+        <p>Karışık kelimelerle, arşivden seçtiğiniz metinle ya da kendi metninizle hızınızı ölçün.</p>
       </div>
     </div>
   </header>
@@ -46,6 +46,10 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 <style is:global>
   .ht-sonuc-baslik { margin: 0; font: inherit; outline-offset: 4px; }
   .ht-sonuc-metrikler { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .ht-onizleme { display: flex; gap: 12px; align-items: start; justify-content: space-between; border-inline-start: 3px solid var(--op-accent); padding-inline-start: 12px; }
+  .ht-onizleme p { margin: 0; color: var(--op-muted); font-size: 14px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .ht-onizleme button { flex: none; }
+  @media (max-width: 560px) { .ht-onizleme { flex-direction: column; } }
   .ht-odak { border-block-start: 1px solid var(--op-line); padding-block-start: 14px; }
   .ht-odak h3 { margin: 0 0 8px; font-size: 1rem; color: var(--op-heading); }
   .ht-odak ul, .ht-odak-eylemler { display: flex; flex-wrap: wrap; gap: 8px; }

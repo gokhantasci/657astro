@@ -20,6 +20,14 @@ class KlavyeYarisTest(unittest.TestCase):
         self.client = app.test_client()
         self.headers = {'Origin': ORIGIN}
 
+    def test_metin_bitince_bastan_yazilan_bolum_de_sayilir(self):
+        metin = [f'kelime{i}' for i in range(120)]
+        self.assertEqual(puanla(' '.join(metin), ' '.join(metin + metin + metin[:40])), (280, 0))
+        yazilan = metin + metin + metin[:40]
+        yazilan[20] = yazilan[60] = 'yanlis'
+        del yazilan[90]
+        self.assertEqual(puanla(' '.join(metin), ' '.join(yazilan)), (277, 2))
+
     def post(self, path, at, **veri):
         with patch('klavye_yaris.time.time', return_value=at):
             return self.client.post('/api/klavye/' + path, json={'kimlik': KIMLIK, **veri}, headers=self.headers)

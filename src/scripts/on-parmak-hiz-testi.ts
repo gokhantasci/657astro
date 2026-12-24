@@ -4,6 +4,7 @@ import { EN_SIK_TURKCE_KELIMELER, TURKCE_ALINTILAR } from '../lib/klavye-calisma
 import { KELIME_GRUPLARI, grupAkisi, kelimeGrubu, yanlisKelimeSayisi } from '../lib/klavye-kelime-gruplari';
 import { gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
 import { metinHazirla, type YazimModu } from '../lib/klavye-degerlendirme';
+import { beklenenHarf, dogruVurusSay } from '../lib/klavye-dogru-vurus';
 import {
   KLAVYE_E,
   KLAVYE_F,
@@ -110,6 +111,8 @@ if (root) {
   let run = {
     active: false,
     target: '',
+    /** Süre bitmeden metin biterse sonuna eklenen, tek turluk metin. */
+    turMetni: '',
     typed: '',
     started: 0,
     timer: null as number | null,
@@ -187,6 +190,12 @@ if (root) {
     return ALINTILAR.map((q, i) => ({ ...q, idx: i })).filter((q) => q.boyut === state.quoteLen);
   }
 
+  function secilenMetin() {
+    const grp = arsivVeri?.gruplar.find((g) => g.id === state.groupId) || arsivVeri?.gruplar[0];
+    const oge = grp?.ogeler[state.textIdx] || grp?.ogeler[0];
+    return (oge && arsivVeri?.metinler[oge.t]) || '';
+  }
+
   function buildTarget() {
     if (effectiveStyle() === 'zen') return '';
     if (state.mode === 'custom') return metinHazirla(state.customText.trim() || 'Lütfen kendi metninizi yazın.', state.imla);
@@ -195,11 +204,7 @@ if (root) {
       return metinHazirla(grupAkisi(kelimeGrubu(state.wordGroup).kelimeler, adet), state.imla);
     }
     if (state.mode === 'quotes') return metinHazirla((ALINTILAR[state.quoteIdx] || ALINTILAR[0]).metin, state.imla);
-    if (state.mode === 'text' && arsivVeri) {
-      const grp = arsivVeri.gruplar.find((g) => g.id === state.groupId) || arsivVeri.gruplar[0];
-      const oge = grp?.ogeler[state.textIdx] || grp?.ogeler[0];
-      if (oge) return metinHazirla(arsivVeri.metinler[oge.t] || '', state.imla);
-    }
+    if (state.mode === 'text' && secilenMetin()) return metinHazirla(secilenMetin(), state.imla);
     let pool = [...EN_SIK_TURKCE_KELIMELER];
     if (state.diff === 'temel') pool = pool.filter((w) => w.length <= 5);
     else if (state.diff === 'zor') pool = pool.filter((w) => w.length >= 6 || /[ğşçöü]/i.test(w));
@@ -213,6 +218,16 @@ if (root) {
     }).join(' ');
     return state.imla === 'imlali' ? raw : metinHazirla(raw, state.imla);
   }
+
+  const MOD_LISTESI: [SpeedMode, string][] = [
+    ['time', 'Karışık kelimeler'],
+    ['text', 'Arşivden metin'],
+    ['grup', 'Kelime grubu'],
+    ['quotes', 'Alıntı'],
+    ['custom', 'Kendi metnim'],
+    ['count', 'Kelime sayısı'],
+    ['free', 'Serbest yazma'],
+  ];
 
   const SURE_SECENEKLERI: [string, string][] = [
     ['15', '15 saniye'],
@@ -246,19 +261,13 @@ if (root) {
           <small>WPM &amp; doğruluk</small>
         </div>
         <div class="op-card-body">
-          <div class="op-two">
-            <div class="op-alan">
-              <label for="htMode">Çalışma türü</label>
-              <select id="htMode" data-ht-set="mode">
-                <option value="time" ${m === 'time' ? 'selected' : ''}>Süreli (kelime akışı)</option>
-                <option value="count" ${m === 'count' ? 'selected' : ''}>Kelime sayısı</option>
-                <option value="grup" ${m === 'grup' ? 'selected' : ''}>Kelime grubu</option>
-                <option value="quotes" ${m === 'quotes' ? 'selected' : ''}>Alıntılar</option>
-                <option value="text" ${m === 'text' ? 'selected' : ''}>Arşivden metin</option>
-                <option value="custom" ${m === 'custom' ? 'selected' : ''}>Özel metin</option>
-                <option value="free" ${m === 'free' ? 'selected' : ''}>Serbest yazma (Zen)</option>
-              </select>
+          <div class="op-alan">
+            <label id="htModeBaslik">Ne yazacaksınız?</label>
+            <div class="op-kb-row" role="group" aria-labelledby="htModeBaslik">
+              ${MOD_LISTESI.map(([k, l]) => `<button type="button" class="op-kb-btn" data-ht-mode="${k}" aria-pressed="${m === k}">${l}</button>`).join('')}
             </div>
+          </div>
+          <div class="op-two">
             ${showWordOpts ? `
               <div class="op-alan">
                 <label for="htRight">Kelime zorluğu</label>
@@ -318,6 +327,10 @@ if (root) {
                   ${(curGrp?.ogeler || []).map((o, i) => `<option value="${i}" ${state.textIdx === i ? 'selected' : ''}>${esc(o.ad)} (${o.k} kelime)</option>`).join('')}
                 </select>
               </div>
+            </div>
+            <div class="ht-onizleme">
+              <p>${esc(secilenMetin().split(/\s+/).slice(0, 45).join(' ')) || 'Metinler yükleniyor…'}…</p>
+              <button type="button" class="op-kb-btn" data-ht-rand-text>Rastgele metin</button>
             </div>` : ''}
 
           ${m === 'custom' ? `
@@ -454,8 +467,9 @@ if (root) {
     run.active = true;
     if (!keep) {
       run.odakTekrari = Boolean(tekrarMetni);
-      run.target = tekrarMetni || buildTarget();
+      run.turMetni = tekrarMetni || buildTarget();
     }
+    run.target = run.turMetni;
     run.typed = '';
     run.started = 0;
     run.backspaces = 0;
@@ -472,6 +486,11 @@ if (root) {
     renderStage();
   }
 
+  /** Süre varken metin biterse aynı metin baştan eklenir; yazı kesilmez. */
+  function tekrarEdilirMi() {
+    return hasTimeLimit() && state.mode !== 'count' && effectiveStyle() !== 'zen';
+  }
+
   function denemedekiHatalariKaydet(onceki: string, yazilan: string) {
     const hedef = run.wordsState ? run.wordsState.words[run.wordsState.idx] ?? '' : run.target;
     if (!hedef || effectiveStyle() === 'zen') return;
@@ -483,18 +502,15 @@ if (root) {
       son--;
       eskiSon--;
     }
-    const etkilenenKelimeler = new Set<number>();
-    for (let i = bas; i < son && i < hedef.length; i++) {
-      const beklenen = hedef[i];
-      if (beklenen === yazilan[i]) continue;
-      const kelimeBasi = hedef.lastIndexOf(' ', i - 1) + 1;
-      etkilenenKelimeler.add(kelimeBasi);
+    const etkilenenKelimeler = new Set<string>();
+    for (let i = bas; i < son; i++) {
+      const { harf: beklenen, kelime } = beklenenHarf(hedef, yazilan, i);
+      if (!beklenen || beklenen === yazilan[i]) continue;
+      etkilenenKelimeler.add(kelime);
       const tus = beklenen.toLocaleLowerCase('tr-TR');
       if (/^\p{L}$/u.test(tus)) run.hataliTuslar.set(tus, (run.hataliTuslar.get(tus) ?? 0) + 1);
     }
-    for (const baslangic of etkilenenKelimeler) {
-      const bitis = hedef.indexOf(' ', baslangic);
-      const kelime = hedef.slice(baslangic, bitis < 0 ? undefined : bitis);
+    for (const kelime of etkilenenKelimeler) {
       if (kelime && kelime.length <= 40) run.hataliKelimeler.set(kelime, (run.hataliKelimeler.get(kelime) ?? 0) + 1);
     }
   }
@@ -623,6 +639,10 @@ if (root) {
         ws.typedWords.push(val);
         ws.statuses[ws.idx] = val === ws.words[ws.idx];
         ws.idx++;
+        if (ws.idx >= ws.words.length && tekrarEdilirMi()) {
+          ws.words.push(...run.turMetni.split(/\s+/));
+          run.target += ` ${run.turMetni}`;
+        }
         if (ws.idx >= ws.pageStart + 24) ws.pageStart = ws.idx;
         run.typed = '';
         input.value = '';
@@ -642,7 +662,7 @@ if (root) {
       if (run.typed.length > prev) {
         run.secBuckets[b] = (run.secBuckets[b] || 0) + (run.typed.length - prev);
         const sonChar = run.typed[run.typed.length - 1];
-        const sonOk = sonChar === run.target[run.typed.length - 1];
+        const sonOk = sonChar === beklenenHarf(run.wordsState?.words[run.wordsState.idx] ?? run.target, run.typed, run.typed.length - 1).harf;
         beep(sonOk, sonChar === ' ' ? 'bosluk' : 'normal');
         if (st !== 'zen' && state.failMode === 'sudden' && !sonOk) {
           finishRun();
@@ -658,8 +678,16 @@ if (root) {
           }
         }
       }
+      if (run.target && st !== 'zen' && st !== 'akis') {
+        const kalan = run.target.split(/\s+/).length - (run.typed.trim() ? run.typed.trim().split(/\s+/).length : 0);
+        if (kalan <= 0 && tekrarEdilirMi()) run.target += ` ${run.turMetni}`;
+        else if (run.typed === run.target || (kalan <= 0 && /\s$/.test(run.typed))) {
+          paintStage();
+          finishRun();
+          return;
+        }
+      }
       paintStage();
-      if (run.target && st !== 'zen' && st !== 'akis' && run.typed === run.target) finishRun();
     }
     input.addEventListener('input', onInput);
     paintStage();
@@ -726,8 +754,7 @@ if (root) {
       ? [...run.wordsState.typedWords, run.typed].join(' ').trim()
       : run.typed;
     const chars = [...typedText];
-    const ref = [...run.target];
-    const correctChars = run.target ? chars.filter((c, i) => c === ref[i]).length : chars.length;
+    const correctChars = run.target ? dogruVurusSay(run.target, typedText) : chars.length;
     const wpm = Math.round((correctChars / 5) * 60 / sec);
     const rawWpm = Math.round((chars.length / 5) * 60 / sec);
     const cpm = Math.round((correctChars * 60) / sec);
@@ -1005,6 +1032,27 @@ if (root) {
       state.vk = suAnAcik ? 'off' : 'always';
       tercihKaydet({ sanalKlavye: !suAnAcik, hizVk: state.vk });
       renderStage();
+    } else if (btn.dataset.htMode) {
+      state.mode = btn.dataset.htMode as SpeedMode;
+      if (state.mode === 'time' && state.durSelect === '0') state.durSelect = '60';
+      tercihSenkronla();
+      renderSetup();
+      root!.querySelector<HTMLElement>(`[data-ht-mode="${state.mode}"]`)?.focus();
+    } else if (btn.hasAttribute('data-ht-rand-text')) {
+      const gruplar = arsivVeri?.gruplar.filter((g) => g.ogeler.length) ?? [];
+      const adet = gruplar.reduce((n, g) => n + g.ogeler.length, 0);
+      let sira = Math.floor(Math.random() * adet);
+      for (const g of gruplar) {
+        if (sira < g.ogeler.length) {
+          state.groupId = g.id;
+          state.textIdx = sira;
+          break;
+        }
+        sira -= g.ogeler.length;
+      }
+      tercihSenkronla();
+      renderSetup();
+      root!.querySelector<HTMLElement>('[data-ht-rand-text]')?.focus();
     } else if (btn.dataset.htStyle) {
       state.style = btn.dataset.htStyle as WritingStyle;
       tercihSenkronla();
@@ -1081,7 +1129,6 @@ if (root) {
       }
     }
     if (k === 'groupId') state.textIdx = 0;
-    if (k === 'mode' && state.mode === 'time' && state.durSelect === '0') state.durSelect = '60';
     tercihSenkronla();
     if (!run.active) renderSetup();
   });
@@ -1090,6 +1137,14 @@ if (root) {
     const el = e.target;
     if (el instanceof HTMLTextAreaElement && el.dataset.htSet === 'customText') state.customText = el.value;
   });
+
+  // Metin arşivinden ya da paylaşılan bağlantıdan: ?grup=…&metin=… (sınav sayfasıyla aynı)
+  const adres = new URLSearchParams(location.search);
+  if (adres.get('grup')) {
+    state.mode = 'text';
+    state.groupId = adres.get('grup')!;
+    state.textIdx = Math.max(0, Number(adres.get('metin') || 1) - 1) || 0;
+  }
 
   fetch('/veri/klavye-metinleri.json')
     .then((r) => (r.ok ? r.json() : null))

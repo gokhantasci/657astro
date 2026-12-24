@@ -412,6 +412,10 @@ if (root) {
   let tamKaynakMetin = '';
   let bloklar: string[] = [];
   let aktifBlokIdx = 0;
+  // Süre dolmadan metin biterse aynı metin baştan eklenir; `tur` kaçıncı kez yazıldığını tutar.
+  let tur = 1;
+  let turMetni = '';
+  let ilkTur = '';
   let blokGecmisiYazilan: string[] = [];
   let beklenenOncekiDeger = '';
   let hedefMetin = '';
@@ -1111,6 +1115,7 @@ if (root) {
   }
 
   function metniYukle() {
+    tur = 1;
     let ham = '';
     let bilgi = '';
     if (ozelHamMetin !== null) {
@@ -1690,7 +1695,14 @@ if (root) {
       !sinavModu && (gorunumModu === 'akis' || gorunumModu === 'satirici' || gorunumModu === 'rehberli');
 
     const frag = document.createDocumentFragment();
+    const turBoyu = tur > 1 && turMetni ? turMetni.split(/\s+/).length : 0;
     hedefKelimeler.forEach((w, idx) => {
+      if (turBoyu && idx && idx % turBoyu === 0) {
+        const ayrac = document.createElement('span');
+        ayrac.className = 'op-tur';
+        ayrac.textContent = `Metin baştan · ${idx / turBoyu + 1}. tur`;
+        frag.append(ayrac);
+      }
       const span = document.createElement('span');
       span.className = 'op-w';
       if (idx === tempoIdx) span.classList.add('op-w--tempo');
@@ -1756,6 +1768,28 @@ if (root) {
     }
   }
 
+  /** Son kelimeye gelindiğinde metni baştan ekler; süre dolana kadar yazı kesilmez. */
+  function metinBittiyseTekrarla() {
+    if (calismaYontemi === 'tamamla' && oturumModu !== 'sinav') return;
+    if (calismaYontemi === 'blok' && oturumModu !== 'sinav') return;
+    const kelimeler = elGiris.value.trim().split(/\s+/).filter(Boolean);
+    if (!hedefKelimeler.length || kelimeler.length < hedefKelimeler.length) return;
+    if (tur === 1) turMetni = hedefMetin;
+    tur++;
+    hedefMetin += ` ${turMetni}`;
+    hedefKelimeler = hedefMetin.split(/\s+/);
+    bilgiBadgeGuncelle(`Metin bitince baştan devam eder · ${tur}. tur`);
+  }
+
+  /** Metnin ilk kez bittiği an; tekrar turunu tanımayan sıralama sunucusuna bu bölüm gönderilir. */
+  function ilkTuruSakla() {
+    if (ilkTur || tur === 1 || !turMetni) return;
+    const adet = turMetni.split(/\s+/).length;
+    const kelimeler = elGiris.value.trim().split(/\s+/);
+    if (kelimeler.length > adet || (kelimeler.length === adet && /\s$/.test(elGiris.value)))
+      ilkTur = kelimeler.slice(0, adet).join(' ');
+  }
+
   function tamYazilanMetniAl(): string {
     if (calismaYontemi === 'blok' && blokGecmisiYazilan.length > 0) {
       const sonParca = elGiris.value.trim();
@@ -1765,7 +1799,7 @@ if (root) {
   }
 
   function tamHedefMetniAl(): string {
-    return calismaYontemi === 'blok' && tamKaynakMetin ? tamKaynakMetin : hedefMetin;
+    return calismaYontemi === 'blok' && tamKaynakMetin ? Array(tur).fill(tamKaynakMetin).join(' ') : hedefMetin;
   }
 
   function canliMetrikleriGuncelle(sureDoldu = false) {
@@ -1876,12 +1910,12 @@ if (root) {
       return;
     }
     const kelimeSayisi = (s: string) => s.split(/\s+/).filter(Boolean).length;
-    if (gecenSn < SIRALAMA_SURESI && kelimeSayisi(yazilan) < kelimeSayisi(hedefMetin)) {
+    if (gecenSn < SIRALAMA_SURESI && kelimeSayisi(yazilan) < kelimeSayisi(turMetni || hedefMetin)) {
       alan.textContent = 'Sıralamaya işlenmesi için 3 dakikayı tamamlayın ya da metni bitirin.';
       return;
     }
     alan.textContent = 'Sonucunuz sıralamaya işleniyor…';
-    void siralamaDenemesiGonder(deneme, yazilan, gecenSn).then((s) => {
+    void siralamaDenemesiGonder(deneme, yazilan, gecenSn, ilkTur || undefined).then((s) => {
       if (!s) {
         alan.textContent = 'Sonuç sıralamaya gönderilemedi. Bağlantınızı kontrol edip yeniden çalışabilirsiniz.';
         return;
@@ -1994,6 +2028,13 @@ if (root) {
     kalanSaniye = calismaYontemi === 'tamamla' ? 0 : sureSaniye;
     gecenMs = 0;
     blokGecmisiYazilan = [];
+    if (tur > 1 && turMetni) {
+      hedefMetin = turMetni;
+      hedefKelimeler = hedefMetin.split(/\s+/);
+    }
+    tur = 1;
+    turMetni = '';
+    ilkTur = '';
     if (calismaYontemi === 'blok' && bloklar.length > 0 && oturumModu !== 'sinav') {
       aktifBlokIdx = 0;
       hedefMetin = bloklar[0];
@@ -3748,11 +3789,13 @@ if (root) {
         bilgiBadgeGuncelle();
       }
 
+      metinBittiyseTekrarla();
       hedefEkraniCiz();
       canliMetrikleriGuncelle();
       siradakiTusuVurgula();
       if (calismaYontemi === 'dikte' && oturumModu !== 'sinav') dikteIlerlemeyiKontrolEt();
 
+      ilkTuruSakla();
       const yazilanSayisi = elGiris.value.trim().split(/\s+/).filter(Boolean).length;
       const blokBitti =
         hedefKelimeler.length > 0 &&
@@ -3772,11 +3815,19 @@ if (root) {
           siradakiTusuVurgula();
           return;
         }
-        sinaviBitir();
+        aktifBlokIdx = 0;
+        tur++;
+        hedefMetin = bloklar[0];
+        hedefKelimeler = hedefMetin.split(/\s+/);
+        elGiris.value = '';
+        beklenenOncekiDeger = '';
+        bilgiBadgeGuncelle(`Metin bitti, baştan devam ediyor · ${tur}. tur`);
+        hedefEkraniCiz();
+        siradakiTusuVurgula();
         return;
       }
 
-      // Hedef metnin tamamı yazıldıysa otomatik bitir
+      // Süre sınırı olmayan yöntemde hedef metnin tamamı yazılınca çalışma biter.
       if (hedefKelimeler.length > 0 && yazilanSayisi >= hedefKelimeler.length && /\s$/.test(elGiris.value)) {
         sinaviBitir();
       }

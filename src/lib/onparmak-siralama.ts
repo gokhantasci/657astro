@@ -10,7 +10,7 @@ export const SIRALAMA_SURESI = 180;
 export type SiralamaDenemesi = {
   idx: number;
   /** Sunucu yanıtının geldiği an; sunucudaki başlangıç bundan önce olamaz. */
-  acildi: Promise<{ id: string; alindi: number } | null>;
+  acildi: Promise<{ id: string; alindi: number; tekrar: boolean } | null>;
 };
 
 export type SiralamaSonucu = {
@@ -35,7 +35,7 @@ export function siralamaDenemesiAc(idx: number): SiralamaDenemesi {
   return {
     idx,
     acildi: gonder('basla', { metinIdx: idx }).then(
-      (y: { id: string }) => ({ id: y.id, alindi: performance.now() }),
+      (y: { id: string; tekrar?: boolean }) => ({ id: y.id, alindi: performance.now(), tekrar: y.tekrar === true }),
       () => null,
     ),
   };
@@ -45,6 +45,8 @@ export async function siralamaDenemesiGonder(
   deneme: SiralamaDenemesi,
   yazilan: string,
   gecenSn: number,
+  /** Metin birden çok kez yazıldıysa yalnız ilk tur. */
+  ilkTur?: string,
 ): Promise<SiralamaSonucu | null> {
   const acik = await deneme.acildi;
   if (!acik) return null;
@@ -54,7 +56,7 @@ export async function siralamaDenemesiGonder(
     if (kalan > 0) await new Promise((r) => setTimeout(r, kalan));
   }
   try {
-    return await gonder('bitir', { id: acik.id, yazilan, sure: gecenSn });
+    return await gonder('bitir', { id: acik.id, yazilan: acik.tekrar ? yazilan : ilkTur ?? yazilan, sure: gecenSn });
   } catch {
     return null;
   }

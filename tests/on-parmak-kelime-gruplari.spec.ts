@@ -22,7 +22,7 @@ test('hız testinde kelime grubu seçilir, sonuçta toplam ve yanlış kelime g�
   const hatalar: string[] = [];
   page.on('pageerror', e => hatalar.push(e.message));
   await page.goto('/on-parmak-app/hiz-testi/');
-  await page.locator('#htMode').selectOption('grup');
+  await page.locator('[data-ht-mode="grup"]').click();
   await page.locator('#htWordGroup').selectOption('iller');
   await page.locator('[data-ht-start]').first().click();
   const hedef = (await page.locator('#htSource').innerText()).trim().split(/\s+/);
@@ -38,7 +38,7 @@ test('hız testinde kelime grubu seçilir, sonuçta toplam ve yanlış kelime g�
   expect(gecmis).toMatchObject({ metin: 'Kelime Grubu · Türkiye illeri', dogru: 2, hatali: 1 });
   // seçim hatırlanır
   await page.reload();
-  await expect(page.locator('#htMode')).toHaveValue('grup');
+  await expect(page.locator('[data-ht-mode="grup"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#htWordGroup')).toHaveValue('iller');
   await page.setViewportSize({ width: 390, height: 800 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
