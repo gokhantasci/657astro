@@ -202,5 +202,10 @@ export function haberSec(kayitlar, kaynaklar, sinir) {
     if (!m || !h.date || h.date < sinir || hesaplar.get(h.source) !== m[1].toLowerCase()) continue;
     tekil.set(m[2], h);
   }
-  return [...tekil].sort(([a],[b]) => b.length - a.length || b.localeCompare(a)).slice(0,80).map(([,h])=>h);
+  const sirali = [...tekil].sort(([a],[b]) => b.length - a.length || b.localeCompare(a)).map(([,h])=>h);
+  // Ajanslar gün içinde listeyi doldurur; az paylaşan kurumların son üç gönderisi yine de kalır.
+  const adet = new Map(), korunan = new Set();
+  for (const h of sirali) { const n = adet.get(h.source) ?? 0; adet.set(h.source, n + 1); if (n < 3) korunan.add(h); }
+  let bos = Math.max(0, 80 - korunan.size);
+  return sirali.filter(h => korunan.has(h) || bos-- > 0);
 }
