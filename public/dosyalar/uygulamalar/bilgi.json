@@ -491,6 +491,14 @@
   ],
   "udf-belge-studyosu": [
    {
+    "surum": "2.6.0",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "Güvenlik: eski .doc dosyalarında uzak adresler, dosya içinde parçalara bölünmüş olsa da etkisizleştirilir",
+     ".doc uzantısı verilmiş başka dosyalar açılmaz"
+    ]
+   },
+   {
     "surum": "2.5.9",
     "tarih": "2026-12-24",
     "notlar": [
