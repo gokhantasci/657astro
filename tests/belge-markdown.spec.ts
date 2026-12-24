@@ -23,8 +23,8 @@ test('Her kurum belgesinin ayrı Markdown kaynağı, kaynak kimliği ve özgün 
 test('Kaynak ek tablosunun 11 sütunu ve sözleşme numaraları korunur',async({page})=>{
  const g=genelgeler.find(g=>g.id.startsWith('069-2'))!;await page.goto(genelgeYol(g));
  const rows=page.locator('#belge-sayfa-20 table tr');
- expect(await rows.first().locator('td').count()).toBe(11);
- expect(await rows.nth(1).locator('td').allTextContents()).toEqual(['SÖZLEŞME NO','24','30','70','73','90','98','99','112','141','173']);
+ await expect(rows.first().locator('td')).toHaveCount(11);
+ await expect(rows.nth(1).locator('td')).toHaveText(['SÖZLEŞME NO','24','30','70','73','90','98','99','112','141','173']);
 });
 test('Periyodik bakım ekindeki 30 gün ayrı tablo hücrelerinde korunur',async({page})=>{
  const g=genelgeler.find(g=>g.sha256.startsWith('956684e7'))!;await page.goto(genelgeYol(g));

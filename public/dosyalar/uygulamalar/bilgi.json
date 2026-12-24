@@ -2,6 +2,14 @@
  "guncelleme": "2026-12-24",
  "duyurular": [
   {
+   "id": "2026-12-24-dolap-1.3.0",
+   "tarih": "2026-12-24",
+   "baslik": "Dolap 1.3.0: UYAP’ta açtığınız dosyayı tanır",
+   "metin": "Dolap açıkken UYAP’ta kayıtlı bir dosyaya girince notlarınız ve bekleyen hatırlatmalarınız ekranda görünür; karar no ve durum kendiliğinden güncellenir.",
+   "baglanti": "",
+   "uygulama": "dolap"
+  },
+  {
    "id": "2026-12-24-yargilama-gideri-3.7.0",
    "tarih": "2026-12-24",
    "baslik": "Yargılama Gideri 3.7.0: UYAP ekranında doğru tebligat hesabı",
@@ -459,6 +467,24 @@
   ],
   "yargilama-gideri": [
    {
+    "surum": "3.8.0",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP tebligat hesabında “Şu tarih ve sonrası ayrı”: seçtiğiniz gün ve sonrası ile öncesi ayrı toplanır, istenirse hesaba yalnız sonrası eklenir",
+     "Okunan listenin toplamı UYAP’ın yazdığı toplamla karşılaştırılır, tutmazsa uyarı çıkar",
+     "Liste okunamazsa kişisel veri içermeyen tanı dosyası hazırlanır"
+    ]
+   },
+   {
+    "surum": "3.7.2",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP’ta “Doğru hesapla”: liste dolu olduğu hâlde “Listede tebligat yok” denmesi düzeltildi; yazı kutusuyla çizilen hücreler de okunur",
+     "Düğme artık “Tebligat Tutar Toplamı” yazısının hemen solunda",
+     "KEP gönderileri posta tebligatı gibi sayılmaz"
+    ]
+   },
+   {
     "surum": "3.7.1",
     "tarih": "2026-12-24",
     "notlar": [
@@ -676,6 +702,15 @@
    }
   ],
   "dolap": [
+   {
+    "surum": "1.3.0",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP’ta açılan dosya Dolap’ta kayıtlıysa notları ve bekleyen hatırlatmaları UYAP ekranında görünür, oradan hatırlatma eklenir",
+     "Karar no ve durum UYAP’a göre güncellenir; her değişiklik geri alınabilir",
+     "Tebligat hazırlanınca önceki tebligat dönüşü hatırlatmaları silinir, işlem gününden yenisi açılır"
+    ]
+   },
    {
     "surum": "1.2.2",
     "tarih": "2026-12-24",
