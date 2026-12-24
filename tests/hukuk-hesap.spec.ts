@@ -38,8 +38,16 @@ test('husumet ve açılmamış sayılma farklı AAÜT maddeleridir',()=>{
 });
 test('feragatte harç celsesi ile ücretin ön incelemesi birbirinden bağımsız',()=>{
  const r=kararHesap({...g,tur:'feragat',ilkCelse:true,onIncelemeOnce:true},h,v);
- expect([r.harc,r.bakiye,r.davali,r.davaciyaGider]).toEqual([2277,1545,22500,0]);
- expect(kararHesap({...g,tur:'feragat',ilkCelse:false,onIncelemeOnce:true},h,v).harc).toBe(4554);
+ expect([r.harc,r.bakiye,r.davali,r.davaciyaGider]).toEqual([244,0,22500,0]);
+ expect(kararHesap({...g,tur:'feragat',ilkCelse:false,onIncelemeOnce:true},h,v).harc).toBe(488);
+});
+test('feragatte maktu ret harcı, açılmamış sayılmada yarıdan sonra tavan',()=>{
+ const b={...g,mahkeme:'asliye',dava:900000,onIncelemeOnce:true,ilkCelse:true} as const;
+ expect(kararHesap({...b,tur:'feragat'},h,v).harc).toBe(244);
+ expect(kararHesap({...b,tur:'feragat',ilkCelse:false},h,v).harc).toBe(488);
+ expect(kararHesap({...b,tur:'davayi-kabul'},h,v).harc).toBe(20493);
+ const maktu=v.mahkemeler.find(m=>m.id==='asliye')!.maktu,tam=nisbiVekalet(900000,v).tutar;
+ expect(kararHesap({...b,tur:'acilmamis'},h,v).davali).toBe(Math.min(maktu,tam/2));
 });
 test('nafaka artırımında harç ve ücret yalnız artan farktan hesaplanır',()=>{
  const n=kararHesap({...g,tur:'nafaka-tam',mahkeme:'aile',dava:15000,mevcutNafaka:5000},h,v);

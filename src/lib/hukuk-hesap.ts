@@ -47,8 +47,8 @@ export function kararHesap(g:KararGirdi,h:HarcTarifesi,v:VekaletTarifesi){
   // AAÜT 7/2: parasal işte nispi hesap maktu üst sınırıyla; ön inceleme yarısı uygulanmaz.
   davali=parasal?Math.min(dava,maktu,nisbiVekalet(dava,v).tutar):maktu;
  }else if(g.tur==='acilmamis'){
-  // AAÜT 7/1, mahkeme maktu tavanı ve ön inceleme aşaması.
-  davali=Math.min(maktu,vekalet(dava,g.mahkeme,v,parasal))*(g.onIncelemeOnce?.5:1);
+  // AAÜT 7/1: önce aşamaya göre yarısı ya da tamamı, sonra mahkemenin maktu ücreti tavanı.
+  davali=Math.min(maktu,vekalet(dava,g.mahkeme,v,parasal)*(g.onIncelemeOnce?.5:1));
  }else if(['feragat','davayi-kabul','sulh'].includes(g.tur)){
   const ucret=vekalet(dava,g.mahkeme,v,parasal)*(g.onIncelemeOnce?.5:1);
   if(g.tur==='feragat')davali=ucret;else if(g.tur==='davayi-kabul')davaci=ucret;
@@ -68,7 +68,8 @@ export function kararHesap(g:KararGirdi,h:HarcTarifesi,v:VekaletTarifesi){
  const oran=nafaka?h.nafakaBinde:h.nisbiBinde;
  const harcMatrahi=feragat?dava:kabul;
  let harc=parasal&&!ret?Math.max(h.maktu,harcMatrahi*oran/1000):h.maktu;
- if(feragat)harc=(parasal?Math.max(h.maktu,dava*oran/1000):h.maktu)*(g.ilkCelse?1/3:2/3);
+ // Harçlar K. 22: feragatte dava reddedilir, bu yüzden oran maktu ret harcına; kabul ve sulhte nispi harca uygulanır.
+ if(feragat)harc=(parasal&&g.tur!=='feragat'?Math.max(h.maktu,dava*oran/1000):h.maktu)*(g.ilkCelse?1/3:2/3);
  harc=g.harcMuaf?0:kurus(harc);
  // Sonucun hangi matrah ve maddeden çıktığını kullanıcı kendisi denetleyebilsin.
  const dayanak:string[]=[];
