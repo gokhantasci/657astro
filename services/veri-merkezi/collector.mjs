@@ -220,7 +220,7 @@ try {
     try {
       const nextAkis = JSON.parse(staged.find((x) => x.name === 'haber-akisi.json').buf.toString('utf8'));
       const pRes = await dispatchNewNewsPushes(prevMap.get('haber-akisi.json'), nextAkis);
-      pushInfo = ` push=${pRes.gonderilen}/${pRes.yeniDuyuru}${pRes.seeded ? '(seed)' : ''}`;
+      pushInfo = ` push=${pRes.gonderilen}/${pRes.yeniDuyuru}${pRes.bekleyen ? ` bekleyen=${pRes.bekleyen}` : ''}${pRes.seeded ? '(seed)' : ''}`;
     } catch (pe) {
       pushInfo = ` pushErr=${String(pe?.message || pe).slice(0, 80)}`;
     }

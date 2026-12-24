@@ -8,8 +8,13 @@ const SUBS_FILE = path.resolve(process.env.VERI_PUSH_SUBS_FILE || path.join(DATA
 const SENT_FILE = path.resolve(process.env.VERI_PUSH_SENT_FILE || path.join(DATA_ROOT, 'push-gonderilen.json'));
 const VAPID_SUBJECT = process.env.VERI_VAPID_SUBJECT || 'mailto:iletisim@657.com.tr';
 const MAX_SUBS = 10_000;
-const MAX_SENT_KEYS = 600;
-const MAX_PUSH_PER_RUN = 3;
+// Akışın tamamından (≈3.200 kayıt) büyük olmalı; küçük kalırsa en yeni kayıtlar unutulur.
+const MAX_SENT_KEYS = 6_000;
+// Bir turda en çok bu kadar bildirim çıkar; kalanı kaybolmaz, sonraki tura kalır.
+const MAX_PUSH_PER_RUN = 5;
+const MAX_KUYRUK = 200;
+const MAX_DENEME = 5;
+const SAAT = 3600_000;
 
 export const VALID_TOPICS = ['sondakika', 'kpss', 'maas', 'personel', 'uyap'];
 
@@ -283,13 +288,20 @@ export async function sendWebPush(sub, payloadObj, vapid, fetchImpl = fetch) {
   return res.status;
 }
 
+const xGonderisi = (item) => /^X\b/i.test(String(item?.source || ''));
+
+// Yeni bulunan kaydın bildirime değer yaşı. Resmî duyurular çoğu kez yalnız gün taşır ve
+// siteye bir iki gün geç düşer; X gönderisi ise ertesi gün haber değildir.
 function isRecentItem(item) {
-  const raw = item?.createdAt || item?.date || '';
-  if (!raw) return false;
-  const ms = Date.parse(String(raw));
+  const ms = Date.parse(String(item?.createdAt || item?.date || ''));
   if (!Number.isFinite(ms)) return false;
   const ageMs = Date.now() - ms;
-  return ageMs >= -3600_000 && ageMs <= 36 * 3600_000;
+  return ageMs >= -24 * SAAT && ageMs <= (xGonderisi(item) ? 36 : 96) * SAAT;
+}
+
+/** Önce resmî duyurular, sonra X gönderileri; kendi içinde bekleme sırası korunur. */
+export function kuyrukSirala(kuyruk) {
+  return [...kuyruk].sort((a, b) => xGonderisi(a.item) - xGonderisi(b.item) || a.eklendi - b.eklendi);
 }
 
 export async function dispatchNewNewsPushes(prevHaberAkisi, nextHaberAkisi, { fetchImpl = fetch } = {}) {
@@ -297,73 +309,88 @@ export async function dispatchNewNewsPushes(prevHaberAkisi, nextHaberAkisi, { fe
   if (!nextList.length) return { gonderilen: 0, yeniDuyuru: 0, seeded: false };
 
   const sentState = await readJsonSafe(SENT_FILE, null);
-  const firstSeed = !sentState || !Array.isArray(sentState.keys);
-  const seen = new Set(firstSeed ? [] : sentState.keys);
-
   // İlk kurulumda eski haberlere bildirim yağdırma; yalnız görülmüş olarak kaydet.
-  if (firstSeed) {
+  if (!sentState || !Array.isArray(sentState.keys)) {
     const keys = nextList.slice(0, MAX_SENT_KEYS).map(newsItemKey);
-    await writeAtomic(SENT_FILE, { keys, updatedAt: new Date().toISOString() }, 0o600);
+    await writeAtomic(SENT_FILE, { keys, kuyruk: [], updatedAt: new Date().toISOString() }, 0o600);
     return { gonderilen: 0, yeniDuyuru: 0, seeded: true };
   }
 
+  const seen = new Set(sentState.keys);
   const prevKeys = new Set((Array.isArray(prevHaberAkisi?.haberler) ? prevHaberAkisi.haberler : []).map(newsItemKey));
-  const candidates = nextList
-    .filter((item) => {
-      const k = newsItemKey(item);
-      if (!k || seen.has(k) || prevKeys.has(k)) return false;
-      return isRecentItem(item);
-    })
-    .slice(0, MAX_PUSH_PER_RUN);
+  const simdi = Date.now();
+  let kuyruk = Array.isArray(sentState.kuyruk) ? sentState.kuyruk : [];
+  const bekleyenler = new Set(kuyruk.map((b) => newsItemKey(b.item)));
+  let yeniDuyuru = 0;
 
-  // Görülmemiş tüm anahtarları işaretle (spam koruması).
-  for (const item of nextList) {
+  // Akış yeniden eskiye sıralı; kuyruğa eskiden yeniye girsin.
+  for (const item of [...nextList].reverse()) {
     const k = newsItemKey(item);
-    if (k) seen.add(k);
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    if (prevKeys.has(k) || bekleyenler.has(k) || !isRecentItem(item)) continue;
+    const { source, institution, title, url, date, createdAt } = item;
+    kuyruk.push({ item: { source, institution, title, url, date, createdAt }, eklendi: simdi, deneme: 0 });
+    yeniDuyuru++;
   }
-  const trimmedKeys = [...seen].slice(-MAX_SENT_KEYS);
-  await writeAtomic(SENT_FILE, { keys: trimmedKeys, updatedAt: new Date().toISOString() }, 0o600);
 
-  if (!candidates.length) return { gonderilen: 0, yeniDuyuru: 0, seeded: false };
+  kuyruk = kuyrukSirala(kuyruk.filter((b) => isRecentItem(b.item))).slice(0, MAX_KUYRUK);
+  const kaydet = () => writeAtomic(SENT_FILE, {
+    keys: [...seen].slice(-MAX_SENT_KEYS), kuyruk, updatedAt: new Date().toISOString(),
+  }, 0o600);
+  // Gönderimden önce yaz: süreç yarıda ölse de aynı haber yeniden "yeni" sayılmaz.
+  await kaydet();
 
   const subState = await loadSubscriptions();
-  if (!subState.abonelikler.length) return { gonderilen: 0, yeniDuyuru: candidates.length, seeded: false };
+  if (!subState.abonelikler.length) {
+    kuyruk = [];
+    await kaydet();
+    return { gonderilen: 0, yeniDuyuru, seeded: false, bekleyen: 0 };
+  }
+  if (!kuyruk.length) return { gonderilen: 0, yeniDuyuru, seeded: false, bekleyen: 0 };
 
   const vapid = await loadOrCreateVapidKeys();
   const deadIds = new Set();
   let gonderilen = 0;
 
-  for (const item of candidates) {
+  for (const bekleyen of kuyruk.slice(0, MAX_PUSH_PER_RUN)) {
+    const { item } = bekleyen;
     const topics = classifyNewsTopics(item);
     const title = String(item.institution || item.source || '657.com.tr Duyuru').replace(/^X\s*·\s*/i, '').trim().slice(0, 72);
-    const body = String(item.title || '').trim().slice(0, 180);
     const rawUrl = String(item.url || '').trim();
-    const url = /^https:\/\/(?:[^/]+\.)?657\.com\.tr\//.test(rawUrl) ? rawUrl : 'https://657.com.tr/#kurum-duyurulari';
     const payload = {
       title,
-      body,
-      url,
+      body: String(item.title || '').trim().slice(0, 180),
+      url: /^https:\/\/(?:[^/]+\.)?657\.com\.tr\//.test(rawUrl) ? rawUrl : 'https://657.com.tr/kurum-haberleri/duyurular/',
       tag: `657-${hashEndpoint(newsItemKey(item)).slice(0, 16)}`,
       konular: topics,
       icon: '/favicon.svg',
       badge: '/favicon.svg',
     };
 
+    // Yarım kalan bir denemede bildirimi almış abone ikinci kez almaz.
+    const alanlar = new Set(bekleyen.alanlar || []);
     const targets = subState.abonelikler.filter((s) => {
-      if (deadIds.has(s.id)) return false;
+      if (deadIds.has(s.id) || alanlar.has(s.id)) return false;
       const subTopics = Array.isArray(s.konular) && s.konular.length ? s.konular : VALID_TOPICS;
       return topics.some((t) => subTopics.includes(t));
     });
 
+    let tekrar = false;
     await Promise.allSettled(targets.map(async (s) => {
       try {
         const status = await sendWebPush(s, payload, vapid, fetchImpl);
-        if (status >= 200 && status < 300) gonderilen++;
+        if (status >= 200 && status < 300) { gonderilen++; alanlar.add(s.id); }
         else if (status === 404 || status === 410) deadIds.add(s.id);
+        else if (status === 429 || status >= 500) tekrar = true;
       } catch {
-        // Tekil ağ hatası diğer aboneleri durdurmaz.
+        tekrar = true; // Ağ hatası: diğer aboneleri durdurmaz, sonraki turda yinelenir.
       }
     }));
+    bekleyen.deneme++;
+    bekleyen.alanlar = [...alanlar];
+    if (!tekrar || bekleyen.deneme >= MAX_DENEME) kuyruk = kuyruk.filter((b) => b !== bekleyen);
+    await kaydet();
   }
 
   if (deadIds.size > 0) {
@@ -372,5 +399,5 @@ export async function dispatchNewNewsPushes(prevHaberAkisi, nextHaberAkisi, { fe
   subState.sonGonderim = new Date().toISOString();
   await writeAtomic(SUBS_FILE, subState, 0o600);
 
-  return { gonderilen, silinenOlu: deadIds.size, yeniDuyuru: candidates.length, seeded: false };
+  return { gonderilen, silinenOlu: deadIds.size, yeniDuyuru, seeded: false, bekleyen: kuyruk.length };
 }

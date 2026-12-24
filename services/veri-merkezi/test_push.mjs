@@ -85,8 +85,32 @@ assert.deepEqual(sentUrls.sort(), [ep1, ep2].sort());
 const dupRes = await dispatchNewNewsPushes(prev, next, { fetchImpl: async () => ({ status: 201 }) });
 assert.equal(dupRes.gonderilen, 0);
 
+// Tur sınırını aşan haber kaybolmaz; resmî duyuru X gönderisinden önce çıkar.
+const gonderilenler = [];
+const cok = { haberler: [
+  ...Array.from({ length: 6 }, (_, i) => ({ title: `UYAP gönderi ${i}`, source: 'X · Kurumlar', url: `https://x.com/a/status/${i}`, date: nowIso })),
+  { title: 'UYAP geç gelen duyuru', source: 'Personel', url: 'https://pgm.adalet.gov.tr/gec', date: new Date(Date.now() - 60 * 3600_000).toISOString().slice(0, 10) },
+  { title: 'UYAP eski gönderi', source: 'X · Kurumlar', url: 'https://x.com/a/status/eski', date: new Date(Date.now() - 60 * 3600_000).toISOString() },
+  ...next.haberler,
+] };
+const tamam = async () => { gonderilenler.push(1); return { status: 201 }; };
+const tur1 = await dispatchNewNewsPushes(next, cok, { fetchImpl: tamam });
+assert.deepEqual([tur1.yeniDuyuru, tur1.gonderilen, tur1.bekleyen], [7, 5, 2]);
+const kayit = JSON.parse(await fs.readFile(path.join(tmpDir, 'push-gonderilen.json'), 'utf8'));
+assert.ok(kayit.kuyruk.every((b) => b.item.source.startsWith('X')), 'resmî duyuru kuyrukta kalmamalı');
+const tur2 = await dispatchNewNewsPushes(cok, cok, { fetchImpl: tamam });
+assert.deepEqual([tur2.gonderilen, tur2.bekleyen], [2, 0]);
+assert.equal(gonderilenler.length, 7);
+
+// Ağ hatasında kuyrukta kalır, sonraki turda bir kez gider.
+const hatali = { haberler: [{ title: 'Kesinti anındaki duyuru', source: 'UYAP', url: 'https://657.com.tr/kesinti/', date: nowIso }, ...cok.haberler] };
+const kesik = await dispatchNewNewsPushes(cok, hatali, { fetchImpl: async () => { throw new Error('ağ'); } });
+assert.deepEqual([kesik.gonderilen, kesik.bekleyen], [0, 1]);
+const duzeldi = await dispatchNewNewsPushes(hatali, hatali, { fetchImpl: tamam });
+assert.deepEqual([duzeldi.gonderilen, duzeldi.bekleyen], [1, 0]);
+
 await removeSubscription(ep1);
 assert.equal((await getPushPublicStatus()).aboneSayisi, 0);
 
 await fs.rm(tmpDir, { recursive: true, force: true });
-console.log('PUSH TESTS PASS (5/5)');
+console.log('PUSH TESTS PASS (7/7)');

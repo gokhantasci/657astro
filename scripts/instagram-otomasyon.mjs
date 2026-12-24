@@ -245,22 +245,38 @@ export const pgmSonucuMu = h => {
   try { host = new URL(h.url).hostname; } catch {}
   return /sonu[cç]|başarı|sorgu ekranı|sınavına ilişkin duyuru|sözlü sınav ilanı|sözlü mülakat/.test(baslik)
     && PGM_SONUC_HOSTLARI.has(host)
-    && !/icra kat|icra kâ|infaz|koruma memuru|ceza infaz/.test(baslik);
+    && !/icra kat|icra kâ|infaz|koruma memuru|ceza infaz|bilirkişi|uzlaştırmacı/.test(baslik);
 };
+// Personel etiketi taşımayan ama memuru, avukatı ya da vatandaşı doğrudan ilgilendiren resmî duyurular.
+// Ziyaret, tören, toplantı ve tebrik haberleri Instagram'a gitmez.
+const FAYDALI_BASLANGIC = '2026-12-15';
+const FAYDALI_YASI_GUN = 9;
+const FAYDALI_KAYNAKLAR = new Set(['UYAP', 'İİDB', 'HİGM', 'Mağdur', 'Teftiş', 'SGB', 'CİGM', 'CTE', 'EDB', 'Adli Sicil', 'ATK', 'Bakanlık', 'TAA', 'İYDB', 'HHGM']);
+const FAYDALI_KONU = /tarife|başvuru|staj program|sınav|alım ilan|noterlik|yönetmelik|genelge|tebliğ|e-imza|elektronik imza|harç|ücret|takvim|süre(?:si|sinin| uzat)|kullanım|artık uyap|kurum portal|avukat portal|vatandaş portal|yeni uygulama|kesinti|bakım çalışması/;
+const FAYDALI_DEGIL = /ziyaret|tören|kabul etti|teşekkür|toplantı|çalıştay|sempozyum|panel|katılım belge|kutla|taziye|görevlendirildi|operasyon|hitap|bütçe|bülten/;
+export function faydaliDuyuruMu(h) {
+  if (!FAYDALI_KAYNAKLAR.has(h.source) || h.personel || !h.date || h.date < FAYDALI_BASLANGIC) return false;
+  const baslik = String(h.title || '').toLocaleLowerCase('tr-TR');
+  return FAYDALI_KONU.test(baslik) && !FAYDALI_DEGIL.test(baslik);
+}
+// Aynı duyuruyu birden çok birim yayımlayabilir; konu başına tek gönderi çıkar.
+const ortakKonu = h => /ulusal staj program/.test(String(h.title).toLocaleLowerCase('tr-TR')) ? 'ulusal-staj' : '';
 export function personelIsleri(haberler, bugun) {
+  const konular = new Set();
   const adaylar = haberler
-    .filter(h => (h.personel || h.source === 'HSK') && h.url && h.title && h.date && h.date >= PERSONEL_BASLANGIC)
+    .filter(h => (h.personel || h.source === 'HSK' || faydaliDuyuruMu(h)) && h.url && h.title && h.date && h.date >= PERSONEL_BASLANGIC)
     .filter(h => h.source !== 'BBK')
     // X/Twitter paylaşımları Instagram'da görsel kart olarak yayınlanmaz.
     .filter(h => !String(h.source || '').startsWith('X · ') && !/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(String(h.url || '')))
     .filter(h => !pgmSonucuMu(h))
-    .filter(h => { const f = gunFarki(h.date, bugun); return f >= 0 && f <= PERSONEL_YASI_GUN; })
-    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'tr'));
+    .filter(h => { const f = gunFarki(h.date, bugun); return f >= 0 && f <= (faydaliDuyuruMu(h) ? FAYDALI_YASI_GUN : PERSONEL_YASI_GUN); })
+    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'tr'))
+    .filter(h => { const k = ortakKonu(h); if (!k) return true; if (konular.has(k)) return false; konular.add(k); return true; });
   return adaylar.map(h => {
     const id = kisa(h.url);
     const kurumAd = h.institution || (h.source === 'HSK' ? 'Hâkimler ve Savcılar Kurulu' : 'Adalet Bakanlığı');
     const kurumTag = h.institution ? '#' + h.institution.toLocaleLowerCase('tr-TR').replace(/[^\p{L}\p{N}]+/gu, '') : '';
-    const etiketSatiri = ['#adaletbakanlığı', '#personelalımı', kurumTag, '#657', '#kamupersoneli'].filter(Boolean).join(' ');
+    const etiketSatiri = ['#adaletbakanlığı', faydaliDuyuruMu(h) ? '#adalet' : '#personelalımı', kurumTag, '#657', '#kamupersoneli'].filter(Boolean).join(' ');
     return {
       anahtar: `personel:${id}`,
       tur: 'gonderi',
