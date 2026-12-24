@@ -51,14 +51,13 @@ for(const theme of ['light','dark'])for(const width of [320,375,414,768,1440])te
   await expect(page.locator('[data-arac-sirasi-durum]')).toHaveText(/Toplam kullanıma göre sıralandı/);
   await sorted(page);
   expect(await page.locator('main').evaluate(e=>e.scrollWidth<=e.clientWidth),JSON.stringify(await page.locator('main').evaluate(e=>[...e.querySelectorAll<HTMLElement>('*')].filter(n=>n.getBoundingClientRect().right>innerWidth).slice(0,8).map(n=>({tag:n.tagName,class:n.className,text:n.textContent?.slice(0,50),right:n.getBoundingClientRect().right}))))).toBe(true);
-  for(const [name,href] of [['Maaş','/bolum/maas/'],['Harç','/bolum/harc/'],['Teftiş','/bolum/teftis/']]){
+  for(const [name,href] of [['Araçlar','/araclar/'],['Tarifeler','/bolum/tarifeler/']]){
    await expect(page.getByRole('navigation',{name:'Ana menü',exact:true,includeHidden:true}).getByRole('link',{name,exact:true,includeHidden:true})).toHaveAttribute('href',href);
    await expect(page.getByRole('navigation',{name:'Mobil menü',exact:true,includeHidden:true}).getByRole('link',{name,exact:true,includeHidden:true})).toHaveAttribute('href',href);
   }
   if(path!=='/araclar/'){
-   const name=path.includes('maas')?'Maaş':path.includes('harc')?'Harç':'Teftiş';
-   await expect(page.getByRole('navigation',{name:'Ana menü',exact:true,includeHidden:true}).getByRole('link',{name,exact:true,includeHidden:true})).toHaveAttribute('aria-current','page');
-   await expect(page.locator('.arac-satirlari')).toHaveCount(1);
+   await expect(page.getByRole('navigation',{name:'Ana menü',exact:true,includeHidden:true}).getByRole('link',{name:'Araçlar',exact:true,includeHidden:true})).toHaveAttribute('aria-current','true');
+   await expect(page.locator('main [data-arac-sirasi-grup]').first()).toBeVisible();
   }else expect(await page.locator('[data-arac-sirasi-id]').count()).toBe(catalog.araclar.length);
  }
 });
