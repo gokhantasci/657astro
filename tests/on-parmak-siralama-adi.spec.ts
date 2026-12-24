@@ -12,7 +12,7 @@ test('sıralama adı sıfat, isim ve numaradan seçilir', async ({ page }) => {
         if (veri.numara === '1') return route.fulfill({ status: 409, json: { hata: 'Bu adı başka biri kullanıyor.' } });
         ad = `${veri.sifat} ${veri.isim} ${veri.numara}`.trim();
       }
-      return route.fulfill({ json: { ad, sifatlar: ['Usta', 'Şaşkın'], isimler: ['Baykuş', 'Serçe', 'Uğur Böceği'] } });
+      return route.fulfill({ json: { ad, sifatlar: ['Usta', 'Şaşkın'], isimler: ['Baykuş', 'Serçe', 'Uğur Böceği'], unvanlar: ['Zabıt Kâtibi', 'Mübaşir'] } });
     }
     return route.fulfill({ json: { ad, adSecilir: true, donemler: {}, siralar: {} } });
   });
@@ -26,6 +26,9 @@ test('sıralama adı sıfat, isim ve numaradan seçilir', async ({ page }) => {
   await expect(pencere.getByLabel('İsim')).toHaveValue('Baykuş');
   await expect(pencere.getByLabel('Numara')).toHaveValue('82');
   await pencere.getByLabel('Sıfat').selectOption('Şaşkın');
+  await pencere.getByLabel('İsim').selectOption('Zabıt Kâtibi');
+  await expect(pencere.locator('[data-ml-ad-onizleme]')).toHaveText('Şaşkın Zabıt Kâtibi 82');
+  await expect(pencere.locator('optgroup')).toHaveCount(2);
   await pencere.getByLabel('İsim').selectOption('Serçe');
   await pencere.getByLabel('Numara').fill('1');
   await pencere.getByRole('button', { name: 'Kaydet' }).click();

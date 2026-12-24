@@ -38,6 +38,9 @@ class KlavyeYarisTest(unittest.TestCase):
         self.assertFalse([x for x in ilk['sifatlar'] if ' ' in x])  # sayfa ilk sözcüğü sıfat sayar
         r = self.post('ad', 1000, sifat='Şaşkın', isim='Serçe', numara='139329')
         self.assertEqual((r.status_code, r.get_json()['ad']), (200, 'Şaşkın Serçe 139329'))
+        self.assertFalse(set(ilk['isimler']) & set(ilk['unvanlar']))
+        self.assertEqual(self.post('ad', 1000, sifat='Usta', isim='Zabıt Kâtibi', numara='5').get_json()['ad'], 'Usta Zabıt Kâtibi 5')
+        self.post('ad', 1000, sifat='Şaşkın', isim='Serçe', numara='139329')
         # Seçilen ad her yerde görünür ve sonradan değiştirilebilir.
         self.assertEqual(self.post('yaris/basla', 1000).get_json()['ad'], 'Şaşkın Serçe 139329')
         self.assertEqual(self.post('ad', 1000, sifat='Usta', isim='Uğur Böceği', numara='').get_json()['ad'], 'Usta Uğur Böceği')

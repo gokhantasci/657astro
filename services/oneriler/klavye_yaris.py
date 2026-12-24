@@ -57,6 +57,16 @@ SECILEN_ADLAR = ADLAR + (
     'Pars', 'Pelikan', 'Penguen', 'Porsuk', 'Puma', 'Rakun', 'Saka Kuşu', 'Saksağan', 'Samur', 'Sığırcık',
     'Somon', 'Su Samuru', 'Sülün', 'Tarla Kuşu', 'Tavşan', 'Tavus Kuşu', 'Tırtıl', 'Tilki', 'Tukan',
     'Uğur Böceği', 'Uskumru', 'Üveyik', 'Vatoz', 'Yalıçapkını', 'Yusufçuk', 'Zebra', 'Zümrüdüanka', 'Zürafa')
+# Karar ve kolluk makamları (hâkim, savcı, vali, polis) alaya ya da yanıltmaya açık olduğundan yoktur.
+SECILEN_UNVANLAR = (
+    'Akademisyen', 'Araştırmacı', 'Arkeolog', 'Arşivci', 'Aşçı', 'Avukat', 'Bilgisayar İşletmeni', 'Bilirkişi',
+    'Biyolog', 'Çözümleyici', 'Daktilograf', 'Denetçi', 'Diyetisyen', 'Eczacı', 'Ekonomist', 'Fizyoterapist',
+    'Grafiker', 'Gümrükçü', 'Haritacı', 'İcra Memuru', 'İnfaz Koruma Memuru', 'İstatistikçi', 'İtfaiyeci',
+    'Kaptan', 'Kâtip', 'Kimyager', 'Kütüphaneci', 'Laborant', 'Memur', 'Mimar', 'Muhasebeci', 'Mübaşir',
+    'Müfettiş', 'Mühendis', 'Müşavir', 'Mütercim', 'Ormancı', 'Öğretmen', 'Pedagog', 'Postacı', 'Programcı',
+    'Psikolog', 'Raportör', 'Sağlık Memuru', 'Santralci', 'Sosyal Çalışmacı', 'Sosyolog', 'Stenograf', 'Şef',
+    'Şoför', 'Teknisyen', 'Tekniker', 'Tercüman', 'Uzlaştırmacı', 'Veri Hazırlama Memuru', 'Veteriner',
+    'Veznedar', 'Zabıt Kâtibi')
 NUMARA_RE = re.compile(r'[0-9]{0,6}', re.ASCII)
 
 
@@ -334,7 +344,7 @@ def register_klavye_yaris(app, db, limited):
         limited('klavye-ad-oku', 120, 600)
         if 'sifat' in veri:
             sifat, isim, numara = veri['sifat'], veri.get('isim'), veri.get('numara', '')
-            if (sifat not in SECILEN_SIFATLAR or isim not in SECILEN_ADLAR
+            if (sifat not in SECILEN_SIFATLAR or isim not in SECILEN_ADLAR + SECILEN_UNVANLAR
                     or not isinstance(numara, str) or not NUMARA_RE.fullmatch(numara)):
                 abort(400)
             limited('klavye-ad-yaz', 30, 600)
@@ -353,7 +363,7 @@ def register_klavye_yaris(app, db, limited):
                 return dolu
         with db() as conn:
             ad = gorunen_adlar(conn, [kimlik])[kimlik]
-        yanit = jsonify(ad=ad, sifatlar=SECILEN_SIFATLAR, isimler=SECILEN_ADLAR)
+        yanit = jsonify(ad=ad, sifatlar=SECILEN_SIFATLAR, isimler=SECILEN_ADLAR, unvanlar=SECILEN_UNVANLAR)
         yanit.headers['Cache-Control'] = 'private, no-store'
         return yanit
 

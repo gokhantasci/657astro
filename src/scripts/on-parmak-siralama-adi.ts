@@ -1,7 +1,7 @@
 import { klavyeKimligi, KLAVYE_SERVIS } from '../lib/klavye-kimlik';
 
 /** Sıralama adı şablondan seçilir: sıfat + isim + en çok 6 rakam. Serbest metin yoktur. */
-type AdYaniti = { ad: string; sifatlar: string[]; isimler: string[]; hata?: string };
+type AdYaniti = { ad: string; sifatlar: string[]; isimler: string[]; unvanlar: string[]; hata?: string };
 
 const pencere = document.querySelector<HTMLDialogElement>('[data-ml-ad-pencere]');
 if (pencere) {
@@ -29,8 +29,14 @@ if (pencere) {
     hata.textContent = '';
   }
 
-  const doldur = (secim: HTMLSelectElement, liste: string[]) =>
-    secim.replaceChildren(...[...liste].sort((a, b) => a.localeCompare(b, 'tr')).map((x) => new Option(x, x)));
+  const secenekler = (liste: string[]) =>
+    [...liste].sort((a, b) => a.localeCompare(b, 'tr')).map((x) => new Option(x, x));
+  function grup(baslik: string, liste: string[]) {
+    const el = document.createElement('optgroup');
+    el.label = baslik;
+    el.append(...secenekler(liste));
+    return el;
+  }
 
   async function ac() {
     hata.textContent = '';
@@ -39,8 +45,8 @@ if (pencere) {
     pencere!.showModal();
     try {
       const veri = await iste();
-      doldur(sifat, veri.sifatlar);
-      doldur(isim, veri.isimler);
+      sifat.replaceChildren(...secenekler(veri.sifatlar));
+      isim.replaceChildren(grup('Kamu görevleri', veri.unvanlar), grup('Hayvanlar', veri.isimler));
       // "Usta Uğur Böceği 82": ilk sözcük sıfat, sondaki rakamlar numara, kalanı isim.
       const parca = /^(\S+) (.+?)(?: ([0-9]{1,6}))?$/.exec(veri.ad);
       if (parca) [sifat.value, isim.value, numara.value] = [parca[1], parca[2], parca[3] ?? ''];
