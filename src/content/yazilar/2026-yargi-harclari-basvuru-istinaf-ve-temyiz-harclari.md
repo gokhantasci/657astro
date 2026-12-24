@@ -9,6 +9,7 @@ etiketler: ["yargı harçları", "kesinleşme", "aile ve medeni hukuk", "uygulam
 kaynak: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=MEVZUAT_TEBLIGLER%2FUNIVERSAL%2F2025%2F492_Teblig98.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2026 yılı yargı harçları ve mahkeme tarifelerini temsil eden 657.com.tr kapak görseli"
+sorular: [{"soru":"2026 dava açma başvuru harcı ne kadar?","cevap":"Başvuru harcı asliye ve idare mahkemelerinde 732,00 TL, sulh mahkemelerinde 335,20 TL. Karar ve ilam harcı ile gider avansı ayrıca yatırılır."},{"soru":"2026 maktu karar ve ilam harcı ne kadar?","cevap":"Maktu karar ve ilam harcı 732,00 TL. Konusu parayla ölçülen davalarda binde 68,31 oranında nispi harç uygulanır."},{"soru":"2026 istinaf başvuru harcı ne kadar?","cevap":"İstinaf kanun yoluna başvurma harcı 2.002,00 TL. Karar harcı ayrıca hesaplanır."},{"soru":"2026 temyiz başvuru harcı ne kadar?","cevap":"Temyiz kanun yoluna başvurma harcı 3.608,50 TL. Karar harcı ayrıca hesaplanır."}]
 ---
 <!-- 657:yillik-otomatik -->
 

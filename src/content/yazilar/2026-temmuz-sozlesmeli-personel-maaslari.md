@@ -9,6 +9,7 @@ etiketler: ["memur maaşı", "sözleşmeli personel", "uygulama rehberi"]
 kaynak: "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve bordro hesaplamalarını temsil eden 657.com.tr kapak görseli"
+sorular: [{"soru":"Temmuz–Aralık 2026 memur maaş katsayısı kaç?","cevap":"Memur aylık katsayısı 1.575512, taban aylık katsayısı 25.794915, yan ödeme katsayısı 0.499649 olarak uygulanır."},{"soru":"Temmuz–Aralık 2026 sözleşmeli personel maaşı en az ne kadar?","cevap":"Hesaplanan örneklerde en düşük net tutar 57.731,83 TL ile Şoför ünvanındadır. Kurumun sözleşme ücreti farklı olabilir."},{"soru":"Temmuz–Aralık 2026 en yüksek sözleşmeli maaşı hangi ünvanda?","cevap":"Hesaplanan örneklerde en yüksek net tutar 97.295,41 TL ile Mimar ünvanındadır."},{"soru":"4/B sözleşmeli maaşı nasıl hesaplanır?","cevap":"Sözleşme ücretinden sigorta primi, gelir vergisi ve damga vergisi düşülür; aile durumuna göre ödenen yardımlar eklenir."}]
 ---
 <!-- 657:maas-otomatik -->
 

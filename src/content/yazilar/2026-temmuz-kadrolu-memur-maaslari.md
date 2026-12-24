@@ -9,6 +9,7 @@ etiketler: ["memur maaşı", "uygulama rehberi"]
 kaynak: "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "Kamu personeli maaş katsayıları ve bordro hesaplamalarını temsil eden 657.com.tr kapak görseli"
+sorular: [{"soru":"Temmuz–Aralık 2026 memur maaş katsayısı kaç?","cevap":"Memur aylık katsayısı 1.575512, taban aylık katsayısı 25.794915, yan ödeme katsayısı 0.499649 olarak uygulanır."},{"soru":"Temmuz–Aralık 2026 en düşük memur maaşı ne kadar?","cevap":"Bekâr, çocuksuz ve göreve yeni başlayan örnekte listedeki en düşük net maaş 63.666,00 TL ile Dekoratör ünvanındadır."},{"soru":"Temmuz–Aralık 2026 en yüksek memur maaşı ne kadar?","cevap":"30 yıl kıdemli, eşi çalışmayan, iki çocuklu ve sendikalı örnekte listedeki en yüksek net maaş 282.480,03 TL ile Hâkim ve Savcı ünvanındadır."},{"soru":"Kendi memur maaşımı nasıl hesaplarım?","cevap":"Memur maaş hesaplama aracında ünvan, derece, kademe, hizmet yılı ve aile bilgileri seçildiğinde net maaş hesaplanır."}]
 ---
 <!-- 657:maas-otomatik -->
 

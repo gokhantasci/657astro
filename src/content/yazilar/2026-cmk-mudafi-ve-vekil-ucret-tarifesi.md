@@ -9,6 +9,7 @@ etiketler: ["hsk kararları", "avukatlık ücret tarifesi", "yargı harçları",
 kaynak: "https://d.barobirlik.org.tr/2026/CMKUcretTarifesitarife2026.pdf"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "2026 yılı CMK müdafi ve vekil ücret tarifesini temsil eden 657.com.tr kapak görseli"
+sorular: [{"soru":"2026 CMK soruşturma ücreti ne kadar?","cevap":"2026 tarifesinde soruşturma aşaması için müdafi ve vekile 4.027,00 TL ödenir."},{"soru":"2026 CMK asliye ceza ücreti ne kadar?","cevap":"2026 tarifesinde asliye ceza aşaması için müdafi ve vekile 6.904,00 TL ödenir."},{"soru":"2026 CMK ağır ceza ücreti ne kadar?","cevap":"2026 tarifesinde ağır ceza aşaması için müdafi ve vekile 12.387,00 TL ödenir."}]
 ---
 <!-- 657:yillik-otomatik -->
 

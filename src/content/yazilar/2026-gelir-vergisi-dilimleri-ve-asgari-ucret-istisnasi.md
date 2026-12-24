@@ -9,6 +9,7 @@ etiketler: ["memur maaşı", "sözleşmeli personel", "uygulama rehberi"]
 kaynak: "https://gib.gov.tr/mevzuat/kanun/433/madde/6937"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2026 yılı gelir vergisi dilimleri ve vergi tarifesi kapak görseli"
+sorular: [{"soru":"2026 gelir vergisi dilimleri kaç TL?","cevap":"Ücret gelirlerinde 190.000 TL’ye kadar %15, 400.000 TL’ye kadar %20, 1.500.000 TL’ye kadar %27, 5.300.000 TL’ye kadar %35, 5.300.000 TL’den fazlası için %40 oranı uygulanır."},{"soru":"2026 brüt asgari ücret ne kadar?","cevap":"2026 yılında brüt asgari ücret aylık 33.030,00 TL."},{"soru":"2026 engellilik indirimi ne kadar?","cevap":"Aylık engellilik indirimi birinci derecede 12.000,00 TL, ikinci derecede 7.000,00 TL, üçüncü derecede 3.000,00 TL."}]
 ---
 <!-- 657:yillik-otomatik -->
 

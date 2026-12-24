@@ -9,6 +9,7 @@ etiketler: ["yargı harçları", "kıdem ve yolluk", "adalet bakanlığı", "uyg
 kaynak: "https://www.sbb.gov.tr/wp-content/uploads/2025/12/8-H-Cetveli_2026Butcesi.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2026 yılı harcırah ve yolluk gündelikleri H-Cetveli kapak görseli"
+sorular: [{"soru":"2026 memur harcırahı günlük ne kadar?","cevap":"Yurt içi gündelik, kadro ve ek göstergeye göre 850,00 TL ile 925,00 TL arasındadır."},{"soru":"Geçici görevde konaklama için ne kadar ödenir?","cevap":"İlk 10 gün için, belgelendirilen konaklama giderinin gündeliğin 1,6 katına kadar olan kısmı ödenir."}]
 ---
 <!-- 657:yillik-otomatik -->
 
