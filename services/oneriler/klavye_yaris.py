@@ -35,12 +35,28 @@ ADLAR = ('Turna', 'Atmaca', 'Sincap', 'Kartal', 'Ceylan', 'Yunus', 'Martı', 'Le
 
 # Kişinin seçebileceği sözcükler. İlk 16'şar sözcük otomatik adları da üretir, sıraları değişmez;
 # yenileri sona eklenir. Her sıfat her adla yan yana gelebildiğinden yalnız olumlu ya da nötr sözcükler.
+# Gerçek ad soyada benzeyen (Özgür, Coşkun, Doğan) ve birden çok sözcüklü sıfatlar alınmaz.
 SECILEN_SIFATLAR = SIFATLAR + (
-    'Şaşkın', 'Cesur', 'Coşkun', 'Çalışkan', 'Dalgın', 'Dingin', 'Gezgin', 'Gözüpek', 'Güleç', 'Hevesli',
-    'İnatçı', 'Kıvrak', 'Meraklı', 'Minik', 'Mutlu', 'Nazik', 'Özgür', 'Sessiz', 'Şanslı', 'Uyanık', 'Yorulmaz')
+    'Afacan', 'Akıcı', 'Akıllı', 'Anlayışlı', 'Atılgan', 'Aydınlık', 'Başarılı', 'Becerikli', 'Bilgili',
+    'Canlı', 'Cesur', 'Cömert', 'Çalışkan', 'Çözümcü', 'Dakik', 'Dalgın', 'Dayanıklı', 'Destansı', 'Dinamik',
+    'Dingin', 'Disiplinli', 'Düzenli', 'Efsane', 'Enerjik', 'Esprili', 'Esrarengiz', 'Fedakâr', 'Ferah',
+    'Gayretli', 'Gezgin', 'Girişken', 'Görkemli', 'Gözüpek', 'Güleç', 'Güvenilir', 'Hayalperest', 'Hevesli',
+    'Heybetli', 'Hoşgörülü', 'Işıltılı', 'İçten', 'İddialı', 'İnatçı', 'İyimser', 'Kaygısız', 'Kıvrak', 'Kibar',
+    'Konuşkan', 'Korkusuz', 'Maceracı', 'Marifetli', 'Meraklı', 'Minik', 'Muzip', 'Mütevazı', 'Nazik',
+    'Olağanüstü', 'Onurlu', 'Ölçülü', 'Örnek', 'Özenli', 'Planlı', 'Pratik', 'Renkli', 'Saygın', 'Sebatkâr',
+    'Sempatik', 'Sessiz', 'Sevecen', 'Sevimli', 'Soğukkanlı', 'Süratli', 'Şakacı', 'Şanslı', 'Şaşkın',
+    'Tecrübeli', 'Tedbirli', 'Temkinli', 'Tutkulu', 'Umutlu', 'Uyanık', 'Uyumlu', 'Uzman', 'Vakur', 'Vefalı',
+    'Yaratıcı', 'Yetenekli', 'Yorulmaz', 'Zinde')
 SECILEN_ADLAR = ADLAR + (
-    'Arı', 'Aslan', 'Balina', 'Bülbül', 'Doğan', 'Geyik', 'Kanarya', 'Kaplan', 'Kaplumbağa', 'Karınca',
-    'Kelebek', 'Kırlangıç', 'Kuğu', 'Kunduz', 'Kurt', 'Panda', 'Papağan', 'Penguen', 'Tavşan', 'Tilki', 'Uğur Böceği')
+    'Ahtapot', 'Alabalık', 'Alageyik', 'Albatros', 'Ardıç Kuşu', 'Arı', 'Aslan', 'Ateş Böceği', 'Balıkçıl',
+    'Balina', 'Bıldırcın', 'Bukalemun', 'Bülbül', 'Caretta', 'Çalıkuşu', 'Çita', 'Deniz Atı', 'Deniz Yıldızı',
+    'Ebabil', 'Ejderha', 'Fil', 'Flamingo', 'Fok', 'Gelincik', 'Gergedan', 'Geyik', 'Gökdoğan', 'Güvercin',
+    'Hüthüt', 'İpek Böceği', 'İskete', 'Kanarya', 'Kanguru', 'Kaplan', 'Kaplumbağa', 'Karabatak', 'Karakulak',
+    'Karınca', 'Kelaynak', 'Kelebek', 'Kırlangıç', 'Kızılgerdan', 'Koala', 'Koç', 'Kuğu', 'Kunduz', 'Kurt',
+    'Lemur', 'Leopar', 'Levrek', 'Mirket', 'Mors', 'Muhabbet Kuşu', 'Orkinos', 'Ördek', 'Panda', 'Papağan',
+    'Pars', 'Pelikan', 'Penguen', 'Porsuk', 'Puma', 'Rakun', 'Saka Kuşu', 'Saksağan', 'Samur', 'Sığırcık',
+    'Somon', 'Su Samuru', 'Sülün', 'Tarla Kuşu', 'Tavşan', 'Tavus Kuşu', 'Tırtıl', 'Tilki', 'Tukan',
+    'Uğur Böceği', 'Uskumru', 'Üveyik', 'Vatoz', 'Yalıçapkını', 'Yusufçuk', 'Zebra', 'Zümrüdüanka', 'Zürafa')
 NUMARA_RE = re.compile(r'[0-9]{0,6}', re.ASCII)
 
 

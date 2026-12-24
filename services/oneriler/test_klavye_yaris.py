@@ -32,6 +32,10 @@ class KlavyeYarisTest(unittest.TestCase):
         ilk = self.post('ad', 1000).get_json()
         self.assertIn('Şaşkın', ilk['sifatlar'])
         self.assertIn('Serçe', ilk['isimler'])
+        for liste in (ilk['sifatlar'], ilk['isimler']):
+            self.assertGreaterEqual(len(liste), 100)
+            self.assertEqual(len(liste), len(set(liste)))
+        self.assertFalse([x for x in ilk['sifatlar'] if ' ' in x])  # sayfa ilk sözcüğü sıfat sayar
         r = self.post('ad', 1000, sifat='Şaşkın', isim='Serçe', numara='139329')
         self.assertEqual((r.status_code, r.get_json()['ad']), (200, 'Şaşkın Serçe 139329'))
         # Seçilen ad her yerde görünür ve sonradan değiştirilebilir.
