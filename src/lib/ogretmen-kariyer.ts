@@ -1,13 +1,15 @@
 // Öğretmenlik kariyer basamakları (uzman öğretmen, başöğretmen) rehberinin verisi ve uygunluk hesabı.
 // Dayanak: 7528 sayılı Öğretmenlik Mesleği Kanunu m.20 ve Geçici m.3 (RG 18.10.2024, 32696);
 // Aday Öğretmenlik ve Öğretmenlik Mesleği Kariyer Basamakları Yönetmeliği (RG 21.12.2024, 32759);
-// MEB Personel GM 2026 ve 2026/3 kılavuzları. Yazılı sınav yoktur: şartlar hizmet süresi, ceza ve eğitimdir.
+// MEB Personel GM 2026, 2026/3 ve 2027 kılavuzları. Yazılı sınav yoktur: şartlar hizmet süresi, ceza ve eğitimdir.
 // Bağımlılıksız saf modül; sayfada derleme anında ve tarayıcıda aynı fonksiyon çalışır.
 
 export const KANUN_YURURLUK = '2024-10-18';
 
 export const KAYNAKLAR = {
   kanun: 'https://www.resmigazete.gov.tr/eskiler/2024/10/20241018-1.htm',
+  kilavuz2027: 'https://personel.meb.gov.tr/www/2027-yili-ogretmenlik-meslegi-kariyer-basamaklarinda-ilerlemeye-iliskin-kilavuz/icerik/1802/tr',
+  duyuru2027: 'https://www.meb.gov.tr/2027-yili-ogretmenlik-meslegi-kariyer-basamaklarinda-ilerlemeye-iliskin-kilavuz-yayimlandi/haber/42940/tr',
   kilavuz20263: 'https://personel.meb.gov.tr/www/20263-ogretmenlik-meslegi-kariyer-basamaklarinda-ilerlemeye-iliskin-kilavuz/icerik/1765/tr',
   kilavuz2026: 'https://personel.meb.gov.tr/meb_iys_dosyalar/2025_12/26094952_2026yiliogretmenlikmeslegikariyerbasamaklarikilavuzu.pdf',
   duyuru20263: 'https://www.meb.gov.tr/20263-ogretmenlik-meslegi-kariyer-basamaklarinda-ilerlemeye-iliskin-kilavuz-yayimlandi/haber/41761/tr',
@@ -25,6 +27,8 @@ export interface KariyerDonemi {
   /** Kılavuzun kapağındaki ay. */
   kilavuzAyi: string;
   kaynak: string;
+  /** Kılavuzun yayımlandığı gün. */
+  yayim: string;
   /** Hizmet süresinin hesaplandığı tarih (bu tarih dâhil). */
   sureTarihi: string;
   takvim: TakvimAdimi[];
@@ -34,10 +38,36 @@ export interface KariyerDonemi {
 /** Bakanlığa bağlı resmî ve özel öğretim kurumları için EK-1 takvimleri (en yeni önce). */
 export const DONEMLER: KariyerDonemi[] = [
   {
+    id: '2027-1',
+    ad: '2027 yılı ilk dönemi',
+    kilavuzAyi: 'Aralık 2026',
+    kaynak: KAYNAKLAR.kilavuz2027,
+    yayim: '2026-12-23',
+    sureTarihi: '2027-04-30',
+    takvim: [
+      { ad: 'MEBBİS kayıtlarının güncellenmesi', bas: '2026-12-28', bit: '2027-01-08' },
+      { ad: 'İl değerlendirme komisyonunun oluşturulması', bas: '2026-12-28', bit: '2026-12-29' },
+      { ad: 'Eğitim programına başvuru (MEBBİS)', bas: '2026-12-30', bit: '2027-01-08' },
+      { ad: 'Başvuruların değerlendirilmesi ve onayı', bas: '2026-12-30', bit: '2027-01-12' },
+      { ad: 'Eğitimler (ÖBA)', bas: '2027-01-04', bit: '2027-04-16' },
+      { ad: 'Ek başvuru (MEBBİS)', bas: '2027-02-15', bit: '2027-02-19' },
+      { ad: 'Ek başvuruların değerlendirilmesi ve onayı', bas: '2027-02-15', bit: '2027-02-23' },
+      { ad: 'Ek başvuru sahiplerinin eğitimleri (ÖBA)', bas: '2027-02-16', bit: '2027-04-16' },
+      { ad: 'Sertifikaların düzenlenmesi', bas: '2027-01-04', bit: '2027-05-07' },
+    ],
+    bakanlikDisiTakvim: [
+      { ad: 'Eğitime katılacakların listesinin MEB’e gönderilmesi', bas: '2026-12-30', bit: '2027-03-19' },
+      { ad: 'Eğitimler (ÖBA)', bas: '2027-01-04', bit: '2027-04-16' },
+      { ad: 'Sertifika alacakların listesinin MEB’e gönderilmesi', bas: '2027-01-04', bit: '2027-05-14' },
+      { ad: 'Sertifikaların düzenlenmesi', bas: '2027-01-04', bit: '2027-05-28' },
+    ],
+  },
+  {
     id: '2026-3',
     ad: '2026/3 dönemi',
     kilavuzAyi: 'Ağustos 2026',
     kaynak: KAYNAKLAR.kilavuz20263,
+    yayim: '2026-08-31',
     sureTarihi: '2026-12-31',
     takvim: [
       { ad: 'MEBBİS kayıtlarının güncellenmesi', bas: '2026-08-31', bit: '2026-09-09' },
@@ -64,6 +94,7 @@ export const DONEMLER: KariyerDonemi[] = [
     ad: '2026 yılı ilk dönemi',
     kilavuzAyi: 'Aralık 2025',
     kaynak: KAYNAKLAR.kilavuz2026,
+    yayim: '2025-12-26',
     sureTarihi: '2026-04-30',
     takvim: [
       { ad: 'MEBBİS kayıtlarının güncellenmesi', bas: '2025-12-26', bit: '2026-01-09' },
