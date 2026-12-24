@@ -467,6 +467,14 @@
   ],
   "yargilama-gideri": [
    {
+    "surum": "3.8.4",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP’taki “Doğru hesapla” penceresine “Dökümü kopyala” eklendi; tarih yazılıysa o günden sonrasının dökümünü kopyalar",
+     "Düğme yanındaki çarpıyla kapatılır, “UYAP’ta göster” ile açılır"
+    ]
+   },
+   {
     "surum": "3.8.3",
     "tarih": "2026-12-24",
     "notlar": [
@@ -725,6 +733,16 @@
    }
   ],
   "dolap": [
+   {
+    "surum": "1.3.6",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "Haber, belge ve güncelleme bağlantılarında yalnız web adresleri açılır; modül adları denetlenir",
+     "UYAP’ta bir gönderiyi PTT’den sorguladığınızda kesinleşme kontrolü son tebliğe göre kurulur",
+     "Tebligat listesini açınca karar öncesi ve sonrası masraf safahata yazılır",
+     "UYAP kartı karttan, tepsi menüsünden ya da Ayarlar’dan kapatılıp açılır"
+    ]
+   },
    {
     "surum": "1.3.5",
     "tarih": "2026-12-24",
