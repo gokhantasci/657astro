@@ -108,7 +108,7 @@ def register_adliye_duello(app, db, limited):
     def adliye_kayit():
         veri, ben = kapi()
         limited(f'adliye-kayit:{ben}', 10, 3600)
-        limited('adliye-kayit', 60, 3600)  # kimliği istemci seçer; ağ sınırı sicil denemesini de durdurur
+        limited('adliye-kayit', 600, 3600)  # bütün adliyeler tek adresten çıkar; sınır yine de sicil denemesini durdurur
         sicil = str(veri.get('sicil', '')).strip()
         if veri.get('riza') is not True:
             return jsonify(hata='Kayıt için açık rıza gerekir.'), 400

@@ -234,7 +234,9 @@ def create_app(overrides=None):
     register_klavye_yaris(app, db, limited)
     register_kayip_sayfa(app, db, limited, admin)
     register_uygulama_nabiz(app, db, limited)
-    register_istekler(app, db, limited, admin)
+    app.config.setdefault('BASLAT_ISTEK', os.getenv('BASLAT_ISTEK') == '1')
+    if app.config['BASLAT_ISTEK']:  # operatör açınca yayımlanır
+        register_istekler(app, db, limited, admin)
     register_adliye_duello(app, db, limited)
 
     @app.after_request

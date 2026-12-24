@@ -14,7 +14,7 @@ class Ortak(unittest.TestCase):
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.app = create_app(dict(TESTING=True, SECRET_KEY='test-secret', LOCAL=True, SESSION_COOKIE_SECURE=False, TURNSTILE_REQUIRED=False,
+        self.app = create_app(dict(TESTING=True, BASLAT_ISTEK=True, SECRET_KEY='test-secret', LOCAL=True, SESSION_COOKIE_SECURE=False, TURNSTILE_REQUIRED=False,
                                    DATABASE=str(Path(self.tmp.name) / 'db.sqlite3'), **self.ek))
         self.c = self.app.test_client()
 
@@ -171,8 +171,8 @@ class DuelloTesti(Ortak):
         self.assertIn('acik', self.g('durum', A).json)
 
     def test_kayit_denemesi_agda_sinirli(self):
-        kodlar = [self.g('kayit', f'kurulum-kimligi-{i:08d}', sicil=str(700000 + i), sehir='Sakarya', riza=True).status_code for i in range(61)]
-        self.assertEqual(kodlar[59:], [200, 429])
+        kodlar = [self.g('kayit', f'kurulum-kimligi-{i:08d}', sicil=str(700000 + i), sehir='Sakarya', riza=True).status_code for i in range(601)]
+        self.assertEqual(kodlar[599:], [200, 429])
 
     def test_erken_birakan_yuksek_hiz_alamaz(self):
         self.kaydol()
