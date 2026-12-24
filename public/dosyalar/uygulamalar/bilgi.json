@@ -2,6 +2,14 @@
  "guncelleme": "2026-12-24",
  "duyurular": [
   {
+   "id": "2026-12-24-derdest-1.5.2",
+   "tarih": "2026-12-24",
+   "baslik": "Ceza Hesap, Udf Dönüştürücü ve Derdest güncellendi",
+   "metin": "Ceza Hesap’ta hesap geçmişi yan pencerede açılıyor. Udf Dönüştürücü sicil numaralarını da gizliyor. Derdest’te yazılar kesilmiyor.",
+   "baglanti": "https://657.com.tr/dosyalar/",
+   "uygulama": ""
+  },
+  {
    "id": "2026-12-24-jrobot-657-2.3.2",
    "tarih": "2026-12-24",
    "baslik": "Yazı boyutu düğmesi düzeltildi",
@@ -57,6 +65,14 @@
    }
   ],
   "ceza-hesap": [
+   {
+    "surum": "3.2.3",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "Hesap adımları ana pencerenin sağında ayrı bir pencerede açılıyor; işlem ekledikçe ekran kaymıyor.",
+     "Sıra uyarıları tek cümleye indirildi."
+    ]
+   },
    {
     "surum": "3.2.2",
     "tarih": "2026-12-24",
@@ -319,6 +335,14 @@
    }
   ],
   "udf-belge-studyosu": [
+   {
+    "surum": "2.5.3",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "KVKK seçeneği sicil numaralarını da gizliyor.",
+     "Kurum anteti (arka plan resmi), yorumlar, paragraf kenarlıkları ve barkod boyutu dönüştürmede korunuyor."
+    ]
+   },
    {
     "surum": "2.5.2",
     "tarih": "2026-12-24",
@@ -584,6 +608,15 @@
    }
   ],
   "derdest": [
+   {
+    "surum": "1.5.2",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "Başlıklar, tablo sütunları ve alan adları artık kesilmiyor; dar pencerede süzgeçler alt satıra geçiyor.",
+     "Ön izleme küçük ekranda ezilmiyor.",
+     "Yanlış görünen simgeler düzeltildi."
+    ]
+   },
    {
     "surum": "1.5.1",
     "tarih": "2026-12-23",
