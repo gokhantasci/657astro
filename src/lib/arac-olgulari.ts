@@ -36,8 +36,8 @@ const MEVZUAT = (no: string, ad: string) => ({ ad, url: `https://www.mevzuat.gov
 const TEFTIS_KURULU = { ad: 'Adalet Bakanlığı Teftiş Kurulu Başkanlığı', url: 'https://teftis.adalet.gov.tr/' };
 const TEFTIS_DEFTER = { cumle: 'Araç, kayıtları yazı işleri denetiminde kullanılan ölçütlere göre listeler ve karşılaştırır; tespit ve değerlendirme denetimi yapana aittir.', kaynak: TEFTIS_KURULU };
 const TEFTIS: Record<string, { cumle: string; kaynak: { ad: string; url: string } }> = {
-  'iddianame': { cumle: 'Mahkeme iddianameyi, verildiği tarihten itibaren on beş gün içinde inceler; bu süre içinde iade edilmeyen iddianame kabul edilmiş olur (CMK 174–175). Araç değerlendirmenin bu sürede yapılıp yapılmadığını kontrol eder.', kaynak: CMK },
-  'tensip': { cumle: 'İddianamenin kabulünden sonra duruşma hazırlığı yapılır (CMK 175 ve devamı). Araç tensip zaptının düzenlenme süresini teftiş ölçütüne göre kontrol eder.', kaynak: CMK },
+  'iddianame': { cumle: 'Mahkeme, iddianame ile soruşturma evrakının verildiği tarihten itibaren on beş gün içinde inceleme yapar; bu süre sonunda iade edilmeyen iddianame kabul edilmiş sayılır (CMK 174/1 ve 174/3). Araç, rapordaki gün sayısını tarihler arasındaki takvim günü farkıyla karşılaştırır; yasal son günü veya süre ihlalini belirlemez.', kaynak: CMK },
+  'tensip': { cumle: 'İddianamenin kabulünden sonra duruşma hazırlığı yapılır (CMK 175 ve devamı). Araç, tensip zaptının kaç takvim gününde düzenlendiğini teftiş ölçütüyle karşılaştırır; yasal süre ihlalini belirlemez.', kaynak: CMK },
   'gerekceli-karar': { cumle: 'Gerekçesi açıklanmayan hükmün gerekçesi, hükmün açıklanmasından itibaren on beş gün içinde yazılarak dosyaya konur (CMK 232/2). Araç gerekçeli kararın yazılma süresini kontrol eder.', kaynak: CMK },
   'byu': { cumle: 'Basit yargılama usulü CMK 251 ve 252. maddelerde düzenlenir. Araç bu usulde yapılan işlemlerin sürelerini kontrol eder.', kaynak: CMK },
   'byu-dosyalar': { cumle: 'Basit yargılama usulü CMK 251 ve 252. maddelerde düzenlenir. Araç bu usulün uygulandığı dosyaları listeler.', kaynak: CMK },

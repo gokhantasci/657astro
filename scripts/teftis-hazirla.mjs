@@ -7,8 +7,10 @@ const mods=JSON.parse(await read('src/data/teftis-modulleri.json'));
 const settings=JSON.parse(await read('src/data/ayarlar.json'));
 const size=settings.site.tablo_sayfa_boyu;
 const base=(process.env.BASE_PATH||'/').replace(/\/+$/,'');
-const normalize=(await read('src/lib/normalize.ts')).replace('export const','const');
-const selection=ts.transpileModule(normalize+'\n'+(await read('src/scripts/secim.ts')).replace(/^import .*?;\s*/m,''),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;
+// Tek belgeye gömülen parçalar modül değildir: bütün import/export sözcükleri düşer.
+const parca=async p=>(await read(p)).replace(/^import .*?;\s*?$/gm,'').replace(/^export /gm,'');
+const normalize=await parca('src/lib/normalize.ts');
+const selection=ts.transpileModule(normalize+'\n'+await parca('src/scripts/arama-konumu.ts')+'\n'+await parca('src/scripts/secim.ts'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;
 const script=text=>'<script>'+text.replace(/<\/script/gi,'<\\/script')+'</script>';
 const assets='public/uygulamalar/teftis/';
 const dateRuntime=ts.transpileModule((await read('src/lib/tarih-metni.ts')).replace('export function tarihMetni','function tarihMetni'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;

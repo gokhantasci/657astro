@@ -120,7 +120,7 @@ const items = dosyalar.map(parseItem);
               {d.studio ? 'Windows (.exe)' : `İndir (${d.dosya})`}
             </a>
             {d.studio && <UdfSurum version={d.surum} />}
-            {d.webAraci && (
+            {d.webAraci && d.webAraci !== '/dosyalar/' && (
               <a
                 class="dos-btn dos-btn--ikincil"
                 href={d.webAraci}
@@ -141,7 +141,7 @@ const items = dosyalar.map(parseItem);
             </details>
             {d.studio
               ? <button type="button" class="dos-guide" data-udf-ac aria-haspopup="dialog">Kılavuz →</button>
-              : <a class="dos-guide" href={d.kaynakYazi}>Kılavuz →</a>}
+              : d.kaynakYazi !== '/dosyalar/' && <a class="dos-guide" href={d.kaynakYazi}>Kılavuz →</a>}
           </div>
         </article>
       ))}

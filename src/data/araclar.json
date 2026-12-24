@@ -358,7 +358,7 @@
       "title": "İddianame değerlendirme süresi",
       "category": "teftis",
       "path": "/iddianame/",
-      "description": "İddianamenin süresinde değerlendirilip değerlendirilmediğini kontrol eder.",
+      "description": "İddianamenin kaç takvim gününde değerlendirildiğini rapordaki gün sayısıyla karşılaştırır.",
       "keywords": "iddianame değerlendirme süresi, cmk 174 15 günlük süre, cumhuriyet başsavcılığı iddianame kontrol, iddianame kabul iade süre",
       "tasindi": true,
       "hedefAnahtarlar": [
@@ -372,7 +372,7 @@
       "title": "Tensip süresi",
       "category": "teftis",
       "path": "/tensip/",
-      "description": "Tensip zaptının süresinde düzenlenip düzenlenmediğini kontrol eder.",
+      "description": "Tensip zaptının kaç takvim gününde düzenlendiğini teftiş ölçütüyle karşılaştırır.",
       "keywords": "tensip süresi kontrolü, dava açılış tensip zaptı denetimi, teftiş tensip gecikme analizi, tensip zaptı süre",
       "tasindi": true,
       "hedefAnahtarlar": [
@@ -1591,7 +1591,7 @@
       "title": "On Parmak F, Q ve E Klavye Dersleri",
       "category": "kaynak",
       "url": "https://onparmak.657.com.tr/dersler/",
-      "description": "TS 2117 F klavye, Türkçe Q ve TSE TS 13771 E klavye için her biri 30 derslik, renkli parmak rehberli ve ilerleme takipli adım adım on parmak kursu.",
+      "description": "TS 2117 F klavye, Türkçe Q ve TSE TS 13771 E klavye için ders ders ilerleyen, renkli parmak rehberli ve ilerleme takipli adım adım on parmak kursu.",
       "keywords": "on parmak çalışma, f klavye dersleri, q klavye dersleri, e klavye dersleri ts 13771 ts 2117 parmak rehberi temel sıra tuşları",
       "hedefAnahtarlar": [
         "on parmak çalışma",
