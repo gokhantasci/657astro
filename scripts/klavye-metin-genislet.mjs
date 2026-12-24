@@ -251,14 +251,16 @@ async function main() {
   // 5. Tekerlemeler (12 metin — src/data/tekerlemeler.json'dan fonetik gruplar)
   const tekerlemeler = JSON.parse(await readFile(TEKERLEME_YOL, 'utf8'));
   const tekerlemeGruplari = [];
-  for (let i = 0; i < tekerlemeler.length; i += 2) {
-    const dilim = tekerlemeler.slice(i, i + 3);
+  for (let g = 0; g < 12; g++) {
+    // 12 grup, üçer harf; A'dan Z'ye bütün harfler en az bir grupta yer alır.
+    const bas = Math.round((g * (tekerlemeler.length - 3)) / 11);
+    const dilim = tekerlemeler.slice(bas, bas + 3);
     const harfler = dilim.map((x) => x.harf).join(', ');
-    const birlesik = dilim.flatMap((x) => x.maddeler).join(' ');
+    const birlesik = dilim.flatMap((x) => x.metinler).join(' ');
     // Akıcı 150+ kelime için tekrarlı pekiştirme
     const metin = kelimeSayisi(birlesik) < 120 ? `${birlesik} ${birlesik}` : birlesik;
     tekerlemeGruplari.push({ ad: `Tekerlemeler (${harfler})`, metin });
-    if (tekerlemeGruplari.length >= 12) break;
+    if (!metin.trim()) throw new Error(`Tekerleme metni boş: ${harfler}`);
   }
   gruplar.push({
     id: 'tekerlemeler',

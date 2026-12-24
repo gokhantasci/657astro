@@ -17,6 +17,9 @@ test('atlanan ve fazladan yazılan kelime sonrasını bozmaz', () => {
   assert.equal(dogruVurusSay(hedef, eksik), eksik.length);
   assert.equal(dogruVurusSay(hedef, hedef.replace('karar', 'xyz karar')), hedef.length);
 });
+test('bambaşka kelime doğru sayılmaz', () => {
+  assert.equal(dogruVurusSay('memur ücret', 'bir ücret'), 'ücret'.length + 1);
+});
 test('beklenen harf kelimeye göre bulunur', () => {
   assert.deepEqual(beklenenHarf(hedef, 'mahkme dav', 7), { harf: 'd', kelime: 'davanın' });
   assert.equal(beklenenHarf(hedef, 'mahkeme ', 7).harf, ' ');

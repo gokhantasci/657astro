@@ -21,7 +21,8 @@ function ortakHarf(a: string, b: string): number {
     for (let j = 0; j < b.length; j++) yeni.push(b[j] === h ? satir[j] + 1 : Math.max(satir[j + 1], yeni[j]));
     satir = yeni;
   }
-  return satir[b.length];
+  // Yarısından azı tutuyorsa başka bir kelime yazılmıştır; rastlantı harfler doğru sayılmaz.
+  return satir[b.length] * 2 > b.length ? satir[b.length] : 0;
 }
 
 /** Doğru yazılan harf ve boşlukların sayısı. */
