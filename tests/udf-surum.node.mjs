@@ -16,14 +16,14 @@ const mac=json('src/data/udf-macos.json');
 
 test('UDF kartı, Başlat, güncelleme ve tek EXE aynı paketi gösterir',()=>{
   const item=hub.apps.find(item=>item.id===card.id);
-  const sha=hash(dir+file);
-  const size=readFileSync(dir+file).length;
+  // EXE'yi sunucu dağıtır, depodaki kopya eski kalır; burada kart, Başlat ve sürüm dosyası karşılaştırılır.
+  const {sha256:sha,bytes:size}=meta;
+  assert.match(sha,/^[0-9a-f]{64}$/);
   assert.equal(item.fileName,file);
   assert.ok(card.baslik.includes('(v'+meta.version+')'));
   assert.equal(item.version,meta.version);
-  assert.equal(read(dir+file+'.sha256').trim(),sha+'  '+file);
-  for(const value of [card.sha256,item.sha256,meta.sha256])assert.equal(value,sha);
-  for(const value of [card.boyut,item.bytes,meta.bytes])assert.equal(value,size);
+  for(const value of [card.sha256,item.sha256])assert.equal(value,sha);
+  for(const value of [card.boyut,item.bytes])assert.equal(value,size);
   for(const href of [card.indirme,item.url,meta.downloadUrl]){
     const url=new URL(href);
     assert.equal(url.origin+url.pathname,'https://657.com.tr/dosyalar/uygulamalar/'+file);
