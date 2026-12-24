@@ -1,7 +1,7 @@
 {
-  "version": "2.5.8",
-  "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/udf-belge-studyosu.exe?v=2.5.8",
-  "sha256": "681137c8fec7482d8d96ce1167fad1caab22e8d0c98022f20ad58002fca96b35",
-  "bytes": 1809920,
-  "releaseNotes": "Word denklemleri anlamı bozulmadan düz yazıya çevrilir: (A×r×t)/365, b², √(…) | Word şablonları (.dotx, .dotm, .dot) ve makrolu belgeler açılır | Eski .doc açılırken belgeye gömülü uzak şablon ve resim adreslerine bağlanılmaz"
+  "version": "2.5.9",
+  "downloadUrl": "https://657.com.tr/dosyalar/uygulamalar/udf-belge-studyosu.exe?v=2.5.9",
+  "sha256": "d10a1dd28ae86fa107ca046d05578c1c55ed8a79c7e62e13a99ea86be5839ceb",
+  "bytes": 1811456,
+  "releaseNotes": "Güvenlik: eski .doc dosyalarında uzak adreslere bağlanma bütün yazım biçimleri için kapatıldı; .doc uzantısı verilmiş başka dosyalar açılmaz"
 }
