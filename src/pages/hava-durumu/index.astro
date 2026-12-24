@@ -310,9 +310,9 @@ const hizliIller = hizliPlakalar
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     gap: 20px;
-    background: linear-gradient(135deg, #132036 0%, #1c3a5f 100%) !important;
+    background: linear-gradient(135deg, #141414 0%, #35161e 100%) !important;
     color: #f8fafc;
-    border-color: #1e3a5f !important;
+    border-color: #4a2029 !important;
     padding: 22px 24px !important;
   }
   @media (max-width: 860px) { .hv-hero { grid-template-columns: 1fr; } }
@@ -321,11 +321,11 @@ const hizliIller = hizliPlakalar
   .hv-hero__yer { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 6px; }
   .hv-hero__sicaklik-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
   .hv-hero__derece { font-size: 48px; line-height: 1; font-weight: 700; color: #fff; }
-  .hv-hero__durum { display: block; font-size: 18px; color: #e2e8f0; }
-  .hv-hero__alt { margin: 3px 0 0; font-size: 13.5px; color: #94a3b8; }
+  .hv-hero__durum { display: block; font-size: 18px; color: #f0f0f0; }
+  .hv-hero__alt { margin: 3px 0 0; font-size: 13.5px; color: #c4c4c4; }
   .hv-hero__sag { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: center; }
   .hv-mini { padding: 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); display: grid; gap: 3px; }
-  .hv-mini span { font-size: 12px; color: #cbd5e1; }
+  .hv-mini span { font-size: 12px; color: #d4d4d4; }
   .hv-mini strong { font-size: 15px; color: #fff; font-weight: 700; }
 
   .hv-kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
@@ -371,7 +371,7 @@ const hizliIller = hizliPlakalar
   :global(.hv-tablo tbody td.num) { text-align: right; font-variant-numeric: tabular-nums; }
   :global(.hv-aralik) { display: flex; align-items: center; gap: 8px; min-width: 170px; font-variant-numeric: tabular-nums; font-size: 13px; }
   :global(.hv-aralik-iz) { flex: 1; height: 8px; border-radius: 999px; background: var(--color-paper-3); position: relative; overflow: hidden; }
-  :global(.hv-aralik-dolu) { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, #0284c7, #f59e0b); }
+  :global(.hv-aralik-dolu) { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, #d4d4d4, #f59e0b); }
 
   .hv-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--color-ink-2); }
   .hv-legend span { display: inline-flex; align-items: center; gap: 5px; }
@@ -382,7 +382,7 @@ const hizliIller = hizliPlakalar
     border: 1px solid var(--color-rule);
     border-radius: 10px;
     padding: 8px;
-    background: light-dark(#f1f5f9, #0f172a);
+    background: light-dark(#f1f5f9, #141414);
     overflow: hidden;
     touch-action: pan-y;
     user-select: none;
@@ -445,14 +445,14 @@ const hizliIller = hizliPlakalar
   @media (max-width: 640px) { .hv-harita-ipucu { display: none; } }
   #hv-svg { width: 100%; height: auto; display: block; }
   :global(.hv-il) {
-    stroke: light-dark(#ffffff, #0f172a);
+    stroke: light-dark(#ffffff, #141414);
     stroke-width: 1.3;
     vector-effect: non-scaling-stroke;
     cursor: pointer;
     transition: opacity 0.15s ease;
   }
   :global(.hv-il:hover) { opacity: 0.85; }
-  :global(.hv-il[data-secili="1"]) { stroke: #111827; stroke-width: 2.6; }
+  :global(.hv-il[data-secili="1"]) { stroke: var(--color-ink); stroke-width: 2.6; }
   :global(.hv-pin-txt) {
     font-family: var(--font-body, 'Red Hat Text', sans-serif);
     font-weight: 700;

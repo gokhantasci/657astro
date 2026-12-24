@@ -94,7 +94,7 @@ if (el) {
   };
   const wmoIkon = (c: number, boyut = 64): string => {
     const gunes = `<circle cx="32" cy="32" r="13" fill="#facc15"/><g stroke="#facc15" stroke-width="3" stroke-linecap="round"><line x1="32" y1="8" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="56"/><line x1="8" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="56" y2="32"/><line x1="15" y1="15" x2="19" y2="19"/><line x1="45" y1="45" x2="49" y2="49"/><line x1="49" y1="15" x2="45" y2="19"/><line x1="19" y1="45" x2="15" y2="49"/></g>`;
-    const bulut = `<path d="M18 46h28a10 10 0 0 0 1-19.9A13 13 0 0 0 21.5 23 9 9 0 0 0 18 46Z" fill="#cbd5e1"/>`;
+    const bulut = `<path d="M18 46h28a10 10 0 0 0 1-19.9A13 13 0 0 0 21.5 23 9 9 0 0 0 18 46Z" fill="#d4d4d4"/>`;
     if (c === 0) return `<svg width="${boyut}" height="${boyut}" viewBox="0 0 64 64">${gunes}</svg>`;
     if (c === 1 || c === 2) return `<svg width="${boyut}" height="${boyut}" viewBox="0 0 64 64"><g transform="translate(-6 -6) scale(0.85)">${gunes}</g>${bulut}</svg>`;
     if ([61, 63, 65, 80, 81, 82, 51, 53, 55].includes(c)) return `<svg width="${boyut}" height="${boyut}" viewBox="0 0 64 64"><g transform="translate(0 -6)">${bulut}</g><g stroke="#38bdf8" stroke-width="3" stroke-linecap="round"><line x1="22" y1="46" x2="19" y2="54"/><line x1="32" y1="46" x2="29" y2="54"/><line x1="42" y1="46" x2="39" y2="54"/></g></svg>`;
@@ -313,7 +313,7 @@ if (el) {
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
     line.setAttribute('points', pts.join(' '));
     line.setAttribute('fill', 'none');
-    line.setAttribute('stroke', '#0284c7');
+    line.setAttribute('stroke', '#df4e68');
     line.setAttribute('stroke-width', '3');
     line.setAttribute('stroke-linecap', 'round');
     line.setAttribute('stroke-linejoin', 'round');

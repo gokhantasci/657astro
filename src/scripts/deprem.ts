@@ -163,7 +163,7 @@ if (el) {
 
   const norm = (s: string) => s.toLocaleLowerCase('tr-TR').replace(/[ıİ]/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').trim();
   const magSinif = (m: number) => m >= 4 ? 'm4' : m >= 3 ? 'm3' : m >= 2 ? 'm2' : 'm1';
-  const magRenk = (m: number) => m >= 4 ? '#dc2626' : m >= 3 ? '#d97706' : m >= 2 ? '#0284c7' : '#64748b';
+  const magRenk = (m: number) => m >= 4 ? '#dc2626' : m >= 3 ? '#d97706' : m >= 2 ? '#65a30d' : '#737373';
   const fmtMag = (m: number) => m.toFixed(1).replace('.', ',');
   const fmtTarih = (iso: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
   const fmtSaat = (iso: string) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
@@ -409,8 +409,8 @@ if (el) {
     const gruplar = [
       ['4,0 ve üzeri', liste.filter(d => d.buyukluk >= 4).length, '#dc2626'],
       ['3,0 – 3,9', liste.filter(d => d.buyukluk >= 3 && d.buyukluk < 4).length, '#d97706'],
-      ['2,0 – 2,9', liste.filter(d => d.buyukluk >= 2 && d.buyukluk < 3).length, '#0284c7'],
-      ['2,0 altı', liste.filter(d => d.buyukluk < 2).length, '#64748b'],
+      ['2,0 – 2,9', liste.filter(d => d.buyukluk >= 2 && d.buyukluk < 3).length, '#65a30d'],
+      ['2,0 altı', liste.filter(d => d.buyukluk < 2).length, '#737373'],
     ] as const;
     const maxG = Math.max(1, ...gruplar.map(g => g[1]));
     dagilimEl.replaceChildren();
@@ -495,7 +495,7 @@ if (el) {
         width: '11',
         height: String(h),
         rx: '2',
-        fill: k.adet > 0 ? magRenk(k.maxM) : '#94a3b844',
+        fill: k.adet > 0 ? magRenk(k.maxM) : '#a3a3a344',
       });
       const t = svgEl('title', {});
       t.textContent = `${23 - i} saat önce: ${k.adet} deprem`;
