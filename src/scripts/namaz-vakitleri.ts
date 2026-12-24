@@ -84,9 +84,11 @@ if (el) {
     if (bulun) aktifIl = bulun;
   }
 
-  const trIsoBugun = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-  const trSaatSaniye = () => {
-    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
+  const gunFormati = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' });
+  const trIsoBugun = (an = new Date()) => gunFormati.format(an);
+  const saatFormati = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+  const trSaatSaniye = (an: Date) => {
+    const parts = saatFormati.formatToParts(an);
     const al = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? '0');
     return al('hour') * 3600 + al('minute') * 60 + al('second');
   };
@@ -243,6 +245,66 @@ if (el) {
     } catch {}
   }
 
+  const cetvel = document.querySelector<HTMLElement>('[data-nmz-cetvel]')!;
+  const yay = cetvel.querySelector<SVGPathElement>('[data-nmz-yay]')!;
+  const gunes = cetvel.querySelector<HTMLElement>('[data-nmz-gunes]')!;
+  const simdi = cetvel.querySelector<HTMLElement>('[data-nmz-simdi]')!;
+  const gunduz = document.querySelector<HTMLElement>('[data-nmz-gunduz]')!;
+  const rakamlar = document.querySelectorAll<HTMLElement>('[data-nmz-rakam]');
+  const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const ikiHane = (sayi: number) => String(Math.floor(sayi)).padStart(2, '0');
+  const gunIso = (g: GunVakit) => g.iso || ddmmToIso(g.miladi);
+  let cizilenGun = '';
+  let bugun: GunVakit | undefined;
+  let yarin: GunVakit | undefined;
+  let sonHedef: number | undefined;
+
+  function cetvelCiz(gun: GunVakit) {
+    const { imsak, gunes: sabah, ogle, aksam, yatsi } = gun;
+    const [dogus, tepe, batis] = [sabah, ogle, aksam].map(hmToSec);
+    cetvel.hidden = !(dogus > 0 && dogus < tepe && tepe < batis);
+    gunduz.textContent = '—';
+    if (cetvel.hidden) return;
+    const dakika = (batis - dogus) / 60;
+    gunduz.textContent = `${Math.floor(dakika / 60)} sa ${dakika % 60} dk`;
+    cetvel.querySelectorAll('[data-nmz-evre]').forEach((el, i) => {
+      el.textContent = [sabah, ogle, aksam][i];
+    });
+    for (const [ad, saat] of Object.entries({ imsak, sabah, ogle, aksam, yatsi })) {
+      cetvel.style.setProperty('--' + ad, hmToSec(saat) / 864 + '%');
+    }
+    // 960 birimlik cetvelde her 90 saniye bir birim. İki yarım yay öğlede birleşir.
+    const x = tepe / 90;
+    yay.setAttribute('d', `M${dogus / 90} 84 Q${(dogus / 90 + x) / 2} 43 ${x} 43 Q${(batis / 90 + x) / 2} 43 ${batis / 90} 84`);
+  }
+
+  function ibreyiTasi(sn: number, dogus: number, ogle: number, batis: number) {
+    cetvel.style.setProperty('--simdi', sn / 864 + '%');
+    const saat = `${ikiHane(sn / 3600)}:${ikiHane((sn % 3600) / 60)}`;
+    if (simdi.textContent !== saat) simdi.textContent = saat;
+    gunes.hidden = sn < dogus || sn >= batis;
+    if (!gunes.hidden) {
+      const t = (sn - ogle) / (sn < ogle ? ogle - dogus : batis - ogle);
+      gunes.style.top = `${(43 + 41 * t * t) / 110 * 100}%`;
+    }
+  }
+
+  function kalanGoster(sn?: number) {
+    const metin = sn == null ? '--:--:--' :
+      `${ikiHane(sn / 3600)}:${ikiHane((sn % 3600) / 60)}:${ikiHane(sn % 60)}`;
+    if (kalanEl.textContent === metin) return;
+    kalanEl.textContent = metin;
+    const sayilar = metin.replaceAll(':', '');
+    rakamlar.forEach((el, i) => {
+      if (el.textContent === sayilar[i]) return;
+      el.textContent = sayilar[i];
+      if (!azHareket.matches && sn != null) {
+        el.animate([{ transform: 'perspective(180px) rotateX(-75deg)' }, { transform: 'none' }],
+          { duration: 220, easing: 'ease-out' });
+      }
+    });
+  }
+
   function cizPaket() {
     document.querySelectorAll<HTMLButtonElement>('[data-nmz-chip]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.nmzChip === aktifIl.plaka));
@@ -256,21 +318,22 @@ if (el) {
 
     if (!aktifPaket || !aktifPaket.gunler.length) return;
     const bugunIso = trIsoBugun();
-    let idx = aktifPaket.gunler.findIndex((g) => (g.iso || ddmmToIso(g.miladi)) === bugunIso);
-    if (idx < 0) idx = 0;
-    const bugun = aktifPaket.gunler[idx];
-    const yarin = aktifPaket.gunler[idx + 1];
-    const cuma = aktifPaket.gunler.slice(idx).find((g) => /cuma$/i.test(g.miladiUzun.trim()));
+    const yarinIso = new Date(Date.parse(bugunIso) + 86400000).toISOString().slice(0, 10);
+    cizilenGun = bugunIso;
+    sonHedef = undefined;
+    bugun = aktifPaket.gunler.find(g => gunIso(g) === bugunIso);
+    yarin = aktifPaket.gunler.find(g => gunIso(g) === yarinIso);
+    const cuma = aktifPaket.gunler.find(g => gunIso(g) >= bugunIso && /cuma$/i.test(g.miladiUzun.trim()));
 
     yerEl.textContent = aktifPaket.ilceAd && aktifPaket.ilceAd.toLocaleUpperCase('tr-TR') !== aktifIl.ad.toLocaleUpperCase('tr-TR')
       ? `${aktifIl.ad} · ${aktifPaket.ilceAd}`
       : aktifIl.ad;
-    tarihEl.textContent = bugun.miladiUzun;
-    hicriEl.textContent = bugun.hicri;
+    tarihEl.textContent = bugun?.miladiUzun ?? bugunIso;
+    hicriEl.textContent = bugun?.hicri ?? '—';
     cumaEl.textContent = cuma ? `${cuma.miladi.slice(0, 5)} · ${cuma.ogle}` : '—';
     yarinImsakEl.textContent = yarin?.imsak ?? '—';
     yarinAksamEl.textContent = yarin?.aksam ?? '—';
-    kibleSaatiEl.textContent = bugun.kibleSaati || '—';
+    kibleSaatiEl.textContent = bugun?.kibleSaati || '—';
 
     const yedekMi = !aktifPaket.kaynak.includes('Diyanet');
     durumEl.textContent = yedekMi ? `Yedek · ${aktifPaket.kaynak}` : 'Diyanet İşleri Başkanlığı';
@@ -297,17 +360,26 @@ if (el) {
       tabloGovdeEl.append(tr);
     }
 
-    geriSayimGuncelle();
+    if (bugun) {
+      cetvelCiz(bugun);
+      geriSayimGuncelle();
+    } else {
+      cetvel.hidden = true;
+      gunduz.textContent = '—';
+      kartlarEl.replaceChildren();
+      sonrakiAdEl.textContent = 'Bugünün vakitleri bulunamadı';
+      sonrakiSaatEl.textContent = '—';
+      ilerlemeEl.style.width = '0%';
+      kalanGoster();
+    }
   }
 
   function geriSayimGuncelle() {
-    if (!aktifPaket || !aktifPaket.gunler.length) return;
-    const bugunIso = trIsoBugun();
-    let idx = aktifPaket.gunler.findIndex((g) => (g.iso || ddmmToIso(g.miladi)) === bugunIso);
-    if (idx < 0) idx = 0;
-    const bugun = aktifPaket.gunler[idx];
-    const yarin = aktifPaket.gunler[idx + 1];
-    const simdiSec = trSaatSaniye();
+    if (!aktifPaket) return;
+    const an = new Date();
+    if (trIsoBugun(an) !== cizilenGun) return cizPaket();
+    if (!bugun) return;
+    const simdiSec = trSaatSaniye(an);
 
     const vakitler = [
       { key: 'imsak', ad: 'İmsak', saat: bugun.imsak, sec: hmToSec(bugun.imsak) },
@@ -318,37 +390,19 @@ if (el) {
       { key: 'yatsi', ad: 'Yatsı', saat: bugun.yatsi, sec: hmToSec(bugun.yatsi) },
     ];
 
-    let sonrakiIdx = vakitler.findIndex((v) => v.sec > simdiSec);
-    let kalanSec = 0;
-    let oran = 0;
-    let sonrakiAd = '';
-    let sonrakiSaat = '';
+    if (!cetvel.hidden) ibreyiTasi(simdiSec, vakitler[1].sec, vakitler[2].sec, vakitler[4].sec);
+    const sonrakiIdx = vakitler.findIndex(v => v.sec > simdiSec);
+    const hedef = vakitler[sonrakiIdx];
+    const oncekiSec = sonrakiIdx === -1 ? vakitler[5].sec : vakitler[sonrakiIdx - 1]?.sec ?? 0;
+    const hedefSec = hedef?.sec ?? (yarin?.imsak ? 86400 + hmToSec(yarin.imsak) : undefined);
+    kalanGoster(hedefSec == null ? undefined : hedefSec - simdiSec);
+    const oran = hedefSec ? (simdiSec - oncekiSec) / (hedefSec - oncekiSec) : 0;
+    ilerlemeEl.style.width = `${(100 * oran).toFixed(2)}%`;
 
-    if (sonrakiIdx >= 0) {
-      const hedef = vakitler[sonrakiIdx];
-      kalanSec = hedef.sec - simdiSec;
-      sonrakiAd = `Sıradaki: ${hedef.ad}`;
-      sonrakiSaat = hedef.saat;
-      const oncekiSec = sonrakiIdx > 0 ? vakitler[sonrakiIdx - 1].sec : 0;
-      const toplam = Math.max(1, hedef.sec - oncekiSec);
-      oran = Math.min(100, Math.max(0, ((simdiSec - oncekiSec) / toplam) * 100));
-    } else {
-      const yarinImsak = yarin?.imsak ?? bugun.imsak;
-      const hedefSec = 86400 + hmToSec(yarinImsak);
-      kalanSec = hedefSec - simdiSec;
-      sonrakiAd = 'Yarın İmsak';
-      sonrakiSaat = yarinImsak;
-      const oncekiSec = vakitler[5].sec;
-      oran = Math.min(100, Math.max(0, ((simdiSec - oncekiSec) / Math.max(1, hedefSec - oncekiSec)) * 100));
-    }
-
-    const hh = String(Math.floor(kalanSec / 3600)).padStart(2, '0');
-    const mm = String(Math.floor((kalanSec % 3600) / 60)).padStart(2, '0');
-    const ss = String(kalanSec % 60).padStart(2, '0');
-    sonrakiAdEl.textContent = sonrakiAd;
-    sonrakiSaatEl.textContent = sonrakiSaat;
-    kalanEl.textContent = `${hh}:${mm}:${ss}`;
-    ilerlemeEl.style.width = `${oran.toFixed(1)}%`;
+    if (sonHedef === sonrakiIdx) return;
+    sonHedef = sonrakiIdx;
+    sonrakiAdEl.textContent = hedef ? `Sıradaki: ${hedef.ad}` : 'Yarın İmsak';
+    sonrakiSaatEl.textContent = hedef?.saat ?? yarin?.imsak ?? '—';
 
     const aktifIdx = sonrakiIdx < 0 ? 5 : sonrakiIdx - 1;
     kartlarEl.replaceChildren();
