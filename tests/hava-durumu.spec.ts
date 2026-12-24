@@ -28,7 +28,7 @@ async function ac(page: Page, canli = true) {
   await page.goto('/hava-durumu/', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-hv-il]').selectOption('54');
   await expect(page.locator('[data-hv-yer]')).toHaveText('Sakarya');
-  await expect(page.locator('[data-hv-durum]').first).toHaveText(canli ? 'Canlı · Open-Meteo' : 'Son kayıt');
+  await expect(page.locator('[data-hv-durum]').first()).toHaveText(canli ? 'Canlı · Open-Meteo' : 'Son kayıt');
 }
 
 test('saatlik tahmin, gece gündüz geçişi ve başlangıca dönüş', async ({ page }) => {
