@@ -181,6 +181,12 @@ export function normalizeSubscription(raw) {
   if (pubRaw.length !== 65 || pubRaw[0] !== 0x04) {
     throw new Error('Geçersiz abonelik açık anahtarı (p256dh).');
   }
+  // Uzunluğu doğru ama eğri üzerinde olmayan anahtarla şifreleme hiç yapılamaz.
+  try {
+    crypto.createPublicKey({ key: { kty: 'EC', crv: 'P-256', x: b64u(pubRaw.subarray(1, 33)), y: b64u(pubRaw.subarray(33)) }, format: 'jwk' });
+  } catch {
+    throw new Error('Geçersiz abonelik açık anahtarı (p256dh).');
+  }
   if (authRaw.length !== 16) {
     throw new Error('Geçersiz abonelik doğrulama sırrı (auth).');
   }
@@ -271,7 +277,12 @@ export function newsItemKey(item) {
 }
 
 export async function sendWebPush(sub, payloadObj, vapid, fetchImpl = fetch) {
-  const body = encryptWebPushPayload(JSON.stringify(payloadObj), sub.keys.p256dh, sub.keys.auth);
+  let body;
+  try {
+    body = encryptWebPushPayload(JSON.stringify(payloadObj), sub.keys.p256dh, sub.keys.auth);
+  } catch {
+    return 410; // Anahtarı bozuk abonelik hiçbir zaman bildirim alamaz; ölü sayılır.
+  }
   const authHeader = buildVapidAuthHeader(sub.endpoint, vapid);
   const res = await fetchImpl(sub.endpoint, {
     method: 'POST',
@@ -299,9 +310,9 @@ function isRecentItem(item) {
   return ageMs >= -24 * SAAT && ageMs <= (xGonderisi(item) ? 36 : 96) * SAAT;
 }
 
-/** Önce resmî duyurular, sonra X gönderileri; kendi içinde bekleme sırası korunur. */
+/** Önce hiç denenmemişler, içinde resmî duyurular, sonra X gönderileri; yinelenenler yeni haberin yerini almaz. */
 export function kuyrukSirala(kuyruk) {
-  return [...kuyruk].sort((a, b) => xGonderisi(a.item) - xGonderisi(b.item) || a.eklendi - b.eklendi);
+  return [...kuyruk].sort((a, b) => (a.deneme > 0) - (b.deneme > 0) || xGonderisi(a.item) - xGonderisi(b.item) || a.eklendi - b.eklendi);
 }
 
 export async function dispatchNewNewsPushes(prevHaberAkisi, nextHaberAkisi, { fetchImpl = fetch } = {}) {

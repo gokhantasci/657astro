@@ -109,8 +109,12 @@ assert.deepEqual([kesik.gonderilen, kesik.bekleyen], [0, 1]);
 const duzeldi = await dispatchNewNewsPushes(hatali, hatali, { fetchImpl: tamam });
 assert.deepEqual([duzeldi.gonderilen, duzeldi.bekleyen], [1, 0]);
 
+// Eğri üzerinde olmayan anahtar kabul edilmez.
+const { normalizeSubscription } = await import('./push.mjs');
+assert.throws(() => normalizeSubscription({ endpoint: ep1, keys: { p256dh: Buffer.concat([Buffer.from([4]), Buffer.alloc(64, 1)]).toString('base64url'), auth: uaAuth } }), /p256dh/);
+
 await removeSubscription(ep1);
 assert.equal((await getPushPublicStatus()).aboneSayisi, 0);
 
 await fs.rm(tmpDir, { recursive: true, force: true });
-console.log('PUSH TESTS PASS (7/7)');
+console.log('PUSH TESTS PASS (8/8)');
