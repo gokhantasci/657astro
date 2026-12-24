@@ -30,6 +30,15 @@ interface HavaIl {
   };
 }
 
+interface Saatlik {
+  time: string[];
+  temperature_2m: number[];
+  precipitation_probability: number[];
+  weather_code: number[];
+  wind_speed_10m?: number[];
+  visibility: number[];
+}
+
 interface BaslangicVeri {
   guncelleme: string;
   kaynak: string;
@@ -46,7 +55,6 @@ if (el) {
   const araSonucEl = document.querySelector<HTMLElement>('[data-hv-ara-sonuc]')!;
   const konumBtn = document.querySelector<HTMLButtonElement>('[data-hv-konum]')!;
   const durumEl = document.querySelector<HTMLElement>('[data-hv-durum]')!;
-  const ikonEl = document.querySelector<HTMLElement>('[data-hv-ikon]')!;
   const yerEl = document.querySelector<HTMLElement>('[data-hv-yer]')!;
   const sicaklikEl = document.querySelector<HTMLElement>('[data-hv-sicaklik]')!;
   const durumAdEl = document.querySelector<HTMLElement>('[data-hv-durum-ad]')!;
@@ -92,16 +100,6 @@ if (el) {
     if ([95, 96, 99].includes(c)) return 'Gök gürültülü sağanak';
     return 'Değişken';
   };
-  const wmoIkon = (c: number, boyut = 64): string => {
-    const gunes = `<circle cx="32" cy="32" r="13" fill="#facc15"/><g stroke="#facc15" stroke-width="3" stroke-linecap="round"><line x1="32" y1="8" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="56"/><line x1="8" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="56" y2="32"/><line x1="15" y1="15" x2="19" y2="19"/><line x1="45" y1="45" x2="49" y2="49"/><line x1="49" y1="15" x2="45" y2="19"/><line x1="19" y1="45" x2="15" y2="49"/></g>`;
-    const bulut = `<path d="M18 46h28a10 10 0 0 0 1-19.9A13 13 0 0 0 21.5 23 9 9 0 0 0 18 46Z" fill="#d4d4d4"/>`;
-    if (c === 0) return `<svg width="${boyut}" height="${boyut}" viewBox="0 0 64 64">${gunes}</svg>`;
-    if (c === 1 || c === 2) return `<svg width="${boyut}" height="${boyut}" viewBox="0 0 64 64"><g transform="translate(-6 -6) scale(0.85)">${gunes}</g>${bulut}</svg>`;
-    if ([61, 63, 65, 80, 81, 82, 51, 53, 55].includes(c)) return `<svg width="${boyut}" height="${boyut}" viewBox="0 0 64 64"><g transform="translate(0 -6)">${bulut}</g><g stroke="#38bdf8" stroke-width="3" stroke-linecap="round"><line x1="22" y1="46" x2="19" y2="54"/><line x1="32" y1="46" x2="29" y2="54"/><line x1="42" y1="46" x2="39" y2="54"/></g></svg>`;
-    if ([71, 73, 75, 77, 85, 86].includes(c)) return `<svg width="${boyut}" height="${boyut}" viewBox="0 0 64 64"><g transform="translate(0 -6)">${bulut}</g><g fill="#e0f2fe"><circle cx="22" cy="50" r="2.8"/><circle cx="32" cy="52" r="2.8"/><circle cx="42" cy="49" r="2.8"/></g></svg>`;
-    if ([95, 96, 99].includes(c)) return `<svg width="${boyut}" height="${boyut}" viewBox="0 0 64 64"><g transform="translate(0 -6)">${bulut}</g><polygon points="33,40 24,52 31,52 29,61 40,48 33,48" fill="#facc15"/></svg>`;
-    return `<svg width="${boyut}" height="${boyut}" viewBox="0 0 64 64">${bulut}</svg>`;
-  };
   const sicaklikRenk = (t: number) => {
     if (t < 0) return '#1d4ed8';
     if (t <= 5) return '#0284c7';
@@ -122,11 +120,9 @@ if (el) {
   const gunAd = (iso: string) => new Intl.DateTimeFormat('tr-TR', { weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(iso + 'T12:00:00+03:00'));
 
   let seciliPlaka = '06';
-  let seciliAd = 'Ankara';
   const kayitliIl = seciliIlOku();
   if (kayitliIl && init.iller.some((x) => x.plaka === kayitliIl.plaka)) {
     seciliPlaka = kayitliIl.plaka;
-    seciliAd = kayitliIl.ad;
   }
 
   // Harita zoom & pan durumu
@@ -202,16 +198,120 @@ if (el) {
     }
   }
 
-  function ozetCiz(ad: string, anlik: HavaIl['anlik'], gunluk: HavaIl['gunluk']) {
-    yerEl.textContent = ad;
-    ikonEl.innerHTML = wmoIkon(anlik.weather_code, 68);
-    sicaklikEl.textContent = fmtDeg(anlik.temperature_2m);
-    durumAdEl.textContent = wmoMetin(anlik.weather_code);
-    hissedilenOzetEl.textContent = `Hissedilen ${fmtDeg(anlik.apparent_temperature)} · Nem %${Math.round(anlik.relative_humidity_2m)}`;
-    minmaxEl.textContent = `${fmtDeg(gunluk.temperature_2m_min[0])} / ${fmtDeg(gunluk.temperature_2m_max[0])}`;
-    gunEl.textContent = `${saatKisa(gunluk.sunrise[0])} / ${saatKisa(gunluk.sunset[0])}`;
-    const dk = Math.round((gunluk.daylight_duration[0] ?? 0) / 60);
+  const resim = document.querySelector<HTMLElement>('[data-hv-resim]')!;
+  const oynat = document.querySelector<HTMLButtonElement>('[data-hv-oynat]')!;
+  const zaman = document.querySelector<HTMLElement>('[data-hv-zaman]')!;
+  const kontrol = document.querySelector<HTMLElement>('[data-hv-kontrol]')!;
+  const aralikEl = document.querySelector<HTMLElement>('[data-hv-aralik]')!;
+  const surgu = document.querySelector<HTMLInputElement>('#hv-surgusu')!;
+  const isaretler = document.querySelector<HTMLElement>('[data-hv-isaretler]')!;
+  const don = document.querySelector<HTMLButtonElement>('[data-hv-don]')!;
+
+  oynat.addEventListener('click', () => {
+    const durdu = resim.toggleAttribute('data-duraklat');
+    oynat.toggleAttribute('data-durdu', durdu);
+    oynat.title = durdu ? 'Hareketi sürdür' : 'Hareketi duraklat';
+    oynat.setAttribute('aria-label', oynat.title);
+  });
+
+  function havaTuru(kod: number) {
+    if (kod === 0) return 'acik';
+    if (kod === 1 || kod === 2) return 'parcali';
+    if (kod === 45 || kod === 48) return 'sis';
+    if ([71, 73, 75, 77, 85, 86].includes(kod)) return 'kar';
+    if ([95, 96, 99].includes(kod)) return 'firtina';
+    if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(kod)) return 'yagmur';
+    return 'kapali';
+  }
+
+  const dakika = (iso: string) => Number(iso.slice(11, 13)) * 60 + Number(iso.slice(14, 16));
+  const kisaTarih = (iso: string) => iso.slice(8, 10) + '.' + iso.slice(5, 7);
+
+  function manzaraCiz(gun: HavaIl['gunluk'], i: number, kod: number, saat?: string, ruzgar?: number) {
+    const dogus = dakika(gun.sunrise[i]);
+    const batis = dakika(gun.sunset[i]);
+    // Günlük özetin saatlik ölçümü yoktur, gündüz görünümünü kullan.
+    const an = saat ? dakika(saat) : (dogus + batis) / 2;
+    const gece = an < dogus || an >= batis;
+    const alaca = Math.min(Math.abs(an - dogus), Math.abs(an - batis)) < 50;
+    const konum = gece ? .22 : (an - dogus) / (batis - dogus);
+    resim.dataset.zaman = gece ? 'gece' : alaca ? 'alaca' : 'gunduz';
+    resim.dataset.hava = havaTuru(kod);
+    resim.style.setProperty('--x', `${278 + 320 * konum}px`);
+    resim.style.setProperty('--y', `${gece ? 44 : 83 - 43 * Math.sin(Math.PI * konum)}px`);
+    resim.style.setProperty('--ruzgar', `${Math.max(8, 45 - (ruzgar ?? 0))}s`);
+    minmaxEl.textContent = `${fmtDeg(gun.temperature_2m_min[i])} / ${fmtDeg(gun.temperature_2m_max[i])}`;
+    gunEl.textContent = `${saatKisa(gun.sunrise[i])} / ${saatKisa(gun.sunset[i])}`;
+    const dk = Math.round(gun.daylight_duration[i] / 60);
     gunUzunEl.textContent = `${Math.floor(dk / 60)} sa ${dk % 60} dk`;
+  }
+
+  function tahminKur(anlik: HavaIl['anlik'], gun: HavaIl['gunluk'], saatlik?: Saatlik) {
+    const saatler = saatlik?.time.flatMap((iso, i) => {
+      const gunNo = gun.time.indexOf(iso.slice(0, 10));
+      if (iso <= anlik.time || gunNo < 0 || !Number.isFinite(saatlik.temperature_2m[i]) || !Number.isFinite(saatlik.weather_code[i])) return [];
+      return [{ iso, i, gunNo }];
+    }).slice(0, 24) ?? [];
+    const saatModu = saatler.length > 0;
+    const son = saatModu ? saatler.length : gun.time.length - 1;
+    const ilkGun = Math.max(0, gun.time.indexOf(anlik.time.slice(0, 10)));
+    kontrol.hidden = son < 1;
+    aralikEl.textContent = saatModu ? 'Saatlik tahmin' : 'Günlük tahmin';
+    don.textContent = saatModu ? 'Şimdi' : 'Son kayıt';
+    surgu.max = String(son);
+    surgu.value = '0';
+    isaretler.replaceChildren();
+    kontrol.style.setProperty('--adim', 100 / Math.max(son, 1) + '%');
+    const bolum = Math.min(6, son);
+    for (let k = 0; k <= bolum && bolum > 0; k++) {
+      const n = Math.round(k * son / bolum);
+      const etiket = document.createElement('span');
+      etiket.style.left = `${100 * n / son}%`;
+      etiket.textContent = !saatModu ? kisaTarih(gun.time[n])
+        : n === 0 ? 'Şimdi' : saatKisa(saatler[n - 1].iso);
+      isaretler.append(etiket);
+    }
+
+    function goster() {
+      const n = surgu.valueAsNumber;
+      surgu.style.setProperty('--oran', 100 * n / Math.max(1, son) + '%');
+      const saat = saatler[n - 1];
+      const gunNo = n === 0 ? ilkGun : saat?.gunNo ?? n;
+      const tarih = kisaTarih(gun.time[gunNo]);
+      let kod: number;
+      if (n === 0) {
+        kod = anlik.weather_code;
+        zaman.textContent = `${tarih} · ${saatKisa(anlik.time)} TSİ`;
+        sicaklikEl.textContent = fmtDeg(anlik.temperature_2m);
+        hissedilenOzetEl.textContent = `Hissedilen ${fmtDeg(anlik.apparent_temperature)} · Nem %${Math.round(anlik.relative_humidity_2m)}`;
+        manzaraCiz(gun, gunNo, kod, anlik.time, anlik.wind_speed_10m);
+      } else {
+        const yagis = saat && saatlik ? saatlik.precipitation_probability[saat.i] : gun.precipitation_probability_max[gunNo];
+        hissedilenOzetEl.textContent = Number.isFinite(yagis) ? `Yağış ihtimali %${yagis}` : 'Yağış verisi yok';
+        if (saat && saatlik) {
+          kod = saatlik.weather_code[saat.i];
+          zaman.textContent = `${tarih} · ${saatKisa(saat.iso)} TSİ · Tahmin`;
+          sicaklikEl.textContent = fmtDeg(saatlik.temperature_2m[saat.i]);
+          manzaraCiz(gun, gunNo, kod, saat.iso, saatlik.wind_speed_10m?.[saat.i]);
+        } else {
+          kod = gun.weather_code[gunNo];
+          zaman.textContent = `${tarih} · Günlük tahmin`;
+          sicaklikEl.textContent = fmtDeg(gun.temperature_2m_max[gunNo]);
+          hissedilenOzetEl.textContent = 'Günün en yükseği · ' + hissedilenOzetEl.textContent;
+          manzaraCiz(gun, gunNo, kod);
+        }
+      }
+      durumAdEl.textContent = wmoMetin(kod);
+      surgu.setAttribute('aria-valuetext', `${zaman.textContent}, ${sicaklikEl.textContent}, ${durumAdEl.textContent}`);
+    }
+    surgu.oninput = goster;
+    don.onclick = () => { surgu.value = '0'; goster(); };
+    goster();
+  }
+
+  function ozetCiz(ad: string, anlik: HavaIl['anlik'], gunluk: HavaIl['gunluk'], saatlik?: Saatlik) {
+    yerEl.textContent = ad;
+    tahminKur(anlik, gunluk, saatlik);
 
     nemEl.textContent = `%${Math.round(anlik.relative_humidity_2m)}`;
     nemAltEl.textContent = anlik.relative_humidity_2m >= 80 ? 'Çok nemli' : anlik.relative_humidity_2m <= 35 ? 'Kuru' : 'Normal';
@@ -264,10 +364,10 @@ if (el) {
       haftaGovdeEl.append(tr);
     });
 
-    guncelEl.textContent = `Güncelleme: ${new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(init.guncelleme))} TSİ`;
+    guncelEl.textContent = saatlik ? `Güncelleme: ${kisaTarih(anlik.time)} · ${saatKisa(anlik.time)} TSİ` : `Güncelleme: ${new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(init.guncelleme))} TSİ`;
   }
 
-  function saatlikCiz(hourly: { time: string[]; temperature_2m: number[]; precipitation_probability: number[]; weather_code: number[]; visibility: number[]; uv_index: number[] }) {
+  function saatlikCiz(hourly: Saatlik) {
     const simdiIso = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit' }).format(new Date()).replace(' ', 'T').slice(0, 13);
     let bas = hourly.time.findIndex((t) => t.slice(0, 13) >= simdiIso);
     if (bas < 0) bas = 0;
@@ -277,6 +377,7 @@ if (el) {
     const gor = (hourly.visibility[bas] ?? 0) / 1000;
     gorusEl.textContent = gor > 0 ? `Görüş: ${gor.toFixed(0)} km` : 'Görüş: —';
 
+    saatSvg.style.display = '';
     const temps = dilim.map((i) => hourly.temperature_2m[i]);
     const minT = Math.min(...temps) - 1;
     const maxT = Math.max(...temps) + 1;
@@ -334,7 +435,16 @@ if (el) {
     });
   }
 
-  async function canliYukle(lat: number, lon: number, ad: string) {
+  let sonIstek = 0;
+  let ilYedegi = false;
+  async function canliYukle(lat: number, lon: number, ad: string, merkez = false) {
+    const istek = ++sonIstek;
+    ilYedegi = merkez;
+    saatSvg.replaceChildren();
+    saatSeritEl.replaceChildren();
+    saatSvg.style.display = 'none';
+    gorusEl.textContent = 'Görüş: —';
+    aqiDetayEl.textContent = 'Hava kalitesi yükleniyor…';
     durumEl.textContent = 'Canlı güncelleniyor…';
     aqiEl.textContent = 'Yükleniyor…';
     try {
@@ -342,7 +452,7 @@ if (el) {
         fetch(
           `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
           `&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m` +
-          `&hourly=temperature_2m,precipitation_probability,weather_code,visibility,uv_index` +
+          `&hourly=temperature_2m,precipitation_probability,weather_code,visibility,wind_speed_10m` +
           `&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,daylight_duration,uv_index_max,precipitation_probability_max` +
           `&forecast_days=7&timezone=Europe%2FIstanbul`,
           { signal: AbortSignal.timeout(10000) },
@@ -352,14 +462,18 @@ if (el) {
           { signal: AbortSignal.timeout(10000) },
         ).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))),
       ]);
+      if (istek !== sonIstek) return;
       if (hRes.status === 'fulfilled') {
-        ozetCiz(ad, hRes.value.current, hRes.value.daily);
-        saatlikCiz(hRes.value.hourly);
+        ilYedegi = false;
+        ozetCiz(ad, hRes.value.current, hRes.value.daily, hRes.value.hourly);
+        if (hRes.value.hourly?.time?.length) saatlikCiz(hRes.value.hourly);
+        else saatSeritEl.textContent = 'Saatlik tahmin alınamadı.';
         durumEl.textContent = 'Canlı · Open-Meteo';
       } else {
-        durumEl.textContent = 'Anlık görüntü';
+        durumEl.textContent = merkez ? 'Son kayıt' : 'Konum verisi alınamadı';
+        saatSeritEl.textContent = 'Saatlik tahmin alınamadı.';
       }
-      if (aRes.status === 'fulfilled' && aRes.value?.current) {
+      if ((merkez || hRes.status === 'fulfilled') && aRes.status === 'fulfilled' && Number.isFinite(aRes.value?.current?.european_aqi)) {
         const c = aRes.value.current;
         const eAqi = Number(c.european_aqi ?? 0);
         aqiEl.textContent = `${aqiSinif(eAqi)} (${eAqi})`;
@@ -369,7 +483,10 @@ if (el) {
         aqiDetayEl.textContent = 'Hava kalitesi verisi alınamadı.';
       }
     } catch {
-      durumEl.textContent = 'Anlık görüntü';
+      if (istek !== sonIstek) return;
+      durumEl.textContent = 'Güncelleme alınamadı';
+      aqiEl.textContent = '—';
+      aqiDetayEl.textContent = 'Hava kalitesi verisi alınamadı.';
     }
   }
 
@@ -377,7 +494,6 @@ if (el) {
     const il = init.iller.find((x) => x.plaka === plaka);
     if (!il) return;
     seciliPlaka = plaka;
-    seciliAd = il.ad;
     ilSel.value = plaka;
     seciliIlKaydet(plaka);
     document.querySelectorAll<HTMLButtonElement>('[data-hv-chip]').forEach((b) => {
@@ -385,7 +501,7 @@ if (el) {
     });
     ozetCiz(il.ad, il.anlik, il.gunluk);
     haritaCiz();
-    canliYukle(il.lat, il.lon, il.ad);
+    canliYukle(il.lat, il.lon, il.ad, true);
   }
 
   // Canlı ilçe/yer arama (Open-Meteo Geocoding)
@@ -448,7 +564,7 @@ if (el) {
           btn.addEventListener('click', () => {
             kapatArama();
             araInput.value = item.name;
-            seciliAd = item.admin1 ? `${item.name} (${item.admin1})` : item.name;
+            const seciliAd = item.admin1 ? `${item.name} (${item.admin1})` : item.name;
             const eslesenIl = ilBul(item.admin1 || item.name);
             if (eslesenIl) seciliIlKaydet(eslesenIl.plaka);
             canliYukle(item.latitude, item.longitude, seciliAd);
@@ -551,7 +667,7 @@ if (el) {
       init.iller = d.iller;
       haritaCiz();
       const guncel = init.iller.find((x) => x.plaka === seciliPlaka);
-      if (guncel) ozetCiz(seciliAd, guncel.anlik, guncel.gunluk);
+      if (ilYedegi && guncel) ozetCiz(guncel.ad, guncel.anlik, guncel.gunluk);
     })
     .catch(() => {});
 }
