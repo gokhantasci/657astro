@@ -467,6 +467,22 @@
   ],
   "yargilama-gideri": [
    {
+    "surum": "3.8.6",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP tebligat hesabında Kişiler bazında: sanık, suça sürüklenen ve adli süreçteki çocuklar vekilleriyle ayrı, kalan Ortak",
+     "Ortak vekile giden gönderi temsil ettiği kişi sayısına bölünür",
+     "Hesap safahatı her gönderinin kime, neden yazıldığını anlatır"
+    ]
+   },
+   {
+    "surum": "3.8.5",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP’taki düğmenin adı “Kontrol Et” oldu; Sorgula’dan önce görünmez, ilk açılışta da toplam tutarın hemen soluna oturur"
+    ]
+   },
+   {
     "surum": "3.8.4",
     "tarih": "2026-12-24",
     "notlar": [
@@ -733,6 +749,14 @@
    }
   ],
   "dolap": [
+   {
+    "surum": "1.3.7",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP’ta dosya ayrıntısını açınca Karar Tarihi kutusu sarı görünür, Ayarlar’dan kapatılır",
+     "Kart, Toplam Hedef Süre kutusunun yanına ilk açılışta oturur"
+    ]
+   },
    {
     "surum": "1.3.6",
     "tarih": "2026-12-24",
