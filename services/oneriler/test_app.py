@@ -347,6 +347,16 @@ class OneriTest(unittest.TestCase):
         for kalan in ('2026/2 dönem', '45.000,50'):
             self.assertIn(kalan, giden)
 
+    def test_kisisel_maskele_bicimleri(self):
+        from app import kisisel_maskele
+        for metin in ('100 000 001 46', '100-000-001-46', 'TR33 0006 1005 1978 6457 8413 26', 'TR33-0006-1005-1978-6457-8413-26',
+                      '0312 417 77 70', '+90 (532) 111 22 33', 'Esas No: 2026/123', 'E. 2026/123', 'soruşturma no 2026 / 4567',
+                      '2026/45 D.İş', '2026/12 numaralı', 'Karar numarası 2025/9'):
+            sonuc = kisisel_maskele(f'Şu kayıt {metin} hakkında')
+            self.assertNotRegex(sonuc, r'\d{2}', metin)
+        for metin in ('2026/2 dönem maaşı 45.000,50 TL', '1.250.000 TL alacak', '01.01.2027 tarihi', '657 sayılı Kanun m. 104', '3/1 derece'):
+            self.assertEqual(kisisel_maskele(metin), metin)
+
     def test_platform_sayac_endpoint(self):
         r = self.client.get('/api/platform-sayac')
         self.assertEqual(r.status_code, 200)

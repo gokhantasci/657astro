@@ -144,10 +144,11 @@ def kisisel_maskele(metin):
     """Ücretsiz sağlayıcılar gelen metni saklayabilir: kimlik, telefon, IBAN, e-posta ve dosya no çıkarılır."""
     for desen, yerine in (
         (r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+', '[e-posta]'),
-        (r'\bTR\s?\d{2}(?:\s?\d){22}\b', '[IBAN]'),
-        (r'(?<!\d)(?:\+?90[\s.-]?)?\(?0?5\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)', '[telefon]'),
-        (r'(?<!\d)[1-9]\d{10}(?!\d)', '[kimlik no]'),
-        (r'\b(?:19|20)\d{2}/\d+(?=\s*(?:[EK]\b|esas|karar|say[ıi]l[ıi]|sor|dosya))', '[dosya no]'),
+        (r'\bTR[\s.-]?\d{2}(?:[\s.-]?\d){22}\b', '[IBAN]'),
+        (r'(?<!\d)(?:\+?90[\s.-]?)?\(?0?[2-5]\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)', '[telefon]'),
+        (r'(?<!\d)[1-9](?:[\s.-]?\d){10}(?!\d)', '[kimlik no]'),
+        (r'\b(?:esas|karar|dosya|soru[sş]turma|iddianame|ilam|sor|[EK])\b[\s.:]*(?:no|numaras[ıi]|say[ıi]s[ıi])?[\s.:]*(?:19|20)\d{2}\s?/\s?\d+', '[dosya no]'),
+        (r'\b(?:19|20)\d{2}\s?/\s?\d+(?=\s*(?:[EK]\b|D\.\s?[İI]ş|esas|karar|say[ıi]l[ıi]|numaral[ıi]|sor|dosya))', '[dosya no]'),
     ):
         metin = re.sub(desen, yerine, metin, flags=re.IGNORECASE)
     return metin
