@@ -1,14 +1,14 @@
 {
   "product": "657 Başlat",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "fileName": "657-baslat.exe",
-  "url": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.2.5",
+  "url": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.2.6",
   "checksumUrl": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe.sha256",
-  "bytes": 1228288,
+  "bytes": 1228800,
   "mib": 1.17,
-  "sha256": "2df2eb2deddfb62c1383709d1d25c0da87d679a5506b3f94b0eece3547399fed",
+  "sha256": "57088f51f9493cbfb34be652152107b291b6405c685d98d0c8eebda5ac9f7177",
   "releasedAt": "2026-12-24",
   "runtime": ".NET Framework 4.6.2 (WPF)",
   "minWindows": "Windows 7 SP1 / 10 / 11",
-  "notes": "Çarpıya basınca kapanmaz, sağ alttaki simgeye küçülür; simgenin sağ tuş menüsünden kapatılır | UYAP'ta tevdi listesi hazırlarken telefon barkod okuyucu olur: düğmeye basın, kare kodu okutun | Okutulan ve UYAP'ta işaretlenen sayılır, tutmazsa ya da bağlantı koparsa uyarı çıkar"
+  "notes": "Karekodun yanındaki kod, telefon eşleşince geçersiz olur; yalnız 13 haneli gönderi barkodu kabul edilir"
 }

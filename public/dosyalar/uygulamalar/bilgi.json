@@ -61,6 +61,13 @@
  "gecmis": {
   "657-baslat": [
    {
+    "surum": "1.2.6",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "Karekodun yanındaki kod, telefon eşleşince geçersiz olur; yalnız 13 haneli gönderi barkodu kabul edilir"
+    ]
+   },
+   {
     "surum": "1.2.5",
     "tarih": "2026-12-24",
     "notlar": [
@@ -484,6 +491,15 @@
   ],
   "udf-belge-studyosu": [
    {
+    "surum": "2.5.8",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "Word denklemleri anlamı bozulmadan düz yazıya çevrilir: (A×r×t)/365, b², √(…)",
+     "Word şablonları (.dotx, .dotm, .dot) ve makrolu belgeler açılır",
+     "Eski .doc açılırken belgeye gömülü uzak şablon ve resim adreslerine bağlanılmaz"
+    ]
+   },
+   {
     "surum": "2.5.7",
     "tarih": "2026-12-24",
     "notlar": [
@@ -613,6 +629,13 @@
    }
   ],
   "yargilama-gideri": [
+   {
+    "surum": "3.9.1",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "Karekodun yanındaki kod, telefon eşleşince geçersiz olur; yalnız 13 haneli gönderi barkodu kabul edilir"
+    ]
+   },
    {
     "surum": "3.9.0",
     "tarih": "2026-12-24",
@@ -765,13 +788,6 @@
     "notlar": [
      "Açık temada düğme yazıları okunur hâle getirildi, ortak renk ve tema düzeni uygulandı."
     ]
-   },
-   {
-    "surum": "3.3.4",
-    "tarih": "2026-12-13",
-    "notlar": [
-     "Günlük bildirim artık ana pencere tamamen açıldıktan sonra (350 ms gecikmeyle) gösterilir."
-    ]
    }
   ],
   "mevzuat-657": [
@@ -895,6 +911,13 @@
   ],
   "barkod": [
    {
+    "surum": "2.2.7",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "Karekodun yanındaki kod, telefon eşleşince geçersiz olur; yalnız 13 haneli gönderi barkodu kabul edilir"
+    ]
+   },
+   {
     "surum": "2.2.6",
     "tarih": "2026-12-24",
     "notlar": [
@@ -995,6 +1018,13 @@
    }
   ],
   "dolap": [
+   {
+    "surum": "1.4.2",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "Karekodun yanındaki kod, telefon eşleşince geçersiz olur; yalnız 13 haneli gönderi barkodu kabul edilir"
+    ]
+   },
    {
     "surum": "1.4.1",
     "tarih": "2026-12-24",
