@@ -206,7 +206,8 @@ def create_app(overrides=None):
             return fn(*args, **kwargs)
         return wrapped
 
-    def limited(key, maximum, seconds):
+    def limited(key, maximum, seconds, kaydet=True):
+        """kaydet=False yalnız sınırın dolup dolmadığına bakar."""
         now = time.time()
         digest = hmac.new(app.secret_key.encode(), f'{key}:{request.remote_addr}'.encode(), hashlib.sha256).hexdigest()
         with db() as conn:
@@ -215,7 +216,8 @@ def create_app(overrides=None):
             count = conn.execute('SELECT COUNT(*) FROM limits WHERE fingerprint=? AND created>?', (digest, now-seconds)).fetchone()[0]
             if count >= maximum:
                 abort(429)
-            conn.execute('INSERT INTO limits VALUES (?,?)', (digest, now))
+            if kaydet:
+                conn.execute('INSERT INTO limits VALUES (?,?)', (digest, now))
 
     from udf_metrics import register_udf_metrics
     from klavye_metrics import register_klavye_metrics

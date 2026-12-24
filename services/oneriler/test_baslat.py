@@ -176,8 +176,10 @@ class DuelloTesti(Ortak):
 
     def test_baskasinin_sicili_denemesi_daha_dar_sinirli(self):
         dolu = self.g('kayit', 'kurulum-kimligi-ilk00001', sicil='700001', sehir='Sakarya', riza=True).status_code
-        kodlar = [self.g('kayit', f'kurulum-kimligi-{i:08d}', sicil='700001', sehir='Sakarya', riza=True).status_code for i in range(31)]
-        self.assertEqual((dolu, kodlar[0], kodlar[29], kodlar[30]), (200, 409, 409, 429))
+        kodlar = [self.g('kayit', f'kurulum-kimligi-{i:08d}', sicil='700001', sehir='Sakarya', riza=True).status_code for i in range(61)]
+        self.assertEqual((dolu, kodlar[0], kodlar[59], kodlar[60]), (200, 409, 409, 429))
+        bos = self.g('kayit', 'kurulum-kimligi-bos00001', sicil='700002', sehir='Sakarya', riza=True).status_code
+        self.assertEqual(bos, 429)  # kayıtlı olmayan sicil de ayırt edilemez
 
     def test_erken_birakan_yuksek_hiz_alamaz(self):
         self.kaydol()

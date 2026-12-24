@@ -114,6 +114,7 @@ def register_adliye_duello(app, db, limited):
             return jsonify(hata='Kayıt için açık rıza gerekir.'), 400
         if not re.fullmatch(r'\d{4,8}', sicil) or veri.get('sehir') not in ILLER:
             return jsonify(hata='Sicil numarasını ve şehri kontrol edin.'), 400
+        limited('adliye-kayit-cakisma', 60, 3600, kaydet=False)  # dolunca boş sicil de aynı yanıtı alır; deneyerek ayırt edilemez
         so, simdi = ozet('sicil', sicil), time.time()
         with db() as conn:
             conn.execute('BEGIN IMMEDIATE')
@@ -125,7 +126,7 @@ def register_adliye_duello(app, db, limited):
                 conn.execute('''INSERT INTO adliye_kisi VALUES (?,?,?,?,?,?)
                     ON CONFLICT(kimlik) DO UPDATE SET sehir=excluded.sehir, t=excluded.t''', (ben, so, sicil[-2:], veri['sehir'], simdi, simdi))
         if cakisma:
-            limited('adliye-kayit-cakisma', 30, 3600)  # kimin kayıtlı olduğunu deneyerek öğrenmeyi durdurur
+            limited('adliye-kayit-cakisma', 60, 3600)
             return jsonify(hata=KAYIT_OLMADI), 409
         return jsonify(tamam=True)
 
