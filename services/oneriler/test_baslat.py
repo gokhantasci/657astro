@@ -174,6 +174,11 @@ class DuelloTesti(Ortak):
         kodlar = [self.g('kayit', f'kurulum-kimligi-{i:08d}', sicil=str(700000 + i), sehir='Sakarya', riza=True).status_code for i in range(601)]
         self.assertEqual(kodlar[599:], [200, 429])
 
+    def test_baskasinin_sicili_denemesi_daha_dar_sinirli(self):
+        dolu = self.g('kayit', 'kurulum-kimligi-ilk00001', sicil='700001', sehir='Sakarya', riza=True).status_code
+        kodlar = [self.g('kayit', f'kurulum-kimligi-{i:08d}', sicil='700001', sehir='Sakarya', riza=True).status_code for i in range(31)]
+        self.assertEqual((dolu, kodlar[0], kodlar[29], kodlar[30]), (200, 409, 409, 429))
+
     def test_erken_birakan_yuksek_hiz_alamaz(self):
         self.kaydol()
         d = self.g('ac', metin=0, sure=60).json['id']

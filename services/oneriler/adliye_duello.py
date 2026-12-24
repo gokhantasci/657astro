@@ -119,13 +119,14 @@ def register_adliye_duello(app, db, limited):
             conn.execute('BEGIN IMMEDIATE')
             temizle(conn, simdi)
             var = conn.execute('SELECT kimlik FROM adliye_kisi WHERE sicil=?', (so,)).fetchone()
-            if var and var['kimlik'] != ben:
-                return jsonify(hata=KAYIT_OLMADI), 409
             eski = conn.execute('SELECT sicil FROM adliye_kisi WHERE kimlik=?', (ben,)).fetchone()
-            if eski and eski['sicil'] != so:
-                return jsonify(hata=KAYIT_OLMADI), 409
-            conn.execute('''INSERT INTO adliye_kisi VALUES (?,?,?,?,?,?)
-                ON CONFLICT(kimlik) DO UPDATE SET sehir=excluded.sehir, t=excluded.t''', (ben, so, sicil[-2:], veri['sehir'], simdi, simdi))
+            cakisma = bool(var and var['kimlik'] != ben) or bool(eski and eski['sicil'] != so)
+            if not cakisma:
+                conn.execute('''INSERT INTO adliye_kisi VALUES (?,?,?,?,?,?)
+                    ON CONFLICT(kimlik) DO UPDATE SET sehir=excluded.sehir, t=excluded.t''', (ben, so, sicil[-2:], veri['sehir'], simdi, simdi))
+        if cakisma:
+            limited('adliye-kayit-cakisma', 30, 3600)  # kimin kayıtlı olduğunu deneyerek öğrenmeyi durdurur
+            return jsonify(hata=KAYIT_OLMADI), 409
         return jsonify(tamam=True)
 
     @app.post('/api/adliye/sil')
