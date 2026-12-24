@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { yedekSorunu } from '../scripts/duyuru-yedegi-al.mjs';
+import { haberTemizle, yedekSorunu } from '../scripts/duyuru-yedegi-al.mjs';
 
 const simdi = Date.parse('2026-12-25T01:00:00Z');
 const kur = (t, n = 10, basarili = true) => ({
@@ -21,4 +21,10 @@ test('eski, eksik, uyumsuz ve başarısız kopya yazılmaz', () => {
   assert.match(yedekSorunu({ ...kur(T), 'personel-kaynaklari': { kontrolTarihi: T, dizinler: [1] } }, eski, simdi), /kurum listesi/);
   assert.match(yedekSorunu({ ...kur(T), 'duyuru-ozeti': { kontrolTarihi: '2026-12-25T00:40:00Z', haberler: [] } }, eski, simdi), /ayrı turlardan/);
   assert.match(yedekSorunu({}, eski, simdi), /alanlar/);
+});
+test('haber kaydı: bilinmeyen alan düşer, güvensiz adres ve resmî olmayan personel bağlantısı reddedilir', () => {
+  const h = { source: 'Personel', title: 'Duyuru', date: '2026-12-24', url: 'https://corum.adalet.gov.tr/a', personel: true, tags: ['x'] };
+  assert.deepEqual(haberTemizle({ ...h, onclick: 'x' }), h);
+  for (const kotu of [{ url: 'javascript:alert(1)' }, { url: 'https://adalet.gov.tr.ornek.com/a' }, { media: 'data:text/html,x' }, { title: 5 }, { date: 'dün' }])
+    assert.throws(() => haberTemizle({ ...h, ...kotu }));
 });

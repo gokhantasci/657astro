@@ -62,8 +62,14 @@ async function getJson(url, timeout = 25000) {
 }
 
 // 1) Open-Meteo toplu 81 il anlık + 7 günlük özet (tek HTTP çağrısı)
+// 81 il ve 16 ölçüt bir istekte yaklaşık 130 birim sayılır; günlük 10.000 birimlik hak 15 dakikada
+// bir yenilemeyle akşam bitiyordu. Yalnız hava turunda 28 dakikadan yeni veri yeniden istenmez.
 let havaOk = false;
-if (havaCalis) try {
+const havaYasi = sadeceHava ? Date.now() - Date.parse(JSON.parse(await readFile(havaHedef, 'utf8').catch(() => '{}')).guncelleme) : NaN;
+if (havaYasi >= 0 && havaYasi < 28 * 60_000) {
+  havaOk = true;
+  console.log('Hava durumu güncel; yeniden istenmedi.');
+} else if (havaCalis) try {
   const lats = iller.map((x) => x.lat).join(',');
   const lons = iller.map((x) => x.lon).join(',');
   const url =
