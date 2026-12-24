@@ -726,6 +726,16 @@
   ],
   "dolap": [
    {
+    "surum": "1.3.5",
+    "tarih": "2026-12-24",
+    "notlar": [
+     "UYAP’ta bir gönderiyi PTT’den sorguladığınızda “Tebliğ edildi” tarihi okunur, kesinleşme kontrolü son tebliğe göre kurulur",
+     "Kaç karar tebligatının daha sorgulanmadığı kartta yazar",
+     "Tebligat listesini açınca karar öncesi ve sonrası masraf safahata yazılır, sonra aynı kayıt güncellenir",
+     "UYAP kartı karttan, tepsi menüsünden ya da Ayarlar’dan kapatılıp açılır"
+    ]
+   },
+   {
     "surum": "1.3.4",
     "tarih": "2026-12-24",
     "notlar": [
