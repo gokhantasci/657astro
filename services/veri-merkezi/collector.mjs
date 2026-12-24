@@ -124,6 +124,12 @@ if (!cfg) {
   process.exit(2);
 }
 
+// Yığın izinin sonu yerine asıl hata satırı günlüğe düşsün.
+function hataOzeti(metin) {
+  const satirlar = metin.trim().split('\n');
+  return (satirlar.findLast((s) => /^\s*(?:\w*Error|Hata)\b.*:/.test(s)) || satirlar.slice(-3).join(' ')).trim().slice(0, 300);
+}
+
 async function exists(p) {
   try { await fs.access(p); return true; } catch { return false; }
 }
@@ -162,7 +168,7 @@ function runScript(cwd, scriptPath, args, extraEnv, timeoutMs) {
     child.on('close', (code) => {
       clearTimeout(timer);
       if (code === 0) resolve({ out, err });
-      else reject(new Error(`Çıkış ${code}: ${(err || out).trim().slice(-300)}`));
+      else reject(new Error(`Çıkış ${code}: ${hataOzeti(err || out)}`));
     });
   });
 }

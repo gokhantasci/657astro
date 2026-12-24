@@ -60,7 +60,8 @@ test('191 bağlantı hatasında yazma yok, sağlıklı taramada özet ve tam dos
   const yaz = async (url, deger) => dosyalar.set(url.pathname.split('/').pop(), JSON.parse(deger));
   const veri = {onceki:kaynaklar,liste:kaynaklar.slice(0,8),yeniKatalog:{kurumlar:[]}};
   const eksik = kaynaklar.map((s,i)=>i<191?{...s,basarili:false,hata:'UND_ERR_CONNECT_TIMEOUT'}:s);
-  await assert.rejects(akisiKaydet({...veri,durumlar:eksik},yaz),/%95/);
+  await assert.rejects(akisiKaydet({...veri,durumlar:eksik},yaz),/%70/);
+  await assert.rejects(akisiKaydet({...veri,oncekiAdet:20,durumlar:kaynaklar},yaz),/eksik/);
   await assert.rejects(akisiKaydet({...veri,durumlar:kaynaklar,liste:[]},yaz),/eksik/);
   assert.equal(dosyalar.size,0);
   await akisiKaydet({...veri,durumlar:kaynaklar},yaz);
@@ -68,4 +69,8 @@ test('191 bağlantı hatasında yazma yok, sağlıklı taramada özet ve tam dos
   const ozet=dosyalar.get('duyuru-ozeti.json');
   assert.equal(ozet.haberler.length,5);
   assert.equal(ozet.kontrolTarihi,dosyalar.get('haber-akisi.json').kontrolTarihi);
+  // Birkaç kaynak yanıt vermese de öbürlerindeki yeni duyuru yazılır; özet kesintiyi gizlemez.
+  dosyalar.clear();
+  await akisiKaydet({...veri,durumlar:kaynaklar.map((s,i)=>i<20?{...s,basarili:false,hata:'zaman aşımı'}:s)},yaz);
+  assert.equal(dosyalar.size,4);assert.equal(dosyalar.get('duyuru-ozeti.json').uygun,false);
 });

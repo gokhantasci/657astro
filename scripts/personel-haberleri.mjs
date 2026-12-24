@@ -87,7 +87,7 @@ export async function kurumArsiviniTara(kurum,{sinirTarih,fetcher=fetch,maxSayfa
  }
  return {haberler:[...all.values()].filter(h=>(!sinirTarih||h.date>=sinirTarih)&&personelBasligi(h.title)),adet:all.size,sayfa:pages,tamamlandi:complete,hata,url:archive};
 }
-export async function personelHaberleriniTara({onceki=[],katalog={kurumlar:[]},sinirTarih,fetcher=fetch,eszamanli=BAGLANTI_SINIRI,log=console.log}={}){
+export async function personelHaberleriniTara({onceki=[],katalog={kurumlar:[]},sinirTarih,fetcher=fetch,eszamanli=BAGLANTI_SINIRI,log=console.log,sureMs=5*60_000}={}){
  const kurumlar=new Map((katalog.kurumlar??[]).map(k=>[k.url,k])),dizinler=[];
  for(const d of PERSONEL_DIZINLERI)try{
   const rows=kurumlariAyristir(await personelGetir(d.url,{},fetcher),d);
@@ -96,9 +96,11 @@ export async function personelHaberleriniTara({onceki=[],katalog={kurumlar:[]},s
  }catch(e){dizinler.push({...d,basarili:false,hata:e.message});}
  if(!kurumlar.size)throw new Error('Personel kaynak listesine ulaşılamadı');
  const rows=[...kurumlar.values()].sort((a,b)=>a.tur.localeCompare(b.tur)||a.ad.localeCompare(b.ad,'tr'));
+ // Yavaş bir günde tarama süre sınırına takılır; başlangıç her turda kayar ki hep aynı kurumlar sona kalmasın.
+ const bitis=Date.now()+sureMs,kay=Math.floor(Date.now()/60_000)%rows.length;rows.push(...rows.splice(0,kay));
  const durumlar=[],haberler=new Map(onceki.filter(h=>h.source==='Personel').map(h=>[h.url,h]));let next=0;
  await Promise.all(Array.from({length:Math.min(eszamanli,BAGLANTI_SINIRI)},async()=>{for(let k;(k=rows[next++]);){
-  try{const r=await kurumArsiviniTara(k,{sinirTarih,fetcher});for(const h of r.haberler)haberler.set(h.url,h);
+  try{if(Date.now()>bitis)throw new Error('tarama süresi doldu; önceki kayıtlar korundu');const r=await kurumArsiviniTara(k,{sinirTarih,fetcher});for(const h of r.haberler)haberler.set(h.url,h);
    durumlar.push({kaynak:'Personel',kurum:k.ad,tur:k.tur,url:r.url,basarili:r.tamamlandi,adet:r.haberler.length,taranan:r.adet,sayfa:r.sayfa,...(!r.tamamlandi?{hata:r.hata+'; önceki kayıtlar korundu'}:{})});
    log(`Personel ${k.ad}: ${r.haberler.length} haber (${r.sayfa} sayfa)`);
   }catch(e){durumlar.push({kaynak:'Personel',kurum:k.ad,tur:k.tur,url:new URL('/Arsiv/tumu',k.url).href,basarili:false,hata:e.message});log(`Personel ${k.ad}: OKUNAMADI ${e.message}`);}

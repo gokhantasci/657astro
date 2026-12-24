@@ -327,15 +327,19 @@ async function main() {
       const { personel, tags } = personelEtiketle(h.title, h.source);
       return { ...h, ...(personel ? { personel: true } : {}), ...(tags.length ? { tags } : {}) };
     });
-  await akisiKaydet({ durumlar, onceki:sonAkis.kaynaklar, liste, xHaberleri, yeniKatalog });
+  await akisiKaydet({ durumlar, onceki:sonAkis.kaynaklar, oncekiAdet:onceki.filter(h => h.date >= sinirTarih).length, liste, xHaberleri, yeniKatalog });
 }
 
-export async function akisiKaydet({ durumlar, onceki, liste, xHaberleri, yeniKatalog }, yaz=writeFile) {
+const EN_AZ_BASARI = 70;
+export async function akisiKaydet({ durumlar, onceki, oncekiAdet = 0, liste, xHaberleri, yeniKatalog }, yaz=writeFile) {
   const kontrol = kaynakKontrol(durumlar, onceki);
   console.log(`Hatasız kaynak: ${kontrol.adet}/${kontrol.toplam}`);
-  if (!kontrol.uygun || liste.length < 5) {
-    throw new Error('Kaynak başarısı %95 altında veya akış eksik. Son sağlıklı duyurular ve kurum listesi korundu.');
+  // Okunamayan kaynağın önceki haberleri listede kaldığından birkaç kesinti, öbür kaynaklarda
+  // bulunan yeni duyuruyu bekletmez. Yaygın kesinti veya küçülen liste ise yazılmaz.
+  if (kontrol.adet * 100 < kontrol.toplam * EN_AZ_BASARI || liste.length < Math.max(5, oncekiAdet * 0.9)) {
+    throw new Error(`Kaynak başarısı %${EN_AZ_BASARI} altında veya akış eksik. Son sağlıklı duyurular ve kurum listesi korundu.`);
   }
+  if (!kontrol.uygun) console.warn(`Kısmi tarama yazıldı: ${kontrol.toplam - kontrol.adet} kaynak okunamadı, önceki kayıtları korundu.`);
   const kontrolTarihi = new Date().toISOString();
   if (yeniKatalog) await yaz(PERSONEL_KAYNAKLARI, JSON.stringify(yeniKatalog,null,1)+'\n');
   await yaz(HEDEF, JSON.stringify(liste, null, 1) + '\n');
