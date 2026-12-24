@@ -32,3 +32,27 @@ test('kendi metnini yazarken atlanan harf sonrasını yanlış saydırmaz', asyn
   await expect(page.locator('[data-ht-res-acc]')).toHaveText('%100');
   await expect(page.locator('[data-ht-res-yanlis]')).toHaveText('1');
 });
+
+test('hız testi tek dokunuşla başlar', async ({ page }) => {
+  await page.route('**/_657-servis/api/**', (r) => r.fulfill({ json: {} }));
+  await page.goto('/on-parmak-app/hiz-testi/');
+  await page.locator('[data-ht-hizli="60"]').click();
+  await expect(page.locator('#htClock')).toHaveText('01:00');
+  await expect(page.locator('#htInput, #htCapture')).toBeFocused();
+});
+
+test('kriterler sayfası hatayı ve barajı resmî kurala göre hesaplar', async ({ page }) => {
+  await page.goto('/on-parmak-app/kriterler/');
+  const sonuc = page.locator('[data-kr-dene-sonuc]');
+  await expect(sonuc).toHaveText('3 hata: Kelime bölme');
+  await page.getByRole('button', { name: /ada2let/ }).click();
+  await expect(sonuc).toHaveText('1 hata: Karışık');
+  await page.getByLabel('Sizin yazdığınız').fill('adalet');
+  await expect(sonuc).toHaveText('Doğru yazılmış, hata yok.');
+  const gecer = page.locator('[data-kr-gecer-sonuc]');
+  await expect(gecer).toContainText('Baraj geçildi');
+  await page.getByLabel('Atlanan kelime').fill('22');
+  await expect(gecer).toContainText('22 kelime atlanmış');
+  await page.getByLabel('Doğru kelime').fill('80');
+  await expect(gecer).toContainText('10 doğru kelime daha gerekir');
+});

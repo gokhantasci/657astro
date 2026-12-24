@@ -126,7 +126,8 @@ function isHarfYerDegistirme(hedef: string, yazilan: string): boolean {
 
 function hasKarakterHatasi(hedef: string, yazilan: string): boolean {
   const noktalama = /[.,;:!?0-9@#$%^&*()_+=[\]{}<>/\\|~`"'–—-]/;
-  return !noktalama.test(hedef) && noktalama.test(yazilan);
+  // Resmî kriter: harfin YERİNE yazılırsa karakter hatası, kelimeye EKLENİRSE karışık hata (adalet. / ada2let).
+  return hedef.length === yazilan.length && !noktalama.test(hedef) && noktalama.test(yazilan);
 }
 
 export function hataTuruBelirle(hedef: string, yazilan: string): HataTuru {

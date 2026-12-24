@@ -38,15 +38,24 @@ def takma_ad(ozet):
     return f'{SIFATLAR[b[0] % len(SIFATLAR)]} {ADLAR[b[1] % len(ADLAR)]} {(b[2] * 256 + b[3]) % 90 + 10}'
 
 
+BANT = 60
+
+
 def tekrarli_puanla(hedef, kelimeler):
     """Süre bitmeden metin bitince metin baştan yazılır. Aynı bölümler tekrarlandığından en uzun
     ortak parça aranamaz; en çok doğru kelimeyi veren sıralı eşleşme hesaplanır."""
     hedef = (hedef * (len(kelimeler) // len(hedef) + 2))[:len(kelimeler) + 60]
     onceki = [0] * (len(kelimeler) + 1)
-    for h in hedef:
-        satir = [0]
-        for j, k in enumerate(kelimeler):
-            satir.append(onceki[j] + 1 if h == k else max(onceki[j + 1], satir[j]))
+    for i, h in enumerate(hedef):
+        # Yazı hedefin en çok BANT kelime önünde ya da gerisinde aranır; süre uzunlukla doğru orantılı kalır.
+        bas, son = max(0, i - BANT), min(len(kelimeler), i + BANT + 1)
+        satir = onceki[:]
+        for j in range(bas, son):
+            satir[j + 1] = onceki[j] + 1 if h == kelimeler[j] else max(onceki[j + 1], satir[j])
+        for j in range(son, len(kelimeler)):
+            if satir[j + 1] >= satir[son]:
+                break
+            satir[j + 1] = satir[son]
         onceki = satir
     return onceki[-1], len(kelimeler) - onceki[-1]
 

@@ -1,4 +1,243 @@
 ---
-import OnParmakSayfa from '../../../components/OnParmakSayfa.astro';
+import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
+import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
+
+const title = 'Kâtiplik Klavye Sınavı Kriterleri: Hangi Hata Kaç Sayılır? | onparmak.657.com.tr';
+const description =
+  'Zabıt kâtibi, icra kâtibi ve ceza infaz kurumu kâtibi klavye sınavının resmî değerlendirme kriterleri: 3 dakika, 90 kelime, %25 yanlış, 22 atlama sınırı, hata örnekleri ve hazırlık planı.';
+const canonical = 'https://onparmak.657.com.tr/kriterler/';
+
+const belgeler = [
+  { ad: 'Zabıt kâtibi (PGM)', url: 'https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/5092025151355De%C4%9Ferlendirme%20Kriterleri.pdf' },
+  { ad: 'İcra kâtibi (2026)', url: 'https://iidb.adalet.gov.tr/Resimler/SayfaDokuman/20260714115700787%C4%B0cra%20K%C3%A2tipli%C4%9Fi%20Uygulama%20S%C4%B1nav%C4%B1%20De%C4%9Ferlendirme%20Kriterleri.pdf' },
+  { ad: 'Ceza infaz kurumu kâtibi (CTE, 2026)', url: 'https://cte.adalet.gov.tr/Resimler/SayfaDokuman/20260710102034958Ek%20-%201%20B%C3%BCro%20Personeli%20(Ceza%20%C4%B0nfaz%20Kurumu%20K%C3%A2tibi)%20Uygulamal%C4%B1%20S%C4%B1nav%20De%C4%9Ferlendirme%20Kriterleri.pdf' },
+];
+
+// Resmî belgelerdeki örnekler; sayılar tests/onparmak-resmi-kriter.node.mjs içinde puanlamamızla karşılaştırılır.
+const ornekler: { tur: string; aciklama: string; satirlar: [string, string, number][] }[] = [
+  { tur: 'Fazla vuruş', aciklama: 'Kelimedeki bir harf birden fazla yazılır.', satirlar: [['adalet', 'adalett', 1], ['adalet', 'aadalett', 1]] },
+  { tur: 'Eksik vuruş', aciklama: 'Kelimedeki bir harf yazılmaz.', satirlar: [['adalet', 'adale', 1], ['adalet', 'adaet', 1]] },
+  { tur: 'Harf yer değiştirme', aciklama: 'İki harfin yeri değişir.', satirlar: [['adalet', 'adalte', 1]] },
+  { tur: 'Karakter', aciklama: 'Harfin yerine işaret ya da rakam yazılır.', satirlar: [['adalet', '.dalet', 1]] },
+  { tur: 'Kelime bölme', aciklama: 'Harfler doğruysa bölünen kelime 1 hatadır. Harfler de yanlışsa her parça ayrı hata sayılır.', satirlar: [['adalet', 'ad al et', 1], ['adalet', 'ada al et', 3], ['birleştirme', 'bir leşş tir me', 4]] },
+  { tur: 'Kelime birleştirme', aciklama: 'İki kelime arasında boşluk bırakılmaz. İçinde harf hatası da olsa 1 hatadır.', satirlar: [['adalet bakanlığı', 'adaletbakanlığı', 1], ['adalet bakanlığı', 'adaltebaknlığı', 1]] },
+  { tur: 'Fazla boşluk', aciklama: 'Art arda iki ya da daha çok boşluk tek hata sayılır ve net kelimeden düşülür.', satirlar: [['adalet bakanlığı', 'adalet   bakanlığı', 1]] },
+  { tur: 'Karışık', aciklama: 'Diğer bütün hatalar. Kelimeye eklenen nokta, virgül ya da rakam da buraya girer.', satirlar: [['adalet', 'adlemt', 1], ['adalet', 'adalet.', 1], ['adalet', 'ada2let', 1]] },
+];
+
+const plan = [
+  { bas: '1. ve 2. hafta', ic: 'Parmak yerleşimini öğrenin, tuşlara bakmadan yazmayı alışkanlık yapın. Hızı değil doğruluğu izleyin.', yol: '/dersler/', ad: 'Klavye dersleri' },
+  { bas: '3. ve 4. hafta', ic: 'Her gün 1 dakikalık kısa ölçümler yapın, en çok yanlış yazdığınız kelimeleri ayrıca çalışın.', yol: '/hiz-testi/', ad: 'Klavye hız testi' },
+  { bas: '5. ve 6. hafta', ic: 'Resmî metinlerle 3 dakikalık denemelere geçin. Hedef 90 değil 110 net olsun; sınav heyecanına pay kalsın.', yol: '/sinav/', ad: 'Sınav denemesi' },
+  { bas: 'Son hafta', ic: 'Sınav modunda, salon sesi açıkken ve her seferinde farklı metinle çalışın. Metinler sınav anında sistem tarafından seçilir.', yol: '/arsiv/', ad: 'Resmî metin arşivi' },
+];
+
+const sss = [
+  { soru: 'Zabıt kâtipliği klavye sınavında kaç kelime yazmak gerekir?', cevap: 'Süre 3 dakikadır. Yanlışsız en az 90 kelime yazılmalıdır. Yanlış yazılan kelimeler 90’a sayılmaz.' },
+  { soru: 'Yanlış yazılan kelime doğrulardan düşülür mü?', cevap: 'Hayır. Yanlış yazılan kelime yalnızca doğru sayılmaz. Tek istisna fazla boşluktur; o, net kelime sayısından düşülür. Yanlışların toplam yazılan kelimeye oranı da %25’i geçmemelidir.' },
+  { soru: 'Kelime ya da satır atlarsam ne olur?', cevap: 'Atlanan kelime hata sayılmaz. Ancak toplamda 22 ve daha fazla kelime atlanırsa, kaç kelime yazıldığına bakılmadan sınav başarısız sayılır.' },
+  { soru: 'Süre bitince yarım kalan kelime hata sayılır mı?', cevap: 'Hayır. Tutanakta “eksik son kelime” olarak gösterilir, hata sayılmaz.' },
+  { soru: 'Sınav sırasında elektrik ya da internet kesilirse ne olur?', cevap: 'Sonuç kaydedilemediği için aday sonraki bir grupta yeniden sınava alınabilir. Programı aday kendisi kapatırsa sınavı geçersiz sayılır ve yeniden alınmaz.' },
+  { soru: 'Sınav metni önceden verilir mi?', cevap: 'Metin, daha önce programa kaydedilmiş metinler arasından sınav anında otomatik seçilir. Metnin çıktısı da adaya verilmez.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((s) => ({ '@type': 'Question', name: s.soru, acceptedAnswer: { '@type': 'Answer', text: s.cevap } })) },
+];
 ---
-<OnParmakSayfa standalone={true} odak="kriterler" activeHref="/kriterler/"/>
+<SubdomainLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+  keywords={hizmetAnahtarKelimeleri('onparmak')}
+  jsonLd={jsonLd}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="op-crumb"><a href="/">657 / On Parmak</a> / Kriterler</div>
+      <div class="dir__head">
+        <h1>Kâtiplik klavye sınavı kriterleri</h1>
+        <p>Zabıt kâtibi, icra kâtibi ve ceza infaz kurumu kâtibi sınavlarında aynı kurallar uygulanır.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page kr">
+    <section class="panel kr-sinir" data-solid aria-label="Sınavın dört sınırı">
+      <dl>
+        <div><dt>Süre</dt><dd>3 dakika</dd></div>
+        <div><dt>Doğru kelime</dt><dd>en az 90</dd></div>
+        <div><dt>Yanlış oranı</dt><dd>en çok %25</dd></div>
+        <div><dt>Atlanan kelime</dt><dd>en çok 21</dd></div>
+      </dl>
+      <p>Metinler küçük harflidir; noktalama ve paragraf yoktur. Puanlamada kelime sayısına bakılır, vuruş sayısı yalnız bilgi içindir.</p>
+      <p><a class="btn" href="/sinav/?sure=180">Bu kurallarla deneme sınavı yap</a></p>
+    </section>
+
+    <div class="kr-iki">
+      <section class="panel kr-kutu" data-solid aria-labelledby="kr-dene">
+        <h2 id="kr-dene">Bu hata kaç sayılır?</h2>
+        <form data-kr-dene>
+          <label>Metindeki hâli<input name="hedef" value="adalet" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <label>Sizin yazdığınız<input name="yazilan" value="ada al et" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        </form>
+        <p class="kr-sonuc" data-kr-dene-sonuc role="status">3 hata: Kelime bölme</p>
+      </section>
+      <section class="panel kr-kutu" data-solid aria-labelledby="kr-gecer">
+        <h2 id="kr-gecer">Bu sonuçla geçer miyim?</h2>
+        <form data-kr-gecer class="kr-uc">
+          <label>Doğru kelime<input name="dogru" type="number" inputmode="numeric" min="0" max="999" value="96"></label>
+          <label>Yanlış kelime<input name="yanlis" type="number" inputmode="numeric" min="0" max="999" value="8"></label>
+          <label>Atlanan kelime<input name="atlanan" type="number" inputmode="numeric" min="0" max="999" value="2"></label>
+        </form>
+        <p class="kr-sonuc" data-kr-gecer-sonuc role="status">Baraj geçildi. Yanlış oranı %7,7.</p>
+      </section>
+    </div>
+
+    <section class="panel kr-kutu" data-solid aria-labelledby="kr-turler">
+      <h2 id="kr-turler">Resmî belgelerdeki hata türleri</h2>
+      <p>Bir örneğe dokununca yukarıdaki kutuda denenir.</p>
+      <div class="kr-turler">
+        {ornekler.map((o) => (
+          <div class="kr-tur">
+            <h3>{o.tur}</h3>
+            <p>{o.aciklama}</p>
+            <ul>
+              {o.satirlar.map(([h, y, n]) => (
+                <li><button type="button" data-kr-ornek={h} data-kr-yazilan={y}><span class="kr-yaz">{y}</span><span>{n} hata</span></button></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel kr-kutu" data-solid aria-labelledby="kr-plan">
+      <h2 id="kr-plan">Sınava hazırlık planı</h2>
+      <p>Günde 20–30 dakika için hazırlanmış önerimizdir; resmî bir program değildir. Klavye türünü (F ya da Q) başvuruda bildirirsiniz ve sonra değiştiremezsiniz, bu yüzden baştan birini seçip onunla çalışın.</p>
+      <ol class="kr-plan">
+        {plan.map((p) => <li><strong>{p.bas}</strong><span>{p.ic}</span><a href={p.yol}>{p.ad}</a></li>)}
+      </ol>
+    </section>
+
+    <section class="panel kr-kutu" data-solid aria-labelledby="kr-imlali">
+      <h2 id="kr-imlali">Yargıtay, Danıştay ve HSK sınavları farklıdır</h2>
+      <p>Bu kurumların uygulama sınavlarında metin büyük harf ve noktalama işaretleriyle yazılır. Çalışırken yazım biçimini “İmlalı” seçin.</p>
+      <p class="kr-bag"><a href="/sinav/?mod=imlali&sure=180&grup=danistay-idari">Danıştay metinleriyle çalış</a><a href="/sinav/?mod=imlali&sure=180&grup=hsk-2022">HSK metinleriyle çalış</a></p>
+    </section>
+
+    <section class="panel" data-solid aria-labelledby="kr-sss">
+      <div class="panel__head"><h2 id="kr-sss">Sık sorulan sorular</h2></div>
+      <div class="sss__liste">
+        {sss.map((x) => <details class="sss__madde"><summary>{x.soru}</summary><p>{x.cevap}</p></details>)}
+      </div>
+    </section>
+
+    <section class="panel kr-kutu" data-solid aria-labelledby="kr-kaynak">
+      <h2 id="kr-kaynak">Kaynak</h2>
+      <p>Kurallar ve örnekler Adalet Bakanlığının yayımladığı değerlendirme kriterlerinden alınmıştır. Sınava girmeden önce kendi ilanınızı da okuyun.</p>
+      <p class="kr-bag">{belgeler.map((b) => <a href={b.url} rel="noopener" target="_blank">{b.ad}</a>)}</p>
+    </section>
+  </div>
+
+  <script>
+    import { sinavDegerlendir } from '../../../lib/klavye-degerlendirme';
+
+    const ADLAR: Record<string, string> = {
+      fazlaVurus: 'Fazla vuruş', eksikVurus: 'Eksik vuruş', harfYerDegistirme: 'Harf yer değiştirme', karakter: 'Karakter',
+      kelimeBolme: 'Kelime bölme', kelimeBirlestirme: 'Kelime birleştirme', fazlaBosluk: 'Fazla boşluk', karisik: 'Karışık',
+    };
+    const dene = document.querySelector<HTMLFormElement>('[data-kr-dene]')!;
+    const gecer = document.querySelector<HTMLFormElement>('[data-kr-gecer]')!;
+    const deger = (form: HTMLFormElement, ad: string) => (form.elements.namedItem(ad) as HTMLInputElement).value;
+
+    function deneGuncelle() {
+      const alan = document.querySelector<HTMLElement>('[data-kr-dene-sonuc]')!;
+      const hedef = deger(dene, 'hedef').trim();
+      const yazilan = deger(dene, 'yazilan');
+      if (!hedef || !yazilan.trim()) {
+        alan.textContent = 'İki kutuyu da doldurun.';
+        alan.dataset.durum = '';
+        return;
+      }
+      // Çevresine doğru kelimeler konur; sınavda olduğu gibi metnin içinde değerlendirilir.
+      const s = sinavDegerlendir(`sınava giren aday ${hedef} metne sadık kalır`, `sınava giren aday ${yazilan.trim()} metne sadık kalır`, 180, 180, false);
+      const turler = Object.entries(s.hataDagilimi).filter(([, n]) => n > 0).map(([t]) => ADLAR[t]);
+      const parca = [];
+      if (s.hataliKelime) parca.push(`${s.hataliKelime} hata: ${turler.join(', ')}`);
+      if (s.atlananKelime) parca.push(`${s.atlananKelime} atlanan kelime (hata sayılmaz)`);
+      alan.textContent = parca.join('. ') || 'Doğru yazılmış, hata yok.';
+      alan.dataset.durum = s.hataliKelime ? 'hata' : 'tamam';
+    }
+
+    function gecerGuncelle() {
+      const alan = document.querySelector<HTMLElement>('[data-kr-gecer-sonuc]')!;
+      const [dogru, yanlis, atlanan] = ['dogru', 'yanlis', 'atlanan'].map((a) => Math.max(0, Math.floor(Number(deger(gecer, a)) || 0)));
+      const toplam = dogru + yanlis;
+      const oran = (toplam ? (yanlis / toplam) * 100 : 0).toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+      const neden = [];
+      if (dogru < 90) neden.push(`${90 - dogru} doğru kelime daha gerekir`);
+      if (yanlis * 4 > toplam) neden.push(`yanlış oranı %${oran}, sınır %25`);
+      if (atlanan >= 22) neden.push(`${atlanan} kelime atlanmış, sınır 21`);
+      alan.textContent = neden.length ? `Baraj geçilemedi: ${neden.join('; ')}.` : `Baraj geçildi. Yanlış oranı %${oran}.`;
+      alan.dataset.durum = neden.length ? 'hata' : 'tamam';
+    }
+
+    dene.addEventListener('input', deneGuncelle);
+    gecer.addEventListener('input', gecerGuncelle);
+    for (const f of [dene, gecer]) f.addEventListener('submit', (e) => e.preventDefault());
+    document.querySelectorAll<HTMLButtonElement>('[data-kr-ornek]').forEach((b) => b.addEventListener('click', () => {
+      (dene.elements.namedItem('hedef') as HTMLInputElement).value = b.dataset.krOrnek!;
+      (dene.elements.namedItem('yazilan') as HTMLInputElement).value = b.dataset.krYazilan!;
+      deneGuncelle();
+      dene.closest('section')!.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+    deneGuncelle();
+    gecerGuncelle();
+  </script>
+</SubdomainLayout>
+
+<style>
+  .kr { display: grid; gap: var(--space-lg); }
+  .kr-kutu, .kr-sinir { padding: 20px 24px; display: grid; gap: 14px; align-content: start; }
+  .kr h2 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+  .kr p { margin: 0; max-width: 72ch; }
+  .kr-sinir dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kr-sinir dl > div { padding: 4px 20px; border-inline-start: 1px solid var(--color-rule); }
+  .kr-sinir dl > div:first-child { padding-inline-start: 0; border: 0; }
+  .kr-sinir dt { color: var(--color-muted); font-size: .9rem; }
+  .kr-sinir dd { margin: 2px 0 0; font-size: 1.5rem; font-weight: 650; line-height: 1.25; }
+  .kr-iki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+  .kr-kutu form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .kr-kutu form.kr-uc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kr-kutu label { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; align-content: end; }
+  .kr-kutu input { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 1rem; font-weight: 400; color: var(--color-ink); background: var(--color-paper, transparent); border: 1px solid var(--color-rule); border-radius: 6px; }
+  .kr-sonuc { padding: 10px 14px; border-inline-start: 4px solid var(--color-rule); font-weight: 600; }
+  .kr-sonuc[data-durum='hata'] { border-color: #b4232f; }
+  .kr-sonuc[data-durum='tamam'] { border-color: #1f7a45; }
+  .kr-turler { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px 28px; }
+  .kr-tur { border-block-start: 1px solid var(--color-rule); padding-block-start: 12px; }
+  .kr-tur h3 { margin: 0 0 4px; font-size: 1rem; }
+  .kr-tur p { font-size: .93rem; color: var(--color-muted); }
+  .kr-tur ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  .kr-tur button { width: 100%; min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 8px; margin-inline: -8px; font: inherit; color: inherit; text-align: start; background: none; border: 0; border-radius: 6px; cursor: pointer; }
+  .kr-tur button:hover { background: var(--color-accent-soft); }
+  .kr-yaz { font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .kr-plan { list-style: none; margin: 0; padding: 0; }
+  .kr-plan li { display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; gap: 6px 20px; padding: 12px 0; border-block-start: 1px solid var(--color-rule); align-items: baseline; }
+  .kr-bag { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  @media (max-width: 760px) {
+    .kr-iki { grid-template-columns: minmax(0, 1fr); }
+    .kr-sinir dl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
+    .kr-sinir dl > div:nth-child(odd) { padding-inline-start: 0; border: 0; }
+    .kr-plan li { grid-template-columns: minmax(0, 1fr); }
+    .kr-kutu, .kr-sinir { padding: 16px; }
+    .kr-plan a, .kr-bag a { padding-block: 10px; }
+  }
+</style>

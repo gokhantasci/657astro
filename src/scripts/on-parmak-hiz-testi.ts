@@ -56,11 +56,11 @@ type WritingStyle =
 
 const STIL_LISTESI: [WritingStyle, string][] = [
   ['klasik', '657 Klasik'],
-  ['satirici', 'Satır Üzerinde (Monkeytype)'],
+  ['satirici', 'Satır Üzerinde'],
   ['akis', 'Kelime Akışı'],
-  ['kayan-satir', 'Kayan Satır (CheetahType)'],
+  ['kayan-satir', 'Kayan Satır'],
   ['tek-kelime', 'Tek Kelime (Odak)'],
-  ['rehberli', 'Rehberli (Keybr)'],
+  ['rehberli', 'Rehberli'],
   ['kor', 'Kör Yazma'],
   ['zen', 'Zen (Serbest)'],
 ];
@@ -261,6 +261,10 @@ if (root) {
           <small>WPM &amp; doğruluk</small>
         </div>
         <div class="op-card-body">
+          <div class="ht-hizli" role="group" aria-label="Hemen başla">
+            <span>Karışık kelimelerle hemen başlayın:</span>
+            ${[['15', '15 sn'], ['30', '30 sn'], ['60', '1 dakika'], ['180', '3 dakika']].map(([v, l]) => `<button type="button" class="btn" data-ht-hizli="${v}">${l}</button>`).join('')}
+          </div>
           <div class="op-alan">
             <label id="htModeBaslik">Ne yazacaksınız?</label>
             <div class="op-kb-row" role="group" aria-labelledby="htModeBaslik">
@@ -400,7 +404,7 @@ if (root) {
               </div>
               <div class="op-two">
                 <div class="op-alan">
-                  <label for="htFailMode">Hata kuralı (Monkeytype tarzı)</label>
+                  <label for="htFailMode">Hata kuralı</label>
                   <select id="htFailMode" data-ht-set="failMode">
                     <option value="normal" ${state.failMode==='normal'?'selected':''}>Normal (serbest devam)</option>
                     <option value="sudden" ${state.failMode==='sudden'?'selected':''}>İlk hatada bitir (Sudden Death)</option>
@@ -1032,6 +1036,11 @@ if (root) {
       state.vk = suAnAcik ? 'off' : 'always';
       tercihKaydet({ sanalKlavye: !suAnAcik, hizVk: state.vk });
       renderStage();
+    } else if (btn.dataset.htHizli) {
+      state.mode = 'time';
+      state.durSelect = btn.dataset.htHizli;
+      tercihSenkronla();
+      startRun(false);
     } else if (btn.dataset.htMode) {
       state.mode = btn.dataset.htMode as SpeedMode;
       if (state.mode === 'time' && state.durSelect === '0') state.durSelect = '60';
