@@ -152,3 +152,43 @@ test.describe('Türkiye Kamu Misafirhaneleri Haritası, İl Sayfaları ve Veri D
     expect(schemas.join('')).toContain('BreadcrumbList');
   });
 });
+
+test('Rehberde tesis ayrıntıları, telefonlar ve ilk 30 sonrasındaki eşleşmeler erişilebilir', async ({ page }) => {
+  await page.goto('/kamu-misafirhaneleri/?il=sakarya');
+  const ilk = page.locator('.km-kart').first();
+  await expect(ilk.locator('a[href^="tel:"]')).toHaveCount(2);
+  await expect(ilk.locator('.km-aciklama')).toBeHidden();
+  await ilk.locator('summary').press('Enter');
+  await expect(ilk.locator('.km-aciklama')).toBeVisible();
+  await expect(ilk.locator('.km-aciklama')).toContainText('Örnek ücret');
+  const ara = page.locator('[data-km-ara]');
+  await ara.fill('Öğretmenevi');
+  await expect(page.locator('.km-harita-panel')).toBeHidden();
+  await expect(page.locator('.km-kart')).toHaveCount(30);
+  await page.locator('[data-km-devam]').click();
+  await expect(page.locator('.km-kart')).toHaveCount(60);
+  await expect(page.locator('.km-kart').nth(30)).toBeFocused();
+  await ara.fill('eşleşmeyentesis123');
+  await expect(page.locator('.km-sutunlar')).toBeHidden();
+  await expect(page.locator('[data-km-devam]')).toBeHidden();
+  await ara.clear();
+  await expect(page.locator('.km-harita-panel')).toBeVisible();
+  await expect(page.locator('.km-sutunlar')).not.toHaveAttribute('hidden');
+});
+
+test('Tesis satırları farklı genişliklerde sayfa dışına taşmaz', async ({ page }) => {
+  for (const path of ['/kamu-misafirhaneleri/?il=ankara', '/kamu-misafirhaneleri/sakarya/']) {
+    await page.goto(path);
+    await page.locator('.km-kart summary').first().press('Enter');
+    for (const width of [320, 390, 768, 1024, 1100, 1440]) {
+      await page.setViewportSize({ width, height: 880 });
+      const hatalar = await page.locator('.km-kart').evaluateAll((satirlar) =>
+        satirlar.filter((satir) => {
+          const sag = satir.getBoundingClientRect().right;
+          return sag > document.documentElement.clientWidth + 1 ||
+            Array.from(satir.querySelectorAll('summary, a, strong, h2, h3')).some((el) => el.getBoundingClientRect().right > sag + 1);
+        }).length);
+      expect(hatalar, path + ' ' + width).toBe(0);
+    }
+  }
+});
