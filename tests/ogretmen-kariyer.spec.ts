@@ -34,9 +34,20 @@ test('Kademe ilerlemesinin durdurulması cezası her yolu kapatır', () => {
   }
 });
 
-test('2026/3 takvimi: 18.12.2026 itibarıyla açık başvuru yok, eğitim son günü, sertifika süreci sürüyor', () => {
+test('2027 takvimi: süre tarihi 30.04.2027, başvuru 30 Aralık - 8 Ocak, kılavuzun EK-1 ve EK-2 tarihleri', () => {
   const [guncel] = DONEMLER;
-  expect(guncel.id).toBe('2026-3');
+  expect(guncel).toMatchObject({ id: '2027-1', sureTarihi: '2027-04-30', yayim: '2026-12-23' });
+  const adim = (ad: string) => guncel.takvim.find((a) => a.ad === ad)!;
+  expect(adim('Eğitim programına başvuru (MEBBİS)')).toMatchObject({ bas: '2026-12-30', bit: '2027-01-08' });
+  expect(adim('Ek başvuru (MEBBİS)')).toMatchObject({ bas: '2027-02-15', bit: '2027-02-19' });
+  expect(adim('Eğitimler (ÖBA)')).toMatchObject({ bas: '2027-01-04', bit: '2027-04-16' });
+  expect(guncel.bakanlikDisiTakvim!.at(-1)).toMatchObject({ bit: '2027-05-28' });
+  expect(acikBasvuruDonemi('2026-12-24')?.id).toBe('2027-1');
+  expect(acikBasvuruDonemi('2027-02-20')).toBeNull();
+});
+
+test('2026/3 takvimi: eğitim son günü, sertifika süreci', () => {
+  const guncel = DONEMLER.find((d) => d.id === '2026-3')!;
   expect(guncel.sureTarihi).toBe('2026-12-31');
   const adim = (ad: string) => guncel.takvim.find((a) => a.ad === ad)!;
   expect(adim('Eğitim programına başvuru (MEBBİS)')).toMatchObject({ bas: '2026-09-01', bit: '2026-09-09' });
@@ -51,7 +62,6 @@ test('2026/3 takvimi: 18.12.2026 itibarıyla açık başvuru yok, eğitim son g�
   expect(adimDurumu(liste, '2027-01-30')).toBe('bitti');
   expect(adimDurumu(sertifika, '2027-02-12')).toBe('suruyor');
   expect(adimDurumu(sertifika, '2027-02-13')).toBe('bitti');
-  expect(acikBasvuruDonemi('2026-12-18')).toBeNull();
   expect(acikBasvuruDonemi('2026-09-05')?.id).toBe('2026-3');
 });
 
@@ -65,13 +75,15 @@ test('Rehber sayfası: sınav simülasyonu yok, şartlar, takvim, hesap ve arşi
   const ek1 = page.locator('[data-okb-kurum="ek1"]');
   const ek2 = page.locator('[data-okb-kurum="ek2"]');
   await expect(ek1.locator('[data-okb-adim]')).toHaveCount(9);
-  await expect(ek2.locator('[data-okb-adim]')).toHaveCount(6);
-  await expect(ek1.getByRole('listitem').filter({ hasText: 'Sertifikaların düzenlenmesi' })).toHaveAttribute('data-bit', '2027-01-29');
-  await expect(ek2.getByRole('listitem').filter({ hasText: 'Sertifika alacakların listesi' })).toHaveAttribute('data-bit', '2027-01-29');
-  await expect(ek2.getByRole('listitem').filter({ hasText: 'Sertifikaların düzenlenmesi' })).toHaveAttribute('data-bit', '2027-02-12');
+  await expect(ek2.locator('[data-okb-adim]')).toHaveCount(4);
+  await expect(ek1.getByRole('listitem').filter({ hasText: 'Sertifikaların düzenlenmesi' })).toHaveAttribute('data-bit', '2027-05-07');
+  await expect(ek2.getByRole('listitem').filter({ hasText: 'Sertifika alacakların listesi' })).toHaveAttribute('data-bit', '2027-05-14');
+  await expect(ek2.getByRole('listitem').filter({ hasText: 'Sertifikaların düzenlenmesi' })).toHaveAttribute('data-bit', '2027-05-28');
+  if (!acikBasvuruDonemi(bugun)) {
   const ozet = page.getByRole('list', { name: 'Kurum türüne göre sertifika düzenleme son günleri' });
-  await expect(ozet.getByRole('listitem').nth(0)).toContainText(/MEB.*29[. ](?:01|Ocak)[. ]2027/);
-  await expect(ozet.getByRole('listitem').nth(1)).toContainText(/Bakanlık dışı.*12[. ](?:02|Şubat)[. ]2027/);
+  await expect(ozet.getByRole('listitem').nth(0)).toContainText(/MEB.*0?7[. ](?:05|Mayıs)[. ]2027/);
+  await expect(ozet.getByRole('listitem').nth(1)).toContainText(/Bakanlık dışı.*28[. ](?:05|Mayıs)[. ]2027/);
+  }
   await expect(page.locator('[data-okb-sonuc]')).toContainText('Uzman Öğretmenlik Eğitim Programı başvurusuna uygunsunuz');
   await page.locator('input[name="ogretmenlikYili"]').fill('21');
   await expect(page.locator('[data-okb-sonuc]')).toContainText('Başöğretmenlik Eğitim Programı başvurusuna uygunsunuz');

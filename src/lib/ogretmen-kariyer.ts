@@ -121,7 +121,7 @@ export function adimDurumu(adim: TakvimAdimi, bugun: string): AdimDurumu {
 /** Başvurusu açık ya da henüz başlamamış dönem; yoksa null (yeni dönem duyurusu beklenir). */
 export function acikBasvuruDonemi(bugun: string): KariyerDonemi | null {
   return (
-    DONEMLER.find((d) => d.takvim.some((a) => /başvuru \(MEBBİS\)/i.test(a.ad) && adimDurumu(a, bugun) !== 'bitti')) ?? null
+    [...DONEMLER].reverse().find((d) => d.takvim.some((a) => /başvuru \(MEBBİS\)/i.test(a.ad) && adimDurumu(a, bugun) !== 'bitti')) ?? null
   );
 }
 
