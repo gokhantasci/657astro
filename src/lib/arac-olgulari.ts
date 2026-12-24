@@ -22,7 +22,7 @@ export interface AracOlgusu { cumle: string; kaynak?: { ad: string; url: string 
 const son = <T extends { baslangic: string }>(l: T[]) => [...l].sort((a, b) => b.baslangic.localeCompare(a.baslangic))[0];
 // Karar ve ilam harcı, başvurma harcı ya da avukatlık ücreti hesaplayan araçlar.
 const HARC_ARACLARI = new Set(['yargilama-gideri', 'hmk-yargilama', 'gider-paylasim', 'dava-acma', 'nispi-vekalet', 'istinaf-temyiz-harci', 'islah-harci', 'aaut-tarife',
-  'hukuk-tam-kabul', 'hukuk-kismen-kabul', 'hukuk-red', 'hukuk-husumet', 'hukuk-acilmamis', 'hukuk-feragat', 'hukuk-sulh', 'hukuk-davayi-kabul', 'hukuk-nafaka-tam', 'hukuk-nafaka-kismen',
+  'hukuk-tam-kabul', 'hukuk-kismen-kabul', 'hukuk-red', 'hukuk-husumet', 'hukuk-acilmamis', 'hukuk-feragat', 'hukuk-sulh', 'hukuk-davayi-kabul', 'hukuk-nafaka-tam', 'hukuk-nafaka-kismen', 'hukuk-kira-tahliye', 'hukuk-kira-tespit',
   'hukuk-maddi-tazminat', 'hukuk-manevi-tazminat', 'hukuk-paylasim']);
 const CMK = { ad: '5271 sayılı Ceza Muhakemesi Kanunu', url: 'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5271.pdf' };
 

@@ -316,11 +316,36 @@ class OneriTest(unittest.TestCase):
         class FakeResp:
             def __enter__(self): return self
             def __exit__(self, *a): return False
-            def read(self): return json.dumps({'model': 'auto/chat:free', 'choices': [{'message': {'content': 'Kısa net yanıt.'}}]}).encode('utf-8')
+            def read(self, *_): return json.dumps({'model': 'auto/chat:free', 'choices': [{'message': {'content': 'Kısa net yanıt.'}}]}).encode('utf-8')
         with patch('urllib.request.urlopen', return_value=FakeResp()):
             r = app_with_key.post('/api/asistan/yanit', json={'query': 'Memur izin süresi nedir?', 'context': '657 DMK m.102'}, headers=headers)
             self.assertEqual(r.status_code, 200)
             self.assertEqual(r.json['answer'], 'Kısa net yanıt.')
+
+    def test_asistan_gemini_once_sonra_yedek(self):
+        import urllib.error
+        headers = {'Origin': 'http://127.0.0.1:4322'}
+        istekler = []
+        class Yanit:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self, *_): return json.dumps({'choices': [{'message': {'content': 'Yanıt.'}}]}).encode('utf-8')
+        def ac(req, timeout):
+            istekler.append((req.full_url, json.loads(req.data)))
+            if len(istekler) < 3:
+                raise urllib.error.HTTPError(req.full_url, 429, 'kota', {}, None)
+            return Yanit()
+        app = create_app({**self.config, 'GEMINI_API_KEY': 'g-test', 'FREEAI_API_KEY': 'f-test'}).test_client()
+        soru = 'Ali 10000000146, 0532 111 22 33, a@b.com, 2026/123 E. dosyası için 2026/2 dönem maaş 45.000,50 TL mi?'
+        with patch('urllib.request.urlopen', side_effect=ac):
+            r = app.post('/api/asistan/yanit', json={'query': soru}, headers=headers)
+        self.assertEqual((r.status_code, r.json['answer']), (200, 'Yanıt.'))
+        self.assertEqual([u.split('/')[2] for u, _ in istekler], ['generativelanguage.googleapis.com'] * 2 + ['www.freeai.com'])
+        giden = istekler[0][1]['messages'][1]['content']
+        for gizli in ('10000000146', '0532', 'a@b.com', '2026/123'):
+            self.assertNotIn(gizli, giden)
+        for kalan in ('2026/2 dönem', '45.000,50'):
+            self.assertIn(kalan, giden)
 
     def test_platform_sayac_endpoint(self):
         r = self.client.get('/api/platform-sayac')

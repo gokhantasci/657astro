@@ -60,3 +60,15 @@ test('WebGPU modeli kendi origininden gerçek dosyalarla açılır ve yanıt ür
  expect(modelRequests.length).toBeGreaterThan(1);
  if(process.env.MODEL_SERVER_TEST==='1')expect(modelRequests.every(u=>new URL(u).origin==='https://657.com.tr')).toBe(true);
 });
+
+test('genel soru dış hizmete ancak ziyaretçi açınca gider, tercih hatırlanır', async ({page}) => {
+ let istek=0;
+ await page.route('**/api/asistan/yanit',r=>{istek++;return r.fulfill({json:{answer:'Deneme yanıtı.',model:'m'}});});
+ await page.goto('/asistan/');
+ await page.locator('#as-soru').fill('Tüzük ne demek?');await page.locator('[data-as-gonder]').click();
+ const dugme=page.locator('[data-as-gemini]');
+ await expect(dugme).toBeVisible();expect(istek).toBe(0);
+ await dugme.click();
+ await expect(page.locator('[data-as-yanitlar]')).toContainText('Deneme yanıtı.');expect(istek).toBe(1);
+ await page.reload();await expect(page.locator('[data-as-uzak]')).toBeChecked();
+});

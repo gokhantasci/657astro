@@ -117,6 +117,8 @@ const ARAC_IKON: Record<string, string> = {
   'hukuk-davayi-kabul': 'check',
   'hukuk-nafaka-tam': 'scale',
   'hukuk-nafaka-kismen': 'scale',
+  'hukuk-kira-tahliye': 'scale',
+  'hukuk-kira-tespit': 'scale',
   'hukuk-maddi-tazminat': 'calculator',
   'hukuk-manevi-tazminat': 'scale',
   'hukuki-hesaplamalar': 'calculator',
