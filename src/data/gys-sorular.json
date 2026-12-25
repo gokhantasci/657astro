@@ -567,7 +567,7 @@
       "Tebliğ memurunun evrakı PTT’ye iade ettiği tarih",
       "İhbarnamenin yapıştırılmasından 15 gün sonraki tarih"
     ],
-    "aciklama": "m.21/1: Muhatap adreste bulunmaz veya tebellüğden imtina ederse evrak o yerin muhtar/ihtiyar heyeti azası/zabıta amir ve memurlarına imza mukabilinde teslim edilir, ihbarname kapıya yapıştırılır, bulunmama hâlinde komşu/yönetici/kapıcıya haber verilir. İhbarnamenin kapıya yapıştırıldığı tarih tebliğ tarihi sayılır.",
+    "aciklama": "m.21/1: Muhatap adreste bulunmaz veya tebellüğden imtina ederse evrak o yerin muhtar/ihtiyar heyeti azası/zabıta amir ve memurlarına imza mukabilinde teslim edilir, ihbarname kapıya yapıştırılır, adreste bulunmama hâlinde mümkün oldukça en yakın komşulardan birine, varsa yönetici veya kapıcıya da haber verilir; tebellüğden imtinada bu ek bildirim aranmaz. İhbarnamenin kapıya yapıştırıldığı tarih tebliğ tarihi sayılır.",
     "surum": "2025-08-20",
     "tur": "madde",
     "maddeler": [
@@ -587,18 +587,18 @@
     "seviye": "akademik",
     "madde": "7201 s.K. m.21/2",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "**7201 sayılı Tebligat Kanunu m.21/2’ye göre MERNİS (adres kayıt sistemi) şerhli adrese çıkarılan tebligatta muhatap o adreste hiç oturmamış veya adresten sürekli olarak ayrılmış olsa dahi yapılan tebligatta aşağıdakilerden hangisi m.21/1’den farklı olarak aranmaz?**",
+    "soru": "**7201 sayılı Kanun m.21/1 kapsamında adreste bulunmama hâlinde mümkün oldukça yapılan, ancak m.21/2 kapsamında aranmayan işlem hangisidir?**",
     "dogru": [
-      "En yakın komşulardan birine, varsa yönetici veya kapıcıya haber verilmesi şartı aranmaz"
+      "En yakın komşulardan birine, varsa yönetici veya kapıcıya haber verilmesi"
     ],
     "yanlis": [
-      "Evrakın muhtara veya ihtiyar heyeti azasına teslimi şartı aranmaz",
-      "İhbarnamenin kapıya yapıştırılması şartı aranmaz",
-      "İhbarnamenin yapıştırıldığı tarihin tebliğ tarihi sayılması kuralı uygulanmaz",
-      "Zarfın üzerine MERNİS adresi şerhi konulması aranmaz",
-      "Teslim edilen muhtar veya zabıtanın imzasının mazbataya alınması şartı aranmaz"
+      "Tebliğ evrakının kanunda belirtilen teslim mercilerinden birine imza karşılığında verilmesi",
+      "İhbarnamenin gösterilen adresteki binanın kapısına yapıştırılması",
+      "İhbarnamenin yapıştırıldığı tarihin tebliğ tarihi sayılması",
+      "Tebliğ memurunun yaptığı işlemin mazbataya yazılması",
+      "Evrakı teslim alanın mazbataya imzasının alınması"
     ],
-    "aciklama": "m.21/2’nin en meşhur sınav tuzağı: MERNİS şerhli m.21/2 tebligatında evrak muhtara bırakılır ve ihbarname kapıya yapıştırılır; ancak m.21/1’den farklı olarak en yakın komşu/yönetici/kapıcıya haber verme şartı ARANMAZ. Yine ihbarnamenin kapıya yapıştırıldığı tarih tebliğ tarihidir.",
+    "aciklama": "m.21/1'de adreste bulunmama hâlinde mümkün oldukça en yakın komşulardan birine, varsa yönetici veya kapıcıya da haber verilir. m.21/2'de bu ek bildirim aranmaz; evrakın teslimi, ihbarnamenin kapıya yapıştırılması ve yapıştırma tarihinin tebliğ tarihi sayılması her iki fıkrada ortaktır.",
     "surum": "2025-08-20",
     "tur": "madde",
     "maddeler": [
@@ -717,7 +717,7 @@
     "seviye": "zor",
     "madde": "7201 s.K. m.25/a",
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "**7201 sayılı Tebligat Kanunu m.25/a’ya göre yabancı ülkede bulunan Türk vatandaşına Türkiye Büyükelçiliği veya Konsolosluğu aracılığıyla yapılan bildirimden itibaren kaç gün içinde başvurulmazsa tebligat yapılmış sayılır?**",
+    "soru": "**7201 sayılı Kanun m.25/a uyarınca, bildirimin yabancı ülke mevzuatına göre Türk vatandaşı muhataba tebliğ edildiği belgelendirilmiştir. Muhatap, bildirimin kendisine tebliğ edildiği tarihten itibaren kaç gün içinde büyükelçiliğe veya konsolosluğa başvurmazsa bu sürenin sonunda tebligat yapılmış sayılır?**",
     "dogru": [
       "30 gün"
     ],
