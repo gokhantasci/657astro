@@ -7,11 +7,11 @@ Son üretim: 2026-12-25
 ## Özet
 
 - Toplam kayıt (dosyalar arası kopya dahil): **37361**
-- Benzersiz etkin soru kimliği: **18225**
-- Aktif (`pasif` değil): **18225**
-- Pasif (karantina/bekleyen dâhil): **19136**
+- Benzersiz etkin soru kimliği: **18222**
+- Aktif (`pasif` değil): **18222**
+- Pasif (karantina/bekleyen dâhil): **19139**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18225 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18222 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -56,6 +56,7 @@ Son üretim: 2026-12-25
 | `dot-soru-denetim-karantina-7573` | 5 |
 | `dot-soru-denetim-duzenleme-gerekli-7573` | 4 |
 | `tekrar-eden-kok-k1112` | 4 |
+| `puanlama-bekliyor: PUAN (Claude) 25.12 düzeltmesi, farklı modelle doğrulanacak` | 3 |
 | `aciklama-yer-tutucu-incelemede` | 3 |
 | `denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda` | 3 |
 | `denetim-bulgusu` | 2 |
@@ -127,7 +128,7 @@ Son üretim: 2026-12-25
 | `gys-sorular-cikmis-ortak.json` | 110 | 69 | 41 | 0 |
 | `gys-sorular-cmk-yakalama.json` | 10 | 9 | 1 | 0 |
 | `gys-sorular-dot-uretim.json` | 1 | 1 | 0 | 0 |
-| `gys-sorular-eh-657.json` | 1243 | 1084 | 159 | 0 |
+| `gys-sorular-eh-657.json` | 1243 | 1083 | 160 | 0 |
 | `gys-sorular-eh-adalet-personel.json` | 809 | 725 | 84 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 597 | 10 | 0 |
 | `gys-sorular-eh-eksik-dersler.json` | 756 | 625 | 131 | 0 |
@@ -137,7 +138,7 @@ Son üretim: 2026-12-25
 | `gys-sorular-eh-ortak.json` | 1984 | 1771 | 213 | 0 |
 | `gys-sorular-eh-tebligat.json` | 201 | 93 | 108 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 372 | 71 | 0 |
-| `gys-sorular-eh-yargi.json` | 2531 | 2229 | 302 | 0 |
+| `gys-sorular-eh-yargi.json` | 2531 | 2227 | 304 | 0 |
 | `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |
 | `gys-sorular-eski-havuz-5271_sayili_ceza_muhakemesi_kanunu-01.json` | 37 | 37 | 0 | 0 |
 | `gys-sorular-eski-havuz-denetlenen.json` | 395 | 395 | 0 | 0 |

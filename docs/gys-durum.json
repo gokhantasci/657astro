@@ -3,15 +3,15 @@
   "testNotu": null,
   "toplam": {
     "toplam": 37361,
-    "aktif": 18225,
-    "pasif": 19136,
+    "aktif": 18222,
+    "pasif": 19139,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18225
+    "benzersizAktif": 18222
   },
   "paketDogrulama": {
-    "aktif": 18225,
-    "kaynakSha256": "fc0f5083dcba4bd298e1aefdb18a1fbc7b39132cd423004a73ea670ac753f44a",
-    "paketSha256": "fc0f5083dcba4bd298e1aefdb18a1fbc7b39132cd423004a73ea670ac753f44a"
+    "aktif": 18222,
+    "kaynakSha256": "9ae7851d28108e032a45e5260c77535c7dd5a2d9fff3e32bc862d3ab78b297af",
+    "paketSha256": "9ae7851d28108e032a45e5260c77535c7dd5a2d9fff3e32bc862d3ab78b297af"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1130,
@@ -26,6 +26,7 @@
     "dot-soru-denetim-duzenleme-gerekli-7578": 1,
     "denetim-bulgusu": 2,
     "denetim: mülga madde üzerinden soru (D2)": 7,
+    "puanlama-bekliyor: PUAN (Claude) 25.12 düzeltmesi, farklı modelle doğrulanacak": 3,
     "denetim: uydurma ya da yanlış madde atfı (D1)": 17,
     "Sorulan vekâlet ücreti fıkrası 657 ek maddelerinde yürürlükte değil (25.12.2026)": 1,
     "Ek 24 avans ödemeleriyle ilgili; sorunun dayanağı yanlış (25.12.2026)": 1,
@@ -245,8 +246,8 @@
     {
       "dosya": "gys-sorular-eh-657.json",
       "toplam": 1243,
-      "aktif": 1084,
-      "pasif": 159,
+      "aktif": 1083,
+      "pasif": 160,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 8,
@@ -258,6 +259,7 @@
         "dot-soru-denetim-duzenleme-gerekli-7578": 1,
         "denetim-bulgusu": 1,
         "denetim: mülga madde üzerinden soru (D2)": 2,
+        "puanlama-bekliyor: PUAN (Claude) 25.12 düzeltmesi, farklı modelle doğrulanacak": 1,
         "denetim: uydurma ya da yanlış madde atfı (D1)": 17,
         "Sorulan vekâlet ücreti fıkrası 657 ek maddelerinde yürürlükte değil (25.12.2026)": 1,
         "Ek 24 avans ödemeleriyle ilgili; sorunun dayanağı yanlış (25.12.2026)": 1,
@@ -398,8 +400,8 @@
     {
       "dosya": "gys-sorular-eh-yargi.json",
       "toplam": 2531,
-      "aktif": 2229,
-      "pasif": 302,
+      "aktif": 2227,
+      "pasif": 304,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "kaynak-cevap-anlam-denetimi-bekliyor": 4,
@@ -411,6 +413,7 @@
         "aciklama-yer-tutucu-incelemede": 2,
         "tekrar-eden-soru-k1114": 2,
         "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
+        "puanlama-bekliyor: PUAN (Claude) 25.12 düzeltmesi, farklı modelle doğrulanacak": 2,
         "denetim-bulgusu": 1
       }
     },

@@ -52163,18 +52163,20 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 130 – (1) 129 uncu maddenin birinci fıkrasının (a), (b), (c), (ç) ve (ğ) bentlerinin cevap dilekçesinde eksik olması hâlinde, bunun giderilmesi için hâkim tarafından bir haftalık süre verilir; eksikliğin bu süre zarfında da giderilmemesi hâlinde cevap dilekçesi verilmemiş sayılır.",
-    "soru": "6100 sayılı Hukuk Muhakemeleri Kanunu’na göre, cevap dilekçesinde HMK m.129/1-a, b, c, ç ve ğ bentleri dışında kalan hususların eksik olması hâlinde hâkim ne yapar?",
+    "soru": "6100 sayılı Hukuk Muhakemeleri Kanunu’na göre, cevap dilekçesinde HMK m.129/1’in (a), (b), (c), (ç) ve (ğ) bentlerinde sayılan hususlardan biri eksik ise hâkim ne yapar?",
     "dogru": [
       "Davalıya eksikliği tamamlaması için bir haftalık süre verir."
     ],
     "yanlis": [
       "Davayı derhâl esastan kabul eder.",
-      "Davalıya cevap vermemiş sayılacağına dair ihtar göndermez.",
+      "Eksiklik için süre vermeden cevap dilekçesini verilmemiş sayar.",
       "Dosyayı doğrudan kanun yoluna gönderir.",
       "Davanın açılmamış sayılmasına karar verir."
     ],
-    "aciklama": "İlgili madde: HMK m.130.\nHükmün özü: Cevap dilekçesinde kanunda belirtilen bentler dışında eksiklik bulunursa hâkim eksikliğin giderilmesi için bir haftalık süre verir.\nNeden doğru: B seçeneği cevap dilekçesindeki eksikliklerin giderilmesi için verilecek süreyi doğru göstermektedir.\nNerede karışır: Dava dilekçesi eksikliğinde bazı hâllerde dava açılmamış sayılırken, cevap dilekçesinde eksikliğin giderilmemesi farklı sonuç doğurur.\nAklında kalsın: Cevap dilekçesi eksikliğinde bir haftalık tamamlama süresi verilir.",
-    "guven": 90
+    "aciklama": "İlgili madde: HMK m.130.\nHükmün özü: m.129/1’in (a), (b), (c), (ç) ve (ğ) bentlerindeki hususlar eksikse hâkim giderilmesi için bir haftalık süre verir; eksiklik bu sürede de giderilmezse cevap dilekçesi verilmemiş sayılır.\nNeden doğru: Kanun bu eksikliklerde doğrudan yaptırım uygulamaz, önce bir haftalık tamamlama süresi tanır.\nNerede karışır: Vakıa, delil, hukuki sebep ve talep sonucunu düzenleyen (d)-(g) bentleri bu süre kuralının kapsamında değildir.\nAklında kalsın: Kimlik, adres ve imza gibi sayılan eksikliklerde bir haftalık süre; giderilmezse dilekçe verilmemiş sayılır.",
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor: PUAN (Claude) 25.12 düzeltmesi, farklı modelle doğrulanacak"
   },
   {
     "id": "eh-adl-03635",
@@ -57509,7 +57511,7 @@
       "Dosya işlemden kaldırılır.",
       "Karşı dava açılmış sayılır."
     ],
-    "aciklama": "İlgili madde: 6100 sayılı HMK m.174/1.\nHükmün özü: İsticvap olunan taraf haklı bir gerekçe göstermeksizin tutanağı imzalamaktan kaçınırsa, bu durum hâkim tarafından tutanakla tespit olunur.\nNeden doğru: Kanun imzadan kaçınmaya başka bir usul sonucu bağlamaz; durum tutanağa geçirilir.\nNerede karışır: İmzadan kaçınma isticvabı geçersiz kılmaz, davayı da açılmamış saydırmaz.\nAklında kalsın: İmza yoksa hâkim durumu tutanakla tespit eder.",
+    "aciklama": "İlgili madde: 6100 sayılı HMK m.174/1.\nHükmün özü: İsticvap olunan taraf haklı bir gerekçe göstermeksizin tutanağı imzalamaktan kaçınırsa, bu durum hâkim tarafından tutanakla tespit olunur.\nNeden doğru: Kanun imzadan kaçınmaya başka bir usul sonucu bağlamaz; durum tutanağa geçirilir.\nNerede karışır: İmzadan kaçınma isticvabı geçersiz kılmaz, davayı da açılmamış saydırmaz.\nAklında kalsın: Taraf haklı bir gerekçe göstermeden tutanağı imzalamaktan kaçınırsa hâkim bunu tutanakla tespit eder.",
     "guven": 87,
     "kaynakSorularTxtIds": [
       "77843"
@@ -58540,23 +58542,37 @@
       {
         "kanun": "6100",
         "madde": "176"
+      },
+      {
+        "kanun": "6100",
+        "madde": "177"
+      },
+      {
+        "kanun": "6100",
+        "madde": "183"
+      },
+      {
+        "kanun": "6100",
+        "madde": "186"
       }
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 176 – (1) Taraflardan her biri, yapmış olduğu usul işlemlerini kısmen veya tamamen ıslah edebilir. (2) Aynı davada, taraflar ancak bir kez ıslah yoluna başvurabilir.",
-    "soru": "6100 sayılı Hukuk Muhakemeleri Kanunu’na göre, aşağıdakilerden hangileri doğrudur?\nI. Taraflar tahkikatın sona ermesine kadar bir kez ıslah yoluna başvurabilir.\nII. Açık yazı ve hesap hataları karar verilinceye kadar düzeltilebilir.\n**III. Tahkikatın bitiminden sonra sözlü yargılama ve hüküm için taraflar davet edilir.**?",
+    "mevzuatAlinti": "Madde 176 – Madde 176 – (1) Taraflardan her biri, yapmış olduğu usul işlemlerini kısmen veya tamamen ıslah edebilir. (2) Aynı davada, taraflar ancak bir kez ıslah yoluna başvurabilir.\nMadde 177 – Madde 177 – (1) Islah, tahkikatın sona ermesine kadar yapılabilir. (2) (Ek:22/7/2020-7251/18 md.) Yargıtayın bozma kararından veya bölge adliye mahkemesinin kaldırma kararından sonra dosya ilk derece mahkemesine gönderildiğinde, ilk derece mahkemesinin tahkikata ilişkin bir işlem yapması hâlinde tahkikat sona erinceye kadar da ıslah yapılabilir. Ancak bozma kararına uymakla ortaya çıkan hukuki durum ortadan kaldırılamaz. (3) Islah, sözlü veya yazılı olarak yapılabilir. Karşı taraf duruşmada hazır değilse veya ıslah talebi duruşma dışında yapılıyorsa, bu yazılı talep veya tutanak örneği, haber vermek amacıyla karşı tarafa bildirilir.\nMadde 183 – Madde 183 – (1) Tarafların veya mahkemenin dava dosyasında bulunan belgelerdeki açık yazı ve hesap hataları, karar verilinceye kadar düzeltilebilir. Taraflardan birinin yazı veya hesap hatasını düzeltmesi sonucu yargılama uzamışsa, yargılama giderlerinin belirlenmesinde bu durum da dikkate alınır. YEDİNCİ AYIRIM Toplu Mahkemelerde Tahkikat (Ek:22/7/2020-7251/19 md.)\nMadde 186 – Madde 186 – (1) (Değişik:22/7/2020-7251/20 md.) Mahkeme, tahkikatın bittiğini tefhim ettikten sonra aynı duruşmada sözlü yargılama aşamasına geçer. Bu durumda taraflardan birinin talebi üzerine duruşma iki haftadan az olmamak üzere ertelenir. Hazır bulunsun veya bulunmasın sözlü yargılama için taraflara ayrıca davetiye gönderilmez. (2) Sözlü yargılamada mahkeme, taraflara son sözlerini sorar ve hükmünü verir. (Ek cümle:22/7/2020-7251/20 md.) Şu kadar ki, 150 nci madde hükmü saklıdır.",
+    "soru": "6100 sayılı Hukuk Muhakemeleri Kanunu’na göre, aşağıdakilerden hangileri doğrudur?\nI. Taraflar tahkikatın sona ermesine kadar bir kez ıslah yoluna başvurabilir.\nII. Dava dosyasındaki belgelerde bulunan açık yazı ve hesap hataları karar verilinceye kadar düzeltilebilir.\nIII. Tahkikatın bitiminden sonra sözlü yargılama ve hüküm için taraflara ayrıca davetiye gönderilir.",
     "dogru": [
-      "I, II ve III"
+      "I ve II"
     ],
     "yanlis": [
       "Yalnız I",
       "Yalnız II",
-      "I ve II",
+      "I, II ve III",
       "II ve III"
     ],
-    "aciklama": "İlgili madde: HMK m.176, m.183, m.186.\nHükmün özü: Islah tahkikatın sona ermesine kadar ve bir kez kullanılabilir. Açık yazı ve hesap hataları karar verilinceye kadar düzeltilebilir. Tahkikatın bitiminden sonra taraflar sözlü yargılama ve hüküm için davet edilir.\nNeden doğru: Üç öncül de doğrudur.\nNerede karışır: Islahın son sınırı tahkikatın bitimi; maddi hata düzeltmesinin sınırı karar verilinceye kadardır.\nAklında kalsın: Islah tahkikata kadar; maddi hata karara kadar; sözlü yargılama tahkikattan sonra.",
-    "guven": 94
+    "aciklama": "İlgili madde: HMK m.176, m.177, m.183, m.186.\nHükmün özü: Islah bir kez ve tahkikatın sona ermesine kadar yapılabilir; dosyadaki belgelerde bulunan açık yazı ve hesap hataları karar verilinceye kadar düzeltilebilir.\nNeden doğru: İlk iki öncül kanunla uyumludur. Üçüncüsü yanlıştır: mahkeme tahkikatın bittiğini tefhim ettikten sonra aynı duruşmada sözlü yargılamaya geçer ve ayrıca davetiye gönderilmez.\nNerede karışır: Davetiye gönderilmesi 2020 öncesi kuraldır.\nAklında kalsın: Islah tahkikata kadar, maddi hata karara kadar; sözlü yargılama için ayrı davetiye yok.",
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor: PUAN (Claude) 25.12 düzeltmesi, farklı modelle doğrulanacak"
   },
   {
     "id": "eh-adl-03835",
