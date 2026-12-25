@@ -1048,6 +1048,13 @@
   ],
   "dolap": [
    {
+    "surum": "1.6.6",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "Kişi adı içeren dilekçe satırı başka dosyalarda öneri olarak çıkmaz"
+    ]
+   },
+   {
     "surum": "1.6.5",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1185,14 +1192,6 @@
     "tarih": "2026-12-25",
     "notlar": [
      "Tebliğ bildirimi kişi adı göstermez, liste kendiliğinden yenilenir, düzenlenen dosyaya o sırada yazılmaz"
-    ]
-   },
-   {
-    "surum": "1.4.6",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Tebliğ sonucu kaydında dosya Dolap’ta yoksa açılır",
-     "Tebliğ Edildi satırlarında karar numarası aranmadan kesinleşme kontrolü hatırlatması girilir"
     ]
    }
   ],
