@@ -6,10 +6,10 @@ Son üretim: 2026-12-25
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **37330**
+- Toplam kayıt (dosyalar arası kopya dahil): **37347**
 - Benzersiz etkin soru kimliği: **18147**
 - Aktif (`pasif` değil): **18147**
-- Pasif (karantina/bekleyen dâhil): **19183**
+- Pasif (karantina/bekleyen dâhil): **19200**
 - `durum: ajan_kuyruk` olan: **0**
 - Yerel yayın paketindeki 18147 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
@@ -27,7 +27,7 @@ Son üretim: 2026-12-25
 | `kapsam-disi` | 150 |
 | `sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 149 |
 | `tebligat-yonetmeligi-kaynak-incelemede` | 141 |
-| `puanlama-bekliyor` | 77 |
+| `puanlama-bekliyor` | 94 |
 | `sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut` | 67 |
 | `sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 64 |
 | `tekrar-eden-ayrim-klonu-k1114` | 63 |
@@ -117,7 +117,7 @@ Son üretim: 2026-12-25
 | `gys-sorular-adalet-alan.json` | 38 | 7 | 31 | 0 |
 | `gys-sorular-akdeniz-657-uyarlanmis.json` | 40 | 38 | 2 | 0 |
 | `gys-sorular-aktarim-2577-iyuk.json` | 36 | 31 | 5 | 0 |
-| `gys-sorular-aktarim-4734.json` | 77 | 0 | 77 | 0 |
+| `gys-sorular-aktarim-4734.json` | 94 | 0 | 94 | 0 |
 | `gys-sorular-aktarim-4982-3071.json` | 13 | 8 | 5 | 0 |
 | `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |

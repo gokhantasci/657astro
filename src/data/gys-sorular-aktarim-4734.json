@@ -3178,5 +3178,712 @@
   "uretenModel": "gpt-6.3-astra",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0078",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 53",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "53"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanunu’nda Kamu İhale Kurumunun merkezi olarak belirlenen il aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Ankara"
+  ],
+  "yanlis": [
+   "İzmir",
+   "Konya",
+   "Bursa",
+   "Adana",
+   "Kayseri",
+   "Antalya"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 53 üncü maddesi Kamu İhale Kurumunun merkezini Ankara olarak belirlemiştir. Kurumun merkezinin İzmir veya başka bir il olarak belirlenmesine ilişkin bir hüküm bulunmamaktadır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Kurumun merkezi Ankara’dadır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62451"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0079",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 53",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "53"
+   }
+  ],
+  "soru": "Kamu İhale Kurulunda bir üyeliğin boşalmasının ardından henüz yeni atama yapılmamıştır. 4734 sayılı Kamu İhale Kanunu’na göre bu durumda Kurulun toplantı yapabilmesi için gereken asgari üye sayısı hangisidir?",
+  "dogru": [
+   "6"
+  ],
+  "yanlis": [
+   "3",
+   "4",
+   "5",
+   "7",
+   "8",
+   "9"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 53 üncü maddesine göre boşalan üyeliğe henüz atama yapılmamışsa Kurul en az altı üyeyle toplanabilir. Bu durumda üye tam sayısının salt çoğunluğunu oluşturan beş kişinin katılımı yeterli olmaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İzin, rapor, görevlendirme veya boşalan üyeliğe henüz atama yapılmaması hallerinde en az altı üye ile toplanılabilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62454"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0080",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 53",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "53"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanunu’na göre kamu ihale uzman yardımcılığına atanacaklarda yaş şartının değerlendirilmesinde esas alınan tarih ile bu tarihte doldurulmamış olması gereken yaş hangi seçenekte birlikte doğru verilmiştir?",
+  "dogru": [
+   "Sınav yılının 1 Ocak günü – 35 yaş"
+  ],
+  "yanlis": [
+   "Sınav yılının 1 Şubat günü – 30 yaş",
+   "Sınav yılının 1 Mart günü – 32 yaş",
+   "Sınav yılının 1 Temmuz günü – 36 yaş",
+   "Sınav yılının 1 Eylül günü – 40 yaş",
+   "Sınav yılının 31 Aralık günü – 34 yaş"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 53 üncü maddesine göre adayın sınavın yapıldığı yılın 1 Ocak günü itibarıyla otuz beş yaşını doldurmamış olması gerekir. Yaşın belirlenmesinde sınav yılının son günü esas alınmaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "yönetmelikte belirtilen özel yarışma sınavında başarılı olmaları ve sınavın yapıldığı yılın Ocak ayının birinci günü itibarıyla otuz beş yaşını doldurmamış olmaları gerekir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62456",
+   "KS:62469"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0081",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 53",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "53"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanunu uyarınca Kamu İhale Kurumunun yıllık hesaplarını ve gelirleriyle harcamalarına ilişkin işlemlerini denetlemekle görevli merci hangisidir?",
+  "dogru": [
+   "Sayıştay"
+  ],
+  "yanlis": [
+   "Danıştay",
+   "Yargıtay",
+   "TBMM",
+   "Kamu İhale Kurulu",
+   "Maliye Bakanlığı"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 53 üncü maddesi Kurumun yıllık hesapları ile gelir ve harcamalarına ilişkin işlemlerini Sayıştay denetimine bağlamıştır. Kurumun ilişkili olduğu Maliye Bakanlığına bu hükümle söz konusu denetim yetkisi verilmemiştir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Kurumun yıllık hesapları ile gelir ve harcamalarına ilişkin iş ve işlemleri, Sayıştay denetimine tâbidir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62458"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0082",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 53",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "53"
+   }
+  ],
+  "soru": "Kamu görevlisi iken Kamu İhale Kurulu üyeliğine atanan bir kişinin görev süresi dolmuştur. Memuriyete giriş şartlarını koruyan bu kişinin mükteseplerine uygun bir kadroya atanabilmesi için 4734 sayılı Kamu İhale Kanunu’na göre eski kurumuna başvurabileceği azami süre hangisidir?",
+  "dogru": [
+   "30 gün"
+  ],
+  "yanlis": [
+   "10 gün",
+   "15 gün",
+   "20 gün",
+   "45 gün",
+   "60 gün",
+   "90 gün"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 53 üncü maddesi eski kuruma başvurulması için otuz günlük süre tanımıştır. Kırk beş gün içinde yapılan bir başvuru bu hükümdeki süre şartını karşılamaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Ancak kamu görevlisi iken üyeliğe atananlar, memuriyete giriş şartlarını kaybetme dışındaki herhangi bir nedenle görevlerinin sona ermesi, görevden ayrılma isteğinde bulunması veya görev sürelerinin dolması durumunda otuz gün içinde eski kurumlarına başvurmaları halinde ilgili bakan veya atamaya yetkili diğer makamlar tarafından mükteseplerine uygun bir kadroya atanırlar.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62459"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0083",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "kolay",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 53",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "53"
+   }
+  ],
+  "soru": "Bir Kamu İhale Kurulu üyesi görev süresini tamamlamadan görevden alınmıştır. 4734 sayılı Kamu İhale Kanunu’na göre boşalan üyeliğe yeniden atama yapılması için öngörülen azami süre hangisidir?",
+  "dogru": [
+   "Bir ay"
+  ],
+  "yanlis": [
+   "On gün",
+   "İki ay",
+   "Üç ay",
+   "Altı ay",
+   "Bir yıl"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 53 üncü maddesi süresinden önce boşalan Kurul üyeliklerine bir ay içinde yeniden atama yapılmasını öngörür. Üyeliğin görevden alma nedeniyle boşalması bu süreyi iki aya çıkarmaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Görevden alma nedeniyle veya süresi dolmadan herhangi bir sebeple boşalan Kurul üyeliklerine bir ay içerisinde yukarıda belirtilen esaslara göre yeniden atama yapılır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62467"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0084",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 54",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "54"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanunu’na göre itirazen şikâyette bulunanlardan başvuru teminatı alınmasına karar verebilecek makam ile teminatın başvuru bedeline göre azami tutarı hangi seçenekte doğru eşleştirilmiştir?",
+  "dogru": [
+   "Cumhurbaşkanı – Başvuru bedelinin dört katı"
+  ],
+  "yanlis": [
+   "Kamu İhale Kurulu – Başvuru bedelinin üç katı",
+   "Maliye Bakanlığı – Başvuru bedelinin iki katı",
+   "İhale yetkilisi – Başvuru bedelinin beş katı",
+   "Kamu İhale Kurumu – Başvuru bedelinin altı katı",
+   "İçişleri Bakanlığı – Başvuru bedelinin üç katı"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 54 üncü maddesi başvuru bedelinin dört katına kadar teminat alınmasına karar verme yetkisini Cumhurbaşkanına vermiştir. Teminatların Kamu İhale Kurumu hesaplarına yatırılması, teminat alınmasına karar verme yetkisinin Kuruma ait olduğu anlamına gelmez.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İtirazen şikayette bulunanlardan 53 üncü maddenin (j) bendinin (2) nolu alt bendinde belirtilen bedelin dört katı tutarına kadar başvuru teminatı alınmasına Cumhurbaşkanınca karar verilebilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62471"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0085",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 54",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "54"
+   }
+  ],
+  "soru": "Bir isteklinin ihale sürecindeki hukuka aykırılık iddiasıyla dava açmayı düşündüğü durumda I. Şikâyet, II. İtirazen şikâyet, III. Noter aracılığıyla protesto, IV. İhale komisyonuna itiraz yollarından 4734 sayılı Kamu İhale Kanunu’nda dava öncesinde tüketilmesi zorunlu idari başvuru yolları olarak belirlenenlerin tamamı hangisidir?",
+  "dogru": [
+   "I ve II"
+  ],
+  "yanlis": [
+   "I ve III",
+   "II ve IV",
+   "III ve IV",
+   "I ve IV",
+   "II ve III"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 54 üncü maddesi şikâyet ve itirazen şikâyeti dava açılmadan önce tüketilmesi zorunlu idari başvuru yolları olarak düzenlemiştir. Noter aracılığıyla protesto veya ihale komisyonuna itiraz bu kapsamda sayılmamıştır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Şikayet ve itirazen şikayet başvuruları, dava açılmadan önce tüketilmesi zorunlu idari başvuru yollarıdır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62472"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0086",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 54",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "54"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanunu’na göre dinamik alım sistemi, elektronik eksiltme ve çerçeve anlaşmalar bakımından başvuru usul ve esaslarını belirleyen düzenleyici işlem hangisidir?",
+  "dogru": [
+   "Kamu İhale Kurumunun yürürlüğe koyacağı yönetmelik"
+  ],
+  "yanlis": [
+   "Maliye Bakanlığının yayımlayacağı uygulama tebliği",
+   "İhaleyi yapan idarenin çıkaracağı özel yönerge",
+   "Cumhurbaşkanının yayımlayacağı uygulama genelgesi",
+   "İhale komisyonunun kabul edeceği çalışma yönergesi",
+   "İlgili bakanlığın yürürlüğe koyacağı yönetmelik"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 54 üncü maddesi bu üç yönteme ilişkin başvuru esas ve usullerinin Kamu İhale Kurumunca yürürlüğe konulacak yönetmelikle belirlenmesini öngörür. Düzenleme yetkisi ihaleyi yapan idareye veya ilgili bakanlığa bırakılmamıştır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Dinamik alım sistemi, elektronik eksiltme ve çerçeve anlaşmalara ilişkin başvuru esas ve usulleri Kurum tarafından yürürlüğe konulacak yönetmelikle belirlenir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62473"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0087",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 55",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "55"
+   }
+  ],
+  "soru": "Bir istekli, teklifinin değerlendirme dışı bırakılması üzerine ihaleyi yapan idareye süresinde şikâyet başvurusunda bulunmuştur. 4734 sayılı Kamu İhale Kanunu’na göre idarenin incelemesini tamamlayarak gerekçeli karar alması için öngörülen süre hangisidir?",
+  "dogru": [
+   "10 gün"
+  ],
+  "yanlis": [
+   "3 gün",
+   "5 gün",
+   "7 gün",
+   "15 gün",
+   "20 gün",
+   "30 gün"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 55 inci maddesine göre idare şikâyet başvurusu üzerine on gün içinde gerekçeli karar alır. Üç günlük süre ise alınmış olan kararın ilgililere bildirilmesine ilişkindir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İdare, şikayet başvurusu üzerine gerekli incelemeyi yaparak on gün içinde gerekçeli bir karar alır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62477"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0088",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "zor",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 56",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "56"
+   }
+  ],
+  "soru": "Kamu İhale Kurumu, itirazen şikâyet incelemesinde özel uzmanlık gerektiren bir konuda özel hukuk tüzel kişisinin görüşüne başvurmuştur. 4734 sayılı Kamu İhale Kanunu’na göre yapılabilecek ödemenin üst sınırı hesaplanırken memur aylık katsayısıyla çarpılacak gösterge rakamı hangisidir?",
+  "dogru": [
+   "8.000"
+  ],
+  "yanlis": [
+   "3.600",
+   "4.500",
+   "6.000",
+   "7.500",
+   "9.000",
+   "9.500"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 56 ncı maddesine göre özel hukuk tüzel kişisine yapılacak ödemenin üst sınırında 8.000 gösterge rakamı esas alınır. Kurul ödeme miktarını belirleyebilir ancak 9.000 gösterge üzerinden hesaplanacak bir üst sınır uygulayamaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Görüşüne başvurulan özel hukuk tüzel kişileri ile gerçek kişilere (8000) gösterge rakamının memur aylıklarına uygulanan aylık katsayısı ile çarpımı sonucu bulunacak tutarı geçmemek üzere Kurul tarafından belirlenen miktarda ödeme yapılır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62481"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0089",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "zor",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 58",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "58"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanunu’na göre I. Herhangi bir bakanlığın ilgili veya bağlı kuruluşu sayılmayan ve hakkında özel bir yetki hükmü bulunmayan bir idare, II. İl özel idaresine bağlı bir işletme tarafından yapılan ihalelerde katılma yasağı vermeye yetkili merciler sırasıyla hangisidir?",
+  "dogru": [
+   "İdarenin ihale yetkilisi ve İçişleri Bakanlığı"
+  ],
+  "yanlis": [
+   "Kamu İhale Kurumu ve ilgili il özel idaresi",
+   "İdarenin üst yöneticisi ve Maliye Bakanlığı",
+   "İhale komisyonu ve ilgili ilin valiliği",
+   "İçişleri Bakanlığı ve işletmenin ihale yetkilisi",
+   "Maliye Bakanlığı ve ilgili il genel meclisi"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 58 inci maddesine göre ilk idarede yasaklama yetkisi idarenin ihale yetkilisine aittir. İl özel idaresine bağlı işletmeler için ise İçişleri Bakanlığı yetkilidir. İkinci durumda işletmenin kendi ihale yetkilisinin karar vermesi öngörülmemiştir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "herhangi bir bakanlığın ilgili veya bağlı kuruluşu sayılmayan idarelerde bu idarelerin ihale yetkilileri, il özel idareleri ve bunlara bağlı birlik, müessese ve işletmelerde İçişleri Bakanlığı",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62486",
+   "KS:62488"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0090",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "zor",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 58",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "58"
+   }
+  ],
+  "soru": "Hakkında ihalelere katılmaktan yasaklama kararı verilen bir gerçek kişi, bir şahıs şirketinin %20, bir sermaye şirketinin ise %50 hissesine sahiptir. 4734 sayılı Kamu İhale Kanunu’na göre yalnızca bu ortaklık ilişkileri esas alındığında uygulanacak işlem hangisidir?",
+  "dogru": [
+   "Yalnız şahıs şirketi hakkında da yasaklama kararı verilir."
+  ],
+  "yanlis": [
+   "Yalnız sermaye şirketi hakkında da yasaklama kararı verilir.",
+   "Her iki şirket hakkında ayrı ayrı yasaklama kararı verilir.",
+   "İki şirket de ortaklık payları nedeniyle yasak kapsamı dışında kalır.",
+   "Şahıs şirketinde yönetici olması koşuluyla yasaklama uygulanır.",
+   "Sermaye şirketinde eşit pay sahipliği yasaklama için yeterli sayılır."
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 58 inci maddesi yasaklanan kişinin şahıs şirketine ortak olmasını yasaklamanın şirkete uygulanması için yeterli görür. Sermaye şirketinde ise sermayenin yarısından fazlasına sahip olmak gerekir. Tam %50 oranındaki pay bu şartı karşılamaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "ayrıca bir şahıs şirketinde ortak olmaları halinde bu şahıs şirketi hakkında da, sermaye şirketinde ortak olmaları halinde ise sermayesinin yarısından fazlasına sahip olmaları kaydıyla bu sermaye şirketi hakkında da aynı şekilde yasaklama kararı verilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62489"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0091",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 62",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "62"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanunu’na göre I. Danışmanlık hizmetleri, II. Hastane bilgi yönetim sistemi hizmetleri, III. Çağrı merkezi hizmetleri, IV. Mahallî idarelerin kanuni şartları taşıyan çöp toplama hizmetleri arasından personel çalıştırılmasına dayalı hizmet alımı olarak kabul edilmeyeceği açıkça belirtilenlerin tamamı hangisidir?",
+  "dogru": [
+   "I, II ve III"
+  ],
+  "yanlis": [
+   "I, II ve IV",
+   "I, III ve IV",
+   "II, III ve IV",
+   "Yalnız I ve II",
+   "Yalnız II ve III"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 62 nci maddesi danışmanlık, hastane bilgi yönetim sistemi ve çağrı merkezi hizmetlerini açıkça bu sınıflandırmanın dışında tutmuştur. Mahallî idarelerin maddede belirtilen şartları sağlayan çöp toplama hizmetleri ise personel çalıştırılmasına dayalı hizmet alımı kabul edilir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Danışmanlık hizmetleri, hastane bilgi yönetim sistemi hizmetleri ve çağrı merkezi hizmetlerine ilişkin alımlar personel çalıştırılmasına dayalı hizmet alımı olarak kabul edilmez.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62499",
+   "KS:62505"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0092",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 62",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "62"
+   }
+  ],
+  "soru": "Bir idare, doğal afet nedeniyle yapılması gerekmeyen ve üç bütçe yılını kapsayan bir yatırım işinin ihale takvimini hazırlamaktadır. 4734 sayılı Kamu İhale Kanunu’na göre ihalenin sonuçlandırılması için esas alınan dönem hangisidir?",
+  "dogru": [
+   "Yılın ilk dokuz ayı"
+  ],
+  "yanlis": [
+   "Yılın ilk üç ayı",
+   "Yılın ilk dört ayı",
+   "Yılın ilk altı ayı",
+   "Yılın ilk sekiz ayı",
+   "Yılın ilk on ayı",
+   "Yılın ilk on bir ayı"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 62 nci maddesine göre birden fazla yılı kapsayan yatırım işlerinde ihalenin yılın ilk dokuz ayında sonuçlandırılması esastır. İlk altı aylık dönemle sınırlı bir sonuçlandırma kuralı bulunmamaktadır. Doğal afetler nedeniyle yapılması gereken işler bu düzenlemenin dışındadır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "birden fazla yılı kapsayan ve yatırım niteliği olan işlerde (doğal afetler nedeniyle yapılması gerekenler hariç) ise yılın ilk dokuz ayında ihalenin sonuçlandırılması esastır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62504",
+   "KS:62507"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0093",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "kolay",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 65",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "65"
+   }
+  ],
+  "soru": "Bir ihale sürecinde yapılacak tebliğe ilişkin özel bir düzenlemenin 4734 sayılı Kamu İhale Kanunu’nda bulunmadığı anlaşılmıştır. Bu durumda hükümlerine başvurulacak kanun hangisidir?",
+  "dogru": [
+   "Tebligat Kanunu"
+  ],
+  "yanlis": [
+   "Borçlar Kanunu",
+   "Türk Medeni Kanunu",
+   "Türk Ticaret Kanunu",
+   "Vergi Usul Kanunu",
+   "İcra ve İflas Kanunu"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 65 inci maddesi, tebliğlere ilişkin hüküm bulunmayan hâllerde Tebligat Kanunu’nun uygulanmasını öngörür. Sürelerin hesaplanmasına ilişkin tamamlayıcı hükümler ile tebliğlere ilişkin hükümler birbirinden ayrılır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Bu Kanunda hüküm bulunmayan hallerde yapılacak tebliğler hakkında Tebligat Kanunu hükümleri uygulanır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62515"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0094",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 65",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "65"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanunu’na göre elektronik haberleşmede kullanılacak araçların ve bunların teknik özelliklerinin taşıması gereken nitelikleri birlikte gösteren seçenek hangisidir?",
+  "dogru": [
+   "Yaygın teknolojilerle uyumluluk, kolay erişilebilirlik ve eşit muamele"
+  ],
+  "yanlis": [
+   "Merkezî altyapıyla uyumluluk, ücretli erişim ve kullanıcı önceliği",
+   "Kuruma özgü yazılım kullanımı, sınırlı erişim ve teknik yeterlik",
+   "Ulusal ağlarla uyumluluk, üyelik şartı ve bölgesel erişim önceliği",
+   "Özel donanım kullanımı, kademeli erişim ve yetki farklılaştırması",
+   "İdareye özgü altyapı, lisanslı erişim ve başvuru sırası önceliği"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 65 inci maddesi, elektronik haberleşme araçlarının yaygın teknolojilerle uyumlu ve kolay erişilebilir olmasını gerektirir. Ayrıca eşit muamele ilkesi gözetilmelidir. Belirli kullanıcılara erişim önceliği tanınması bu ilkeyle bağdaşmaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Elektronik haberleşmede kullanılacak araçlar ile bunların teknik özellikleri, yaygın olarak kullanılan haberleşme ve bilgi teknolojisi ürünleri ile uyumlu ve kolay erişilebilir olmalı ve eşit muamele ilkesini sağlamalıdır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62517"
+  ],
+  "uretenModel": "gpt-6.3-astra",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
