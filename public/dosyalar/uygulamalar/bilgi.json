@@ -1048,6 +1048,13 @@
   ],
   "dolap": [
    {
+    "surum": "1.4.9",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "Dolap kilitliyken bildirim penceresi dosya bilgisi göstermez"
+    ]
+   },
+   {
     "surum": "1.4.8",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1213,13 +1220,6 @@
     "notlar": [
      "UYAP tebliğ sonucu listesi okunur: kayıtlı dosyalarda son tebliğ tarihine kesinleşme süresi eklenir",
      "Var olan hatırlatma daha erkense ileri alınır, öne çekilmez"
-    ]
-   },
-   {
-    "surum": "1.2.1",
-    "tarih": "2026-12-23",
-    "notlar": [
-     "Açık ve koyu temada zemin rengi UDF Dönüştürücü ile aynı oldu"
     ]
    }
   ],
