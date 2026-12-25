@@ -61,6 +61,13 @@
  "gecmis": {
   "657-baslat": [
    {
+    "surum": "1.2.7",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "UYAP'taki telefonla barkod okutma penceresi iş yerindeki vekil sunucu arkasında da bağlanır; bağlanamazsa nedeni yazar"
+    ]
+   },
+   {
     "surum": "1.2.6",
     "tarih": "2026-12-24",
     "notlar": [
@@ -926,6 +933,13 @@
   ],
   "barkod": [
    {
+    "surum": "2.2.8",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "UYAP'taki telefonla barkod okutma penceresi iş yerindeki vekil sunucu arkasında da bağlanır; bağlanamazsa nedeni yazar"
+    ]
+   },
+   {
     "surum": "2.2.7",
     "tarih": "2026-12-24",
     "notlar": [
@@ -1033,6 +1047,15 @@
    }
   ],
   "dolap": [
+   {
+    "surum": "1.4.5",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "Tebliğ sonucu kaydında safahat ve kesinleşme kontrolü hatırlatması",
+     "Telefonla barkod okutma iş yeri vekil sunucusu arkasında da bağlanır",
+     "Kişi adlı tebligat satırları başka dosyalarda öneri olarak çıkmaz"
+    ]
+   },
    {
     "surum": "1.4.4",
     "tarih": "2026-12-25",

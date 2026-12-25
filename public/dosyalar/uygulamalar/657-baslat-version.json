@@ -1,14 +1,14 @@
 {
   "product": "657 Başlat",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "fileName": "657-baslat.exe",
-  "url": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.2.6",
+  "url": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.2.7",
   "checksumUrl": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe.sha256",
-  "bytes": 1228800,
+  "bytes": 1230336,
   "mib": 1.17,
-  "sha256": "57088f51f9493cbfb34be652152107b291b6405c685d98d0c8eebda5ac9f7177",
-  "releasedAt": "2026-12-24",
+  "sha256": "3cd251d33f5260e723e37228b4ef5070b15255c0af4bc1cfe2adcb4846335c61",
+  "releasedAt": "2026-12-25",
   "runtime": ".NET Framework 4.6.2 (WPF)",
   "minWindows": "Windows 7 SP1 / 10 / 11",
-  "notes": "Karekodun yanındaki kod, telefon eşleşince geçersiz olur; yalnız 13 haneli gönderi barkodu kabul edilir"
+  "notes": "UYAP'taki telefonla barkod okutma penceresi iş yerindeki vekil sunucu arkasında da bağlanır; bağlanamazsa nedeni yazar"
 }
