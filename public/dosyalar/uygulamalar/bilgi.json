@@ -1048,6 +1048,13 @@
   ],
   "dolap": [
    {
+    "surum": "1.6.4",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "JSON aktarımında durum adı denetimi sıkılaştırıldı"
+    ]
+   },
+   {
     "surum": "1.6.3",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1188,14 +1195,6 @@
      "Tebliğ sonucu kaydında safahat ve kesinleşme kontrolü hatırlatması",
      "Telefonla barkod okutma iş yeri vekil sunucusu arkasında da bağlanır",
      "Kişi adlı tebligat satırları başka dosyalarda öneri olarak çıkmaz"
-    ]
-   },
-   {
-    "surum": "1.4.4",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Tebligat hazırlayınca safahata kime tebligat çıktığı yazılır (UETS adresine gidenler E-tebligat gönderildi)",
-     "Dosya listesinde notlar satırın altında görünür"
     ]
    }
   ],
