@@ -3341,7 +3341,9 @@
       "Üyeler düşünce ve görüşlerini bildirir, oylarını verir ve kararları yazarlar."
     ],
     "aciklama": "İlgili madde: MADDE 8, MADDE 9, MADDE 10 ve MADDE 11.\nHükmün özü: 8 ve 9 uncu maddeler mülgadır. Mahkeme başkanları yıl sonu raporu verir ve mahkeme işleyişini sağlar. Üyeler ise başkan tarafından verilen dosyaları geciktirmeden inceler, kurula açıklama yapar, görüş bildirir, oy verir ve kararları yazar.\nNeden doğru: Doğru seçenek yanlıştır; başkan tarafından kendisine verilen dosyayı geciktirmeden inceleme görevi üyelere aittir. Mahkeme başkanını üye göreviyle tanımlamak doğru değildir.\nNerede karışır: Başkan ve üye aynı heyet içinde görüş bildirip oy verebilir; fakat m.10 ve m.11 görevleri birbirinden ayrıdır. Başkan mahkeme işleyişini ve raporlamayı yürütür; üye dosya hazırlığı ve karar yazımı sürecinde görev alır.\nAklında kalsın: Başkanın görevi ile üyenin görevi iç içe görünse de madde ayrımı net: m.10 başkan, m.11 üye.",
-    "guven": 100
+    "guven": 100,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-00654",
@@ -11243,7 +11245,9 @@
       "Başsavcıvekili atanmasına karar verirler."
     ],
     "aciklama": "İlgili madde: MADDE 39.\nHükmün özü: Üyeler, dairelerindeki yargısal süreçte oylarını verirler.\nNeden doğru: C seçeneği, üyelerin karar sürecindeki oy verme görevini doğru ifade eder.\nNerede karışır: Üyeler müdürlük personeli değildir. Yargısal heyetin parçası olarak dosyaları inceler, duruşma ve müzakereye katılır ve oy verirler.\nAklında kalsın: Üye yargısal heyetin oy kullanan unsurudur.",
-    "guven": 97
+    "guven": 97,
+    "pasif": true,
+    "pasifNeden": "denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda"
   },
   {
     "id": "eh-adl-00911",
@@ -35173,7 +35177,9 @@
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
     "alintiKapsamEski": 0.667,
     "alintiKapsamYeni": 1,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-03062",
@@ -35930,7 +35936,9 @@
     ],
     "kaynakHavuzlari": [
       "sorular.txt"
-    ]
+    ],
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-03084",
@@ -41774,7 +41782,9 @@
       "Madde, taraflara görev sözleşmesi yapma yetkisi verir."
     ],
     "aciklama": "İlgili madde: HMK m.3.\nHükmün özü: Ölüm veya vücut bütünlüğünün yitirilmesinden doğan zararların tazmini davalarında görev başlıklı HMK m.3, Anayasa Mahkemesi kararıyla iptal edilmiştir.\nNeden doğru: C seçeneği madde 3’ün güncel durumunu doğru göstermektedir.\nNerede karışır: PDF’de madde başlığı yer alsa da madde yürürlükte bağımsız görev kuralı üretmez; iptal bilgisi dikkate alınmalıdır.\nAklında kalsın: HMK m.3 iptal edilmiştir; yürürlükte görev kuralı gibi uygulanmaz.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-03285",
@@ -43525,7 +43535,9 @@
       "Kesin yetki hâllerinde taraflar yetkisizliği sadece ön inceleme aşamasında ileri sürebilir."
     ],
     "aciklama": "İlgili madde: HMK m.19.\nHükmün özü: Kesin olmayan yetkide yetki itirazı cevap dilekçesinde ileri sürülmeli ve itiraz eden taraf yetkili mahkemeyi; birden fazla yetkili mahkeme varsa seçtiği mahkemeyi bildirmelidir. Aksi hâlde yetki itirazı dikkate alınmaz.\nNeden doğru: D seçeneği kesin olmayan yetki itirazının hem zamanını hem de içerik şartını doğru vermektedir.\nNerede karışır: Kesin yetkide re’sen inceleme vardır; kesin olmayan yetkide mahkeme süresinde ve usulüne uygun itiraz yoksa yetkili hâle gelir.\nAklında kalsın: Kesin olmayan yetki itirazı cevapta ve yetkili mahkeme gösterilerek yapılır.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-03349",
@@ -44060,7 +44072,9 @@
       "Hâkim, yargılamayı sevk ve idare eder ve yargılama düzeninin bozulmaması için gerekli tedbirleri alır."
     ],
     "aciklama": "İlgili madde: HMK m.25, m.27, m.29, m.30, m.32.\nHükmün özü: Hukuki dinlenilme hakkı gerekçeli kararı içerir. Usul ekonomisi makul süre, düzenli yürütme ve gereksiz giderden kaçınmayı gerektirir. Taraflar doğruyu söylemekle yükümlüdür. Hâkim yargılamayı sevk ve idare eder. Ancak taraflarca getirilme ilkesi, hâkimin tarafların söylemediği vakıaları kural olarak kendiliğinden dikkate alamayacağını ifade eder.\nNeden doğru: E seçeneği yanlıştır; hâkim kanundaki istisnalar dışında tarafların ileri sürmediği vakıaları kendiliğinden hükme esas alamaz.\nNerede karışır: Hâkimin davayı yönetmesi ve hukuku resen uygulaması, vakıa üretme yetkisi değildir.\nAklında kalsın: Hâkim düzeni ve hukuku yönetir; vakıayı taraf getirir.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-03366",
@@ -47039,7 +47053,9 @@
       "Mahkemenin görevsizliğine"
     ],
     "aciklama": "İlgili madde: HMK m.88/2.\nHükmün özü: Müdahale talebinde bulunan kişi kesin süre içinde istenen teminatı vermezse müdahale talebinden vazgeçmiş sayılmasına karar verilir.\nNeden doğru: A seçeneği müdahale talebinde bulunan kişi bakımından teminat gösterilmemesinin sonucunu doğru gösterir.\nNerede karışır: Davacı teminatı göstermezse dava usulden reddedilir; müdahale talebinde bulunan kişi teminatı vermezse müdahale talebinden vazgeçmiş sayılır.\nAklında kalsın: Davacıda usulden ret; müdahilde vazgeçmiş sayılma.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-03452",
@@ -57457,7 +57473,9 @@
       "Tutanak yalnız bilirkişi tarafından onaylanır."
     ],
     "aciklama": "İlgili madde: HMK m.173/1.\nHükmün özü: İsticvap olunan tarafın cevapları tutanağa yazılır, okunduktan sonra tutanağın altı isticvap olunan tarafa imzalatılır.\nNeden doğru: D seçeneği isticvap tutanağının okunması ve imzalanması usulünü doğru göstermektedir.\nNerede karışır: İsticvap tutanağı yalnız mahkeme içi kayıt değildir; beyan sahibinin imzasıyla beyanın kendisine ait olduğu belirlenir.\nAklında kalsın: İsticvap cevabı yazılır, okunur, tarafa imzalatılır.",
-    "guven": 88
+    "guven": 88,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-03799",
@@ -58794,7 +58812,9 @@
       "Hüküm müzakere edilmeksizin otomatik olarak verilir."
     ],
     "aciklama": "İlgili madde: HMK m.295/1.\nHükmün özü: Hüküm gizli müzakere edilerek hazırlanır ve alenen tefhim olunur.\nNeden doğru: A seçeneği hükmün hazırlanması ve açıklanması arasındaki ayrımı doğru vermektedir.\nNerede karışır: Müzakere gizlidir; tefhim ise alenidir. Bu iki aşama birbirine karıştırılmamalıdır.\nAklında kalsın: Hüküm gizli müzakere edilir, alenen tefhim olunur.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-03845",
@@ -72679,7 +72699,9 @@
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
     "alintiKapsamEski": 0.833,
     "alintiKapsamYeni": 1,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-04286",
@@ -73315,7 +73337,9 @@
       "Yalnız bilirkişinin banka hesabı"
     ],
     "aciklama": "İlgili madde: İYUK m.24.\nHükmün özü: Kararlarda kararın dayandığı hukuki sebepler ile gerekçesi ve hüküm yer alır.\nNeden doğru: B seçeneği kararın zorunlu unsurlarından birini doğru göstermektedir.\nNerede karışır: Karar yalnız sonuç kısmından ibaret değildir; gerekçe ve hukuki sebepler de bulunmalıdır.\nAklında kalsın: Karar = hukuki sebep + gerekçe + hüküm.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-04309",
@@ -80468,7 +80492,9 @@
       "Ağır hastalık veya felaket hâlinde Adalet Bakanlığının onayı gerekir."
     ],
     "aciklama": "İlgili madde: 5275 sayılı Kanun m.94/1.\nHükmün özü: m.94/1 kapsamındaki mazeret izni idari onay zincirine bağlıdır; sulh ceza hâkimi kararıyla verilmez.\nNeden doğru: D seçeneği yanlıştır. Ölüm hâlinde kurum en üst amirinin önerisi ve Cumhuriyet Başsavcılığının onayı; ağır hastalık/felaket hâlinde kurum görüşü, Başsavcılık önerisi ve Adalet Bakanlığı onayı gerekir.\nNerede karışır: Sulh ceza hâkimi kararı m.92/2’deki geçici kurumdan alınma hâlinde karşımıza çıkar.\nAklında kalsın: Mazeret izni sulh ceza hâkimine değil, kanundaki idari onay zincirine bağlıdır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-04518",

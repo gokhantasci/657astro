@@ -7,11 +7,11 @@ Son üretim: 2026-12-25
 ## Özet
 
 - Toplam kayıt (dosyalar arası kopya dahil): **37209**
-- Benzersiz etkin soru kimliği: **18116**
-- Aktif (`pasif` değil): **18116**
-- Pasif (karantina/bekleyen dâhil): **19093**
+- Benzersiz etkin soru kimliği: **18079**
+- Aktif (`pasif` değil): **18079**
+- Pasif (karantina/bekleyen dâhil): **19130**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18116 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18079 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -34,6 +34,7 @@ Son üretim: 2026-12-25
 | `sistemde-tekrar: 168 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif sorularda temsil ediliyor` | 46 |
 | `sistemde-tekrar: 154/2 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 43 |
 | `sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 36 |
+| `denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor` | 34 |
 | `mukerrer-soru` | 28 |
 | `sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor` | 27 |
 | `kapsam-disi-2828-dogrulama-bekliyor` | 23 |
@@ -56,6 +57,7 @@ Son üretim: 2026-12-25
 | `dot-soru-denetim-duzenleme-gerekli-7573` | 4 |
 | `tekrar-eden-kok-k1112` | 4 |
 | `aciklama-yer-tutucu-incelemede` | 3 |
+| `denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda` | 3 |
 | `gecici-madde-guncellik-denetimi-bekliyor` | 2 |
 | `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.` | 2 |
 | `guven-esigi-altinda: Kanun metnindeki nominal 500 TL ceza tutarı uygulamada yeniden değerleme ile farklı olabilir; güncel tutar kanıtlanamadı.` | 2 |
@@ -121,17 +123,17 @@ Son üretim: 2026-12-25
 | `gys-sorular-cikmis-ortak.json` | 110 | 69 | 41 | 0 |
 | `gys-sorular-cmk-yakalama.json` | 10 | 9 | 1 | 0 |
 | `gys-sorular-dot-uretim.json` | 1 | 1 | 0 | 0 |
-| `gys-sorular-eh-657.json` | 1243 | 1093 | 150 | 0 |
-| `gys-sorular-eh-adalet-personel.json` | 809 | 727 | 82 | 0 |
+| `gys-sorular-eh-657.json` | 1243 | 1085 | 158 | 0 |
+| `gys-sorular-eh-adalet-personel.json` | 809 | 725 | 84 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 597 | 10 | 0 |
-| `gys-sorular-eh-eksik-dersler.json` | 756 | 629 | 127 | 0 |
+| `gys-sorular-eh-eksik-dersler.json` | 756 | 625 | 131 | 0 |
 | `gys-sorular-eh-genelge.json` | 1759 | 949 | 810 | 0 |
 | `gys-sorular-eh-magdur-aile.json` | 1902 | 1632 | 270 | 0 |
-| `gys-sorular-eh-mali-ihale.json` | 476 | 469 | 7 | 0 |
-| `gys-sorular-eh-ortak.json` | 1984 | 1774 | 210 | 0 |
+| `gys-sorular-eh-mali-ihale.json` | 476 | 468 | 8 | 0 |
+| `gys-sorular-eh-ortak.json` | 1984 | 1771 | 213 | 0 |
 | `gys-sorular-eh-tebligat.json` | 201 | 93 | 108 | 0 |
-| `gys-sorular-eh-uyap-segbis.json` | 443 | 375 | 68 | 0 |
-| `gys-sorular-eh-yargi.json` | 2531 | 2243 | 288 | 0 |
+| `gys-sorular-eh-uyap-segbis.json` | 443 | 372 | 71 | 0 |
+| `gys-sorular-eh-yargi.json` | 2531 | 2230 | 301 | 0 |
 | `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |
 | `gys-sorular-eski-havuz-5271_sayili_ceza_muhakemesi_kanunu-01.json` | 37 | 37 | 0 | 0 |
 | `gys-sorular-eski-havuz-denetlenen.json` | 395 | 395 | 0 | 0 |
@@ -164,7 +166,7 @@ Son üretim: 2026-12-25
 | `gys-sorular-ozgun-icra-vergi.json` | 96 | 90 | 6 | 0 |
 | `gys-sorular-ozgun-kapsam-a.json` | 53 | 53 | 0 | 0 |
 | `gys-sorular-ozgun-kapsam-b.json` | 153 | 153 | 0 | 0 |
-| `gys-sorular-ozgun-kapsam-c.json` | 145 | 145 | 0 | 0 |
+| `gys-sorular-ozgun-kapsam-c.json` | 145 | 143 | 2 | 0 |
 | `gys-sorular-ozgun-kapsam-d.json` | 148 | 148 | 0 | 0 |
 | `gys-sorular-ozgun-kapsam-tbk1.json` | 117 | 117 | 0 | 0 |
 | `gys-sorular-ozgun-kapsam-tbk2.json` | 119 | 119 | 0 | 0 |
@@ -193,7 +195,7 @@ Son üretim: 2026-12-25
 | `gys-sorular-parti7.json` | 25 | 24 | 1 | 0 |
 | `gys-sorular-parti8.json` | 25 | 24 | 1 | 0 |
 | `gys-sorular-parti9.json` | 30 | 25 | 5 | 0 |
-| `gys-sorular-sorutxt-657-pilot.json` | 21 | 21 | 0 | 0 |
+| `gys-sorular-sorutxt-657-pilot.json` | 21 | 20 | 1 | 0 |
 | `gys-sorular-sorutxt-anayasa-pilot.json` | 17 | 17 | 0 | 0 |
 | `gys-sorular-sorutxt-guvenlik.json` | 8 | 8 | 0 | 0 |
 | `gys-sorular-sorutxt-iyuk-23.json` | 5 | 5 | 0 | 0 |

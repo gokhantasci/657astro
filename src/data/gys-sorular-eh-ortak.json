@@ -14246,7 +14246,13 @@
   },
   {
     "id": "eh-adl-07415",
-    "maddeler": [{"kanun": "5393", "madde": "6", "fikra": "1"}],
+    "maddeler": [
+      {
+        "kanun": "5393",
+        "madde": "6",
+        "fikra": "1"
+      }
+    ],
     "madde": "5393 s.K. m.6",
     "arsivSoruId": "ADL_07415",
     "kanun": "ortak",
@@ -14269,7 +14275,6 @@
     ],
     "aciklama": "<b>İlgili madde:</b> Sınırların tespiti, sınırların kesinleşmesi, sınır uyuşmazlıklarının çözümü ve birleşme-katılma hükümleri.<br><b>Hükmün özü:</b> Yeni belediye sınırları altı ay içinde tespit edilir; sınırlar belediye meclisi kararı, kaymakam görüşü ve vali onayıyla kesinleşir; il içindeki sınır uyuşmazlığını vali karara bağlar; katılmada meskûn sahalar arası uzaklık 5.000 metreyi aşamaz.<br><b>Neden doğru:</b> A seçeneği bu hüküm grubunun temel süre, yetki ve mesafe kurallarını doğru biçimde birleştirir.<br><b>Nerede karışır:</b> Altı ay, beş yıl, otuz gün ve 5.000 metre farklı bağlamlarda kullanılır; her sayının bağlı olduğu işlem ayrı öğrenilmelidir.<br><b>Aklında kalsın:</b> Sınır ve katılma hükümlerinde süre-yetki-mesafe ayrımı sınavın en riskli kısmıdır.\nDayanak: 5393 sayılı Belediye Kanunu m.6.",
     "guven": 95,
-    "pasif": false,
     "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
   {
@@ -18320,7 +18325,9 @@
         "madde": "29"
       }
     ],
-    "madde": "5393 m. 29"
+    "madde": "5393 m. 29",
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-07549",
@@ -27962,7 +27969,9 @@
     ],
     "kaynakHavuzlari": [
       "sorular.txt"
-    ]
+    ],
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-07829",
@@ -28964,7 +28973,9 @@
     ],
     "kaynakHavuzlari": [
       "sorular.txt"
-    ]
+    ],
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-07862",

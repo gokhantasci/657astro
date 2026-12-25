@@ -3,15 +3,15 @@
   "testNotu": null,
   "toplam": {
     "toplam": 37209,
-    "aktif": 18116,
-    "pasif": 19093,
+    "aktif": 18079,
+    "pasif": 19130,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18116
+    "benzersizAktif": 18079
   },
   "paketDogrulama": {
-    "aktif": 18116,
-    "kaynakSha256": "d899cff917938756ddf5370708ff6656bd1c67d6a83619b6a2758d67ac6af5ef",
-    "paketSha256": "d899cff917938756ddf5370708ff6656bd1c67d6a83619b6a2758d67ac6af5ef"
+    "aktif": 18079,
+    "kaynakSha256": "39b3bcd90788d84e30b53005b2a8984c3b8469c77fcf64e74a15bc0517a3a59e",
+    "paketSha256": "39b3bcd90788d84e30b53005b2a8984c3b8469c77fcf64e74a15bc0517a3a59e"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1078,
@@ -19,6 +19,7 @@
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
     "puanlama-bekliyor": 69,
     "kapsam-disi": 150,
+    "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
     "sistemde-tekrar": 355,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
@@ -45,6 +46,7 @@
     "pilot-resmi-kaynak-mukerrer": 1,
     "tekrar-eden-ayrim-klonu-k1114": 63,
     "aciklama-yer-tutucu-incelemede": 3,
+    "denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda": 3,
     "dot-soru-denetim-karantina-1cbk-mulga-iptal": 11,
     "dot-soru-denetim-duzenleme-gerekli-5442-5393": 6,
     "Denetim kaydı fnd_2adfcae4f3c38ad103b41e3c: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)": 1,
@@ -209,10 +211,11 @@
     {
       "dosya": "gys-sorular-eh-657.json",
       "toplam": 1243,
-      "aktif": 1093,
-      "pasif": 150,
+      "aktif": 1085,
+      "pasif": 158,
       "ajanKuyruk": 0,
       "pasifNedenler": {
+        "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 8,
         "sistemde-tekrar": 39,
         "guven-esigi-altinda": 68,
         "dot-soru-denetim-duzenleme-gerekli-7573": 4,
@@ -229,14 +232,15 @@
     {
       "dosya": "gys-sorular-eh-adalet-personel.json",
       "toplam": 809,
-      "aktif": 727,
-      "pasif": 82,
+      "aktif": 725,
+      "pasif": 84,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "sistemde-tekrar": 42,
         "kaynak-cevap-anlam-denetimi-bekliyor": 2,
         "guven-esigi-altinda": 28,
         "denetim: mülga olduğu kayıtta yazılı (D2)": 9,
+        "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 2,
         "tekrar-eden-soru-k1114": 1
       }
     },
@@ -255,13 +259,14 @@
     {
       "dosya": "gys-sorular-eh-eksik-dersler.json",
       "toplam": 756,
-      "aktif": 629,
-      "pasif": 127,
+      "aktif": 625,
+      "pasif": 131,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 66,
         "resmi-madde-eslesmesi-bekliyor": 21,
         "gecici-madde-guncellik-denetimi-bekliyor": 2,
+        "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 4,
         "sistemde-tekrar": 26,
         "mukerrer-soru": 12
       }
@@ -302,24 +307,26 @@
     {
       "dosya": "gys-sorular-eh-mali-ihale.json",
       "toplam": 476,
-      "aktif": 469,
-      "pasif": 7,
+      "aktif": 468,
+      "pasif": 8,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 6,
-        "aciklama-yer-tutucu-incelemede": 1
+        "aciklama-yer-tutucu-incelemede": 1,
+        "denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda": 1
       }
     },
     {
       "dosya": "gys-sorular-eh-ortak.json",
       "toplam": 1984,
-      "aktif": 1774,
-      "pasif": 210,
+      "aktif": 1771,
+      "pasif": 213,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 156,
         "dot-soru-denetim-karantina-1cbk-mulga-iptal": 11,
         "sistemde-tekrar": 37,
+        "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 3,
         "dot-soru-denetim-duzenleme-gerekli-5442-5393": 6
       }
     },
@@ -341,10 +348,11 @@
     {
       "dosya": "gys-sorular-eh-uyap-segbis.json",
       "toplam": 443,
-      "aktif": 375,
-      "pasif": 68,
+      "aktif": 372,
+      "pasif": 71,
       "ajanKuyruk": 0,
       "pasifNedenler": {
+        "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 3,
         "guven-esigi-altinda": 1,
         "sistemde-tekrar": 55,
         "mukerrer-soru": 4,
@@ -355,13 +363,15 @@
     {
       "dosya": "gys-sorular-eh-yargi.json",
       "toplam": 2531,
-      "aktif": 2243,
-      "pasif": 288,
+      "aktif": 2230,
+      "pasif": 301,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "kaynak-cevap-anlam-denetimi-bekliyor": 4,
         "sistemde-tekrar": 46,
         "denetim: mülga madde üzerinden soru (D2)": 3,
+        "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 12,
+        "denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda": 1,
         "guven-esigi-altinda": 230,
         "aciklama-yer-tutucu-incelemede": 2,
         "tekrar-eden-soru-k1114": 2,
@@ -719,10 +729,12 @@
     {
       "dosya": "gys-sorular-ozgun-kapsam-c.json",
       "toplam": 145,
-      "aktif": 145,
-      "pasif": 0,
+      "aktif": 143,
+      "pasif": 2,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 2
+      }
     },
     {
       "dosya": "gys-sorular-ozgun-kapsam-d.json",
@@ -965,10 +977,12 @@
     {
       "dosya": "gys-sorular-sorutxt-657-pilot.json",
       "toplam": 21,
-      "aktif": 21,
-      "pasif": 0,
+      "aktif": 20,
+      "pasif": 1,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda": 1
+      }
     },
     {
       "dosya": "gys-sorular-sorutxt-anayasa-pilot.json",

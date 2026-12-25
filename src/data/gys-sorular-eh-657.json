@@ -308,7 +308,9 @@
       "İşçiler, yalnız Cumhurbaşkanlığı kararnamesiyle hâkim ve savcı statüsüne geçirilebilir."
     ],
     "aciklama": "İlgili madde: Madde 4.\nHükmün özü: İşçiler, memur, sözleşmeli personel ve geçici personel dışında kalan, ilgili mevzuatına göre iş sözleşmesiyle çalıştırılan personeldir. Bunlar hakkında 657 sayılı Kanun hükümleri uygulanmaz.\nNeden doğru: A seçeneği işçi statüsünün 657 sistemindeki yerini ve Kanun hükümlerinin uygulanmaması sonucunu doğru göstermektedir.\nNerede karışır: Kamu kurumunda çalışan herkes memur değildir; işçiler iş hukuku rejimiyle bağlantılı ayrı bir statüdür.\nAklında kalsın: İşçi kamu kurumunda çalışabilir ama 657’nin memurluk hükümlerine tabi değildir.",
-    "guven": 88
+    "guven": 88,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-05061",
@@ -2797,7 +2799,9 @@
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
     "alintiKapsamEski": 0.111,
     "alintiKapsamYeni": 1,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-05160",
@@ -6671,7 +6675,9 @@
       "Özel kanunda belirtilen görevler yasaktır; komandite ortaklık serbesttir."
     ],
     "aciklama": "İlgili madde: Madde 28.\nHükmün özü: Memurun kurum iştiraklerinde kurumunu temsilen alacağı görevler yasak dışında tutulabilir; buna karşılık tacir veya esnaf sayılmayı gerektiren şahsi faaliyet yasaktır.\nNeden doğru: A seçeneği istisna ile yasak alanı arasındaki sınırı doğru kurmaktadır.\nNerede karışır: Kurumu temsilen alınan görev, memurun kişisel ticari faaliyetiyle aynı değerlendirilmez.\nAklında kalsın: Kurum temsili istisna; şahsi ticaret yasaktır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-05284",
@@ -10517,7 +10523,9 @@
       "Adaylık süresi içinde başka kuruma nakil istemek gerekir."
     ],
     "aciklama": "İlgili madde: Madde 58.\nHükmün özü: Adaylık devresi içinde eğitimde başarılı olan adaylar, disiplin amirlerinin teklifi ve atamaya yetkili amirin onayı ile asli memurluğa atanırlar.\nNeden doğru: B seçeneği asli memurluğa geçişin adaylık eğitimindeki başarıya bağlı olduğunu doğru ifade eder.\nNerede karışır: Adaylık süresinin bitmesi tek başına yeterli değildir; adaylık eğitiminde başarı ve usulüne uygun onay gerekir.\nAklında kalsın: Asli memurluk için eğitim başarısı şarttır.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-05398",
@@ -18306,7 +18314,9 @@
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
     "alintiKapsamEski": 0.2,
     "alintiKapsamYeni": 0.9,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-05933",
@@ -18470,7 +18480,9 @@
       "Sözleşmeli personel pozisyonlarına"
     ],
     "aciklama": "İlgili madde: Madde 91.\nHükmün özü: Kadrosu kaldırılanlardan unvanları müdür ve daha üst olanlar ile danışma işlevlerine ilişkin kadrolarda çalışanlar Araştırmacı kadrolarına atanır.\nNeden doğru: C seçeneği bu özel gruptaki memurlar için öngörülen kadroyu doğru ifade eder.\nNerede karışır: Diğer memurlar durumlarına uygun kadrolara atanırken, müdür ve üstü unvanlar ile danışma işlevli kadrolar için Araştırmacı kadrosu özel olarak düzenlenmiştir.\nAklında kalsın: Müdür ve üstü/danışma işlevli kadro → Araştırmacı.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-05938",
@@ -22376,7 +22388,9 @@
       "Yalnız II, III ve IV"
     ],
     "aciklama": "İlgili madde: Madde 125.\nHükmün özü: Göreve sarhoş gelmek, üç ila dokuz gün özürsüz kesintisiz devamsızlık, görevle ilgili çıkar sağlamak ve mal bildiriminde bulunmamak kademe ilerlemesinin durdurulması cezasını gerektirir.\nNeden doğru: E seçeneğindeki dört öncül de kademe ilerlemesinin durdurulması cezasını gerektiren fiiller arasındadır.\nNerede karışır: Bir veya iki gün devamsızlık aylıktan kesme; yılda toplam yirmi gün devamsızlık çıkarma cezasıdır.\nAklında kalsın: Kademe cezası ağır görev ve statü ihlallerinde devreye girer.",
-    "guven": 88
+    "guven": 88,
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-06104",
@@ -37377,7 +37391,9 @@
         "madde": "105"
       }
     ],
-    "madde": "657 m. 105"
+    "madde": "657 m. 105",
+    "pasif": true,
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
   },
   {
     "id": "eh-adl-06570",
