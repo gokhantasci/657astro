@@ -401,3 +401,14 @@ Bir ajan GYS verisine dokunduğunda, işini bitirmeden önce şunları yapar. B�
 6. **Commit yalnızca GYS dosyaları ve `docs/gys-durum*` için.** GYS dışı değişiklikler ancak kullanıcı onayıyla commit edilir.
 
 Bir kaynak (örneğin sorular.txt) için tek bir parti bitirildiğinde de yukarıdaki adımlar tekrarlanır. Yarım kalan iş için devralan ajan `docs/gys-durum-kaynaklar.md` bölüm 7'deki sıradan başlar.
+
+## 10. GYS emaneti ek kuralları (25.12.2026, kullanıcı talimatı)
+
+Bu bölüm üreten, puanlayan ve arşivden aktaran bütün ajanlar için geçerlidir. Önceki bölümlerle birlikte uygulanır; çelişirse sıkı olan uygulanır.
+
+1. **Hedef.** Sitede çalışan aday sınavda daha önce görmediği bir soru biçimiyle karşılaşmamalı. ÖSYM, MEB, ÖDSGM, AÖF ve üniversite çoktan seçmeli sınavlarının biçimleri izlenir. Telifli kök birebir kopyalanmaz.
+2. **Şık havuzu.** En az 1 doğru (mümkünse daha fazla) ve en az 4 yanlış. Her yanlışın neden yanlış olduğu kaynaktan gösterilebilmeli.
+3. **Atıf zorunlu.** Soru bir kanuna veya başka mevzuata dayanıyorsa `madde` ve `maddeler[]` doldurulur, açıklama metni de dayanağı (kanun ve madde) adıyla anar.
+4. **Açıklama doyurucu olmalı.** Yalnız doğru şıkkı yinelemez: kuralı, koşulunu ve en güçlü çeldiriciden farkını anlatır.
+5. **Ortak soru, ayrı kapsam.** Aynı kanun farklı unvanlarda farklı bölümlerle sorulabilir (örnek: HMK, Zabıt Kâtibi ve Yazı İşleri Müdürü). Soru kopyalanmaz; tek kayıt, kapsamı o maddeyi içeren bütün unvanlarda görünür, içermeyende görünmez. Yeni soru eklenirken hangi unvanlara ulaştığı kontrol edilir.
+6. **Sıra.** Önce kapsam eşlemesi doğru olur, sonra arşivden aktarım ve yeni üretim yapılır.
