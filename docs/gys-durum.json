@@ -3,15 +3,15 @@
   "testNotu": null,
   "toplam": {
     "toplam": 37361,
-    "aktif": 18222,
-    "pasif": 19139,
+    "aktif": 18221,
+    "pasif": 19140,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18222
+    "benzersizAktif": 18221
   },
   "paketDogrulama": {
-    "aktif": 18222,
-    "kaynakSha256": "9ae7851d28108e032a45e5260c77535c7dd5a2d9fff3e32bc862d3ab78b297af",
-    "paketSha256": "9ae7851d28108e032a45e5260c77535c7dd5a2d9fff3e32bc862d3ab78b297af"
+    "aktif": 18221,
+    "kaynakSha256": "d2b85f125e327dc0e11b695d415121346520d20c41912593c943a0cfc3f50fc9",
+    "paketSha256": "d2b85f125e327dc0e11b695d415121346520d20c41912593c943a0cfc3f50fc9"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1130,
@@ -45,6 +45,7 @@
     "sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut": 67,
     "sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 36,
     "pilot-bagimsiz-arsiv-cetveli-birlesik-hucre": 1,
+    "denetim: çeldirici metinleri bozuk, yeniden yazım bağımsız doğrulama bekliyor": 1,
     "pilot-resmi-kaynak-mukerrer": 1,
     "tekrar-eden-ayrim-klonu-k1114": 63,
     "aciklama-yer-tutucu-incelemede": 3,
@@ -311,8 +312,8 @@
     {
       "dosya": "gys-sorular-eh-genelge.json",
       "toplam": 1759,
-      "aktif": 949,
-      "pasif": 810,
+      "aktif": 948,
+      "pasif": 811,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 149,
@@ -324,7 +325,8 @@
         "sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor": 27,
         "sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut": 67,
         "sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 36,
-        "pilot-bagimsiz-arsiv-cetveli-birlesik-hucre": 1
+        "pilot-bagimsiz-arsiv-cetveli-birlesik-hucre": 1,
+        "denetim: çeldirici metinleri bozuk, yeniden yazım bağımsız doğrulama bekliyor": 1
       }
     },
     {

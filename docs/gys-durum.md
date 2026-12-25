@@ -7,11 +7,11 @@ Son üretim: 2026-12-25
 ## Özet
 
 - Toplam kayıt (dosyalar arası kopya dahil): **37361**
-- Benzersiz etkin soru kimliği: **18222**
-- Aktif (`pasif` değil): **18222**
-- Pasif (karantina/bekleyen dâhil): **19139**
+- Benzersiz etkin soru kimliği: **18221**
+- Aktif (`pasif` değil): **18221**
+- Pasif (karantina/bekleyen dâhil): **19140**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18222 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18221 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -70,6 +70,7 @@ Son üretim: 2026-12-25
 | `Ek 24 avans ödemeleriyle ilgili; sorunun dayanağı yanlış (25.12.2026)` | 1 |
 | `hatali-madde-atfi-ek43-ek8` | 1 |
 | `pilot-bagimsiz-arsiv-cetveli-birlesik-hucre` | 1 |
+| `denetim: çeldirici metinleri bozuk, yeniden yazım bağımsız doğrulama bekliyor` | 1 |
 | `pilot-resmi-kaynak-mukerrer` | 1 |
 | `Denetim kaydı fnd_2adfcae4f3c38ad103b41e3c: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)` | 1 |
 | `Denetim kaydı fnd_66624e99a2064a2f008f235f: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)` | 1 |
@@ -132,7 +133,7 @@ Son üretim: 2026-12-25
 | `gys-sorular-eh-adalet-personel.json` | 809 | 725 | 84 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 597 | 10 | 0 |
 | `gys-sorular-eh-eksik-dersler.json` | 756 | 625 | 131 | 0 |
-| `gys-sorular-eh-genelge.json` | 1759 | 949 | 810 | 0 |
+| `gys-sorular-eh-genelge.json` | 1759 | 948 | 811 | 0 |
 | `gys-sorular-eh-magdur-aile.json` | 1902 | 1632 | 270 | 0 |
 | `gys-sorular-eh-mali-ihale.json` | 476 | 468 | 8 | 0 |
 | `gys-sorular-eh-ortak.json` | 1984 | 1771 | 213 | 0 |
