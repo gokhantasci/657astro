@@ -8,10 +8,10 @@ import type { GysAgacDugum } from '../lib/gys-motor';
 
 const kurumlar = kurumAgaci(agac.kok as GysAgacDugum).cocuklar!;
 const osym = 'https://www.osym.gov.tr/Sayfa/SinavTakvimi/tr-TR';
-const adalet = 'kurum-adalet', meb = 'kurum-meb';
+const adalet = 'kurum-adalet', meb = 'kurum-meb', genel = 'ulke-geneli';
 const satirlar: {kurum:string; ad:string; tur:string; gun:string; url:string; saat:string; son:string}[] = [];
 function ekle(kurum:string, ad:string, tur:string, gun:string, url:string, saat='', son='') {
-  if (!kurumlar.some(k=>k.id===kurum)) throw new Error('Takvimde kurum bulunamadı: '+kurum);
+  if (kurum!==genel && !kurumlar.some(k=>k.id===kurum)) throw new Error('Takvimde kurum bulunamadı: '+kurum);
   satirlar.push({kurum,ad,tur,gun,url,saat,son});
 }
 const rehber = (id:string) => diger.find(d=>d.id===id)!;
@@ -60,6 +60,11 @@ ekle(meb,'Taşra teşkilatı şube müdürlüğü · Ankara','Sözlü','2026-12-
 ekle(adalet,'CTE · GYS ve ÜDS yazılı sonuçlarının yayımlanması','Sonuç','2025-12-29','https://cte.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarinin-kesinlesmesi-ve-sozlu-sina21012026044745');
 ekle(adalet,'CTE · GYS ve ÜDS yazılı sonuçlarının kesinleşmesi','Sonuç','2026-01-16','https://cte.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarinin-kesinlesmesi-ve-sozlu-sina21012026044745');
 ekle(adalet,'CTE · Yazılı sonuçlar ve sözlü sınav duyurusu','İlan','2026-01-21','https://cte.adalet.gov.tr/Home/SayfaDetay/gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-sonuclarinin-kesinlesmesi-ve-sozlu-sina21012026044745');
+// Ülke geneli sınavlar (ÖSYM 2027 sınav takvimi; tarihler değişebilir).
+for (const [ad,gun] of [
+  ['DİB-MBSTS · Diyanet Mesleki Bilgiler Seviye Tespit Sınavı','2027-04-04'],
+  ['Gelir uzman yardımcılığı giriş sınavı (DGUY)','2027-02-27'],
+]) ekle(genel,ad,'Sınav',gun,osym);
 const fmt = new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Istanbul'});
 const tarih = (gun:string)=>fmt.format(new Date(gun));
 const bugun = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
@@ -68,7 +73,7 @@ satirlar.sort((a,b)=>((a.son||a.gun)<bugun ? 1 : 0)-((b.son||b.gun)<bugun ? 1 : 
 <section class="gys-kutu takvim" aria-labelledby="tk-ad" data-takvim>
   <header><h2 id="tk-ad">Sınav ve ilan takvimi</h2><span>{kurumlar.length} kurum · TSİ</span></header>
   <div class="filtre">
-    <label>Kurum<select data-kurum><option value="">Tüm kurumlar</option>{kurumlar.map(k=><option value={k.id}>{k.ad}</option>)}</select></label>
+    <label>Kurum<select data-kurum><option value="">Tüm kurumlar</option><option value={genel}>Ülke geneli sınavlar</option>{kurumlar.map(k=><option value={k.id}>{k.ad}</option>)}</select></label>
     <label>Dönem<select data-zaman><option value="">Tüm tarihler</option><option value="aktif">Bugün ve sonrası</option><option value="eski">Geçmiş</option></select></label>
     <label>Tür<select data-tur><option value="">Tüm kayıtlar</option><option>Sınav</option><option>İlan</option><option>Sonuç</option></select></label>
   </div>
@@ -76,7 +81,7 @@ satirlar.sort((a,b)=>((a.son||a.gun)<bugun ? 1 : 0)-((b.son||b.gun)<bugun ? 1 : 
   <ol>
     {satirlar.map(x=><li data-yer={x.kurum} data-son={x.son||x.gun} data-tipi={['Yazılı','Sözlü'].includes(x.tur)?'Sınav':x.tur}>
       <div class="zaman"><time datetime={x.gun}>{tarih(x.gun)}</time>{x.son && <> – <time datetime={x.son}>{tarih(x.son)}</time></>}{x.saat && ' · '+x.saat}<small>{x.tur} · <span data-durum>{(x.son||x.gun)<bugun?'Geçmiş':x.gun<=bugun?'Bugün':'Yaklaşan'}</span></small></div>
-      <div><strong>{kurumlar.find(k=>k.id===x.kurum)!.ad}</strong><div>{x.ad}</div></div>
+      <div><strong>{kurumlar.find(k=>k.id===x.kurum)?.ad ?? 'Ülke geneli sınavlar'}</strong><div>{x.ad}</div></div>
       {x.url && <a href={x.url} rel="noopener noreferrer" target="_blank" aria-label={x.ad+' için resmî kaynak'}>Kaynak ↗</a>}
     </li>)}
   </ol>
