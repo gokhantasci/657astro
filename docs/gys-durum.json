@@ -3,15 +3,15 @@
   "testNotu": null,
   "toplam": {
     "toplam": 37140,
-    "aktif": 18149,
-    "pasif": 18991,
+    "aktif": 18116,
+    "pasif": 19024,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18149
+    "benzersizAktif": 18116
   },
   "paketDogrulama": {
-    "aktif": 18149,
-    "kaynakSha256": "8200a471f10f3da38d94ffb65f459233d14c4e756981b4bc1568692061a7c002",
-    "paketSha256": "8200a471f10f3da38d94ffb65f459233d14c4e756981b4bc1568692061a7c002"
+    "aktif": 18116,
+    "kaynakSha256": "d899cff917938756ddf5370708ff6656bd1c67d6a83619b6a2758d67ac6af5ef",
+    "paketSha256": "d899cff917938756ddf5370708ff6656bd1c67d6a83619b6a2758d67ac6af5ef"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1078,
@@ -22,10 +22,13 @@
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
     "dot-soru-denetim-duzenleme-gerekli-7578": 1,
+    "denetim: mülga madde üzerinden soru (D2)": 7,
+    "denetim: uydurma ya da yanlış madde atfı (D1)": 17,
     "Sorulan vekâlet ücreti fıkrası 657 ek maddelerinde yürürlükte değil (25.12.2026)": 1,
     "Ek 24 avans ödemeleriyle ilgili; sorunun dayanağı yanlış (25.12.2026)": 1,
     "hatali-madde-atfi-ek43-ek8": 1,
     "kaynak-cevap-anlam-denetimi-bekliyor": 18,
+    "denetim: mülga olduğu kayıtta yazılı (D2)": 9,
     "tekrar-eden-soru-k1114": 6,
     "resmi-madde-eslesmesi-bekliyor": 21,
     "gecici-madde-guncellik-denetimi-bekliyor": 2,
@@ -175,8 +178,8 @@
     {
       "dosya": "gys-sorular-eh-657.json",
       "toplam": 1243,
-      "aktif": 1112,
-      "pasif": 131,
+      "aktif": 1093,
+      "pasif": 150,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "sistemde-tekrar": 39,
@@ -185,6 +188,8 @@
         "dot-soru-denetim-karantina-7573": 5,
         "dot-soru-denetim-duzenleme-gerekli-104f": 11,
         "dot-soru-denetim-duzenleme-gerekli-7578": 1,
+        "denetim: mülga madde üzerinden soru (D2)": 2,
+        "denetim: uydurma ya da yanlış madde atfı (D1)": 17,
         "Sorulan vekâlet ücreti fıkrası 657 ek maddelerinde yürürlükte değil (25.12.2026)": 1,
         "Ek 24 avans ödemeleriyle ilgili; sorunun dayanağı yanlış (25.12.2026)": 1,
         "hatali-madde-atfi-ek43-ek8": 1
@@ -193,25 +198,27 @@
     {
       "dosya": "gys-sorular-eh-adalet-personel.json",
       "toplam": 809,
-      "aktif": 736,
-      "pasif": 73,
+      "aktif": 727,
+      "pasif": 82,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "sistemde-tekrar": 42,
         "kaynak-cevap-anlam-denetimi-bekliyor": 2,
         "guven-esigi-altinda": 28,
+        "denetim: mülga olduğu kayıtta yazılı (D2)": 9,
         "tekrar-eden-soru-k1114": 1
       }
     },
     {
       "dosya": "gys-sorular-eh-anayasa.json",
       "toplam": 607,
-      "aktif": 598,
-      "pasif": 9,
+      "aktif": 597,
+      "pasif": 10,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 4,
-        "kaynak-cevap-anlam-denetimi-bekliyor": 5
+        "kaynak-cevap-anlam-denetimi-bekliyor": 5,
+        "denetim: mülga madde üzerinden soru (D2)": 1
       }
     },
     {
@@ -288,13 +295,14 @@
     {
       "dosya": "gys-sorular-eh-tebligat.json",
       "toplam": 201,
-      "aktif": 94,
-      "pasif": 107,
+      "aktif": 93,
+      "pasif": 108,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 5,
         "Denetim kaydı fnd_2adfcae4f3c38ad103b41e3c: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)": 1,
         "Denetim kaydı fnd_66624e99a2064a2f008f235f: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)": 1,
+        "denetim: mülga madde üzerinden soru (D2)": 1,
         "tebligat-yonetmeligi-kaynak-incelemede": 96,
         "sistemde-tekrar": 4
       }
@@ -316,12 +324,13 @@
     {
       "dosya": "gys-sorular-eh-yargi.json",
       "toplam": 2531,
-      "aktif": 2246,
-      "pasif": 285,
+      "aktif": 2243,
+      "pasif": 288,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "kaynak-cevap-anlam-denetimi-bekliyor": 4,
         "sistemde-tekrar": 46,
+        "denetim: mülga madde üzerinden soru (D2)": 3,
         "guven-esigi-altinda": 230,
         "aciklama-yer-tutucu-incelemede": 2,
         "tekrar-eden-soru-k1114": 2,

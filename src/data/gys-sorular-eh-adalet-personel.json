@@ -17880,8 +17880,9 @@
     ],
     "aciklama": "<b>İlgili madde:</b> MADDE 13.\n<b>Hükmün özü:</b> Adalet komisyonlarının başkan ve üyeleri; eşlerinin, üçüncü dereceye kadar kan ve ikinci dereceye kadar kayın hısımlarının katıldığı sınavlarda görev alamazlar.\n<b>Neden doğru:</b> C seçeneği hısımlık yasağının kapsamını doğru verir.\n<b>Nerede karışır:</b> Aynı hısımlık yasağı sınav kurulları bakımından da düzenlenmiştir. Kan hısımlığında üçüncü derece, kayın hısımlığında ikinci derece sınırı önemlidir.\n<b>Aklında kalsın:</b> Komisyon hısımlık yasağı: eş + 3. derece kan + 2. derece kayın.",
     "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "pasif": true,
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi",
+    "pasifNeden": "denetim: mülga olduğu kayıtta yazılı (D2)"
   },
   {
     "id": "eh-adl-01513",
@@ -18809,7 +18810,9 @@
       "Nakil kararnameleri her ay çıkarılır."
     ],
     "aciklama": "İlgili madde: MADDE 22/A.\nHükmün özü: Yazı işleri ve idari işler müdürleri zorunlu atamaya tabi personeldir.\nNeden doğru: D seçeneği bu müdürlerin zorunlu atama statüsünü doğru verir.\nNerede karışır: Yazı işleri ve idari işler müdürleri normal isteğe bağlı nakil mantığından farklı olarak bölge ve hizmet süresi sistemine bağlanmıştır.\nAklında kalsın: Yazı işleri ve idari işler müdürleri zorunlu atamaya tabidir.",
-    "guven": 97
+    "guven": 97,
+    "pasif": true,
+    "pasifNeden": "denetim: mülga olduğu kayıtta yazılı (D2)"
   },
   {
     "id": "eh-adl-01542",
@@ -18842,8 +18845,9 @@
     ],
     "aciklama": "<b>İlgili madde:</b> MADDE 22/A.\n<b>Hükmün özü:</b> Görevde yükselme suretiyle yazı işleri ve idari işler müdürlüğü sınavını kazananlar başarı sıralaması ve tercihlerine göre, ilan edilen boş kadro sayısını aşmadan, kadro ve ihtiyaç durumu dikkate alınarak atanır.\n<b>Neden doğru:</b> E seçeneği atama ölçütlerini doğru verir.\n<b>Nerede karışır:</b> Başarı sıralaması ve tercih tek başına sınırsız hak doğurmaz; ilan edilen boş kadro, kadro durumu ve ihtiyaç da dikkate alınır.\n<b>Aklında kalsın:</b> Bu atamada ölçütler: başarı + tercih + kadro/ihtiyaç + boş kadro sınırı.",
     "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "pasif": true,
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi",
+    "pasifNeden": "denetim: mülga olduğu kayıtta yazılı (D2)"
   },
   {
     "id": "eh-adl-01543",
@@ -18875,7 +18879,9 @@
       "Sekiz bölge"
     ],
     "aciklama": "İlgili madde: MADDE 22/A.\nHükmün özü: Yazı işleri ve idari işler müdürlerinin atama ve nakil yerleri adli yargı bakımından beş bölgeye ayrılır.\nNeden doğru: A seçeneği adli yargı bakımından bölge sayısını doğru verir.\nNerede karışır: İdari yargı bakımından üç bölge sistemi uygulanır. Adli yargıda beş, idari yargıda üç bölge vardır.\nAklında kalsın: Yazı/idari işler müdürü: adli yargı 5 bölge, idari yargı 3 bölge.",
-    "guven": 97
+    "guven": 97,
+    "pasif": true,
+    "pasifNeden": "denetim: mülga olduğu kayıtta yazılı (D2)"
   },
   {
     "id": "eh-adl-01544",
@@ -18907,7 +18913,9 @@
       "Altı bölge"
     ],
     "aciklama": "İlgili madde: MADDE 22/A.\nHükmün özü: Yazı işleri ve idari işler müdürlerinin atama ve nakil yerleri idari yargı bakımından üç bölgeye ayrılır.\nNeden doğru: B seçeneği idari yargı bakımından bölge sayısını doğru verir.\nNerede karışır: Adli yargı bakımından beş bölge, idari yargı bakımından üç bölge vardır.\nAklında kalsın: Adli yargı 5; idari yargı 3.",
-    "guven": 97
+    "guven": 97,
+    "pasif": true,
+    "pasifNeden": "denetim: mülga olduğu kayıtta yazılı (D2)"
   },
   {
     "id": "eh-adl-01545",
@@ -19003,7 +19011,9 @@
       "Hiçbir şekilde kararname çıkarılmaz."
     ],
     "aciklama": "İlgili madde: MADDE 22/A.\nHükmün özü: Yazı işleri ve idari işler müdürleri için nakil kararnamesi kadro ve ihtiyaç durumuna göre yılda bir defa çıkarılır.\nNeden doğru: E seçeneği kararname dönemini doğru verir.\nNerede karışır: Bazı mazeret veya hizmet gereği atamalarda dönem beklenmeyebilir. Ancak yazı işleri ve idari işler müdürlerinin nakil kararnamesi için kural yılda bir defadır.\nAklında kalsın: Yazı/idari işler müdürü nakil kararnamesi: yılda bir.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "denetim: mülga olduğu kayıtta yazılı (D2)"
   },
   {
     "id": "eh-adl-01548",
@@ -19035,7 +19045,9 @@
       "Bu unvanlarda kadro ve ihtiyaç durumu dikkate alınmaz."
     ],
     "aciklama": "İlgili madde: MADDE 22/B.\nHükmün özü: Mahalli bilgi işlem, mahalli adli sicildeki şube müdürleri ile adli destek ve mağdur hizmetleri müdürleri zorunlu atamaya tabi personeldir.\nNeden doğru: A seçeneği bu müdürlük unvanlarının zorunlu atamaya tabi olduğunu doğru verir.\nNerede karışır: Bu grup yazı işleri ve idari işler müdürleriyle benzer şekilde zorunlu atama sistemine bağlıdır; ancak nakil için bulundukları yerde en az üç yıl görev şartı vardır.\nAklında kalsın: Mahalli müdürlük grubu da zorunlu atamaya tabidir.",
-    "guven": 97
+    "guven": 97,
+    "pasif": true,
+    "pasifNeden": "denetim: mülga olduğu kayıtta yazılı (D2)"
   },
   {
     "id": "eh-adl-01549",
@@ -19069,7 +19081,9 @@
       "yedi yıl"
     ],
     "aciklama": "İlgili madde: MADDE 22/B.\nHükmün özü: Bu müdürlerin kadro ve ihtiyaç durumuna göre başka bir yere naklen atanabilmeleri için bulundukları yerde en az üç yıl görev yapmış olmaları gerekir.\nNeden doğru: B seçeneği doğru süreyi verir.\nNerede karışır: Normal naklen atamada iki yıl şartı vardır. Bu müdürlük grubunda bulundukları yerde en az üç yıl görev yapma şartı aranır.\nAklında kalsın: Mahalli bilgi işlem/adli sicil/adli destek müdürleri için yer şartı: 3 yıl.",
-    "guven": 100
+    "guven": 100,
+    "pasif": true,
+    "pasifNeden": "denetim: mülga olduğu kayıtta yazılı (D2)"
   },
   {
     "id": "eh-adl-01550",
@@ -19474,7 +19488,9 @@
       "Bu atamada kadro durumunun elverişli olup olmadığı dikkate alınmaz."
     ],
     "aciklama": "İlgili madde: Madde 27.\nHükmün özü: Öğrenim durumu nedeniyle atananlar, öğretim kurumlarıyla ilişkilerinin devam ettiğini her öğretim yılı başında belgelemek zorundadır.\nNeden doğru: Doğru seçenek, madde 27’deki yıllık belge yükümlülüğünü aynen verir.\nNerede karışır: Sağlık ve aile birliği mazeretinde devam belgesi Ocak ayında alınır; öğrenimde ise her öğretim yılı başı esastır.\nAklında kalsın: Öğrenim mazereti: ilişki devam belgesi her öğretim yılı başında.",
-    "guven": 91
+    "guven": 91,
+    "pasif": true,
+    "pasifNeden": "denetim: mülga olduğu kayıtta yazılı (D2)"
   },
   {
     "id": "eh-adl-01563",

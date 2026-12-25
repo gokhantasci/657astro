@@ -27176,7 +27176,9 @@
       "Memura yalnız temsil gideri ödenir."
     ],
     "aciklama": "İlgili madde: Madde 168.\nHükmün özü: Başka bir sınıfa geçen memurun mali haklarında yeni sınıfının hükümleri esas alınır.\nNeden doğru: B seçeneği sınıf değişikliğinde yeni sınıfın mali sisteminin uygulanacağını doğru gösterir.\nNerede karışır: Sınıf değişikliğinde eski sınıfa ait mali hakların süresiz korunacağı düşünülmemelidir; yeni sınıfın hükümleri belirleyici olur.\nAklında kalsın: Sınıf değişirse mali sistem de yeni sınıfa göre kurulur.",
-    "guven": 85
+    "guven": 85,
+    "pasif": true,
+    "pasifNeden": "denetim: mülga madde üzerinden soru (D2)"
   },
   {
     "id": "eh-adl-06253",
@@ -32593,7 +32595,9 @@
       "Mülga hükümler yalnız TSK sivil personel için uygulanır."
     ],
     "aciklama": "İlgili madde: Madde 226-230.\nHükmün özü: Mülga hükümler yürürlükten kalkmış hükümler olduğundan, bunlardan yürürlükteki aktif idari mekanizma gibi sonuç çıkarılamaz.\nNeden doğru: E seçeneği mülga hükümlerin aktif hüküm gibi uygulanamayacağını doğru ifade eder.\nNerede karışır: Madde metninde mülga başlığının görülmesi, o hükmün halen uygulanabilir olduğu anlamına gelmez.\nAklında kalsın: Mülga hüküm aktif hüküm değildir.",
-    "guven": 88
+    "guven": 88,
+    "pasif": true,
+    "pasifNeden": "denetim: mülga madde üzerinden soru (D2)"
   },
   {
     "id": "eh-adl-06418",
@@ -40448,7 +40452,13 @@
   },
   {
     "id": "eh-adl-06669",
-    "maddeler": [{"kanun": "657", "madde": "61", "fikra": "1"}],
+    "maddeler": [
+      {
+        "kanun": "657",
+        "madde": "61",
+        "fikra": "1"
+      }
+    ],
     "madde": "657 s.K. m.61",
     "arsivSoruId": "ADL_06669",
     "kanun": "657",
@@ -40471,8 +40481,9 @@
     ],
     "aciklama": "Akademi Çözümü:İstisnai memurluklara (Özel kalem müdürü, Valilik vb.) atanırken genel sınav şartı aranmaz; ancak vatandaşlık ve adli sicil gibi genel şartlar baki kalır.\nDayanak: 657 sayılı Devlet Memurları Kanunu m.61.",
     "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "pasif": true,
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi",
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06670",
@@ -40497,8 +40508,9 @@
     ],
     "aciklama": "Akademi Çözümü:Kanun bu ödeneğin damga vergisi hariç hiçbir vergiye tabi tutulmamasını emreder.",
     "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "pasif": true,
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi",
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06671",
@@ -40523,8 +40535,9 @@
     ],
     "aciklama": "Akademi Çözümü:Uzmanlığa geçişte 3 yıl çalışma, tez ve sınav şarttır.\n35-40 yaş sınırı girişte aranır, uzmanlığa geçişte yaş sınırı yoktur.",
     "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "pasif": true,
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi",
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06672",
@@ -40556,7 +40569,9 @@
       "Sağlık Hizmetleri Sınıfı"
     ],
     "aciklama": "Akademi Çözümü:TSK, Emniyet ve bazı yargı mensuplarının mecburi hizmetleri, görev hassasiyeti nedeniyle kendi özel teşkilat kanunlarına tabidir.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06673",
@@ -40644,7 +40659,9 @@
       "2 saat"
     ],
     "aciklama": "Akademi Çözümü:Kanun, nöbet ücreti hak edişi için \"6 saatten az olmamak üzere\" tutulan nöbetleri sınır olarak belirlemiştir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06676",
@@ -40714,7 +40731,9 @@
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
     "mevzuatAlintiSurum": "2025-08-20",
     "kanunSemantikEslemeSkoru": 0.333,
-    "kanunSemantikEslemeFarki": 0.129
+    "kanunSemantikEslemeFarki": 0.129,
+    "pasif": true,
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06678",
@@ -40748,7 +40767,9 @@
       "Adalet Bakanlığı"
     ],
     "aciklama": "Akademi Çözümü:Ek Madde 20 uyarınca sosyal ve mali hakların (kira/konut yardımı) çerçevesini çizme yetkisi Cumhurbaşkanı'ndadır.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06679",
@@ -40780,7 +40801,9 @@
       "Sadece asgari ücret artış oranında artırılabilir."
     ],
     "aciklama": "Akademi Çözümü:Büyükşehirlerdeki hayat pahalılığı nedeniyle Cumhurbaşkanı mevcut tazminat oranlarını %50'ye kadar artırabilir.",
-    "guven": 94
+    "guven": 94,
+    "pasif": true,
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06680",
@@ -40812,7 +40835,9 @@
       "Süre sınırı yoktur."
     ],
     "aciklama": "Akademi Çözümü:Yurtdışı atamalarında dil bilgisinin güncelliği için belgenin sınav tarihinden itibaren 5 yıl içinde kullanılması şarttır.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06681",
@@ -40844,7 +40869,9 @@
       "Memurun kiracı olduğunu belgelemesi"
     ],
     "aciklama": "Akademi Çözümü:Devlet, lojman imkanı olmayan \"Mahrumiyet Bölgelerinde\" memurun barınmasını desteklemek için bu özel yardımı öngörmüştür.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06682",
@@ -40877,8 +40904,9 @@
     ],
     "aciklama": "Akademi Çözümü:Yöneticilerin idari görevi olsa da meslekten kopmamaları için yönetmelikle belirlenen saat kadar ders okutma yükümlülükleri vardır.",
     "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "pasif": true,
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi",
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06683",
@@ -40903,8 +40931,9 @@
     ],
     "aciklama": "Akademi Çözümü:Mükerrer ödeme yasağı gereği, aynı mesai süresi için Devletten iki farklı başlıkta ücret alınamaz.",
     "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "pasif": true,
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi",
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06684",
@@ -40929,8 +40958,9 @@
     ],
     "aciklama": "Akademi Çözümü:Lojman yönetiminin tüm detayları 2946 sayılı özel kanun ve yönetmeliğine bırakılmıştır.",
     "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "pasif": true,
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi",
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06685",
@@ -40955,8 +40985,9 @@
     ],
     "aciklama": "Akademi Çözümü:Disiplin aflarında genellikle Devletin güvenliğine karşı suçlar ve memurluktan çıkarma cezaları kapsam dışı bırakılır.",
     "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "pasif": true,
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi",
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06686",
@@ -40988,7 +41019,9 @@
       "Adaylık sürecinin tamamlandığı tarihte"
     ],
     "aciklama": "Akademi Çözümü:Hazırlık ödeneği, eğitim yılının başladığı (Eylül) ay içinde fiilen görevde olan öğretmenlere ödenir.",
-    "guven": 87
+    "guven": 87,
+    "pasif": true,
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06687",
@@ -41022,7 +41055,9 @@
       "2 gün"
     ],
     "aciklama": "Akademi Çözümü:Yurt dışı görev süresi biten memurun 15 gün içinde yurda dönüp görevine başlaması kanuni bir beklentidir.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-adl-06688",
@@ -41056,7 +41091,9 @@
       "4 ay"
     ],
     "aciklama": "Akademi Çözümü:Ek göstergenin emekli maaşına esas alınabilmesi için ilgili kadroda en az 6 ay fiilen çalışılmış olması şarttır.",
-    "guven": 90
+    "guven": 90,
+    "pasif": true,
+    "pasifNeden": "denetim: uydurma ya da yanlış madde atfı (D1)"
   },
   {
     "id": "eh-master-adl-05094",

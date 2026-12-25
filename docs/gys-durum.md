@@ -7,11 +7,11 @@ Son üretim: 2026-12-25
 ## Özet
 
 - Toplam kayıt (dosyalar arası kopya dahil): **37140**
-- Benzersiz etkin soru kimliği: **18149**
-- Aktif (`pasif` değil): **18149**
-- Pasif (karantina/bekleyen dâhil): **18991**
+- Benzersiz etkin soru kimliği: **18116**
+- Aktif (`pasif` değil): **18116**
+- Pasif (karantina/bekleyen dâhil): **19024**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18149 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18116 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -38,10 +38,13 @@ Son üretim: 2026-12-25
 | `kapsam-disi-2828-dogrulama-bekliyor` | 23 |
 | `resmi-madde-eslesmesi-bekliyor` | 21 |
 | `kaynak-cevap-anlam-denetimi-bekliyor` | 18 |
+| `denetim: uydurma ya da yanlış madde atfı (D1)` | 17 |
 | `dusuk-guven-incelemede` | 16 |
 | `dot-soru-denetim-duzenleme-gerekli-104f` | 13 |
 | `dot-soru-denetim-karantina-1cbk-mulga-iptal` | 11 |
+| `denetim: mülga olduğu kayıtta yazılı (D2)` | 9 |
 | `konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor` | 8 |
+| `denetim: mülga madde üzerinden soru (D2)` | 7 |
 | `guven-esigi-altinda: güncelliği şüpheli kurum adı (otomatik demote)` | 7 |
 | `tekrar-eden-soru-k1114` | 6 |
 | `dot-soru-denetim-duzenleme-gerekli-5442-5393` | 6 |
@@ -114,17 +117,17 @@ Son üretim: 2026-12-25
 | `gys-sorular-cikmis-ortak.json` | 110 | 69 | 41 | 0 |
 | `gys-sorular-cmk-yakalama.json` | 10 | 9 | 1 | 0 |
 | `gys-sorular-dot-uretim.json` | 1 | 1 | 0 | 0 |
-| `gys-sorular-eh-657.json` | 1243 | 1112 | 131 | 0 |
-| `gys-sorular-eh-adalet-personel.json` | 809 | 736 | 73 | 0 |
-| `gys-sorular-eh-anayasa.json` | 607 | 598 | 9 | 0 |
+| `gys-sorular-eh-657.json` | 1243 | 1093 | 150 | 0 |
+| `gys-sorular-eh-adalet-personel.json` | 809 | 727 | 82 | 0 |
+| `gys-sorular-eh-anayasa.json` | 607 | 597 | 10 | 0 |
 | `gys-sorular-eh-eksik-dersler.json` | 756 | 629 | 127 | 0 |
 | `gys-sorular-eh-genelge.json` | 1759 | 949 | 810 | 0 |
 | `gys-sorular-eh-magdur-aile.json` | 1902 | 1632 | 270 | 0 |
 | `gys-sorular-eh-mali-ihale.json` | 476 | 469 | 7 | 0 |
 | `gys-sorular-eh-ortak.json` | 1984 | 1774 | 210 | 0 |
-| `gys-sorular-eh-tebligat.json` | 201 | 94 | 107 | 0 |
+| `gys-sorular-eh-tebligat.json` | 201 | 93 | 108 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 375 | 68 | 0 |
-| `gys-sorular-eh-yargi.json` | 2531 | 2246 | 285 | 0 |
+| `gys-sorular-eh-yargi.json` | 2531 | 2243 | 288 | 0 |
 | `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |
 | `gys-sorular-eski-havuz-5271_sayili_ceza_muhakemesi_kanunu-01.json` | 37 | 37 | 0 | 0 |
 | `gys-sorular-eski-havuz-denetlenen.json` | 395 | 395 | 0 | 0 |
