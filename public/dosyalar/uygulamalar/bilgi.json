@@ -652,6 +652,13 @@
   ],
   "yargilama-gideri": [
    {
+    "surum": "3.9.2",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "Tebligat gideri penceresinde karar tarihi Dolap'tan kendiliğinden dolar"
+    ]
+   },
+   {
     "surum": "3.9.1",
     "tarih": "2026-12-24",
     "notlar": [
@@ -802,13 +809,6 @@
     "tarih": "2026-12-23",
     "notlar": [
      "Döküm 657.com.tr ile birebir aynı. UYAP tebligat listesi (.xls, .xlsx) sayılıp tarihine göre eklenir. Başlamamış tarife gününe kadar gizlenir. Pencere boyutu değişince alttaki dönemler artık kesilmez."
-    ]
-   },
-   {
-    "surum": "3.4.13",
-    "tarih": "2026-12-23",
-    "notlar": [
-     "Açık temada düğme yazıları okunur hâle getirildi, ortak renk ve tema düzeni uygulandı."
     ]
    }
   ],
@@ -1048,6 +1048,14 @@
   ],
   "dolap": [
    {
+    "surum": "1.7.4",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "Aramaya 2024914 yazmak 2024/914 gibidir",
+     "Karar tarihi Yargılama Gideri penceresine geçer"
+    ]
+   },
+   {
     "surum": "1.7.3",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1184,14 +1192,6 @@
     "tarih": "2026-12-25",
     "notlar": [
      "Aynı ekranda sonradan gelen tebligat ve arama sonuçları da işlenir"
-    ]
-   },
-   {
-    "surum": "1.5.4",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Açılır kutudaki Tebliğ Edildi sonucu okunur",
-     "Yalnız UYAP'ın kendi pencereleri okunur"
     ]
    }
   ],
