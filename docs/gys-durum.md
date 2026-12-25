@@ -3,26 +3,26 @@
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
 Son üretim: 2026-12-25
+Son test koşusu: Denizcilik ve telsiz pasif partileri birlikte: tum gys testleri gecti (25.12.2026)
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **37590**
+- Toplam kayıt (dosyalar arası kopya dahil): **37747**
 - Benzersiz etkin soru kimliği: **18221**
 - Aktif (`pasif` değil): **18221**
-- Pasif (karantina/bekleyen dâhil): **19369**
+- Pasif (karantina/bekleyen dâhil): **19526**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18221 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
 | pasifNeden | Adet |
 |---|---|
-| `ham-kaynak-resmi-dogrulama-bekliyor` | 14176 |
+| `ham-kaynak-resmi-dogrulama-bekliyor` | 14276 |
 | `(belirtilmemiş)` | 1597 |
 | `guven-esigi-altinda` | 1130 |
 | `sistemde-tekrar` | 362 |
 | `yeniden-inceleme-bekliyor` | 361 |
-| `puanlama-bekliyor` | 243 |
+| `puanlama-bekliyor` | 300 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
 | `kapsam-disi` | 150 |
@@ -129,6 +129,8 @@ Son üretim: 2026-12-25
 | `gys-sorular-cikmis-2025.json` | 529 | 478 | 51 | 0 |
 | `gys-sorular-cikmis-ortak.json` | 110 | 69 | 41 | 0 |
 | `gys-sorular-cmk-yakalama.json` | 10 | 9 | 1 | 0 |
+| `gys-sorular-denizcilik-adb.json` | 135 | 0 | 135 | 0 |
+| `gys-sorular-denizcilik-gemiadami.json` | 22 | 0 | 22 | 0 |
 | `gys-sorular-dot-uretim.json` | 1 | 1 | 0 | 0 |
 | `gys-sorular-eh-657.json` | 1243 | 1083 | 160 | 0 |
 | `gys-sorular-eh-adalet-personel.json` | 809 | 725 | 84 | 0 |

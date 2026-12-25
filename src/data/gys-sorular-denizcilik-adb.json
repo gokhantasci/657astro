@@ -1,0 +1,4624 @@
+[
+ {
+  "id": "den-adb-0001",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 4",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "4"
+   }
+  ],
+  "soru": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmeliğe göre ADB 10 belgesi hangi tekneleri kullanmak için verilir?",
+  "dogru": [
+   "Tam boyu 10 metreye (dâhil) kadar olan özel tekneler"
+  ],
+  "yanlis": [
+   "Gövde boyu 24 metreye (dâhil) kadar olan özel tekneler",
+   "Tam boyu 12 metreye (dâhil) kadar olan özel tekneler",
+   "Gövde boyu 7 metreye (dâhil) kadar olan özel tekneler",
+   "Tam boyu 15 metreye (dâhil) kadar olan ticari yatlar",
+   "Gövde boyu 24 metreden büyük olan özel yatlar"
+  ],
+  "aciklama": "Yönetmeliğin 4. maddesinde ADB 10, tam boyu 10 metreye kadar olan özel tekneler için tanımlanır. 24 metre sınırı ADB 24 belgesine aittir ve gövde boyuyla ölçülür. ADB 10 için tam boy, ADB 24 için gövde boyu esas alınır.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "ADB 10: Tam boyu 10 metreye (dâhil) kadar özel tekne cinsindeki deniz araçlarını kullanmak için",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0002",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 4",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "4"
+   }
+  ],
+  "soru": "Özel tekne yeterlik yönetmeliğine göre ADB 24 belgesinin kapsadığı en büyük özel tekne ölçüsü aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Gövde boyu 24 metre"
+  ],
+  "yanlis": [
+   "Tam boyu 24 metre",
+   "Gövde boyu 20 metre",
+   "Tam boyu 10 metre",
+   "Gövde boyu 50 metre",
+   "Tam boyu 15 metre"
+  ],
+  "aciklama": "Yönetmeliğin 4. maddesine göre ADB 24, gövde boyu 24 metreye kadar olan özel tekneleri kapsar. Sınır tam boyla değil gövde boyuyla belirlenir; ADB 10 ise tam boyu 10 metre ile sınırlıdır.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "ADB 24: Gövde boyu 24 metreye (dâhil) kadar özel tekne cinsindeki deniz araçlarını kullanmak için",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0003",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 4",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "4"
+   }
+  ],
+  "soru": "Yönetmeliğe göre bir deniz aracının özel tekne sayılması için gövde boyu hangi aralıkta olmalıdır?",
+  "dogru": [
+   "2,5 metre ile 24 metre arasında"
+  ],
+  "yanlis": [
+   "2,5 metre ile 10 metre arasında",
+   "5 metre ile 24 metre arasında",
+   "7 metre ile 20 metre arasında",
+   "2,5 metre ile 12 metre arasında",
+   "4 metre ile 24 metre arasında"
+  ],
+  "aciklama": "Yönetmeliğin 4. maddesindeki özel tekne tanımı, gövde boyunu 2,5 metre ile 24 metre (dâhil) arasında belirler. 10 metre yalnız ADB 10 belge sınırıdır, tekne tanımı sınırı değildir. 24 metreden büyük yatlar özel yat sayılır.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "gövde boyu (LH) 2,5 metre (dâhil) ile 24 metre (dâhil) arasında olan",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0004",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 6",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "6"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre ADB 10 almak isteyen adayda aranan yaş şartı aşağıdakilerden hangisidir?",
+  "dogru": [
+   "16 yaşından gün almış olmak"
+  ],
+  "yanlis": [
+   "15 yaşını bitirmiş olmak",
+   "18 yaşından gün almış olmak",
+   "14 yaşından gün almış olmak",
+   "18 yaşını bitirmiş olmak",
+   "16 yaşını bitirmiş olmak"
+  ],
+  "aciklama": "Yönetmeliğin 6. maddesi ADB 10 için 16 yaşından gün almış olmayı arar. 18 yaşından gün almış olmak ADB 24 şartıdır. \"Gün almak\" ile \"bitirmek\" farklıdır: 16 yaşından gün almak için 15 yaşın dolması yeterlidir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "ADB 10 almak isteyen kişilerde; 1) 16 yaşından gün almış olmak",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0005",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 6",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "6"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre ADB 24 almak isteyen bir aday, yaş şartı yanında en az ne kadar süredir ADB 10 belgesine sahip olmalıdır?",
+  "dogru": [
+   "12 ay"
+  ],
+  "yanlis": [
+   "6 ay",
+   "24 ay",
+   "3 ay",
+   "36 ay",
+   "18 ay"
+  ],
+  "aciklama": "Yönetmeliğin 6. maddesine göre ADB 24 adayı en az 12 ay süreyle ADB 10 sahibi olmalıdır. 6 ay, bazı ihlallerde uygulanan belge askı süresidir ve bununla karıştırılmamalıdır.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "ADB 24 almak isteyen kişilerde; 1) 18 yaşından gün almış olmak, 2) En az 12 ay süreyle ADB 10 sahibi olmak",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0006",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 6",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "6"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre 18 yaşından küçük bir aday ADB 10 için başvurduğunda, diğer şartlara ek olarak hangi belgeyi sunmalıdır?",
+  "dogru": [
+   "Noter onaylı muvafakatname"
+  ],
+  "yanlis": [
+   "Okul müdürlüğünden izin yazısı",
+   "Kulüp onaylı sporcu lisansı",
+   "Liman başkanlığı yetki yazısı",
+   "Muhtarlıktan ikametgâh belgesi",
+   "Velinin e-Devlet üzerinden beyanı"
+  ],
+  "aciklama": "Yönetmeliğin 6. maddesi, 18 yaşından küçükler için EK-3 noter onaylı muvafakatname ister. Liman başkanlığı onaylı yetki yazısı ise teknenin başkasına kullandırılmasıyla ilgili EK-1 belgesidir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "18 yaşından küçük olanlar için EK-3’te yer alan noter onaylı muvafakatnameyi sunmak",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0007",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 5",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "5"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre 18 yaşından küçük ADB 10 sahibi bir kişi tam boyu 10 metreye kadar olan özel tekneyi hangi koşulla sevk ve idare edebilir?",
+  "dogru": [
+   "Yanında ADB 10 sahibi bir yetişkin bulunmasıyla"
+  ],
+  "yanlis": [
+   "Yalnız gündüz ve liman sınırı içinde kalmasıyla",
+   "Liman başkanlığından yazılı izin almasıyla",
+   "Teknenin makine gücünün on beygir gücünü aşmamasıyla",
+   "Velisinin noter onaylı yazılı yetki belgesi vermesiyle",
+   "Kıyıdan en çok bir mil uzaklaşmasıyla"
+  ],
+  "aciklama": "Yönetmeliğin 5. maddesine göre 18 yaşından küçük belge sahibi, en az ADB 10 sahibi bir yetişkinin gözetiminde tekne kullanabilir. Yönetmelik bunun için ayrıca bölge, mesafe veya saat sınırı koymaz.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "18 yaşından küçük ADB 10 sahibi kişiler, yanlarında bulunan en az ADB 10 sahibi bir yetişkinin gözetiminde",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0008",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 5",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "5"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre gövde boyu 18 metre olan bir özel teknenin sevk ve idaresi için ADB 24 dışında aşağıdaki belgelerden hangisi yeterlidir?",
+  "dogru": [
+   "Usta gemici yeterlik belgesi"
+  ],
+  "yanlis": [
+   "Gemici yeterlik belgesi",
+   "ADB 10 amatör denizci belgesi",
+   "Kısa mesafe telsiz ehliyeti",
+   "Güverte stajyeri cüzdanı",
+   "Balıkçı gemisi güverte tayfası belgesi"
+  ],
+  "aciklama": "Yönetmeliğin 5. maddesine göre gövde boyu 24 metreye kadar tekneler ADB 24 veya usta gemici ve üstü yeterlik sahibince kullanılır. Gemici yeterliği, 3 Temmuz 2026 değişikliğiyle yalnız tam boyu 10 metreye kadar tekneler için eklenmiştir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Gövde boyu 24 metreye kadar (dâhil) olan özel tekneler bölge, mesafe ve zaman sınırı olmaksızın en az ADB 24 veya usta gemici ve üstü yeterlik belgesi sahibi",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0009",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 5",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "5"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre makineli bir özel teknede amatör denizci belgesi aranmaması için makine gücü ne olmalıdır?",
+  "dogru": [
+   "On beygir gücünden düşük"
+  ],
+  "yanlis": [
+   "On beş beygir gücünden düşük",
+   "Yirmi beygir gücüne kadar",
+   "Beş beygir gücünden düşük",
+   "Elli beygir gücünden düşük",
+   "Yirmi beş beygir gücüne kadar"
+  ],
+  "aciklama": "Yönetmeliğin 5. maddesine göre makine gücü on beygirden düşük özel tekneleri kullananlardan ADB istenmez. Sınır \"düşük\" olarak konmuştur; tam on beygirlik tekne bu istisnaya girmez.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Makine gücü on beygir gücünden düşük özel tekneleri",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0010",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 5",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "5"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre özel teknelerin ticari amaçla kullanılmasına ilişkin kural aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Hiçbir şekilde ticari amaçla kullanılamaz"
+  ],
+  "yanlis": [
+   "Liman başkanlığı izniyle yaz aylarında kullanılabilir",
+   "Kaptanı ADB 24 sahibiyse yolcu taşıyabilir",
+   "En çok on iki yolcuyla ticari kullanılabilir",
+   "Yetki yazısı düzenlenirse kiralanabilir",
+   "Dernek adına kayıtlıysa ücretli tur yapabilir"
+  ],
+  "aciklama": "Yönetmeliğin 5. maddesi özel teknelerin hiçbir şekilde ticari amaçla kullanılamayacağını hükme bağlar. Yetki yazısı kullanım ehliyeti olan kişiye geçici kullandırma içindir, ticari kullanıma izin vermez.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Özel tekneler, hiçbir şekilde ticari amaçla kullanılamaz.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0011",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 5",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "5"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre uygunluk belgesi bulunmayan 9 metrelik bir özel teknede seyirde en fazla kaç kişi bulunabilir?",
+  "dogru": [
+   "9"
+  ],
+  "yanlis": [
+   "12",
+   "6",
+   "10",
+   "18",
+   "8"
+  ],
+  "aciklama": "Yönetmeliğin 5. maddesine göre uygunluk belgesi olmayan teknede kişi sayısı metre başına bir kişidir ve on ikiyi geçemez. 12 sayısı üst sınırdır, her tekne için verilen hak değildir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "uygunluk belgesi olmayan özel teknelerde seyirde en fazla bulunabilecek kişi sayısı metre başına bir kişi olmak üzere belirlenir ve bu sayı her halükârda on iki kişiyi geçemez",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0012",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 5",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "5"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre özel tekne sahibinin teknesini geçici olarak kullandırmak için düzenlediği EK-1 yetki yazısında, aşağıdakilerden kimler için noter veya liman başkanlığı onayı aranmaz?",
+  "dogru": [
+   "Eşi ve çocukları"
+  ],
+  "yanlis": [
+   "Kardeşleri ve anne babası",
+   "Aynı derneğin üyeleri",
+   "ADB 24 sahibi arkadaşları",
+   "Teknede çalışan gemiciler",
+   "Üçüncü dereceye kadar hısımları"
+  ],
+  "aciklama": "Yönetmeliğin 5. maddesine göre eş ve çocuklar için EK-1 yetki yazısında onay aranmaz. Kardeş ve anne baba bu istisnada sayılmaz; onlar için noter veya liman başkanlığı onayı gerekir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Özel tekne sahiplerinin eşi ve çocukları için düzenlenen EK-1 yetki yazılarında noter veya liman başkanlığı onayı aranmaz.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0013",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 5",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "5"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre bir derneğe ait özel tekneyi aşağıdakilerden hangisi kullanabilir?",
+  "dogru": [
+   "Dernekçe yetki yazısı verilen üye veya sporcu"
+  ],
+  "yanlis": [
+   "Amatör denizci belgesi bulunan herhangi bir kişi",
+   "Liman başkanlığınca görevlendirilen gemiadamı",
+   "Dernek başkanının sözlü izin verdiği ziyaretçi",
+   "Aidatını ödeyen ancak yetki yazısı olmayan üye",
+   "Noter onaylı muvafakatname sunan veli"
+  ],
+  "aciklama": "Yönetmeliğin 5. maddesine göre dernek ve vakıf teknelerini yalnız yetki yazısıyla yetkilendirilen üye ve sporcular kullanır. Belge sahibi olmak tek başına yetmez; yazılı yetki de gerekir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Dernek veya vakıflara ait özel tekneler ancak dernek veya vakıf tarafından yetki yazısı ile yetkilendirilen üye ve sporcuları tarafından kullanılabilir.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0014",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 9",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "9"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre amatör denizci belgesi sınavlarının yapılış biçimi aşağıdakilerden hangisidir?",
+  "dogru": [
+   "ADBS’de çevrimiçi çoktan seçmeli sınav"
+  ],
+  "yanlis": [
+   "Liman başkanlığında yazılı ve klasik usul sınav",
+   "Komisyon önünde sözlü mülakat",
+   "Teknede yalnız uygulamalı sınav",
+   "Yetkili kurumda kâğıt üzerinde test",
+   "ADBS’de çevrimiçi ödev teslimi ve sözlü sınav"
+  ],
+  "aciklama": "Yönetmeliğin 9. maddesi sınavın ADBS’de çevrimiçi ve en az dört seçenekli test olarak yapılacağını belirtir. Uygulama eğitimi ayrı bir aşamadır ve sınavın yerine geçmez.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "ADBS’de çevrimiçi olarak en az dört seçenekli çoktan seçmeli test yöntemiyle yapılır",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0015",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 10",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "10"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre amatör denizci belgesi sınavında başarılı sayılmak için 100 üzerinden en az kaç puan alınmalıdır?",
+  "dogru": [
+   "70"
+  ],
+  "yanlis": [
+   "50",
+   "60",
+   "75",
+   "80",
+   "65"
+  ],
+  "aciklama": "Yönetmeliğin 10. maddesine göre başarı notu 100 üzerinden en az 70 puandır. 50 ve 60 eski düzenlemelerde görülen değerlerdir; güncel eşik 70’tir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "100 tam puan üzerinden en az 70 puan almak gerekir",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0016",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 10",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "10"
+   }
+  ],
+  "soru": "Yürürlükteki yönetmeliğe göre amatör denizci belgesi sınavında en az kaç soru sorulur?",
+  "dogru": [
+   "25"
+  ],
+  "yanlis": [
+   "20",
+   "40",
+   "50",
+   "30",
+   "100"
+  ],
+  "aciklama": "Yönetmeliğin 10. maddesi sınavda en az yirmi beş soru sorulacağını belirtir. 50 soru önceki düzenlemelerden kalan bir bilgidir; güncel alt sınır 25’tir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "en az yirmi beş soru sorulur",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0017",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 8",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "8"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre amatör denizci sınavında başarısız olan bir aday aynı sınava toplam kaç kez katılabilir?",
+  "dogru": [
+   "Dört"
+  ],
+  "yanlis": [
+   "İki",
+   "Üç",
+   "Beş",
+   "Altı",
+   "Sınırsız"
+  ],
+  "aciklama": "Yönetmeliğin 8. maddesine göre aynı sınava en az bir gün arayla toplam dört kez girilebilir. Dördüncü başarısızlıkta teorik eğitim tekrarlanır.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Sınavlarda başarısız olanlar aynı sınav için en az bir gün arayla sınava toplam dört kez katılabilir.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0018",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 8",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "8"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre amatör denizci sınavında dördüncü kez başarısız olan aday için aşağıdakilerden hangisi doğrudur?",
+  "dogru": [
+   "Teorik eğitimi tekrarlar, uygulamadan muaftır"
+  ],
+  "yanlis": [
+   "Uygulama eğitimini tekrarlar, teoriden muaftır",
+   "Teorik ve uygulama eğitimlerini birlikte tekrarlar",
+   "Bir yıl boyunca yeni başvuru yapamaz",
+   "Eğitim tekrarı olmadan ertesi gün yeniden girer",
+   "Başvurusu kalıcı olarak iptal edilir"
+  ],
+  "aciklama": "Yönetmeliğin 8. maddesine göre dördüncü kez başarısız olan aday teorik eğitimi yeniden alır, uygulama eğitiminden muaf tutulur. Tekrar edilen yalnız teorik bölümdür.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Dördüncü kez başarısız olanlar ilgili sınavın teorik eğitimini tekrar almak zorundadır ancak ilgili uygulama eğitiminden muaf tutulurlar.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0019",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 8",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "8"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre çevrimiçi teorik eğitime başlayan ADB adayı eğitim konularını en fazla kaç gün içinde tamamlamalıdır?",
+  "dogru": [
+   "30"
+  ],
+  "yanlis": [
+   "15",
+   "60",
+   "90",
+   "45",
+   "120"
+  ],
+  "aciklama": "Yönetmeliğin 8. maddesine göre teorik eğitim 30 gün içinde tamamlanmazsa tekrarlanır. 90 gün, teoriden sonra uygulama eğitimine girme süresidir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Eğitim konularının teorik eğitime başlandıktan sonra en fazla 30 gün içerisinde tamamlanması gerekir.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0020",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 8",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "8"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre ADB 10 teorik eğitimini tamamlayan adayın uygulama eğitimine girmek için süresi kaç gündür?",
+  "dogru": [
+   "90"
+  ],
+  "yanlis": [
+   "30",
+   "60",
+   "180",
+   "45",
+   "365"
+  ],
+  "aciklama": "Yönetmeliğin 8. maddesi teorik eğitimden sonra 90 gün içinde uygulama eğitimine girilmesini zorunlu tutar. 30 günlük süre teorik eğitimin tamamlanmasına aittir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Teorik eğitimleri tamamlayanlar 90 gün içerisinde ADB 10 uygulama eğitimine girmek zorundadır.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0021",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 11",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "11"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre ADB sınavını kazanan kişi belge harcını kaç yıl içinde ödemezse başvuruya esas eğitim ve sınavları geçersiz sayılır?",
+  "dogru": [
+   "2 yıl"
+  ],
+  "yanlis": [
+   "1 yıl",
+   "3 yıl",
+   "5 yıl",
+   "10 yıl",
+   "4 yıl"
+  ],
+  "aciklama": "Yönetmeliğin 11. maddesine göre başarı tarihinden itibaren iki yıl içinde harç ödenmezse eğitim ve sınavlar geçersiz sayılır. 5 yıl, eski belge sahipleri için geçiş hükmündeki yenileme süresidir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "ADB sınavında başarılı olanlar, sınavda başarılı oldukları tarihten itibaren iki yıl içerisinde harçlarını ödeyerek belgelerine geçerlilik kazandırmadıkları takdirde",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0022",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 14",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "14"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre amatör denizci belgesinin gemiadamlığı bakımından hükmü aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Gemiadamı yeterlik belgesi yerine geçmez"
+  ],
+  "yanlis": [
+   "Gemici yeterliği yerine kullanılabilir",
+   "Liman seferinde kaptanlık yetkisi verir",
+   "Güverte stajyeri gemiadamı cüzdanı yerine geçer",
+   "Usta gemiciliğe geçişte deniz hizmeti sayılır",
+   "Yat kaptanlığı sınavından muaf tutar"
+  ],
+  "aciklama": "Yönetmeliğin 14. maddesi ADB’nin gemiadamı yeterlik belgesi yerine geçmeyeceğini açıkça belirtir. Belge yalnız özel tekneler ve maddede sayılan kiralık tekneler için kullanım hakkı verir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "ADB gemiadamı yeterlik belgesi yerine geçmez.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0023",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 11",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "11"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre denetim sırasında amatör denizci belgesi yerine geçen belge aşağıdakilerden hangisidir?",
+  "dogru": [
+   "e-Devlet’ten alınan kare kodlu çıktı"
+  ],
+  "yanlis": [
+   "Belgenin telefonla çekilmiş net fotoğrafı",
+   "Eğitim kurumunun verdiği katılım yazısı",
+   "Sınav sonuç ekranının ekran görüntüsü",
+   "Belge harcının ödendiğini gösteren banka dekontu",
+   "Sağlık raporunun onaylı bir örneği"
+  ],
+  "aciklama": "Yönetmeliğin 11. maddesine göre e-Devlet’ten alınan, çevrimiçi doğrulanabilen kare kodlu çıktı ADB yerine geçer ve ayrıca belge sorgulanmaz. Fotoğraf veya dekont bu niteliği taşımaz.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Aday tarafından e-Devlet üzerinden alınan ve çevrimiçi olarak doğrulanabilir kare kodlu çıktı ADB yerine geçer",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0024",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 16",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "16"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre aşağıdakilerden hangisi amatör denizci belgesinin iptal edilmesini gerektiren hâllerden __değildir__?",
+  "dogru": [
+   "Belgenin zarar görmesi nedeniyle yenilenmek istenmesi"
+  ],
+  "yanlis": [
+   "Yönetmelikteki alma şartlarından birinin kaybedilmesi",
+   "Belge sahibinin kendi isteğiyle belgeyi iade etmesi",
+   "Belge sahibinin vefat ettiğinin kayda geçmesi",
+   "Belge hakkında iptal yönünde mahkeme kararı bulunması"
+  ],
+  "aciklama": "Yönetmeliğin 16. maddesi iptal hâllerini şart kaybı, iade, vefat ve mahkeme kararı olarak sayar. Zarar gören belge ise 13. maddeye göre yenilenir; iptal sebebi değildir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "kişinin Yönetmelikte belirtilen şartlardan herhangi birini kaybetmesi, kendi isteği ile belgesini iade etmesi, vefatı veya mahkeme kararı olması hâlinde",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0025",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 18",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "18"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre başkasına ait özel tekneyi yetki yazısı olmadan kullanan ADB sahibinin belgesi ne kadar süreyle askıya alınır?",
+  "dogru": [
+   "6 ay"
+  ],
+  "yanlis": [
+   "1 ay",
+   "3 ay",
+   "12 ay",
+   "2 yıl",
+   "9 ay"
+  ],
+  "aciklama": "Yönetmeliğin 18. maddesine göre yetki yazısız kullanımda belge 6 ay askıya alınır. Tekne sahibine ise ayrıca tekne boyuna göre metre başına idari para cezası verilir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Başkasına ait bir özel tekneyi EK-1’de tanımlı yetki yazısı olmadan kullananların Amatör Denizci Belgeleri 6 ay süreyle askıya alınır.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0026",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 18",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "18"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre özel tekne ile seyirde, kan alkol seviyesi hangi oranın üzerinde ölçülürse amatör denizci belgesi askıya alınır?",
+  "dogru": [
+   "%0,05"
+  ],
+  "yanlis": [
+   "%0,02",
+   "%0,08",
+   "%0,10",
+   "%0,25",
+   "%0,50"
+  ],
+  "aciklama": "Yönetmeliğin 18. maddesine göre BAC %0,05’in (nefeste 0,25) üzerindeyse belge 6 ay askıya alınır. 0,25 sayısı nefes ölçümünün karşılığıdır, yüzde olarak kan değeri değildir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Nefeste saptanan kan alkol seviyesi (BAC) %0,05 ya da 0,25",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0027",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 18",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "18"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre belgesi askıdayken özel tekne kullanan kişiye verilecek idari para cezası hangi ölçüye göre hesaplanır?",
+  "dogru": [
+   "Teknenin tam boyu"
+  ],
+  "yanlis": [
+   "Teknenin gövde boyu",
+   "Teknenin makine gücü",
+   "Teknenin gros tonilatosu",
+   "Teknedeki kişi sayısı",
+   "Teknenin genişliği"
+  ],
+  "aciklama": "Yönetmeliğin 18. maddesine göre ceza, metre başına belirlenen tutarın teknenin tam boyuyla çarpılmasıyla bulunur. Hesapta bir metreden küçük değerler dikkate alınmaz.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "her bir metre için 2.500 Türk lirası olmak üzere tekne tam boyu üzerinden hesaplanarak idari para cezası uygulanır",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0028",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 5",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "5"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre özel teknede seyir sırasında bulundurulması zorunlu olan tekneye ait belge aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Bağlama kütüğü ruhsatnamesi veya gemi sicil tasdiknamesi"
+  ],
+  "yanlis": [
+   "Gemiadamı donatımında asgari emniyet belgesi ile gemi jurnali",
+   "Denize elverişlilik belgesi ile yola elverişlilik belgesi örneği",
+   "Uluslararası tonilato belgesi ve yük sertifikası",
+   "Teknenin satış faturası ile vergi levhası",
+   "Liman çıkış belgesi ve yolcu listesi"
+  ],
+  "aciklama": "Yönetmeliğin 5. maddesi bu iki belgeden tekneye düzenlenmiş olanın seyirde bulundurulmasını zorunlu tutar; çevrimiçi doğrulanabiliyorsa fiziki ibraz aranmaz. Diğer sayılanlar ticari gemi belgeleridir.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Tekneye düzenlenmiş bağlama kütüğü ruhsatnamesinin veya gemi sicil tasdiknamesinin seyir esnasında teknede bulundurulması ve denetimlerde ibrazı zorunludur.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0029",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. 18",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "18"
+   }
+  ],
+  "soru": "Özel Tekne Yeterlikleri Yönetmeliğine göre kapasitesinden fazla kişiyle yola çıkan bir özel tekne hukuken nasıl değerlendirilir?",
+  "dogru": [
+   "Yolculuğuna izin verilmemiş sayılır"
+  ],
+  "yanlis": [
+   "Yalnız yazılı uyarıyla yola devam eder",
+   "Bağlama kütüğünden re’sen silinir",
+   "Ticari yat statüsüne geçirilir",
+   "Sahibinin belgesi süresiz iptal edilir",
+   "Seyri liman seferiyle sınırlandırılır"
+  ],
+  "aciklama": "Yönetmeliğin 18. maddesine göre bu tekneler yolculuğuna izin verilmemiş sayılır ve 4922 sayılı Kanunun 21. maddesine göre işlem yapılır. Yönetmelik bu hâlde sicilden silme öngörmez.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "Yolcu taşıma kapasitesinden fazla kişiyle yola çıkan özel tekneler ve yatlar ile ticari maksatla yolcu veya yük taşıyanlar, “yolculuğuna izin verilmemiş” sayılır",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0030",
+  "kanun": "adb",
+  "bolum": "adb:mevzuat",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "Özel Tekneler Yön. m. GEÇİCİ 1",
+  "maddeler": [
+   {
+    "kanun": "ozel-tekne-yon",
+    "madde": "GEÇİCİ 1"
+   }
+  ],
+  "soru": "Yönetmelikten önce ADB almış ve süresi içinde ADB 24 teorik eğitimiyle belgesini yenilememiş kişinin belgesi neye denk kabul edilir?",
+  "dogru": [
+   "ADB 10 belgesine"
+  ],
+  "yanlis": [
+   "ADB 24 belgesine",
+   "Gemici yeterliğine",
+   "Geçersiz bir belgeye",
+   "Usta gemici yeterliğine",
+   "Güverte stajyerliğine"
+  ],
+  "aciklama": "Geçici 1. maddeye göre 5 yıl içinde yenilenmeyen eski belgeler ADB 10’a denk sayılır. Belge geçersiz olmaz; yalnız kullanım sınırı 10 metre olarak uygulanır.",
+  "kaynak": "Özel Teknelerin Donatımı ve Özel Tekneleri Kullanacak Kişilerin Yeterlikleri Hakkında Yönetmelik (RG 17.01.2026/33140, değişik 03.07.2026/33299)",
+  "mevzuatUrl": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260117-12.htm",
+  "mevzuatAlinti": "yürürlüğe girdiği tarihten itibaren 5 yıl içinde ADB 24 teorik eğitimini tamamlayarak belgelerini yenilememeleri hâlinde mevcut belgeleri ADB 10 belgesine denk kabul edilir",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0031",
+  "kanun": "adb",
+  "bolum": "adb:catisma-genel",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 3",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "3"
+   }
+  ],
+  "soru": "Denizde Çatışmayı Önleme Kurallarına (COLREG) göre \"kuvvetle yürütülen tekne\" deyimi neyi anlatır?",
+  "dogru": [
+   "Makine ile yürütülen her tekneyi"
+  ],
+  "yanlis": [
+   "Boyu 12 metreyi geçen her tekneyi",
+   "Yalnız içten yanmalı motorlu yük gemisini",
+   "Yelkenle seyreden bütün tekneleri",
+   "Yedek çeken römorkör sınıfını",
+   "Makinesiyle yük taşıyan ticaret gemisini"
+  ],
+  "aciklama": "COLREG Kural 3’e göre makine ile yürütülen her tekne kuvvetle yürütülen teknedir. Boy, yük veya motor türü ayrımı yapılmaz; yalnız yelkenle giden tekne bu sınıfa girmez.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "The term “power-driven vessel” means any vessel propelled by machinery.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0032",
+  "kanun": "adb",
+  "bolum": "adb:catisma-genel",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 3",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "3"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yelken basmış bir teknenin çatışmayı önleme kuralları bakımından yelkenli tekne sayılması için hangi koşul aranır?",
+  "dogru": [
+   "Varsa makinesinin kullanılmıyor olması"
+  ],
+  "yanlis": [
+   "Teknede hiçbir itici makine bulunmaması",
+   "Boyunun 20 metreden küçük olması",
+   "Yalnız gündüz seyrediyor olması",
+   "Yalnız ana yelkenin açılmış durumda olması",
+   "Makinenin yalnız rölantide ileri vitesle çalışması"
+  ],
+  "aciklama": "Kural 3’e göre yelkenli tekne, makinesi olsa bile onu kullanmadan yelkenle giden teknedir. Yelken açıkken makine de ileri yol veriyorsa tekne kuvvetle yürütülen tekne sayılır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "The term “sailing vessel” means any vessel under sail provided that propelling machinery, if fitted, is not being used.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0033",
+  "kanun": "adb",
+  "bolum": "adb:catisma-genel",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 3",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "3"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre aşağıdakilerden hangisi kurallar anlamında \"balık avlamakla meşgul tekne\" sayılmaz?",
+  "dogru": [
+   "Manevrayı kısıtlamayan sürütme oltasıyla avlanan tekne"
+  ],
+  "yanlis": [
+   "Ağ atarak manevrası kısıtlanmış balıkçı teknesi",
+   "Trol takımı sürüten orta boy balıkçı teknesi",
+   "Uzun paraketa toplayan ve rotasını değiştiremeyen tekne",
+   "Çevirme ağıyla çalışan ve manevrası belirgin güçleşen tekne"
+  ],
+  "aciklama": "Kural 3’e göre sürütme oltası gibi manevrayı kısıtlamayan takımla avlanan tekne bu tanıma girmez. Belirleyici olan avlanmak değil, takımın manevra yeteneğini kısıtlamasıdır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "does not include a vessel fishing with trolling lines or other fishing apparatus which do not restrict manoeuvrability",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0034",
+  "kanun": "adb",
+  "bolum": "adb:catisma-genel",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 3",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "3"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre aşağıdaki durumlardan hangisinde bulunan tekne \"seyir hâlinde\" sayılır?",
+  "dogru": [
+   "Makinesi durmuş, akıntıda sürüklenen tekne"
+  ],
+  "yanlis": [
+   "Demir üzerinde akıntıyla salınan tekne",
+   "Rıhtıma halatla bağlı bekleyen tekne",
+   "Sığlığa oturmuş, yerinden kımıldayamayan tekne",
+   "Kıyıya kıçtan halatla emniyetlice bağlanmış tekne"
+  ],
+  "aciklama": "Kural 3’e göre demirde, kıyıya bağlı veya oturmuş olmayan tekne seyir hâlindedir. Sudan geçiş yapmaması seyir hâli sayılmasını engellemez; bu ayrım özellikle sis işaretlerinde önem taşır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "The word “underway” means that a vessel is not at anchor, or made fast to the shore, or aground.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0035",
+  "kanun": "adb",
+  "bolum": "adb:catisma-genel",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 3",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "3"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre iki teknenin \"birbirini görür durumda\" sayılması için ne gerekir?",
+  "dogru": [
+   "Birinin diğerinden gözle gözlenebilmesi"
+  ],
+  "yanlis": [
+   "Her ikisinin radar ekranında görünmesi",
+   "Aralarında VHF bağlantısı kurulmuş olması",
+   "Birbirlerinin sis işaretini duymaları",
+   "Aralarındaki mesafenin bir milden az olması",
+   "Otomatik tanımlama sisteminde izlenmeleri"
+  ],
+  "aciklama": "Kural 3 görür durumda olmayı yalnız gözle gözlemeye bağlar. Radarla veya sesle fark etmek yeterli değildir; bu durumda kısıtlı görüş kuralları (Kural 19) gündeme gelir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "Vessels shall be deemed to be in sight of one another only when one can be observed visually from the other.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0036",
+  "kanun": "adb",
+  "bolum": "adb:catisma-genel",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 3",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "3"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre dümen arızası gibi olağanüstü bir nedenle kuralların istediği manevrayı yapamayan ve başka teknenin yolundan çekilemeyen tekne nasıl adlandırılır?",
+  "dogru": [
+   "Kumanda altında bulunmayan tekne"
+  ],
+  "yanlis": [
+   "Manevra yeteneği kısıtlı tekne",
+   "Su çekimi nedeniyle kısıtlı tekne",
+   "Yol hakkına sahip yedekli tekne",
+   "Karaya oturmuş ve bekleyen tekne",
+   "Kısıtlı görüşte yol kesen tekne"
+  ],
+  "aciklama": "Kural 3’e göre olağanüstü bir durum yüzünden manevra yapamayan tekne kumanda altında bulunmayan teknedir. Manevra yeteneği kısıtlı teknede sebep arıza değil yapılan işin niteliğidir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "is unable to manoeuvre as required by these Rules and is therefore unable to keep out of the way of another vessel",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0037",
+  "kanun": "adb",
+  "bolum": "adb:catisma-genel",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 3",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "3"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre aşağıdakilerden hangisi yaptığı işin niteliği nedeniyle \"manevra yeteneği kısıtlı tekne\" sayılır?",
+  "dogru": [
+   "Denizaltı kablosu döşeyen tekne"
+  ],
+  "yanlis": [
+   "Dümeni arızalanmış yük gemisi",
+   "Makinesi durmuş gezi teknesi",
+   "Derin su çekimiyle dar kanaldan geçen tanker",
+   "Sürütme oltasıyla avlanan küçük tekne",
+   "Demirde yük bekleyen kuru yük gemisi"
+  ],
+  "aciklama": "Kural 3, seyir işareti, kablo veya boru hattı döşeme ve bakım işindeki tekneyi manevra yeteneği kısıtlı sayar. Arızalı tekne kumanda altında değildir; derin su çekimli gemi ayrı bir sınıftır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "a vessel which from the nature of her work is restricted in her ability to manoeuvre",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0038",
+  "kanun": "adb",
+  "bolum": "adb:catisma-genel",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 3",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "3"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre aşağıdakilerden hangisi tek başına kurallardaki \"kısıtlı görüş\" hâlini oluşturan nedenlerden biri __değildir__?",
+  "dogru": [
+   "Aysız ve açık bir gecenin karanlığı"
+  ],
+  "yanlis": [
+   "Yoğun sis tabakasının çökmesi",
+   "Şiddetli sağanak yağışın başlaması",
+   "Yoğun kar yağışının bölgede etkili olması",
+   "Kum fırtınasının görüş alanını kapatması"
+  ],
+  "aciklama": "Kural 3 kısıtlı görüşü sis, pus, kar, sağanak, kum fırtınası ve benzeri nedenlere bağlar. Açık bir gecenin karanlığı görüşü bu anlamda kısıtlamaz; o durumda fener kuralları uygulanır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "The term “restricted visibility” means any condition in which visibility is restricted by fog, mist, falling snow, heavy rainstorms, sandstorms or any other similar causes.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0039",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 5",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "5"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre her teknede uygun gözcülük ne zaman sürdürülmelidir?",
+  "dogru": [
+   "Her zaman"
+  ],
+  "yanlis": [
+   "Yalnız gün batımından sonra",
+   "Yalnız kısıtlı görüş koşullarında",
+   "Trafik ayırım düzenine girildiğinde",
+   "Başka bir tekne radarda görüldüğünde",
+   "Limana giriş ve çıkış sırasında"
+  ],
+  "aciklama": "Kural 5, her teknenin her zaman görme, işitme ve eldeki bütün uygun araçlarla gözcülük yapmasını ister. Yalnız gece veya sisli havaya özgü bir yükümlülük değildir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "Every vessel shall at all times maintain a proper look-out by sight and hearing",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0040",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 6",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "6"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre \"Emniyetli hız\" aşağıdakilerden hangisiyle tanımlanır?",
+  "dogru": [
+   "Çatışmadan kaçınmaya ve uygun mesafede durmaya imkân veren hız"
+  ],
+  "yanlis": [
+   "Kıyı sularında her tekne için on knot olarak sabitlenen en yüksek seyir hızı",
+   "Makinenin en düşük devirde dümen dinletebildiği, değişmeyen en küçük hız",
+   "Varış saatini bozmadan yakıtı en az tüketecek şekilde seçilen hız",
+   "Yol hakkı olan teknenin karşıdakine göre yarıya indirmesi gereken hız"
+  ],
+  "aciklama": "Kural 6’ya göre emniyetli hız, etkili hareket yapılmasına ve koşullara uygun mesafede durulmasına imkân veren hızdır. Kurallar tek bir sayısal hız vermez; görüş, trafik ve manevra yeteneği birlikte değerlendirilir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "so that she can take proper and effective action to avoid collision and be stopped within a distance appropriate to the prevailing circumstances and conditions",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0041",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 6",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "6"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre bütün tekneler için emniyetli hız belirlenirken dikkate alınacak etkenlerden biri aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Gece kıyı ışıklarının yarattığı arka plan ışığı"
+  ],
+  "yanlis": [
+   "Teknenin bağlama limanının bulunduğu şehir",
+   "Teknedeki yolcuların limana varmak istediği saat",
+   "Makinenin garanti süresinin ne kadarının kaldığı",
+   "Teknenin boya renginin gündüz görünme derecesi"
+  ],
+  "aciklama": "Kural 6, gece kıyı ışıkları veya teknenin kendi ışığının yansıması gibi arka plan aydınlığını etkenler arasında sayar. Varış saati gibi ticari istekler emniyetli hız ölçütü değildir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "at night the presence of background light such as from shore lights or from back scatter of her own lights",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0042",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 7",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "7"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre çatışma tehlikesi bulunup bulunmadığı konusunda kuşku duyan kaptan nasıl hareket eder?",
+  "dogru": [
+   "Tehlikenin var olduğunu kabul eder"
+  ],
+  "yanlis": [
+   "Tehlike kesinleşene kadar hızını korur",
+   "Karşı teknenin telsiz çağrısını bekler",
+   "Tehlikenin bulunmadığını varsayar",
+   "Yol hakkının kendisinde olduğunu kabul eder",
+   "Mesafe yarım mile ininceye kadar gözler"
+  ],
+  "aciklama": "Kural 7’ye göre kuşku varsa çatışma tehlikesi var sayılır. Kesinlik beklemek veya karşı tarafın davranmasını ummak bu kurala aykırıdır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "If there is any doubt such risk shall be deemed to exist.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0043",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 7",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "7"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yaklaşan bir teknenin hangi durumu çatışma tehlikesinin varlığına işaret eder?",
+  "dogru": [
+   "Pusula kerterizinin belirgin biçimde değişmemesi"
+  ],
+  "yanlis": [
+   "Pusula kerterizinin hızla baş tarafa doğru kayması",
+   "Aradaki mesafenin sürekli artıyor görünmesi",
+   "Teknenin yalnız pupa fenerinin seçilmesi",
+   "Kerterizin her ölçümde düzenli olarak kıça açılması",
+   "Teknenin ufukta demirde olduğunun görülmesi"
+  ],
+  "aciklama": "Kural 7’ye göre yaklaşan teknenin kerterizi değişmiyorsa çatışma tehlikesi vardır. Çok büyük gemi veya yedekli tekneye yakın mesafede kerteriz değişse bile tehlike sürebilir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "such risk shall be deemed to exist if the compass bearing of an approaching vessel does not appreciably change",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0044",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 7",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "7"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre radarda yeni beliren bir hedef için tek bir gözleme dayanarak hüküm verilmesi hakkında kural ne ister?",
+  "dogru": [
+   "Yetersiz bilgiye dayanan varsayımda bulunulmamasını"
+  ],
+  "yanlis": [
+   "İlk gözleme göre derhal iskeleye dönülmesini",
+   "Hedefin hareketsiz, sabit bir şamandıra sayılmasını",
+   "Radar kapatılıp yalnız gözle izlenmesini",
+   "Hedefin kendisinden daha yavaş olduğunun kabul edilmesini",
+   "Yol hakkının ilk gözlemi yapan tekneye tanınmasını"
+  ],
+  "aciklama": "Kural 7 özellikle yetersiz radar bilgisine dayanarak varsayım yapılmamasını ister. Radar plot ya da eşdeğer sistemli gözlemle hedefin hareketi belirlenmelidir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "Assumptions shall not be made on the basis of scanty information, especially scanty radar information.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0045",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 8",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "8"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre çatışmayı önlemek için rota ve hız değişikliği yapılırken aşağıdakilerden hangisinden kaçınılmalıdır?",
+  "dogru": [
+   "Art arda yapılan küçük değişikliklerden"
+  ],
+  "yanlis": [
+   "Tek seferde yapılan belirgin dönüşten",
+   "Hızın gerektiğinde tamamen kesilmesinden",
+   "Hareketin vakit varken başlatılmasından",
+   "Emniyetli mesafeden geçecek manevradan",
+   "Etkinin diğer tekne geçene dek izlenmesinden"
+  ],
+  "aciklama": "Kural 8’e göre küçük ve art arda değişiklikler karşı tekne tarafından fark edilemez. Değişiklik gözle veya radarda açıkça anlaşılacak kadar büyük olmalıdır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "a succession of small alterations of course and/or speed should be avoided",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0046",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 8",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "8"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yeterli deniz alanı varsa yakın geçiş durumundan kaçınmak için en etkili hareket aşağıdakilerden hangisi olabilir?",
+  "dogru": [
+   "Vaktinde ve belirgin biçimde yapılan rota değişikliği"
+  ],
+  "yanlis": [
+   "Hızı artırıp karşı teknenin başından geçmek",
+   "Rotayı birkaç derecelik küçük adımlarla sık sık değiştirmek",
+   "Makineyi durdurmadan yalnız düdük çalmak",
+   "Telsizle karşılıklı anlaşana kadar rota ve hızı korumak"
+  ],
+  "aciklama": "Kural 8’e göre yeterli alan varsa vaktinde, büyük ve yeni bir yakın durum yaratmayan rota değişikliği en etkili hareket olabilir. Yalnız ses işareti vermek çatışmayı önlemez.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "alteration of course alone may be the most effective action to avoid a close-quarters situation provided that it is made in good time, is substantial",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0047",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 8",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "8"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre durumu değerlendirmek için daha fazla zamana ihtiyaç duyan tekne ne yapmalıdır?",
+  "dogru": [
+   "Hızını azaltmalı veya yolunu tamamen kesmelidir"
+  ],
+  "yanlis": [
+   "Hızını artırıp bölgeyi olabildiğince çabuk terk etmelidir",
+   "Rotasını koruyup fenerlerini söndürmelidir",
+   "Demir atıp yedek çağrısında bulunmalıdır",
+   "İskeleye küçük açılarla art arda dönüp ilerlemelidir"
+  ],
+  "aciklama": "Kural 8 gerektiğinde hızın azaltılmasını, makinenin durdurulması veya tornistanla yolun tamamen kesilmesini ister. Hız artırmak değerlendirme süresini kısaltır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0048",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 9",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "9"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre dar kanalda kanal boyunca seyreden tekne nereden gitmelidir?",
+  "dogru": [
+   "Sancak tarafındaki dış sınıra olabildiğince yakın"
+  ],
+  "yanlis": [
+   "İskele tarafındaki dış sınıra olabildiğince yakından",
+   "Kanalın tam ortasından geçen hayali hattın üzerinden",
+   "Akıntının en zayıf olduğu taraftan",
+   "Karşıdan gelen teknenin geçtiği taraftan",
+   "Derinliğin en az olduğu iç hattan"
+  ],
+  "aciklama": "Kural 9’a göre tekne, emniyetli ve uygulanabilir olduğu ölçüde kendi sancağındaki dış sınıra yakın seyreder. Ortadan gitmek karşı yönden gelenin yolunu kapatır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "shall keep as near to the outer limit of the channel or fairway which lies on her starboard side as is safe and practicable",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0049",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 9",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "9"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre dar kanalda ancak kanal içinde emniyetle seyredebilen bir geminin geçişine engel olmaması gereken tekne aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Boyu 20 metreden küçük tekne"
+  ],
+  "yanlis": [
+   "Kumanda altında bulunmayan büyük gemi",
+   "Manevra yeteneği kısıtlı tarak gemisi",
+   "Boyu 100 metreyi aşan konteyner gemisi",
+   "Su çekimiyle kısıtlı başka bir tanker"
+  ],
+  "aciklama": "Kural 9’a göre 20 metreden küçük tekneler ve yelkenliler bu gemilerin geçişine engel olmaz. Yelkenli olmak bu durumda yol hakkı kazandırmaz.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "A vessel of less than 20 metres in length or a sailing vessel shall not impede the passage of a vessel which can safely navigate only within a narrow channel or fairway.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0050",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 9",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "9"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre durum elverdiği sürece teknelerin demirlemekten kaçınması gereken yer aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Dar kanalın içi"
+  ],
+  "yanlis": [
+   "Liman demir yeri",
+   "Kıyıya yakın koy içi",
+   "Marina dışındaki açık sığlık",
+   "Demirlemeye ayrılmış saha",
+   "Rüzgâr altındaki korunaklı koy"
+  ],
+  "aciklama": "Kural 9 dar kanalda demirlemekten kaçınılmasını ister. Demir yerleri ve korunaklı koylar ise bu yasağın konusu değildir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "Any vessel shall, if the circumstances of the case admit, avoid anchoring in a narrow channel.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0051",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 10",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "10"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre trafik ayırım düzenindeki bir şeridi geçmek zorunda olan tekne nasıl geçer?",
+  "dogru": [
+   "Trafik akışına olabildiğince dik rotayla"
+  ],
+  "yanlis": [
+   "Trafik akışıyla en küçük açıyı yapacak bir rotayla",
+   "Akışın ters yönüne paralel, kısa süreli bir rotayla",
+   "Ayırım hattı boyunca ilerleyip uygun yerden",
+   "Akışla kırk beş derecelik sabit açıyla",
+   "Önündeki geminin başından en yakın hatla"
+  ],
+  "aciklama": "Kural 10’a göre şerit, trafiğin genel yönüne olabildiğince dik bir pruva ile geçilir. Küçük açı kuralı şeride yandan katılma ve ayrılma içindir, karşıdan karşıya geçiş için değildir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "shall cross on a heading as nearly as practicable at right angles to the general direction of traffic flow",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0052",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 10",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "10"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre trafik şeridine yan taraftan katılan tekne, trafik akışının genel yönüyle nasıl bir açı yapmalıdır?",
+  "dogru": [
+   "Olabildiğince küçük bir açı"
+  ],
+  "yanlis": [
+   "Doksan dereceye yakın bir açı",
+   "En az kırk beş derecelik açı",
+   "Akışın tersine geniş bir açı",
+   "Altmış derecelik sabit bir açı"
+  ],
+  "aciklama": "Kural 10’a göre katılma ve ayrılma normalde şeridin uçlarında yapılır; yandan yapılacaksa açı olabildiğince küçük tutulur. Dik açı yalnız şeridi karşıdan karşıya geçerken aranır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "shall do so at as small an angle to the general direction of traffic flow as practicable",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0053",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 10",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "10"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre bitişik trafik şeridini emniyetle kullanabilecek olsa bile kıyı trafik bölgesini kullanabilen tekne aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Boyu 20 metreden küçük tekne"
+  ],
+  "yanlis": [
+   "Boyu 50 metrelik kuru yük gemisi",
+   "Transit geçen büyük bir tanker",
+   "Yedek çeken açık deniz römorkörü",
+   "Boyu 30 metrelik yolcu gemisi"
+  ],
+  "aciklama": "Kural 10’a göre 20 metreden küçük tekneler, yelkenliler ve balık avlayan tekneler kıyı trafik bölgesini kullanabilir. Diğer tekneler şeridi emniyetle kullanabiliyorsa bölgeyi kullanmaz.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "vessels of less than 20 metres in length, sailing vessels and vessels engaged in fishing may use the inshore traffic zone",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0054",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 12",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "12"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre çatışma tehlikesi bulunan iki yelkenliden rüzgârı farklı taraflardan alanlarda hangisi yol verir?",
+  "dogru": [
+   "Rüzgârı iskeleden alan tekne"
+  ],
+  "yanlis": [
+   "Rüzgârı sancaktan alan tekne",
+   "Boyu daha büyük olan tekne",
+   "Daha hızlı yol alan tekne",
+   "Rüzgâr altında kalan tekne",
+   "Kıyıya daha yakın olan tekne"
+  ],
+  "aciklama": "Kural 12’ye göre rüzgâr farklı taraflardaysa rüzgârı iskeleden alan yelkenli yol verir. Rüzgâr üstü ve altı ayrımı yalnız iki tekne de rüzgârı aynı taraftan alıyorsa uygulanır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "when each has the wind on a different side, the vessel which has the wind on the port side shall keep out of the way of the other",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0055",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 12",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "12"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre rüzgârı aynı taraftan alan iki yelkenli arasında çatışma tehlikesi doğarsa hangisi yol verir?",
+  "dogru": [
+   "Rüzgâr üstündeki tekne"
+  ],
+  "yanlis": [
+   "Rüzgâr altındaki tekne",
+   "Sancak tarafta görünen tekne",
+   "Daha küçük yelken alanlı tekne",
+   "Daha yavaş yol alan tekne",
+   "Sonradan rota değiştiren tekne"
+  ],
+  "aciklama": "Kural 12’ye göre iki tekne de rüzgârı aynı taraftan alıyorsa rüzgâr üstündeki, rüzgâr altındakine yol verir. Rüzgâr altındaki teknenin manevra imkânı daha sınırlıdır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "when both have the wind on the same side, the vessel which is to windward shall keep out of the way of the vessel which is to leeward",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0056",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 12",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "12"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yelkenlilerin yol verme kurallarında rüzgâr üstü tarafı nasıl belirlenir?",
+  "dogru": [
+   "Ana yelkenin taşındığı tarafın karşısı"
+  ],
+  "yanlis": [
+   "Ana yelkenin taşındığı taraf",
+   "Flok yelkeninin açılmış olduğu borda tarafı",
+   "Teknenin yattığı alçak borda",
+   "Dümenin sürekli basılı tutulduğu taraf",
+   "Akıntının geldiği borda"
+  ],
+  "aciklama": "Kural 12’ye göre rüzgâr üstü, ana yelkenin bulunduğu tarafın karşı tarafıdır. Ana yelken sancaktaysa tekne rüzgârı iskeleden alıyor demektir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "the windward side shall be deemed to be the side opposite to that on which the mainsail is carried",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0057",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 13",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "13"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre bir teknenin başka bir tekneye yetişip geçtiği durumda yol verme yükümlülüğü kimdedir?",
+  "dogru": [
+   "Yetişen teknededir"
+  ],
+  "yanlis": [
+   "Yetişilen teknededir",
+   "Daha küçük olan teknededir",
+   "Makineli olan teknededir",
+   "Sancak tarafta kalan teknededir",
+   "Her iki teknede eşit olarak"
+  ],
+  "aciklama": "Kural 13’e göre yetişen her tekne yetiştiği tekneden sakınır. Bu kural tekne türü ayrımı yapmaz; yetişen yelkenli de makineli tekneye yol verir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "any vessel overtaking any other shall keep out of the way of the vessel being overtaken",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0058",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 13",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "13"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre bir teknenin \"yetişen\" sayılması için diğer tekneye hangi yönden yaklaşması gerekir?",
+  "dogru": [
+   "Kemere hizasının 22,5 dereceden daha gerisinden"
+  ],
+  "yanlis": [
+   "Tam kemere hizasının 22,5 derece ilerisinden",
+   "Pruva hattının 22,5 derece sağından ya da solundan",
+   "Kemere hizasının 45 dereceden daha baş tarafından",
+   "Borda fenerinin görüldüğü herhangi bir yönden",
+   "Başomuzluk yönünden 11,25 derecelik kesimden"
+  ],
+  "aciklama": "Kural 13’e göre kemerenin 22,5 dereceden daha gerisinden yaklaşan tekne yetişendir; gece yalnız pupa fenerini görür, borda fenerlerini göremez. Borda feneri görülüyorsa durum yetişme değildir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "coming up with another vessel from a direction more than 22.5 degrees abaft her beam",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0059",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 13",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "13"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yetişme durumunda olup olmadığından emin olamayan tekne ne yapar?",
+  "dogru": [
+   "Kendisini yetişen tekne sayar"
+  ],
+  "yanlis": [
+   "Kendisini yol hakkı olan sayar",
+   "Durumu aykırı geçiş kabul eder",
+   "Karşı teknenin işaretini bekler",
+   "Rota ve hızını aynen korur",
+   "Kendisini pruva pruvaya sayar"
+  ],
+  "aciklama": "Kural 13’e göre kuşku hâlinde tekne yetişen olduğunu kabul eder ve yol verir. Sonradan kerteriz değişse de bu yükümlülük tekne tamamen geçip neta olana kadar sürer.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "When a vessel is in any doubt as to whether she is overtaking another, she shall assume that this is the case",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0060",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 14",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "14"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre kuvvetle yürütülen iki tekne pruva pruvaya yaklaşıyorsa ne yapmalıdır?",
+  "dogru": [
+   "Her ikisi de rotasını sancağa değiştirmelidir"
+  ],
+  "yanlis": [
+   "Her ikisi de rotasını iskeleye doğru değiştirmelidir",
+   "Yalnız küçük olan sancağa dönmelidir",
+   "Biri sancağa, diğeri iskeleye dönmelidir",
+   "İkisi de mevcut rota ve hızını aynen korumalıdır",
+   "Yalnız hızlı olan yolunu kesmelidir"
+  ],
+  "aciklama": "Kural 14’e göre her iki tekne sancağa döner ve birbirinin iskelesinden geçer. Bu durumda tek bir yol hakkı sahibi yoktur; yükümlülük iki teknededir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "each shall alter her course to starboard so that each shall pass on the port side of the other",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0061",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 14",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "14"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre gece pruvadaki teknenin hangi görünümü pruva pruvaya geçiş durumunu gösterir?",
+  "dogru": [
+   "Her iki borda fenerinin birlikte görülmesi"
+  ],
+  "yanlis": [
+   "Yalnız kırmızı borda fenerinin görülmesi",
+   "Yalnız yeşil borda fenerinin görülmesi",
+   "Yalnız beyaz renkli pupa fenerinin görülmesi",
+   "Üst üste iki kırmızı fenerin görülmesi",
+   "Sarı renkli yedekleme fenerinin tek görülmesi"
+  ],
+  "aciklama": "Kural 14’e göre karşıdaki teknenin silyon fenerleri hat üzerinde ve/veya iki borda feneri birlikte görülüyorsa pruva pruvaya durumu vardır. Tek renk borda feneri aykırı geçişe, yalnız pupa feneri yetişmeye işaret eder.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "by night she could see the masthead lights of the other in a line or nearly in a line and/or both sidelights",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0062",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 15",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "15"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre kuvvetle yürütülen iki teknenin aykırı geçiş durumunda hangisi yol verir?",
+  "dogru": [
+   "Diğerini sancak tarafında gören tekne"
+  ],
+  "yanlis": [
+   "Diğerini iskele tarafında gören tekne",
+   "Daha büyük tonajlı olan tekne",
+   "Daha yüksek hızda seyreden tekne",
+   "Kıyıya daha uzakta bulunan tekne",
+   "Diğerini tam kemeresinde sonradan gören tekne"
+  ],
+  "aciklama": "Kural 15’e göre diğer tekneyi kendi sancağında gören yol verir ve mümkünse onun başından geçmekten kaçınır. Gece karşı teknenin kırmızı fenerini görmek genellikle bu duruma işaret eder.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "the vessel which has the other on her own starboard side shall keep out of the way",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0063",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 15",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "15"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre aykırı geçişte yol veren tekne, koşullar elverdiği ölçüde aşağıdakilerden hangisinden kaçınmalıdır?",
+  "dogru": [
+   "Diğer teknenin pruvasından geçmekten"
+  ],
+  "yanlis": [
+   "Diğer teknenin pupasından geçmekten",
+   "Vaktinde sancağa dönmekten",
+   "Hızını erkenden ve belirgin biçimde azaltmaktan",
+   "Makinesini durdurup beklemekten",
+   "Sancağa belirgin bir rota değişikliği yapmaktan"
+  ],
+  "aciklama": "Kural 15, yol veren teknenin diğerinin başından geçmekten kaçınmasını ister. Bunun yerine sancağa dönüp kıçından geçmek veya yol kesmek tercih edilir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "shall, if the circumstances of the case admit, avoid crossing ahead of the other vessel",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0064",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 16",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "16"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yol vermesi gereken teknenin hareketi nasıl olmalıdır?",
+  "dogru": [
+   "Erken ve belirgin olmalı, iyice neta geçmeyi sağlamalı"
+  ],
+  "yanlis": [
+   "Son ana bırakılmalı ve olabildiğince küçük açıyla yapılmalı",
+   "Karşı teknenin ilk hareketi görüldükten sonra başlatılmalı",
+   "Yalnız ses işaretiyle yetinip rota korunmalı",
+   "Küçük adımlarla birkaç kez tekrarlanmalı"
+  ],
+  "aciklama": "Kural 16’ya göre yol veren tekne olabildiğince erken ve esaslı hareket eder. Geç veya küçük manevra karşı tarafı belirsizlikte bırakır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "take early and substantial action to keep well clear",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0065",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 17",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "17"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre iki tekneden biri yol vermekle yükümlüyse, diğer tekne öncelikle ne yapar?",
+  "dogru": [
+   "Rotasını ve hızını korur"
+  ],
+  "yanlis": [
+   "Derhal iskeleye dönüş yapar",
+   "Hızını artırıp öne geçer",
+   "Makinesini hemen durdurur",
+   "Sancağa geniş dönüş yapar",
+   "Demir atıp geçişi bekler"
+  ],
+  "aciklama": "Kural 17’ye göre yol hakkı olan tekne rota ve hızını korur; böylece yol veren manevrasını güvenle planlar. Yol veren uygun davranmazsa sonraki fıkralar devreye girer.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "Where one of two vessels is to keep out of the way the other shall keep her course and speed.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0066",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 17",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "17"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yol hakkı olan tekne kendi manevrasıyla çatışmadan kaçınma hareketine en erken ne zaman başlayabilir?",
+  "dogru": [
+   "Yol verenin uygun hareket etmediği anlaşılınca"
+  ],
+  "yanlis": [
+   "Karşı tekne ilk kez gözle görüldüğü anda",
+   "Aradaki mesafe beş mile indiği anda",
+   "Yalnız çatışma artık tümüyle kaçınılmaz olduğunda",
+   "Karşı tekne telsizle izin verdiği zaman",
+   "Kendi hızı karşıdaki tekneden yüksek olduğunda"
+  ],
+  "aciklama": "Kural 17’ye göre yol veren teknenin gerekeni yapmadığı belli olunca yol hakkı olan tekne hareket edebilir. Çatışmanın yalnız onun manevrasıyla önlenemeyecek kadar yaklaşıldığında ise hareket zorunluluk olur.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "as soon as it becomes apparent to her that the vessel required to keep out of the way is not taking appropriate action",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0067",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 17",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "17"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre aykırı geçişte yol hakkı olan makineli tekne, yol veren harekete geçmediği için manevra yapacaksa iskelesindeki tekne için neden kaçınmalıdır?",
+  "dogru": [
+   "Rotasını iskeleye değiştirmekten"
+  ],
+  "yanlis": [
+   "Rotasını sancağa değiştirmekten",
+   "Hızını azaltıp yolunu kesmekten",
+   "Beş kısa düdük işareti vermekten",
+   "Makinesini tornistana almaktan",
+   "Gözcülüğü artırıp izlemeye devam etmekten"
+  ],
+  "aciklama": "Kural 17’ye göre yol hakkı olan tekne, iskelesindeki tekne için iskeleye dönmemelidir; çünkü yol veren sancağa dönerse iki tekne aynı noktaya yönelir. Doğru hareket sancağa dönüş veya yol kesmektir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "shall, if the circumstances of the case admit, not alter course to port for a vessel on her own port side",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0068",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 18",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "18"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre seyir hâlindeki kuvvetle yürütülen tekne, kural olarak aşağıdakilerden hangisinin yolundan çekilir?",
+  "dogru": [
+   "Yelkenle seyreden teknenin"
+  ],
+  "yanlis": [
+   "Kendisine arkadan yetişen teknenin",
+   "İskelesinden gelen makineli teknenin",
+   "Pupasında bekleyen gezi teknesinin",
+   "Kendisinden küçük makineli teknenin"
+  ],
+  "aciklama": "Kural 18’e göre makineli tekne, kumandasız ve kısıtlı teknelere, balık avlayan ve yelkenli teknelere yol verir. Yetişen teknede ise yükümlülük yetişendedir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "A power-driven vessel underway shall keep out of the way of:",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0069",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 18",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "18"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre seyir hâlindeki yelkenli tekne aşağıdakilerden hangisine yol vermek zorundadır?",
+  "dogru": [
+   "Balık avlamakla meşgul tekneye"
+  ],
+  "yanlis": [
+   "İskelesinden gelen makineli tekneye",
+   "Kendisine yetişen sürat teknesine",
+   "Pruvasındaki gezi amaçlı motor yata",
+   "Demirde bekleyen her tür motorlu bota",
+   "Sancağındaki küçük makineli tekneye"
+  ],
+  "aciklama": "Kural 18’e göre yelkenli; kumandasız, manevrası kısıtlı ve balık avlayan teknelere yol verir. Normal makineli tekne ise yelkenliye yol verir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "A sailing vessel underway shall keep out of the way of:",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0070",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 18",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "18"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre balık avlamakta olan seyir hâlindeki tekne, olabildiğince aşağıdakilerden hangisinin yolundan çekilmelidir?",
+  "dogru": [
+   "Manevra yeteneği kısıtlı teknenin"
+  ],
+  "yanlis": [
+   "Yelkenle seyreden gezi teknesinin",
+   "Aykırı gelen makineli teknenin",
+   "Kendisinden küçük motor botun",
+   "Pruvasındaki yolcu motorunun",
+   "Sürütme oltasıyla avlanan teknenin"
+  ],
+  "aciklama": "Kural 18’e göre balık avlayan tekne yalnız kumandasız ve manevrası kısıtlı teknelere karşı yol verme çabası gösterir. Yelkenli ve makineli tekneler balıkçıya yol verir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "A vessel engaged in fishing when underway shall, so far as possible, keep out of the way of:",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0071",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 19",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "19"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre kısıtlı görüşte yalnız radarla saptanan ve kemerenin ilerisinde bulunan bir tekne için rota değiştirilecekse, yetişilen tekne dışında hangi dönüşten kaçınılır?",
+  "dogru": [
+   "İskeleye dönüşten"
+  ],
+  "yanlis": [
+   "Sancağa dönüşten",
+   "Yolu kesip durmaktan",
+   "Hızı azaltmaktan",
+   "Geniş açılı sancak dönüşünden",
+   "Makineyi manevraya hazır tutmaktan"
+  ],
+  "aciklama": "Kural 19’a göre kemerenin ilerisindeki tekne için, yetişilen tekne dışında, iskeleye dönülmemesi gerekir. Kıç omuzluktaki veya kemeredeki tekneye doğru dönmekten de kaçınılır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "an alteration of course to port for a vessel forward of the beam, other than for a vessel being overtaken",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0072",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 19",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "19"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre sisli havada kemeresinin ilerisinden başka bir teknenin sis işaretini duyan ve çatışma tehlikesinin olmadığını belirleyememiş tekne ne yapar?",
+  "dogru": [
+   "Hızını rotada kalabileceği en düşük düzeye indirir"
+  ],
+  "yanlis": [
+   "İşaretin geldiği yöne doğru rotasını çevirip ilerler",
+   "Hızını aynen koruyup yalnız düdük çalma aralığını kısaltır",
+   "İskeleye geniş bir dönüşle bölgeden uzaklaşır",
+   "Fenerlerini söndürüp makinesini tam yol çalıştırır"
+  ],
+  "aciklama": "Kural 19 bu durumda hızın dümen tutulabilen en düşük düzeye indirilmesini, gerekirse yolun tamamen kesilmesini ve aşırı dikkat gösterilmesini ister. Sesle yön tahmin edip dönmek güvenilir değildir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "shall reduce her speed to the minimum at which she can be kept on her course",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0073",
+  "kanun": "adb",
+  "bolum": "adb:catisma-manevra",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 19",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "19"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre kısıtlı görüşte kuvvetle yürütülen teknenin makineleri nasıl bulunmalıdır?",
+  "dogru": [
+   "Anında manevraya hazır"
+  ],
+  "yanlis": [
+   "Tam yol seyrine ayarlı",
+   "Tamamen durdurulmuş",
+   "Yalnız ileri yola kilitli",
+   "Soğutma için rölantide boşta"
+  ],
+  "aciklama": "Kural 19, makineli teknenin makinelerini derhal manevra yapılabilecek şekilde hazır tutmasını ister. Hız ise koşullara uygun emniyetli hız olmalıdır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "A power-driven vessel shall have engines ready for immediate manoeuvre.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0074",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 20",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "20"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre seyir fenerlerine ilişkin kurallar hangi zaman aralığında uygulanmalıdır?",
+  "dogru": [
+   "Gün batımından gün doğumuna kadar"
+  ],
+  "yanlis": [
+   "Gün doğumundan gün batımına kadar",
+   "Yalnız saat 22.00 ile 06.00 arasında",
+   "Yalnız ay ışığı bulunmayan gecelerde",
+   "Yalnız liman dışında yapılan seyirde",
+   "Gece yarısından güneş doğana kadar"
+  ],
+  "aciklama": "Kural 20’ye göre fener kuralları gün batımından gün doğumuna kadar uygulanır. Kısıtlı görüşte fenerler gündüz de gösterilir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "The Rules concerning lights shall be complied with from sunset to sunrise",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0075",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 21",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "21"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre silyon feneri hangi rengi ve görünme yayını taşır?",
+  "dogru": [
+   "Beyaz, 225 derece"
+  ],
+  "yanlis": [
+   "Beyaz, 135 derece",
+   "Beyaz, 360 derece",
+   "Sarı, 135 derece",
+   "Yeşil, 112,5 derece",
+   "Beyaz, 112,5 derece"
+  ],
+  "aciklama": "Kural 21’e göre silyon feneri orta hat üzerinde, 225 derecelik yayda görünen beyaz fenerdir. 135 derece pupa fenerine, 112,5 derece borda fenerlerine aittir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "showing an unbroken light over an arc of the horizon of 225 degrees",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0076",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 21",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "21"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre borda fenerlerinin renk ve yer düzeni aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Sancakta yeşil, iskelede kırmızı"
+  ],
+  "yanlis": [
+   "Sancakta kırmızı, iskelede yeşil",
+   "Sancakta beyaz, iskelede kırmızı",
+   "Sancakta yeşil, iskelede sarı",
+   "Başta yeşil, kıçta kırmızı"
+  ],
+  "aciklama": "Kural 21’e göre sancak borda feneri yeşil, iskele borda feneri kırmızıdır. Akılda tutmak için: kırmızı ve iskele aynı taraftadır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "a green light on the starboard side and a red light on the port side",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0077",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 21",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "21"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre her bir borda fenerinin görünme yayı kaç derecedir?",
+  "dogru": [
+   "112,5"
+  ],
+  "yanlis": [
+   "135",
+   "225",
+   "90",
+   "180",
+   "67,5"
+  ],
+  "aciklama": "Kural 21’e göre her borda feneri pruvadan kemerenin 22,5 derece gerisine kadar 112,5 derecelik yayda görünür. İki borda feneri birlikte silyonun 225 derecesini oluşturur.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "showing an unbroken light over an arc of the horizon of 112.5 degrees",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0078",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 21",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "21"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre pupa feneri hangi rengi ve görünme yayını taşır?",
+  "dogru": [
+   "Beyaz, 135 derece"
+  ],
+  "yanlis": [
+   "Beyaz, 225 derece",
+   "Sarı, 135 derece",
+   "Kırmızı, 135 derece",
+   "Beyaz, 360 derece",
+   "Beyaz, 112,5 derece"
+  ],
+  "aciklama": "Kural 21’e göre pupa feneri kıçta, 135 derecelik yayda görünen beyaz fenerdir. Aynı yaydaki sarı fener yedekleme feneridir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "showing an unbroken light over an arc of the horizon of 135 degrees",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0079",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 21",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "21"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yedekleme feneri, hangi özelliğiyle pupa fenerinden ayrılır?",
+  "dogru": [
+   "Sarı renkte olmasıyla"
+  ],
+  "yanlis": [
+   "Kırmızı renkte olmasıyla",
+   "Daha dar bir yayda görünmesiyle",
+   "Çepeçevre görünür olmasıyla",
+   "Çakarlı yanıp sönmesiyle",
+   "Yeşil renkte olmasıyla"
+  ],
+  "aciklama": "Kural 21’e göre yedekleme feneri pupa feneriyle aynı niteliktedir, yalnız sarıdır. Pupa fenerinin üzerinde düşey hatta taşınır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "“Towing light” means a yellow light having the same characteristics as the “sternlight”",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0080",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 21",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "21"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre kurallardaki \"çakar fener\" tanımında dakikadaki en az çakma sayısı kaçtır?",
+  "dogru": [
+   "120"
+  ],
+  "yanlis": [
+   "60",
+   "30",
+   "100",
+   "180",
+   "240"
+  ],
+  "aciklama": "Kural 21’e göre çakar fener dakikada 120 veya daha fazla düzenli aralıkla çakan fenerdir. Hava yastıklı tekneler yer değiştirmeden seyirde sarı çakar fener gösterir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "“Flashing light” means a light flashing at regular intervals at a frequency of 120 flashes or more per minute.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0081",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 22",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "22"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre boyu 50 metre ve daha büyük bir teknenin silyon feneri en az kaç milden görünmelidir?",
+  "dogru": [
+   "6"
+  ],
+  "yanlis": [
+   "2",
+   "3",
+   "5",
+   "10",
+   "8"
+  ],
+  "aciklama": "Kural 22’ye göre 50 metre ve üzeri teknede silyon feneri 6 mil, borda ve pupa fenerleri 3 mil görünürlükte olmalıdır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "— a masthead light, 6 miles;",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0082",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 22",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "22"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre boyu 12 metreden küçük bir teknenin borda fenerlerinin en az görünme mesafesi kaç mildir?",
+  "dogru": [
+   "1"
+  ],
+  "yanlis": [
+   "2",
+   "3",
+   "5",
+   "6",
+   "4"
+  ],
+  "aciklama": "Kural 22’ye göre 12 metreden küçük teknede borda feneri en az 1 mil görünmelidir; aynı teknede silyon ve pupa fenerleri için sınır 2 mildir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "— a masthead light, 2 miles,",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0083",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 23",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "23"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre seyir hâlindeki 30 metrelik makineli bir teknenin göstermesi zorunlu fenerler aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Bir silyon feneri, borda fenerleri ve pupa feneri"
+  ],
+  "yanlis": [
+   "Yalnız borda fenerleri ile pupa feneri",
+   "İki silyon feneri ile sarı renkli yedekleme feneri",
+   "Çepeçevre kırmızı fener ile borda fenerleri",
+   "Bir silyon feneri ile yalnız pupa feneri",
+   "Üstte yeşil, altta beyaz iki fener ile borda fenerleri"
+  ],
+  "aciklama": "Kural 23’e göre makineli tekne silyon, borda ve pupa fenerlerini gösterir; ikinci silyon yalnız 50 metre ve üzerinde zorunludur. Silyonsuz borda ve pupa düzeni yelkenliye aittir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "a masthead light forward",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0084",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 23",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "23"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre makineli teknede ikinci silyon fenerini göstermek hangi boydan itibaren zorunludur?",
+  "dogru": [
+   "50 metre"
+  ],
+  "yanlis": [
+   "12 metre",
+   "20 metre",
+   "100 metre",
+   "30 metre",
+   "75 metre"
+  ],
+  "aciklama": "Kural 23’e göre 50 metreden küçük tekne ikinci silyonu gösterebilir ama zorunda değildir. 20 metre, borda fenerlerinin tek fenerde birleştirilmesiyle ilgili sınırdır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "a vessel of less than 50 metres in length shall not be obliged to exhibit such light but may do so",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0085",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 23",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "23"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre boyu 12 metreden küçük makineli tekne, silyon ve pupa fenerleri yerine hangi düzeni kullanabilir?",
+  "dogru": [
+   "Çepeçevre beyaz fener ve borda fenerleri"
+  ],
+  "yanlis": [
+   "Çepeçevre kırmızı fener ve borda fenerleri",
+   "Yalnız sarı çakar fener ve pupa feneri",
+   "Yalnız borda fenerleri, beyaz fener olmadan",
+   "Yeşil üstünde beyaz iki çepeçevre fener",
+   "Çepeçevre yeşil fener ve pupa feneri"
+  ],
+  "aciklama": "Kural 23’e göre 12 metreden küçük makineli tekne çepeçevre beyaz fener ile borda fenerlerini gösterebilir. Beyaz fener olmadan yalnız borda göstermek yeterli değildir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "a power-driven vessel of less than 12 metres in length may in lieu of the lights prescribed in paragraph (a) of this Rule exhibit an all-round white light and sidelights",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0086",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 23",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "23"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yalnız çepeçevre beyaz fenerle yetinebilen makineli tekne için boy ve azami hız sınırı aşağıdakilerden hangisidir?",
+  "dogru": [
+   "7 metreden küçük ve en çok 7 knot"
+  ],
+  "yanlis": [
+   "12 metreden küçük ve en çok 7 knot",
+   "7 metreden küçük ve en çok 12 knot",
+   "10 metreden küçük ve en çok 10 knot",
+   "20 metreden küçük ve en çok 5 knot"
+  ],
+  "aciklama": "Kural 23’e göre 7 metreden küçük ve azami hızı 7 knotu aşmayan tekne çepeçevre beyaz fener gösterebilir; mümkünse borda fenerlerini de gösterir. İki sınırın birlikte sağlanması gerekir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "a power-driven vessel of less than 7 metres in length whose maximum speed does not exceed 7 knots",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0087",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 25",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "25"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre seyir hâlindeki yelkenli tekne hangi fenerleri gösterir?",
+  "dogru": [
+   "Borda fenerleri ve pupa feneri"
+  ],
+  "yanlis": [
+   "Silyon feneri, borda fenerleri ve pupa feneri",
+   "Çepeçevre beyaz fener ve silyon feneri",
+   "Sarı yedekleme feneri ve borda fenerleri",
+   "Yalnız silyon feneri ile pupa feneri"
+  ],
+  "aciklama": "Kural 25’e göre yelkenli yalnız borda ve pupa fenerlerini gösterir; silyon feneri makineli tekneye özgüdür. Gece silyonu olmayan borda düzeni yelkenliyi düşündürür.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "A sailing vessel underway shall exhibit:",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0088",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 25",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "25"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre seyir hâlindeki yelkenli teknenin direk tepesinde isteğe bağlı gösterebileceği iki çepeçevre fener hangi sırayla dizilir?",
+  "dogru": [
+   "Üstte kırmızı, altta yeşil"
+  ],
+  "yanlis": [
+   "Üstte yeşil, altta kırmızı",
+   "Üstte kırmızı, altta beyaz",
+   "Üstte yeşil, altta beyaz",
+   "Üstte beyaz, altta kırmızı",
+   "Üstte sarı, altta yeşil"
+  ],
+  "aciklama": "Kural 25’e göre bu isteğe bağlı fenerler üstte kırmızı, altta yeşildir ve birleşik fenerle birlikte kullanılmaz. Yeşil üstünde beyaz trolü, kırmızı üstünde beyaz diğer avcılığı gösterir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "two all-round lights in a vertical line, the upper being red and the lower green",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0089",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 25",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "25"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre seyir fenerlerini göstermeyen kürekli bir teknede el altında hangi araç hazır bulunmalıdır?",
+  "dogru": [
+   "Beyaz ışıklı el feneri veya fanus"
+  ],
+  "yanlis": [
+   "Kırmızı ışık veren paraşütlü bir işaret fişeği",
+   "Turuncu duman çıkaran yüzer kandil",
+   "Yeşil ışık veren sabit borda feneri",
+   "Sarı çakarlı döner uyarı lambası"
+  ],
+  "aciklama": "Kural 25’e göre kürekli tekne, çatışmayı önleyecek kadar erken göstermek üzere beyaz ışık veren el feneri veya fanus hazır tutar. Fişek ve duman tehlike işaretidir, bu amaçla kullanılmaz.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "shall have ready at hand an electric torch or lighted lantern showing a white light which shall be exhibited in sufficient time to prevent collision",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0090",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 25",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "25"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yelkenle giderken aynı zamanda makine kullanan tekne gündüz hangi şekli gösterir?",
+  "dogru": [
+   "Ucu aşağıya bakan bir koni"
+  ],
+  "yanlis": [
+   "Ucu yukarıya bakan bir koni",
+   "Uçları birbirine bakan iki koni",
+   "Üst üste iki siyah küre",
+   "Bir baklava (eşkenar dörtgen) şekli",
+   "Bir silindir şekli"
+  ],
+  "aciklama": "Kural 25’e göre motor destekli yelkenli, başta görünür bir yere ucu aşağı koni çeker. Bu tekne yol verme kurallarında makineli tekne sayılır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "A vessel proceeding under sail when also being propelled by machinery shall exhibit forward where it can best be seen a conical shape, apex downwards.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0091",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 24",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "24"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yedek çeken makineli teknede düşey hatta üç silyon feneri, yedek boyu kaç metreyi aşınca gösterilir?",
+  "dogru": [
+   "200"
+  ],
+  "yanlis": [
+   "100",
+   "150",
+   "300",
+   "50",
+   "500"
+  ],
+  "aciklama": "Kural 24’e göre yedek boyu (çekicinin kıçından yedeğin kıçına) 200 metreyi aşarsa üç, aşmazsa iki silyon feneri gösterilir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "When the length of the tow, measuring from the stern of the towing vessel to the after end of the tow exceeds 200 metres, three such lights",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0092",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 24",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "24"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yedek boyu 200 metreyi aştığında çeken ve çekilen teknenin gündüz gösterdiği şekil hangisidir?",
+  "dogru": [
+   "Baklava"
+  ],
+  "yanlis": [
+   "Silindir",
+   "Tek siyah küre",
+   "Ucu aşağı koni",
+   "Uçları bitişik iki koni",
+   "Üst üste iki küre"
+  ],
+  "aciklama": "Kural 24’e göre 200 metreyi aşan yedekte görülebilecek yerde baklava şekli taşınır. Silindir su çekimiyle kısıtlı tekneye, küre demirde yatan tekneye aittir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "when the length of the tow exceeds 200 metres, a diamond shape where it can best be seen",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0093",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 26",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "26"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre trol çeken balıkçı teknesinin düşey hattaki çepeçevre fenerleri hangi renklerdedir?",
+  "dogru": [
+   "Üstte yeşil, altta beyaz"
+  ],
+  "yanlis": [
+   "Üstte kırmızı, altta beyaz",
+   "Üstte beyaz, altta kırmızı",
+   "Üstte kırmızı, altta yeşil",
+   "Üstte beyaz, altta yeşil",
+   "Üstte sarı, altta beyaz"
+  ],
+  "aciklama": "Kural 26’ya göre trol avında üstte yeşil, altta beyaz fener gösterilir. Trol dışı avcılıkta ise üstte kırmızı, altta beyazdır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "two all-round lights in a vertical line, the upper being green and the lower white",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0094",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 26",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "26"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre trol dışındaki bir yöntemle balık avlayan teknenin ayırt edici fener düzeni hangisidir?",
+  "dogru": [
+   "Üstte kırmızı, altta beyaz"
+  ],
+  "yanlis": [
+   "Üstte yeşil, altta beyaz",
+   "Üstte beyaz, altta kırmızı",
+   "İki adet kırmızı fener",
+   "Üstte kırmızı, altta yeşil",
+   "Üstte beyaz, altta yeşil"
+  ],
+  "aciklama": "Kural 26’ya göre trol dışı avcılıkta kırmızı üstünde beyaz gösterilir. Beyaz üstünde kırmızı kılavuz teknesine, iki kırmızı kumandasız tekneye aittir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "two all-round lights in a vertical line, the upper being red and the lower white",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0095",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 26",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "26"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre trol dışı avda takım tekneden yatay olarak kaç metreden fazla uzanıyorsa o yönde ek işaret gösterilir?",
+  "dogru": [
+   "150"
+  ],
+  "yanlis": [
+   "50",
+   "100",
+   "200",
+   "500",
+   "75"
+  ],
+  "aciklama": "Kural 26’ya göre takım 150 metreden fazla uzanıyorsa o yönde gece çepeçevre beyaz fener, gündüz ucu yukarı koni gösterilir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "when there is outlying gear extending more than 150 metres horizontally from the vessel",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0096",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 27",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "27"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre kumanda altında bulunmayan teknenin gece gösterdiği ayırt edici işaret hangisidir?",
+  "dogru": [
+   "Düşey hatta iki çepeçevre kırmızı fener"
+  ],
+  "yanlis": [
+   "Düşey hatta üç çepeçevre kırmızı fener",
+   "Kırmızı, beyaz, kırmızı üç çepeçevre fener dizisi",
+   "Üstte beyaz, altta kırmızı iki fener",
+   "Düşey hatta iki çepeçevre yeşil renkli fener",
+   "Tek bir sarı çakar çepeçevre fener"
+  ],
+  "aciklama": "Kural 27’ye göre kumandasız tekne düşey iki kırmızı fener gösterir; sudan yol alıyorsa borda ve pupa fenerlerini de ekler. Üç kırmızı su çekimiyle kısıtlı tekneye aittir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "two all-round red lights in a vertical line where they can best be seen",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0097",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 27",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "27"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre kumanda altında bulunmayan tekne gündüz hangi şekilleri gösterir?",
+  "dogru": [
+   "İki küre"
+  ],
+  "yanlis": [
+   "Düşey hatta üç küre",
+   "Küre, baklava, küre",
+   "Bir silindir",
+   "Uçları bitişik iki koni",
+   "Bir küre"
+  ],
+  "aciklama": "Kural 27’ye göre kumandasız tekne gündüz iki küre taşır. Küre–baklava–küre manevrası kısıtlı tekneyi, üç küre karaya oturmuş tekneyi gösterir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "two balls or similar shapes in a vertical line where they can best be seen",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0098",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 27",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "27"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre manevra yeteneği kısıtlı teknenin düşey üç çepeçevre feneri yukarıdan aşağıya nasıl sıralanır?",
+  "dogru": [
+   "Kırmızı, beyaz, kırmızı"
+  ],
+  "yanlis": [
+   "Beyaz, kırmızı, beyaz",
+   "Kırmızı, kırmızı, kırmızı",
+   "Kırmızı, yeşil, kırmızı",
+   "Yeşil, beyaz, yeşil",
+   "Beyaz, beyaz, kırmızı"
+  ],
+  "aciklama": "Kural 27’ye göre alt ve üst fener kırmızı, ortadaki beyazdır. Üç kırmızı su çekimiyle kısıtlı tekneye, üç yeşil mayın temizliğine aittir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "The highest and lowest of these lights shall be red and the middle light shall be white",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0099",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 27",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "27"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre manevra yeteneği kısıtlı teknenin gündüz şekilleri yukarıdan aşağıya hangisidir?",
+  "dogru": [
+   "Küre, baklava, küre"
+  ],
+  "yanlis": [
+   "Baklava, küre, baklava",
+   "Küre, küre, küre",
+   "Koni, baklava, koni",
+   "Küre, silindir, küre",
+   "Baklava, baklava, küre"
+  ],
+  "aciklama": "Kural 27’ye göre üç şeklin uçtakileri küre, ortadaki baklavadır. Gece karşılığı kırmızı–beyaz–kırmızı fener düzenidir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "The highest and lowest of these shapes shall be balls and the middle one a diamond",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0100",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 27",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "27"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre tarama yapan teknede başka teknelerin geçebileceği emniyetli taraf gece nasıl gösterilir?",
+  "dogru": [
+   "İki çepeçevre yeşil fenerle"
+  ],
+  "yanlis": [
+   "İki çepeçevre kırmızı fenerle",
+   "Tek bir sarı çakar fenerle",
+   "İki çepeçevre beyaz fenerle",
+   "Üstte kırmızı, altta yeşil fenerle",
+   "Üç çepeçevre yeşil fenerle"
+  ],
+  "aciklama": "Kural 27’ye göre engelin bulunduğu taraf iki kırmızı, geçişe açık taraf iki yeşil fenerle gösterilir. Gündüz karşılığı iki küre ve iki baklavadır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "two all-round green lights or two diamonds in a vertical line to indicate the side on which another vessel may pass",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0101",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 27",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "27"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre mayın temizliği yapan teknenin üç yeşil feneri, kaç metreden fazla yaklaşmanın tehlikeli olduğunu anlatır?",
+  "dogru": [
+   "1.000"
+  ],
+  "yanlis": [
+   "500",
+   "200",
+   "1.500",
+   "2.000",
+   "300"
+  ],
+  "aciklama": "Kural 27’ye göre mayın temizliği işareti taşıyan tekneye 1.000 metreden yakın geçmek tehlikelidir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "These lights or shapes indicate that it is dangerous for another vessel to approach within 1,000 metres of the mineclearance vessel.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0102",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 28",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "28"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre su çekimi nedeniyle kısıtlı tekne gündüz hangi şekli gösterebilir?",
+  "dogru": [
+   "Silindir"
+  ],
+  "yanlis": [
+   "Baklava",
+   "Küre",
+   "Ucu aşağı koni",
+   "Uçları bitişik iki koni",
+   "Üst üste iki küre"
+  ],
+  "aciklama": "Kural 28’e göre bu tekne gece üç kırmızı çepeçevre fener, gündüz silindir gösterebilir. Gösterim isteğe bağlıdır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "exhibit where they can best be seen three all-round red lights in a vertical line, or a cylinder",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0103",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 29",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "29"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre kılavuzluk görevindeki kılavuz teknesinin direk fenerleri hangisidir?",
+  "dogru": [
+   "Üstte beyaz, altta kırmızı"
+  ],
+  "yanlis": [
+   "Üstte kırmızı, altta beyaz",
+   "Üstte yeşil, altta beyaz",
+   "Üstte beyaz, altta yeşil",
+   "Üstte kırmızı, altta yeşil",
+   "Üstte sarı, altta beyaz"
+  ],
+  "aciklama": "Kural 29’a göre kılavuz teknesi beyaz üstünde kırmızı gösterir. Sırası ters olursa (kırmızı üstünde beyaz) balık avlayan tekne işareti olur.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "two all-round lights in a vertical line, the upper being white and the lower red",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0104",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 30",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "30"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre demirde yatan tekne gündüz baş tarafta hangi şekli gösterir?",
+  "dogru": [
+   "Bir küre"
+  ],
+  "yanlis": [
+   "Bir silindir",
+   "Bir baklava",
+   "İki küre",
+   "Üç küre",
+   "Ucu aşağı bir koni"
+  ],
+  "aciklama": "Kural 30’a göre demirdeki tekne başta bir küre, gece ise çepeçevre beyaz fener gösterir. İki küre kumandasız, üç küre karaya oturmuş tekneye aittir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "in the fore part, an all-round white light or one ball",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0105",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 30",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "30"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre karaya oturmuş tekne, demir fenerlerine ek olarak gece hangi fenerleri gösterir?",
+  "dogru": [
+   "Düşey hatta iki çepeçevre kırmızı fener"
+  ],
+  "yanlis": [
+   "Düşey hatta üç çepeçevre kırmızı fener",
+   "Kırmızı, beyaz, kırmızı fener dizisi",
+   "Düşey hatta iki çepeçevre yeşil renkli fener",
+   "Tek bir sarı çakar fener",
+   "Yalnız iki borda feneri ile bir pupa feneri"
+  ],
+  "aciklama": "Kural 30’a göre oturmuş tekne demir feneri ve iki kırmızı fener gösterir; gündüz üç küre taşır. Sudan yol almadığı için borda ve pupa fenerleri gösterilmez.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "two all-round red lights in a vertical line;",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0106",
+  "kanun": "adb",
+  "bolum": "adb:fener-sekil",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 30",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "30"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre karaya oturmuş tekne gündüz hangi işareti gösterir?",
+  "dogru": [
+   "Düşey hatta üç küre"
+  ],
+  "yanlis": [
+   "Düşey hatta iki küre",
+   "Küre, baklava, küre",
+   "Tek bir silindir",
+   "Tek bir küre",
+   "Üst üste iki koni"
+  ],
+  "aciklama": "Kural 30’a göre oturmuş tekne gündüz üç küre taşır. 12 metreden küçük tekneler oturma işaretlerini göstermek zorunda değildir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "three balls in a vertical line",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0107",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 32",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "32"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre \"Kısa düdük\" yaklaşık ne kadar süren sestir?",
+  "dogru": [
+   "1 saniye"
+  ],
+  "yanlis": [
+   "2 saniye",
+   "3 saniye",
+   "5 saniye",
+   "6 saniye",
+   "10 saniye"
+  ],
+  "aciklama": "Kural 32’ye göre kısa düdük yaklaşık bir saniyelik sestir. Uzun düdük ise dört ile altı saniye sürer.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "The term “short blast” means a blast of about one seconds duration.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0108",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 32",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "32"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre \"Uzun düdük\" kaç saniye süren sestir?",
+  "dogru": [
+   "4 ile 6 saniye"
+  ],
+  "yanlis": [
+   "1 ile 2 saniye",
+   "2 ile 3 saniye",
+   "8 ile 10 saniye",
+   "10 ile 12 saniye",
+   "6 ile 9 saniye"
+  ],
+  "aciklama": "Kural 32’ye göre uzun düdük dört ile altı saniye arasındadır; kısa düdük yaklaşık bir saniyedir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "The term “prolonged blast” means a blast of from four to six seconds’ duration.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0109",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 33",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "33"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre düdüğe ek olarak çan bulundurmak hangi boydaki teknelerden itibaren zorunludur?",
+  "dogru": [
+   "20 metre ve üzeri"
+  ],
+  "yanlis": [
+   "12 metre ve üzeri",
+   "7 metre ve üzeri",
+   "50 metre ve üzeri",
+   "100 metre ve üzeri",
+   "10 metre ve üzeri"
+  ],
+  "aciklama": "Kural 33’e göre 12 metre ve üzeri düdük, 20 metre ve üzeri ayrıca çan, 100 metre ve üzeri ayrıca gong bulundurur.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "a vessel of 20 metres or more in length shall be provided with a bell in addition to a whistle",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0110",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 33",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "33"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre boyu 12 metreden küçük teknede kurallardaki düdük yoksa ne bulunmalıdır?",
+  "dogru": [
+   "Etkili ses verecek başka bir araç"
+  ],
+  "yanlis": [
+   "Kırmızı ışık veren paraşütlü bir fişek",
+   "Yalnız VHF el telsizi ve yedek pili",
+   "Sarı renkli bir çakar uyarı feneri",
+   "Büyük boy bir gong ve tokmağı",
+   "Radar yansıtıcı bir metal levha"
+  ],
+  "aciklama": "Kural 33’e göre 12 metreden küçük tekne standart düdüğü taşımak zorunda değildir ama etkili ses işareti verecek bir araç bulundurur.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "shall be provided with some other means of making an efficient sound signal",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0111",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 34",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "34"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre birbirini gören teknelerde makineli teknenin bir kısa düdüğü ne anlama gelir?",
+  "dogru": [
+   "Rotamı sancağa değiştiriyorum"
+  ],
+  "yanlis": [
+   "Rotamı iskeleye değiştiriyorum",
+   "Makinem tornistan çalışıyor",
+   "Niyetinizi anlayamadım",
+   "Sizi sancağınızdan geçeceğim",
+   "Dar kanalda dönemece yaklaşıyorum"
+  ],
+  "aciklama": "Kural 34’e göre bir kısa düdük sancağa, iki kısa iskeleye dönüşü, üç kısa tornistanı bildirir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "one short blast to mean “I am altering my course to starboard”",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0112",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 34",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "34"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre rotasını iskeleye değiştiren makineli tekne, gördüğü tekneye hangi düdük işaretini verir?",
+  "dogru": [
+   "İki kısa düdük"
+  ],
+  "yanlis": [
+   "Bir kısa düdük",
+   "Üç kısa düdük",
+   "Beş kısa düdük",
+   "Bir uzun düdük",
+   "İki uzun düdük"
+  ],
+  "aciklama": "Kural 34’e göre iki kısa düdük \"rotamı iskeleye değiştiriyorum\" demektir. Bir kısa düdük sancağa dönüştür.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "two short blasts to mean “I am altering my course to port”",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0113",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 34",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "34"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre Üç kısa düdük hangi durumu bildirir?",
+  "dogru": [
+   "Makinenin tornistan çalıştığını"
+  ],
+  "yanlis": [
+   "Teknenin sığlıkta karaya oturduğunu",
+   "Rotanın iskeleye değiştiğini",
+   "Karşıdaki teknenin niyetinin anlaşılmadığını",
+   "Dar kanalda yetişme niyetini",
+   "Teknenin demirde olduğunu"
+  ],
+  "aciklama": "Kural 34’e göre üç kısa düdük makinelerin geri çalıştığını bildirir. Teknenin o anda geriye gitmeye başlamış olması gerekmez.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "three short blasts to mean “I am operating astern propulsion”",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0114",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 34",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "34"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre yaklaşan teknenin niyetini anlayamayan veya yeterli hareket yaptığından kuşku duyan tekne ne işareti verir?",
+  "dogru": [
+   "En az beş kısa ve hızlı düdük"
+  ],
+  "yanlis": [
+   "Art arda çalınan üç uzun düdük",
+   "Sırasıyla iki uzun ve bir kısa düdük",
+   "Tek bir uzun düdük",
+   "Bir uzun ve iki kısa düdük",
+   "En az iki kısa düdük"
+  ],
+  "aciklama": "Kural 34’e göre kuşku en az beş kısa ve hızlı düdükle bildirilir; aynı sayıda hızlı ışık çakmasıyla desteklenebilir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "at least five short and rapid blasts on the whistle",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0115",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 34",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "34"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre dar kanalda \"sizi sancağınızdan geçmek istiyorum\" diyen tekne hangi işareti verir?",
+  "dogru": [
+   "İki uzun ve bir kısa düdük"
+  ],
+  "yanlis": [
+   "İki uzun ve iki kısa düdük",
+   "Bir uzun ve iki kısa düdük",
+   "Bir uzun, bir kısa, bir uzun, bir kısa",
+   "Beş kısa ve hızlı düdük",
+   "Bir uzun düdük"
+  ],
+  "aciklama": "Kural 34’e göre iki uzun bir kısa sancaktan, iki uzun iki kısa iskeleden geçme niyetidir. Kısa düdük sayısı taraf bilgisini verir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "two prolonged blasts followed by one short blast to mean “I intend to overtake you on your starboard side”",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0116",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 34",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "34"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre dar kanalda geçilmeyi kabul eden tekne hangi düdük dizisiyle onay verir?",
+  "dogru": [
+   "Uzun, kısa, uzun, kısa"
+  ],
+  "yanlis": [
+   "Kısa, uzun, kısa, uzun",
+   "Uzun, uzun, kısa, kısa",
+   "Uzun, kısa, kısa, kısa",
+   "Uzun, uzun, kısa",
+   "Kısa, kısa, kısa, uzun"
+  ],
+  "aciklama": "Kural 34’e göre onay, sırasıyla bir uzun, bir kısa, bir uzun ve bir kısa düdüktür. Onay vermek istemeyen tekne kuşku işareti kullanabilir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "one prolonged, one short, one prolonged and one short blast, in that order",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0117",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 34",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "34"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre dar kanalda görüşü kapatan bir dönemece yaklaşan tekne hangi işareti verir?",
+  "dogru": [
+   "Bir uzun düdük"
+  ],
+  "yanlis": [
+   "Bir kısa düdük",
+   "İki kısa düdük",
+   "Beş kısa düdük",
+   "İki uzun düdük",
+   "Üç kısa düdük"
+  ],
+  "aciklama": "Kural 34’e göre dönemece yaklaşan tekne bir uzun düdük çalar; duyan tekne de bir uzun düdükle karşılık verir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "shall sound one prolonged blast. Such signal shall be answered with a prolonged blast",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0118",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 35",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "35"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre sisli havada sudan yol alan makineli tekne hangi işareti, en çok hangi aralıkla verir?",
+  "dogru": [
+   "Bir uzun düdük, en çok 2 dakikada bir"
+  ],
+  "yanlis": [
+   "İki uzun düdük, en çok 2 dakikada bir",
+   "Bir kısa düdük, en çok 1 dakikada bir",
+   "Beş kısa düdük, en çok 5 dakikada bir",
+   "Bir uzun iki kısa düdük, dakikada bir",
+   "Bir uzun düdük, en çok 5 dakikada bir"
+  ],
+  "aciklama": "Kural 35’e göre sudan yol alan makineli tekne en çok iki dakikada bir uzun düdük çalar. Yolu olmadan duruyorsa iki uzun düdük verir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "A power-driven vessel making way through the water shall sound at intervals of not more than 2 minutes one prolonged blast.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0119",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 35",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "35"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre kısıtlı görüşte seyir hâlinde olup makinesi durmuş ve sudan yol almayan makineli tekne hangi işareti verir?",
+  "dogru": [
+   "İki uzun düdük"
+  ],
+  "yanlis": [
+   "Bir uzun düdük",
+   "Bir uzun ve iki kısa düdük",
+   "Çanı hızla çalma",
+   "Üç kısa düdük",
+   "Bir uzun ve üç kısa düdük"
+  ],
+  "aciklama": "Kural 35’e göre duran ama demirde olmayan makineli tekne yaklaşık iki saniye arayla iki uzun düdük çalar, en çok iki dakikada bir yineler.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "A power-driven vessel underway but stopped and making no way through the water shall sound at intervals of not more than 2 minutes two prolonged blasts",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0120",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 35",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "35"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre kısıtlı görüşte bir uzun ve iki kısa düdük işareti veren tekne aşağıdakilerden hangisi olabilir?",
+  "dogru": [
+   "Seyir hâlindeki yelkenli tekne"
+  ],
+  "yanlis": [
+   "Sudan yol alan kuvvetle yürütülen tekne",
+   "Karaya oturmuş olan tekne",
+   "Demirde bekleyen yük gemisi",
+   "Durmuş ve sudan yol almayan makineli tekne"
+  ],
+  "aciklama": "Kural 35’e göre kumandasız, kısıtlı, su çekimi kısıtlı, yelkenli, balık avlayan ve yedek çeken veya iten tekneler bir uzun iki kısa düdük verir. Demirde ve oturmuş tekne çan kullanır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "sound at intervals of not more than 2 minutes three blasts in succession, namely one prolonged followed by two short blasts",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0121",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 35",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "35"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre sisli havada demirde yatan tekne hangi işareti verir?",
+  "dogru": [
+   "Dakikada en az bir, 5 saniye kadar hızlı çan"
+  ],
+  "yanlis": [
+   "İki dakikada bir, bir uzun düdük",
+   "İki dakikada en az bir kez, art arda iki uzun düdük",
+   "Dakikada bir, üç kısa düdük",
+   "Beş dakikada bir, on saniye süreyle gong",
+   "İki dakikada bir, yalnız tek bir çan vuruşu"
+  ],
+  "aciklama": "Kural 35’e göre demirdeki tekne en çok bir dakika arayla yaklaşık beş saniye hızlı çan çalar; 100 metre ve üzeri tekne kıçta gong da çalar.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "A vessel at anchor shall at intervals of not more than one minute ring the bell rapidly for about 5 seconds.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0122",
+  "kanun": "adb",
+  "bolum": "adb:ses-isaret",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 35",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "35"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre kısıtlı görüşte kılavuzluk görevindeki kılavuz teknesi ek kimlik işareti olarak ne çalabilir?",
+  "dogru": [
+   "Dört kısa düdük"
+  ],
+  "yanlis": [
+   "Üç uzun düdük",
+   "İki kısa düdük",
+   "Beş uzun düdük",
+   "Bir uzun ve üç kısa düdük",
+   "Tek bir gong vuruşu"
+  ],
+  "aciklama": "Kural 35’e göre kılavuz teknesi dört kısa düdükten oluşan kimlik işaretini ekleyebilir. Bir uzun üç kısa, mürettebatlı yedeğin işaretidir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "may in addition to the signals prescribed in paragraphs (a), (b) or (g) of this Rule sound an identity signal consisting of four short blasts",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0123",
+  "kanun": "adb",
+  "bolum": "adb:tehlike",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Ek IV",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "EK IV"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre aşağıdaki hareketlerden hangisi uluslararası tehlike işaretidir?",
+  "dogru": [
+   "Yana açık kolları yavaşça, tekrar tekrar indirip kaldırmak"
+  ],
+  "yanlis": [
+   "Tek kolu başın üstünde kıpırdatmadan sabit tutup uzun süre beklemek",
+   "Kolları göğüs üzerinde çapraz yapıp güvertede geriye doğru çekilmek",
+   "İki eli ağız çevresine koyup seslenmek",
+   "Bir kolla ileri yönü sürekli göstermek"
+  ],
+  "aciklama": "COLREG Ek IV, yanlara açılmış kolların yavaş ve tekrarlı indirilip kaldırılmasını tehlike işareti sayar. Diğer hareketlerin kurallarda bu anlamı yoktur.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "slowly and repeatedly raising and lowering arms outstretched to each side",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0124",
+  "kanun": "adb",
+  "bolum": "adb:tehlike",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Ek IV",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "EK IV"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre tehlike işareti olarak kullanılan duman işaretinin dumanı ne renktir?",
+  "dogru": [
+   "Turuncu"
+  ],
+  "yanlis": [
+   "Yeşil",
+   "Beyaz",
+   "Mavi",
+   "Siyah",
+   "Mor"
+  ],
+  "aciklama": "COLREG Ek IV’e göre turuncu renkli duman çıkaran işaret tehlike işaretidir ve gündüz havadan ile denizden kolay seçilir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "a smoke signal giving off orange-coloured smoke",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0125",
+  "kanun": "adb",
+  "bolum": "adb:tehlike",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Ek IV",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "EK IV"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre VHF bandında sayısal seçmeli çağrı (DSC) ile tehlike uyarısı hangi kanaldan gönderilir?",
+  "dogru": [
+   "70"
+  ],
+  "yanlis": [
+   "16",
+   "6",
+   "12",
+   "73",
+   "8"
+  ],
+  "aciklama": "COLREG Ek IV’e göre VHF DSC tehlike uyarısı kanal 70 üzerinden gönderilir. Kanal 16 sesli tehlike ve çağrı kanalıdır.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "by means of digital selective calling (DSC) transmitted on",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0126",
+  "kanun": "adb",
+  "bolum": "adb:tehlike",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "COLREG Kural 37",
+  "maddeler": [
+   {
+    "kanun": "colreg72",
+    "madde": "37"
+   }
+  ],
+  "soru": "Çatışmayı önleme kurallarına göre tehlikede olup yardım isteyen tekne hangi işaretleri kullanır?",
+  "dogru": [
+   "Kuralların Ek IV’ünde sayılan tehlike işaretlerini"
+  ],
+  "yanlis": [
+   "Manevra ve uyarı için ayrılmış olan tek kısa düdüğü",
+   "Kılavuz teknesine özgü kimlik bildiren dört kısa düdüğü",
+   "Balık avlandığını bildiren düşey fener dizisini",
+   "Demirde yatmayı gösteren küre şeklini"
+  ],
+  "aciklama": "Kural 37, tehlikedeki teknenin Ek IV’teki işaretleri kullanmasını ister. Manevra, kimlik ve demir işaretleri yardım çağrısı değildir.",
+  "kaynak": "COLREG 72 (Irish Statute Book, S.I. 507/2012 metni; Türkçe güncel metinle karşılaştırılacak)",
+  "mevzuatUrl": "https://www.irishstatutebook.ie/eli/2012/si/507/made/en/print",
+  "mevzuatAlinti": "When a vessel is in distress and requires assistance she shall use or exhibit the signals described in Annex IV",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0127",
+  "kanun": "adb",
+  "bolum": "adb:samandira",
+  "seviye": "kolay",
+  "tur": "kavram",
+  "surum": "2026-12-25",
+  "madde": "IALA Şamandıralama Sistemi",
+  "maddeler": [],
+  "soru": "IALA A sisteminde kanalın iskele tarafını gösteren yanal şamandıranın gövde ve ışık rengi hangisidir?",
+  "dogru": [
+   "Kırmızı"
+  ],
+  "yanlis": [
+   "Yeşil",
+   "Sarı",
+   "Beyaz",
+   "Siyah",
+   "Turuncu"
+  ],
+  "aciklama": "IALA A sisteminde iskele yanal işareti kırmızı, sancak yanal işareti yeşildir. Türkiye’nin bulunduğu A bölgesinde denizden limana girerken kırmızı işaret iskelede bırakılır.",
+  "kaynak": "IALA Şamandıralama Sistemi (Trinity House özeti; IALA R1001 ile karşılaştırılacak)",
+  "mevzuatUrl": "https://www.trinityhouse.co.uk/mariners-information/navigation-buoys/iala-buoyage-system",
+  "mevzuatAlinti": "for port hand marks the buoy and light are coloured red",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0128",
+  "kanun": "adb",
+  "bolum": "adb:samandira",
+  "seviye": "kolay",
+  "tur": "kavram",
+  "surum": "2026-12-25",
+  "madde": "IALA Şamandıralama Sistemi",
+  "maddeler": [],
+  "soru": "IALA A sisteminde sancak yanal işaretinin rengi aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Yeşil"
+  ],
+  "yanlis": [
+   "Kırmızı",
+   "Sarı",
+   "Beyaz",
+   "Siyah",
+   "Turuncu"
+  ],
+  "aciklama": "IALA A sisteminde sancak yanal işaretleri yeşildir, iskele işaretleri kırmızıdır. B bölgesinde bu renkler yer değiştirir.",
+  "kaynak": "IALA Şamandıralama Sistemi (Trinity House özeti; IALA R1001 ile karşılaştırılacak)",
+  "mevzuatUrl": "https://www.trinityhouse.co.uk/mariners-information/navigation-buoys/iala-buoyage-system",
+  "mevzuatAlinti": "for starboard marks these are green",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0129",
+  "kanun": "adb",
+  "bolum": "adb:samandira",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-25",
+  "madde": "IALA Şamandıralama Sistemi",
+  "maddeler": [],
+  "soru": "Kardinal (ana yön) şamandıraları ne amaçla kullanılır?",
+  "dogru": [
+   "Pusula yönüne göre en uygun seyir suyunu göstermek"
+  ],
+  "yanlis": [
+   "Kanalın iskele ve sancak taraf sınırlarını belirlemek",
+   "Balık avına kapalı sahaların köşe noktalarını göstermek",
+   "Liman giriş ücretinin alındığı hattı belirtmek",
+   "Yalnız demirleme yapılacak noktayı işaretlemek"
+  ],
+  "aciklama": "Kardinal işaretler pusulayla birlikte okunur ve tehlikenin hangi yönünde güvenli su bulunduğunu gösterir. Kanal kenarını gösterenler yanal işaretlerdir.",
+  "kaynak": "IALA Şamandıralama Sistemi (Trinity House özeti; IALA R1001 ile karşılaştırılacak)",
+  "mevzuatUrl": "https://www.trinityhouse.co.uk/mariners-information/navigation-buoys/iala-buoyage-system",
+  "mevzuatAlinti": "Cardinal buoys are used in conjunction with a compass to indicate where a mariner may find the best navigable waters.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0130",
+  "kanun": "adb",
+  "bolum": "adb:samandira",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-25",
+  "madde": "IALA Şamandıralama Sistemi",
+  "maddeler": [],
+  "soru": "Kardinal şamandıraların gövde renkleri ve ışık rengi hangisidir?",
+  "dogru": [
+   "Sarı ve siyah gövde, beyaz ışık"
+  ],
+  "yanlis": [
+   "Kırmızı ve beyaz gövde, kırmızı ışık",
+   "Yeşil ve siyah gövde, yeşil ışık",
+   "Sarı gövde, sarı çakar ışık",
+   "Siyah ve kırmızı gövde, beyaz ışık",
+   "Mavi ve sarı gövde, mavi ışık"
+  ],
+  "aciklama": "Kardinal işaretler sarı-siyah boyanır ve beyaz çakar ışık gösterir. Siyah-kırmızı gövde tek başına tehlike, sarı ışık özel işarettir.",
+  "kaynak": "IALA Şamandıralama Sistemi (Trinity House özeti; IALA R1001 ile karşılaştırılacak)",
+  "mevzuatUrl": "https://www.trinityhouse.co.uk/mariners-information/navigation-buoys/iala-buoyage-system",
+  "mevzuatAlinti": "They are coloured yellow and black and have white flashing lights.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+  "dogrulama": "yapilamadi"
+ },
+ {
+  "id": "den-adb-0131",
+  "kanun": "adb",
+  "bolum": "adb:meteoroloji",
+  "seviye": "kolay",
+  "tur": "kavram",
+  "surum": "2026-12-25",
+  "madde": "MGM Mahalli Rüzgâr İsimleri",
+  "maddeler": [],
+  "soru": "Kuzeydoğudan esen ve İstanbul Boğazı’nda sert olabilen soğuk rüzgârın adı nedir?",
+  "dogru": [
+   "Poyraz"
+  ],
+  "yanlis": [
+   "Lodos",
+   "Karayel",
+   "Kıble",
+   "Gündoğusu",
+   "Keşişleme"
+  ],
+  "aciklama": "Meteoroloji Genel Müdürlüğüne göre poyraz kuzeydoğudan esen soğuk rüzgârdır. Karayel kuzeybatıdan, lodos güneybatıdan eser.",
+  "kaynak": "Meteoroloji Genel Müdürlüğü, Mahalli Rüzgâr İsimleri",
+  "mevzuatUrl": "https://www.mgm.gov.tr/genel/sss.aspx?s=mahalliruzgarisimleri",
+  "mevzuatAlinti": "Kuzeydoğudan esen, Karadeniz’in kuzey doğuya bakan kıyıları ile İstanbul Boğazı’nda",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0132",
+  "kanun": "adb",
+  "bolum": "adb:meteoroloji",
+  "seviye": "kolay",
+  "tur": "kavram",
+  "surum": "2026-12-25",
+  "madde": "MGM Mahalli Rüzgâr İsimleri",
+  "maddeler": [],
+  "soru": "Türkiye’nin batı kesimlerinde güneybatı yönlerden esen sıcak rüzgâr hangisidir?",
+  "dogru": [
+   "Lodos"
+  ],
+  "yanlis": [
+   "Poyraz",
+   "Karayel",
+   "Yıldız",
+   "Gündoğusu",
+   "Batı rüzgârı"
+  ],
+  "aciklama": "Lodos güneybatıdan esen sıcak rüzgârdır ve Ege, Marmara ile Batı Akdeniz’de deniz ulaşımını etkileyebilir. Poyraz bunun karşıt yönünden, kuzeydoğudan eser.",
+  "kaynak": "Meteoroloji Genel Müdürlüğü, Mahalli Rüzgâr İsimleri",
+  "mevzuatUrl": "https://www.mgm.gov.tr/genel/sss.aspx?s=mahalliruzgarisimleri",
+  "mevzuatAlinti": "Türkiye’nin batı kesimlerinde, güney batı yönlerden esen sıcak rüzgar.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0133",
+  "kanun": "adb",
+  "bolum": "adb:meteoroloji",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-25",
+  "madde": "MGM Mahalli Rüzgâr İsimleri",
+  "maddeler": [],
+  "soru": "Karayel hangi yönden esen rüzgârdır?",
+  "dogru": [
+   "Kuzeybatı"
+  ],
+  "yanlis": [
+   "Kuzeydoğu",
+   "Güneybatı",
+   "Güneydoğu",
+   "Kuzey",
+   "Batı"
+  ],
+  "aciklama": "Karayel kuzeybatıdan eser. Kuzeydoğu poyraz, güneybatı lodos, güneydoğu ise keşişleme yönüdür.",
+  "kaynak": "Meteoroloji Genel Müdürlüğü, Mahalli Rüzgâr İsimleri",
+  "mevzuatUrl": "https://www.mgm.gov.tr/genel/sss.aspx?s=mahalliruzgarisimleri",
+  "mevzuatAlinti": "Yağmurlu bir dönemi izleyen 2-3 gün boyunca devamlı olarak esen kuzeybatılı rüzgar.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0134",
+  "kanun": "adb",
+  "bolum": "adb:meteoroloji",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-25",
+  "madde": "MGM Mahalli Rüzgâr İsimleri",
+  "maddeler": [],
+  "soru": "Güneyden esen, sıcak ve nemli rüzgâra ne ad verilir?",
+  "dogru": [
+   "Kıble"
+  ],
+  "yanlis": [
+   "Yıldız",
+   "Poyraz",
+   "Karayel",
+   "Gündoğusu",
+   "Batı rüzgârı"
+  ],
+  "aciklama": "Meteoroloji Genel Müdürlüğüne göre güneyden esen sıcak ve nemli rüzgâr kıbledir. Yıldız kuzeyden esen rüzgâra verilen addır.",
+  "kaynak": "Meteoroloji Genel Müdürlüğü, Mahalli Rüzgâr İsimleri",
+  "mevzuatUrl": "https://www.mgm.gov.tr/genel/sss.aspx?s=mahalliruzgarisimleri",
+  "mevzuatAlinti": "Güneyden esen, güney yönünü simgeleyen “kıble”den ismini alan, oldukça sıcak ve nemli rüzgar.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "den-adb-0135",
+  "kanun": "adb",
+  "bolum": "adb:meteoroloji",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-25",
+  "madde": "MGM Mahalli Rüzgâr İsimleri",
+  "maddeler": [],
+  "soru": "Doğudan esen soğuk ve kuru rüzgâr aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Gündoğusu"
+  ],
+  "yanlis": [
+   "Kıble",
+   "Lodos",
+   "Karayel",
+   "Yıldız",
+   "Poyraz"
+  ],
+  "aciklama": "Gündoğusu doğudan esen soğuk ve kuru rüzgârdır. Poyraz da soğuktur ancak kuzeydoğudan eser.",
+  "kaynak": "Meteoroloji Genel Müdürlüğü, Mahalli Rüzgâr İsimleri",
+  "mevzuatUrl": "https://www.mgm.gov.tr/genel/sss.aspx?s=mahalliruzgarisimleri",
+  "mevzuatAlinti": "Doğudan esen soğuk ve kuru rüzgar.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ }
+]

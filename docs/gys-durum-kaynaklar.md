@@ -44,6 +44,7 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 | kamusinav_sorular.txt | 50.039 kaynak kimliği cevap doğrulaması bekliyor | 54.464 satır / 47.776 tekil; 4.425 kimlik aktif kayda bağlı. Düşük eşikli eşleşmeler uygulanmadı. |
 | ADALET_BAKANLIGI_MASTER | 0 | 14.473 kimliğin envanteri tam: 13.553 aktif, 790 tekrar, 103 güncel mevzuatla çelişen, 27 kapsam dışı. |
 | sorular.txt | 111.599 kaynak kimliği | 122.851 satır / 119.174 tekil; 11.252 kimlik aktif kayda bağlı. 186 kategorinin bir kısmı mevcut PGM 2025 kapsamından daha geniştir. |
+| Denizcilik (resmî metin) | ADB ve gemiadamları özgün parti: 157 pasif kayıt (`gys-sorular-denizcilik-adb.json` 135, `-gemiadami.json` 22) | COLREG ve IALA kayıtları Türkçe güncel metinle doğrulanana dek `ham-kaynak-resmi-dogrulama-bekliyor`. Unvan düğümü ve görselli sorular site yayınını bekliyor. |
 
 ### sorular.txt kapsam envanteri (2026-12-11)
 

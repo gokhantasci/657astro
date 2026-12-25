@@ -1,25 +1,22 @@
 {
   "tarih": "2026-12-25",
-  "testNotu": null,
+  "testNotu": "Denizcilik ve telsiz pasif partileri birlikte: tum gys testleri gecti (25.12.2026)",
   "toplam": {
-    "toplam": 37590,
+    "toplam": 37747,
     "aktif": 18221,
-    "pasif": 19369,
+    "pasif": 19526,
     "ajanKuyruk": 0,
     "benzersizAktif": 18221
   },
-  "paketDogrulama": {
-    "aktif": 18221,
-    "kaynakSha256": "d2b85f125e327dc0e11b695d415121346520d20c41912593c943a0cfc3f50fc9",
-    "paketSha256": "d2b85f125e327dc0e11b695d415121346520d20c41912593c943a0cfc3f50fc9"
-  },
+  "paketDogrulama": null,
   "pasifNedenler": {
     "guven-esigi-altinda": 1130,
     "(belirtilmemiş)": 1597,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
     "sistemde-tekrar": 362,
-    "puanlama-bekliyor": 243,
+    "puanlama-bekliyor": 300,
     "kapsam-disi": 150,
+    "ham-kaynak-resmi-dogrulama-bekliyor": 14276,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
@@ -57,7 +54,6 @@
     "tebligat-yonetmeligi-kaynak-incelemede": 141,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
     "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
-    "ham-kaynak-resmi-dogrulama-bekliyor": 14176,
     "kapsam-disi-2828-dogrulama-bekliyor": 23,
     "kaynak-yeniden-kullanim-izni-bekliyor": 179,
     "pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz": 1,
@@ -244,6 +240,27 @@
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "(belirtilmemiş)": 1
+      }
+    },
+    {
+      "dosya": "gys-sorular-denizcilik-adb.json",
+      "toplam": 135,
+      "aktif": 0,
+      "pasif": 135,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 35,
+        "ham-kaynak-resmi-dogrulama-bekliyor": 100
+      }
+    },
+    {
+      "dosya": "gys-sorular-denizcilik-gemiadami.json",
+      "toplam": 22,
+      "aktif": 0,
+      "pasif": 22,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 22
       }
     },
     {
