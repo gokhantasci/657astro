@@ -13,6 +13,7 @@ import '../styles/global.css';
 import '../styles/portal.css';
 import '../styles/onparmak-tasarim.css';
 import OnParmakDunOzeti from '../components/OnParmakDunOzeti.astro';
+import OnParmakSiralamaAdi from '../components/OnParmakSiralamaAdi.astro';
 import { ayarlar } from '../lib/settings';
 import { markaKisalt } from '../lib/seo-baslik';
 
@@ -184,6 +185,7 @@ const socialImage = 'https://657.com.tr/paylasim.png';
     <div class="sub-bar__eylem">
      <slot name="bar-eylem"/>
      <a class="pill sub-ana-link" href="https://657.com.tr/" rel="noopener">657.com.tr ↗</a>
+     <button class="tema op-ad-btn" type="button" data-ml-ad-ac data-op-ad-btn aria-label="Sıralama adını değiştir" title="Sıralama adını değiştir"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.500-4 4.500-6 8-6s6.500 2 8 6"/></svg><span>Sıralama adı</span></button>
      <button class="tema op-kisayol-btn" type="button" data-op-kisayol-btn aria-label="Klavye kısayolları" title="Klavye kısayolları (? veya Alt+H)">⌨</button>
      <button class="tema" type="button" data-sub-tema-btn aria-label="Açık tema · Tema değiştir" title="Tema değiştir (Alt+T)">◐ Açık</button>
     </div>
@@ -362,6 +364,7 @@ const socialImage = 'https://657.com.tr/paylasim.png';
    })();
   </script>
   <script is:inline defer src="/instagram-657/davet-v3.js"></script>
+  {themeVariant === 'onparmak' && <OnParmakSiralamaAdi />}
  </body>
 </html>
 

@@ -1,0 +1,56 @@
+---
+/** Sıralama adı penceresi: On Parmak’ın her sayfasında üst çubuktan açılır (SubdomainLayout). */
+---
+<dialog class="op-liderlik op-ad" data-ml-ad-pencere aria-labelledby="op-ad-baslik">
+  <form data-ml-ad-form>
+    <h2 id="op-ad-baslik">Sıralama adınızı seçin</h2>
+    <p class="op-ad-onizleme" data-ml-ad-onizleme aria-live="polite"></p>
+    <div class="op-ad-alanlar">
+      <label>Sıfat<select name="sifat" required></select></label>
+      <label>İsim<select name="isim" required></select></label>
+      <label>Numara<input name="numara" inputmode="numeric" pattern="[0-9]{0,6}" maxlength="6" autocomplete="off" placeholder="İsteğe bağlı" aria-describedby="op-ad-not" /></label>
+    </div>
+    <p class="op-liderlik-ad" id="op-ad-not">Numara en çok 6 rakam olabilir. Adınızı sıralamaya bakan herkes görür; önceki sonuçlarınız da bu adla listelenir.</p>
+    <p class="op-ad-hata" data-ml-ad-hata role="alert"></p>
+    <div class="op-ad-dugmeler">
+      <button type="button" class="btn btn--quiet" data-ml-ad-rastgele>Rastgele</button>
+      <button type="button" class="btn btn--quiet" data-ml-ad-vazgec>Vazgeç</button>
+      <button type="submit" class="btn">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+<script>
+  import '../scripts/on-parmak-siralama-adi';
+  // Pencereyi açan düğme başka bir listeye bağlı olmadığı sayfada da kaydın alındığını göstersin.
+  const dugme = document.querySelector<HTMLButtonElement>('[data-op-ad-btn]');
+  const yazi = dugme?.querySelector('span');
+  document.addEventListener('op:siralama-adi', (e) => {
+    if (!dugme || !yazi) return;
+    yazi.textContent = 'Kaydedildi';
+    dugme.title = `Sıralama adınız: ${(e as CustomEvent<string>).detail}`;
+    setTimeout(() => { yazi.textContent = 'Sıralama adı'; }, 2000);
+  });
+</script>
+<style is:global>
+  .sub-bar .op-ad-btn { display:inline-flex;align-items:center;gap:6px;white-space:nowrap; }
+  /* Telefonda üst çubuğa sığması için yalnız simge; ad aria-label'da durur. */
+  @media (max-width:600px) { .sub-bar .op-ad-btn span { display:none; } }
+  .op-liderlik { width: min(36rem, calc(100% - 2rem)); max-height: 88vh; overflow: auto; box-sizing: border-box; padding: 20px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 12px; background: var(--op-panel, var(--color-paper)); color: var(--color-ink); }
+  .op-liderlik::backdrop { background: rgb(0 0 0 / .58); }
+  .op-liderlik header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .op-liderlik h2 { margin: 0; font-size: 1.25rem; }
+  .op-liderlik button { min-height: 44px; }
+  .op-liderlik-ad { margin: 4px 0 16px; color: var(--op-muted, var(--color-ink)); font-size: var(--text-sm); overflow-wrap: anywhere; }
+  .op-ad form { display:grid;gap:16px; }
+  .op-ad-onizleme { margin:0;font-size:1.5rem;font-weight:700;line-height:1.25;color:var(--op-accent,var(--color-ink));overflow-wrap:anywhere; }
+  .op-ad-alanlar { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px; }
+  .op-ad-alanlar label { display:grid;gap:6px;font-size:var(--text-sm);font-weight:600; }
+  .op-ad-alanlar :is(select,input) { width:100%;min-height:44px;padding:8px 10px;box-sizing:border-box;font:inherit;font-size:1rem;font-weight:400;color:var(--color-ink);background:var(--op-panel,var(--color-paper));border:1px solid var(--op-line,var(--color-rule));border-radius:6px; }
+  .op-ad .op-liderlik-ad { margin:0; }
+  .op-ad-hata { margin:0;font-weight:600;color:var(--op-bad,#b4232f); }
+  .op-ad-hata:empty { display:none; }
+  .op-ad-dugmeler { display:flex;flex-wrap:wrap;gap:8px; }
+  .op-ad-dugmeler [type='submit'] { margin-inline-start:auto; }
+  .ml-ad-degistir { min-height:32px;margin-inline-start:8px;padding:2px 6px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer; }
+  @media (max-width:480px) { .op-ad-alanlar { grid-template-columns:minmax(0,1fr); } }
+</style>

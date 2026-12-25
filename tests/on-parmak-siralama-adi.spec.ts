@@ -48,3 +48,24 @@ test('sunucu ad seçimini bilmiyorsa düğme görünmez', async ({ page }) => {
   await page.goto('/on-parmak-app/');
   await expect(page.locator('[data-ml-kimlik]').first()).toHaveText('Sıralama adınız: Usta Baykuş 82');
 });
+
+for (const yol of ['/on-parmak-app/egzersizler/', '/on-parmak-app/gecmis/', '/on-parmak-app/dersler/']) {
+  test(`ad üst çubuktan değiştirilir: ${yol}`, async ({ page }) => {
+    let ad = 'Usta Baykuş 82';
+    await page.route('**/_657-servis/api/**', (route) => {
+      const veri = route.request().postDataJSON?.() ?? {};
+      if (veri.sifat) ad = `${veri.sifat} ${veri.isim} ${veri.numara}`.trim();
+      return route.fulfill({ json: { ad, sifatlar: ['Usta'], isimler: ['Baykuş', 'Serçe'], unvanlar: ['Mübaşir'] } });
+    });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(yol);
+    const dugme = page.getByRole('button', { name: 'Sıralama adını değiştir' });
+    await expect(dugme).toBeInViewport();
+    await dugme.click();
+    const pencere = page.getByRole('dialog', { name: 'Sıralama adınızı seçin' });
+    await pencere.getByLabel('İsim').selectOption('Serçe');
+    await pencere.getByRole('button', { name: 'Kaydet' }).click();
+    await expect(pencere).toBeHidden();
+    await expect(dugme).toHaveAttribute('title', 'Sıralama adınız: Usta Serçe 82');
+  });
+}
