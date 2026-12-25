@@ -1048,6 +1048,15 @@
   ],
   "dolap": [
    {
+    "surum": "1.7.3",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "Ayarlar'da masraf yazılacak durumlar ekranı",
+     "Masraf satırı safahat önerilerinde çıkmaz",
+     "Karar tarihi yoksa uyarı"
+    ]
+   },
+   {
     "surum": "1.7.2",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1183,13 +1192,6 @@
     "notlar": [
      "Açılır kutudaki Tebliğ Edildi sonucu okunur",
      "Yalnız UYAP'ın kendi pencereleri okunur"
-    ]
-   },
-   {
-    "surum": "1.5.3",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Tebliğ sonucu tablosu ayrı pencerede açılsa da okunur"
     ]
    }
   ],
