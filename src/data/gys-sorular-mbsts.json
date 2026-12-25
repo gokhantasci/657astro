@@ -1,0 +1,677 @@
+[
+ {
+  "id": "mbsts-fkh-001",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "kolay",
+  "tur": "kavram",
+  "soru": "**Hanefî mezhebine göre aşağıdakilerden hangisi abdestin farzlarındandır?**",
+  "dogru": [
+   "Başı mesh etmek"
+  ],
+  "yanlis": [
+   "Ağza su vermek",
+   "Niyet etmek",
+   "Organları ovmak",
+   "Sırayı gözetmek"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/mezhepler-arasinda-abdestin-farzlari-konusunda-farklilik/0193c42d-44c2-71a2-18f9-9a29fcdbaa43",
+  "aciklama": "Hanefîlerde farz dörttür: yüzü, dirseklerle kolları, topuklarla ayakları yıkamak ve başı mesh etmek. Niyet ve sıra Şâfiîlerde farz sayılır; karışan nokta budur.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-002",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Şâfiî mezhebinde, Hanefîlerin saydığı abdest farzlarına ek olarak farz kabul edilenler hangileridir?**",
+  "dogru": [
+   "Niyet ve tertip"
+  ],
+  "yanlis": [
+   "Niyet ve ovma",
+   "Tertip ve besmele",
+   "Muvalât ve ovma",
+   "Besmele ve misvak"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/mezhepler-arasinda-abdestin-farzlari-konusunda-farklilik/0193c42d-44c2-71a2-18f9-9a29fcdbaa43",
+  "aciklama": "Şâfiîler niyet ile âyetteki sırayı gözetmeyi (tertip) farz sayar. Ovma Mâlikîlerin ilave ettiği bir şarttır; muvalât ise ara vermeden yıkamadır.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-003",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "zor",
+  "tur": "kavram",
+  "soru": "**Abdest organlarının yıkanırken ovulmasını da farz sayan mezhep hangisidir?**",
+  "dogru": [
+   "Mâlikî mezhebi"
+  ],
+  "yanlis": [
+   "Hanefî mezhebi",
+   "Şâfiî mezhebi",
+   "Hanbelî mezhebi",
+   "Zâhirî mezhebi"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/mezhepler-arasinda-abdestin-farzlari-konusunda-farklilik/0193c42d-44c2-71a2-18f9-9a29fcdbaa43",
+  "aciklama": "Mâlikîler niyet ve organları art arda yıkama yanında ovmayı da farz sayar. Hanbelîlerde öne çıkan ilave ise tertiptir.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-004",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "zor",
+  "tur": "kavram",
+  "soru": "**Hangi mezhebe göre ağza ve burna su vermek abdestte yüzü yıkama farzının kapsamındadır?**",
+  "dogru": [
+   "Hanbelî mezhebi"
+  ],
+  "yanlis": [
+   "Hanefî mezhebi",
+   "Şâfiî mezhebi",
+   "Mâlikî mezhebi",
+   "Ca'ferî mezhebi"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/mezhepler-arasinda-abdestin-farzlari-konusunda-farklilik/0193c42d-44c2-71a2-18f9-9a29fcdbaa43",
+  "aciklama": "Hanbelîler ağız ve burnu yüzün bir parçası sayar. Hanefîlerde bunlar abdestte sünnet, gusülde farzdır.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-005",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "kolay",
+  "tur": "kavram",
+  "soru": "**Hanefî mezhebine göre aşağıdakilerden hangisinde guslün farzları eksiksiz sayılmıştır?**",
+  "dogru": [
+   "Ağzı ve burnu yıkamak, bütün bedeni yıkamak"
+  ],
+  "yanlis": [
+   "Niyet etmek, ağzı yıkamak, başı mesh etmek",
+   "Besmele çekmek, abdest almak, bedeni yıkamak",
+   "Burnu yıkamak, kulakları mesh etmek, niyet",
+   "Niyet, tertip ve bütün bedeni ovarak yıkamak"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/gusul-boy-abdesti-ne-zaman-gereklidir-ve-sunnete-uygun/0193c42d-4959-7fa3-b0b7-5a3001c5f706",
+  "aciklama": "Hanefîlerde guslün farzı ağza su alıp çalkalamak, burna su çekmek ve bedende kuru yer bırakmamaktır. Niyet ve besmele sünnet tarafındadır.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-006",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "kolay",
+  "tur": "kavram",
+  "soru": "**Teyemmümde mesh edilen organlar hangileridir?**",
+  "dogru": [
+   "Yüz ve iki kol"
+  ],
+  "yanlis": [
+   "Baş ve iki ayak",
+   "Yüz ve iki ayak",
+   "Baş, yüz ve eller",
+   "Boyun ve iki kol"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/teyemmum-nasil-yapilir--teyemmumu-bozan-seyler-nelerdir-/0193c42d-4a83-7216-84a3-951c2fa115aa",
+  "aciklama": "Teyemmümde temiz toprağa vurulan ellerle yalnız yüz ve dirseklerle birlikte kollar mesh edilir. Baş ve ayak abdeste özgüdür.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-007",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Teyemmüm yapılırken eller temiz toprağa kaç defa vurulur?**",
+  "dogru": [
+   "İki defa"
+  ],
+  "yanlis": [
+   "Bir defa",
+   "Üç defa",
+   "Dört defa",
+   "Yedi defa"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/teyemmum-nasil-yapilir--teyemmumu-bozan-seyler-nelerdir-/0193c42d-4a83-7216-84a3-951c2fa115aa",
+  "aciklama": "İlk vuruşla yüz, ikinci vuruşla kollar mesh edilir. Yıkamadaki üçleme teyemmümde uygulanmaz.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-008",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Teyemmümle ilgili aşağıdakilerden hangisi __yanlıştır__?**",
+  "dogru": [
+   "Su bulunsa da teyemmüm bozulmaz"
+  ],
+  "yanlis": [
+   "Abdesti bozan haller teyemmümü bozar",
+   "Gusül için de teyemmüm yapılabilir",
+   "Teyemmüm edecek kimse niyet eder",
+   "Mazeretin kalkması teyemmümü bozar"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/teyemmum-nasil-yapilir--teyemmumu-bozan-seyler-nelerdir-/0193c42d-4a83-7216-84a3-951c2fa115aa",
+  "aciklama": "Abdest veya gusle yetecek suyun bulunması teyemmümü bozar. Teyemmüm geçici bir hükmî temizliktir.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-009",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "kolay",
+  "tur": "kavram",
+  "soru": "**Namazda bir vacibin unutularak terk edilmesi hâlinde yapılması gereken nedir?**",
+  "dogru": [
+   "Sehiv secdesi yapmak"
+  ],
+  "yanlis": [
+   "Namazı baştan kılmak",
+   "Tilavet secdesi yapmak",
+   "Fidye vermek",
+   "Şükür secdesi yapmak"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/hangi-sebeplerle-sehiv-secdesi-yapmak-gerekir-sehiv-secdesi-nasil-yapilir/0193c42d-5eb1-7caa-b1ce-6346f72b89fb",
+  "aciklama": "Vacibin unutularak terki veya gecikmesi ile rüknün gecikmesi sehiv secdesi gerektirir; bu secde vaciptir. Farzın terki ise secdeyle telafi edilemez.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-010",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Sehiv secdesinin yapılışında secdelerden önce yaygın olarak tercih edilen uygulama hangisidir?**",
+  "dogru": [
+   "Yalnız sağ tarafa selâm vermek"
+  ],
+  "yanlis": [
+   "Yalnız sol tarafa selâm vermek",
+   "Selâm vermeden ayağa kalkmak",
+   "İftitah tekbirini yenilemek",
+   "Fâtiha'yı yeniden okumak"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/hangi-sebeplerle-sehiv-secdesi-yapmak-gerekir-sehiv-secdesi-nasil-yapilir/0193c42d-5eb1-7caa-b1ce-6346f72b89fb",
+  "aciklama": "Cumhur, sağa selâm verdikten sonra iki secde yapılmasını tercih eder; iki tarafa selâmdan sonra yapılabileceğini söyleyenler de vardır. Cemaatte yalnız sağa selâm ihtiyata uygundur.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-011",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Din İşleri Yüksek Kurulunun açıkladığı hükme göre secde âyetini okuyan veya dinleyen için tilavet secdesinin hükmü nedir?**",
+  "dogru": [
+   "Vacip"
+  ],
+  "yanlis": [
+   "Farz-ı ayın",
+   "Farz-ı kifâye",
+   "Müstehap",
+   "Mübah"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/namazin-disinda-veya-namazda-tilavet-secdesi-nasil-yapilir/0193c42d-5f85-7ec7-03cc-bb01f1c46aca",
+  "aciklama": "Secde âyetini okuyan ya da dinleyen kimseye tilavet secdesi vaciptir (Hanefî mezhebi esasıyla). Hüküm Din İşleri Yüksek Kurulu açıklamasına göredir; farz ile karıştırılmamalıdır.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-012",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Namaz dışında yapılan tilavet secdesiyle ilgili hangisi doğrudur?**",
+  "dogru": [
+   "Secdeden sonra teşehhüt ve selâm yoktur"
+  ],
+  "yanlis": [
+   "Secdeden sonra oturup teşehhüt okunur",
+   "Secde iki defa yapılıp selâm verilir",
+   "Secdeden önce eller kaldırılarak tekbir alınır",
+   "Secde için kıbleye dönmek gerekmez"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/namazin-disinda-veya-namazda-tilavet-secdesi-nasil-yapilir/0193c42d-5f85-7ec7-03cc-bb01f1c46aca",
+  "aciklama": "Tilavet secdesi eller kaldırılmadan tekbirle yapılan tek secdedir; taharet ve kıble gibi namaz şartları aranır, selâm yoktur.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-013",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "zor",
+  "tur": "kavram",
+  "soru": "**Namaz kılan kişi secde âyetinden sonra üç âyetten fazla okumadan rükûya eğilecekse tilavet secdesi için hangisi yeterlidir?**",
+  "dogru": [
+   "Secdeye niyet ederek yapılan rükû"
+  ],
+  "yanlis": [
+   "Namazdan sonra yapılacak iki secde",
+   "Selâmdan önce sehiv secdesi",
+   "Âyetin ikinci rekâtta tekrarı",
+   "Kıyamda başla yapılan işaret"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/namazin-disinda-veya-namazda-tilavet-secdesi-nasil-yapilir/0193c42d-5f85-7ec7-03cc-bb01f1c46aca",
+  "aciklama": "Rükûda tilavet secdesine niyet edilirse rükû secde yerine geçer. Üç âyetten fazla okunacaksa doğrudan secde edilip kıraate dönülür.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-014",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "kolay",
+  "tur": "kavram",
+  "soru": "**Aşağıdakilerden hangisi cuma namazının kendisine farz olduğu kişidir?**",
+  "dogru": [
+   "Mukim ve mazeretsiz yetişkin erkek"
+  ],
+  "yanlis": [
+   "Yolculuk hâlindeki yetişkin erkek",
+   "Ergenliğe ulaşmamış erkek çocuk",
+   "Akıl sağlığı yerinde olmayan kimse",
+   "Ağır hasta olan yetişkin erkek"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/cuma-namazinin-hukmu-nedir/0193c42d-59db-74ff-76f2-1e259a6d8f92",
+  "aciklama": "Cuma, akıllı, ergen, mukim ve mazeretsiz erkeklere farz-ı ayındır. Yolculuk ve hastalık yükümlülüğü kaldırır.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-015",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "kolay",
+  "tur": "kavram",
+  "soru": "**Seferî sayılan bir kimse dört rekâtlı farz namazları kaç rekât kılar?**",
+  "dogru": [
+   "İki rekât"
+  ],
+  "yanlis": [
+   "Bir rekât",
+   "Üç rekât",
+   "Dört rekât",
+   "Altı rekât"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/seferi-sayilma-bakimindan-bulunulan-yerleri-ifade-eden/0193c42d-5c14-7784-0d36-180562700f47",
+  "aciklama": "Yolculukta dört rekâtlı farzlar iki rekât kılınır; sabah ve akşam farzları değişmez.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-016",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Hanefî mezhebine göre aslî vatanından en az doksan km uzaktaki bir yerde ne kadar kalmaya niyet eden kişi seferî sayılır?**",
+  "dogru": [
+   "On beş günden az"
+  ],
+  "yanlis": [
+   "Otuz günden az",
+   "Kırk günden az",
+   "Yirmi beş günden az",
+   "Altmış günden az"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/seferi-sayilma-bakimindan-bulunulan-yerleri-ifade-eden/0193c42d-5c14-7784-0d36-180562700f47",
+  "aciklama": "Hanefîlerde on beş günden az kalacak olan seferîdir; daha uzun kalınacak yer vatan-ı ikamet olur. Şâfiîlerde ölçü dört gündür.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-017",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "zor",
+  "tur": "kavram",
+  "soru": "**Şâfiî mezhebine göre yolcu, giriş ve çıkış günleri dışında gidilen yerde kaç günden az kalacaksa seferî sayılır?**",
+  "dogru": [
+   "Dört"
+  ],
+  "yanlis": [
+   "On",
+   "On beş",
+   "Üç",
+   "Yedi"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/seferi-sayilma-bakimindan-bulunulan-yerleri-ifade-eden/0193c42d-5c14-7784-0d36-180562700f47",
+  "aciklama": "Şâfiîlerde sınır dört gündür; dört gün veya fazlasına niyet edilirse seferîlik biter. Hanefî ölçüsü olan on beş gün ile karıştırılır.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-018",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Aşağıdakilerden hangisi Kur'an'da belirtilen zekât verilecek sınıflardan biri __değildir__?**",
+  "dogru": [
+   "Cami yaptıran hayır kuruluşu"
+  ],
+  "yanlis": [
+   "Yolda kalmış kimse",
+   "Borçlu kimse",
+   "Zekât toplamakla görevli memur",
+   "Kalbi İslâm'a ısındırılacak kimse"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/zekat-kimlere-verilir/0195dc46-f475-7bfe-a6b7-d965178350a2",
+  "aciklama": "Sekiz sınıf fakir, miskin, zekât memuru, müellefe-i kulûb, köleler, borçlular, Allah yolundakiler ve yolcudur. Kurum ve yapılar bu sınıflar arasında sayılmaz.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-019",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Zekât verilecekler arasında geçen müellefe-i kulûb kimleri ifade eder?**",
+  "dogru": [
+   "Kalpleri İslâm'a ısındırılmak istenenleri"
+  ],
+  "yanlis": [
+   "Zekât toplamakla görevlendirilenleri",
+   "Borcunu ödeyemeyecek durumda olanları",
+   "Yolculukta parasız kalmış olanları",
+   "Azat olmak için anlaşma yapan köleleri"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/zekat-kimlere-verilir/0195dc46-f475-7bfe-a6b7-d965178350a2",
+  "aciklama": "Müellefe-i kulûb gönülleri kazanılmak istenenlerdir. Âmilûn ise zekât memurlarıdır; iki terim karıştırılır.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-020",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "zor",
+  "tur": "kavram",
+  "soru": "**Din İşleri Yüksek Kurulu açıklamasına göre zekât memuru (âmil) sıfatı kimin için geçerlidir?**",
+  "dogru": [
+   "Devlet başkanınca zekât toplamaya atanan kişi"
+  ],
+  "yanlis": [
+   "Zekât toplayan her dernek görevlisi",
+   "Mahallede kendiliğinden bağış toplayan kişi",
+   "Zekâtını bizzat dağıtan mal sahibi",
+   "Vekâletle zekât götüren her akraba"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/zekat-kimlere-verilir/0195dc46-f475-7bfe-a6b7-d965178350a2",
+  "aciklama": "Âmil, yetkili otoritece atanmış memurdur; atanmamış kişiler ve sivil kuruluşlar bu sınıfa girmez.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-021",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Memleketinde zengin olduğu hâlde yolda parasız kalan ve parasına ulaşamayan kimseye zekât bakımından ne yapılabilir?**",
+  "dogru": [
+   "İhtiyacını giderecek kadar zekât verilebilir"
+  ],
+  "yanlis": [
+   "Zengin olduğu için zekât kesinlikle verilemez",
+   "Nisap miktarının tamamı zekât olarak verilir",
+   "Yalnız borç verilebilir, zekât sayılmaz",
+   "Zekât ancak memleketine dönünce verilir"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/zekat-kimlere-verilir/0195dc46-f475-7bfe-a6b7-d965178350a2",
+  "aciklama": "Yolda kalmış kimseye malına ulaşıncaya kadarki ihtiyacı kadar zekât verilir. Banka kartı gibi yolla parasına ulaşabiliyorsa verilmez.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-022",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Bozulan yeminin keffâretinde aşağıdakilerden hangisi uygun bir seçenektir?**",
+  "dogru": [
+   "On yoksulu sabah akşam doyurmak"
+  ],
+  "yanlis": [
+   "Altmış yoksulu bir gün doyurmak",
+   "İki ay aralıksız oruç tutmak",
+   "Bir yoksulu üç gün doyurmak",
+   "Yedi yoksulu giydirmek"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/yemin-keffareti-nasil-yerine-getirilir/0193c42d-8428-745f-c361-bdb6250a919f",
+  "aciklama": "Yemin keffâreti on fakire fitre vermek, on yoksulu doyurmak veya giydirmektir. Altmış yoksul veya iki ay oruç seçenekleri yemin keffâretinde yoktur.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-023",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Yemin keffâretinde malî seçeneklere gücü yetmeyen kimse ne yapar?**",
+  "dogru": [
+   "Ara vermeden üç gün oruç tutar"
+  ],
+  "yanlis": [
+   "Ara vermeden altmış gün oruç tutar",
+   "Aralıklı olarak on gün oruç tutar",
+   "Yalnız tövbe etmekle yetinir",
+   "Bir yıl içinde yedi gün oruç tutar"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/yemin-keffareti-nasil-yerine-getirilir/0193c42d-8428-745f-c361-bdb6250a919f",
+  "aciklama": "Oruç ancak doyurma ya da giydirmeye güç yetmeyince devreye girer; sıra önemlidir.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-024",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Aşağıdakilerden hangisi hac aylarını doğru verir?**",
+  "dogru": [
+   "Şevval, zilkade ve zilhiccenin ilk on günü"
+  ],
+  "yanlis": [
+   "Ramazan, şevval ve zilkadenin ilk on günü",
+   "Zilkade, zilhicce ve muharremin tamamı",
+   "Recep, şaban ve ramazan aylarının tamamı",
+   "Zilhicce, muharrem ve saferin ilk on günü"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/hac-aylari-hangileridir-farz-olan-vakfe-ile-tavafin-vakti-ne-zamandir/0195dbd1-2742-714c-a0fb-1b3ee20b3569",
+  "aciklama": "Hac için ihrama bu dönemde girilir: şevval ve zilkadenin tamamı ile zilhiccenin ilk on günü.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-025",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "orta",
+  "tur": "kavram",
+  "soru": "**Haccın iki temel rüknü aşağıdakilerden hangisinde birlikte verilmiştir?**",
+  "dogru": [
+   "Arafat vakfesi ve ziyaret tavafı"
+  ],
+  "yanlis": [
+   "Müzdelife vakfesi ve veda tavafı",
+   "Şeytan taşlama ve kudüm tavafı",
+   "Sa'y yapmak ve tıraş olmak",
+   "Mina'da geceleme ve umre tavafı"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/hac-aylari-hangileridir-farz-olan-vakfe-ile-tavafin-vakti-ne-zamandir/0195dbd1-2742-714c-a0fb-1b3ee20b3569",
+  "aciklama": "Rükün Arafat vakfesi ile ziyaret tavafıdır. Müzdelife vakfesi ve sa'y bu iki rükün arasında sayılmaz.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-026",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "zor",
+  "tur": "kavram",
+  "soru": "**Arafat vakfesi hangi zaman aralığında yapılabilir?**",
+  "dogru": [
+   "9 Zilhicce öğle vaktinden 10 Zilhicce fecrine kadar"
+  ],
+  "yanlis": [
+   "8 Zilhicce sabahından 9 Zilhicce öğlesine kadar",
+   "10 Zilhicce fecrinden 10 Zilhicce akşamına kadar",
+   "9 Zilhicce fecrinden 9 Zilhicce öğlesine kadar",
+   "10 Zilhicce öğlesinden 11 Zilhicce fecrine kadar"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/hac-aylari-hangileridir-farz-olan-vakfe-ile-tavafin-vakti-ne-zamandir/0195dbd1-2742-714c-a0fb-1b3ee20b3569",
+  "aciklama": "Vakit arefe günü öğle ile bayramın ilk günü fecr-i sâdık arasıdır. Kaçırılırsa hac o yıl gerçekleşmez.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "mbsts-fkh-027",
+  "kanun": "mbsts",
+  "bolum": "mbsts:fikih-ilmihal",
+  "seviye": "zor",
+  "tur": "kavram",
+  "soru": "**Ziyaret tavafının asıl olarak yapılacağı zaman hangisidir?**",
+  "dogru": [
+   "Bayramın ilk üç günü"
+  ],
+  "yanlis": [
+   "Arefe günü öğleden önce",
+   "Terviye günü ile arefe",
+   "Muharrem ayının ilk haftası",
+   "Bayramdan sonraki on gün"
+  ],
+  "kaynak": "Din İşleri Yüksek Kurulu (Diyanet İşleri Başkanlığı) fetvası",
+  "kaynakUrl": "https://kurul.diyanet.gov.tr/tr/fetva/hac-aylari-hangileridir-farz-olan-vakfe-ile-tavafin-vakti-ne-zamandir/0195dbd1-2742-714c-a0fb-1b3ee20b3569",
+  "aciklama": "Asıl vakit bayramın ilk üç günüdür; mazeretsiz sonraya bırakmak mekruh sayılır.",
+  "surum": "2026-12-25",
+  "uretenModel": "claude-sonnet-5-6",
+  "kaynakTuru": "ozgun-uretim",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ }
+]

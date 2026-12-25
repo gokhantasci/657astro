@@ -37,6 +37,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 
 ## 3. Bekleyen (işlenmedi)
 
+- 25.12 amatör telsiz (`src/data/gys-sorular-amator-telsiz.json`, 202 pasif: mevzuat/uluslararası 66, işletme 47, teknik 89) ve MBSTS ilk parti (`src/data/gys-sorular-mbsts.json`, 27 pasif, fıkıh-ilmihal). `puanlama-bekliyor`, üreten claude-sonnet-5-6. Kategori kodları (`telsiz:*`, `mbsts:*`) henüz `gys-mufredat.json`/`gys-agac.json` içinde yok; eklenmeden etkinleştirilmez. İşletme/teknik ve ITU kayıtlarında `dogrulama: yapilamadi` (hesaplar kodla doğrulandı).
+
 | Kaynak | Kalan | Not |
 |---|---|---|
 | kamusinav_sorular.txt | 50.039 kaynak kimliği cevap doğrulaması bekliyor | 54.464 satır / 47.776 tekil; 4.425 kimlik aktif kayda bağlı. Düşük eşikli eşleşmeler uygulanmadı. |
