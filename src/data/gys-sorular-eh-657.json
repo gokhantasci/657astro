@@ -21678,8 +21678,6 @@
   },
   {
     "id": "eh-adl-06085",
-    "pasif": true,
-    "pasifNeden": "Denetim kaydı fnd_4876ade33c6cfe3ba5762e7d: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)",
     "arsivSoruId": "ADL_06085",
     "kanun": "657",
     "bolum": "657:disiplin",
@@ -21697,17 +21695,17 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 125 – (Değişik: 12/5/1982 - 2670/31 md.) Devlet memurlarına verilecek disiplin cezaları ile her bir disiplin cezasını gerektiren fiil ve haller şunlardır:",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, aşağıdakilerden hangileri kınama cezasını gerektiren fiiller arasında yer alır?\nI. Görevine veya iş sahiplerine karşı kayıtsızlık göstermek\nII. Görev sırasında amire hâl ve hareketi ile saygısız davranmak\nIII. Devlete ait resmi araç ve gereci özel işlerinde kullanmak\n**IV. Hizmet dışında memurun itibar ve güven duygusunu sarsacak davranışlarda bulunmak**?",
+    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, aşağıdakilerden hangileri kınama cezasını gerektiren fiiller arasında yer alır?\nI. Görevine veya iş sahiplerine karşı kayıtsızlık göstermek\nII. Görev sırasında amire hal ve hareketi ile saygısız davranmak\nIII. Devlete ait resmi araç, gereç ve benzeri eşyayı özel işlerinde kullanmak\nIV. Hizmet dışında Devlet memurunun itibar ve güven duygusunu sarsacak nitelikte davranışlarda bulunmak",
     "dogru": [
-      "I, II, III ve IV"
+      "II, III ve IV"
     ],
     "yanlis": [
-      "Yalnız I ve II",
-      "Yalnız II ve III",
-      "Yalnız I, II ve III",
-      "Yalnız II, III ve IV"
+      "I, II, III ve IV",
+      "I ve II",
+      "II ve III",
+      "I, II ve III"
     ],
-    "aciklama": "İlgili madde: Madde 125.\nHükmün özü: İş sahiplerine karşı kayıtsızlık, amire hâl ve hareketle saygısızlık, resmi araç-gereci özel işte kullanma ve hizmet dışında itibar/güven sarsıcı davranış kınama cezası kapsamındadır.\nNeden doğru: E seçeneğindeki dört öncül de kınama cezasını gerektiren fiiller arasında yer alır.\nNerede karışır: Resmi araç-gereci özel menfaat için kullanmak aylıktan kesmedir; özel işte kullanmak kınama cezasıdır.\nAklında kalsın: Kınama fiilleri uyarma ile aylıktan kesme arasında orta ağırlıkta kusurlu davranışlardır.",
+    "aciklama": "İlgili madde: 657 sayılı Kanun m.125/A-f ve m.125/B-c, d, e.\nHükmün özü: Amire hal ve hareketle saygısızlık, resmi araç ve gereci özel işte kullanmak ve hizmet dışında itibar ve güven duygusunu sarsmak kınama; görevine veya iş sahiplerine karşı kayıtsızlık ve ilgisizlik ise uyarma cezasını gerektirir.\nNeden doğru: II, III ve IV m.125/B’de sayılır; I ise m.125/A-f’dedir.\nNerede karışır: Resmi belge ve gereci özel menfaat sağlamak için kullanmak aylıktan kesme (m.125/C-c), özel işte kullanmak kınamadır.\nAklında kalsın: İş sahibine ilgisizlik uyarma, amire hareketle saygısızlık kınamadır.",
     "guven": 88
   },
   {
@@ -24669,8 +24667,6 @@
   },
   {
     "id": "eh-adl-06174",
-    "pasif": true,
-    "pasifNeden": "Denetim kaydı fnd_b4f409b56d8e40ca99b9b83d: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)",
     "arsivSoruId": "ADL_06174",
     "kanun": "657",
     "bolum": "657:disiplin",
@@ -24688,7 +24684,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 143 – Soruşturma veya yargılama sonunda yetkili mercilerce: a) Haklarında memurluktan çıkarmadan başka bir disiplin cezası verilenler;",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, hükümden önce genel af ilan edilmesi halinde görevden uzaklaştırılmış memur bakımından aşağıdakilerden hangisi doğrudur?",
+    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, görevden uzaklaştırılmış bir memur hakkındaki kovuşturma hükümden önce genel af ile kaldırılmış ve bu karar kesinleşmişse aşağıdakilerden hangisi doğrudur?",
     "dogru": [
       "Memurun göreve tekrar başlatılması zorunludur."
     ],
@@ -24698,7 +24694,7 @@
       "Memurun aylığının tamamı süresiz kesilir.",
       "Memur hakkında yeniden adaylık süreci başlatılır."
     ],
-    "aciklama": "İlgili madde: Madde 143.\nHükmün özü: Hükümden önce genel af ilan edilmesi, görevden uzaklaştırılmış memurun göreve tekrar başlatılmasını zorunlu kılan haller arasındadır.\nNeden doğru: B seçeneği genel af halinde göreve başlatma zorunluluğunu doğru ifade eder.\nNerede karışır: Genel af, görevden uzaklaştırma tedbirinin memuriyet dışına çıkarma cezasına dönüşmesi anlamına gelmez.\nAklında kalsın: Hükümden önce genel af varsa göreve başlatma gerekir.",
+    "aciklama": "İlgili madde: 657 sayılı Kanun m.143/c.\nHükmün özü: Hükümden evvel haklarındaki kovuşturma genel af ile kaldırılanların göreve tekrar başlatılması zorunludur; karar kesinleşince görevden uzaklaştırma tedbiri kaldırılır.\nNeden doğru: m.143 bu durumu göreve başlatmanın zorunlu olduğu haller arasında sayar.\nNerede karışır: Yalnız af ilan edilmesi yetmez: kovuşturmanın afla kaldırılmış ve kararın kesinleşmiş olması gerekir.\nAklında kalsın: Af + kaldırılan kovuşturma + kesinleşme = göreve dönüş zorunlu.",
     "guven": 87
   },
   {
@@ -24740,8 +24736,6 @@
   },
   {
     "id": "eh-adl-06176",
-    "pasif": true,
-    "pasifNeden": "Denetim kaydı fnd_5beeab99fab3edc3a8181c3b: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)",
     "arsivSoruId": "ADL_06176",
     "kanun": "657",
     "bolum": "657:disiplin",
@@ -24759,17 +24753,18 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 143 – Soruşturma veya yargılama sonunda yetkili mercilerce: a) Haklarında memurluktan çıkarmadan başka bir disiplin cezası verilenler;",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, soruşturma veya yargılama sonunda yetkili mercilerce göreve başlatılması zorunlu olan memurlar hakkındaki görevden uzaklaştırma tedbiri ne zaman kaldırılır?",
+    "soru": "657 sayılı Devlet Memurları Kanunu’nun 143 üncü maddesinde sayılan ve göreve başlatılması zorunlu olan memurlar hakkındaki görevden uzaklaştırma tedbiri ne zaman kaldırılır?",
     "dogru": [
-      "Derhal"
+      "Bu husustaki kararların kesinleşmesi üzerine"
     ],
     "yanlis": [
+      "Kararların kesinleşmesi beklenmeden derhal",
       "Yıl sonunda",
       "Emeklilik tarihinde",
       "İtiraz süresinin bitiminden beş yıl sonra",
-      "Memurun yeni sınava girmesinden sonra"
+      "Memurun yeni bir sınava girmesinden sonra"
     ],
-    "aciklama": "İlgili madde: Madde 143.\nHükmün özü: Göreve tekrar başlatılması zorunlu olan memurlar hakkındaki görevden uzaklaştırma tedbiri derhal kaldırılır.\nNeden doğru: D seçeneği zorunlu göreve başlatma hallerinde tedbirin kaldırılma zamanını doğru gösterir.\nNerede karışır: Tedbirin kaldırılması yıl sonuna veya başka idari takvime bırakılmaz; zorunlu hallerde derhal kaldırılır.\nAklında kalsın: Zorunlu göreve dönüş halinde görevden uzaklaştırma derhal kalkar.",
+    "aciklama": "İlgili madde: 657 sayılı Kanun m.143.\nHükmün özü: Başka bir disiplin cezası, yargılamanın men’i veya beraat, genel af ve erteleme hallerinde bu kararların kesinleşmesi üzerine tedbir kaldırılır.\nNeden doğru: m.143’ün son cümlesi kaldırmayı kararın kesinleşmesine bağlar.\nNerede karışır: Derhal kaldırma, soruşturma sonunda çıkarma veya cezai işlem gerekmeyenler için m.142’dedir.\nAklında kalsın: m.142 derhal, m.143 kesinleşince, m.144 her zaman kaldırılabilir.",
     "guven": 87,
     "kaynakSorularTxtIds": [
       "114510"
@@ -29087,8 +29082,6 @@
   },
   {
     "id": "eh-adl-06311",
-    "pasif": true,
-    "pasifNeden": "Denetim kaydı fnd_929ca2cda738e2086ddb969f: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)",
     "arsivSoruId": "ADL_06311",
     "kanun": "657",
     "bolum": "657:temel",
@@ -29106,17 +29099,18 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 199 – Mahrumiyet yerlerinde çalışan Devlet memurları görev yerlerinde çocuğunun girmesi gereken orta dereceli okul bulunmadığı takdirde, bu dereceli okullarda okuma hakkını kazanmış bulunan çocuklarını yatılı okullarda okutmak isterlerse, pansiyon ücret indiriminden faydalanırlar. Bu indirim her yıl bütçe kanunu ile tesbit olunan pansiyon ücretlerinden en azının çocukların her biri için % 50 si oranındadır. İndirim sonucunda meydana çıkan fark Devlet bütçesinden ödenir.",
-    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, mahrumiyet yerlerinde görev yapan memurların çocukları için pansiyon ücret indirimi bakımından aşağıdakilerden hangisi doğrudur?",
+    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, mahrumiyet yerinde çalışan ve görev yerinde orta dereceli okul bulunmadığı için çocuğunu yatılı okulda okutan memurun yararlanacağı pansiyon ücreti indirimi bakımından aşağıdakilerden hangisi doğrudur?",
     "dogru": [
-      "Pansiyon ücretinin en az yarısı oranında indirim yapılabilir."
+      "İndirim, her çocuk için bütçe kanunuyla belirlenen en düşük pansiyon ücretinin %50’si oranındadır ve fark Devlet bütçesinden ödenir."
     ],
     "yanlis": [
-      "Pansiyon ücretinin tamamı her durumda memurdan alınır.",
-      "Pansiyon ücretinde hiçbir indirim uygulanamaz.",
-      "Pansiyon indirimi yalnız ölüm yardımı olarak yapılır.",
-      "Pansiyon indirimi yalnız vekalet aylığı alanlara uygulanır."
+      "İndirim, her çocuk için bütçe kanunuyla belirlenen en yüksek pansiyon ücretinin %50’si oranındadır.",
+      "İndirim yapılıp yapılmayacağı ve oranı idarenin takdirindedir.",
+      "Her çocuk için pansiyon ücretinin tamamı Devlet bütçesinden ödenir.",
+      "Memur daha yüksek ücretli bir pansiyonu seçerse aradaki fark da Devlet bütçesinden ödenir.",
+      "İndirim yalnız memurun ilk çocuğu için uygulanır."
     ],
-    "aciklama": "İlgili madde: Madde 199 ve devamı.\nHükmün özü: Mahrumiyet yerlerinde görev yapan memurların çocukları bakımından pansiyon ücretinde en az yarısı oranında indirim yapılabilmesi öngörülmüştür.\nNeden doğru: D seçeneği pansiyon ücret indiriminin en az yüzde elli oranındaki çerçevesini doğru ifade eder.\nNerede karışır: Bu indirim ölüm yardımı, vekalet aylığı veya fazla çalışma izni değildir; öğrenim desteği niteliğindedir.\nAklında kalsın: Pansiyon indirimi için ana oran en az %50’dir.",
+    "aciklama": "İlgili madde: 657 sayılı Kanun m.199.\nHükmün özü: İndirim, bütçe kanunuyla belirlenen pansiyon ücretlerinden en azının her çocuk için %50’sidir; fark Devlet bütçesinden ödenir.\nNeden doğru: Oran sabittir ve en düşük ücret esas alınır.\nNerede karışır: Daha yüksek ücretli veya özel pansiyon seçilirse aradaki farkı memur kendisi öder.\nAklında kalsın: En düşük ücretin yarısı, her çocuk için.",
     "guven": 91
   },
   {
@@ -38564,8 +38558,6 @@
   },
   {
     "id": "eh-adl-06610",
-    "pasif": true,
-    "pasifNeden": "Denetim kaydı fnd_cbf99159041a21424a99569e: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)",
     "arsivSoruId": "ADL_06610",
     "kanun": "657",
     "bolum": "657:disiplin",
@@ -38583,7 +38575,7 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 139 – (Değişik: 23/12/1972 – KHK-2/1 md.) Görevinden uzaklaştırılan Devlet memurları hakkında görevden uzaklaştırmayı izleyen 10 iş günü içinde soruşturmaya başlanması şarttır.",
-    "soru": "Devlet Memurları Kanunu’nun görevden uzaklaştırmaya ilişkin hükümlerine göre aşağıdaki önermelerden hangileri birlikte doğrudur?\nI. Görevden uzaklaştırmayı izleyen 10 iş günü içinde soruşturmaya başlanması şarttır.\nII. Bu süre içinde soruşturmaya başlanmaması halinde memur doğrudan görevine iade edilmiş sayılır.\nIII. Memuru görevden uzaklaştırdıktan sonra derhal soruşturmaya başlamayan ve keyfi, garaz veya kini ile hareket ettiği anlaşılan amir hukuki, mali ve cezai sorumluluğa tabi olabilir.\nI. Görevden uzaklaştırma bir disiplin cezası değil, ihtiyati bir tedbirdir.\nII. Kamu hizmetlerinin gerektirdiği hallerde, görevi başında kalmasında sakınca görülen memurlar hakkında uygulanabilir.\n**III. Tedbir yalnız soruşturmanın başlangıcında alınabilir, sonraki aşamalarda uygulanamaz.**?",
+    "soru": "Devlet Memurları Kanunu’nun görevden uzaklaştırmaya ilişkin hükümlerine göre aşağıdaki önermelerden hangileri birlikte doğrudur?\nI. Görevden uzaklaştırmayı izleyen 10 iş günü içinde soruşturmaya başlanması şarttır.\nII. Bu süre içinde soruşturmaya başlanmaması halinde memur doğrudan görevine iade edilmiş sayılır.\nIII. Memuru görevden uzaklaştırdıktan sonra derhal soruşturmaya başlamayan ve keyfi, garaz veya kini ile hareket ettiği anlaşılan amir hukuki, mali ve cezai sorumluluğa tabidir.",
     "dogru": [
       "I ve III"
     ],
@@ -38593,7 +38585,7 @@
       "I ve II",
       "I, II ve III"
     ],
-    "aciklama": "İlgili madde: Madde 139\nHükmün özü: Madde 139, hem görevden uzaklaştırma sonrasında soruşturmanın sürüncemede bırakılmasını önler hem de yetkinin keyfi kullanımına karşı amir sorumluluğu getirir.\nNeden doğru: I ve III doğrudur.\nKanuna göre 10 iş günü içinde soruşturmaya başlanması gerekir; ayrıca keyfi veya garaz/kini ile hareket ettiği anlaşılan amir hukuki, mali ve cezai sorumluluğa tabidir.\nII yanlıştır; madde doğrudan otomatik göreve dönüş sonucu değil, amirin sorumluluğunu düzenler.\nAklında kalsın: Madde 139’daki asıl baskı memura değil, tedbir yetkisini kullanan amire yöneliktir.",
+    "aciklama": "İlgili madde: 657 sayılı Kanun m.139.\nHükmün özü: Görevden uzaklaştırmayı izleyen 10 iş günü içinde soruşturmaya başlanması şarttır; derhal soruşturmaya başlamayan, keyfi olarak veya garaz ya da kinle hareket ettiği anlaşılan amir hukuki, mali ve cezai sorumluluğa tabidir.\nNeden doğru: I ve III m.139’un iki fıkrasını karşılar.\nNerede karışır: Kanun, 10 iş günü geçince memurun kendiliğinden göreve iade edilmiş sayılacağını söylemez.\nAklında kalsın: 10 iş günü soruşturmaya başlama süresidir; otomatik iade hükmü yoktur.",
     "guven": 94
   },
   {
