@@ -11,7 +11,7 @@ test('hiçbir soruda arşiv kodu dayanak olarak görünmez', () => {
   const bul = (id) => dayanakMetni(havuz.find((s) => s.id === id));
   assert.equal(bul('eh-adl-07818'), '5442 sayılı İl İdaresi Kanunu');
   assert.equal(bul('eh-adl-07415'), '5393 sayılı Belediye Kanunu');
-  assert.equal(bul('eh-adl-08275'), '5302 m. 15');
+  assert.equal(bul('eh-adl-08275'), '5302 sayılı Kanun m. 15');
 });
 
 test('492 yalnız Birinci ve Üçüncü Kısım maddeleriyle sınırlıdır', () => {
@@ -25,4 +25,10 @@ test('492 yalnız Birinci ve Üçüncü Kısım maddeleriyle sınırlıdır', ()
     const kapsamda = d.maddeAraliklari['492'].some(([a, b]) => +no >= a && +no <= b);
     assert.equal(kapsamda, /(BİRİNCİ|ÜÇÜNCÜ) KISIM/.test(JSON.stringify(m)), `${d.id} m.${m.no}`);
   }
+});
+
+test('iç mevzuat kodu okura kanun adıyla gösterilir', () => {
+  assert.equal(dayanakMetni({ madde: '1-cbk m. 50' }), '1 sayılı Cumhurbaşkanlığı Kararnamesi m. 50');
+  assert.equal(dayanakMetni({ madde: '657 m. 125' }), '657 sayılı Kanun m. 125');
+  assert.equal(dayanakMetni({ madde: '657 s.K. m. 125/E' }), '657 s.K. m. 125/E');
 });

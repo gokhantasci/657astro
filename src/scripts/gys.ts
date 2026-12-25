@@ -9,7 +9,7 @@ import { mulakatKayitlariniAl, mulakatPaneliniBagla } from './gys-mulakat';
 import { haftaSinavAdi, kalanSure, sinavHaftasi, sonHaftalar, tohumluRastgele, type SinavHaftasi } from '../lib/gys-haftalik';
 import { konuHavuzu, tamamlananKonularOku, type GysKonu } from './gys-ux';
 import { aciklamaHtml, gorunenYanlisGerekceleri } from '../lib/gys-aciklama';
-import { dayanakMetni } from '../lib/gys-dayanak';
+import { dayanakMetni, kanunAdiOkunur } from '../lib/gys-dayanak';
 import type { KitapcikOnSecimi } from './gys-kitapcik';
 import { normalize } from '../lib/normalize';
 import { gysKanonikProfilMi, gysProfilYolu } from '../lib/gys-profil-yolu.mjs';
@@ -1623,7 +1623,7 @@ async function gysKur(root: HTMLElement) {
       : '';
     const maddeler = (s.maddeler ?? [])
       .slice(0, 3)
-      .map((m) => ` <button type="button" class="gys-metin-btn gys-madde-btn" data-gys-madde-oku="${esc(m.kanun)}:${esc(m.madde)}:${esc(m.fikra ?? '')}">Resmî maddeyi oku (${esc(m.kanun)} m. ${esc(m.madde)})</button>`)
+      .map((m) => ` <button type="button" class="gys-metin-btn gys-madde-btn" data-gys-madde-oku="${esc(m.kanun)}:${esc(m.madde)}:${esc(m.fikra ?? '')}">Resmî maddeyi oku (${esc(kanunAdiOkunur(m.kanun))} m. ${esc(m.madde)})</button>`)
       .join('');
     return `${sizinki}${aciklamaHtml(s.aciklama, item.dogruHarf)}${alinti}${gerekce}<p class="gys-aciklama__kaynak">${dayanak ? `Dayanak: ${esc(dayanak.replace(/\.$/, ''))}. ` : ''}${s.surum ? `Sürüm: ${esc(s.surum)}. ` : ''}<a href="${esc(mevzuatBaglantisi(s))}" target="_blank" rel="noopener noreferrer">Mevzuat metni</a>${maddeler}</p>`;
   }
