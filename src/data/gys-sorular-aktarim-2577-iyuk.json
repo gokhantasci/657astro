@@ -1336,5 +1336,171 @@
   "uretenModel": "gpt-6.3-astra",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0033",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 45",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "45"
+   }
+  ],
+  "soru": "2577 sayılı İdari Yargılama Usulü Kanunu’na göre istinaf incelemesi sırasında ihtiyaç duyulan bir işlem için bölge idare mahkemesi aşağıdakilerden hangisini istinabe edebilir?",
+  "dogru": [
+   "Kararı veren mahkemeyi",
+   "Başka bir yerdeki vergi mahkemesini"
+  ],
+  "yanlis": [
+   "Danıştay dava dairesini",
+   "Yerdeki asliye hukuk mahkemesini",
+   "Uyuşmazlık Mahkemesini",
+   "Danıştay Başsavcılığını",
+   "Yerdeki sulh ceza hâkimliğini"
+  ],
+  "aciklama": "2577 sayılı Kanun’un 45. maddesinin dördüncü fıkrasına göre bölge idare mahkemesi, kararı veren mahkemeyi veya başka bir yer idare ya da vergi mahkemesini istinabe edebilir; adli yargı mercileri bu fıkrada sayılmaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İnceleme sırasında ihtiyaç duyulması hâlinde kararı veren mahkeme veya başka bir yer idare ya da vergi mahkemesi istinabe olunabilir",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:99221"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0034",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "kolay",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 45",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "45"
+   }
+  ],
+  "soru": "2577 sayılı İdari Yargılama Usulü Kanunu’na göre ilk derece mahkemesinde istinafa konu kararın verilmesine katılan bir hâkim, sonradan bölge idare mahkemesine atanmıştır. Aynı davanın istinaf incelemesi bakımından bu hâkimin durumu nedir?",
+  "dogru": [
+   "İncelemede hiçbir sıfatla bulunamaz."
+  ],
+  "yanlis": [
+   "Taraflar kabul ederse incelemeye katılır.",
+   "Yalnız raportör sıfatıyla dosyayı inceler.",
+   "Oy hakkı olmaksızın görüşmeye katılır.",
+   "Daire başkanı izin verirse heyette yer alır.",
+   "Ancak duruşmalı işlerde heyetten çıkarılır."
+  ],
+  "aciklama": "2577 sayılı Kanun’un 45. maddesinin yedinci fıkrası kararı veren veya karara katılan hâkimin aynı davanın istinaf incelemesinde bulunamayacağını kesin biçimde düzenler. Tarafların rızası bu yasağı kaldırmaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İstinaf başvurusuna konu edilen kararı veren ya da karara katılan hâkim, aynı davanın istinaf yoluyla bölge idare mahkemesince incelenmesinde bulunamaz",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:99228"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0035",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 46",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "46"
+   }
+  ],
+  "soru": "2577 sayılı İdari Yargılama Usulü Kanunu’na göre belli bir ticari faaliyetin icrasını engelleyen işlemlere karşı açılan iptal davalarında bölge idare mahkemesi kararının temyiz edilebilmesi için engel ne nitelikte olmalıdır?",
+  "dogru": [
+   "Süresiz veya otuz gün ve daha uzun süreli"
+  ],
+  "yanlis": [
+   "Süresiz veya yedi gün ve daha uzun süreli",
+   "Süresiz veya on beş gün ve daha uzun süreli",
+   "Süresiz veya altmış gün ve daha uzun süreli",
+   "Yalnız bir yıl ve daha uzun süreli",
+   "Yalnız süresiz nitelikte bir engelleme"
+  ],
+  "aciklama": "2577 sayılı Kanun’un 46. maddesi, ticari faaliyeti süresiz veya otuz gün ve daha uzun süreyle engelleyen işlemlere karşı açılan iptal davalarını temyize açık sayar. Daha kısa süreli engellemeler bu bent kapsamında değildir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "süresiz veya otuz gün yahut daha uzun süreyle engelleyen işlemlere karşı açılan iptal davaları",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:99235"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0036",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 45",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "45"
+   }
+  ],
+  "soru": "2577 sayılı İdari Yargılama Usulü Kanunu’na göre istinaf kanun yolu, başvurunun yapılışı bakımından hangisinin şekil ve usullerine tabidir?",
+  "dogru": [
+   "Temyiz kanun yolu"
+  ],
+  "yanlis": [
+   "Yargılamanın yenilenmesi",
+   "Yürütmeye itiraz",
+   "Kanun yararına temyiz",
+   "Kararın açıklanması",
+   "Merci tayini",
+   "İlk inceleme"
+  ],
+  "aciklama": "2577 sayılı Kanun’un 45. maddesinin ikinci fıkrası istinafın temyizin şekil ve usullerine tabi olduğunu belirtir. Dilekçedeki hitap ve istekle bağlı kalınmaksızın dosya bölge idare mahkemesine gönderilir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İstinaf, temyizin şekil ve usullerine tabidir",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:99215"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

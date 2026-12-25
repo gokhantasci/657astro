@@ -2,9 +2,9 @@
   "tarih": "2026-12-25",
   "testNotu": null,
   "toplam": {
-    "toplam": 37209,
+    "toplam": 37253,
     "aktif": 18079,
-    "pasif": 19130,
+    "pasif": 19174,
     "ajanKuyruk": 0,
     "benzersizAktif": 18079
   },
@@ -17,7 +17,7 @@
     "guven-esigi-altinda": 1078,
     "(belirtilmemiş)": 1597,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 69,
+    "puanlama-bekliyor": 113,
     "kapsam-disi": 150,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
     "sistemde-tekrar": 355,
@@ -130,12 +130,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-2577-iyuk.json",
-      "toplam": 32,
+      "toplam": 36,
       "aktif": 0,
-      "pasif": 32,
+      "pasif": 36,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 32
+        "puanlama-bekliyor": 36
       }
     },
     {
@@ -146,6 +146,16 @@
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "puanlama-bekliyor": 13
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-6331.json",
+      "toplam": 40,
+      "aktif": 0,
+      "pasif": 40,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 40
       }
     },
     {
