@@ -1048,6 +1048,14 @@
   ],
   "dolap": [
    {
+    "surum": "1.6.9",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "Zarf ekranında Hatırlatma ekle düğmesi hızlandı",
+     "Not girilen dosyanın son işlem tarihi güncellenir"
+    ]
+   },
+   {
     "surum": "1.6.8",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1184,13 +1192,6 @@
     "notlar": [
      "Tebliğ sonucu ekranında sonradan dolan tablo da okunur",
      "Tepsi menüsünde UYAP ekranını tanıla"
-    ]
-   },
-   {
-    "surum": "1.4.9",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Dolap kilitliyken bildirim penceresi dosya bilgisi göstermez"
     ]
    }
   ],
