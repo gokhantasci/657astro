@@ -1,20 +1,24 @@
 {
   "tarih": "2026-12-25",
-  "testNotu": "Denizcilik ve telsiz pasif partileri birlikte: tum gys testleri gecti (25.12.2026)",
+  "testNotu": null,
   "toplam": {
-    "toplam": 37747,
+    "toplam": 37754,
     "aktif": 18221,
-    "pasif": 19526,
+    "pasif": 19533,
     "ajanKuyruk": 0,
     "benzersizAktif": 18221
   },
-  "paketDogrulama": null,
+  "paketDogrulama": {
+    "aktif": 18221,
+    "kaynakSha256": "d2b85f125e327dc0e11b695d415121346520d20c41912593c943a0cfc3f50fc9",
+    "paketSha256": "d2b85f125e327dc0e11b695d415121346520d20c41912593c943a0cfc3f50fc9"
+  },
   "pasifNedenler": {
     "guven-esigi-altinda": 1130,
     "(belirtilmemiş)": 1597,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
     "sistemde-tekrar": 362,
-    "puanlama-bekliyor": 300,
+    "puanlama-bekliyor": 307,
     "kapsam-disi": 150,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14276,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
@@ -160,6 +164,16 @@
       }
     },
     {
+      "dosya": "gys-sorular-aktarim-5271-cmk.json",
+      "toplam": 5,
+      "aktif": 0,
+      "pasif": 5,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 5
+      }
+    },
+    {
       "dosya": "gys-sorular-aktarim-6331.json",
       "toplam": 40,
       "aktif": 16,
@@ -167,6 +181,16 @@
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 24
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-657.json",
+      "toplam": 2,
+      "aktif": 0,
+      "pasif": 2,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 2
       }
     },
     {

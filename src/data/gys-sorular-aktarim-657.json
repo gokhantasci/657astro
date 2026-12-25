@@ -1,0 +1,86 @@
+[
+ {
+  "id": "akt-657-0001",
+  "kanun": "657",
+  "bolum": "657:temel",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "657 m. 14",
+  "maddeler": [
+   {
+    "kanun": "657",
+    "madde": "14"
+   }
+  ],
+  "soru": "657 sayılı Devlet Memurları Kanunu uyarınca mal bildirimi vermekle yükümlü bir Devlet memuru, aşağıdakilerden hangisine ilişkin taşınır ve taşınmaz mal, alacak ve borç bilgisine bildiriminde yer vermek zorundadır?",
+  "dogru": [
+   "Velayeti altındaki çocuğuna"
+  ],
+  "yanlis": [
+   "Kendi anne ve babasına",
+   "Kendi kardeşleri ve yeğenlerine",
+   "Kayınvalidesi ve kayınpederine",
+   "Amcası, dayısı ve kuzenlerine",
+   "Nikâhsız birlikte olduğu kişiye",
+   "İş arkadaşları ve komşularına"
+  ],
+  "aciklama": "657 sayılı Devlet Memurları Kanunu'nun 14'üncü maddesi, mal bildirimini memurun kendisi, eşi ve velayeti altındaki çocukları bakımından öngörür. Bildirim, bu kişilere ait taşınır ve taşınmaz mallar ile alacak ve borçları kapsar; özel kanundaki hükümler saklıdır. Anne, baba, kardeş veya kayınvalide gibi diğer yakınlar bu kapsamda sayılmadığından, kendi anne ve babasına ilişkin bilgi bildirim kapsamında değildir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Devlet memurları, kendileriyle, eşlerine ve velayetleri altındaki çocuklarına ait taşınır ve taşınmaz malları, alacak ve borçları hakkında, özel kanunda yazılı hükümler uyarınca, mal bildirimi verirler.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:3934"
+  ],
+  "uretenModel": "opencode/deepseek-v4.1-flash-free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-657-0002",
+  "kanun": "657",
+  "bolum": "657:temel",
+  "seviye": "orta",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "657 m. 12",
+  "maddeler": [
+   {
+    "kanun": "657",
+    "madde": "12"
+   }
+  ],
+  "soru": "Bir Devlet memuru, görevini yürütürken kusuru ve ihmalinden kaynaklanan bir fiille idareye zarar vermiştir. 657 sayılı Devlet Memurları Kanunu'na göre bu zararın giderilmesinde aşağıdakilerden hangisi esastır?",
+  "dogru": [
+   "Zararın rayiç bedeli üzerinden ilgili memura ödetilmesi"
+  ],
+  "yanlis": [
+   "Zararın tahmini bedeli üzerinden ilgili memura ödetilmesi",
+   "Zararın defter değeri üzerinden ilgili memura ödetilmesi",
+   "Zararın sigorta değeri üzerinden ilgili memura ödetilmesi",
+   "Zararın sabit bedel üzerinden ilgili memura ödetilmesi",
+   "Zararın brüt aylık tutarı üzerinden memura ödetilmesi",
+   "Zararın piyasa değerinin yarısı üzerinden memura ödetilmesi"
+  ],
+  "aciklama": "657 sayılı Devlet Memurları Kanunu'nun 12'nci maddesi, memurun kasıt, kusur, ihmal veya tedbirsizliğiyle idareye verdiği zararın rayiç bedeli üzerinden ilgili memura ödetilmesini esas alır. Zararın ödettirilmesinde genel hükümler uygulanmakla birlikte ödeme ölçüsü rayiç bedeldir. Tahmini, defter veya sigorta değeri gibi ölçütler metinde yer almaz; brüt aylık ise ödettirme ölçüsü değil, istisna kapsamındaki zarar sınırının hesabında dikkate alınır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Devlet memurunun kasıt, kusur, ihmal veya tedbirsizliği sonucu idare zarara uğratılmışsa, bu zararın ilgili memur tarafından rayiç bedeli üzerinden ödenmesi esastır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:3936"
+  ],
+  "uretenModel": "opencode/deepseek-v4.1-flash-free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ }
+]

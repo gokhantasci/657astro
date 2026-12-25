@@ -3,15 +3,15 @@
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
 Son üretim: 2026-12-25
-Son test koşusu: Denizcilik ve telsiz pasif partileri birlikte: tum gys testleri gecti (25.12.2026)
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **37747**
+- Toplam kayıt (dosyalar arası kopya dahil): **37754**
 - Benzersiz etkin soru kimliği: **18221**
 - Aktif (`pasif` değil): **18221**
-- Pasif (karantina/bekleyen dâhil): **19526**
+- Pasif (karantina/bekleyen dâhil): **19533**
 - `durum: ajan_kuyruk` olan: **0**
+- Yerel yayın paketindeki 18221 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -22,7 +22,7 @@ Son test koşusu: Denizcilik ve telsiz pasif partileri birlikte: tum gys testler
 | `guven-esigi-altinda` | 1130 |
 | `sistemde-tekrar` | 362 |
 | `yeniden-inceleme-bekliyor` | 361 |
-| `puanlama-bekliyor` | 300 |
+| `puanlama-bekliyor` | 307 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
 | `kapsam-disi` | 150 |
@@ -121,7 +121,9 @@ Son test koşusu: Denizcilik ve telsiz pasif partileri birlikte: tum gys testler
 | `gys-sorular-aktarim-2577-iyuk.json` | 36 | 31 | 5 | 0 |
 | `gys-sorular-aktarim-4734.json` | 94 | 78 | 16 | 0 |
 | `gys-sorular-aktarim-4982-3071.json` | 13 | 8 | 5 | 0 |
+| `gys-sorular-aktarim-5271-cmk.json` | 5 | 0 | 5 | 0 |
 | `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
+| `gys-sorular-aktarim-657.json` | 2 | 0 | 2 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
 | `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-amator-telsiz.json` | 202 | 0 | 202 | 0 |
