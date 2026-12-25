@@ -1,5 +1,7 @@
 # GYS · Resmî olarak yayımlanmış geçmiş sınav soruları
 
+> **Güncel kurallar: [GYS-KURALLAR.md](GYS-KURALLAR.md).** Bu belge ayrıntı, örnek ve geçmiş için durur. Çelişkide GYS-KURALLAR.md geçerlidir.
+
 Tarih: 02.12.2026. Kaynak yalnızca resmî alan adlarıdır (ÖDSGM/MEB, `cdn.eba.gov.tr`, Adalet Bakanlığı, mevzuat.gov.tr).
 Sorular, şıklar ve doğru cevap PDF'lerden olduğu gibi aktarıldı; şık metinleri değiştirilmedi. Motor şıkları her gösterimde
 karıştırdığı için kitapçıktaki harf (A–E) yalnız `kaynak` alanında, grup bazında tutulur.

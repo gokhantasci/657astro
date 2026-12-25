@@ -1,5 +1,7 @@
 # gys.657.com.tr yayını
 
+> **Güncel kurallar: [GYS-KURALLAR.md](GYS-KURALLAR.md).** Bu belge ayrıntı, örnek ve geçmiş için durur. Çelişkide GYS-KURALLAR.md geçerlidir.
+
 GYS uygulaması ana siteyle birlikte derlenir ve `657.com.tr/gys-app/` altına yazılır. Alt alan adı
 Cloudflare Worker üzerinden bu dizini gösterir. Nginx köken yapılandırması için aşağıdaki bölüm kullanılır.
 

@@ -1,5 +1,7 @@
 # GYS 657 — Soru Üretim, Biçimlendirme ve İnceleme Rehberi (30 Kasım 2025 ÖDSGM Standardı)
 
+> **Güncel kurallar: [GYS-KURALLAR.md](GYS-KURALLAR.md).** Bu belge ayrıntı, örnek ve geçmiş için durur. Çelişkide GYS-KURALLAR.md geçerlidir.
+
 > **Kapsam:** Bu rehber; `gys.657.com.tr` soru bankasına sıfırdan soru üreten, bir kanun maddesinden çıkabilecek **tüm** soruları çıkaran, birden fazla maddeyi birleştirerek çapraz soru kuran ve yerel inceleme stüdyosundan (`local-inceleme/`) gönderilen soruları denetleyen tüm yapay zekâ ajanları için bağlayıcı standarttır.
 
 ---

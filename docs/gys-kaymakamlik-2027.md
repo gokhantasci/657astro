@@ -1,5 +1,7 @@
 # Kaymakamlık 2027: resmî kapsam ve soru bankası açık matrisi
 
+> **Güncel kurallar: [GYS-KURALLAR.md](GYS-KURALLAR.md).** Bu belge ayrıntı, örnek ve geçmiş için durur. Çelişkide GYS-KURALLAR.md geçerlidir.
+
 Kart K-970, denetim kaydı `fnd_07d787dfe4fa300f6258477a`. Durum 18.12.2026: Faz 1 (kaynak doğrulama ve açık analizi). Sitede henüz Kaymakamlık profili yoktur; aktif yayın Dot bağımsız denetimi ve operatör onayından sonra yapılır.
 
 ## Resmî kaynak

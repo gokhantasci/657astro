@@ -1,5 +1,7 @@
 # GYS önbellek, moderasyon ve veri işletimi
 
+> **Güncel kurallar: [GYS-KURALLAR.md](GYS-KURALLAR.md).** Bu belge ayrıntı, örnek ve geçmiş için durur. Çelişkide GYS-KURALLAR.md geçerlidir.
+
 ## Staging ve yayın sırası
 
 1. Staging için statik çıktıyı ve ayrı geçici SQLite dosyasında GYS servisini aynı revizyondan kur. `dist/veri/gys-servis-kayitlari.json` dosyasını servise `GYS_KAYIT_DOSYASI` ile göster. Staging adresini şemasıyla birlikte `ONERI_ORIGINS` listesine ekle. Dosyanın yeni sürümünü aynı dizinde geçici adla yazıp atomik yeniden adlandır. Bu manifestte yalnız soru ve bölüm kodlarıyla sürüm bulunur.

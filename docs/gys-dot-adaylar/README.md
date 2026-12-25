@@ -1,5 +1,7 @@
 # GYS Dot aday paketleri (18.12.2026)
 
+> **Güncel kurallar: [GYS-KURALLAR.md](../GYS-KURALLAR.md).** Bu belge ayrıntı, örnek ve geçmiş için durur. Çelişkide GYS-KURALLAR.md geçerlidir.
+
 Bu klasördeki dosyalar Dot denetim kayıtları için hazırlanmış **pasif adaylardır**. Soru bankasına, `src/data/gys-sorular-*.json` dosyalarına ya da yayına yazılmamıştır. Bankaya alma ve yayın, operatör onayından sonra ayrı iş olarak yapılır.
 
 | Dot kaydı | Board | Dosya | Durum |

@@ -1,5 +1,7 @@
 # GYS · ileride yapılacaklar
 
+> **Güncel kurallar: [GYS-KURALLAR.md](GYS-KURALLAR.md).** Bu belge ayrıntı, örnek ve geçmiş için durur. Çelişkide GYS-KURALLAR.md geçerlidir.
+
 Son güncelleme: 02.12.2026
 
 ## Çıkmış sorular

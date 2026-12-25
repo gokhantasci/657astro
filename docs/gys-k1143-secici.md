@@ -1,5 +1,7 @@
 # K-1143 · GYS sınav seçimi ve konu kapsamı
 
+> **Güncel kurallar: [GYS-KURALLAR.md](GYS-KURALLAR.md).** Bu belge ayrıntı, örnek ve geçmiş için durur. Çelişkide GYS-KURALLAR.md geçerlidir.
+
 21 Aralık 2026 · Yerel kabul · Ana dal tabanı `45e3aa58`
 
 ## Seçici

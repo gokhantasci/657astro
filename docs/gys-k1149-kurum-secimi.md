@@ -1,5 +1,7 @@
 # K-1149 · GYS kurum sihirbazı ve sınav takvimi
 
+> **Güncel kurallar: [GYS-KURALLAR.md](GYS-KURALLAR.md).** Bu belge ayrıntı, örnek ve geçmiş için durur. Çelişkide GYS-KURALLAR.md geçerlidir.
+
 21 Aralık 2026 · K-1143 ve K-1145 devamı · Bağımsız inceleme adayı
 
 ## Görünen seçimler

@@ -1,5 +1,7 @@
 # GYS & İcra MY Çoklu-Agent Soru Üretim Kılavuzu (`gys.657.com.tr`)
 
+> **Güncel kurallar: [GYS-KURALLAR.md](GYS-KURALLAR.md).** Bu belge ayrıntı, örnek ve geçmiş için durur. Çelişkide GYS-KURALLAR.md geçerlidir.
+
 Bu dosya, herhangi bir yapay zeka ajanına *"Bu kılavuzu ve ilgili mevzuat metnini okuyarak soru üret"* talimatı verildiğinde **%100 şema uyumlu, doğrudan kanuni lafza sadık, kombinatoryal ve doğrulanabilir** sorular hazırlanması için tek referans standardıdır.
 
 ---

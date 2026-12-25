@@ -1,5 +1,7 @@
 # GYS · devir notu (eklenenler, karantina, bekleyenler)
 
+> **Güncel kurallar: [GYS-KURALLAR.md](GYS-KURALLAR.md).** Bu belge ayrıntı, örnek ve geçmiş için durur. Çelişkide GYS-KURALLAR.md geçerlidir.
+
 Bu dosya, bir ajanın yarım bıraktığı GYS işini başka bir ajanın kaldığı yerden sürdürebilmesi için tutulur.
 Sayılar için önce `docs/gys-durum.md` (otomatik üretilir), ayrıntı ve karar için bu dosya okunur.
 Son güncelleme: 2026-12-10 (Türkçe yazım kuralları özgün çoklu-doğru partisi ve kaynak kimliği genişletmesi)
