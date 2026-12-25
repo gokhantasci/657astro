@@ -34684,28 +34684,26 @@
   },
   {
     "id": "eh-adl-06482",
-    "pasif": true,
-    "pasifNeden": "657 metninde bu hizmet 12 yılla sınırlı; doğru şık bu sınırı içermiyor (25.12.2026)",
     "arsivSoruId": "ADL_06482",
     "kanun": "657",
     "bolum": "657:temel",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-25",
     "kaynakTuru": "arsiv-uyarlama",
     "kaynak": "ADALET_YAZI_ISLERI_9053",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "Devlet Memurları Kanunu’na göre tarım satış kooperatifleri ve birliklerinde geçen hizmet sürelerinin değerlendirilmesi bakımından aşağıdakilerden hangisi doğrudur?",
+    "soru": "657 sayılı Devlet Memurları Kanunu’na göre, 2834 ve 2836 sayılı kanunlara göre kurulmuş Tarım Kredi ve Tarım Satış Kooperatiflerinde çalıştıktan sonra memuriyete girenlerin bu kooperatiflerde geçen hizmetleri, derece yükselmesi ve kademe ilerlemesi bakımından en fazla kaç yıl üzerinden değerlendirilir?",
     "dogru": [
-      "Bu süreler emsali Devlet memurunun derece ve kademesini geçmemek şartıyla, her yıl için bir kademe ve her üç yıl için bir derece hesabıyla değerlendirilebilir."
+      "12 yıl"
     ],
     "yanlis": [
-      "Bu sürelerin tamamı her durumda kamu hizmeti gibi değerlendirilir.",
-      "Bu süreler yalnız emeklilik yönünden dikkate alınır, kademe ve derece yönünden dikkate alınmaz.",
-      "Bu sürelerin değerlendirilmesi için yalnız teknik hizmetler sınıfına girilmiş olması gerekir.",
-      "Bu süreler hiçbir şekilde kazanılmış hak aylığında dikkate alınmaz."
+      "6 yıl",
+      "8 yıl",
+      "10 yıl",
+      "15 yıl"
     ],
-    "aciklama": "İlgili madde: Kooperatif ve birlik hizmetlerinin değerlendirilmesine ilişkin hükümHükmün özü: Kanun, belirli kooperatif ve birliklerde geçen hizmetleri tamamen dışarıda bırakmamış; ancak bunların değerlendirilmesini emsal memur sınırı içinde ve genel kademe/derece hesabı esasına bağlı olarak düzenlemiştir.Neden doğru: C seçeneği doğrudur.\nBurada hem değerlendirme imkanı vardır hem de bunun emsal memur düzeyini aşmaması gerekir.Nerede karışır: Adaylar bu sürelerin ya tamamen kamu hizmeti gibi aynen sayılacağını ya da hiç sayılmayacağını düşünür.\nOysa Kanun iki uç arasında, hesaplı ve sınırlı bir intibak yolu kurmuştur.Aklında kalsın: Bu hükümde asıl anahtar “emsali Devlet memurunu geçmeme” sınırıdır.\nKanun geçmiş hizmeti görür ama kişiyi emsal memurdan daha ileri taşımaz.\nYani burada sadece hizmet süresine değil, aynı zamanda emsal karşılaştırmasına bakılır.\nSüreyi ezberleyip emsal sınırını unutursan soru eksik çözülür.",
+    "aciklama": "İlgili madde: 657 sayılı Devlet Memurları Kanunu, madde 36, Ortak Hükümler C/7\nHükmün özü: Bu kooperatiflerde geçen hizmetler 12 yılı geçmemek üzere her yıl için bir kademe, her üç yıl için bir derece hesabıyla değerlendirilir.\nNeden doğru: Kanun üst sınırı açıkça 12 yıl olarak belirlemiştir.\nNerede karışır: Hizmetin tamamının sayılacağı sanılabilir; oysa üst sınır vardır.",
     "guven": 95,
     "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
   },
