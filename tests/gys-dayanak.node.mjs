@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { dayanakMetni } from '../src/lib/gys-dayanak.ts';
+import { aciklamaAtifli, dayanakMetni } from '../src/lib/gys-dayanak.ts';
 
 const havuz = JSON.parse(readFileSync(new URL('../public/dosyalar/gys-sorular-havuz.json', import.meta.url), 'utf8'));
 const agac = JSON.parse(readFileSync(new URL('../src/data/gys-agac.json', import.meta.url), 'utf8'));
@@ -31,4 +31,10 @@ test('iç mevzuat kodu okura kanun adıyla gösterilir', () => {
   assert.equal(dayanakMetni({ madde: '1-cbk m. 50' }), '1 sayılı Cumhurbaşkanlığı Kararnamesi m. 50');
   assert.equal(dayanakMetni({ madde: '657 m. 125' }), '657 sayılı Kanun m. 125');
   assert.equal(dayanakMetni({ madde: '657 s.K. m. 125/E' }), '657 s.K. m. 125/E');
+});
+
+test('kanunsuz "İlgili madde" satırı dayanakla tamamlanır, başka maddeyse dokunulmaz', () => {
+  const s = (aciklama) => aciklamaAtifli({ madde: '1-cbk m. 50', aciklama });
+  assert.equal(s('İlgili madde: MADDE 50.\nÖz'), 'İlgili madde: 1 sayılı Cumhurbaşkanlığı Kararnamesi m. 50.\nÖz');
+  assert.equal(s('İlgili madde: Madde 5.'), 'İlgili madde: Madde 5.');
 });

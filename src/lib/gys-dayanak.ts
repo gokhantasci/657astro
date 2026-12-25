@@ -24,3 +24,11 @@ export function dayanakMetni(s: Pick<GysSoru, 'soru' | 'kaynak' | 'madde' | 'mev
   if (!no) return '';
   return new RegExp(`\\b${no} sayılı [^’'"“”,;:()]*?(?:Kanunu|Kanun)(?![\\p{L}])`, 'u').exec(s.soru)?.[0] ?? `${no} sayılı Kanun`;
 }
+
+/** Açıklamadaki kanun adı taşımayan "İlgili madde: MADDE 50" satırını aynı maddeyi gösteren dayanakla tamamlar. */
+export function aciklamaAtifli(s: Parameters<typeof dayanakMetni>[0] & Pick<GysSoru, 'aciklama'>): string {
+  const metin = s.aciklama ?? '';
+  const dayanak = dayanakMetni(s).replace(/\.$/, '');
+  return metin.replace(/^(İlgili madde:[ \t]*)(?:madde|m\.)[ \t]*(\d+(?:\/[\w-]+)?)(?:[ \t]+ve devamı)?\.?[ \t]*$/imu, (satir, bas: string, no: string) =>
+    /sayılı|Yönetmeli|Anayasa|Kararname|s\.K/.test(dayanak) && new RegExp(`(?:m\\.|madde)\\s*${no}(?!\\d)`, 'iu').test(dayanak) ? `${bas}${dayanak}.` : satir);
+}
