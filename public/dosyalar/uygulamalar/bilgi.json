@@ -1048,6 +1048,14 @@
   ],
   "dolap": [
    {
+    "surum": "1.5.9",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "UYAP okuması daha kararlı",
+     "UYAP üstündeki pencereler açık tema ve hafif saydam"
+    ]
+   },
+   {
     "surum": "1.5.8",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1195,16 +1203,6 @@
      "Dosya ayrıntısındaki kart çok daha çabuk çıkar",
      "Açılışta yeni sürüm inerken ilerleme penceresi gösterilir",
      "Sunucu yanıt vermezse beklemeden eldeki sürümle açılır"
-    ]
-   },
-   {
-    "surum": "1.3.8",
-    "tarih": "2026-12-24",
-    "notlar": [
-     "UYAP kartına sağ tuşla basınca taşınır, köşelerinden boyutlanır; yeri hatırlanır",
-     "İş listesinde istinaftan ve Yargıtaydan dönen dosyalara 10 gün sonrasına hatırlatma girilir, dosya yoksa oluşturulur",
-     "Yeni sürümü açılışta kendisi indirir ve yeniden açılır",
-     "Çalışmaya başladıysanız kapanmaz, yeni sürüm bir sonraki açılışta gelir"
     ]
    }
   ],
