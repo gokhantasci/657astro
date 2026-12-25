@@ -1048,6 +1048,14 @@
   ],
   "dolap": [
    {
+    "surum": "1.5.0",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "Tebliğ sonucu ekranında sonradan dolan tablo da okunur",
+     "Tepsi menüsünde UYAP ekranını tanıla"
+    ]
+   },
+   {
     "surum": "1.4.9",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1212,14 +1220,6 @@
      "UYAP’ta açılan dosya Dolap’ta kayıtlıysa notları ve bekleyen hatırlatmaları UYAP ekranında görünür, oradan hatırlatma eklenir",
      "Karar no ve durum UYAP’a göre güncellenir; her değişiklik geri alınabilir",
      "Tebligat hazırlanınca önceki tebligat dönüşü hatırlatmaları silinir, işlem gününden yenisi açılır"
-    ]
-   },
-   {
-    "surum": "1.2.2",
-    "tarih": "2026-12-24",
-    "notlar": [
-     "UYAP tebliğ sonucu listesi okunur: kayıtlı dosyalarda son tebliğ tarihine kesinleşme süresi eklenir",
-     "Var olan hatırlatma daha erkense ileri alınır, öne çekilmez"
     ]
    }
   ],
