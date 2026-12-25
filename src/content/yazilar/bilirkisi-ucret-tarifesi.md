@@ -17,3 +17,5 @@ Görevlendirme tarihinde yürürlükteki asgari brüt ücret uygulanır; merciin
 [2024 ve sonrası dönem tabloları, resmî belgeler ve değişim grafiği](/tarifeler/bilirkisilik-asgari/).
 
 Eski sayfadaki karışık yıllı cetvel yerine kaynağı belirtilmiş ortak arşiv kullanılır. Her yılın tutarı ilgili dönemden açılmalıdır.
+
+**1 Ocak 2027’den itibaren** yeni tarife uygulanacak: [2027 bilirkişi ücretleri](/2027-bilirkisi-ucret-tarifesi/).

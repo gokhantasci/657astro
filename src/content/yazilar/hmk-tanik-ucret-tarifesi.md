@@ -21,3 +21,5 @@ Yıl seçimi, o takvim yılında yürürlükte kalan önceki tarife ile yıl iç
 Kaybedilen zamanla orantılı; yol, konaklama ve beslenme ayrıca.
 
 *5 Kasım 2026 kaynak kontrolü: Yayım / yürürlük bilgisi ve tarife arşivi bağlantısı güncellendi.*
+
+**1 Ocak 2027’den itibaren** yeni tarife uygulanacak: [2027 HMK tanık ücreti](/2027-hmk-tanik-ucret-tarifesi/).

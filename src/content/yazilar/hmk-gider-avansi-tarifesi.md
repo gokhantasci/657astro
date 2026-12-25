@@ -21,3 +21,5 @@ Yıl seçimi, o takvim yılında yürürlükte kalan önceki tarife ile yıl iç
 Avans: taraf sayısı × 5 tebligat bedeli + diğer giderler.
 
 *5 Kasım 2026 kaynak kontrolü: Yayım / yürürlük bilgisi ve tarife arşivi bağlantısı güncellendi.*
+
+**1 Ocak 2027’den itibaren** yeni tarife uygulanacak: [2027 gider avansı](/2027-hmk-gider-avansi-tarifesi/).

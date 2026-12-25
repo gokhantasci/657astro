@@ -5,7 +5,7 @@
 // Deploy ile birlikte instagram.yml tetiklenir; yayına girer girmez paylaşılır. Eski haberler toplu paylaşılmaz.
 // IG_KULLANICI_ID ve IG_TOKEN yoksa "yayinla" hiçbir şey göndermez, yalnız ne paylaşacağını yazar (deneme modu).
 // Paylaşılanlar src/data/instagram-paylasilan.json içinde tutulur; aynı haber ikinci kez gönderilmez.
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,14 @@ import { facebookaGonder, sayfaGonderileri, gonderiSil } from './facebook-sayfa.
 import { arkaSvg, kartSvg, temaSec, kapakHazirla, KAPAK } from './instagram-kart-sablon.mjs';
 
 const SITE = 'https://657.com.tr';
+// Elle tasarlanmış görsel varsa: public/ig-ozel/kart/<slug>.jpg gönderide kullanılır,
+// public/ig-ozel/hikaye/<slug>.jpg gönderiden sonra bir kez hikâye olarak da paylaşılır.
+function ozelGorsel(tur, url) {
+  const slug = new URL(url).pathname.match(/^\/([a-z0-9-]+)\/$/)?.[1];
+  if (!slug) return null;
+  const yol = `ig-ozel/${tur}/${slug}.jpg`;
+  return existsSync(new URL(`../public/${yol}`, import.meta.url)) ? yol : null;
+}
 const YAZILAR = fileURLToPath(new URL('../src/content/yazilar/', import.meta.url));
 const DURUM = new URL('../src/data/instagram-paylasilan.json', import.meta.url);
 const GRAPH = 'https://graph.facebook.com/v21.0';
@@ -74,7 +82,7 @@ export function adaylar() {
     const slug = ad.replace(/\.md$/, '');
     const url = `${SITE}/${encodeURI(slug)}/`;
     if (paylasilan.has(url)) continue;
-    out.push({ title: f.title, description: f.description || '', kategori: f.kategori, date: tarih, saat: saatler[slug] ?? '9', etiketler: Array.isArray(f.etiketler) ? f.etiketler : [], gorsel: f.gorsel, url, id: createHash('sha1').update(url).digest('hex').slice(0, 12) });
+    out.push({ title: f.title, kartSayisi: f.instagramKartSayisi ?? 1, aciklama: typeof f.instagram === 'string' ? f.instagram.trim().slice(0, 2200) : undefined, description: f.description || '', kategori: f.kategori, date: tarih, saat: saatler[slug] ?? '9', etiketler: Array.isArray(f.etiketler) ? f.etiketler : [], gorsel: f.gorsel, url, id: createHash('sha1').update(url).digest('hex').slice(0, 12) });
   }
   return out.sort((a, b) => b.date.localeCompare(a.date) || b.saat.localeCompare(a.saat) || a.title.localeCompare(b.title, 'tr'));
 }
@@ -85,6 +93,8 @@ async function kartUret(dist) {
   mkdirSync(klasor, { recursive: true });
   const secilen = adaylar().slice(0, TUR_BASINA + 2);
   for (const h of secilen) {
+    const elle = ozelGorsel('kart', h.url);
+    if (elle) { copyFileSync(new URL(`../public/${elle}`, import.meta.url), join(klasor, `${h.id}.jpg`)); console.log(`Kart: /ig/${h.id}.jpg [özel tasarım] ← ${h.title}`); continue; }
     const dosya = h.gorsel && join(YAZILAR, h.gorsel.replace(/^\.\//, ''));
     const kapakVar = dosya && existsSync(dosya);
     const tema = temaSec(h.id, process.env.IG_TEMA === undefined ? undefined : Number(process.env.IG_TEMA));
@@ -113,8 +123,8 @@ async function graph(yol, govde, yontem = 'POST') {
   return j;
 }
 
-async function bir(h, kullanici, token) {
-  const kap = await graph(`/${kullanici}/media`, { image_url: h.gorsel || `${SITE}/ig/${h.id}.jpg`, caption: h.aciklama || yazi(h), access_token: token });
+async function hazirla(icerik, kullanici, token) {
+  const kap = await graph(`/${kullanici}/media`, { ...icerik, access_token: token });
   let bitti = false;
   for (let i = 0; i < 10; i++) {
     const d = await graph(`/${kap.id}?fields=status_code`, { access_token: token }, 'GET');
@@ -123,7 +133,27 @@ async function bir(h, kullanici, token) {
     await new Promise(r => setTimeout(r, 3000));
   }
   if (!bitti) throw new Error('Kapsayıcı zamanında hazır olmadı; yayımlanmadı.');
-  return graph(`/${kullanici}/media_publish`, { creation_id: kap.id, access_token: token });
+  return kap.id;
+}
+
+async function bir(h, kullanici, token) {
+  const caption = h.aciklama || (!h.hikaye && yazi(h));
+  let icerik;
+  if (h.kartSayisi > 1) {
+    const ilk = ozelGorsel('kart', h.url);
+    if (!ilk || !Number.isInteger(h.kartSayisi) || h.kartSayisi > 10) throw new Error('Geçersiz kart dizisi.');
+    const children = [];
+    for (let i = 1; i <= h.kartSayisi; i++) {
+      const yol = i === 1 ? ilk : ilk.replace(/\.jpg$/, `-${i}.jpg`);
+      if (!existsSync(new URL(`../public/${yol}`, import.meta.url))) throw new Error(`Eksik kart: ${i}`);
+      children.push(await hazirla({ image_url: `${SITE}/${yol}`, is_carousel_item: 'true' }, kullanici, token));
+    }
+    icerik = { media_type: 'CAROUSEL', children: children.join(','), caption };
+  } else {
+    icerik = { image_url: h.gorsel, ...(h.hikaye ? { media_type: 'STORIES' } : { caption }) };
+  }
+  const creation_id = await hazirla(icerik, kullanici, token);
+  return graph(`/${kullanici}/media_publish`, { creation_id, access_token: token });
 }
 
 // Yanlış hesaba paylaşımı önlemek için: kimliğin sahibi @657comtr değilse hiçbir şey gönderilmez.
@@ -186,14 +216,45 @@ async function yayinla() {
     const gorsel = `${SITE}/ig/${h.id}.jpg`;
     const head = await fetch(gorsel, { method: 'HEAD' }).catch(() => null);
     if (!head?.ok || !/image\/jpeg/.test(head.headers.get('content-type') || '')) { console.log(`Kart henüz yayında değil (${gorsel}); sonraki çalışmada denenecek.`); continue; }
-    if (!kullanici || !token) { console.log(`DENEME: paylaşılacaktı → ${h.title}\n${gorsel}\n${yazi(h)}\n`); continue; }
+    if (!kullanici || !token) { console.log(`DENEME: paylaşılacaktı → ${h.title}\n${gorsel}\n${h.aciklama || yazi(h)}\n`); continue; }
     try {
       const yay = await bir({ ...h, gorsel }, kullanici, token);
-      durum.push({ url: h.url, id: h.id, mediaId: yay.id, gun, baslik: h.title });
+      const kayit = { url: h.url, id: h.id, mediaId: yay.id, gun, baslik: h.title, kartSayisi: h.kartSayisi };
+      durum.push(kayit);
       writeFileSync(DURUM, JSON.stringify(durum, null, 1) + '\n');   // her paylaşımdan sonra yazılır; sonraki hata kaydı kaybettirmez
       console.log(`Paylaşıldı: ${h.title} (${yay.id})`);
-      try { const fb = await facebookaGonder({ gorsel, mesaj: `${h.title}\n\n${h.description}\n\nHaberin tamamı: ${h.url}` }, token); if (fb) console.log(`Facebook'a da gönderildi (${fb.post_id || fb.id})`); }
-      catch (e) { console.warn(`UYARI: Facebook'a gönderilemedi: ${h.title} → ${e.message}`); }
+      const hikaye = ozelGorsel('hikaye', h.url);
+      if (hikaye) {
+        try {
+          const y = await bir({ gorsel: `${SITE}/${hikaye}`, hikaye: true }, kullanici, token);
+          kayit.storyMediaId = y.id;
+          writeFileSync(DURUM, JSON.stringify(durum, null, 1) + '\n');
+          console.log(`Hikâye paylaşıldı: ${h.title} (${y.id})`);
+        } catch (e) {
+          hata++;
+          console.error(`Hikâye paylaşılamadı: ${h.title} → ${e.message}`);
+        }
+
+        // Yayın kimliğini hemen sakla. Okuma gecikirse gönderiyi tekrar oluşturma.
+        try {
+          const alanlar = h.kartSayisi > 1 ? 'id,permalink,media_type,children{id}' : 'id,permalink,media_type';
+          const post = await graph(`/${yay.id}?fields=${alanlar}`, { access_token: token }, 'GET');
+          const adet = post.media_type === 'CAROUSEL_ALBUM' ? post.children?.data?.length : 1;
+          if (post.id !== yay.id || adet !== h.kartSayisi) throw new Error('Kart sayısı doğrulanamadı.');
+          kayit.permalink = post.permalink;
+          console.log(`Gönderi doğrulandı: ${post.permalink} (${adet} kart)`);
+          if (kayit.storyMediaId) {
+            const story = await graph(`/${kayit.storyMediaId}?fields=id,media_product_type`, { access_token: token }, 'GET');
+            if (story.id !== kayit.storyMediaId || story.media_product_type !== 'STORY') throw new Error('Hikâye türü doğrulanamadı.');
+            kayit.storyVerified = true;
+            console.log(`Hikâye doğrulandı: ${story.id}`);
+          }
+        } catch (e) { console.warn(`Yayın kontrolü bekliyor: ${e.message}`); }
+        writeFileSync(DURUM, JSON.stringify(durum, null, 1) + '\n');
+      } else {
+        try { const fb = await facebookaGonder({ gorsel, mesaj: `${h.title}\n\n${h.description}\n\nHaberin tamamı: ${h.url}` }, token); if (fb) console.log(`Facebook'a da gönderildi (${fb.post_id || fb.id})`); }
+        catch (e) { console.warn(`UYARI: Facebook'a gönderilemedi: ${h.title} → ${e.message}`); }
+      }
     } catch (e) { hata++; console.error(`Paylaşılamadı: ${h.title} → ${e.message}`); }
     if (i < liste.length - 1) await new Promise(r => setTimeout(r, ARA_SANIYE * 1000));
   }

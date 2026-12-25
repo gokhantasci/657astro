@@ -1,6 +1,6 @@
 """2024 sonrası tarife arşivinin ilk aktarımı. Üretimde ağ erişimi gerektirmez."""
 from pathlib import Path
-import json,re
+import json,re,sys
 from bs4 import BeautifulSoup
 D=Path('src/data'); A=Path('artifacts/tarife-kaynaklari')
 def load(n):return json.loads((D/(n+'.json')).read_text(encoding='utf-8'))
@@ -12,6 +12,32 @@ def tariff(slug,ad,donem,notu,records,arac=None):return dict(slug=slug,ad=ad,per
 def table(n):
  s=BeautifulSoup(Path('src/content/yazilar/'+n+'.md').read_text(encoding='utf-8'),'html.parser')
  return [[c.get_text(' ',strip=True) for c in t.find_all(['td','th'])] for t in s.select('table tr')]
+def rg33472(tarifeler):
+ # RG 26.12.2026. Sıralama 6. maddedeki cetvel, son kalem 7. maddedeki tüzel kişi.
+ from datetime import date,timedelta
+ by={t['slug']:t for t in tarifeler}
+ for slug,no,tutarlar in [
+  ('bilirkisilik-asgari',6,[3000,3000,3000,4600,3600,5300,4600,3000,3000,4600,5300,5400,6600,9000]),
+  ('hmk-gider-avansi',7,[700,5]),
+  ('hmk-tanik',8,[170,260]),
+ ]:
+  kayitlar=by[slug]['kayitlar']
+  onceki=[r for r in kayitlar if r['baslangic']<'2027-01-01']
+  sonraki=[r for r in kayitlar if r['baslangic']>'2027-01-01']
+  son=onceki[-1]
+  son['bitis']='2026-12-31'
+  bitis=(date.fromisoformat(sonraki[0]['baslangic'])-timedelta(days=1)).isoformat() if sonraki else None
+  satirlar=[{**k,'tutar':v} for k,v in zip(son['kalemler'],tutarlar,strict=True)]
+  yeni=rec('2027-01-01',rg(f'2026/12/20261226-{no}.htm'),satirlar,son['notu'],bitis)
+  by[slug]['kayitlar']=[*onceki,yeni,*sonraki]
+
+# Tek tebliğ grubunu güncellerken geçmiş arşivi baştan üretme.
+if '--rg-33472' in sys.argv:
+ mevcut=load('tarife-arsivi')
+ rg33472(mevcut)
+ (D/'tarife-arsivi.json').write_text(json.dumps(mevcut,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ sys.exit(0)
+
 T=[]
 T.append(tariff('avukatlik-asgari-ucret','Avukatlık Asgari Ücret Tarifesi','Yayım / değişiklik tarihinde','Maktu ücretler ve nispi dilimler karar tarihinde yürürlükteki tarifeye göre uygulanır.',[rec(v['baslangic'],v['kaynak'],[row(m['ad'],m['maktu']) for m in v['mahkemeler']]+[row('Nispi dilim '+str(i+1)+(' (sonraki kısım)' if b['miktar'] is None else ' · '+str(b['miktar'])+' TL'),b['oran'],'%') for i,b in enumerate(v['basamaklar'])],end=v['bitis']) for v in load('hukuk-tarifeleri')['vekalet']],'/nispi-vekalet-ucreti-hesaplama/'))
 cmkad=['Soruşturma evresi','Sulh ceza hâkimliği','Asliye ceza mahkemesi','Seri muhakeme','Ağır ceza mahkemesi','Çocuk mahkemesi','Çocuk ağır ceza mahkemesi','İcra ceza, fikrî ve sınaî haklar ceza / infaz hâkimliği','Bölge adliye mahkemesinde duruşmalı dava','Yargıtayda duruşmalı dava']
@@ -144,5 +170,6 @@ for t in T:
   if a['bitis'] is None:
    from datetime import date,timedelta
    a['bitis']=(date.fromisoformat(b['baslangic'])-timedelta(days=1)).isoformat()
+rg33472(T)
 (D/'tarife-arsivi.json').write_text(json.dumps(T,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(len(T),'tarife hazır')

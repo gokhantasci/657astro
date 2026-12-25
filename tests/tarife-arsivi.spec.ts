@@ -18,7 +18,7 @@ test('resmî cetvellerin yılları, tutarları ve aynı mevzuat adları ayrılı
  for(const [ad,satirlar] of [['KEP iletimi · 0–5 MB',ucretler.kep],['e-Yazışma iletimi · 0–5 MB',ucretler.eyazisma]] as const)for(const r of kep)expect(r.kalemler.find(k=>k.ad===ad)!.tutar,ad+r.baslangic).toBe(satirlar.find(s=>s.baslangic===r.baslangic)!.tutar);
  for(const t of tarifeler){for(const year of [2024,2025,2026])expect(yilinKayitlari(t,year).length,t.slug+' '+year).toBeGreaterThan(0);for(const r of t.kayitlar)expect(r.kalemler.length,t.slug+' '+r.baslangic).toBeGreaterThan(0);}
  const bil=tarifeler.find(t=>t.slug==='bilirkisilik-asgari')!;
- expect(bil.kayitlar.map(r=>r.kalemler.find(k=>k.ad==='Ağır ceza')!.tutar)).toEqual([2200,3200,4100]);
+ expect(bil.kayitlar.map(r=>r.kalemler.find(k=>k.ad==='Ağır ceza')!.tutar)).toEqual([2200,3200,4100,5300]);
  expect(tarifeler.find(t=>t.slug==='satis-giderleri')!.kayitlar.map(r=>r.kalemler[0].tutar)).toEqual([25000,36000,40000,52000]);
  expect(tarifeler.find(t=>t.slug==='taniklik')!.kayitlar).toEqual(tarifeler.find(t=>t.slug==='cmk-taniklik')!.kayitlar);
  const iflas=tarifeler.find(t=>t.slug==='iflas-idaresi')!;expect(yilinKayitlari(iflas,2025)[0].baslangic).toBe('2024-01-01');
@@ -120,8 +120,8 @@ test('noterlik arşivi 2023–2027 resmî ilanlarını ve 2027 kontrol işaretin
  expect(yilinKayitlari(n,2024).map(r=>r.baslangic)).toEqual(['2023-03-08','2024-04-06']);
  expect(tutar(yilinKayitlari(n,2027)[0],'Evrak aslı teslimi · yol masrafı üst sınırı')).toBe(1000);
  const k27=Object.fromEntries(kontrolListesi(2027,1).map(k=>[k.id,k.girildi]));
- for(const slug of ['noterlik','taniklik','cmk-taniklik','satis-giderleri','lisansli-yediemin'])expect(k27['tarife-'+slug],slug).toBe(true);
- for(const slug of ['cmk-mudafi','uzlastirmaci','bilirkisilik-asgari'])expect(k27['tarife-'+slug],slug).toBe(false);
+ for(const slug of ['noterlik','taniklik','cmk-taniklik','satis-giderleri','lisansli-yediemin','bilirkisilik-asgari','hmk-gider-avansi','hmk-tanik'])expect(k27['tarife-'+slug],slug).toBe(true);
+ for(const slug of ['cmk-mudafi','uzlastirmaci'])expect(k27['tarife-'+slug],slug).toBe(false);
  expect(kontrolListesi(2028,1).filter(k=>k.id.startsWith('tarife-')).some(k=>k.girildi)).toBe(false);
 });
 test('noterlik sayfası dönemleri gösterir ve 2027 haberinden bağlanır',async({page})=>{
@@ -130,5 +130,21 @@ test('noterlik sayfası dönemleri gösterir ve 2027 haberinden bağlanır',asyn
  await page.locator('[data-tarife-yil]').selectOption('2024');await expect(page.locator('[data-tarife-kayit]:visible')).toHaveCount(2);
  for(const w of [320,375]){await page.setViewportSize({width:w,height:900});await page.goto('/tarifeler/noterlik/');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'noterlik '+w).toBe(true);}
  await page.goto('/2027-noterlik-ucret-tarifesi/');await expect(page.locator('main a[href="/tarifeler/noterlik/"]')).toBeVisible();
- await page.goto('/bolum/tarifeler/');await expect(page.locator('a[href="/tarifeler/noterlik/"]').first()).toBeVisible();
+ await page.goto('/bolum/tarifeler/');await expect(page.locator('main a[href="/tarifeler/noterlik/"]:visible').first()).toBeVisible();
+});
+
+test('33472 sayılı Resmî Gazete · üç cetvel 1 Ocak 2027’de değişir',()=>{
+ for (const [slug,no,eski,yeni] of [
+  ['bilirkisilik-asgari',6,[2200,2200,2200,3600,2800,4100,3600,2200,2200,3600,4100,4200,5100,5900],[3000,3000,3000,4600,3600,5300,4600,3000,3000,4600,5300,5400,6600,9000]],
+  ['hmk-gider-avansi',7,[530,5],[700,5]],
+  ['hmk-tanik',8,[130,200],[170,260]],
+ ] as const){
+  const t=tarifeler.find(t=>t.slug===slug)!;
+  for(const [gun,tutarlar] of [['2026-12-31',eski],['2027-01-01',yeni]] as const){
+   const kayit=t.kayitlar.filter(r=>r.baslangic<=gun&&(!r.bitis||r.bitis>=gun));
+   expect(kayit,slug).toHaveLength(1);
+   expect(kayit[0].kalemler.map(k=>k.tutar)).toEqual(tutarlar);
+   if(gun==='2027-01-01')expect(kayit[0].kaynak).toBe(`https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-${no}.htm`);
+  }
+ }
 });

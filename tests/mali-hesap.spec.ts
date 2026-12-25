@@ -31,7 +31,8 @@ test('faiz: eşik günü, veri sonu, geçersiz takvim ve DST',()=>{
  expect(faizOrani('2026-07-30','kanuni',v)).toBe(24);expect(faizOrani('2026-07-31','kanuni',v)).toBe(31);expect(faizOrani('2026-10-30','ttk',v)).toBe(43);
  expect(faizHesap({...base,baslangic:'2026-07-31',bitis:'2026-08-01'},v)).toMatchObject({gun:1,faiz:84.93});
  expect(faizHesap({...base,bitis:base.baslangic},v).faiz).toBe(0);
- expect(()=>faizHesap({...base,bitis:'2026-11-01'},v)).toThrow('eksik');expect(()=>faizHesap({...base,baslangic:'2026-02-30'},v)).toThrow('Takvim');
+ const kapsamDisi=new Date(Date.parse(v.veriSonu)+2*86400000).toISOString().slice(0,10);
+ expect(()=>faizHesap({...base,bitis:kapsamDisi},v)).toThrow('eksik');expect(()=>faizHesap({...base,baslangic:'2026-02-30'},v)).toThrow('Takvim');
  expect(()=>faizHesap({...base,bitis:'2025-01-01'},v)).toThrow('önce');
 });
 test('dava açılışı: Saffet harçları ve resmî gider avansı farkı',()=>{

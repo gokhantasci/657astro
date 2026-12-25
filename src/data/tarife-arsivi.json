@@ -9420,7 +9420,7 @@
       },
       {
         "baslangic": "2026-01-01",
-        "bitis": null,
+        "bitis": "2026-12-31",
         "kaynak": "https://bilirkisilik.adalet.gov.tr/Resimler/SayfaDokuman/202512261409476202026 Yılı Bilirkişilik Asgari Ücret Tarifesi.pdf",
         "kalemler": [
           {
@@ -9491,6 +9491,84 @@
           {
             "ad": "Özel hukuk tüzel kişisi",
             "tutar": 5900,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Resmî cetveldeki asgari brüt ücretler."
+      },
+      {
+        "baslangic": "2027-01-01",
+        "bitis": null,
+        "kaynak": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-6.htm",
+        "kalemler": [
+          {
+            "ad": "İcra ve iflas daireleri / satış memurlukları",
+            "tutar": 3000,
+            "birim": "TL"
+          },
+          {
+            "ad": "Sulh hukuk / tüketici",
+            "tutar": 3000,
+            "birim": "TL"
+          },
+          {
+            "ad": "İcra hukuk / icra ceza",
+            "tutar": 3000,
+            "birim": "TL"
+          },
+          {
+            "ad": "Asliye hukuk",
+            "tutar": 4600,
+            "birim": "TL"
+          },
+          {
+            "ad": "Aile / iş / kadastro",
+            "tutar": 3600,
+            "birim": "TL"
+          },
+          {
+            "ad": "Asliye ticaret / fikri ve sınai haklar",
+            "tutar": 5300,
+            "birim": "TL"
+          },
+          {
+            "ad": "İdare ve vergi",
+            "tutar": 4600,
+            "birim": "TL"
+          },
+          {
+            "ad": "Cumhuriyet başsavcılığı soruşturmaları",
+            "tutar": 3000,
+            "birim": "TL"
+          },
+          {
+            "ad": "Sulh ceza hâkimliği",
+            "tutar": 3000,
+            "birim": "TL"
+          },
+          {
+            "ad": "Asliye ceza",
+            "tutar": 4600,
+            "birim": "TL"
+          },
+          {
+            "ad": "Ağır ceza",
+            "tutar": 5300,
+            "birim": "TL"
+          },
+          {
+            "ad": "Bölge adliye / bölge idare",
+            "tutar": 5400,
+            "birim": "TL"
+          },
+          {
+            "ad": "Yargıtay / Danıştay ilk derece",
+            "tutar": 6600,
+            "birim": "TL"
+          },
+          {
+            "ad": "Özel hukuk tüzel kişisi",
+            "tutar": 9000,
             "birim": "TL"
           }
         ],
@@ -11046,12 +11124,30 @@
       },
       {
         "baslangic": "2025-10-28",
-        "bitis": null,
+        "bitis": "2026-12-31",
         "kaynak": "https://www.resmigazete.gov.tr/eskiler/2025/10/20251028-2.htm",
         "kalemler": [
           {
             "ad": "Diğer iş ve işlemler gider avansı",
             "tutar": 530,
+            "birim": "TL"
+          },
+          {
+            "ad": "Taraf başına tebligat sayısı",
+            "tutar": 5,
+            "birim": "adet"
+          }
+        ],
+        "notu": "Avans: taraf sayısı × 5 tebligat bedeli + diğer giderler."
+      },
+      {
+        "baslangic": "2027-01-01",
+        "bitis": null,
+        "kaynak": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-7.htm",
+        "kalemler": [
+          {
+            "ad": "Diğer iş ve işlemler gider avansı",
+            "tutar": 700,
             "birim": "TL"
           },
           {
@@ -11322,7 +11418,7 @@
       },
       {
         "baslangic": "2025-10-28",
-        "bitis": null,
+        "bitis": "2026-12-31",
         "kaynak": "https://www.resmigazete.gov.tr/eskiler/2025/10/20251028-4.htm",
         "kalemler": [
           {
@@ -11333,6 +11429,24 @@
           {
             "ad": "Tanık üst sınır",
             "tutar": 200,
+            "birim": "TL"
+          }
+        ],
+        "notu": "Kaybedilen zamanla orantılı; yol, konaklama ve beslenme ayrıca."
+      },
+      {
+        "baslangic": "2027-01-01",
+        "bitis": null,
+        "kaynak": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-8.htm",
+        "kalemler": [
+          {
+            "ad": "Tanık alt sınır",
+            "tutar": 170,
+            "birim": "TL"
+          },
+          {
+            "ad": "Tanık üst sınır",
+            "tutar": 260,
             "birim": "TL"
           }
         ],
