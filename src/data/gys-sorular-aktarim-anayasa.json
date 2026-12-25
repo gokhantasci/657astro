@@ -1,0 +1,590 @@
+[
+ {
+  "id": "akt-anayasa-0001",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 31",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "31"
+   }
+  ],
+  "soru": "Anayasa uyarınca kanun, halkın kamu tüzelkişilerinin elindeki kitle haberleşme araçlarıyla haber almasını ve kamuoyunun serbestçe oluşmasını engelleyici kayıtları **hangi sebeple** koyabilir?",
+  "dogru": [
+   "Genel ahlâk ve sağlığın korunması"
+  ],
+  "yanlis": [
+   "Devlet sırlarının ve ticari sırların saklı tutulması",
+   "Yargı yetkisinin otoritesi ve tarafsızlığı",
+   "Başkalarının şöhret ve haklarının korunması",
+   "Suçların önlenmesi ve suçluların cezalandırılması",
+   "Cumhuriyetin temel nitelikleri",
+   "Özel hayatın gizliliği"
+  ],
+  "aciklama": "Anayasa m. 31 bu kayıtlara yalnız millî güvenlik, kamu düzeni, genel ahlâk ve sağlığın korunması sebeplerinde izin verir. Devlet sırrı, yargı tarafsızlığı veya başkalarının şöhreti m. 26'daki ifade özgürlüğü sınırlarıdır; bu maddede sayılmaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "millî güvenlik, kamu düzeni, genel ahlâk ve sağlığın korunması sebepleri dışında",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:4839"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0002",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 31",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "31"
+   }
+  ],
+  "soru": "Anayasaya göre kamu tüzelkişilerinin elindeki **basın dışı** kitle haberleşme ve yayım araçlarından yararlanma hakkı kimlere tanınmıştır?",
+  "dogru": [
+   "Kişiler ve siyasî partiler"
+  ],
+  "yanlis": [
+   "Yalnız siyasî parti grupları",
+   "Sendikalar ve vakıflar",
+   "Basın kartı sahibi gazeteciler ve yayıncılar",
+   "Kamu kurumu niteliğindeki meslek kuruluşları",
+   "Yalnız Türkiye Büyük Millet Meclisinde grubu bulunan siyasî partiler",
+   "Dernekler ile üst kuruluşları"
+  ],
+  "aciklama": "Anayasa m. 31, bu yararlanma hakkını kişilere ve siyasî partilere tanır; şart ve usuller kanunla düzenlenir. Hak Mecliste grubu bulunan partilerle veya meslek kuruluşlarıyla sınırlandırılmamıştır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Kişiler ve siyasî partiler, kamu tüzelkişilerinin elindeki basın dışı kitle haberleşme ve yayım araçlarından yararlanma hakkına sahiptir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:63270"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0003",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 46",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "46"
+   }
+  ],
+  "soru": "Anayasa uyarınca kanunun kamulaştırma bedelinde taksitle ödemeyi öngörebileceği hâllerde taksitlendirme süresi en çok ne kadar olabilir?",
+  "dogru": [
+   "Beş yıl"
+  ],
+  "yanlis": [
+   "İki yıl",
+   "Üç yıl",
+   "Dört yıl",
+   "Yedi yıl",
+   "On yıl",
+   "On beş yıl"
+  ],
+  "aciklama": "Anayasa m. 46'ya göre tarım reformu, büyük enerji ve sulama projeleri gibi hâllerde kanun taksitle ödemeyi öngörebilir; süre beş yılı aşamaz ve taksitler eşit ödenir. Bunun dışında bedel nakden ve peşin ödenir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "taksitlendirme süresi beş yılı aşamaz; bu takdirde taksitler eşit olarak ödenir",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:19677"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0004",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 161",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "161"
+   }
+  ],
+  "soru": "Anayasa uyarınca Bütçe Komisyonu, Genel Kurulda görüşülecek bütçe metnini kaç gün içinde kabul eder?",
+  "dogru": [
+   "Elli beş gün"
+  ],
+  "yanlis": [
+   "Yirmi gün",
+   "Otuz gün",
+   "Kırk gün",
+   "Altmış beş gün",
+   "Yetmiş beş gün",
+   "Doksan gün"
+  ],
+  "aciklama": "Anayasa m. 161'e göre Bütçe Komisyonunun elli beş gün içinde kabul edeceği metin Genel Kurulda görüşülür. Yetmiş beş gün, Cumhurbaşkanının teklifi malî yılbaşından önce sunma süresidir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Komisyonun ellibeş gün içinde kabul edeceği metin Genel Kurulda görüşülür ve malî yılbaşına kadar karara bağlanır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:32431"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0005",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 161",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "161"
+   }
+  ],
+  "soru": "Yeni yıla girilirken bütçe kanunu süresinde yürürlüğe konulamamış, geçici bütçe kanunu da çıkarılamamıştır. Anayasaya göre yeni bütçe kanunu kabul edilinceye kadar ne yapılır?",
+  "dogru": [
+   "Önceki yıl bütçesi yeniden değerleme oranında artırılarak uygulanır"
+  ],
+  "yanlis": [
+   "Önceki yıl bütçesi hiçbir artış yapılmadan aynen uygulanır",
+   "Cumhurbaşkanlığı kararnamesiyle yeni yıl bütçesi düzenlenir",
+   "Teklif edilen yeni bütçe Meclis onayı beklenmeden yürürlüğe girer",
+   "Harcamalar Sayıştayın izniyle aylık olarak yapılır",
+   "Bütçe Komisyonunun kabul ettiği metin kanun hükmünde sayılır",
+   "Meclis seçimlerinin yenilenmesine karar verilmiş sayılır"
+  ],
+  "aciklama": "Anayasa m. 161, önce geçici bütçe kanunu çıkarılmasını, bu da çıkarılamazsa yeni kanuna kadar önceki yılın bütçesinin yeniden değerleme oranına göre artırılarak uygulanmasını öngörür. Kararnameyle bütçe yapılamaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Geçici bütçe kanununun da çıkarılamaması durumunda, yeni bütçe kanunu kabul edilinceye kadar bir önceki yılın bütçesi yeniden değerleme oranına göre artırılarak uygulanır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:73677"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0006",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 161",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "161"
+   }
+  ],
+  "soru": "Anayasaya göre merkezî yönetim **kesinhesap kanunu teklifi**, ilgili olduğu malî yılın sonundan başlayarak en geç ne zaman Meclise sunulur?",
+  "dogru": [
+   "Altı ay sonra"
+  ],
+  "yanlis": [
+   "Bir ay sonra",
+   "İki ay sonra",
+   "Üç ay sonra",
+   "Dört ay sonra",
+   "Dokuz ay sonra",
+   "On iki ay sonra"
+  ],
+  "aciklama": "Anayasa m. 161 uyarınca kesinhesap kanunu teklifi, ilgili malî yılın sonundan başlayarak en geç altı ay sonra Cumhurbaşkanınca Meclise sunulur ve yeni yıl bütçe teklifiyle birlikte görüşülür.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Merkezî yönetim kesinhesap kanunu teklifi, ilgili olduğu malî yılın sonundan başlayarak en geç altı ay sonra Cumhurbaşkanı tarafından Türkiye Büyük Millet Meclisine sunulur.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:80394"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0007",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 161",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "161"
+   }
+  ],
+  "soru": "Anayasa uyarınca Sayıştay, **genel uygunluk bildirimini** Meclise hangi süre içinde sunar?",
+  "dogru": [
+   "Kesinhesap teklifinin verilmesinden başlayarak en geç 75 gün içinde"
+  ],
+  "yanlis": [
+   "Malî yılın sona ermesinden başlayarak en geç 75 gün içinde",
+   "Kesinhesap teklifinin verilmesinden başlayarak en geç 55 gün içinde",
+   "Malî yılın sona ermesinden başlayarak en geç altı ay içinde",
+   "Bütçe teklifinin sunulmasından başlayarak en geç 55 gün içinde",
+   "Kesinhesap teklifinin Komisyonda kabulünden sonra 30 gün içinde",
+   "Hesap yargılamasının tamamlanmasından sonra 90 gün içinde"
+  ],
+  "aciklama": "Anayasa m. 161'e göre süre, ilişkin olduğu kesinhesap kanunu teklifinin verilmesinden işlemeye başlar ve yetmiş beş gündür. Süre malî yılın bitiminden veya hesap yargılamasının sonuçlanmasından başlatılmaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Sayıştay genel uygunluk bildirimini, ilişkin olduğu kesinhesap kanun teklifinin verilmesinden başlayarak en geç yetmişbeş gün içinde Meclise sunar.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:73686"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0008",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 43",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "43"
+   }
+  ],
+  "soru": "Anayasaya göre deniz, göl ve akarsu kıyıları ile deniz ve göl kıyılarını çevreleyen sahil şeritlerinden yararlanmada **öncelikle** ne gözetilir?",
+  "dogru": [
+   "Kamu yararı"
+  ],
+  "yanlis": [
+   "Turizm gelirlerinin artırılması",
+   "Kıyıya komşu taşınmaz maliklerinin kazanılmış hakları",
+   "Millî güvenlik",
+   "Mahallî idarelerin malî kaynak ihtiyacı",
+   "Turizm",
+   "Balıkçılık"
+  ],
+  "aciklama": "Anayasa m. 43 uyarınca kıyılar Devletin hüküm ve tasarrufu altındadır ve kıyılar ile sahil şeritlerinden yararlanmada öncelikle kamu yararı gözetilir. Turizm veya komşu maliklerin yararı bu öncelik olarak sayılmamıştır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "yararlanmada öncelikle kamu yararı gözetilir",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:4581"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0009",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 43",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "43"
+   }
+  ],
+  "soru": "Anayasa uyarınca sahil şeritlerinin **kullanılış amaçlarına göre derinliği** ve kişilerin bu yerlerden yararlanma imkân ve şartları hangi yolla düzenlenir?",
+  "dogru": [
+   "Kanunla"
+  ],
+  "yanlis": [
+   "Kararnameyle",
+   "Yönetmelikle",
+   "Genelgeyle",
+   "Belediye meclisi kararıyla",
+   "Cumhurbaşkanı kararıyla",
+   "Tüzükle"
+  ],
+  "aciklama": "Anayasa m. 43, sahil şeritlerinin derinliğinin ve kişilerin yararlanma imkân ve şartlarının kanunla düzenleneceğini belirtir. Yönetmelik, kararname veya mahallî meclis kararı bu konuda asıl düzenleme aracı olarak öngörülmemiştir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Kıyılarla sahil şeritlerinin, kullanılış amaçlarına göre derinliği ve kişilerin bu yerlerden yararlanma imkân ve şartları kanunla düzenlenir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:4572"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0010",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "vaka-yorum",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 46",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "46"
+   }
+  ],
+  "soru": "Bir sulama projesi için taksitle ödemeye imkân veren kamulaştırmada, toprağı **doğrudan doğruya işleten küçük çiftçiye** ait kısmın bedeli Anayasaya göre nasıl ödenir?",
+  "dogru": [
+   "Her hâlde peşin olarak"
+  ],
+  "yanlis": [
+   "İki eşit taksitle",
+   "İlk taksiti peşin, kalanı en çok üç yılda",
+   "Yarısı peşin, yarısı bir yıl sonra",
+   "Çiftçinin rızasıyla devlet tahvili olarak",
+   "Proje tamamlandığında toplu olarak",
+   "Yıllık ürün hasadına göre belirlenen dönemlerde"
+  ],
+  "aciklama": "Anayasa m. 46, taksitlendirme mümkün olan hâllerde bile toprağı doğrudan işleten küçük çiftçiye ait kısmın bedelinin her hâlde peşin ödeneceğini düzenler. Beş yıllık eşit taksit kuralı bu çiftçi bakımından uygulanmaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "o toprağı doğrudan doğruya işleten küçük çiftçiye ait olanlarının bedeli, her halde peşin ödenir",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:4854"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0011",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 161",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "161"
+   }
+  ],
+  "soru": "1982 Anayasasına göre Cumhurbaşkanı, bütçe kanun teklifini malî yılbaşından en az kaç gün önce Türkiye Büyük Millet Meclisine sunar?",
+  "dogru": [
+   "Yetmiş beş gün"
+  ],
+  "yanlis": [
+   "Otuz gün",
+   "Kırk beş gün",
+   "Elli beş gün",
+   "Altmış gün",
+   "Doksan gün",
+   "Yüz yirmi beş gün"
+  ],
+  "aciklama": "Anayasa m. 161 uyarınca bütçe kanun teklifi malî yılbaşından en az yetmiş beş gün önce Meclise sunulur. Elli beş gün, Bütçe Komisyonunun metni kabul etmesi için tanınan ayrı bir süredir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Cumhurbaşkanı bütçe kanun teklifini, malî yılbaşından en az yetmişbeş gün önce, Türkiye Büyük Millet Meclisine sunar.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:19457"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0012",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 161",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "161"
+   }
+  ],
+  "soru": "Anayasanın bütçeye ilişkin hükümleri dikkate alındığında **aşağıdakilerden hangisi doğrudur?**",
+  "dogru": [
+   "Bütçe kanununa bütçe ile ilgili hükümler dışında hüküm konulamaz"
+  ],
+  "yanlis": [
+   "Bütçe kanunuyla ödeneğin kararnameyle aşılmasına izin verilebilir",
+   "Üyeler Genel Kurulda gider artırıcı öneride bulunabilir",
+   "Kamu idare bütçeleri Genel Kurulda madde madde ayrıca görüşülerek oylanır",
+   "Kesinhesap teklifinin verilmesi Sayıştaydaki hesap yargılamasını sona erdirir",
+   "Kamu iktisadî teşebbüslerinin harcamaları merkezî yönetim bütçesiyle yapılır",
+   "Ödenek artıran teklifte malî kaynak gösterilmesi gerekmez"
+  ],
+  "aciklama": "Anayasa m. 161, bütçe kanununa bütçeyle ilgisi olmayan hüküm konulmasını yasaklar. Ödeneğin kararnameyle aşılmasına izin verilemez, üyeler gider artırıcı öneride bulunamaz ve ödenek artışında kaynak gösterilmesi zorunludur.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Bütçe kanununa, bütçe ile ilgili hükümler dışında hiçbir hüküm konulamaz.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:29026"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0013",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 166",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "166"
+   }
+  ],
+  "soru": "Anayasaya göre Ekonomik ve Sosyal Konsey hangi amaçla kurulur?",
+  "dogru": [
+   "Cumhurbaşkanına istişarî görüş bildirmek"
+  ],
+  "yanlis": [
+   "Kalkınma planını kesin olarak onaylamak",
+   "Merkezî yönetim bütçesini hazırlayıp Meclise sunmak",
+   "Piyasalarda tekelleşmeye karşı yaptırım uygulamak",
+   "Toplu iş uyuşmazlıklarında bağlayıcı karar vermek",
+   "Kamu iktisadî teşebbüslerini Meclis adına denetlemek",
+   "Asgari ücreti belirleyip ilan etmek"
+  ],
+  "aciklama": "Anayasa m. 166 uyarınca Ekonomik ve Sosyal Konsey, ekonomik ve sosyal politikalar oluşturulurken Cumhurbaşkanına istişarî nitelikte görüş bildirmek amacıyla kurulur; planı onaylayan veya bağlayıcı karar veren bir organ değildir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Ekonomik ve sosyal politikaların oluşturulmasında Cumhurbaşkanına istişarî nitelikte görüş bildirmek amacıyla Ekonomik ve Sosyal Konsey kurulur.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:18401"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0014",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 46",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "46"
+   }
+  ],
+  "soru": "Anayasaya göre herhangi bir sebeple **ödenmemiş kamulaştırma bedellerine** hangi faiz uygulanır?",
+  "dogru": [
+   "Kamu alacakları için öngörülen en yüksek faiz"
+  ],
+  "yanlis": [
+   "Kanunî faiz",
+   "Merkez Bankasının kısa vadeli avans faizi",
+   "Bankalarca mevduata fiilen uygulanan ortalama faiz",
+   "Ticari işlerde temerrüt faizi",
+   "Devlet iç borçlanma senetlerinin yıllık ortalama faizi",
+   "Yeniden değerleme oranı"
+  ],
+  "aciklama": "Anayasa m. 46'nın son fıkrasına göre taksitlendirmelerde ve herhangi bir sebeple ödenmemiş kamulaştırma bedellerinde kamu alacakları için öngörülen en yüksek faiz uygulanır. Kanunî faiz veya mevduat faizi ölçüt alınmaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "herhangi bir sebeple ödenmemiş kamulaştırma bedellerinde kamu alacakları için öngörülen en yüksek faiz uygulanır",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:35091"
+  ],
+  "uretenModel": "claude-sonnet-5-6",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ }
+]

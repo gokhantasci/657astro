@@ -6,10 +6,10 @@ Son üretim: 2026-12-25
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **37347**
+- Toplam kayıt (dosyalar arası kopya dahil): **37361**
 - Benzersiz etkin soru kimliği: **18225**
 - Aktif (`pasif` değil): **18225**
-- Pasif (karantina/bekleyen dâhil): **19122**
+- Pasif (karantina/bekleyen dâhil): **19136**
 - `durum: ajan_kuyruk` olan: **0**
 - Yerel yayın paketindeki 18225 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
@@ -41,6 +41,7 @@ Son üretim: 2026-12-25
 | `kaynak-cevap-anlam-denetimi-bekliyor` | 18 |
 | `denetim: uydurma ya da yanlış madde atfı (D1)` | 17 |
 | `dusuk-guven-incelemede` | 16 |
+| `puanlama-bekliyor` | 14 |
 | `dot-soru-denetim-duzenleme-gerekli-104f` | 13 |
 | `dot-soru-denetim-karantina-1cbk-mulga-iptal` | 11 |
 | `denetim: mülga olduğu kayıtta yazılı (D2)` | 9 |
@@ -120,6 +121,7 @@ Son üretim: 2026-12-25
 | `gys-sorular-aktarim-4982-3071.json` | 13 | 8 | 5 | 0 |
 | `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
+| `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-cikmis-2023.json` | 438 | 264 | 174 | 0 |
 | `gys-sorular-cikmis-2025.json` | 529 | 478 | 51 | 0 |
 | `gys-sorular-cikmis-ortak.json` | 110 | 69 | 41 | 0 |
