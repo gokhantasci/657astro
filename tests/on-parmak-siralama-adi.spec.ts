@@ -61,11 +61,13 @@ for (const yol of ['/on-parmak-app/egzersizler/', '/on-parmak-app/gecmis/', '/on
     await page.goto(yol);
     const dugme = page.getByRole('button', { name: 'Sıralama adını değiştir' });
     await expect(dugme).toBeInViewport();
+    await expect(dugme).toContainText('Usta Baykuş 82');
     await dugme.click();
     const pencere = page.getByRole('dialog', { name: 'Sıralama adınızı seçin' });
     await pencere.getByLabel('İsim').selectOption('Serçe');
     await pencere.getByRole('button', { name: 'Kaydet' }).click();
     await expect(pencere).toBeHidden();
-    await expect(dugme).toHaveAttribute('title', 'Sıralama adınız: Usta Serçe 82');
+    await expect(dugme).toContainText('Usta Serçe 82');
+    await expect(dugme).toBeInViewport({ ratio: 1 });
   });
 }

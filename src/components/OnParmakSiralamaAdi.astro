@@ -21,20 +21,42 @@
 </dialog>
 <script>
   import '../scripts/on-parmak-siralama-adi';
-  // Pencereyi açan düğme başka bir listeye bağlı olmadığı sayfada da kaydın alındığını göstersin.
+  import { klavyeKimligi, KLAVYE_SERVIS } from '../lib/klavye-kimlik';
+
+  // Üst çubuktaki düğmede kişinin kendi sıralama adı yazar; ad oturumda bir kez sorulur.
   const dugme = document.querySelector<HTMLButtonElement>('[data-op-ad-btn]');
   const yazi = dugme?.querySelector('span');
-  document.addEventListener('op:siralama-adi', (e) => {
-    if (!dugme || !yazi) return;
-    yazi.textContent = 'Kaydedildi';
-    dugme.title = `Sıralama adınız: ${(e as CustomEvent<string>).detail}`;
-    setTimeout(() => { yazi.textContent = 'Sıralama adı'; }, 2000);
-  });
+  const ANAHTAR = '657:op-siralama-adi';
+  function yaz(ad: string) {
+    if (!dugme || !yazi || !ad) return;
+    yazi.textContent = ad;
+    dugme.title = `Sıralama adınız: ${ad}`;
+    dugme.setAttribute('aria-label', `Sıralama adını değiştir (${ad})`);
+    try { sessionStorage.setItem(ANAHTAR, ad); } catch {}
+  }
+  document.addEventListener('op:siralama-adi', (e) => yaz((e as CustomEvent<string>).detail));
+  let bilinen = '';
+  try { bilinen = sessionStorage.getItem(ANAHTAR) ?? ''; } catch {}
+  if (bilinen) yaz(bilinen);
+  else if (dugme) {
+    fetch(`${KLAVYE_SERVIS}/ad`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kimlik: klavyeKimligi() }) })
+      .then((y) => (y.ok ? y.json() : undefined))
+      .then((veri) => { if (typeof veri?.ad === 'string') yaz(veri.ad); })
+      .catch(() => {});
+  }
 </script>
 <style is:global>
-  .sub-bar .op-ad-btn { display:inline-flex;align-items:center;gap:6px;white-space:nowrap; }
-  /* Telefonda üst çubuğa sığması için yalnız simge; ad aria-label'da durur. */
-  @media (max-width:600px) { .sub-bar .op-ad-btn span { display:none; } }
+  .sub-bar .op-ad-btn { display:inline-flex;align-items:center;gap:6px;min-width:0;white-space:nowrap; }
+  .sub-bar .op-ad-btn svg { flex:none; }
+  .sub-bar .op-ad-btn span { max-width:16rem;overflow:hidden;text-overflow:ellipsis; }
+  /* Telefonda ada yer açmak için ana site bağlantısı gizlenir; uzun ad üç noktayla kısalır. */
+  @media (max-width:600px) {
+    html[data-sub-tema='onparmak'] .sub-bar .sub-ana-link { display:none; }
+    html[data-sub-tema='onparmak'] .sub-bar .sub-brand { flex:none; }
+    html[data-sub-tema='onparmak'] .sub-bar .op-brand-mark small { display:none; }
+    .sub-bar .sub-bar__eylem { min-width:0;flex:1;justify-content:flex-end; }
+    .sub-bar .op-ad-btn span { max-width:9rem; }
+  }
   .op-liderlik { width: min(36rem, calc(100% - 2rem)); max-height: 88vh; overflow: auto; box-sizing: border-box; padding: 20px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 12px; background: var(--op-panel, var(--color-paper)); color: var(--color-ink); }
   .op-liderlik::backdrop { background: rgb(0 0 0 / .58); }
   .op-liderlik header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
