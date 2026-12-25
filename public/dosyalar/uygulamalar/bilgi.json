@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-24",
+ "guncelleme": "2026-12-25",
  "duyurular": [
   {
    "id": "2026-12-24-dolap-1.3.0",
@@ -1033,6 +1033,14 @@
    }
   ],
   "dolap": [
+   {
+    "surum": "1.4.3",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "UYAP istinaf başvurusu kayıt ekranında, dosya Dolap’taysa İstinaf var notu düşer",
+     "Telefonla barkod okutma bağlanamazsa nedeni pencerede yazar ve başka bağlantı yollarını da dener"
+    ]
+   },
    {
     "surum": "1.4.2",
     "tarih": "2026-12-24",
