@@ -3,24 +3,24 @@
   "testNotu": null,
   "toplam": {
     "toplam": 37253,
-    "aktif": 18079,
-    "pasif": 19174,
+    "aktif": 18131,
+    "pasif": 19122,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18079
+    "benzersizAktif": 18131
   },
   "paketDogrulama": {
-    "aktif": 18079,
-    "kaynakSha256": "39b3bcd90788d84e30b53005b2a8984c3b8469c77fcf64e74a15bc0517a3a59e",
-    "paketSha256": "39b3bcd90788d84e30b53005b2a8984c3b8469c77fcf64e74a15bc0517a3a59e"
+    "aktif": 18131,
+    "kaynakSha256": "427d686ed9fbfbd2213a1445e772fc66389375422043329b6edf58264b56394a",
+    "paketSha256": "427d686ed9fbfbd2213a1445e772fc66389375422043329b6edf58264b56394a"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1078,
+    "guven-esigi-altinda": 1090,
     "(belirtilmemiş)": 1597,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 113,
+    "puanlama-bekliyor": 44,
+    "sistemde-tekrar": 360,
     "kapsam-disi": 150,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
-    "sistemde-tekrar": 355,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
     "dot-soru-denetim-duzenleme-gerekli-7578": 1,
@@ -131,21 +131,23 @@
     {
       "dosya": "gys-sorular-aktarim-2577-iyuk.json",
       "toplam": 36,
-      "aktif": 0,
-      "pasif": 36,
+      "aktif": 29,
+      "pasif": 7,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 36
+        "guven-esigi-altinda": 3,
+        "puanlama-bekliyor": 4
       }
     },
     {
       "dosya": "gys-sorular-aktarim-4982-3071.json",
       "toplam": 13,
-      "aktif": 0,
-      "pasif": 13,
+      "aktif": 8,
+      "pasif": 5,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 13
+        "guven-esigi-altinda": 4,
+        "sistemde-tekrar": 1
       }
     },
     {
@@ -161,11 +163,12 @@
     {
       "dosya": "gys-sorular-aktarim-7201.json",
       "toplam": 24,
-      "aktif": 0,
-      "pasif": 24,
+      "aktif": 15,
+      "pasif": 9,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 24
+        "guven-esigi-altinda": 5,
+        "sistemde-tekrar": 4
       }
     },
     {

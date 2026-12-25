@@ -39,7 +39,8 @@
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 80
  },
  {
   "id": "akt-4982-3071-0002",
@@ -82,7 +83,8 @@
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "sistemde-tekrar",
+  "guven": 82
  },
  {
   "id": "akt-4982-3071-0003",
@@ -123,8 +125,8 @@
    "KS:27898"
   ],
   "uretenModel": "gpt-6.3-astra",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 85
  },
  {
   "id": "akt-4982-3071-0004",
@@ -165,8 +167,8 @@
    "KS:27915"
   ],
   "uretenModel": "gpt-6.3-astra",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 86
  },
  {
   "id": "akt-4982-3071-0005",
@@ -207,8 +209,8 @@
    "KS:27927"
   ],
   "uretenModel": "gpt-6.3-astra",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 85
  },
  {
   "id": "akt-4982-3071-0006",
@@ -250,8 +252,8 @@
    "KS:67784"
   ],
   "uretenModel": "gpt-6.3-astra",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 86
  },
  {
   "id": "akt-4982-3071-0007",
@@ -292,8 +294,8 @@
    "KS:67800"
   ],
   "uretenModel": "gpt-6.3-astra",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 85
  },
  {
   "id": "akt-4982-3071-0008",
@@ -334,8 +336,8 @@
    "KS:67808"
   ],
   "uretenModel": "gpt-6.3-astra",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 86
  },
  {
   "id": "akt-4982-3071-0009",
@@ -377,7 +379,8 @@
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 72
  },
  {
   "id": "akt-4982-3071-0010",
@@ -419,7 +422,8 @@
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 70
  },
  {
   "id": "akt-4982-3071-0011",
@@ -460,8 +464,8 @@
    "KS:67822"
   ],
   "uretenModel": "gpt-6.3-astra",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 87
  },
  {
   "id": "akt-4982-3071-0012",
@@ -502,8 +506,8 @@
    "KS:67832"
   ],
   "uretenModel": "gpt-6.3-astra",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 85
  },
  {
   "id": "akt-4982-3071-0013",
@@ -544,6 +548,7 @@
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 80
  }
 ]
