@@ -1048,6 +1048,13 @@
   ],
   "dolap": [
    {
+    "surum": "1.6.8",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "Zarf ekranında tebligat hazırlanınca dosya Dolap'ta yoksa da eklenir"
+    ]
+   },
+   {
     "surum": "1.6.7",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1184,14 +1191,6 @@
     "tarih": "2026-12-25",
     "notlar": [
      "Dolap kilitliyken bildirim penceresi dosya bilgisi göstermez"
-    ]
-   },
-   {
-    "surum": "1.4.8",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Bildirim penceresi sürüklenebilir ve yeri hatırlanır",
-     "Tepsi menüsünde Bildirimin yerini seç"
     ]
    }
   ],
