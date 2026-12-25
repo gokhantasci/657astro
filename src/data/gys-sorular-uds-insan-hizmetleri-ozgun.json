@@ -73,22 +73,23 @@
     "kaynakTuru": "ozgun",
     "soru": "Kayıt içeren ilk sosyal hizmet görüşmesinde kişi, hangi durumlarda başka bir kurumla bilgi paylaşılacağını soruyor. Hangi yanıt mesleki gizliliğe uygundur?",
     "dogru": [
-      "Görüşme başında paylaşım sınırlarını açıklamak ve kişinin sorularını yanıtlamak"
+      "Bilgi paylaşımının yasal sınırlarını ve istisnalarını baştan açıklamak"
     ],
     "yanlis": [
-      "Kayıtların içeriği hakkında yalnız görüşmeler sona erince bilgi vermek",
-      "Sözlü görüşmelerde gizlilik sınırlarının geçersiz olduğunu belirtmek",
-      "Her olası durumda bilgiyi kurumlar arasında tam olarak paylaşmak",
-      "Gizlilik konusunda koşulsuz güvence vermek"
+      "Güven ilişkisi kurmak için gizlilik konusunda koşulsuz güvence vermek",
+      "Paylaşım koşullarını ancak bir risk ortaya çıktığında gündeme getirmek",
+      "Bilgi paylaşımına dair soruları yanıtlamayı kurum yöneticisine devretmek",
+      "Kurumlar arası iş birliği gereği kayıtların tümünü varsayılan olarak açmak"
     ],
-    "aciklama": "IFSW etik ilkeleri, kişinin gizliliğin sınırlarını görüşme sürecinde bilmesini öngörür.",
+    "aciklama": "Uluslararası Sosyal Hizmet Uzmanları Federasyonu (IFSW) etik ilkeleri ve aydınlatılmış onam gereği, müracaatçıya gizliliğin kapsamı ile yasal bildirim ve ciddi zarar riski gibi istisnaları görüşmenin başında açıkça anlatılmalıdır. Koşulsuz gizlilik güvencesi vermek, zorunlu bildirim durumlarında etik ihlale ve güven kaybına yol açar; paylaşım koşullarını risk doğana dek ertelemek de kişinin bilinçli katılımını engeller.",
     "dogruGerekce": "IFSW etik ilkeleri, kişinin gizliliğin sınırlarını görüşme sürecinde bilmesini öngörür.",
     "yanlisGerekceler": {
       "Kayıtların içeriği hakkında yalnız görüşmeler sona erince bilgi vermek": "Sınırları açıklamayı geciktirir.",
       "Sözlü görüşmelerde gizlilik sınırlarının geçersiz olduğunu belirtmek": "Görüşme ortamı ilkeyi kaldırmaz.",
       "Her olası durumda bilgiyi kurumlar arasında tam olarak paylaşmak": "Amaçla sınırlılık ve gizlilik göz ardı edilir.",
       "Gizlilik konusunda koşulsuz güvence vermek": "Meşru istisnaların açıklanmasını engeller."
-    }
+    },
+    "guven": 86
   },
   {
     "id": "uds-ozgun-sc-01-04",
@@ -224,22 +225,23 @@
     "kaynakTuru": "ozgun",
     "soru": "Bir hizmete başvuru biçimi, internet erişimi olmayan kişileri düzenli olarak dışarıda bırakıyor. İnsan hakları temelli müdahaleyi en iyi hangi seçenek örnekler?",
     "dogru": [
-      "Etkilenenlerle birlikte erişim engelini belgelemek ve eşdeğer başvuru kanalı istemek"
+      "Erişim engelini etkilenenlerle belgeleyip eşdeğer başvuru kanalı talep etmek"
     ],
     "yanlis": [
-      "Kişilerden sırayla yakınlarının hesabını kullanmasını beklemek",
-      "Yalnız tamamlanmış dijital başvuruların memnuniyetini ölçmek",
-      "Hizmeti herkese kapatıp işlem farkını kaldırmak",
-      "Başvuru süresini uzatıp kanal sayısını aynı bırakmak"
+      "İnterneti olmayanların başvurularını yakınlarının hesabı üzerinden tamamlamak",
+      "Mevcut dijital sistemin kullanım kılavuzunu sadeleştirip internetten yayımlamak",
+      "Başvuru süresini uzatarak kişilerin internet erişimi bulmasını beklemek",
+      "Dijital başvuruyu tamamlayanların memnuniyet verileriyle süreci değerlendirmek"
     ],
-    "aciklama": "Hak temelli uygulama, ayrımcı sonuç doğuran erişim engelini görünür kılar ve etkili katılımla giderilmesini hedefler.",
+    "aciklama": "İnsan hakları temelli yaklaşım, hizmete erişimde sistematik dezavantaj oluşturan uygulamaların hak sahiplerinin katılımıyla belirlenmesini ve giderilmesini amaçlar. İnternet erişimi bulunmayan kişiler için eşdeğer bir başvuru kanalının oluşturulması bu engeli doğrudan azaltır. Başvuru süresinin uzatılması ise internet erişimini güvence altına almaz.",
     "dogruGerekce": "Hak temelli uygulama, ayrımcı sonuç doğuran erişim engelini görünür kılar ve etkili katılımla giderilmesini hedefler.",
     "yanlisGerekceler": {
       "Kişilerden sırayla yakınlarının hesabını kullanmasını beklemek": "Yapısal erişim engelini sürdürür.",
       "Yalnız tamamlanmış dijital başvuruların memnuniyetini ölçmek": "Dışarıda kalanları değerlendirmez.",
       "Hizmeti herkese kapatıp işlem farkını kaldırmak": "Hizmete eşit erişimi geliştirmez.",
       "Başvuru süresini uzatıp kanal sayısını aynı bırakmak": "İnternet yokluğunu gidermeyebilir."
-    }
+    },
+    "guven": 87
   },
   {
     "id": "uds-ozgun-sc-03-01",
@@ -284,22 +286,23 @@
     "kaynakTuru": "ozgun",
     "soru": "Yangın sonrası ilk görüşmede yetişkin kişi, güvenli yere geçemediğini ve yakınlarına ulaşamadığını söylüyor. Psikolojik ilk yardımda ilk yararlı müdahale hangisidir?",
     "dogru": [
-      "Acil güvenlik ve pratik ihtiyaçları değerlendirip güvenilir desteğe erişimini kolaylaştırmak"
+      "Acil güvenliği ve pratik ihtiyaçları belirleyip yakınlarıyla bağ kurmasını desteklemek"
     ],
     "yanlis": [
-      "Kişiden olayı kronolojik ve ayrıntılı biçimde anlatmasını istemek",
-      "Çocukluk öyküsü üzerinden uzun vadeli tedavi planı çıkarmak",
-      "Yaşadıklarını tartışmak için olayla ilgisi olmayan kişilerle görüşme düzenlemek",
-      "Yalnızca gelecekteki kontrol tarihini belirlemek"
+      "Duygusal rahatlama için olayın tüm aşamalarını kronolojik olarak anlattırmak",
+      "Kişinin geçmiş travma öyküsünü derinlemesine inceleyerek uzun vadeli terapi planlamak",
+      "Benzer durumdaki afetzedelerle toplu paylaşım oturumu başlatarak olayı tartıştırmak",
+      "İlk görüşmeyi kısa tutup değerlendirmeyi birkaç hafta sonraki takip randevusuna bırakmak"
     ],
-    "aciklama": "İlk psikososyal destek öncelikle güvenliği, kişinin bildirdiği ihtiyaçları ve mevcut kaynaklarla bağlantıyı ele alır.",
+    "aciklama": "Psikolojik ilk yardımda öncelik kişinin devam eden tehlikeden uzaklaşmasına yardımcı olmak ve acil temel ihtiyaçlarını belirlemektir. Güvenlik sağlandıktan sonra kişinin isteği doğrultusunda yakınlarıyla iletişim kurması desteklenir. Olayı ayrıntılı biçimde anlatmaya zorlamak erken dönemde sıkıntıyı artırabileceğinden ilk yardımın bir gereği değildir.",
     "dogruGerekce": "İlk psikososyal destek öncelikle güvenliği, kişinin bildirdiği ihtiyaçları ve mevcut kaynaklarla bağlantıyı ele alır.",
     "yanlisGerekceler": {
       "Kişiden olayı kronolojik ve ayrıntılı biçimde anlatmasını istemek": "İlk destek için zorunlu değildir ve baskı yaratabilir.",
       "Çocukluk öyküsü üzerinden uzun vadeli tedavi planı çıkarmak": "Acil ihtiyaçlara yanıt vermez.",
       "Yaşadıklarını tartışmak için olayla ilgisi olmayan kişilerle görüşme düzenlemek": "Güvenlik ve kişi tercihini karşılamaz.",
       "Yalnızca gelecekteki kontrol tarihini belirlemek": "Mevcut acil güçlüğü çözmez."
-    }
+    },
+    "guven": 85
   },
   {
     "id": "uds-ozgun-sc-03-03",
@@ -344,22 +347,23 @@
     "kaynakTuru": "ozgun",
     "soru": "İzlemde, planlanan ev ziyareti tamamlandığı halde hedeflenen hizmet erişimi sağlanamamıştır. Bir sonraki mesleki adım hangisidir?",
     "dogru": [
-      "Kişiyle sonucu değerlendirmek, engelleri saptamak ve planı birlikte güncellemek"
+      "Erişim engelini kişiyle değerlendirip müdahale planını birlikte revize etmek"
     ],
     "yanlis": [
-      "Ziyaret yapıldığı için erişim hedefini sağlanmış saymak",
-      "Aynı planı gerekçesiz sürdürmek",
-      "Birimdeki tüm müracaatçılar için hedefi değiştirmek",
-      "İlk değerlendirme notunu değiştirip erişim varmış gibi göstermek"
+      "Planlanan ev ziyareti tamamlandığı için izlem sürecini hedeflenen aşamada kapatmak",
+      "Mevcut müdahale planını değiştirmeden aynı ziyaret takvimini bir dönem daha yinelemek",
+      "Hizmet erişimi sağlanamadığı için vakayı doğrudan başka bir kuruma devretmek",
+      "Kişiyle görüşmeden dosyadaki veriler üzerinden yeni bir hizmet hedefi tanımlamak"
     ],
-    "aciklama": "İzlem, gerçekleştirilen faaliyetin hedeflenen sonuçla ilişkisini inceleyip gerektiğinde müdahaleyi değiştirmeye yarar.",
+    "aciklama": "Sosyal hizmet müdahale sürecinde izleme ve değerlendirme, yapılan faaliyetin (çıktı) hedeflenen sonuca dönüşüp dönüşmediğini kontrol etmeyi ve engel varsa müracaatçıyla birlikte planı güncellemeyi içerir. Ev ziyaretinin yapılmış olmasını erişim hedefinin gerçekleşmesiyle eş tutmak çıktı-sonuç karmaşasıdır; engeli analiz etmeden planı yinelemek, tek taraflı hedef belirlemek veya erken sevk etmek süreci etkinleştirmez.",
     "dogruGerekce": "İzlem, gerçekleştirilen faaliyetin hedeflenen sonuçla ilişkisini inceleyip gerektiğinde müdahaleyi değiştirmeye yarar.",
     "yanlisGerekceler": {
       "Ziyaret yapıldığı için erişim hedefini sağlanmış saymak": "Süreci sonuçla karıştırır.",
       "Aynı planı gerekçesiz sürdürmek": "Yeni veriye göre karar vermez.",
       "Birimdeki tüm müracaatçılar için hedefi değiştirmek": "Tek vakadan genel sonuç çıkarır.",
       "İlk değerlendirme notunu değiştirip erişim varmış gibi göstermek": "Gerçeği yansıtmayan kayıt üretir."
-    }
+    },
+    "guven": 88
   },
   {
     "id": "uds-ozgun-sc-04-01",
@@ -493,24 +497,25 @@
     "kaynak": "https://www.ifsw.org/global-social-work-statement-of-ethical-principles/",
     "kaynakKurum": "IFSW ve IASSW, Global Social Work Statement of Ethical Principles",
     "kaynakTuru": "ozgun",
-    "soru": "Mesleki ekip, yalnız sayısal sonuçların tartışılacağı eğitim toplantısı için vaka örneği istemektedir. Hangi uygulama gizliliği en doğrudan korur?",
+    "soru": "Mesleki ekip, müdahale yöntemlerinin tartışılacağı kurum içi eğitim toplantısı için gerçek bir vakadan örnek sunulmasını istemektedir. **Hangi uygulama müracaatçının gizliliğini en doğrudan korur?**",
     "dogru": [
-      "Eğitim amacı için gerekli ayrıntıları aktarıp kimliği açığa çıkaran bilgileri çıkarmak"
+      "Eğitim için gerekli olgu bilgisini kimliği belirleten ayrıntılardan arındırmak"
     ],
     "yanlis": [
-      "Baş harfleri silip açık adresi kayıtla birlikte bırakmak",
-      "Toplantı kurum içinde olduğu için tam dosyayı iletmek",
-      "Her katılımcıya tüm takip notlarını önceden e-posta etmek",
-      "Kimliği katılımcılardan sözlü olarak saklamalarını istemek"
+      "Ad ve soyadı kaldırıp mahalle, okul ve iş yeri bilgilerini sunumda aynen korumak",
+      "Eğitim kurum içi meslektaşlara açık olduğu için dosyanın özetini gerçek adla sunmak",
+      "Tam vaka dosyasını katılımcılarla paylaşıp oturum başında gizlilik taahhüdü almak",
+      "Müracaatçının kimliğini sözlü sunumda gizleyip yazılı vaka formunda açık bırakmak"
     ],
-    "aciklama": "Eğitim amacına yeterli ve kimliği belirletmeyen bilgi kullanılması mahremiyeti korur.",
+    "aciklama": "Sosyal hizmet etiğinde gizlilik ve asgari bilgi paylaşımı (veri minimizasyonu) ilkesi gereği, eğitim ve süpervizyon amaçlı vaka sunumlarında yalnızca öğrenme hedefine hizmet eden olgu ayrıntıları aktarılmalı; ad-soyadın yanı sıra adres, okul ve iş yeri gibi kimliği dolaylı yoldan belirletebilecek tüm tanımlayıcılar anonimleştirilmelidir. Toplantının kurum içinde olması ya da katılımcılardan gizlilik taahhüdü alınması, kimliği ifşa eden kayıtların paylaşılmasını meşru kılmaz.",
     "dogruGerekce": "Eğitim amacına yeterli ve kimliği belirletmeyen bilgi kullanılması mahremiyeti korur.",
     "yanlisGerekceler": {
       "Baş harfleri silip açık adresi kayıtla birlikte bırakmak": "Dolaylı tanımlayıcı korunmuş olur.",
       "Toplantı kurum içinde olduğu için tam dosyayı iletmek": "Kurum içinde olmak paylaşım ihtiyacını tek başına kurmaz.",
       "Her katılımcıya tüm takip notlarını önceden e-posta etmek": "Gerekli bilgi sınırını aşar.",
       "Kimliği katılımcılardan sözlü olarak saklamalarını istemek": "Gereksiz kimlik paylaşımını önlememiş olur."
-    }
+    },
+    "guven": 88
   },
   {
     "id": "uds-ozgun-sc-05-02",
@@ -645,22 +650,23 @@
     "kaynakTuru": "ozgun",
     "soru": "Okul devamsızlığı, ihmal kuşkusunu doğuruyor. İlk değerlendirmede hangi yaklaşım daha sağlamdır?",
     "dogru": [
-      "Devamsızlığın bağlamını, güvenlik risklerini, çocuğun görüşünü ve koruyucu destekleri birlikte incelemek"
+      "Devamsızlığın bağlamını, riskleri ve koruyucu etkenleri çocuğun görüşüyle incelemek"
     ],
     "yanlis": [
-      "Tek belirtiye dayanarak ihmalin doğrulandığını kabul etmek",
-      "Bakım verenin tek açıklamasını bütün bulguların yerine koymak",
-      "Yalnız ailenin ekonomik durumunu sonucu belirleyen ölçüt saymak",
-      "Koruyucu etkenleri risk düzeyi saptanana kadar dosyadan çıkarmak"
+      "Devamsızlık kaydını kesin ihmal kanıtı sayarak doğrudan koruma tedbiri sürecini başlatmak",
+      "Aileyi damgalamamak için bakım verenin beyanını esas alıp diğer kaynaklara başvurmamak",
+      "Hanenin ekonomik yetersizliğini devamsızlığın temel nedeni sayarak risk incelemesini sınırlamak",
+      "İlk değerlendirmede risk faktörlerine odaklanıp koruyucu destek analizini izleme bırakmak"
     ],
-    "aciklama": "Vaka değerlendirmesi, tek işaretten kesin sonuç çıkarmadan güvenliği ve kullanılabilir destekleri birlikte ele alır.",
+    "aciklama": "Çocuk koruma ve sosyal inceleme ilkelerine göre okul devamsızlığı tek başına ihmalin kesin kanıtı değil, çok yönlü araştırılması gereken bir uyarı işaretidir. Sağlam bir ilk değerlendirme; devamsızlığın aile ve okul bağlamını, güvenlik risklerini, mevcut koruyucu etkenleri ve çocuğun kendi görüşünü çoklu bilgi kaynaklarıyla birlikte inceler. Yalnızca bakım verenin beyanıyla yetinmek, yoksulluğu ihmal ölçütüyle özdeşleştirmek ya da koruyucu etkenleri sonraya bırakmak değerlendirmeyi yanlı ve eksik kılar.",
     "dogruGerekce": "Vaka değerlendirmesi, tek işaretten kesin sonuç çıkarmadan güvenliği ve kullanılabilir destekleri birlikte ele alır.",
     "yanlisGerekceler": {
       "Tek belirtiye dayanarak ihmalin doğrulandığını kabul etmek": "Devamsızlığın farklı nedenleri olabilir.",
       "Bakım verenin tek açıklamasını bütün bulguların yerine koymak": "Çocuğun güvenliği ve diğer bilgi kaynakları değerlendirilmez.",
       "Yalnız ailenin ekonomik durumunu sonucu belirleyen ölçüt saymak": "Yoksulluk tek başına ihmal kanıtı değildir.",
       "Koruyucu etkenleri risk düzeyi saptanana kadar dosyadan çıkarmak": "Risk ve koruyucu etkenler birlikte ele alınmalıdır."
-    }
+    },
+    "guven": 85
   },
   {
     "id": "uds-ozgun-sc-06-03",
@@ -705,22 +711,23 @@
     "kaynakTuru": "ozgun",
     "soru": "Sarsıcı bir olaydan sonra çocuk görüşmede ayrıntı vermek istemediğini söylüyor. İlk destek için en uygun yaklaşım hangisidir?",
     "dogru": [
-      "Konuşmaya zorlamadan sakin, anlaşılır bir ortam ve güvendiği destek kişisine erişim sağlamak"
+      "Konuşmaya zorlamadan güvenli ortam kurup güvendiği kişiyle temasını desteklemek"
     ],
     "yanlis": [
-      "İyileşmesi için olayın bütün ayrıntılarını anlatmasını istemek",
-      "Sessizliği olay yaşanmadığının göstergesi saymak",
-      "Hemen uzun bir belirti anketi doldurmasını şart koşmak",
-      "Kendisiyle ilgili adımları açıklamadan yalnız yetişkinlerle konuşmak"
+      "Duygusal yükünü hafifletmek için olayın ayrıntılarını baştan sona anlatmasını istemek",
+      "Çocuğun sessizliğini koruyucu tepki yerine sarsıcı olayın yaşanmadığına kanıt saymak",
+      "Risk düzeyini hızla ölçmek adına ilk görüşmede kapsamlı travma ölçeği uygulamak",
+      "Çocuğu yormamak adına sonraki adımları kendisine açıklamadan yetişkinlerle planlamak"
     ],
-    "aciklama": "İlk psikososyal destek kişinin anlatma tercihine saygı ve güvenli pratik destek sağlar.",
+    "aciklama": "Çocuklarla travma duyarlı yaklaşım ve Psikolojik İlk Yardım (PİY) ilkeleri, sarsıcı bir olay sonrası çocuğun konuşmama tercihine saygı gösterilmesini, sakin ve öngörülebilir bir ortam kurulmasını ve güvendiği yetişkinle bağının desteklenmesini öngörür. İyileşme amacıyla olayın tüm ayrıntılarını anlattırmaya çalışmak akut dönemde yeniden travmatizasyon riskini artırır; çocuğu bilgilendirmeden süreci yalnızca yetişkinlerle yürütmek de belirsizlik kaygısını büyütür.",
     "dogruGerekce": "İlk psikososyal destek kişinin anlatma tercihine saygı ve güvenli pratik destek sağlar.",
     "yanlisGerekceler": {
       "İyileşmesi için olayın bütün ayrıntılarını anlatmasını istemek": "İlk yardımda zorla anlatım uygun değildir.",
       "Sessizliği olay yaşanmadığının göstergesi saymak": "Güvenilir bir çıkarım değildir.",
       "Hemen uzun bir belirti anketi doldurmasını şart koşmak": "İlk destek ihtiyacını geciktirebilir.",
       "Kendisiyle ilgili adımları açıklamadan yalnız yetişkinlerle konuşmak": "Çocuğun güven duygusu ve katılımı zedelenir."
-    }
+    },
+    "guven": 85
   },
   {
     "id": "uds-ozgun-sc-07-01",
@@ -766,22 +773,23 @@
     "kaynakTuru": "ozgun",
     "soru": "Bir kişi uygun iletişim desteği sağlandığında aynı hizmet işlemine bağımsız olarak katılabiliyor. Hangi değerlendirme en doğrudur?",
     "dogru": [
-      "İletişim desteği, kişinin katılımını kolaylaştıran çevresel bir etkendir."
+      "Sağlanan düzenleme, bireyin katılımını artıran çevresel bir kolaylaştırıcıdır."
     ],
     "yanlis": [
-      "Destek sağlandığı anda sağlık durumu değişmiştir.",
-      "Katılım farkı ancak kişilik değişimiyle açıklanabilir.",
-      "Yardımcı iletişim desteği etkinlikten bağımsızdır.",
-      "Bireysel işlev değerlendirmesinde ortam bilgisi kullanılmamalıdır."
+      "Destekle birlikte kişinin biyolojik sağlık durumu ve vücut işlevi doğrudan iyileşmiştir.",
+      "Bağımsız katılımın artması, çevreden bağımsız biçimde bireysel kapasitenin yükselmesidir.",
+      "Sunulan yardımcı araçlar, ICF çerçevesinde çevresel değil kişisel etken olarak sınıflanır.",
+      "Bağımsız işlev değerlendirmesinde çevresel desteklerin etkisi ölçüm dışı bırakılmalıdır."
     ],
-    "aciklama": "Aynı kişi, çevresel düzenleme değiştiğinde farklı düzeyde katılım gösterebilir.",
+    "aciklama": "Dünya Sağlık Örgütü'nün İşlevsellik, Yetiyitimi ve Sağlığın Uluslararası Sınıflandırması (ICF) modeli, engelliliği sağlık durumu ile çevresel ve kişisel etkenlerin etkileşimi olarak tanımlar. Uygun iletişim desteği, kişinin sağlık durumunu veya standart ortamdaki kapasitesini değil, gerçek ortamdaki performans ve katılımını artıran çevresel bir kolaylaştırıcıdır (facilitator); bu nedenle kişisel etken olarak sınıflanmaz ve değerlendirme dışı bırakılamaz.",
     "dogruGerekce": "Aynı kişi, çevresel düzenleme değiştiğinde farklı düzeyde katılım gösterebilir.",
     "yanlisGerekceler": {
       "Destek sağlandığı anda sağlık durumu değişmiştir.": "Katılım değişikliği sağlık tanısının değiştiğini göstermez.",
       "Katılım farkı ancak kişilik değişimiyle açıklanabilir.": "Kökte değişen öğe hizmet koşuludur.",
       "Yardımcı iletişim desteği etkinlikten bağımsızdır.": "Kökte erişime doğrudan etki ediyor.",
       "Bireysel işlev değerlendirmesinde ortam bilgisi kullanılmamalıdır.": "ICF bağlamı değerlendirmeye dahil eder."
-    }
+    },
+    "guven": 90
   },
   {
     "id": "uds-ozgun-sc-07-03",
@@ -796,22 +804,23 @@
     "kaynakTuru": "ozgun",
     "soru": "İşitme engelli katılımcılar, belediyenin halka açık toplantısına erişemediklerini bildiriyor. Eşit katılımı en doğrudan artıran düzenleme hangisidir?",
     "dogru": [
-      "Tercih edilen iletişim biçimini sorup canlı altyazı veya işaret dili desteğini toplantıda sağlamak"
+      "Tercih edilen iletişim biçimini sorup işaret dili veya canlı altyazı sağlamak"
     ],
     "yanlis": [
-      "Toplantı kararlarını bir hafta sonra kişilere duyurmak",
-      "Sadece salon büyüklüğünü artırmak",
-      "Görüş bildirme hakkını refakatçilere devretmek",
-      "Başvuru formunu uzatıp destek konusunu görüşme dışı bırakmak"
+      "Toplantı tutanaklarını ve alınan kararları oturum sonrasında yazılı olarak paylaşmak",
+      "İşitme engelli katılımcıların görüşlerini toplantıdan önce yazılı dilekçe ile almak",
+      "Toplantı salonundaki ses sistemini yükseltip oturma düzenini sahneye yakınlaştırmak",
+      "Söz alma ve görüş bildirme sürecini katılımcıların refakatçileri aracılığıyla yürütmek"
     ],
-    "aciklama": "Erişilebilir iletişim, kişinin kamusal sürece başkalarıyla eşit koşullarda katkı verebilmesini kolaylaştırır.",
+    "aciklama": "Erişilebilirlik ve iletişim biçimini seçme hakkı, katılımcıların gereksinimlerine uygun iletişim desteğinin toplantı sırasında sağlanmasını gerektirir. İşaret dili tercümesi veya canlı altyazı, tercih ve gereksinime göre eş zamanlı görüş bildirmeyi mümkün kılar. Ses düzeyini artırmak bazı kişilere yardımcı olabilirken toplantı tutanaklarını sonradan paylaşmak karar sürecine anlık katılım sağlamaz.",
     "dogruGerekce": "Erişilebilir iletişim, kişinin kamusal sürece başkalarıyla eşit koşullarda katkı verebilmesini kolaylaştırır.",
     "yanlisGerekceler": {
       "Toplantı kararlarını bir hafta sonra kişilere duyurmak": "Kararın oluşumuna eşzamanlı katılım sağlamaz.",
       "Sadece salon büyüklüğünü artırmak": "İletişim engelini kaldırmaz.",
       "Görüş bildirme hakkını refakatçilere devretmek": "Kişinin doğrudan katılımını engeller.",
       "Başvuru formunu uzatıp destek konusunu görüşme dışı bırakmak": "Erişilebilirlik ihtiyacını karşılamaz."
-    }
+    },
+    "guven": 89
   },
   {
     "id": "uds-ozgun-sc-07-04",
@@ -824,24 +833,25 @@
     "kaynak": "https://www.un.org/esa/socdev/enable/rights/convtexte.htm",
     "kaynakKurum": "Birleşmiş Milletler, Engellilerin Haklarına İlişkin Sözleşme metni, m. 9, 19 ve 21",
     "kaynakTuru": "ozgun",
-    "soru": "Aile destek planı hazırlanırken engelli yetişkin kendi günlük bakım tercihini açıklayabiliyor. Hangi yöntem bağımsız yaşam ilkesine uygundur?",
+    "soru": "Aile destek planı hazırlanırken karar verme yeterliliğine sahip engelli bir yetişkin, kendi günlük bakım tercihlerini ifade etmektedir. **Bağımsız yaşam ilkesi doğrultusunda sosyal hizmet uzmanının izlemesi gereken yaklaşım aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Tercihini doğrudan alıp gerekli desteğin türünü ve sağlayıcısını onunla birlikte belirlemek"
+      "Desteğin türünü ve hizmet sağlayıcısını bireyin kendi tercihleri doğrultusunda birlikte belirlemek"
     ],
     "yanlis": [
-      "Ailenin tercihine otomatik öncelik vermek",
-      "Yalnız tanı sınıfına göre herkese aynı planı uygulamak",
-      "Desteği yalnız kurumun en kolay doldurduğu programa göre seçmek",
-      "Yakınları görüşmede değilse kişinin görüşünü kaydetmemek"
+      "Bakım sürekliliğini korumak için planlama önceliğini birincil bakım veren aile üyelerine bırakmak",
+      "Benzer işlevsellik düzeyindeki yararlanıcılar için standartlaştırılmış kurumsal bakım paketini uygulamak",
+      "Hizmet planını hekim raporundaki tıbbi tanı ve engel oranı ölçütlerine göre uzman ekiple kesinleştirmek",
+      "Bireyin talebini ön değerlendirmeye alıp nihai hizmet türünü kurumun mevcut kontenjanına göre belirlemek"
     ],
-    "aciklama": "Bağımsız yaşam ve karar süreçlerine katılım, kişinin kendisi için uygun desteği belirlemede söz sahibi olmasını gerektirir.",
+    "aciklama": "Engellilerle Sosyal Hizmet kapsamında ve BM Engelli Haklarına İlişkin Sözleşme'nin (EHİS) 19. maddesinde güvence altına alınan bağımsız yaşama ve topluma dâhil olma hakkı, engelli bireyin alacağı desteğin türünü ve sağlayıcısını seçme özgürlüğünü esas alır. Karar verme yeterliliğine sahip yetişkinin bakım planını aile önceliğine, tıbbi tanıya, standart kurumsal paketlere ya da kurum kontenjanına bırakmak himayeci ve hizmet odaklı yaklaşımı yansıtır; hak temelli sosyal hizmet ise bireyin tercihini merkeze alan bireyselleştirilmiş planlama gerektirir.",
     "dogruGerekce": "Bağımsız yaşam ve karar süreçlerine katılım, kişinin kendisi için uygun desteği belirlemede söz sahibi olmasını gerektirir.",
     "yanlisGerekceler": {
       "Ailenin tercihine otomatik öncelik vermek": "Kararın sahibi olan yetişkini dışarıda bırakır.",
       "Yalnız tanı sınıfına göre herkese aynı planı uygulamak": "Bireysel farklılıkları ve tercihleri dikkate almaz.",
       "Desteği yalnız kurumun en kolay doldurduğu programa göre seçmek": "Kişi merkezli seçim sağlamaz.",
       "Yakınları görüşmede değilse kişinin görüşünü kaydetmemek": "Kişinin bağımsız katılımını gereksiz yere sınırlar."
-    }
+    },
+    "guven": 89
   },
   {
     "id": "uds-ozgun-sc-08-01",
@@ -915,24 +925,25 @@
     "kaynak": "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-8/key-issues/1--concept--values-and-origin-of-restorative-justice.html",
     "kaynakKurum": "UNODC, Concept, Values and Origin of Restorative Justice",
     "kaynakTuru": "ozgun",
-    "soru": "Bir mağdur onarıcı görüşmenin amacı açıklandıktan sonra katılmak istemediğini belirtiyor. Gönüllülük ilkesine göre sosyal hizmet uzmanı ne yapmalıdır?",
+    "soru": "Onarıcı adalet kapsamındaki bir görüşmenin amacı ve kapsamı açıklandıktan sonra mağdur, sürece katılmak istemediğini beyan etmektedir. **Gönüllülük ilkesi çerçevesinde sosyal hizmet uzmanının sergilemesi gereken mesleki tutum aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Kararına saygı gösterip mevcut diğer destek seçeneklerini açıklamak"
+      "Katılmama kararını geçerli kabul edip yararlanabileceği alternatif destek hizmetlerini sunmak"
     ],
     "yanlis": [
-      "Katılmayı başka hizmetlerden yararlanma koşulu yapmak",
-      "Yazılı onam vermiş gibi oturumu planlamak",
-      "Karşı taraf kabul ettiği için mağdurun katılmasını zorunlu saymak",
-      "Reddi uzlaşmayı samimiyetsiz bulmanın kanıtı olarak kaydetmek"
+      "Kararın değişme olasılığına karşı mağduru faille dolaylı mesaj alışverişine yönlendirmek",
+      "Onarıcı sürecin iyileştirici faydalarını vurgulayarak ikna amaçlı ek bir ön görüşme planlamak",
+      "Mağdurun reddini adli dosyada iş birliğine kapalı tutum biçiminde değerlendirme notuna eklemek",
+      "Diğer psikososyal destek yönlendirmelerini mağdurun onarıcı görüşme kararını gözden geçirmesine bağlamak"
     ],
-    "aciklama": "Onarıcı süreç, tarafların özgürce kabul edip çekilebildiği bir uygulamadır.",
+    "aciklama": "Adli Sosyal Hizmet ve onarıcı adalet ilkelerine göre mağdurun onarıcı sürece katılımı bütünüyle özgür iradeye dayanır; kişi sürece hiç katılmama veya istediği aşamada çekilme hakkına sahiptir. Reddin adli dosyaya olumsuz tutum olarak işlenmesi, ikna amaçlı ek görüşmelerle baskı kurulması, onaysız dolaylı temas başlatılması ya da diğer desteklerin katılıma koşullandırılması gönüllülük ilkesini ihlal eder. Uzman, mağdurun kararını koşulsuz kabul ederek mevcut hukuki, psikolojik ve sosyal destek yollarını açık tutmalıdır.",
     "dogruGerekce": "Onarıcı süreç, tarafların özgürce kabul edip çekilebildiği bir uygulamadır.",
     "yanlisGerekceler": {
       "Katılmayı başka hizmetlerden yararlanma koşulu yapmak": "Gönüllülüğü baskıyla zedeler.",
       "Yazılı onam vermiş gibi oturumu planlamak": "Özgür ve bilgilendirilmiş rıza yoktur.",
       "Karşı taraf kabul ettiği için mağdurun katılmasını zorunlu saymak": "Her tarafın gönüllülüğü ayrı gerekir.",
       "Reddi uzlaşmayı samimiyetsiz bulmanın kanıtı olarak kaydetmek": "Katılmama hakkından kişinin niyetine dair sonuç çıkarılamaz."
-    }
+    },
+    "guven": 86
   },
   {
     "id": "uds-ozgun-sc-08-04",
@@ -945,24 +956,25 @@
     "kaynak": "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-8/key-issues/1--concept--values-and-origin-of-restorative-justice.html",
     "kaynakKurum": "UNODC, Concept, Values and Origin of Restorative Justice",
     "kaynakTuru": "ozgun",
-    "soru": "Bir onarıcı süreç ön görüşmesinde kişi, başına neler gelebileceğini bilmediği için tereddüt ediyor. Hangi uygulama bilgilendirilmiş onamı destekler?",
+    "soru": "Onarıcı adalet ön görüşmesinde başvuru sahibi, sürecin nasıl işleyeceğini ve kendisini nelerin beklediğini bilemediği için karar vermekte tereddüt etmektedir. **Bu aşamada bilgilendirilmiş onam ilkesini en doğru biçimde karşılayan uygulama aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Süreci, seçenekleri ve olası sonuçları anlaşılır biçimde açıklayıp kişinin kararı için zaman tanımak"
+      "Sürecin aşamalarını, çekilme hakkını ve olası sonuçları açıklayıp karar için süre tanımak"
     ],
     "yanlis": [
-      "Önce imzayı alıp ayrıntıları oturumda anlatmak",
-      "Sürecin faydasını anlatırken çekilme hakkını gizlemek",
-      "Diğer tarafın olumlu yanıtını bu kişinin onamı yerine kullanmak",
-      "Sürece girmeyenlerin mutlaka olumsuz sonuçla karşılaşacağını ileri sürmek"
+      "Ön görüşme süresi dolmadan yazılı onam formunu imzalatıp ayrıntılı soruları ilk ortak oturuma bırakmak",
+      "Kişinin kaygısını artırmamak için olası risklere değinmeden yalnızca olumlu uzlaşma örneklerini aktarmak",
+      "Ön görüşmeyi tamamlayabilmek adına kişinin avukatından ya da yakınından sözlü teyit alarak süreci başlatmak",
+      "Süreç ayrıntılarını genel hatlarıyla özetleyip somut kuralları ortak oturum başladığında taraflara aktarmak"
     ],
-    "aciklama": "Anlama, seçim ve baskıdan uzak karar koşulları bilgilendirilmiş onamın temelidir.",
+    "aciklama": "Adli Sosyal Hizmet uygulamalarında bilgilendirilmiş onam; kişinin sürecin işleyişi, sınırları, çekilme hakkı ile olası risk ve sonuçlar hakkında anlaşılır biçimde bilgilendirilmesini ve baskı altında kalmadan değerlendirme süresi tanınmasını içerir. Yalnızca olumlu örnekleri paylaşmak eksik bilgilendirmedir; soruları veya kuralları ortak oturuma bırakıp aceleyle imza almak onamın zamanlama koşulunu bozar; karar verme yeterliliğine sahip birey yerine yakınının veya vekilinin teyidiyle ilerlemek ise özerklik ilkesine aykırıdır.",
     "dogruGerekce": "Anlama, seçim ve baskıdan uzak karar koşulları bilgilendirilmiş onamın temelidir.",
     "yanlisGerekceler": {
       "Önce imzayı alıp ayrıntıları oturumda anlatmak": "Onam kararından önce bilgi sunulmamıştır.",
       "Sürecin faydasını anlatırken çekilme hakkını gizlemek": "Kişi seçeneklerin tamamını öğrenmez.",
       "Diğer tarafın olumlu yanıtını bu kişinin onamı yerine kullanmak": "Rıza her katılımcı için ayrıdır.",
       "Sürece girmeyenlerin mutlaka olumsuz sonuçla karşılaşacağını ileri sürmek": "Kişi baskı altında karar verebilir."
-    }
+    },
+    "guven": 87
   },
   {
     "id": "uds-ozgun-sc-08-05",
@@ -1280,24 +1292,25 @@
     "kaynak": "https://openstax.org/books/psychology-2e/pages/9-2-lifespan-theories",
     "kaynakKurum": "OpenStax, Psychology 2e",
     "kaynakTuru": "ozgun",
-    "soru": "Bir ergen, doğru mesleği seçmek için kendisine uygun ve uygun olmayan koşulları varsayımlar hâlinde düzenleyip her durumda neler olacağını karşılaştırıyor. Piaget’nin modelinde bu hangi düşünme biçimini örnekler?",
+    "soru": "Lise son sınıftaki bir öğrenci, üniversite tercihi yaparken henüz gerçekleşmemiş farklı yaşam senaryolarını zihninde kurgulayarak her bir olasılığın uzun vadeli sonuçlarını sistematik biçimde karşılaştırmaktadır. **Piaget'nin bilişsel gelişim kuramına göre bu zihinsel süreç aşağıdakilerden hangisini örnekler?**",
     "dogru": [
-      "Soyut işlemler düzeyinde varsayımsal düşünme"
+      "Soyut işlemler dönemine özgü varsayımsal-tümdengelimsel düşünme"
     ],
     "yanlis": [
-      "İşlem öncesi odaklanma",
-      "Duyusal-motor şema",
-      "Somut işlemlerde nesneleri sınıflama",
-      "Nesne sürekliliği"
+      "Somut işlemler dönemine özgü gözlenebilir nesneleri sınıflama",
+      "Ergen benmerkezciliğine bağlı kişisel efsane ve hayali seyirci",
+      "Somut işlemler düzeyinde tersine çevrilebilirlik ve korunum",
+      "İşlem öncesi döneme özgü özelden özele (transdüktif) akıl yürütme"
     ],
-    "aciklama": "Birden çok olası durumu varsayım olarak düzenleyip mantıksal sonuçlarını kıyaslama soyut işlem becerisiyle uyumludur.",
+    "aciklama": "Gelişim Psikolojisi kapsamında Piaget'nin bilişsel gelişim kuramında soyut işlemler dönemi, bireyin yalnızca somut ve gözlenebilir nesnelerle değil, gerçekleşmemiş olasılıklar üzerinden de sistematik akıl yürütebilmesiyle ayırt edilir. Farklı senaryoları zihinde tasarlayıp mantıksal sonuçlarını kıyaslama becerisi varsayımsal-tümdengelimsel (hipotetik-dedüktif) düşünmeyi gösterir. Somut işlemler dönemindeki sınıflama, korunum ve tersine çevrilebilirlik somut yaşantılarla sınırlıdır; özelden özele akıl yürütme işlem öncesi döneme, kişisel efsane ve hayali seyirci ise ergen benmerkezciliğine aittir.",
     "dogruGerekce": "Birden çok olası durumu varsayım olarak düzenleyip mantıksal sonuçlarını kıyaslama soyut işlem becerisiyle uyumludur.",
     "yanlisGerekceler": {
       "İşlem öncesi odaklanma": "Tek bir belirgin özelliğe odaklanmayı anlatır.",
       "Duyusal-motor şema": "Eylem ve duyum yoluyla erken keşfi ifade eder.",
       "Somut işlemlerde nesneleri sınıflama": "Kökteki varsayım sınama boyutunu karşılamaz.",
       "Nesne sürekliliği": "Görüş alanı dışındaki nesnenin varlığına ilişkindir."
-    }
+    },
+    "guven": 91
   },
   {
     "id": "uds-ozgun-psi-04-01",
@@ -1526,24 +1539,25 @@
     "kaynak": "https://openstax.org/books/psychology-2e/pages/15-7-depressive-bipolar-and-related-disorders",
     "kaynakKurum": "OpenStax, Psychology 2e",
     "kaynakTuru": "ozgun",
-    "soru": "Kuramsal bir vakada birkaç gün boyunca olağandışı enerji artışı, belirgin uyku ihtiyacı azalması ve hızlı konuşma görülüyor. Depresif belirtilerle karşılaştırıldığında bu özellikler en çok hangi kümeyi düşündürür?",
+    "soru": "Bir danışanda birkaç gündür süren olağandışı enerji artışı, çok az uyumasına rağmen kendini dinç hissetme, düşüncelerin hızlanması ve konuşma baskısı gözlenmektedir. **Psikopatoloji sınıflandırmasında bu belirti örüntüsü öncelikle aşağıdaki klinik kümelerden hangisini düşündürür?**",
     "dogru": [
-      "Yükselmiş veya taşkın duygudurum kümesi"
+      "Hipomanik veya manik duygudurum belirti kümesi"
     ],
     "yanlis": [
-      "İstemsiz düşünce ve nötralizasyon kümesi",
-      "Travmatik yeniden yaşantılama kümesi",
-      "Özgül fobik kaçınma kümesi",
-      "Negatif psikotik belirti kümesi"
+      "Yaygın kaygı ve kronik uykusuzluk belirti kümesi",
+      "Melankolik depresif duygudurum belirti kümesi",
+      "Pozitif psikotik ve algısal bozulma belirti kümesi",
+      "Akut panik ve otonomik aşırı uyarılma kümesi"
     ],
-    "aciklama": "Enerji artışı ve uyku gereksiniminin azalması yükselmiş duygudurum dönemlerinde görülebilir. Tanı için süre ve işlevsellik ayrıca değerlendirilir.",
+    "aciklama": "Psikopatoloji ve DSM-5 ölçütleri çerçevesinde az uyumaya karşın kendini dinç hissetme (uyku gereksiniminde azalma), olağandışı enerji artışı, düşünce hızlanması ve konuşma baskısı hipomanik veya manik duygudurum dönemlerinin temel belirti kümesidir. Yaygın kaygı ve panik tablolarında uykusuzluğa yorgunluk eşlik eder ve uyku ihtiyacı azalmaz; melankolik depresyonda enerji düşüklüğü ve yavaşlama öne çıkar; pozitif psikotik belirti kümesinde ise sanrı ve varsanılar temeldir. Kesin dönem ayrımı için süre, şiddet ve işlevsellik etkisi ayrıca incelenir.",
     "dogruGerekce": "Enerji artışı ve uyku gereksiniminin azalması yükselmiş duygudurum dönemlerinde görülebilir. Tanı için süre ve işlevsellik ayrıca değerlendirilir.",
     "yanlisGerekceler": {
       "İstemsiz düşünce ve nötralizasyon kümesi": "Kökte obsesyon ve kompulsiyon yoktur.",
       "Travmatik yeniden yaşantılama kümesi": "Bir olayın yeniden yaşanması anlatılmamaktadır.",
       "Özgül fobik kaçınma kümesi": "Belirli bir nesne veya duruma bağlı kaçınma yoktur.",
       "Negatif psikotik belirti kümesi": "Belirtiler azalmış ifade ve motivasyondan çok etkinlik artışıdır."
-    }
+    },
+    "guven": 90
   },
   {
     "id": "uds-ozgun-psi-05-04",
@@ -1587,24 +1601,25 @@
     "kaynak": "https://www.cdc.gov/adhd/hcp/clinical-care/",
     "kaynakKurum": "CDC, Diagnosing and Clinical Care of ADHD in Children",
     "kaynakTuru": "ozgun",
-    "soru": "Bir öğrencinin derste söz kesmesi ve sırasını beklemekte zorlanması hakkında bir gözlem alınmıştır. Dikkat eksikliği ve hiperaktiviteyi değerlendirmede hangi sonraki adım en sağlamdır?",
+    "soru": "Bir ilkokul öğrencisinin derste sıkça söz kestiği ve sırasını beklemekte zorlandığı yönünde öğretmenden ön gözlem bildirimi alınmıştır. **Dikkat eksikliği ve hiperaktivite bozukluğu (DEHB) açısından yapılacak klinik değerlendirmede izlenmesi gereken en uygun sonraki adım aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Belirtilerin sürekliliğini, farklı ortamlardaki örüntüsünü ve işlevsel etkisini araştırmak"
+      "Belirtilerin süresini, farklı ortamlardaki yaygınlığını ve işlevsellik üzerindeki etkisini incelemek"
     ],
     "yanlis": [
-      "Tek ders gözlemine dayanarak tanı koymak",
-      "Okul notu normalse başka bilgi toplamamak",
-      "Yalnızca çocuğun akranlarından popülerlik puanı almak",
-      "Davranışı mutlaka isteyerek yapıldığı varsayımıyla açıklamak"
+      "Öğretmenin sınıf içi gözlemini doğrulamak amacıyla çocuğa tek oturumluk bilişsel dikkat testi uygulamak",
+      "Akademik başarı notları sınıf ortalamasında ise belirtileri gelişimsel geçici hareketlilik olarak kapatmak",
+      "Sınıf içi dürtüsellik belirtilerini diğer ortam bilgilerine gerek duymadan ön tanı ölçütü olarak kabul etmek",
+      "Belirtilerin altında yatan nedeni netleştirmeden doğrudan öğretmen için davranışsal sınıf kuralları düzenlemek"
     ],
-    "aciklama": "Tanısal değerlendirme tek bir davranışa dayanmaz. Birden çok ortam, süreklilik ve işlevsel etki önemlidir.",
+    "aciklama": "Psikopatoloji ve DSM-5 tanı ölçütlerine göre Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB) değerlendirmesi tek bir ortamdan veya tek gözlemden hareketle yapılmaz. Belirtilerin en az altı aydır sürmesi, ev ve okul gibi en az iki farklı ortamda görülmesi, gelişimsel düzeye aykırı olması ve akademik ya da sosyal işlevselliği bozması araştırılmalıdır. Tek oturumluk dikkat testleri yapılandırılmış ortam etkisi nedeniyle tek başına tanı koydurmaz; ortalama ders notları DEHB olasılığını dışlamaz ve kapsamlı değerlendirme yapılmadan yalnızca sınıf kuralları düzenlemek ayırıcı tanıyı gözden kaçırır.",
     "dogruGerekce": "Tanısal değerlendirme tek bir davranışa dayanmaz. Birden çok ortam, süreklilik ve işlevsel etki önemlidir.",
     "yanlisGerekceler": {
       "Tek ders gözlemine dayanarak tanı koymak": "Farklı ortamlardan bilgi ve süreklilik yoktur.",
       "Okul notu normalse başka bilgi toplamamak": "Not tek başına işlevselliği ve davranış örüntüsünü göstermez.",
       "Yalnızca çocuğun akranlarından popülerlik puanı almak": "İlgili belirtileri ve ölçütleri incelemez.",
       "Davranışı mutlaka isteyerek yapıldığı varsayımıyla açıklamak": "Nedene ilişkin doğrulanmamış çıkarımdır."
-    }
+    },
+    "guven": 88
   },
   {
     "id": "uds-ozgun-psi-06-01",
@@ -1617,24 +1632,25 @@
     "kaynak": "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research",
     "kaynakKurum": "OpenStax, Psychology 2e",
     "kaynakTuru": "ozgun",
-    "soru": "Uzman sınıfta öğrencilerin etkileşimlerini izliyor, etkinlik düzenlemiyor ve gruba katılmıyor. Bu yöntem hangisidir?",
+    "soru": "Bir araştırmacı, okul bahçesindeki teneffüs sırasında öğrencilerin kendi akışındaki akran iletişimini herhangi bir yönerge vermeden ve oyun sürecine dâhil olmadan arka sıradan izleyerek kayıt altına almaktadır. **Kullanılan veri toplama tekniği aşağıdakilerden hangisidir?**",
     "dogru": [
       "Katılımcı olmayan doğal gözlem"
     ],
     "yanlis": [
-      "Katılımcı gözlem",
-      "Yapılandırılmış deney",
-      "Yarı yapılandırılmış görüşme",
-      "Arşiv analizi"
+      "Katılımcı doğal gözlem",
+      "Yapılandırılmış laboratuvar gözlemi",
+      "Katılımcı yapılandırılmış gözlem",
+      "Yönlendirmeli klinik oyun gözlemi"
     ],
-    "aciklama": "Davranış doğal ortamında ve gözlemci etkileşime dahil olmadan kaydedilmektedir.",
+    "aciklama": "Gözlem ve Görüşme Teknikleri kapsamında gözlem türleri, gözlemcinin sürece katılım düzeyine (katılımcı / katılımcı olmayan) ve ortamın düzenlenme biçimine (doğal / yapılandırılmış) göre ayrılır. Araştırmacının öğrencilerin gündelik ortamına müdahale etmeden, yönerge vermeden ve etkileşimin bir parçası olmadan dışarıdan kayıt tutması katılımcı olmayan doğal gözlemdir. Katılımcı gözlemde araştırmacı grubun etkinliğine bizzat dâhil olur; yapılandırılmış laboratuvar veya yönlendirmeli klinik oyun gözlemlerinde ise ortam ya da görevler araştırmacı tarafından düzenlenir.",
     "dogruGerekce": "Davranış doğal ortamında ve gözlemci etkileşime dahil olmadan kaydedilmektedir.",
     "yanlisGerekceler": {
       "Katılımcı gözlem": "Uzman grubun etkinliğine katılmamıştır.",
       "Yapılandırılmış deney": "Koşullara müdahale veya manipülasyon yoktur.",
       "Yarı yapılandırılmış görüşme": "Katılımcılarla soru-cevap yapılmamıştır.",
       "Arşiv analizi": "Geçmiş kayıt yerine doğrudan gözlem kullanılmıştır."
-    }
+    },
+    "guven": 85
   },
   {
     "id": "uds-ozgun-psi-06-02",
@@ -1678,24 +1694,25 @@
     "kaynak": "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research",
     "kaynakKurum": "OpenStax, Psychology 2e",
     "kaynakTuru": "ozgun",
-    "soru": "İki gözlemci aynı olayların kayıtlarını bağımsız kodluyor ve uyuşma düzeyleri karşılaştırılıyor. Hangi özellik araştırılıyor?",
+    "soru": "Bir davranış çalışmasında, aynı video kayıtları iki farklı uzman tarafından birbirlerinden habersiz biçimde puanlanmakta ve elde edilen kodlamalar arasındaki uyum düzeyi hesaplanmaktadır. **Bu işlemle ölçme aracının veya kodlama sürecinin öncelikle hangi psikometrik özelliği sınanmaktadır?**",
     "dogru": [
       "Gözlemciler arası güvenirlik"
     ],
     "yanlis": [
       "Test-tekrar test güvenirliği",
-      "Ölçüt geçerliği",
-      "İç tutarlık",
-      "Örneklem temsil gücü"
+      "Paralel formlar güvenirliği",
+      "İç tutarlık güvenirliği",
+      "Ölçüt dayanaklı yordama geçerliği"
     ],
-    "aciklama": "Aynı olayın farklı gözlemcilerce benzer kodlanması kodlama güvenirliği hakkında kanıt sağlar.",
+    "aciklama": "Gözlem ve Görüşme Teknikleri ile psikometrik ölçme ilkelerinde, aynı davranış kaydının birden fazla uzman tarafından bağımsız biçimde kodlanarak uyuşma düzeyinin (örneğin Cohen'in kappa katsayısıyla) incelenmesi gözlemciler (puanlayıcılar) arası güvenirliği sınar. Test-tekrar test güvenirliği zaman içindeki kararlılığı, paralel formlar eş değer iki form arasındaki tutarlığı, iç tutarlık maddelerin birbiriyle uyumunu, yordama geçerliği ise puanların gelecekteki bir ölçütü tahmin gücünü değerlendirir.",
     "dogruGerekce": "Aynı olayın farklı gözlemcilerce benzer kodlanması kodlama güvenirliği hakkında kanıt sağlar.",
     "yanlisGerekceler": {
       "Test-tekrar test güvenirliği": "Aynı aracın farklı zamanlardaki tutarlılığıdır.",
       "Ölçüt geçerliği": "Puanların dış ölçütle ilişkisini ele alır.",
       "İç tutarlık": "Bir aracın maddelerinin ilişkisiyle ilgilidir.",
       "Örneklem temsil gücü": "Seçilen gözlemcilerin kod uyumu evren temsilini göstermez."
-    }
+    },
+    "guven": 95
   },
   {
     "id": "uds-ozgun-psi-06-04",
@@ -1768,24 +1785,25 @@
     "kaynak": "https://openstax.org/books/psychology-2e/pages/11-9-personality-assessment",
     "kaynakKurum": "OpenStax, Psychology 2e",
     "kaynakTuru": "ozgun",
-    "soru": "Bir kişilik aracı için önceden sabitlenmiş maddeler ve puanlama anahtarı kullanılıyor. Bu değerlendirme biçimi hangisidir?",
+    "soru": "Kişilik özelliklerini değerlendirmek amacıyla uygulanan bir ölçme aracında birey, kendisi hakkında önceden belirlenmiş standart ifadelere 'doğru/yanlış' ya da derecelendirme ölçeği üzerinden yanıt vermekte ve sonuçlar nesnel bir puanlama anahtarıyla hesaplanmaktadır. **Bu değerlendirme yöntemi aşağıdakilerden hangisidir?**",
     "dogru": [
       "Yapılandırılmış öz bildirim envanteri"
     ],
     "yanlis": [
-      "Projektif öykü tamamlama",
-      "Doğal gözlem",
-      "Yapılandırılmamış klinik görüşme",
-      "Bilişsel performans sınavı"
+      "Projektif öykü tamamlama ve çağrışım testi",
+      "Yapılandırılmamış serbest klinik görüşme",
+      "Üçüncü kişi gözlemine dayalı dereceleme ölçeği",
+      "Bilişsel performans ve yetenek bataryası"
     ],
-    "aciklama": "Aynı maddeler ve önceden belirlenmiş puanlama, yapılandırılmış envanterin ayırt edici özellikleridir.",
+    "aciklama": "Psikolojik Değerlendirme ve Testler kapsamında MMPI veya Beş Faktör Kişilik Envanteri gibi yapılandırılmış (nesnel) öz bildirim envanterleri, bireyin kendi duygu, düşünce ve davranış örüntüleri hakkında standartlaştırılmış maddeleri belirli yanıt seçenekleriyle işaretlemesine ve nesnel bir anahtarla puanlanmasına dayanır. Projektif testler belirsiz uyaranlara verilen serbest tepkileri yorumlar; yapılandırılmamış görüşmede sabit madde ve puanlama anahtarı yoktur; üçüncü kişi dereceleme ölçekleri ebeveyn veya öğretmen gibi gözlemcilerce doldurulur; bilişsel performans bataryaları ise kişilik değil zihinsel beceri ölçer.",
     "dogruGerekce": "Aynı maddeler ve önceden belirlenmiş puanlama, yapılandırılmış envanterin ayırt edici özellikleridir.",
     "yanlisGerekceler": {
       "Projektif öykü tamamlama": "Belirsiz uyarana üretilen açık anlatıya dayanır.",
       "Doğal gözlem": "Kişinin standart madde yanıtlarını kullanmak zorunda değildir.",
       "Yapılandırılmamış klinik görüşme": "Uygulama ve puanlama sabit ölçek maddeleriyle yürütülmez.",
       "Bilişsel performans sınavı": "Kişilik hakkında öz bildirimden farklı olarak görev performansını ölçer."
-    }
+    },
+    "guven": 92
   },
   {
     "id": "uds-ozgun-psi-07-03",
@@ -1860,24 +1878,25 @@
     "kaynak": "https://openstax.org/books/psychology-2e/pages/14-4-regulation-of-stress",
     "kaynakKurum": "OpenStax, Psychology 2e",
     "kaynakTuru": "ozgun",
-    "soru": "Kişi değiştiremediği bir bekleme sürecinde, duygularını kabul ederek bir yakınıyla konuşuyor. Bu adımın başlıca işlevi nedir?",
+    "soru": "Sonucunu etkileme olanağı bulunmayan bir sağlık testi sonucunu bekleyen birey, yaşadığı gerginliği bastırmaya çalışmak yerine kabullenmekte ve güvendiği bir yakınıyla paylaşarak destek almaktadır. **Lazarus ve Folkman'ın başa çıkma modeline göre bu yaklaşımın temel işlevi aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Stres tepkisinin duygusal yükünü düzenlemek"
+      "Duygu odaklı başa çıkma yoluyla durumun yarattığı psikolojik yükü düzenlemek"
     ],
     "yanlis": [
-      "Dışsal bekleme süresini doğrudan kısaltmak",
-      "Stres kaynağının varlığını inkar etmek",
-      "Bir fiziksel tehditten kaçmak",
-      "Gelecekte hiçbir stres tepkisi oluşmamasını sağlamak"
+      "Problem odaklı başa çıkma yoluyla dışsal stres kaynağının koşullarını değiştirmek",
+      "Kaçınmacı başa çıkma kullanarak belirsizliğin yarattığı tehdidi zihinden uzaklaştırmak",
+      "Bilişsel bastırma stratejisiyle stresle ilişkili rahatsız edici düşünceleri tamamen durdurmak",
+      "Sosyal karşılaştırma yoluyla yaşanan belirsizliğin nesnel risk düzeyini düşürmek"
     ],
-    "aciklama": "Değiştirilemeyen koşullarda destek ve kabul, durumun duygusal etkisini düzenlemeye yardım edebilir.",
+    "aciklama": "Stres ve Başa Çıkma Yöntemleri alanında Lazarus ve Folkman'ın transaksiyonel stres modeline göre başa çıkma, problem odaklı ve duygu odaklı olmak üzere iki ana işlev etrafında ele alınır. Stres kaynağının değiştirilemediği veya kontrol edilemediği bekleme süreçlerinde zorlanmayı kabullenmek ve duygusal sosyal destek almak, durumun psikolojik yükünü düzenlemeye yarayan uyumlu bir duygu odaklı başa çıkma biçimidir. Problem odaklı başa çıkma dışsal koşulları değiştirmeyi hedefler; kaçınma ve bilişsel bastırma yaşantıyla yüzleşmekten uzaklaşmaya dayanır; sosyal paylaşım ise nesnel tıbbi riski değiştirmez.",
     "dogruGerekce": "Değiştirilemeyen koşullarda destek ve kabul, durumun duygusal etkisini düzenlemeye yardım edebilir.",
     "yanlisGerekceler": {
       "Dışsal bekleme süresini doğrudan kısaltmak": "Yakınla konuşmak takvimi değiştirmez.",
       "Stres kaynağının varlığını inkar etmek": "Kişi durumu açıkça kabul etmektedir.",
       "Bir fiziksel tehditten kaçmak": "Eylem fiziksel kaçma içermez.",
       "Gelecekte hiçbir stres tepkisi oluşmamasını sağlamak": "Tek eylem böyle bir sonucu garanti etmez."
-    }
+    },
+    "guven": 85
   },
   {
     "id": "uds-ozgun-psi-08-03",
@@ -1890,24 +1909,25 @@
     "kaynak": "https://openstax.org/books/psychology-2e/pages/14-1-what-is-stress",
     "kaynakKurum": "OpenStax, Psychology 2e",
     "kaynakTuru": "ozgun",
-    "soru": "Aynı iş değişikliği bir çalışanda merak ve hazırlık davranışı, diğerinde tehdit algısı ve endişe yaratıyor. Stresi açıklamada hangi etken önemlidir?",
+    "soru": "Kurum içi görev değişikliği bir çalışanda gelişim fırsatı algısı ve hazırlık davranışı oluştururken, benzer koşullardaki diğer bir çalışanda yoğun kaygı ve yetersizlik hissine yol açmaktadır. **Lazarus ve Folkman'ın transaksiyonel stres kuramına göre bu farklılığı açıklayan temel mekanizma aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Durumun kişi tarafından nasıl değerlendirildiği"
+      "Birincil ve ikincil bilişsel değerlendirme süreçleri"
     ],
     "yanlis": [
-      "Stres etkeninin yalnız nesnel süresi",
-      "Çalışanın yalnız bilişsel kapasitesi",
-      "İki kişinin aynı çalışma ortamında olması",
-      "Olayın insanlar üzerinde tek ve evrensel etkisi olması"
+      "Genel uyum sendromunun evrensel fizyolojik aşamaları",
+      "Stresörün nesnel şiddeti ve yaşam olayı ağırlık puanı",
+      "Sempatik sinir sisteminin sabit savaş-ya-da-kaç refleksi",
+      "Kişiler arası bulaşma ve ortak örgütsel iklim etkisi"
     ],
-    "aciklama": "Bir olayın tehdit veya yönetilebilir zorluk olarak değerlendirilmesi stres tepkisini etkiler.",
+    "aciklama": "Stres ve Başa Çıkma Yöntemleri kapsamında Lazarus ve Folkman'ın transaksiyonel stres modeline göre stres, dışsal olayın tek başına doğurduğu sabit bir sonuç değil, birey ile çevre arasındaki etkileşimin ürünüdür. Aynı görev değişikliğinin bir kişide fırsat, diğerinde tehdit olarak algılanması; olayın anlamının tartıldığı birincil değerlendirme ile başa çıkma kaynaklarının gözden geçirildiği ikincil bilişsel değerlendirme süreçlerindeki bireysel farklılıklardan kaynaklanır. Selye'nin genel uyum sendromu, Cannon'un savaş-ya-da-kaç tepkisi, nesnel yaşam olayı puanlaması veya ortak örgütsel iklim bu karşıt bireysel tepkiyi tek başına açıklamaz.",
     "dogruGerekce": "Bir olayın tehdit veya yönetilebilir zorluk olarak değerlendirilmesi stres tepkisini etkiler.",
     "yanlisGerekceler": {
       "Stres etkeninin yalnız nesnel süresi": "Aynı olayın farklı algılanmasını tek başına açıklamaz.",
       "Çalışanın yalnız bilişsel kapasitesi": "Tehdit değerlendirmesi salt bilişsel kapasiteyle belirlenmez.",
       "İki kişinin aynı çalışma ortamında olması": "Ortam ortak olmasına rağmen tepkiler farklıdır.",
       "Olayın insanlar üzerinde tek ve evrensel etkisi olması": "Verilen örüntü bu yoruma aykırıdır."
-    }
+    },
+    "guven": 93
   },
   {
     "id": "uds-ozgun-psi-08-04",
@@ -1920,24 +1940,25 @@
     "kaynak": "https://www.who.int/thailand/activities/doing-what-matters-in-times-of-stress",
     "kaynakKurum": "DSÖ, Doing What Matters in Times of Stress, anda kalma ve düşünceden ayrışma",
     "kaynakTuru": "ozgun",
-    "soru": "DSÖ rehberindeki anda kalma alıştırmasında kişi dikkati dağılmışken ayaklarının zemine temasını ve çevredeki sesleri fark ediyor. Egzersizin hedefi hangisidir?",
+    "soru": "Dünya Sağlık Örgütünün stres yönetimi rehberinde (Stresli Zamanlarda Önemli Olanı Yapmak) yer alan topraklama (grounding) alıştırmasında birey, zorlayıcı düşüncelere kapıldığında ayaklarının yere temasını hissetmeye, gördüğü nesneleri ve duyduğu sesleri izlemeye yönlendirilir. **Bu uygulamanın temel amacı aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Dikkati şu anki deneyime ve çevreye yeniden yöneltmek"
+      "Duyusal farkındalık aracılığıyla zihni şimdiki zamana ve mevcut yaşantıya geri bağlamak"
     ],
     "yanlis": [
-      "Olayla ilgili tüm anıları silmek",
-      "Gelecekteki bütün riskleri değerlendirmek",
-      "Stres duygusunu hiçbir koşulda hissetmemek",
-      "Düşüncelerin doğruluğunu tartışmak"
+      "Bilişsel yeniden yapılandırma yoluyla olumsuz düşüncelerin mantıksal geçerliliğini sınamak",
+      "Sistematik duyarsızlaştırma uygulayarak kaygı uyandıran uyaranlara karşı tepkiyi söndürmek",
+      "Düşünce durdurma tekniğiyle zorlayıcı zihinsel imgelerin bilince gelmesini engellemek",
+      "Yapılandırılmış problem çözme basamaklarıyla stres kaynağının gelecekteki risklerini analiz etmek"
     ],
-    "aciklama": "Duyusal ortamı ve beden temasını fark etmek kişinin bulunduğu ana yeniden yönelmesine yardımcı olur.",
+    "aciklama": "Stres ve Başa Çıkma Yöntemleri kapsamında Dünya Sağlık Örgütünün (DSÖ) 'Stresli Zamanlarda Önemli Olanı Yapmak' rehberindeki topraklama (grounding) egzersizleri, bireyin zorlayıcı duygu ve düşüncelere takılıp kalması hâlinde beş duyu ve beden teması aracılığıyla farkındalığı yeniden şimdiki ana bağlamayı amaçlar. Bu uygulama, düşüncelerin mantıksal geçerliliğini tartışan bilişsel yeniden yapılandırmadan, zihinsel imgeleri engellemeye çalışan düşünce durdurmadan, koşullu kaygıyı söndürmeye yönelik sistematik duyarsızlaştırmadan ve gelecekteki riskleri hesaplayan problem çözme analizinden hedef bakımından ayrılır.",
     "dogruGerekce": "Duyusal ortamı ve beden temasını fark etmek kişinin bulunduğu ana yeniden yönelmesine yardımcı olur.",
     "yanlisGerekceler": {
       "Olayla ilgili tüm anıları silmek": "Amaç, anıları yok etmek değildir.",
       "Gelecekteki bütün riskleri değerlendirmek": "Egzersiz gelecekteki risk hesabına odaklanmaz.",
       "Stres duygusunu hiçbir koşulda hissetmemek": "Duygunun varlığı egzersize engel değildir.",
       "Düşüncelerin doğruluğunu tartışmak": "Burada dikkat duyusal ve bedensel deneyime yöneltilir."
-    }
+    },
+    "guven": 93
   },
   {
     "id": "uds-ozgun-psi-08-05",
@@ -2103,24 +2124,25 @@
     "kaynak": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion",
     "kaynakKurum": "OpenStax, Psychology 2e",
     "kaynakTuru": "ozgun",
-    "soru": "Bir veli, okul programına ilişkin tutumunu tanıdık bir kişinin önerisine göre değil, sonuç raporlarını ve karşı kanıtları inceleyerek değiştiriyor. Hangi ikna yolu kullanılmıştır?",
+    "soru": "Bir veli, okul programına ilişkin tutumunu tanıdık bir kişinin önerisine göre değil, sonuç raporlarını ve karşı kanıtları ayrıntılı biçimde inceleyerek değiştiriyor. **Bu tutum değişikliği sosyal psikolojide aşağıdaki süreçlerden hangisiyle açıklanır?**",
     "dogru": [
-      "Merkezi yol"
+      "Merkezi yoldan ikna"
     ],
     "yanlis": [
-      "Çevresel yol",
-      "Normatif etki",
-      "Otoriteye itaat",
-      "Bilişsel çelişkiyi azaltma"
+      "Çevresel yoldan ikna",
+      "Normatif sosyal etki",
+      "Bilişsel çelişki azaltma",
+      "Otoriteye dayalı itaat"
     ],
-    "aciklama": "İknanın merkezi yolunda kişi iddiaların içeriğini ve kanıtın niteliğini ayrıntılı değerlendirir.",
+    "aciklama": "Sosyal Psikoloji alanında Petty ve Cacioppo'nun Ayrıntılandırma Olasılığı Modeli'ne göre merkezi yoldan ikna, bireyin mesajın içeriğini, kanıtların niteliğini ve karşı argümanları derinlemesine değerlendirerek tutum değiştirmesidir. Çevresel yoldan iknada kanıtlar yerine kaynağın tanıdık olması ya da yüzeysel ipuçları etkili olur; normatif sosyal etki grup onayına uyumu, bilişsel çelişki azaltma tutum-davranış uyumsuzluğunu gidermeyi ifade eder.",
     "dogruGerekce": "İknanın merkezi yolunda kişi iddiaların içeriğini ve kanıtın niteliğini ayrıntılı değerlendirir.",
     "yanlisGerekceler": {
       "Çevresel yol": "Kaynağın çekiciliği ya da saygınlığı gibi yüzeysel ipuçlarına ağırlık verir.",
       "Normatif etki": "Grubun onayı belirleyici değildir.",
       "Otoriteye itaat": "Bir buyruğa uyulmamıştır.",
       "Bilişsel çelişkiyi azaltma": "Kök uyuşmazlığa değil mesaj kanıtlarına yoğunlaşmayı anlatıyor."
-    }
+    },
+    "guven": 96
   },
   {
     "id": "uds-ozgun-ped-02-03",
@@ -2169,19 +2191,20 @@
       "Katılımcı liderlik"
     ],
     "yanlis": [
-      "Otoriter yönlendirme",
+      "Otoriter liderlik",
       "Serbest bırakıcı liderlik",
-      "Yalnız ödül ve yaptırım yönetimi",
-      "Çatışmadan kaçınma"
+      "Etkileşimci liderlik",
+      "Bürokratik liderlik"
     ],
-    "aciklama": "Katılımcı lider, üyelerin karara katkısını yapılandırır ve grup sürecini destekler.",
+    "aciklama": "Sosyal Psikoloji ve grup dinamiklerinde Lewin'in sınıflamasıyla da ilişkilendirilen katılımcı (demokratik) liderlik, üyelerin görüşlerini sürece katarak karar ölçütlerini birlikte belirlemeyi ve dengeli katılımı esas alır. Otoriter liderlik kararları tek başına alır; serbest bırakıcı liderlik süreci yapılandırmaktan kaçınır; etkileşimci liderlik ödül-yaptırım dengesine, bürokratik liderlik ise katı kural ve prosedürlere odaklanır.",
     "dogruGerekce": "Katılımcı lider, üyelerin karara katkısını yapılandırır ve grup sürecini destekler.",
     "yanlisGerekceler": {
       "Otoriter yönlendirme": "Kararı liderin tek başına vermesi beklenir.",
       "Serbest bırakıcı liderlik": "Lider süreç, ölçüt ve katılım düzenini etkin biçimde kurmuştur.",
       "Yalnız ödül ve yaptırım yönetimi": "Kökte ödül ya da yaptırım üzerinden yönlendirme yoktur.",
       "Çatışmadan kaçınma": "Üyelerin farklı görüşlerini sürece davet etmektedir."
-    }
+    },
+    "guven": 88
   },
   {
     "id": "uds-ozgun-ped-02-05",
@@ -2194,24 +2217,25 @@
     "kaynak": "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination",
     "kaynakKurum": "OpenStax, Psychology 2e",
     "kaynakTuru": "ozgun",
-    "soru": "Bir öğrenci hiç tanımadığı bir gruptaki bütün akranların aynı çalışma alışkanlığına sahip olduğuna inanıyor. Kök yalnız bu genellemeyi soruyorsa hangi kavram uygundur?",
+    "soru": "Bir öğrenci, hiç tanımadığı bir gruptaki bütün akranların aynı çalışma alışkanlığına sahip olduğuna inanmaktadır. **Bireysel farklılıkları göz ardı eden bu bilişsel genelleme, sosyal psikolojide hangi kavramla adlandırılır?**",
     "dogru": [
       "Kalıp yargı"
     ],
     "yanlis": [
-      "Ayrımcılık",
       "Önyargı",
-      "Otoriteye itaat",
+      "Ayrımcılık",
+      "Temel yükleme hatası",
       "Sosyal kolaylaştırma"
     ],
-    "aciklama": "Kalıp yargı, bireysel farklılıkları göz ardı ederek bir grubun üyelerine özellik atfeden genellenmiş inançtır.",
+    "aciklama": "Sosyal Psikoloji alanında kalıp yargı (stereotip), bireysel farklılıkları göz ardı ederek bir grubun tüm üyelerine ortak özellikler atfeden bilişsel inançtır. Önyargı bir gruba yönelik genellikle olumsuz duygusal ve değerlendirici tutumu, ayrımcılık ise bu tutuma dayalı olumsuz davranışı ifade eder; soruda yalnızca bilişsel genelleme betimlendiği için doğru kavram kalıp yargıdır.",
     "dogruGerekce": "Kalıp yargı, bireysel farklılıkları göz ardı ederek bir grubun üyelerine özellik atfeden genellenmiş inançtır.",
     "yanlisGerekceler": {
       "Ayrımcılık": "Farklı muameleye dönüşen davranış belirtilmemiştir.",
       "Önyargı": "Olumsuz duygusal değerlendirme ifade edilmemiştir.",
       "Otoriteye itaat": "Gruba dair inanç bir buyruğa yanıt değildir.",
       "Sosyal kolaylaştırma": "Başka kişilerin varlığına bağlı performans farkı yoktur."
-    }
+    },
+    "guven": 92
   },
   {
     "id": "uds-ozgun-ped-03-01",
@@ -2317,24 +2341,25 @@
     "kaynak": "https://openstax.org/books/psychology-2e/pages/10-1-motivation",
     "kaynakKurum": "OpenStax, Psychology 2e",
     "kaynakTuru": "ozgun",
-    "soru": "Bir öğrenci ödül beklentisi olmadan yalnız çözüm bulmaktan hoşlandığı için bulmaca çözüyor. Hangi güdülenme baskındır?",
+    "soru": "Bir öğrenci, not ya da ödül beklentisi olmadan yalnızca çözüm bulmaktan keyif aldığı için bulmaca çözmektedir. **Bu davranışın sürdürülmesinde aşağıdakilerden hangisi etkilidir?**",
     "dogru": [
       "İçsel güdülenme"
     ],
     "yanlis": [
       "Dışsal güdülenme",
       "Olumsuz pekiştirme",
-      "Sosyal uyma",
-      "Koşullu kaçınma"
+      "Kaçınma koşullanması",
+      "Dolaylı pekiştirme"
     ],
-    "aciklama": "Etkinlik dış ödül için değil, kendi sağladığı ilgi ve haz nedeniyle sürdürülmektedir.",
+    "aciklama": "İçsel güdülenmede kişi, etkinliğin kendisinden aldığı doyum nedeniyle davranışı sürdürür. Dışsal güdülenmede etkinlik başka bir sonuca ulaşmanın aracıdır. Olumsuz pekiştirmede itici bir uyaranın ortadan kalkması veya önlenmesi davranışı güçlendirirken örnekte böyle bir koşul bulunmamaktadır.",
     "dogruGerekce": "Etkinlik dış ödül için değil, kendi sağladığı ilgi ve haz nedeniyle sürdürülmektedir.",
     "yanlisGerekceler": {
       "Dışsal güdülenme": "Not, ödül veya dış yaptırım temel neden değildir.",
       "Olumsuz pekiştirme": "Bir rahatsız edici sonuç ortadan kalkmamıştır.",
       "Sosyal uyma": "Akran baskısı veya kabul isteği belirtilmemiştir.",
       "Koşullu kaçınma": "Bir tehditten kaçma tepkisi anlatılmamıştır."
-    }
+    },
+    "guven": 86
   },
   {
     "id": "uds-ozgun-ped-04-01",
@@ -2410,22 +2435,23 @@
     "kaynakTuru": "ozgun",
     "soru": "Danışan bir konuşmada birbiriyle ilişkili üç konu açmıştır. Danışman sonraki adıma geçmeden önce üç noktayı bir araya getirip eksik anladığı yer olup olmadığını soruyor. Bu beceri hangisidir?",
     "dogru": [
-      "Özetleme ve anlayışı kontrol etme"
+      "Özetleme"
     ],
     "yanlis": [
-      "Kapalı uçlu sorgulama",
-      "Tek yönlü tavsiye verme",
+      "İçerik yansıtma",
+      "Duygu yansıtma",
       "Yüzleştirme",
-      "İlk görüşme taraması"
+      "Somutlaştırma"
     ],
-    "aciklama": "Özetleme ana temaları birleştirir ve danışana yanlış anlayışı düzeltme olanağı verir.",
+    "aciklama": "Psikolojik Danışma ve Rehberlik Temel Kavramları içinde özetleme becerisi, danışanın aktardığı birden fazla konu ya da temayı bütünleştirerek geçiş yapmayı ve danışmanın danışanı doğru anlayıp anlamadığını kontrol etmesini sağlar. İçerik yansıtma (açımlama) tekil bir iletinin özünü kendi sözcükleriyle geri vermeye, duygu yansıtma duyguları adlandırmaya, yüzleştirme tutarsızlıkları göstermeye, somutlaştırma ise belirsiz ifadeleri örneklendirmeye odaklanır.",
     "dogruGerekce": "Özetleme ana temaları birleştirir ve danışana yanlış anlayışı düzeltme olanağı verir.",
     "yanlisGerekceler": {
       "Kapalı uçlu sorgulama": "Tek bir sınırlı bilgiyi almak temel işlev değildir.",
       "Tek yönlü tavsiye verme": "Danışman çözüm dayatmamaktadır.",
       "Yüzleştirme": "Kökte bir tutarsızlığın vurgulanması yoktur.",
       "İlk görüşme taraması": "Hangi aşamanın yapıldığı değil kullanılan dinleme becerisi soruluyor."
-    }
+    },
+    "guven": 89
   },
   {
     "id": "uds-ozgun-ped-04-04",
@@ -2594,19 +2620,20 @@
       "Şu anda başaramayacağımı söyleyen bir düşüncem olduğunu fark ediyorum."
     ],
     "yanlis": [
-      "Başarısız olacağıma ilişkin düşünceyi hiçbir zaman aklıma getirmeyeceğim.",
-      "Bu cümleyi düşünüyorsam sonucu kesin olarak bilirim.",
-      "Kendimi ancak düşünce tamamen kaybolursa etkinliğe katılabilir sayarım.",
-      "Aynı cümleyi değiştirmeden doğru bir tahmin olarak kabul ederim."
+      "Bu olumsuz düşünceyi zihnimden uzaklaştırıp yerine olumlu cümleler koymaya çalışıyorum.",
+      "Zihnim bunu söylüyorsa başarısız olacağım gerçeğine şimdiden hazırlanmam gerekir.",
+      "Bu endişeli düşünce yatışana kadar etkinliğe katılımımı bir süre ertelemeyi seçiyorum.",
+      "Bu düşünceyi çürütmek için zihnimde karşı gerekçeler üretmeye odaklanıyorum."
     ],
-    "aciklama": "Ayrışma, düşünceyi zorunlu gerçek olarak izlemek yerine zihinde ortaya çıkan bir deneyim olarak fark etmeyi içerir.",
+    "aciklama": "Davranış ve Uyum Problemleri kapsamında DSÖ'nün Kabul ve Kararlılık Yaklaşımı temelli stres yönetimi rehberinde yer alan düşünceden ayrışma, zorlayıcı düşünceyi mutlak gerçek olarak izlemek (kaynaşma) yerine zihinde geçen bir deneyim olarak fark edip adlandırmayı amaçlar. Düşünceyi zihinden uzaklaştırmaya çalışmak bastırmayı, karşı gerekçelerle mücadele etmek tartışmayı, düşünce yatışana dek geri çekilmek ise yaşantısal kaçınmayı yansıtır.",
     "dogruGerekce": "Ayrışma, düşünceyi zorunlu gerçek olarak izlemek yerine zihinde ortaya çıkan bir deneyim olarak fark etmeyi içerir.",
     "yanlisGerekceler": {
       "Başarısız olacağıma ilişkin düşünceyi hiçbir zaman aklıma getirmeyeceğim.": "Bastırmayı hedefler.",
       "Bu cümleyi düşünüyorsam sonucu kesin olarak bilirim.": "Düşünceyi olguyla birleştirir.",
       "Kendimi ancak düşünce tamamen kaybolursa etkinliğe katılabilir sayarım.": "Eylemi zihinsel içeriğin yok olmasına bağlar.",
       "Aynı cümleyi değiştirmeden doğru bir tahmin olarak kabul ederim.": "Düşünceyle kurulan ilişkiyi değiştirmez."
-    }
+    },
+    "guven": 94
   },
   {
     "id": "uds-ozgun-ped-06-01",
@@ -2773,22 +2800,23 @@
     "kaynakTuru": "ozgun",
     "soru": "Grubun ilk oturumunda üyeler ne tür bilgileri paylaşacakları ve oturumların nasıl işleyeceği konusunda tereddütlüdür. Grup lideri başlangıçta hangi işlemi yapmalıdır?",
     "dogru": [
-      "Grubun amacını, çalışma sınırlarını ve katılım kurallarını üyelerle netleştirmek"
+      "Grubun amacını, işleyişini ve katılım kurallarını üyelerle netleştirmek"
     ],
     "yanlis": [
-      "Üyelerin en mahrem çatışmalarını hemen birbirine anlatmasını istemek",
-      "Grup hedefini yalnız kapanış oturumunda açıklamak",
-      "Kuralları tartışmadan liderin tüm grup sürecinden çekilmesi",
-      "Daha ilk oturumda tüm üyeleri uzun vadeli sonuçlarına göre sınıflandırmak"
+      "Üyelerin söz ve davranışları arasındaki tutarsızlıkları doğrudan yüzleştirmek",
+      "Üyeleri geçmişteki temel kişisel çatışmalarını ayrıntılı biçimde açmaya yöneltmek",
+      "Oturumlarda kazanılacak beceriler için günlük yaşam transfer planı oluşturmak",
+      "Grup normlarının kendiliğinden oluşması için yapılandırma yapmadan akışı izlemek"
     ],
-    "aciklama": "Başlangıç aşamasında oryantasyon, güvenli çalışma ilişkisi ve ortak grup beklentileri önceliklidir.",
+    "aciklama": "Grubun başlangıç aşamasında amaçların, işleyişin, gizlilik sınırlarının ve katılım beklentilerinin netleştirilmesi belirsizliği azaltır ve güven oluşumunu destekler. Becerilerin günlük yaşama aktarılması süreç boyunca ele alınabilse de üyelerin henüz grup düzenini anlamadığı durumda öncelik yapılandırmadır. Derin kişisel paylaşımlar için üyelerin hazır oluşu ve güven düzeyi gözetilmelidir.",
     "dogruGerekce": "Başlangıç aşamasında oryantasyon, güvenli çalışma ilişkisi ve ortak grup beklentileri önceliklidir.",
     "yanlisGerekceler": {
       "Üyelerin en mahrem çatışmalarını hemen birbirine anlatmasını istemek": "Güvenli çalışma ilişkisi kurulmadan paylaşım baskısı yaratır.",
       "Grup hedefini yalnız kapanış oturumunda açıklamak": "Başlangıç oryantasyonunu ortadan kaldırır.",
       "Kuralları tartışmadan liderin tüm grup sürecinden çekilmesi": "Belirsizliği giderecek yapı sağlanmaz.",
       "Daha ilk oturumda tüm üyeleri uzun vadeli sonuçlarına göre sınıflandırmak": "Grup süreci daha başlamadan sonuç varsayılır."
-    }
+    },
+    "guven": 86
   },
   {
     "id": "uds-ozgun-ped-07-03",
@@ -2861,24 +2889,25 @@
     "kaynak": "https://www.counseling.org/docs/default-source/default-document-library/ethics/2014-aca-code-of-ethics.pdf#page=7",
     "kaynakKurum": "American Counseling Association, Code of Ethics (2014), meslek etik ilkeleri",
     "kaynakTuru": "ozgun",
-    "soru": "İlk grup görüşmesinde danışman bir üyeden, diğerlerinin anlattıklarının grup dışında nasıl korunacağını açıklamasını isteyen bir soru alıyor. Hangi cevap uygundur?",
+    "soru": "İlk grup danışması oturumunda bir üye, diğer üyelerin paylaştığı bilgilerin grup dışında nasıl korunacağını soruyor. **Meslek etiği açısından danışmanın vereceği en uygun yanıt aşağıdakilerden hangisidir?**",
     "dogru": [
-      "Gizliliğin önemini ve sınırlarını açıklamak, üyelerle kuralları kararlaştırmak ve mutlak güvence vermemek"
+      "Gizlilik kurallarını birlikte belirleriz; ancak mutlak gizlilik garantisi verilemez."
     ],
     "yanlis": [
-      "Her üyenin dışarıda ne yapacağını denetleyebileceğini söylemek",
-      "Grup olduğundan bilgilerin gizli sayılamayacağını bildirmek",
-      "Kuralı yalnız zor bir konu paylaşıldıktan sonra duyurmak",
-      "Gizliliği sadece oturumu yöneten personelin kimliğiyle ilişkilendirmek"
+      "Üyeler gizlilik sözleşmesi imzaladığı için paylaşımların dışarı çıkmayacağını garanti ederim.",
+      "Gizlilik yükümlülüğü yalnızca lideri bağlar; üyelerin dışarıdaki konuşmaları bu kapsama girmez.",
+      "İlk oturumda yalnızca tanışacağımız için gizlilik sınırlarını ileri oturumlarda konuşacağız.",
+      "Grup çalışmaları birden fazla kişiyle yürütüldüğü için gizlilik ilkesi bu ortamda uygulanmaz."
     ],
-    "aciklama": "Grup ortamında sınırlar ve üyelerden beklenen gizlilik davranışı açıkça ele alınmalıdır.",
+    "aciklama": "Meslek Etiği ilkelerine göre grupla psikolojik danışmada gizliliğin önemi, sınırları ve üyelerden beklenen sorumluluklar ilk oturumda birlikte ele alınmalı; ancak lider diğer üyelerin grup dışındaki davranışlarını denetleyemeyeceğinden mutlak gizlilik garantisi veremeyeceğini açıkça belirtmelidir. Kesin garanti vermek yanıltıcıdır; gizliliği yalnızca liderle sınırlamak, grup ortamında geçersiz saymak ya da ileri oturumlara ertelemek etik ihlale yol açar.",
     "dogruGerekce": "Grup ortamında sınırlar ve üyelerden beklenen gizlilik davranışı açıkça ele alınmalıdır.",
     "yanlisGerekceler": {
       "Her üyenin dışarıda ne yapacağını denetleyebileceğini söylemek": "Danışman diğer kişilerin tüm davranışlarını denetleyemez.",
       "Grup olduğundan bilgilerin gizli sayılamayacağını bildirmek": "Gizlilik yükümlülüğü ve grup kuralları göz ardı edilir.",
       "Kuralı yalnız zor bir konu paylaşıldıktan sonra duyurmak": "Bilgilendirme paylaşım kararından önce yapılmalıdır.",
       "Gizliliği sadece oturumu yöneten personelin kimliğiyle ilişkilendirmek": "Üyelerin paylaşımlarına ilişkin sınırları açıklamaz."
-    }
+    },
+    "guven": 85
   },
   {
     "id": "uds-ozgun-ped-08-02",
@@ -2953,21 +2982,22 @@
     "kaynakTuru": "ozgun",
     "soru": "Danışma sürecinde çalışma biçimi bireysel oturumdan aile oturumuna değişecek. Danışanın sürece ilişkin haklarını koruyacak uygulama hangisidir?",
     "dogru": [
-      "Yeni katılımcılar, paylaşım sınırları ve seçenekler açıklanarak onamı yeniden görüşmek"
+      "Katılımcılar, gizlilik sınırları ve seçenekleri görüşerek onamı yenilemek"
     ],
     "yanlis": [
-      "İlk bireysel onamı hiçbir açıklama yapmadan aile oturumuna taşımak",
-      "Aile görüşmesi bittiğinde değişikliği danışana açıklamak",
-      "Başka aile üyelerinin onamını danışanın tercihi yerine kullanmak",
-      "Yeni biçim için soru sorma fırsatını ilk oturumda sınırlamak"
+      "İlk oturumdaki bireysel onamı aynı dosya kapsamında aile oturumu için geçerli saymak",
+      "Ailenin randevuya katılmasını örtük onam sayıp doğrudan görüşmeye başlamak",
+      "Yeni görüşme düzenini bildirip önceki bilgilerin paylaşım sınırını sonraya bırakmak",
+      "Sadece yeni katılacak aile üyelerinden onam alıp danışanla onamı yeniden görüşmemek"
     ],
-    "aciklama": "Onam tek seferlik bir işlem değildir. Çalışma biçimi ve gizlilik koşulları değiştiğinde yeniden konuşulur.",
+    "aciklama": "Bireysel danışmadan aile oturumuna geçilirken kimlerin danışan olduğu, katılımcıların rolleri, gizlilik kuralları ve bilgi paylaşımının kapsamı açıklığa kavuşturulmalıdır. Önceki bireysel görüşmelerde edinilen bilgilerin aileyle paylaşılması için ilgili onam ayrıca değerlendirilmelidir. Ailenin oturuma katılması veya ilk bireysel onamın bulunması, yeni çalışma düzenine ilişkin bilgilendirilmiş onamın yerini tutmaz.",
     "dogruGerekce": "Onam tek seferlik bir işlem değildir. Çalışma biçimi ve gizlilik koşulları değiştiğinde yeniden konuşulur.",
     "yanlisGerekceler": {
       "İlk bireysel onamı hiçbir açıklama yapmadan aile oturumuna taşımak": "Katılımcı ve gizlilik koşulları değişmiştir.",
       "Aile görüşmesi bittiğinde değişikliği danışana açıklamak": "Kişi kararını görüşme öncesi verememiş olur.",
       "Başka aile üyelerinin onamını danışanın tercihi yerine kullanmak": "İlgili kişinin bilgilendirilmiş kararı yerine geçmez.",
       "Yeni biçim için soru sorma fırsatını ilk oturumda sınırlamak": "Anlama ve gönüllü seçim zedelenir."
-    }
+    },
+    "guven": 87
   }
 ]

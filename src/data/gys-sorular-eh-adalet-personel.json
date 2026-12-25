@@ -4679,17 +4679,21 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "3071 m. 4",
+    "madde": "3071 m. 4, m. 6/c",
     "maddeler": [
       {
         "kanun": "3071",
         "madde": "4"
+      },
+      {
+        "kanun": "3071",
+        "madde": "6"
       }
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 4 – Dilekçelerde, dilekçe sahibinin adı-soyadı ve imzası ile iş veya ikametgâh adresinin bulunması gerekir. Madde 5 – Dilekçe, konusuyla ilgili olmayan bir idari makama verilmesi durumunda, bu makam tarafından yetkili idari makama gönderilir. Madde 6 – Belli bir konuyu ihtiva etmeyenler, yargı mercilerinin görevine girenler ve 4 üncü maddede gösterilen şartlardan herhangi birini taşımayanlar incelenemezler. Madde 7 – İşlem safahatının duyurulması halinde alınan sonuç ayrıca bildirilir.",
-    "soru": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun’a göre, aşağıdaki eşleştirmelerden hangisi doğrudur?",
+    "soru": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun’a göre, **aşağıdaki eşleştirmelerden hangisi doğrudur?**",
     "dogru": [
       "Zorunlu unsur eksikliği — dilekçe incelenemez"
     ],
@@ -4699,8 +4703,8 @@
       "Belli bir konu içermeyen dilekçe — otuz gün içinde gerekçeli cevaplandırılır",
       "İşlem safahatı bildirilen dilekçe — sonuç ayrıca bildirilmez"
     ],
-    "aciklama": "İlgili madde: MADDE 4, MADDE 5, MADDE 6 ve MADDE 7.\nHükmün özü: 4 üncü maddede gösterilen zorunlu şartlardan herhangi birini taşımayan dilekçeler incelenemez.\nNeden doğru: B seçeneği doğru eşleştirmedir.\nNerede karışır: Yanlış idari makam incelenememe sebebi değildir; yetkili makama gönderilir. Yargı mercilerinin görevine giren konular ise incelenemez.\nAklında kalsın: Yanlış makam yönlendirilir; zorunlu unsur eksikse incelenmez.",
-    "guven": 90
+    "aciklama": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m. 4’e göre dilekçelerde dilekçe sahibinin adı-soyadı ve imzası ile iş veya ikametgâh adresinin bulunması zorunludur; m. 6/c uyarınca bu şartlardan herhangi birini taşımayan dilekçeler incelenemez. Buna karşılık yanlış idari makama verilen dilekçe yetkili makama gönderilir (m. 5), yargı mercilerinin görevine giren veya belli bir konuyu ihtiva etmeyen dilekçeler incelenemez (m. 6/a-b), işlem safahatı bildirilen dilekçelerde ise alınan sonuç ayrıca bildirilir (m. 7).",
+    "guven": 91
   },
   {
     "id": "eh-adl-01090",
@@ -5240,11 +5244,16 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "3071 m. 7",
+    "madde": "3071 m. 7, m. 8/1",
     "maddeler": [
       {
         "kanun": "3071",
         "madde": "7"
+      },
+      {
+        "kanun": "3071",
+        "madde": "8",
+        "fikra": "1"
       }
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3071&MevzuatTur=1&MevzuatTertip=5",
@@ -5260,8 +5269,8 @@
       "I ve II",
       "II ve III"
     ],
-    "aciklama": "İlgili madde: MADDE 7 ve MADDE 8.\nHükmün özü: İdari makamlara başvuruda 30 gün içinde gerekçeli cevap; TBMM Komisyonunda 60 gün içinde inceleme-karar; Komisyonun gönderdiği dilekçeye kurumların 30 gün içinde cevap verme süresi vardır.\nNeden doğru: I, II ve III ifadelerinin tamamı doğrudur.\nNerede karışır: Bu Kanunda 30 gün iki farklı yerde geçer: idari makam cevabı ve Komisyonun gönderdiği dilekçeye kurum cevabı. 60 gün ise Komisyonun inceleme-karar süresidir.\nAklında kalsın: 30 gün idare/kurum cevabı; 60 gün TBMM Komisyonu kararı.",
-    "guven": 94
+    "aciklama": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun m. 7’ye göre yetkili makamlara yapılan başvuruların sonucu veya yapılmakta olan işlemin safahatı hakkında dilekçe sahiplerine en geç otuz gün içinde gerekçeli olarak cevap verilir; işlem safahatının duyurulması hâlinde alınan sonuç ayrıca bildirilir. m. 8/1 uyarınca TBMM Dilekçe Komisyonunda inceleme ve karara bağlama altmış gün içinde sonuçlandırılır; ilgili kamu kurum veya kuruluşları da Komisyonca gönderilen dilekçeleri otuz gün içinde cevaplandırır. Dolayısıyla I, II ve III numaralı ifadelerin tamamı doğrudur.",
+    "guven": 95
   },
   {
     "id": "eh-adl-01113",

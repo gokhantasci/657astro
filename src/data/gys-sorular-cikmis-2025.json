@@ -1888,12 +1888,12 @@
       "Aralık",
       "Şubat"
     ],
-    "aciklama": "Elektronik Tebligat Yönetmeliği m. 28'e göre PTT her yıl ocak ayının sonuna kadar bir önceki yıla ilişkin faaliyet raporunu Bakanlığa verir.",
+    "aciklama": "Elektronik Tebligat Yönetmeliği m. 28/1 uyarınca PTT, bir önceki yılın faaliyet raporunu izleyen yılın ocak ayı sonuna kadar Bakanlığa verir. Aralık ayı ise Bakanlığın raporda bulunmasını istediği diğer hususları PTT’ye yazılı olarak bildirmesi için öngörülen süredir. Bu iki yükümlülüğün hem muhatapları hem de süreleri farklıdır.",
     "mevzuatAlinti": "Elektronik Tebligat Yönetmeliği m. 28/1: PTT, her yıl Ocak ayının sonuna kadar bir önceki yıla ilişkin faaliyet raporunu Bakanlığa verir.",
-    "guven": 90,
+    "guven": 87,
     "maddeler": [
       {
-        "kanun": "7201",
+        "kanun": "uets-yon",
         "madde": "28"
       }
     ]
@@ -1921,12 +1921,12 @@
       "Yirmi dört",
       "Bir"
     ],
-    "aciklama": "Elektronik Tebligat Yönetmeliği m. 20/4'e göre muhafaza kapasitesi dolduğunda veriler, tebliğ edilmiş sayıldığı tarihten itibaren en az altı ay muhatabın erişimine açık tutulmak kaydıyla eski tarihliden başlanarak silinebilir.",
+    "aciklama": "Elektronik Tebligat Yönetmeliği m. 20/4 uyarınca altı aylık asgari erişim süresi, elektronik tebligatın usulen tebliğ edilmiş sayıldığı tarihte başlar. Muhafaza kapasitesi dolsa bile bu süre tamamlanmadan ilgili veri silinemez. Altı ayın dolması otomatik silme zorunluluğu doğurmaz, kapasite dolduğunda eski tarihli verilerden başlanarak silme yapılabilir.",
     "mevzuatAlinti": "Elektronik Tebligat Yönetmeliği m. 20: (4) PTT, elektronik tebligatı muhatabın erişimine hazır tutar. PTT tarafından muhatap için tanımlanan muhafaza kapasitesinin dolması halinde veriler, usulen tebliğ edilmiş sayıldığı tarihten başlamak üzere en az altı ay boyunca muhatabın erişimine açık tutulmak kaydıyla eski tarihliden başlanarak silinebilir.",
-    "guven": 90,
+    "guven": 88,
     "maddeler": [
       {
-        "kanun": "7201",
+        "kanun": "uets-yon",
         "madde": "20"
       }
     ]

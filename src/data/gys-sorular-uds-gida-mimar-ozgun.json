@@ -106,17 +106,18 @@
     "kaynak": "https://www.fao.org/4/y4705e/y4705e12.htm",
     "kaynakKurum": "FAO, Food Composition Data",
     "kaynakTuru": "ozgun",
-    "soru": "Yağ fazının damlacıklar hâlinde sürekli su fazında dağıldığı ürün aşağıdakilerden hangisidir?",
+    "soru": "Yağ fazının damlacıklar hâlinde sürekli su fazı içinde dağıldığı gıda ürünü aşağıdakilerden hangisidir?",
     "dogru": [
-      "Su içinde yağ tipi emülsiyon"
+      "Klasik mayonez"
     ],
     "yanlis": [
-      "Yağ içinde su tipi emülsiyon",
-      "Katı-sıvı süspansiyonu",
-      "Gaz-sıvı köpüğü",
-      "Tek fazlı moleküler çözelti"
+      "Kahvaltılık tereyağı",
+      "Klasik katı margarin",
+      "Susuz sadeyağ",
+      "Bitter çikolata"
     ],
-    "aciklama": "Emülsiyonun türünü hangi sıvının sürekli faz olduğu belirler."
+    "aciklama": "Gıda maddelerinin bileşimi kapsamında emülsiyonlar, sürekli fazın türüne göre su içinde yağ (O/W) ve yağ içinde su (W/O) olarak sınıflandırılır. Klasik mayonez yüksek yağ içeriğine karşın yumurta sarısı emülgatörleriyle kararlı kılınmış bir O/W emülsiyonudur; tereyağı ve klasik katı margarin W/O emülsiyonu, susuz sadeyağ neredeyse saf yağ fazı, bitter çikolata ise kakao yağı sürekli fazında katı parçacık süspansiyonudur.",
+    "guven": 92
   },
   {
     "id": "uds-ozgun-gida-01-06",
@@ -129,17 +130,18 @@
     "kaynak": "https://www.fao.org/4/y4705e/y4705e12.htm",
     "kaynakKurum": "FAO, Food Composition Data",
     "kaynakTuru": "ozgun",
-    "soru": "Etiketteki protein değerinin toplam azot ölçümünden hesaplanması hangi bileşen yüzünden gerçek protein miktarını olduğundan yüksek gösterebilir?",
+    "soru": "Gıdalarda Kjeldahl yöntemiyle toplam azot ölçümünden ham protein hesaplanırken gerçek protein miktarının olduğundan yüksek çıkmasına aşağıdakilerden hangisi doğrudan neden olur?",
     "dogru": [
-      "Protein dışı azotlu bileşikler"
+      "Üre, amonyum tuzları ve biyojen aminler"
     ],
     "yanlis": [
-      "Trigliseritler",
-      "Nişasta granülleri",
-      "Kalsiyum tuzları",
-      "Serbest su"
+      "Isıl işlemle denatüre olmuş globüler proteinler",
+      "Doğal yapıdaki kazein ve albümin fraksiyonları",
+      "Parçalama adımında kullanılan bakır sülfat katalizörü",
+      "Nişasta zincirleri ve nötr trigliseritler"
     ],
-    "aciklama": "Yöntem tüm azotu ölçerse protein dışı azot da dönüşüm hesabına katılır."
+    "aciklama": "Gıda maddelerinin bileşimi analizlerinde Kjeldahl yöntemi yalnızca gerçek proteinleri değil numunedeki toplam organik ve amonyak azotunu ölçerek dönüşüm katsayısıyla (genellikle 6,25) ham protein hesaplar. Üre, amonyum tuzları ve biyojen aminler gibi protein dışı azotlu (NPN) bileşikler gerçek protein olmadıkları hâlde toplam azota katılarak sonucu yüksek gösterir; kazein, albümin ve denatüre globüler proteinler gerçek protein olup nişasta, trigliserit ve bakır sülfat katalizörü azot içermez.",
+    "guven": 91
   },
   {
     "id": "uds-ozgun-gida-01-07",
@@ -269,17 +271,18 @@
     "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
     "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
     "kaynakTuru": "ozgun",
-    "soru": "Sabit basınç altında kaynayan bir sıvıya verilen enerji, kaynama devam ederken ağırlıklı olarak hangi iş için kullanılır?",
+    "soru": "Sabit basınç altında kaynayan saf bir sıvıya aktarılan ısı enerjisi, kaynama süresince temel olarak hangi süreçte harcanır?",
     "dogru": [
-      "Sıvının buhar fazına geçmesi"
+      "Moleküller arası çekim aşılıp sıvının buhar fazına geçmesinde"
     ],
     "yanlis": [
-      "Sıvının özgül ısısını artırmak",
-      "Kaynayan fazın sıcaklığını sürekli yükseltmek",
-      "Kaynama basıncını kendiliğinden artırmak",
-      "Yoğuşma ısısını üründen çekmek"
+      "Sıvı fazın sıcaklığının kaynama boyunca sürekli yükselmesinde",
+      "Sıvının özgül ısı kapasitesinin doğrusal olarak artmasında",
+      "Sıvı moleküllerindeki kovalent kimyasal bağların kırılmasında",
+      "Sıvı moleküllerinin ortalama kinetik enerjisinin yükselmesinde"
     ],
-    "aciklama": "Faz dönüşümü sırasında verilen enerji gizli buharlaşma ısısı olarak kullanılır."
+    "aciklama": "Gıda teknolojisinde temel işlemler ve termodinamik ilkelerine göre sabit basınçta kaynayan saf bir sıvının sıcaklığı faz dönüşümü tamamlanıncaya dek sabit kalır. Bu süreçte aktarılan enerji duyulur ısı değil gizli buharlaşma ısısı olarak kullanılır; moleküller arası çekim kuvvetlerini yenerek sıvıyı buhar fazına geçirir, sıcaklığı, ortalama kinetik enerjiyi ya da özgül ısıyı yükseltmez ve molekül içi kovalent bağları kırmaz.",
+    "guven": 88
   },
   {
     "id": "uds-ozgun-gida-02-05",
@@ -292,17 +295,18 @@
     "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
     "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
     "kaynakTuru": "ozgun",
-    "soru": "Buharlaştırıcıda basıncın düşürülmesi sıcaklığa duyarlı bir ürün için hangi avantajı sağlar?",
+    "soru": "Vakumlu buharlaştırıcıda çalışma basıncının düşürülmesi, sıcaklığa duyarlı bir gıda ürünü için temel olarak hangi avantajı sağlar?",
     "dogru": [
-      "Su daha düşük ürün sıcaklığında kaynar"
+      "Suyun daha düşük sıcaklıkta kaynamasıyla ısıl zararı azaltır"
     ],
     "yanlis": [
-      "Aynı sıcaklıkta suyun buhar basıncı düşer",
-      "Kuru madde dengesi ortadan kalkar",
-      "Ürünün buharlaşma noktası yükselir",
-      "Buharlaşma ısısına gerek kalmaz"
+      "Buharlaşma gizli ısısını düşürerek enerji tüketimini yarılar",
+      "Ürünün kaynama noktasını yükselterek mikrobiyal sterilizasyonu sağlar",
+      "Aynı sıcaklıkta saf suyun denge buhar basıncını azaltır",
+      "Koyulaştırma boyunca kaynama noktası yükselmesini ortadan kaldırır"
     ],
-    "aciklama": "Dış basınç azaldıkça buhar basıncının o değere ulaştığı sıcaklık düşer."
+    "aciklama": "Gıda teknolojisinde temel işlemler arasında yer alan vakumlu evaporasyonda çalışma basıncının düşürülmesi, suyun buhar basıncının ortam basıncına daha düşük sıcaklıkta ulaşmasını sağlar. Böylece meyve suyu veya süt gibi sıcaklığa duyarlı ürünlerde vitamin kaybı, aroma bozulması, protein denatürasyonu ve esmerleşme gibi ısıl zararlar azalır; oysa düşük sıcaklıkta gizli buharlaşma ısısı düşmez aksine bir miktar artar ve çözünmüş maddelerden kaynaklanan kaynama noktası yükselmesi ortadan kalkmaz.",
+    "guven": 87
   },
   {
     "id": "uds-ozgun-gida-02-06",
@@ -339,17 +343,18 @@
     "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
     "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
     "kaynakTuru": "ozgun",
-    "soru": "Homojenizasyonla yağ damlacıklarının çapı küçültülürse diğer değişkenler sabitken kremalaşma eğilimi nasıl değişir?",
+    "soru": "Sütün homojenizasyonunda diğer değişkenler sabit tutularak yağ globüllerinin çapı yarıya indirilirse Stokes yasasına göre kremalaşma hızı nasıl değişir?",
     "dogru": [
-      "Azalır"
+      "Dörtte birine düşer"
     ],
     "yanlis": [
-      "Artar",
-      "Yalnız suyun pH’ına bağlı olur",
-      "Damlacık çapından bağımsız kalır",
-      "Ancak yağ miktarı sıfırlanırsa azalır"
+      "Yarıya düşer",
+      "İki katına çıkar",
+      "Dört katına çıkar",
+      "Değişmeden sabit kalır"
     ],
-    "aciklama": "Küçük damlacıkların kaldırma etkisiyle yüzeye çıkış hızı düşer."
+    "aciklama": "Stokes yasasına göre diğer değişkenler sabitken küresel yağ globüllerinin yükselme hızı çaplarının karesiyle orantılıdır. Çap yarıya indirildiğinde yeni hız başlangıç hızının (1/2)² = 1/4'ü olur. Dolayısıyla hız yarıya düşmez, yüzde 75 azalır.",
+    "guven": 89
   },
   {
     "id": "uds-ozgun-gida-02-08",
@@ -362,17 +367,18 @@
     "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
     "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
     "kaynakTuru": "ozgun",
-    "soru": "Aynı hız ve sıcaklıkta kurutma havasının bağıl nemi azaltılırsa başlangıçtaki kuruma itici gücü nasıl etkilenir?",
+    "soru": "Sabit kuru termometre sıcaklığı ve hava hızında kurutma havasının bağıl nemi azaltıldığında başlangıçtaki kurutma süreci nasıl etkilenir?",
     "dogru": [
-      "Artar"
+      "Su buharı basınç farkı büyüyerek kuruma itici gücü artar"
     ],
     "yanlis": [
-      "Azalır",
-      "Sıfıra iner",
-      "Nemden etkilenmez",
-      "Isı geçişinden bağımsız olarak yön değiştirir"
+      "Havanın su tutma kapasitesi azalarak kuruma hızı düşer",
+      "Kurutma havasının yaş termometre sıcaklığı yükselir",
+      "Ürünün denge nem içeriği yükselerek kuruma erken durur",
+      "Sabit kuru termometre sıcaklığı yüzünden kuruma hızı değişmez"
     ],
-    "aciklama": "Daha kuru hava, ürün yüzeyiyle hava arasındaki su buharı basıncı farkını artırır."
+    "aciklama": "Gıda teknolojisinde temel işlemler ve psikrometri ilkelerine göre sabit kuru termometre sıcaklığı ve hava hızında bağıl nem düşürüldüğünde havadaki su buharı kısmi basıncı azalır. Ürün yüzeyi ile hava arasındaki su buharı basıncı farkı büyüdüğünden başlangıçtaki kuruma itici gücü ve hızı artar; ayrıca havanın yaş termometre sıcaklığı ile ürünün denge nem içeriği düşer.",
+    "guven": 85
   },
   {
     "id": "uds-ozgun-gida-02-09",
@@ -385,17 +391,18 @@
     "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
     "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
     "kaynakTuru": "ozgun",
-    "soru": "Bir sıvıdan yalnız çözünmüş küçük türlerin bir bölümünü geçirip iri çözünmüş proteinleri tutmak için hangi ekipman daha uygundur?",
+    "soru": "Peynir altı suyundaki çözünmüş proteinleri tutarken su, laktoz ve mineral tuzların büyük bölümünü geçirmek için basınç sürücülü hangi membran işlemi kullanılır?",
     "dogru": [
-      "Ultrafiltrasyon membranı"
+      "Ultrafiltrasyon"
     ],
     "yanlis": [
-      "Kaba elek",
-      "Siklon ayırıcı",
-      "Plakalı ısı değiştirici",
-      "Yerçekimli çöktürme tankı"
+      "Mikrofiltrasyon",
+      "Nanofiltrasyon",
+      "Ters ozmoz",
+      "Elektrodiyaliz"
     ],
-    "aciklama": "Ultrafiltrasyon membranı küçük bileşenlere geçiş sağlarken büyük proteinleri büyük ölçüde tutar."
+    "aciklama": "Peynir altı suyu proteinlerini yoğunlaştırmak için uygun molekül ağırlığı kesim sınırına sahip bir ultrafiltrasyon membranı seçilir. Böylece proteinler büyük ölçüde tutulurken su, laktoz ve çözünmüş mineral tuzların önemli bölümü membranı geçer. Nanofiltrasyon ise laktozu da büyük ölçüde tuttuğundan hedeflenen ayırma için uygun değildir.",
+    "guven": 90
   },
   {
     "id": "uds-ozgun-gida-02-10",
@@ -408,17 +415,18 @@
     "kaynak": "https://food.itu.edu.tr/egitim/lisans/ders-icerikleri",
     "kaynakKurum": "İTÜ Gıda Mühendisliği, Temel İşlemler ve FAO işleme kaynakları",
     "kaynakTuru": "ozgun",
-    "soru": "Benzer geometrili gıda parçaları küçültüldüğünde kilogram ürün başına dış yüzey nasıl değişir?",
+    "soru": "Homojen yoğunluklu ve benzer geometrili gıda parçalarının boyutları öğütme veya doğrama ile yarıya indirildiğinde birim kütle başına dış yüzey alanı (özgül yüzey alanı) nasıl değişir?",
     "dogru": [
-      "Artar"
+      "İki katına çıkar"
     ],
     "yanlis": [
-      "Azalır",
-      "Sabit kalır",
-      "Yalnız ürünün renginden etkilenir",
-      "Ancak toplam kütle artarsa yükselir"
+      "Dört katına çıkar",
+      "Sekiz katına çıkar",
+      "Yarıya düşer",
+      "Değişmeden sabit kalır"
     ],
-    "aciklama": "Yüzey uzunluğun karesi, kütle küpü ile ölçeklenir. Parça küçüldükçe yüzey/kütle artar."
+    "aciklama": "Gıda teknolojisinde temel işlemler (boyut küçültme) kapsamında benzer geometrili parçaların dış yüzey alanı karakteristik uzunluğun karesiyle (L²), hacmi ve kütlesi ise küpüyle (L³) orantılıdır. Dolayısıyla birim kütle başına dış yüzey alanı (özgül yüzey alanı) 1/L ile orantılıdır; parça boyutu yarıya indirildiğinde özgül yüzey alanı iki katına çıkar ve kurutma, özütleme veya ısı transferi hızlanır.",
+    "guven": 91
   },
   {
     "id": "uds-ozgun-gida-03-01",
@@ -431,17 +439,18 @@
     "kaynak": "https://www.fao.org/4/v5030e/v5030e09.htm",
     "kaynakKurum": "FAO, Fruit and Vegetable Processing, muhafaza",
     "kaynakTuru": "ozgun",
-    "soru": "Soğuk zincir ile dondurarak depolamanın ortak koruma mekanizması aşağıdakilerden hangisidir?",
+    "soru": "Soğutarak depolama ile dondurarak muhafaza yöntemlerinin her ikisinde de ortak olan temel koruma mekanizması aşağıdakilerden hangisidir?",
     "dogru": [
-      "Sıcaklık düşüşüyle bozulma tepkimelerini yavaşlatmak"
+      "Mikrobiyal çoğalma ve enzimatik tepkime hızlarını yavaşlatmak"
     ],
     "yanlis": [
-      "Ürünü oda sıcaklığında kararlı hâle getirmek",
-      "Gıdanın toplam kuru maddesini artırmak",
-      "Çözünmüş tuzları üründen ayırmak",
-      "Ürünün başlangıç pH’ını zorunlu olarak düşürmek"
+      "Isıya dirençli bakteri sporlarını kalıcı olarak inaktive etmek",
+      "Serbest suyun buz kristaline dönüşümüyle su aktivitesini düşürmek",
+      "Organik asit oluşumuyla ürünün pH değerini kritik sınırın altına indirmek",
+      "Ürünün toplam kuru madde oranını artırarak ozmotik basıncı yükseltmek"
     ],
-    "aciklama": "Düşen sıcaklık mikrobiyal ve enzimatik süreçlerin hızını azaltır."
+    "aciklama": "Gıda muhafaza yöntemleri kapsamında hem soğutarak depolama hem de dondurarak muhafaza, biyokimyasal ve mikrobiyal tepkimelerin hızını düşürerek bozulmayı yavaşlatma ortak mekanizmasına dayanır. Serbest suyun buza dönüşerek su aktivitesini azaltması yalnızca dondurmaya özgüdür; düşük sıcaklıklar bakteri sporlarını yok etmez, pH düşüşü fermantasyonun, kuru madde artışı ise kurutma ve koyulaştırma işlemlerinin temel mekanizmasıdır.",
+    "guven": 87
   },
   {
     "id": "uds-ozgun-gida-03-02",
@@ -477,17 +486,18 @@
     "kaynak": "https://www.fao.org/4/v5030e/v5030e09.htm",
     "kaynakKurum": "FAO, Fruit and Vegetable Processing, muhafaza",
     "kaynakTuru": "ozgun",
-    "soru": "Kurutulmuş gıdanın depoda yumuşayıp beklenenden kısa sürede bozulmasında hangi ambalaj özelliği önce incelenmelidir?",
+    "soru": "Kurutulmuş bir gıdanın depolama sırasında gevrekliğini yitirip yumuşamasında ve küflenmesinde ambalajın hangi bariyer özelliği öncelikle incelenmelidir?",
     "dogru": [
       "Su buharı geçirgenliği"
     ],
     "yanlis": [
-      "Yalnız baskı mürekkebinin rengi",
-      "Yalnız görünür ışık yansıtması",
-      "Ambalajın şeffaflık yüzdesi",
-      "Etiket kağıdının beyazlığı"
+      "Morötesi ışık geçirgenliği",
+      "Karbondioksit geçirgenliği",
+      "Aroma bileşenleri geçirgenliği",
+      "Yağ ve gres geçirgenliği"
     ],
-    "aciklama": "Nem girişine izin veren ambalaj kuru ürünün su aktivitesini artırabilir."
+    "aciklama": "Dış ortamın su buharı basıncı ambalaj içindekinden yüksekse ambalajdan ürüne nem geçebilir. Nem kazanımı gevrekliğin kaybolmasına ve su aktivitesinin küf gelişimine elverişli düzeye yükselmesine neden olabilir. Bu nedenle öncelikle ambalajın ilgili sıcaklık ve bağıl nem koşullarındaki su buharı geçiş hızı (WVTR) incelenmelidir.",
+    "guven": 85
   },
   {
     "id": "uds-ozgun-gida-03-04",
@@ -569,17 +579,18 @@
     "kaynak": "https://www.fao.org/4/v5030e/v5030e0q.htm",
     "kaynakKurum": "FAO, Vegetable Specific Processing Technologies",
     "kaynakTuru": "ozgun",
-    "soru": "Konserve kutusunun çift kenetinin üretim sırasında kontrol edilmesi öncelikle hangi özelliği güvenceye alır?",
+    "soru": "Metal konserve kutularında çift kenet ölçüm ve kontrollerinin üretim sırasında düzenli yapılması öncelikle aşağıdakilerden hangisini güvenceye alır?",
     "dogru": [
-      "Hermetik kapatma"
+      "Sızdırmaz hermetik kapanmayı ve yeniden bulaşmaya karşı korumayı"
     ],
     "yanlis": [
-      "Ürün ile salamura arasındaki şeker oranı",
-      "Ham maddenin olgunluğu",
-      "Kutunun soğutma suyu sıcaklığı",
-      "Ürün parçalarının ortalama kütlesi"
+      "Kutu iç yüzeyindeki lak kaplamanın ürün asidine korozyon direncini",
+      "Isıl işlem sırasında kutu soğuk noktasında ulaşılan F0 değerini",
+      "Dolum sonrasında kutu içinde bırakılan tepe boşluğu yüksekliğini",
+      "Teneke gövdenin yüksek iç vakum karşısındaki mekanik dayanımını"
     ],
-    "aciklama": "Çift kenet gövde ile kapağı birleştirerek ambalaj bütünlüğünü sağlar."
+    "aciklama": "Konserve teknolojisi kapsamında çift kenet kontrolü (kenet boyu, kalınlığı, bindirme ve kanca ölçümleri), kutu gövdesi ile kapağının sızdırmaz biçimde hermetik kapanmasını ve özellikle soğutma aşamasında dış ortamdan mikrobiyal yeniden bulaşmanın önlenmesini güvenceye alır. Lak korozyon direnci kaplama testleriyle, F0 değeri ısıl nüfuz ölçümleriyle, tepe boşluğu dolum kontrolüyle, gövde dayanımı ise teneke kalınlığı ve boğum tasarımıyla ilgilidir.",
+    "guven": 88
   },
   {
     "id": "uds-ozgun-gida-04-03",
@@ -734,17 +745,18 @@
     "kaynak": "https://www.fao.org/4/x0209e/x0209e06.htm",
     "kaynakKurum": "FAO, Sugar Processing",
     "kaynakTuru": "ozgun",
-    "soru": "Şeker kristallerinin büyümesi için ana çözeltide hangi koşul gerekir?",
+    "soru": "Şeker teknolojisinde vakum kazanında sakkaroz kristallerinin kontrollü biçimde büyüyebilmesi için ana şurubun hangi durumda bulunması gerekir?",
     "dogru": [
-      "Sakkaroz bakımından aşırı doygunluk"
+      "Sakkaroz bakımından aşırı doygun hâlde"
     ],
     "yanlis": [
-      "Kristalle aynı sıcaklıkta tam doymamışlık",
-      "Sakkarozun tamamının hidrolizi",
-      "Ana çözeltinin kuru maddesiz olması",
-      "Yalnız sıcaklık ve derişimin sabit kalması"
+      "Sakkaroz bakımından doymamış hâlde",
+      "Çözünürlük dengesinde doymuş hâlde",
+      "Asidik koşullarda invert şekere parçalanmış hâlde",
+      "Yüksek sıcaklıkta karamelizasyona uğramış hâlde"
     ],
-    "aciklama": "Aşırı doygun çözeltide çözünmüş sakkaroz kristal yüzeyine yerleşebilir."
+    "aciklama": "Şeker teknolojisi kapsamında vakum kazanlarında sakkaroz kristallerinin büyüyebilmesi için ana şurubun yarı kararlı aşırı doygunluk bölgesinde bulunması gerekir; bu itici güçle çözünmüş sakkaroz molekülleri kristal yüzeyine yerleşir. Doymamış çözeltide kristaller çözünür, doygunluk dengesinde net büyüme gerçekleşmez; sakkarozun invert şekere parçalanması veya yüksek sıcaklıkta karamelizasyonu ise kristal verimini düşürür.",
+    "guven": 88
   },
   {
     "id": "uds-ozgun-gida-07-01",
@@ -833,12 +845,13 @@
       "Tane neminin öğütmeye uygun biçimde ayarlanması"
     ],
     "yanlis": [
-      "Unun öğütme sonrasında sterilize edilmesi",
-      "Endospermin fermente edilmesi",
-      "Yağın suyla ekstrakte edilmesi",
-      "Değirmen eleklerinin sıcaklığının sabitlenmesi"
+      "Kepeğin kurutularak kırılganlığının artırılması",
+      "Endospermdeki nişastanın jelatinize edilmesi",
+      "Gluten proteinlerinin ısıl işlemle denatüre edilmesi",
+      "Tanedeki yabancı maddelerin eleme ile ayrılması"
     ],
-    "aciklama": "Tavlamada kontrollü nemlendirme ve bekletme, kepek ile endospermin ayrılmasını kolaylaştırır."
+    "aciklama": "Hububat teknolojisinde tavlama, buğdaya kontrollü su verilip dinlendirilmesiyle tane nemini optimum düzeye getirir. Bu sayede kepek tabakası esneklik kazanarak öğütmede parçalanmaz, endosperm ise yumuşayarak kepekten daha yüksek randımanla ayrılır.",
+    "guven": 92
   },
   {
     "id": "uds-ozgun-gida-09-01",
@@ -856,12 +869,13 @@
       "Partinin farklı noktalarını temsil etmek"
     ],
     "yanlis": [
-      "Ölçüm yönteminin kalibrasyonunu kaldırmak",
-      "Doğal parti değişkenliğini fiziksel olarak yok etmek",
-      "Yalnız en iyi görünen birimi incelemek",
-      "Her birimin ayrı sonucunu saklamak"
+      "Birimler arası varyansı ayrı ayrı hesaplamak",
+      "Partideki en uç kusurlu birimi tespit etmek",
+      "Cihazın tekrarlanabilirlik hatasını ölçmek",
+      "Yöntemin laboratuvarlar arası uyumunu sınamak"
     ],
-    "aciklama": "Kompozit numune seçilen birimlerden alınan artımları birleştirerek parti ortalamasını temsil eder."
+    "aciklama": "Gıdalarda kalite kontrol kapsamında kompozit numune, partinin farklı konumlarından alınan birincil numunelerin homojen biçimde birleştirilmesiyle oluşturulur. Birim bazlı varyansı göstermez; ancak analiz sayısını azaltarak parti ortalamasını temsil eden güvenilir bir değerlendirme sağlar.",
+    "guven": 89
   },
   {
     "id": "uds-ozgun-gida-09-02",
@@ -950,12 +964,13 @@
       "Reaktif ve işlem kaynaklı arka planı"
     ],
     "yanlis": [
-      "Ürünün duyusal kabul sınırını",
-      "Ürün partisinin tüketiciye ulaşma süresini",
-      "Tesisin üretim kapasitesini",
-      "Parti büyüklüğünü"
+      "Numunedeki hedef analit derişimini",
+      "Analit geri kazanım yüzdesini",
+      "Kalibrasyonun üst doğrusallık sınırını",
+      "Laboratuvarlar arası tekrarüretilebilirliği"
     ],
-    "aciklama": "Kör, analit dışındaki ölçüm katkılarının saptanmasına yardım eder."
+    "aciklama": "Analitik kalite kontrolde yöntem körü, hedef analit içermeksizin tüm ekstraksiyon, seyreltme ve reaktif adımlarından geçirilir. Böylece çözgen, kimyasal, cam malzeme veya ortam kaynaklı bulaşma ve arka plan sinyali tespit edilerek yanlış pozitif ya da sistematik olarak yüksek sonuçların önüne geçilir.",
+    "guven": 88
   },
   {
     "id": "uds-ozgun-gida-09-06",
@@ -1015,17 +1030,18 @@
     "kaynak": "https://www.fao.org/4/v5380e/v5380e05.htm",
     "kaynakKurum": "FAO, Quality assurance for small-scale rural food industries",
     "kaynakTuru": "ozgun",
-    "soru": "İki ürün arasında duyusal olarak algılanabilir fark bulunup bulunmadığı üçgen testle sınanıyor. Paneliste kaç farklı ürün ve kaç numune sunulur?",
+    "soru": "Duyusal analizde uygulanan üçgen (triangle) fark testinde bir değerlendirme oturumunda paneliste kaç farklı ürün ve toplam kaç numune sunulur?",
     "dogru": [
       "İki ürün, üç numune"
     ],
     "yanlis": [
       "Üç ürün, üç numune",
+      "İki ürün, iki numune",
       "İki ürün, dört numune",
-      "Üç ürün, altı numune",
-      "Bir ürün, üç numune"
+      "Üç ürün, altı numune"
     ],
-    "aciklama": "Numunelerin ikisi aynı üründür, panelist farklı olanı belirler."
+    "aciklama": "Duyusal değerlendirmede üçgen test (ISO 4120), iki farklı ürün arasında genel bir duyusal fark bulunup bulunmadığını belirlemek için kullanılır. Paneliste kodlanmış üç numune (ikisi aynı, biri farklı; örneğin AAB veya ABB) sunulur, farklı olanı bulması istenir ve rastgele doğru tahmin olasılığı 1/3'tür.",
+    "guven": 90
   },
   {
     "id": "uds-ozgun-gida-09-09",
@@ -1089,12 +1105,13 @@
       "Peroksit değeri"
     ],
     "yanlis": [
-      "Refraktometrik Briks",
-      "Kuru madde külü",
-      "Süt yağı oranı",
-      "Serbest su oranı"
+      "p-Anisidin değeri",
+      "TBARS değeri",
+      "İyot sayısı",
+      "Serbest yağ asitliği"
     ],
-    "aciklama": "Peroksit değeri öncelikle oksidasyonun ilk ürünleri olan hidroperoksitlere duyarlıdır."
+    "aciklama": "Lipit oksidasyonunun başlangıç (primer) aşamasında oluşan hidroperoksitler peroksit değeri ile ölçülür. p-Anisidin ve TBARS değerleri hidroperoksitlerin parçalanmasıyla oluşan sekonder oksidasyon ürünlerini (aldehitler, malondialdehit) izler; iyot sayısı yağın doymamışlık derecesini, serbest yağ asitliği ise hidrolitik acılaşmayı gösterir.",
+    "guven": 95
   },
   {
     "id": "uds-ozgun-gida-09-12",
@@ -1248,7 +1265,7 @@
     "kaynak": "https://icmimarlik.itu.edu.tr/egitim/lisans/program-%C3%A7%C4%B1kt%C4%B1lar%C4%B1",
     "kaynakKurum": "İTÜ İç Mimarlık, Program Çıktıları",
     "kaynakTuru": "ozgun",
-    "soru": "Bir merkez meydandan girişlere eş yönlü akslar dağılan tasarımda hareket hangi düzenle örgütlenir?",
+    "soru": "Merkezî bir çekirdek ya da meydandan çevreye doğru farklı yönlerde uzanan doğrusal kollarla kurgulanan mekânsal örgütlenme hangisidir?",
     "dogru": [
       "Radyal"
     ],
@@ -1258,7 +1275,8 @@
       "Kümelenmiş",
       "Paralel şerit"
     ],
-    "aciklama": "Radyal düzen bir merkezden ayrılan ve çevreye yönelen akslarla tanımlanır."
+    "aciklama": "Mimari mekân örgütlenmesinde radyal düzen, baskın bir merkez çekirdekten dışa doğru farklı açılarla uzanan doğrusal kolları birleştirir ve hem merkeze odaklanmayı hem çevreye açılmayı sağlar. Doğrusal düzende mekânlar tek bir hat boyunca sıralanır, ızgara düzende dik kesişen eksenler oluşur, kümelenmiş düzende ise mekânlar ortak geometrik aks olmaksızın yakınlık ilişkisiyle gruplanır.",
+    "guven": 87
   },
   {
     "id": "uds-ozgun-mimar-02-04",
@@ -1342,15 +1360,16 @@
     "kaynakTuru": "ozgun",
     "soru": "Bir binayı analiz ederken giriş holü, koridor, merdiven ve asansörler hangi ortak işlev grubunda değerlendirilir?",
     "dogru": [
-      "Dolaşım"
+      "Dolaşım alanları"
     ],
     "yanlis": [
-      "Servis depolaması",
-      "Teknik tesisat",
-      "Görsel konfor",
-      "İklim denetimi"
+      "Servis hacimleri",
+      "Teknik hacimler",
+      "Ana kullanım alanları",
+      "Yönetim birimleri"
     ],
-    "aciklama": "Bu elemanlar kullanıcıların yatay ve düşey hareketini sağlar."
+    "aciklama": "Bina bilgisi ve mekân programlamasında giriş holü, koridor, rampa, merdiven ve asansörler kullanıcıların yapı içindeki yatay ve düşey erişimini sağlayan dolaşım alanları (sirkülasyon) grubunda toplanır. Ana kullanım alanları yapının birincil işlevini barındırırken servis, teknik ve yönetim hacimleri destekleyici ve idari gereksinimleri karşılar.",
+    "guven": 86
   },
   {
     "id": "uds-ozgun-mimar-03-02",
@@ -1548,17 +1567,18 @@
     "kaynak": "https://legacy.wbdg.org/resources/post-occupancy-evaluations",
     "kaynakKurum": "WBDG, Post Occupancy Evaluations ve bina programı",
     "kaynakTuru": "ozgun",
-    "soru": "Bir yeniden kullanım projesi için kullanıcılarla görüşme, bina gözlemi ve mevcut dolaşımın değerlendirilmesi hangi tasarım aşamasına girdi sağlar?",
+    "soru": "Bir yeniden kullanım projesi için kullanıcılarla görüşme, bina gözlemi ve mevcut dolaşımın değerlendirilmesi mimari proje sürecinin hangi aşamasına doğrudan girdi sağlar?",
     "dogru": [
       "Gereksinimlerin ve mevcut koşulların analizi"
     ],
     "yanlis": [
-      "Şantiyede son kabul tutanağının yazımı",
-      "Donatı siparişi",
-      "Son renk örneğinin onayı",
-      "Uygulama çiziminde pafta numarası atanması"
+      "Uygulama projesi ve imalat detaylarının çizimi",
+      "İhale dosyası ve teknik şartnamelerin yazımı",
+      "Metraj, keşif ve yaklaşık maliyet hesaplaması",
+      "Şantiye uygulaması ve kesin kabul işlemleri"
     ],
-    "aciklama": "Kullanımın ve mevcut yapının incelenmesi program ile kapsamı belirlemeye yarar."
+    "aciklama": "Mimari proje sürecinin başlangıcında yürütülen kullanıcı görüşmeleri, bina gözlemleri ve mevcut dolaşım incelemeleri, ihtiyaç programının oluşturulmasına ve mevcut durum analizine doğrudan girdi sağlar. Uygulama detayları, teknik şartname, metraj-maliyet ve şantiye kabul işlemleri ise tasarım kararları kesinleştikten sonraki aşamalarda gerçekleştirilir.",
+    "guven": 86
   },
   {
     "id": "uds-ozgun-mimar-04-01",
@@ -1571,17 +1591,18 @@
     "kaynak": "https://ninova.itu.edu.tr/tr/dersler/mimarlik-fakultesi/34014/mim-106/form",
     "kaynakKurum": "İTÜ, Yapısal Mühendisliğe Giriş ve yapı elemanları",
     "kaynakTuru": "ozgun",
-    "soru": "Geleneksel bir döşeme-kiriş-kolon sisteminde döşemeye gelen düşey yükler hangi sırayla zemine ulaşır?",
+    "soru": "Kirişli betonarme çerçeve sistemli bir yapıda, kat yüzeyine gelen düşey yüklerin taşıyıcı zemine doğru izlediği aktarım sırası hangisidir?",
     "dogru": [
       "Döşeme, kiriş, kolon, temel, zemin"
     ],
     "yanlis": [
       "Döşeme, kolon, kiriş, temel, zemin",
-      "Döşeme, temel, kiriş, kolon, zemin",
-      "Döşeme, kiriş, temel, kolon, zemin",
-      "Döşeme, zemin, kolon, kiriş, temel"
+      "Döşeme, bölme duvar, kiriş, temel, zemin",
+      "Döşeme, kiriş, dolgu duvar, temel, zemin",
+      "Döşeme, lento, kolon, temel, zemin"
     ],
-    "aciklama": "Döşemenin yükü kirişlerden kolonlara, kolonlardan temele ve taşıyıcı zemine iner."
+    "aciklama": "Kirişli betonarme çerçeve sistemlerde yatay eleman olan döşeme üzerindeki düşey yükleri mesnetlendiği kirişlere, kirişler düşey taşıyıcı kolonlara, kolonlar da gerilmeleri yayarak zemine ileten temellere aktarır. Bu sistemde bölme ve dolgu duvarlar yük taşımaz; lento ise yalnızca kapı ve pencere açıklıklarının üstünü geçer.",
+    "guven": 85
   },
   {
     "id": "uds-ozgun-mimar-04-02",
@@ -1623,12 +1644,13 @@
       "Harpuşta"
     ],
     "yanlis": [
-      "Lento",
-      "Süpürgelik",
-      "Merdiven rıhtı",
-      "Çatı mahyası"
+      "Denizlik",
+      "Çatı mahyası",
+      "Çatı deresi",
+      "Saçak oluğu"
     ],
-    "aciklama": "Harpuşta parapet üstünü korur ve uygun detayla damlamayı duvar yüzünden uzaklaştırır."
+    "aciklama": "Harpuşta, teras çatı parapetleri veya bahçe duvarlarının üst yüzeyini yağış ve don etkisinden korumak için yapılan, alt yüzünde damlalık oluğu bulunan eğimli örtü elemanıdır. Denizlik pencere altında, çatı mahyası eğimli çatı sırtında, çatı deresi iki çatı yüzeyinin iç kesişiminde, saçak oluğu ise çatı suyunu toplamak üzere saçak ucunda yer alır.",
+    "guven": 91
   },
   {
     "id": "uds-ozgun-mimar-04-04",
@@ -1646,12 +1668,13 @@
       "Dışa eğimli denizlik ve damlalık"
     ],
     "yanlis": [
-      "Düz ve ters eğimli denizlik",
-      "İç mekâna eğimli söve",
-      "Yükseltilmiş iç eşik",
-      "Pencere önünde derz boşluğu"
+      "Pencere kenarına yapılan cephe sövesi",
+      "Doğrama üstüne yerleştirilen lento",
+      "Pencere boşluğunda oluşturulan iç denizlik",
+      "Cephe düzlemiyle hemzemin düz denizlik"
     ],
-    "aciklama": "Dış eğim suyu atar, damlalık suyun denizlik altına doğru izleyebileceği yolu keser."
+    "aciklama": "Pencere altındaki denizliğin dışa eğimli yapılması yağmur suyunun doğramadan uzaklaşmasını sağlar; denizliğin dışa taşkın alt yüzünde açılan damlalık oluğu ise yüzey gerilimiyle suyun alt yüzeyden cepheye doğru geri yürümesini keser. İç denizlik, lento ve yan söveler bu işlevi üstlenmez; cepheyle hemzemin ve eğimsiz denizlik ise suyun duvar yüzeyine akmasına yol açar.",
+    "guven": 87
   },
   {
     "id": "uds-ozgun-mimar-04-05",
@@ -1692,12 +1715,13 @@
       "Eksenel çekme veya basınç"
     ],
     "yanlis": [
-      "Yalnız eğilme momenti",
-      "Yalnız burulma",
-      "Her zaman yalnız kesme",
-      "Yalnız yatay yer tepkisi"
+      "Eğilme momenti ve kesme kuvveti",
+      "Burulma momenti ve eğilme",
+      "Çift eksenli eğilme momenti",
+      "Kesme kuvveti ve burulma"
     ],
-    "aciklama": "İdeal kafes çubukları iki kuvvetli eleman kabul edilir ve eksen doğrultusunda kuvvet taşır."
+    "aciklama": "İdeal kafes sistemlerde birleşimler sürtünmesiz mafsal kabul edildiği ve dış yükler yalnızca düğüm noktalarından uygulandığı için çubuklar iki kuvvetli eleman gibi davranır. Bu varsayım altında çubuklarda eğilme momenti, kesme kuvveti veya burulma oluşmaz; iç kuvvet yalnızca çubuk ekseni doğrultusunda çekme ya da basınç biçiminde taşınır.",
+    "guven": 90
   },
   {
     "id": "uds-ozgun-mimar-04-07",
@@ -1949,12 +1973,13 @@
       "Gözeneklerde kılcal su yükselmesi"
     ],
     "yanlis": [
-      "Yalnız katı tanelerin ısı iletimi",
-      "Havada serbest su buharının doğrudan yanması",
-      "Tuğlanın tamamen erimesi",
-      "İç yüzeyin ışık yansıtması"
+      "Yüzey sıcaklığına bağlı iç yoğuşma",
+      "Rüzgâr basıncıyla dış cepheden sızma",
+      "Hava akımıyla buhar taşınımı",
+      "Yer çekimi etkisiyle aşağı yönlü süzülme"
     ],
-    "aciklama": "Su, bağlantılı ince gözeneklerde kılcal etkiyle yükselebilir."
+    "aciklama": "Tuğla, harç ve beton gibi açık gözenekli yapı malzemelerinde birbirine bağlı ince boşluklar boyunca su, yüzey gerilimi ve adezyon etkisiyle yer çekimine karşı yukarı doğru taşınır; bu olaya kılcal (kapiler) yükselme denir ve temel ile duvar arasında yatay nem kesici yalıtım bulunmadığında görülür. İç yoğuşma, cepheden rüzgârla sızma, buhar taşınımı ve yer çekimiyle süzülme ise farklı nem hareketi mekanizmalarıdır.",
+    "guven": 89
   },
   {
     "id": "uds-ozgun-mimar-05-08",
@@ -2014,17 +2039,18 @@
     "kaynak": "https://obs.itu.edu.tr/public/DersKatalog/DersKatalogBilgiBransDersKodu?bransKodu=MIM&dersNo=231",
     "kaynakKurum": "İTÜ, Mimarlıkta Yapı Malzemesi",
     "kaynakTuru": "ozgun",
-    "soru": "Cam, ısı ve su kontrolü yanında darbe sonrası keskin parçaların dağılmasını sınırlandırmak için tabakalar arasında filmle üretiliyor. Bu ürün hangisidir?",
+    "soru": "Darbe veya kırılma anında cam parçalarının dağılarak yaralanmaya yol açmasını önlemek amacıyla cam plakaların arasına esnek ara katman yerleştirilerek üretilen yapı camı hangisidir?",
     "dogru": [
       "Lamine cam"
     ],
     "yanlis": [
-      "Yalnız temperli tek cam",
-      "Düz tavlanmış tek cam",
-      "Tel camlı opak panel",
-      "Güneş kırıcı metal levha"
+      "Temperli cam",
+      "Yalıtım camı",
+      "Reflektif cam",
+      "Emaye cam"
     ],
-    "aciklama": "Lamine camdaki ara tabaka kırılan parçaları bir arada tutmaya yardım eder."
+    "aciklama": "Lamine camda plakalar arasındaki esnek ara katman, kırılan cam parçalarının büyük bölümünü yerinde tutarak yaralanma riskini azaltır. Temperli cam ise üretim sırasında uygulanan ısıl işlem sayesinde kırıldığında görece küçük ve daha az keskin parçalara ayrılır. Temperleme tek başına parçaların bir arada kalmasını sağlamaz.",
+    "guven": 90
   },
   {
     "id": "uds-ozgun-mimar-06-01",
@@ -2091,11 +2117,12 @@
     ],
     "yanlis": [
       "Romanesk",
-      "Neogotik",
-      "Art Deco",
-      "Brütalizm"
+      "Gotik",
+      "Maniyerizm",
+      "Barok"
     ],
-    "aciklama": "İtalyan Rönesansı klasik antikiteyi yeni yapı türleri ve orantı anlayışıyla yeniden yorumladı."
+    "aciklama": "15. yüzyılda (Quattrocento) Floransa merkezli olarak gelişen İtalyan Rönesans mimarlığı, Brunelleschi ve Alberti gibi öncülerle Antik Roma yapılarını ve Vitruvius ilkelerini yeniden inceleyerek klasik düzenler, simetri ve matematiksel orantıya dayalı bir tasarım dili kurmuştur. Romanesk ve Gotik Orta Çağ mimarlık dönemleridir; Maniyerizm 16. yüzyılda klasik kuralları esnetmiş, Barok ise 17. yüzyılda dinamik ve teatral biçimlere yönelmiştir.",
+    "guven": 88
   },
   {
     "id": "uds-ozgun-mimar-06-04",
@@ -2180,17 +2207,18 @@
     "kaynak": "https://legacy.wbdg.org/resources/hvac-integration-building-envelope",
     "kaynakKurum": "WBDG, HVAC Integration of the Building Envelope",
     "kaynakTuru": "ozgun",
-    "soru": "Bir cephe yüzeyinde yüzey sıcaklığı ortamdaki havanın çiy noktası sıcaklığının altına inerse hangi olay beklenir?",
+    "soru": "Bir yapı elemanının yüzey sıcaklığı, temas ettiği ortamdaki havanın çiy noktası sıcaklığının altına inerse hangi olay beklenir?",
     "dogru": [
-      "Yüzeyde yoğuşma"
+      "Yüzeyde su buharının yoğuşması"
     ],
     "yanlis": [
-      "Cephe malzemesinin tamamen kuruması",
-      "Havanın her noktasında buharlaşmanın hızlanması",
-      "Yüzey ısı iletkenliğinin sıfırlanması",
-      "Pencere geçirgenliğinin otomatik artması"
+      "Yüzeydeki nemin buharlaşması",
+      "Gözeneklerde kılcal su yükselmesi",
+      "Malzemede ısıl genleşme artışı",
+      "Yüzeyden ışınımla ısı yayımının artması"
     ],
-    "aciklama": "Nemli hava yeterince soğuk yüzeyle temas ettiğinde su buharı sıvılaşabilir."
+    "aciklama": "Yüzey sıcaklığı havanın çiy noktasının altına düştüğünde yüzeye yakın hava doygunluğa ulaşır ve uygun sıcaklık koşullarında su buharı yüzeyde yoğuşur. Donma noktasının altındaki yüzeylerde kırağı oluşumu da mümkündür. Kılcal yükselme ise sıvı suyun malzemenin bağlantılı gözenekleri boyunca taşınmasıdır.",
+    "guven": 85
   },
   {
     "id": "uds-ozgun-mimar-07-03",
@@ -2203,17 +2231,18 @@
     "kaynak": "https://legacy.wbdg.org/resources/hvac-integration-building-envelope",
     "kaynakKurum": "WBDG, HVAC Integration of the Building Envelope",
     "kaynakTuru": "ozgun",
-    "soru": "Bir konuşma salonunda konuşma bittikten sonra ses uzun süre duyuluyor. Yüzeylerin hangi özelliğini artırmak bu süreyi doğrudan azaltır?",
+    "soru": "Bir konuşma salonunda kaynak sustuktan sonra çınlama (reverberasyon) süresinin fazla uzun olduğu belirleniyor. Salon iç yüzeylerinin hangi akustik özelliğini artırmak bu süreyi doğrudan kısaltır?",
     "dogru": [
-      "Ses yutuculuğunu"
+      "Ses yutma katsayısını"
     ],
     "yanlis": [
-      "Işık geçirgenliğini",
-      "Su buharı direncini",
-      "Isıl kütlesini",
-      "Isıl yayınımını"
+      "Ses yansıtma katsayısını",
+      "Bölme duvarın ses yalıtımını",
+      "Kaplama yüzeyinin sertliğini",
+      "Duvarın yüzeysel kütlesini"
     ],
-    "aciklama": "Yutucu yüzeyler yansıyan ses enerjisini azaltır ve çınlama süresini kısaltır."
+    "aciklama": "Sabine bağıntısına göre bir hacmin çınlama (reverberasyon) süresi, hacim büyüklüğüyle doğru, yüzeylerin toplam ses yutuculuğuyla ters orantılıdır; bu nedenle yüzeylerin ses yutma katsayısını artırmak yansıyan ses enerjisini düşürerek süreyi doğrudan kısaltır. Ses yansıtma katsayısını veya yüzey sertliğini artırmak çınlamayı uzatır; ses yalıtımı ve yüzeysel kütle artışı ise hacimler arası ses geçişini azaltmaya yöneliktir.",
+    "guven": 86
   },
   {
     "id": "uds-ozgun-mimar-07-04",

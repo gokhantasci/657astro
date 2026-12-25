@@ -35160,19 +35160,19 @@
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 223 – (1) Duruşmanın sona erdiği açıklandıktan sonra hüküm verilir. Beraat, ceza verilmesine yer olmadığı, mahkûmiyet, güvenlik tedbirine hükmedilmesi, davanın reddi ve düşmesi kararı, hükümdür.\nHallerinde, kusurunun bulunmaması dolayısıyla ceza verilmesine yer olmadığı kararı verilir.\n(8) Türk Ceza Kanununda öngörülen düşme sebeplerinin varlığı ya da soruşturma veya kovuşturma şartının gerçekleşmeyeceğinin anlaşılması hallerinde, davanın düşmesine karar verilir. Ancak, soruşturmanın veya kovuşturmanın yapılması şarta bağlı tutulmuş olup da şartın henüz gerçekleşmediği anlaşılırsa; gerçekleşmesini beklemek üzere, durma kararı verilir. Bu karara itiraz edilebilir.\n(9) Derhâl beraat kararı verilebilecek hâllerde durma, düşme veya ceza verilmesine yer olmadığı kararı verilemez.",
-    "soru": "5271 sayılı Ceza Muhakemesi Kanunu’na göre, derhâl beraat kararı verilebilecek hâllerde aşağıdakilerden hangisi verilemez?",
+    "mevzuatAlinti": "(9) Derhâl beraat kararı verilebilecek hâllerde durma, düşme veya ceza verilmesine yer olmadığı kararı verilemez.",
+    "soru": "5271 sayılı Ceza Muhakemesi Kanunu m. 223/9’da, **derhâl beraat kararı verilebilecek hâllerde verilemeyeceği açıkça sayılan kararlar aşağıdakilerden hangisinde birlikte verilmiştir?**",
     "dogru": [
-      "Durma, düşme veya ceza verilmesine yer olmadığı"
+      "Durma, düşme veya ceza verilmesine yer olmadığı kararı"
     ],
     "yanlis": [
-      "Beraat",
-      "Mahkûmiyet",
-      "Güvenlik tedbiri",
-      "Hükmün açıklanması"
+      "Davanın reddi, görevsizlik veya yetkisizlik kararı",
+      "Mahkûmiyet, güvenlik tedbiri veya davanın reddi kararı",
+      "Durma, yetkisizlik veya görevsizlik kararı",
+      "Düşme, davanın reddi veya mahkûmiyet kararı"
     ],
-    "aciklama": "İlgili madde: CMK m.223/9.\nHükmün özü: Derhâl beraat kararı verilebilecek hâllerde durma, düşme veya ceza verilmesine yer olmadığı kararı verilemez.\nNeden doğru: D seçeneği derhâl beraat önceliğini doğru göstermektedir.\nNerede karışır: Düşme veya durma sebebi görünse bile derhâl beraat imkânı varsa öncelik beraat kararındadır.\nAklında kalsın: Derhâl beraat varsa diğerlerine gidilmez.",
-    "guven": 90,
+    "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu m.223/9 uyarınca derhâl beraat kararı verilebilecek hâllerde durma, düşme veya ceza verilmesine yer olmadığı kararı verilemez. Dosyada düşme veya durma sebebi görünse dahi sanık lehine derhâl beraat kararı verilebiliyorsa beraat kararı önceliklidir; fıkra metninde açıkça sayılan karar grubu bu üç karar türüdür.",
+    "guven": 95,
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
     "alintiKapsamEski": 0.667,
@@ -52802,7 +52802,9 @@
       "Karşı dava mutlaka görevli mahkemeye gönderilir."
     ],
     "aciklama": "İlgili madde: HMK m.132/3.\nHükmün özü: Asıl davanın herhangi bir sebeple sona ermesi, karşı davanın görülüp karara bağlanmasına engel oluşturmaz.\nNeden doğru: D seçeneği asıl davanın sona ermesinin karşı davaya etkisini doğru ifade eder.\nNerede karışır: Karşı dava asıl dava içinde açılır; ancak bir kez açıldıktan sonra asıl davanın sona ermesi karşı davanın görülmesine engel değildir.\nAklında kalsın: Asıl dava bitse de karşı dava devam edebilir.",
-    "guven": 90
+    "guven": 48,
+    "pasif": true,
+    "pasifNeden": "denetim-bulgusu"
   },
   {
     "id": "eh-adl-03654",
@@ -69398,18 +69400,18 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 8 – 2. Tatil günleri sürelere dahildir. Şu kadarki, sürenin son günü tatil gününe rastlarsa, süre tatil gününü izleyen çalışma gününün bitimine kadar uzar. 3. Bu Kanunda yazılı sürelerin bitmesi çalışmaya ara verme zamanına rastlarsa bu süreler, ara vermenin sona erdiği günü izleyen tarihten itibaren yedi gün uzamış sayılır.",
-    "soru": "2577 sayılı İdari Yargılama Usulü Kanunu’na göre, sürelerin tatil ve çalışmaya ara verme dönemine rastlaması bakımından aşağıdakilerden hangisi doğrudur?",
+    "soru": "**2577 sayılı İdari Yargılama Usulü Kanunu’nun 8. maddesine göre, bu Kanunda yazılı sürelerin tatil gününe ve çalışmaya ara verme zamanına rastlaması bakımından aşağıdakilerden hangisi doğrudur?**",
     "dogru": [
-      "Tatil günleri sürelere dâhildir; son gün tatile rastlarsa izleyen iş günü bitimine, ara vermeye rastlarsa bitiminden itibaren 7 gün uzar."
+      "Tatil günleri sürelere dâhildir; son gün tatile rastlarsa izleyen çalışma günü bitimine, süre bitimi ara vermeye rastlarsa sona erdiği günü izleyen tarihten 7 gün uzamış sayılır."
     ],
     "yanlis": [
-      "Tatil günleri sürelere dâhil değildir; son gün tatile rastlarsa bir sonraki aya, ara vermede ise 30 gün uzar.",
-      "Tatil günleri yalnızca vergi davalarında süreye dâhildir; ara vermeye rastlayan süreler bitimden 15 gün uzar.",
-      "Son gün tatile rastlarsa süre tatilden önceki son iş gününde biter; ara vermede ise süreler durur.",
-      "Tatil günleri sürelere dâhildir; ancak ara vermeye rastlayan süreler ara verme bitiminde kendiliğinden sona erer."
+      "Tatil günleri sürelere dâhil değildir; sürenin son günü tatile rastlarsa izleyen ayın ilk çalışma gününe, bitimi çalışmaya ara vermeye rastlarsa bitimden 30 gün uzamış sayılır.",
+      "Tatil günleri yalnızca vergi davalarındaki sürelere dâhildir; bitimi çalışmaya ara verme zamanına rastlayan süreler ara vermenin bittiği günden itibaren 15 gün uzamış sayılır.",
+      "Sürenin son günü tatil gününe rastlarsa süre tatilden önceki son çalışma gününün bitiminde sona erer; çalışmaya ara verme zamanına rastlayan bütün süreler ara boyunca durur.",
+      "Tatil günleri sürelere dâhildir; ancak bitimi çalışmaya ara verme zamanına rastlayan süreler uzamaz ve ara vermenin sona erdiği çalışma gününün bitiminde kendiliğinden sona erer."
     ],
-    "aciklama": "Neden doğru: Doğru seçenek iki süre uzama kuralını birlikte doğru vermektedir.",
-    "guven": 100
+    "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu m. 8/2 uyarınca tatil günleri sürelere dâhildir; yalnızca sürenin son günü tatil gününe rastlarsa süre tatil gününü izleyen çalışma gününün bitimine kadar uzar. m. 8/3 uyarınca ise yalnızca bu Kanunda yazılı sürelerin bitmesi çalışmaya ara verme zamanına rastlarsa, bu süreler ara vermenin sona erdiği günü izleyen tarihten itibaren yedi gün uzamış sayılır. Ara verme sırasında süreler kendiliğinden durmaz; yedi günlük uzama ara vermenin son gününden değil onu izleyen günden başlar ve uzayan sürenin son günü tatile rastlarsa m. 8/2 kuralı ayrıca uygulanır.",
+    "guven": 88
   },
   {
     "id": "eh-adl-04176",
@@ -69516,7 +69518,7 @@
     "tur": "madde",
     "surum": "2026-12-06",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "2577 m. 12",
+    "madde": "2577 m. 12, 13",
     "maddeler": [
       {
         "kanun": "2577",
@@ -69529,19 +69531,19 @@
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 12 – İlgililer haklarını ihlal eden bir idari işlem dolayısıyla ... doğrudan doğruya tam yargı davası veya iptal ve tam yargı davalarını birlikte açabilir... Madde 13 – 1. İdari eylemlerden hakları ihlal edilmiş olanların idari dava açmadan önce, bu eylemleri ... öğrendikleri tarihten itibaren bir yıl ve her halde eylem tarihinden itibaren beş yıl içinde ilgili idareye başvurarak haklarının yerine getirilmesini istemeleri gereklidir.",
+    "mevzuatAlinti": "Madde 12 – İlgililer haklarını ihlal eden bir idari işlem dolayısıyla Danıştaya ve idare ve vergi mahkemelerine doğrudan doğruya tam yargı davası veya iptal ve tam yargı davalarını birlikte açabilecekleri gibi ilk önce iptal davası açarak bu davanın karara bağlanması üzerine, bu husustaki kararın veya kanun yollarına başvurulması halinde verilecek kararın tebliği veya bir işlemin icrası sebebiyle doğan zararlardan dolayı icra tarihinden itibaren dava süresi içinde tam yargı davası açabilirler. Bu halde de ilgililerin 11 nci madde uyarınca idareye başvurma hakları saklıdır. Madde 13 – 1. İdari eylemlerden hakları ihlal edilmiş olanların idari dava açmadan önce, bu eylemleri yazılı bildirim üzerine veya başka süretle öğrendikleri tarihten itibaren bir yıl ve her halde eylem tarihinden itibaren beş yıl içinde ilgili idareye başvurarak haklarının yerine getirilmesini istemeleri gereklidir. Bu isteklerin kısmen veya tamamen reddi halinde, bu konudaki işlemin tebliğini izleyen günden itibaren veya istek hakkında otuz gün içinde cevap verilmediği takdirde bu sürenin bittiği tarihten itibaren, dava süresi içinde dava açılabilir. 2. Görevli olmayan adli (…) yargı mercilerine açılan tam yargı davasının görev yönünden reddi halinde sonradan idari yargı mercilerine açılacak davalarda, birinci fıkrada öngörülen idareye başvurma şartı aranmaz.",
     "soru": "2577 sayılı İdari Yargılama Usulü Kanunu’na göre, iptal ve tam yargı davaları ile idari eylemden doğan tam yargı davası birlikte değerlendirildiğinde aşağıdakilerden hangisi doğrudur?",
     "dogru": [
-      "İdari işlemde doğrudan tam yargı veya iptal ile birlikte dava açılabilir; idari eylemde ise önce 1 ve 5 yıllık sürede idareye başvurulur."
+      "İdari işlemde doğrudan veya iptalle birlikte tam yargı davası açılabilir; idari eylemde kural olarak öğrenmeden 1, eylemden 5 yıl içinde idareye başvurulur."
     ],
     "yanlis": [
-      "İdari işlemde önce iptal davası açılması zorunludur; idari eylemde ise idareye başvuru yapılmadan doğrudan dava açılır.",
-      "İdari işlemde de idari eylemde de dava açmadan önce öğrenmeden itibaren bir yıl içinde idareye başvuru şartı aranır.",
-      "İdari eylemde idareye başvuru süresi otuz gündür; idari işlemde ise iptal davası açılmışsa sonradan tam yargı açılamaz.",
-      "İdari işlem ve eylemlerde iptal ile tam yargı davaları ayrı ayrı açılır, aynı dilekçeyle birlikte dava açılamaz."
+      "İdari işlemde önce iptal davası açılıp sonuçlanması zorunludur; idari eylemde ise idareye önceden başvuru yapılmadan doğrudan tam yargı davası açılır.",
+      "İdari işlemde de idari eylemde de dava açmadan önce eylem veya işlemin öğrenilmesinden itibaren bir yıl içinde ilgili idareye başvuru şartı aranır.",
+      "İdari eylemde idareye başvuru süresi otuz gündür; idari işlemde ise önce iptal davası açılmışsa karara bağlandıktan sonra tam yargı davası açılamaz.",
+      "İdari işlem kaynaklı iptal ve tam yargı davaları mutlaka ayrı dilekçelerle açılır; ayrıca görevsiz adli yargıda açılıp reddedilen eylem davasında da ön başvuru şarttır."
     ],
-    "aciklama": "Neden doğru: Doğru seçenek işlem kaynaklı tam yargı yolları ile eylem kaynaklı ön başvuru sistemini doğru ayırmaktadır.",
-    "guven": 100
+    "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu m. 12 uyarınca haklarını ihlal eden bir idari işlem dolayısıyla ilgililer doğrudan tam yargı davası, iptal ve tam yargı davalarını birlikte ya da önce iptal davası açıp karara bağlanması üzerine tam yargı davası açabilirler. Aynı Kanun m. 13/1 gereğince idari eylemlerde ise idari dava açmadan önce eylemin öğrenilmesinden itibaren 1 yıl ve her hâlde eylem tarihinden itibaren 5 yıl içinde ilgili idareye başvurulması zorunludur; isteğin reddi veya 30 gün içinde cevap verilmemesi hâlinde dava süresi içinde dava açılır. m. 13/2 uyarınca görevsiz adli yargı mercilerine açılan tam yargı davasının görev yönünden reddi hâlinde idareye ön başvuru şartı aranmaz.",
+    "guven": 93
   },
   {
     "id": "eh-adl-04180",

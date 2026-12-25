@@ -38,8 +38,8 @@
    "KS:83068"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 92
  },
  {
   "id": "akt-6331-0002",
@@ -79,8 +79,8 @@
    "KS:83082"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 91
  },
  {
   "id": "akt-6331-0003",
@@ -122,7 +122,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 82
  },
  {
   "id": "akt-6331-0004",
@@ -164,7 +165,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 84
  },
  {
   "id": "akt-6331-0005",
@@ -191,7 +193,7 @@
    "Kıdem tazminatının yarısı",
    "Dört aylık net asgari ücret"
   ],
-  "aciklama": "6331 sayılı Kanun’un 8. maddesi bildirim nedeniyle hekim veya uzmanın sözleşmesine son verilemeyeceğini, aksi halde bir yıllık sözleşme ücretinden az olmayan tazminata hükmedileceğini düzenler. İş kanunlarından doğan diğer haklar da saklıdır.",
+  "aciklama": "6331 sayılı Kanun’un 8. maddesinin ikinci fıkrasında belirtilen tehlikelere karşı işverenin gerekli tedbirleri almaması üzerine yapılan bildirim nedeniyle işyeri hekiminin sözleşmesi feshedilemez. Aykırılık hâlinde tazminatın alt sınırı bir yıllık sözleşme ücretidir. Altı aylık süre ise belirli ihlallerde uygulanan belge askıya alma yaptırımıyla ilgilidir.",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "Aksi takdirde işveren hakkında bir yıllık sözleşme ücreti tutarından az olmamak üzere tazminata hükmedilir",
@@ -204,8 +206,8 @@
    "KS:83103"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 87
  },
  {
   "id": "akt-6331-0006",
@@ -245,8 +247,8 @@
    "KS:83106"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 95
  },
  {
   "id": "akt-6331-0007",
@@ -287,8 +289,8 @@
    "KS:83091"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 87
  },
  {
   "id": "akt-6331-0008",
@@ -330,7 +332,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 82
  },
  {
   "id": "akt-6331-0009",
@@ -357,7 +360,7 @@
    "Meslek hastalığı sonrası dönüşte çalışanın muayene istemesi",
    "Bakanlıkça belirlenen düzenli muayene aralığının gelmesi"
   ],
-  "aciklama": "6331 sayılı Kanun’un 15. maddesi muayeneyi işe girişte, iş değişikliğinde, kaza, hastalık veya sağlık nedeniyle tekrarlanan uzaklaşmalardan sonra talep halinde ve düzenli aralıklarla zorunlu kılar. Yıllık izin dönüşü sayılmamıştır.",
+  "aciklama": "6331 sayılı Kanun’un 15. maddesine göre işe girişte, iş değişikliğinde ve belirlenen düzenli aralıklarla sağlık muayenesi zorunludur. İş kazası, meslek hastalığı veya sağlık nedeniyle tekrarlanan işten uzaklaşmalar sonrasında işe dönüşte çalışanın talebi aranır. Yıllık ücretli izinden dönüş tek başına muayene zorunluluğu doğurmaz.",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "İş kazası, meslek hastalığı veya sağlık nedeniyle tekrarlanan işten uzaklaşmalarından sonra işe dönüşlerinde talep etmeleri hâlinde",
@@ -373,8 +376,8 @@
    "KS:87118"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 87
  },
  {
   "id": "akt-6331-0010",
@@ -416,8 +419,8 @@
    "KS:83129"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 96
  },
  {
   "id": "akt-6331-0011",
@@ -459,7 +462,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 74
  },
  {
   "id": "akt-6331-0012",
@@ -500,7 +504,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 73
  },
  {
   "id": "akt-6331-0013",
@@ -543,7 +548,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 84
  },
  {
   "id": "akt-6331-0014",
@@ -585,7 +591,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 82
  },
  {
   "id": "akt-6331-0015",
@@ -626,7 +633,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 65
  },
  {
   "id": "akt-6331-0016",
@@ -668,7 +676,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 75
  },
  {
   "id": "akt-6331-0017",
@@ -711,7 +720,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 80
  },
  {
   "id": "akt-6331-0018",
@@ -752,7 +762,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 83
  },
  {
   "id": "akt-6331-0019",
@@ -794,7 +805,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 84
  },
  {
   "id": "akt-6331-0020",
@@ -834,8 +846,8 @@
    "KS:83173"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 86
  },
  {
   "id": "akt-6331-0021",
@@ -877,7 +889,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 81
  },
  {
   "id": "akt-6331-0022",
@@ -918,8 +931,8 @@
    "KS:83180"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 93
  },
  {
   "id": "akt-6331-0023",
@@ -959,8 +972,8 @@
    "KS:83176"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 97
  },
  {
   "id": "akt-6331-0024",
@@ -1001,8 +1014,8 @@
    "KS:83201"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 93
  },
  {
   "id": "akt-6331-0025",
@@ -1045,7 +1058,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 84
  },
  {
   "id": "akt-6331-0026",
@@ -1085,8 +1099,8 @@
    "KS:83219"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 92
  },
  {
   "id": "akt-6331-0027",
@@ -1128,7 +1142,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 83
  },
  {
   "id": "akt-6331-0028",
@@ -1170,7 +1185,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 81
  },
  {
   "id": "akt-6331-0029",
@@ -1211,7 +1227,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 83
  },
  {
   "id": "akt-6331-0030",
@@ -1252,7 +1269,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 80
  },
  {
   "id": "akt-6331-0031",
@@ -1295,7 +1313,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 82
  },
  {
   "id": "akt-6331-0032",
@@ -1336,8 +1355,8 @@
    "KS:83049"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 86
  },
  {
   "id": "akt-6331-0033",
@@ -1379,7 +1398,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 84
  },
  {
   "id": "akt-6331-0034",
@@ -1420,8 +1440,8 @@
    "KS:65982"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 88
  },
  {
   "id": "akt-6331-0035",
@@ -1462,7 +1482,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 82
  },
  {
   "id": "akt-6331-0036",
@@ -1502,8 +1523,8 @@
    "KS:83087"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 96
  },
  {
   "id": "akt-6331-0037",
@@ -1543,8 +1564,8 @@
    "KS:83124"
   ],
   "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasif": false,
+  "guven": 90
  },
  {
   "id": "akt-6331-0038",
@@ -1587,7 +1608,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 83
  },
  {
   "id": "akt-6331-0039",
@@ -1628,7 +1650,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 76
  },
  {
   "id": "akt-6331-0040",
@@ -1671,6 +1694,7 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "guven-esigi-altinda",
+  "guven": 83
  }
 ]

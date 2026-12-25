@@ -782,18 +782,18 @@
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
     "mevzuatAlinti": "Madde 27 – Yabancı bir memlekette resmi bir vazife ile bulunan Türk memurlarına tebligat, Dışişleri Bakanlığı vasıtasiyle yapılır. Yabancı memleketlerde bulunan askeri şahıslara yapılacak tebligat bağlı bulundukları Kara, Deniz, Hava Kuvvetleri Kumandanlıkları ile Jandarma Genel Komutanlığı vasıtasiyle yapılır.",
-    "soru": "7201 sayılı Tebligat Kanunu’na göre, yabancı bir memlekette bulunan Türk memurları ile askeri şahıslara yapılacak tebligatların kurumsal aracı kanalları aşağıdakilerden hangisinde doğru olarak ayrıştırılmıştır?",
+    "soru": "**7201 sayılı Tebligat Kanunu’na göre, yabancı bir memlekette resmî bir vazife ile bulunan Türk memurları ile yabancı memleketlerde bulunan askerî şahıslara yapılacak tebligatların aracı kanalları aşağıdakilerden hangisinde doğru verilmiştir?**",
     "dogru": [
       "Türk Memurlarına: Dışişleri Bakanlığı / Askeri Şahıslara: Bağlı bulundukları Kara, Deniz, Hava Kuvvetleri Komutanlıkları ile Jandarma Genel Komutanlığı"
     ],
     "yanlis": [
-      "Türk Memurlarına: İçişleri Bakanlığı / Askeri Şahıslara: Milli Savunma Bakanlığı Genel Sekreterliği",
-      "Türk Memurlarına: Adalet Bakanlığı / Askeri Şahıslara: Sadece Genelkurmay Askeri Mahkemesi",
-      "Türk Memurlarına: Doğrudan konsolosluk kuryesi / Askeri Şahıslara: Merkez Komutanlığı Merkez İnzibat Bürosu",
-      "Her iki gruba da sadece ilgili dış temsilcilikteki askeri ataşelikler vasıtasıyla ortaklaşa yapılır."
+      "Türk memurlarına: İçişleri Bakanlığı / Askeri şahıslara: Millî Savunma Bakanlığı Genel Sekreterliği ile görevli yurt dışı askerî ataşelikler",
+      "Türk memurlarına: Adalet Bakanlığı / Askeri şahıslara: Yalnızca Genelkurmay Başkanlığı veya ilgili yerdeki askerî yargı mercileri",
+      "Türk memurlarına: Doğrudan konsolosluk kuryesi / Askeri şahıslara: Merkez Komutanlığı veya bulundukları ülkedeki askerî inzibat bürosu",
+      "Her iki gruba da yalnızca bulundukları yabancı ülkedeki Türkiye Cumhuriyeti büyükelçiliği veya konsolosluk bünyesindeki askerî ataşelikler"
     ],
-    "aciklama": "İlgili madde: Madde 27.\nHükmün özü: Yurt dışında resmi görevle bulunan kamu görevlilerinin (sivil memur ve rütbeli/askeri personel) statülerine göre tebligatın ulaştırılacağı yetkili idari ve askeri komuta kanallarını belirler.\nNeden doğru: Kanunun 27. maddesinin ilk fıkrasına göre yabancı bir memlekette resmi bir vazife ile bulunan Türk memurlarına tebligat Dışişleri Bakanlığı vasıtasıyla yapılır. İkinci fıkraya göre ise askeri şahıslara yapılacak tebligat bağlı bulundukları Kara, Deniz, Hava Kuvvetleri Komutanlıkları ile Jandarma Genel Komutanlığı vasıtasıyla yerine getirilir.\nNerede karışır: Askeri şahısların tamamı için tebligat kanalının sadece tek başına Milli Savunma Bakanlığı veya Genelkurmay Başkanlığı adıyla yürüdüğü zannedilerek kuvvet komutanlıkları ve Jandarma ayrımı gözden kaçırılabilmektedir.\nAklında kalsın: Sivil devlet memuru yurt dışındaysa köprü 'Dışişleri Bakanlığı'dır; şayet muhatap askerse köprü doğrudan kendi üniformasını giydiği 'Kuvvet Komutanlığı (Kara, Deniz, Hava) veya Jandarma Genel Komutanlığı'dır.",
-    "guven": 91
+    "aciklama": "7201 sayılı Tebligat Kanunu m. 27 iki grubu ayrı koşullarla düzenler: Birinci cümleye göre yabancı bir memlekette resmî bir vazife ile bulunan Türk memurlarına tebligat Dışişleri Bakanlığı vasıtasıyla yapılır; dolayısıyla sivil memurun yurt dışında resmî görevle bulunması zorunludur, kişisel izin veya seyahat tek başına bu kapsamda değildir. İkinci cümleye göre yabancı memleketlerde bulunan askerî şahıslara yapılacak tebligat ise ayrıca resmî vazife koşulu aranmaksızın bağlı bulundukları Kara, Deniz, Hava Kuvvetleri Komutanlıkları ile Jandarma Genel Komutanlığı vasıtasıyla yerine getirilir.",
+    "guven": 86
   },
   {
     "id": "eh-adl-00110",
@@ -5106,19 +5106,19 @@
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=29033&MevzuatTur=7&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=29033&MevzuatTur=7&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 9 – (6) Elektronik yolla tebligat, muhatabın elektronik tebligat adresine ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır.",
-    "soru": "**Elektronik Tebligat Yönetmeliği’ne göre, elektronik yolla tebligat muhatabın elektronik tebligat adresine ulaştığı tarihi izleyen ne zaman yapılmış sayılır?**",
+    "mevzuatAlinti": "(6) Elektronik yolla tebligat, muhatabın elektronik tebligat adresine ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır.",
+    "soru": "Elektronik Tebligat Yönetmeliği’ne göre, elektronik yolla yapılan tebligat **ne zaman yapılmış sayılır?**",
     "dogru": [
-      "Elektronik tebligat adresine ulaştığı tarihi izleyen beşinci günün sonunda"
+      "Muhatabın elektronik tebligat adresine ulaştığı tarihi izleyen beşinci günün sonunda"
     ],
     "yanlis": [
-      "Mesajın e-tebligat adresine düştüğü andan itibaren ilk resmi iş gününün sabahında",
-      "Muhatabın bilgisayardan veya telefondan sisteme girip iletiyi fiilen açtığı saniyede",
-      "İletinin adrese ulaştığı günün mesai saati bitimi olan saat 17:00 itibarıyla",
-      "Mesaj kutuda okunduğu an delil kaydının üretilmesiyle hemen o an"
+      "Mesajın elektronik tebligat adresine ulaştığı tarihi izleyen ilk iş gününün sabahında",
+      "Muhatabın sisteme girerek elektronik tebligat iletisini fiilen açıp okuduğu anda",
+      "İletinin elektronik tebligat adresine ulaştığı günün mesai bitimi olan saat 17.00 itibarıyla",
+      "Muhatabın elektronik tebligat adresine ulaştığı tarihi izleyen beşinci günün başında"
     ],
-    "aciklama": "İlgili madde: MADDE 9 fıkra 6.\nHükmün özü: Muhatabın internete girmeme veya evrakı kasten açıp okumama yoluyla yargısal süreleri geciktirmesini önleyen, itiraz vadelerini sabitleyen kesin emredici yasal varsayım mühletidir.\nNeden doğru: 9 uncu maddenin altıncı fıkrasında kısa ve tavizsiz olarak; 'Elektronik yolla tebligat, muhatabın elektronik tebligat adresine ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır.' kuralı hüküm altına alınmıştır.\nNerede karışır: Vatandaşın internete girip evrakı 'tıkladığı/açtığı' gün tebligatın tamamlanmış sayılacağı yönündeki genel pratik ezber, sınavda doğrudan puan kaybına yol açan en büyük tuzaktır.\nAklında kalsın: Elektronik tebligatta okuma tarihi çöptür, önemsizdir; evrak kutuna düştüğü günden sonraki 'beşinci günün sonunda' (saat 00:00'da) sen bilgisayarı hiç açmamış olsan bile o tebligat hukuken yapılmış sayılır ve sürelerin başlar.",
-    "guven": 87
+    "aciklama": "Elektronik Tebligat Yönetmeliği m. 9/6 uyarınca elektronik yolla tebligat, muhatabın elektronik tebligat adresine ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır. Bu kural, iletinin fiilen açılıp okunmasına, ilk iş günü sabahına, ulaştığı günün mesai bitimine veya beşinci günün başına bağlı olmaksızın kesin bir tebliğ anı öngörür. Aynı maddenin 4 üncü fıkrasına göre delil kayıtları mesajın tamamının ulaştığı anda üretilse de tebliğ edilmiş sayılma anı beşinci günün sonudur.",
+    "guven": 96
   },
   {
     "id": "eh-adl-00242",

@@ -7,11 +7,11 @@ Son üretim: 2026-12-25
 ## Özet
 
 - Toplam kayıt (dosyalar arası kopya dahil): **37330**
-- Benzersiz etkin soru kimliği: **18131**
-- Aktif (`pasif` değil): **18131**
-- Pasif (karantina/bekleyen dâhil): **19199**
+- Benzersiz etkin soru kimliği: **18147**
+- Aktif (`pasif` değil): **18147**
+- Pasif (karantina/bekleyen dâhil): **19183**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18131 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18147 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -19,7 +19,7 @@ Son üretim: 2026-12-25
 |---|---|
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14176 |
 | `(belirtilmemiş)` | 1597 |
-| `guven-esigi-altinda` | 1090 |
+| `guven-esigi-altinda` | 1116 |
 | `yeniden-inceleme-bekliyor` | 361 |
 | `sistemde-tekrar` | 360 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
@@ -27,7 +27,7 @@ Son üretim: 2026-12-25
 | `kapsam-disi` | 150 |
 | `sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 149 |
 | `tebligat-yonetmeligi-kaynak-incelemede` | 141 |
-| `puanlama-bekliyor` | 121 |
+| `puanlama-bekliyor` | 77 |
 | `sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut` | 67 |
 | `sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 64 |
 | `tekrar-eden-ayrim-klonu-k1114` | 63 |
@@ -58,6 +58,7 @@ Son üretim: 2026-12-25
 | `tekrar-eden-kok-k1112` | 4 |
 | `aciklama-yer-tutucu-incelemede` | 3 |
 | `denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda` | 3 |
+| `denetim-bulgusu` | 2 |
 | `gecici-madde-guncellik-denetimi-bekliyor` | 2 |
 | `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.` | 2 |
 | `guven-esigi-altinda: Kanun metnindeki nominal 500 TL ceza tutarı uygulamada yeniden değerleme ile farklı olabilir; güncel tutar kanıtlanamadı.` | 2 |
@@ -115,17 +116,17 @@ Son üretim: 2026-12-25
 |---|---|---|---|---|
 | `gys-sorular-adalet-alan.json` | 38 | 7 | 31 | 0 |
 | `gys-sorular-akdeniz-657-uyarlanmis.json` | 40 | 38 | 2 | 0 |
-| `gys-sorular-aktarim-2577-iyuk.json` | 36 | 29 | 7 | 0 |
+| `gys-sorular-aktarim-2577-iyuk.json` | 36 | 31 | 5 | 0 |
 | `gys-sorular-aktarim-4734.json` | 77 | 0 | 77 | 0 |
 | `gys-sorular-aktarim-4982-3071.json` | 13 | 8 | 5 | 0 |
-| `gys-sorular-aktarim-6331.json` | 40 | 0 | 40 | 0 |
+| `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
 | `gys-sorular-cikmis-2023.json` | 438 | 264 | 174 | 0 |
 | `gys-sorular-cikmis-2025.json` | 529 | 478 | 51 | 0 |
 | `gys-sorular-cikmis-ortak.json` | 110 | 69 | 41 | 0 |
 | `gys-sorular-cmk-yakalama.json` | 10 | 9 | 1 | 0 |
 | `gys-sorular-dot-uretim.json` | 1 | 1 | 0 | 0 |
-| `gys-sorular-eh-657.json` | 1243 | 1085 | 158 | 0 |
+| `gys-sorular-eh-657.json` | 1243 | 1084 | 159 | 0 |
 | `gys-sorular-eh-adalet-personel.json` | 809 | 725 | 84 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 597 | 10 | 0 |
 | `gys-sorular-eh-eksik-dersler.json` | 756 | 625 | 131 | 0 |
@@ -135,7 +136,7 @@ Son üretim: 2026-12-25
 | `gys-sorular-eh-ortak.json` | 1984 | 1771 | 213 | 0 |
 | `gys-sorular-eh-tebligat.json` | 201 | 93 | 108 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 372 | 71 | 0 |
-| `gys-sorular-eh-yargi.json` | 2531 | 2230 | 301 | 0 |
+| `gys-sorular-eh-yargi.json` | 2531 | 2229 | 302 | 0 |
 | `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |
 | `gys-sorular-eski-havuz-5271_sayili_ceza_muhakemesi_kanunu-01.json` | 37 | 37 | 0 | 0 |
 | `gys-sorular-eski-havuz-denetlenen.json` | 395 | 395 | 0 | 0 |

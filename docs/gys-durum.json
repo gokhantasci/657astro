@@ -3,27 +3,28 @@
   "testNotu": null,
   "toplam": {
     "toplam": 37330,
-    "aktif": 18131,
-    "pasif": 19199,
+    "aktif": 18147,
+    "pasif": 19183,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18131
+    "benzersizAktif": 18147
   },
   "paketDogrulama": {
-    "aktif": 18131,
-    "kaynakSha256": "427d686ed9fbfbd2213a1445e772fc66389375422043329b6edf58264b56394a",
-    "paketSha256": "427d686ed9fbfbd2213a1445e772fc66389375422043329b6edf58264b56394a"
+    "aktif": 18147,
+    "kaynakSha256": "25c75b631f86918e28c3170a1d30998a574282ac8f94560c880f51c17aab69aa",
+    "paketSha256": "25c75b631f86918e28c3170a1d30998a574282ac8f94560c880f51c17aab69aa"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1090,
+    "guven-esigi-altinda": 1116,
     "(belirtilmemiş)": 1597,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 121,
+    "puanlama-bekliyor": 77,
     "sistemde-tekrar": 360,
     "kapsam-disi": 150,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
     "dot-soru-denetim-duzenleme-gerekli-7578": 1,
+    "denetim-bulgusu": 2,
     "denetim: mülga madde üzerinden soru (D2)": 7,
     "denetim: uydurma ya da yanlış madde atfı (D1)": 17,
     "Sorulan vekâlet ücreti fıkrası 657 ek maddelerinde yürürlükte değil (25.12.2026)": 1,
@@ -131,12 +132,11 @@
     {
       "dosya": "gys-sorular-aktarim-2577-iyuk.json",
       "toplam": 36,
-      "aktif": 29,
-      "pasif": 7,
+      "aktif": 31,
+      "pasif": 5,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 3,
-        "puanlama-bekliyor": 4
+        "guven-esigi-altinda": 5
       }
     },
     {
@@ -163,11 +163,11 @@
     {
       "dosya": "gys-sorular-aktarim-6331.json",
       "toplam": 40,
-      "aktif": 0,
-      "pasif": 40,
+      "aktif": 16,
+      "pasif": 24,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 40
+        "guven-esigi-altinda": 24
       }
     },
     {
@@ -234,8 +234,8 @@
     {
       "dosya": "gys-sorular-eh-657.json",
       "toplam": 1243,
-      "aktif": 1085,
-      "pasif": 158,
+      "aktif": 1084,
+      "pasif": 159,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 8,
@@ -245,6 +245,7 @@
         "dot-soru-denetim-karantina-7573": 5,
         "dot-soru-denetim-duzenleme-gerekli-104f": 11,
         "dot-soru-denetim-duzenleme-gerekli-7578": 1,
+        "denetim-bulgusu": 1,
         "denetim: mülga madde üzerinden soru (D2)": 2,
         "denetim: uydurma ya da yanlış madde atfı (D1)": 17,
         "Sorulan vekâlet ücreti fıkrası 657 ek maddelerinde yürürlükte değil (25.12.2026)": 1,
@@ -386,8 +387,8 @@
     {
       "dosya": "gys-sorular-eh-yargi.json",
       "toplam": 2531,
-      "aktif": 2230,
-      "pasif": 301,
+      "aktif": 2229,
+      "pasif": 302,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "kaynak-cevap-anlam-denetimi-bekliyor": 4,
@@ -398,7 +399,8 @@
         "guven-esigi-altinda": 230,
         "aciklama-yer-tutucu-incelemede": 2,
         "tekrar-eden-soru-k1114": 2,
-        "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1
+        "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
+        "denetim-bulgusu": 1
       }
     },
     {
