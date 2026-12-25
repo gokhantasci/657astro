@@ -1048,6 +1048,13 @@
   ],
   "dolap": [
    {
+    "surum": "1.6.5",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "İş listesindeki istinaf başvuru dilekçesi safahata yazılır ve İstinaf var notu eklenir"
+    ]
+   },
+   {
     "surum": "1.6.4",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1186,15 +1193,6 @@
     "notlar": [
      "Tebliğ sonucu kaydında dosya Dolap’ta yoksa açılır",
      "Tebliğ Edildi satırlarında karar numarası aranmadan kesinleşme kontrolü hatırlatması girilir"
-    ]
-   },
-   {
-    "surum": "1.4.5",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Tebliğ sonucu kaydında safahat ve kesinleşme kontrolü hatırlatması",
-     "Telefonla barkod okutma iş yeri vekil sunucusu arkasında da bağlanır",
-     "Kişi adlı tebligat satırları başka dosyalarda öneri olarak çıkmaz"
     ]
    }
   ],
