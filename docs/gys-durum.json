@@ -3,22 +3,21 @@
   "testNotu": null,
   "toplam": {
     "toplam": 37347,
-    "aktif": 18147,
-    "pasif": 19200,
+    "aktif": 18225,
+    "pasif": 19122,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18147
+    "benzersizAktif": 18225
   },
   "paketDogrulama": {
-    "aktif": 18147,
-    "kaynakSha256": "25c75b631f86918e28c3170a1d30998a574282ac8f94560c880f51c17aab69aa",
-    "paketSha256": "25c75b631f86918e28c3170a1d30998a574282ac8f94560c880f51c17aab69aa"
+    "aktif": 18225,
+    "kaynakSha256": "fc0f5083dcba4bd298e1aefdb18a1fbc7b39132cd423004a73ea670ac753f44a",
+    "paketSha256": "fc0f5083dcba4bd298e1aefdb18a1fbc7b39132cd423004a73ea670ac753f44a"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1116,
+    "guven-esigi-altinda": 1130,
     "(belirtilmemiş)": 1597,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 94,
-    "sistemde-tekrar": 360,
+    "sistemde-tekrar": 362,
     "kapsam-disi": 150,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
@@ -142,11 +141,12 @@
     {
       "dosya": "gys-sorular-aktarim-4734.json",
       "toplam": 94,
-      "aktif": 0,
-      "pasif": 94,
+      "aktif": 78,
+      "pasif": 16,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 94
+        "guven-esigi-altinda": 14,
+        "sistemde-tekrar": 2
       }
     },
     {
