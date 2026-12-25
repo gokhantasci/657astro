@@ -1048,6 +1048,13 @@
   ],
   "dolap": [
    {
+    "surum": "1.6.1",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "Mahkûmiyet verilen suçlar da dosya notuna yazılır"
+    ]
+   },
+   {
     "surum": "1.6.0",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1189,14 +1196,6 @@
     "tarih": "2026-12-24",
     "notlar": [
      "Karekodun yanındaki kod, telefon eşleşince geçersiz olur; yalnız 13 haneli gönderi barkodu kabul edilir"
-    ]
-   },
-   {
-    "surum": "1.4.1",
-    "tarih": "2026-12-24",
-    "notlar": [
-     "UYAP'ta tevdi listesi hazırlarken telefon barkod okuyucu olur: düğmeye basın, kare kodu okutun",
-     "Okutulan ve UYAP'ta işaretlenen sayılır, tutmazsa ya da bağlantı koparsa uyarı çıkar"
     ]
    }
   ],
