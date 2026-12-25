@@ -1048,6 +1048,14 @@
   ],
   "dolap": [
    {
+    "surum": "1.6.0",
+    "tarih": "2026-12-25",
+    "notlar": [
+     "“Zaten güncel” uyarısı artık çıkmıyor",
+     "Listede değişecek bir şey yoksa kart açılmıyor"
+    ]
+   },
+   {
     "surum": "1.5.9",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1189,20 +1197,6 @@
     "notlar": [
      "UYAP'ta tevdi listesi hazırlarken telefon barkod okuyucu olur: düğmeye basın, kare kodu okutun",
      "Okutulan ve UYAP'ta işaretlenen sayılır, tutmazsa ya da bağlantı koparsa uyarı çıkar"
-    ]
-   },
-   {
-    "surum": "1.4.0",
-    "tarih": "2026-12-24",
-    "notlar": [
-     "UYAP ekranındaki dosya bilgileri Dolap'a kendiliğinden işlenir, Otomatik bölümünde kontrol edilir ve geri alınabilir",
-     "Dosya arama listesindeki dosyalar topluca eklenir ve güncellenir",
-     "Tebligat hazırlama ekranında Hatırlatma ekle düğmesi",
-     "jRobot'ta sorgulanan dosyalar Dolap'a gelir",
-     "UYAP ve jRobot verisi ayrı ayrı kapatılabilir",
-     "Dosya ayrıntısındaki kart çok daha çabuk çıkar",
-     "Açılışta yeni sürüm inerken ilerleme penceresi gösterilir",
-     "Sunucu yanıt vermezse beklemeden eldeki sürümle açılır"
     ]
    }
   ],
