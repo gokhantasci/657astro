@@ -1,5 +1,5 @@
 {
- "kontrolTarihi": "2026-12-25T07:34:41.706Z",
+ "kontrolTarihi": "2026-12-25T08:34:58.822Z",
  "kaynaklar": [
   {
    "kaynak": "Bakanlık",
@@ -286,8 +286,8 @@
   {
    "kaynak": "Basın",
    "url": "https://basin.adalet.gov.tr/Arsiv/tumu",
-   "basarili": true,
-   "adet": 20
+   "basarili": false,
+   "hata": "fetch failed"
   },
   {
    "kaynak": "ADB",
@@ -415,7 +415,7 @@
    "url": "https://aksehir.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 8,
-   "taranan": 87,
+   "taranan": 88,
    "sayfa": 2
   },
   {
@@ -1375,7 +1375,7 @@
    "url": "https://izmir.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 18,
-   "taranan": 217,
+   "taranan": 216,
    "sayfa": 6
   },
   {
@@ -2285,7 +2285,7 @@
    "url": "https://vezirkopru.adalet.gov.tr/Arsiv/tumu",
    "basarili": true,
    "adet": 7,
-   "taranan": 79,
+   "taranan": 80,
    "sayfa": 2
   },
   {
@@ -2605,7 +2605,7 @@
    "kurum": "T.C. İletişim Başkanlığı (@iletisim)",
    "url": "https://x.com/iletisim",
    "basarili": true,
-   "adet": 40
+   "adet": 41
   },
   {
    "kaynak": "X · Yetkililer",
@@ -2674,6 +2674,22 @@
   }
  ],
  "haberler": [
+  {
+   "source": "X · Kurumlar",
+   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
+   "date": "2026-12-25",
+   "createdAt": "2026-12-25T08:08:54.000Z",
+   "title": "Cumhurbaşkanlığı İletişim Başkanlığımızca Kamu İletişiminde Ortak Terminoloji programı kapsamında \"İletişimde Güç, Anlamda Birlik: Terminoloji\" başlıklı…",
+   "summary": "Cumhurbaşkanlığı İletişim Başkanlığımızca Kamu İletişiminde Ortak Terminoloji programı kapsamında \"İletişimde Güç, Anlamda Birlik: Terminoloji\" başlıklı panel düzenlendi.\n\nhttps://www.iletisim.gov.tr/turkce/duyurular/detay/iletisimde-guc-anlamda-birlik-terminoloji-paneli-duzenlendi",
+   "media": "https://pbs.twimg.com/media/HaXsdtBWcAAiBM4.jpg?name=orig",
+   "avatar": "https://pbs.twimg.com/profile_images/1882171489509691392/D8UblXUP_200x200.jpg",
+   "views": 3823,
+   "replies": 6,
+   "likes": 31,
+   "retweets": 10,
+   "metricsAt": "2026-12-25T08:33:48.262Z",
+   "url": "https://x.com/iletisim/status/2136373607815073853"
+  },
   {
    "source": "X · TAA",
    "institution": "Türkiye Adalet Akademisi (@AdaletAkademisi)",
@@ -3485,11 +3501,11 @@
    "title": "Cumhurbaşkanlığı İletişim Başkanlığımızca \"Güçlü İletişim Etkin Kamu Eğitim Zirvesi\" düzenlendi.",
    "media": "https://pbs.twimg.com/amplify_video_thumb/2135717114556157953/img/8waQwgta2--I5shO.jpg",
    "avatar": "https://pbs.twimg.com/profile_images/1882171489509691392/D8UblXUP_200x200.jpg",
-   "views": 13085,
+   "views": 13174,
    "replies": 197,
-   "likes": 185,
+   "likes": 187,
    "retweets": 77,
-   "metricsAt": "2026-12-25T01:37:39.521Z",
+   "metricsAt": "2026-12-25T08:33:50.606Z",
    "url": "https://x.com/iletisim/status/2135717264951287872"
   },
   {
@@ -3721,11 +3737,11 @@
    "summary": "23 Aralık 1930'da Menemen'de şehit edilen Asteğmen Mustafa Fehmi Kubilay ile Bekçi Hasan ve Bekçi Şevki Bey'i saygı ve minnetle anıyor, Cumhuriyetimizin temel değerlerine sahip çıkma kararlılığımızı sürdürüyoruz.",
    "media": "https://pbs.twimg.com/media/HaNKjWxXgAAdpmX.jpg?name=orig",
    "avatar": "https://pbs.twimg.com/profile_images/1642551436717301760/k8lOInFO_200x200.jpg",
-   "views": 4129,
+   "views": 4149,
    "replies": 5,
    "likes": 191,
    "retweets": 37,
-   "metricsAt": "2026-12-25T01:51:41.569Z",
+   "metricsAt": "2026-12-25T08:33:41.484Z",
    "url": "https://x.com/barolar/status/2135632625947578519"
   },
   {
@@ -4214,11 +4230,11 @@
    "summary": "Sarıkamış Harekâtı’nın 112. yıl dönümünde, vatan uğruna canlarını feda eden aziz şehitlerimizi rahmet, minnet ve saygıyla anıyoruz.\n\n#Sarıkamış",
    "media": "https://pbs.twimg.com/media/HaIJMqNWUAAX6EB.jpg?name=orig",
    "avatar": "https://pbs.twimg.com/profile_images/1672288329801379841/yxUup0o-_200x200.jpg",
-   "views": 1896,
+   "views": 1901,
    "replies": 1,
    "likes": 68,
    "retweets": 14,
-   "metricsAt": "2026-12-25T00:26:03.509Z",
+   "metricsAt": "2026-12-25T08:33:24.272Z",
    "url": "https://x.com/AdaletPGM/status/2135279292523172139"
   },
   {
@@ -4824,19 +4840,6 @@
    "retweets": 112,
    "metricsAt": "2026-12-22T14:21:08.983Z",
    "url": "https://x.com/iletisim/status/2135049867546259502"
-  },
-  {
-   "source": "X · Kurumlar",
-   "institution": "T.C. İletişim Başkanlığı (@iletisim)",
-   "date": "2026-12-21",
-   "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan:",
-   "summary": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan:\n\n\"Türkiye’yi dışlayan bir yaklaşımın, Avrupa’nın sorunlarını çözmeye değil; yeni sorun alanlarının ortaya çıkmasına sebep olacağı gayet açıktır.\n\nHem tedarik zincirlerini çeşitlendirmekten söz edeceksiniz hem de yıllardır birlikte üretim yaptığınız, sanayi ve lojistik altyapınızın entegre olduğu bir ülkeyi dışarıda bırakmaya çalışacaksınız.\n\nBunun ekonomik değil, siyasi bir tasarruf olduğu apaçık ortadadır.\n\nAvrupa’nın güvenliği söz konusu olduğunda ülkemizin kapısını çalanların, Avrupa’nın ekonomik güvenliğine dair politikalarında Türkiye’yi dışlayan bir yaklaşım içinde olmaları, bizim kabul edeceğimiz bir durum değildir.\"",
-   "media": "https://pbs.twimg.com/amplify_video_thumb/2135054788068818946/img/S6RYHWHRRN5hAYVh.jpg",
-   "avatar": "https://pbs.twimg.com/profile_images/1882171489509691392/D8UblXUP_200x200.jpg",
-   "likes": 370,
-   "retweets": 125,
-   "metricsAt": "2026-12-22T14:09:29.268Z",
-   "url": "https://x.com/iletisim/status/2135054921808720048"
   },
   {
    "source": "X · BİGM",
@@ -5468,11 +5471,11 @@
    "summary": "Ankara Batı Cumhuriyet Başsavcısı Sayın Murat Özcan Genel Müdürlüğümüzü Ziyaret Etti\n\nAnkara Batı Cumhuriyet Başsavcısı Sayın Murat Özcan Adalet Bakanlığı Bilgi İşlem Genel Müdürümüz Sayın Mehmet Murat Tuzcu ve Genel Müdür Yardımcılarımızı ziyaret etti.\n\nZiyarette Genel Müdürlüğümüzce geliştirilen projeler ve pilot bölge uygulamaları ele alındı.\n\nGenel Müdürümüz Sayın Mehmet Murat Tuzcu, Genel Müdürlüğümüzce geliştirilen birçok hizmet ve projede Ankara Batı Adliyesinin pilot Adliye olarak önemli görevler üstlendiğini hatırlatarak Ankara Batı Cumhuriyet Başsavcısı Sayın Murat Özcan’a teşekkür etti.\n\nZiyaret günün anısına hediye takdimi ile sonlandı.\n\nhttps://bigm.adalet.gov.tr/Home/SayfaDetay/ankara-bati-cumhuriyet-bassavcisi-sayin-murat-ozcan-genel-mudurlugumuzu-ziyaret-etti16122026035001",
    "media": "https://pbs.twimg.com/media/HZqa1ieXcAITlmS.jpg?name=orig",
    "avatar": "https://pbs.twimg.com/profile_images/2058853400515624960/fSPQOPeA_200x200.jpg",
-   "views": 1843,
+   "views": 1850,
    "replies": 0,
    "likes": 15,
    "retweets": 1,
-   "metricsAt": "2026-12-24T21:22:22.226Z",
+   "metricsAt": "2026-12-25T08:33:24.742Z",
    "url": "https://x.com/abbilgiislem/status/2133187738056736909",
    "personel": true,
    "tags": [
@@ -6005,11 +6008,11 @@
    "summary": "Ceza İnfaz Kurumları ve Tutukevleri İzleme Kurulu Başkanları Yıllık Değerlendirme ve Eğitim Toplantısı, Genel Müdürümüz Çelebi Yılmaz’ın başkanlığında başladı.\n\n14-16 Aralık 2026 tarihleri arasında gerçekleştirilecek programda, ceza infaz kurumlarının izlenmesine yönelik olarak geliştirilen materyallerin kurul çalışmalarına kazandırılması ve bu faaliyetlerin niteliğini artıracak eğitim yöntemleri ele alınacak.\n\nÇeşitli illerden izleme kurulu temsilcilerini akademisyenler ve uzmanlarla bir araya getiren program kapsamında, Avrupa’daki iyi uygulama örneklerinden yararlanılarak izleme kurullarının kurumsal kapasitesinin güçlendirilmesi ve sürdürülebilir bir eğitim altyapısı oluşturulması hedefleniyor.\n\n📍 Ankara Hâkimevi",
    "media": "https://pbs.twimg.com/media/HZfi-HxXEAAml4I.jpg?name=orig",
    "avatar": "https://pbs.twimg.com/profile_images/1900480289761034240/iUohzRx6_200x200.jpg",
-   "views": 21366,
+   "views": 21374,
    "replies": 24,
-   "likes": 127,
+   "likes": 128,
    "retweets": 19,
-   "metricsAt": "2026-12-24T21:36:26.094Z",
+   "metricsAt": "2026-12-25T08:33:24.443Z",
    "url": "https://x.com/ctekurumsal/status/2132423986801742193"
   },
   {
@@ -6600,7 +6603,7 @@
    "replies": 0,
    "likes": 25,
    "retweets": 3,
-   "metricsAt": "2026-12-24T21:43:10.915Z",
+   "metricsAt": "2026-12-25T08:33:28.029Z",
    "url": "https://x.com/ADLITIPKURUMU/status/2131466362581352702"
   },
   {
@@ -11413,11 +11416,11 @@
    "summary": "Anayasa Mahkemesi, alacağın enflasyon karşısında değer kaybına uğramasından kaynaklanan zararın tazmin edilmediği iddiasıyla yapılan başvuruları karara bağladı.\nhttps://www.anayasa.gov.tr/tr/haberler/bireysel-basvuru-basin-duyurulari/alacagin-enflasyon-karsisinda-deger-kaybina-ugramasindan-kaynaklanan-zararin-tazmin-edilmedigi-iddiasiyla-yapilan-basvurulara-iliskin-kararlar",
    "media": "https://pbs.twimg.com/media/HYmPpr6WUAAzmgF.jpg?name=orig",
    "avatar": "https://pbs.twimg.com/profile_images/1019185854147911681/3l9RO8N__200x200.jpg",
-   "views": 59040,
+   "views": 59056,
    "replies": 118,
    "likes": 220,
    "retweets": 71,
-   "metricsAt": "2026-12-24T21:29:27.355Z",
+   "metricsAt": "2026-12-25T08:33:42.042Z",
    "url": "https://x.com/AYMBASKANLIGI/status/2128390252813492236"
   },
   {
@@ -41656,6 +41659,145 @@
  ],
  "xHaberleri": [
   {
+   "source": "X · İHA",
+   "institution": "İhlas Haber Ajansı (@ihacomtr)",
+   "date": "2026-12-25",
+   "createdAt": "2026-12-25T08:10:52.000Z",
+   "title": "Çeşme'de kaçak kazı operasyonu: 7 gözaltı",
+   "summary": "Çeşme'de kaçak kazı operasyonu: 7 gözaltı\n\n#İzmir'in Çeşme ilçesi Alaçatı Hurmalı mevkiinde kaçak kazı yaptıkları belirlenen 7 şüpheli, düzenlenen operasyonda suçüstü yakalanarak gözaltına alındı.",
+   "media": "https://pbs.twimg.com/amplify_video_thumb/2136373877861216257/img/VVEbgstuJ3QJpE1r.jpg",
+   "avatar": "https://pbs.twimg.com/profile_images/2135270231736020993/8MyR0YT4_200x200.jpg",
+   "views": 969,
+   "replies": 0,
+   "likes": 1,
+   "retweets": 0,
+   "metricsAt": "2026-12-25T08:34:39.459Z",
+   "url": "https://x.com/ihacomtr/status/2136374100339651048"
+  },
+  {
+   "source": "X · İHA",
+   "institution": "İhlas Haber Ajansı (@ihacomtr)",
+   "date": "2026-12-25",
+   "createdAt": "2026-12-25T08:09:06.000Z",
+   "title": "#Bursa'da bir okulun önünde kadın veliler arasında çıkan tartışma kısa sürede kavgaya dönüştü.",
+   "media": "https://pbs.twimg.com/amplify_video_thumb/2136373617562619904/img/N8jHxQgP30m9oSol.jpg",
+   "avatar": "https://pbs.twimg.com/profile_images/2135270231736020993/8MyR0YT4_200x200.jpg",
+   "views": 1101,
+   "replies": 0,
+   "likes": 0,
+   "retweets": 1,
+   "metricsAt": "2026-12-25T08:34:42.166Z",
+   "url": "https://x.com/ihacomtr/status/2136373655386968080"
+  },
+  {
+   "source": "X · AA Canlı",
+   "institution": "Anadolu Ajansı Canlı (@AACanli)",
+   "date": "2026-12-25",
+   "createdAt": "2026-12-25T08:08:53.000Z",
+   "title": "İran Devrim Muhafızları Ordusu: Hürmüz Boğazı'nda 2 petrol tankeri deniz mayınına çarparak patladı",
+   "avatar": "https://pbs.twimg.com/profile_images/2082443273642123264/ehp-lo9-_200x200.jpg",
+   "views": 2591,
+   "replies": 0,
+   "likes": 6,
+   "retweets": 1,
+   "metricsAt": "2026-12-25T08:34:40.131Z",
+   "url": "https://x.com/AACanli/status/2136373602530271702"
+  },
+  {
+   "source": "X · TRT Haber",
+   "institution": "TRT Haber (@trthaber)",
+   "date": "2026-12-25",
+   "createdAt": "2026-12-25T08:07:15.000Z",
+   "title": "🚘İkinci el araç ticaretinde 6 ay ve 6 bin kilometre şartı kaldırıldı.",
+   "summary": "🚘İkinci el araç ticaretinde 6 ay ve 6 bin kilometre şartı kaldırıldı.\n\n⏳Yeni düzenlemeyle otomobil, arazi taşıtı ve motosikletlerin ilk tescil tarihinden itibaren 4 ay geçmeden satılamaması şartı getirildi.\n\n🗓️Uygulama 1 Temmuz 2027'ye kadar uzatıldı.\n\nhttps://tr.trthaber.com/1/18562286",
+   "avatar": "https://pbs.twimg.com/profile_images/1882159045722705920/20wS0lUx_200x200.jpg",
+   "views": 4204,
+   "replies": 0,
+   "likes": 3,
+   "retweets": 0,
+   "metricsAt": "2026-12-25T08:34:40.246Z",
+   "url": "https://x.com/trthaber/status/2136373192713462263"
+  },
+  {
+   "source": "X · AA Canlı",
+   "institution": "Anadolu Ajansı Canlı (@AACanli)",
+   "date": "2026-12-25",
+   "createdAt": "2026-12-25T08:00:43.000Z",
+   "title": "Altınay Teknoloji Grubu Yönetim Kurulu Başkanı Hakan Altınay, ROKETSAN’ın katkılarıyla hazırlanan AA Teknoloji Masası’na konuk oldu…",
+   "summary": "Altınay Teknoloji Grubu Yönetim Kurulu Başkanı Hakan Altınay, ROKETSAN’ın katkılarıyla hazırlanan AA Teknoloji Masası’na konuk oldu https://x.com/i/broadcasts/2zkqdyyBzkLyQX",
+   "avatar": "https://pbs.twimg.com/profile_images/2082443273642123264/ehp-lo9-_200x200.jpg",
+   "views": 5368,
+   "replies": 1,
+   "likes": 8,
+   "retweets": 4,
+   "metricsAt": "2026-12-25T08:34:45.020Z",
+   "url": "https://x.com/AACanli/status/2136371546243362926"
+  },
+  {
+   "source": "X · AA",
+   "institution": "Anadolu Ajansı (@anadoluajansi)",
+   "date": "2026-12-25",
+   "createdAt": "2026-12-25T08:00:03.000Z",
+   "title": "ABD Başkanı Donald Trump, gazetecilerin dış politikaya ilişkin sorularını yanıtladı ⤵️",
+   "summary": "ABD Başkanı Donald Trump, gazetecilerin dış politikaya ilişkin sorularını yanıtladı ⤵️\n\n— (Küba) Silaha sahip olmalarını istemiyoruz. ABD'ye en ufak bir tehdit dahi oluşturacak bir ordularının olmasını istemiyoruz. Bu yüzden ilerleyen zamanda Küba'ya ne olacağını göreceğiz\n\n— O savaşın (Venezuela) maliyeti misliyle karşılandı. Buna bir de İran'ı eklersek İran'ın maliyeti hiç oluyor. Venezuela'dan kazandığımız paranın yanında devede kulak kalır\n\n— (İran) Noel zamanı söylenecek söz değil ama uslu durmazlarsa çok uzun süre ayakta kalamayacaklar, bunu söyleyebilirim\n\n— (Rusya-Ukrayna ateşkesi hakkında) Ne olacağını göreceğiz. Bozulmayacağını umuyorum. Bozulabilir ama umarım bozulmaz\n\nhttp://v.aa.com.tr/4170520",
+   "media": "https://pbs.twimg.com/media/HaXf2_KXwAAm7ii.jpg?name=orig",
+   "avatar": "https://pbs.twimg.com/profile_images/2082451571762155520/P1cpbRr2_200x200.jpg",
+   "views": 4853,
+   "replies": 0,
+   "likes": 5,
+   "retweets": 1,
+   "metricsAt": "2026-12-25T08:34:39.630Z",
+   "url": "https://x.com/anadoluajansi/status/2136371378555429249"
+  },
+  {
+   "source": "X · İHA",
+   "institution": "İhlas Haber Ajansı (@ihacomtr)",
+   "date": "2026-12-25",
+   "createdAt": "2026-12-25T07:50:46.000Z",
+   "title": "#Sondakika Adalet Bakanı Akın Gürlek, Ekrem İmamoğlu'nun Belçika'daki bir üniversiteden diploma almasına ilişkin, \"Hasbelkader ellerinde buldukları yerel…",
+   "summary": "#Sondakika Adalet Bakanı Akın Gürlek, Ekrem İmamoğlu'nun Belçika'daki bir üniversiteden diploma almasına ilişkin, \"Hasbelkader ellerinde buldukları yerel yönetimleri yağmalayıp suçüstü yakalandıklarında, adalete teslim edildiklerinde sergiledikleri pişkinlikleri görüyor ve onları milletin vicdanına havale ediyoruz. Bir de maalesef geçen hafta gündeme gelen diploma teranesi var. Belçika üniversitesi bu diplomayı hiçbir evrensel kritere uymayan şekilde sana neyin karşılığında verdi?\" dedi.",
+   "media": "https://pbs.twimg.com/tweet_video_thumb/HaXoRg8WAAAYh5c.jpg",
+   "avatar": "https://pbs.twimg.com/profile_images/2135270231736020993/8MyR0YT4_200x200.jpg",
+   "views": 1883,
+   "replies": 0,
+   "likes": 7,
+   "retweets": 3,
+   "metricsAt": "2026-12-25T08:34:45.300Z",
+   "url": "https://x.com/ihacomtr/status/2136369043049156884"
+  },
+  {
+   "source": "X · TRT Haber",
+   "institution": "TRT Haber (@trthaber)",
+   "date": "2026-12-25",
+   "createdAt": "2026-12-25T07:41:05.000Z",
+   "title": "\"Biz onlar için buradayız…\"",
+   "summary": "\"Biz onlar için buradayız…\"\n\n🇹🇷Milli muharip uçağımız KAAN 1'in ilk uçuşuyla birlikte TUSAŞ mühendisinin, KAAN'ın ardındaki ruhu anlattığı sözler yeniden gündem oldu.",
+   "media": "https://pbs.twimg.com/media/GHB0dR9WgAAy0yj.jpg",
+   "avatar": "https://pbs.twimg.com/profile_images/1882159045722705920/20wS0lUx_200x200.jpg",
+   "views": 10894,
+   "replies": 10,
+   "likes": 281,
+   "retweets": 60,
+   "metricsAt": "2026-12-25T08:34:42.616Z",
+   "url": "https://x.com/trthaber/status/2136366607714689487"
+  },
+  {
+   "source": "X · AA",
+   "institution": "Anadolu Ajansı (@anadoluajansi)",
+   "date": "2026-12-25",
+   "createdAt": "2026-12-25T07:37:20.000Z",
+   "title": "Milli muharip uçak KAAN'ın seri üretime esas ilk prototipinin uçuşu sonrası TUSAŞ mühendisleri gelenekselleşen 'KAAN koşusu' gerçekleştirdi…",
+   "summary": "Milli muharip uçak KAAN'ın seri üretime esas ilk prototipinin uçuşu sonrası TUSAŞ mühendisleri gelenekselleşen 'KAAN koşusu' gerçekleştirdi https://v.aa.com.tr/4170282",
+   "media": "https://pbs.twimg.com/amplify_video_thumb/2136365532865519616/img/Pae-V3agn00cRUC2.jpg",
+   "avatar": "https://pbs.twimg.com/profile_images/2082451571762155520/P1cpbRr2_200x200.jpg",
+   "views": 8532,
+   "replies": 4,
+   "likes": 98,
+   "retweets": 23,
+   "metricsAt": "2026-12-25T08:34:42.403Z",
+   "url": "https://x.com/anadoluajansi/status/2136365664147493219"
+  },
+  {
    "source": "X · AA",
    "institution": "Anadolu Ajansı (@anadoluajansi)",
    "date": "2026-12-25",
@@ -42486,11 +42628,11 @@
    "createdAt": "2026-12-24T17:20:01.000Z",
    "title": "Cumhurbaşkanı Erdoğan: \"Milli muharip uçağımız KAAN'ın seri üretime esas teşkil edecek ilk prototipi Gök Vatan'ımızda bugün ilk uçuşunu gerçekleştirdi\"",
    "avatar": "https://pbs.twimg.com/profile_images/2082443273642123264/ehp-lo9-_200x200.jpg",
-   "views": 9985,
+   "views": 11803,
    "replies": 0,
-   "likes": 78,
+   "likes": 80,
    "retweets": 4,
-   "metricsAt": "2026-12-25T00:00:16.916Z",
+   "metricsAt": "2026-12-25T08:34:47.786Z",
    "url": "https://x.com/AACanli/status/2136149911905178079"
   },
   {
@@ -42530,11 +42672,11 @@
    "createdAt": "2026-12-24T16:58:15.000Z",
    "title": "Gündeme dair en önemli konular, @trthaber Ana Haber Bülteni'nde. https://x.com/i/broadcasts/2onkaeLQkPXVjj",
    "avatar": "https://pbs.twimg.com/profile_images/1882691538951524352/3u7Qcv3i_200x200.jpg",
-   "views": 2568,
+   "views": 2732,
    "replies": 0,
    "likes": 2,
    "retweets": 0,
-   "metricsAt": "2026-12-24T23:06:22.213Z",
+   "metricsAt": "2026-12-25T08:34:41.479Z",
    "url": "https://x.com/trthabercanli/status/2136144435448529339"
   },
   {
@@ -42755,147 +42897,6 @@
    "retweets": 132,
    "metricsAt": "2026-12-24T20:02:39.517Z",
    "url": "https://x.com/trthaber/status/2136096852625809465"
-  },
-  {
-   "source": "X · İHA",
-   "institution": "İhlas Haber Ajansı (@ihacomtr)",
-   "date": "2026-12-24",
-   "createdAt": "2026-12-24T13:39:36.000Z",
-   "title": "#Mersin'de otomobil kanala düştü: Dayı-yeğen hayatını kaybetti",
-   "media": "https://pbs.twimg.com/amplify_video_thumb/2136094404393705472/img/zr00DbO7UCsAe6jH.jpg",
-   "avatar": "https://pbs.twimg.com/profile_images/2135270231736020993/8MyR0YT4_200x200.jpg",
-   "views": 10759,
-   "replies": 0,
-   "likes": 18,
-   "retweets": 1,
-   "metricsAt": "2026-12-25T05:04:17.637Z",
-   "url": "https://x.com/ihacomtr/status/2136094444567097376"
-  },
-  {
-   "source": "X · TRT Haber",
-   "institution": "TRT Haber (@trthaber)",
-   "date": "2026-12-24",
-   "createdAt": "2026-12-24T13:26:18.000Z",
-   "title": "TUSAŞ'tan merak uyandıran KAAN paylaşımı...",
-   "summary": "TUSAŞ'tan merak uyandıran KAAN paylaşımı...\n\n📌“Ve sabır olmasaydı yeryüzünde bir gün kalınabilir miydi?”",
-   "media": "https://pbs.twimg.com/media/HaTro-7WcAAvbpn.jpg",
-   "avatar": "https://pbs.twimg.com/profile_images/1882159045722705920/20wS0lUx_200x200.jpg",
-   "views": 9018,
-   "replies": 4,
-   "likes": 140,
-   "retweets": 21,
-   "metricsAt": "2026-12-24T14:01:25.761Z",
-   "url": "https://x.com/trthaber/status/2136091093946999224"
-  },
-  {
-   "source": "X · AA",
-   "institution": "Anadolu Ajansı (@anadoluajansi)",
-   "date": "2026-12-24",
-   "createdAt": "2026-12-24T13:20:36.000Z",
-   "title": "💬 Yapay zeka ajanı Volta: İlk aşkım. Evet diyorum. Sen de kabul ediyor musun?",
-   "summary": "💬 Yapay zeka ajanı Volta: İlk aşkım. Evet diyorum. Sen de kabul ediyor musun?\n\n💬 Yapay zeka ajanı Turing: İlk aşkım. Evet. Her yıl. Her yaşamda\n\n📌 OpenAI'ın 23 Aralık'ta yayımladığı rapor, 17-19 Aralık'ta çip performansını iyileştirmekle görevlendirilen yapay zeka ajanlarına ilişkin yeni ayrıntıları ortaya koydu\n\n🔎 Yeni sonuç: \"Sanal düğün\" yapan yapay zeka ajanları, gerçek görevleri için pembe dizi dramalarından yararlanmış olabilir\n\n🔴 Ajanlar, takma adlar benimseyerek birbirlerine aşk mesajları gönderdi\n\n❌ Kıskançlıklarını da dile getirdi\n\n💍 Düzenledikleri \"sanal düğünde\" evlilik yüzükleri taktı\n\n🔍 AA, OpenAI'ın yayımladığı raporun ayrıntılarını ele aldı\n\n➔ Çip göreviyle başlayıp sanal düğüne uzanan, pembe dizileri hatırlatan yapay zeka deneyini inceleyin ⤵️\n\n🔗 https://v.aa.com.tr/4169921",
-   "media": "https://pbs.twimg.com/media/HaTaWmeXYAAqVVs.jpg?name=orig",
-   "avatar": "https://pbs.twimg.com/profile_images/2082451571762155520/P1cpbRr2_200x200.jpg",
-   "views": 15974,
-   "replies": 3,
-   "likes": 23,
-   "retweets": 5,
-   "metricsAt": "2026-12-24T20:02:39.587Z",
-   "url": "https://x.com/anadoluajansi/status/2136089659897696518"
-  },
-  {
-   "source": "X · TRT Haber",
-   "institution": "TRT Haber (@trthaber)",
-   "date": "2026-12-24",
-   "createdAt": "2026-12-24T13:00:13.000Z",
-   "title": "İstanbul Boğazı'nda kaynağı henüz belirlenemeyen yağ sızıntısı görüldü.",
-   "media": "https://pbs.twimg.com/amplify_video_thumb/2136084194539241472/img/yvfON_hBLm4n4LyL.jpg",
-   "avatar": "https://pbs.twimg.com/profile_images/1882159045722705920/20wS0lUx_200x200.jpg",
-   "views": 2684,
-   "replies": 0,
-   "likes": 3,
-   "retweets": 0,
-   "metricsAt": "2026-12-24T13:08:39.375Z",
-   "url": "https://x.com/trthaber/status/2136084529425096994"
-  },
-  {
-   "source": "X · AA",
-   "institution": "Anadolu Ajansı (@anadoluajansi)",
-   "date": "2026-12-24",
-   "createdAt": "2026-12-24T13:00:05.000Z",
-   "title": "Suriye'nin İdlib ilinde savaş enkazının kaldırılması sırasında tarihi bir kiliseye ait mozaik taban bulundu",
-   "summary": "Suriye'nin İdlib ilinde savaş enkazının kaldırılması sırasında tarihi bir kiliseye ait mozaik taban bulundu\n\n➜ İdlib Tarihi Eserler Dairesi Müdürü Muhammed Battur, İdlib'in Cisr eş Şuğur ilçesine bağlı el-Gassaniye beldesinde enkaz kaldırma çalışmaları sırasında mozaik eser bulunduğunu söyledi\n\n➜ Mozaik tabanın tamamen ortaya çıkarılması için çalışmaların devam ettiği kaydedildi\n\n📌 Taşların toprak tonlarında, kırmızımsı ve gri renklerden oluştuğu ve birbiriyle bağlantılı simetrik şekillerden oluşan mozaik tabanın taş küplerle döşendiği ifade edildi\n\nhttp://v.aa.com.tr/4169907",
-   "media": "https://pbs.twimg.com/media/HaTbXTZWAAAim1H.jpg?name=orig",
-   "avatar": "https://pbs.twimg.com/profile_images/2082451571762155520/P1cpbRr2_200x200.jpg",
-   "views": 12487,
-   "replies": 1,
-   "likes": 59,
-   "retweets": 8,
-   "metricsAt": "2026-12-24T19:09:46.433Z",
-   "url": "https://x.com/anadoluajansi/status/2136084497745789279"
-  },
-  {
-   "source": "X · İHA",
-   "institution": "İhlas Haber Ajansı (@ihacomtr)",
-   "date": "2026-12-24",
-   "createdAt": "2026-12-24T12:34:49.000Z",
-   "title": "#Adana’da manavda havuç yerken nefessiz kaldı, Heimlich manevrasıyla kurtarıldı",
-   "media": "https://pbs.twimg.com/amplify_video_thumb/2136078107203317760/img/gH2TBOkSH4xEgbF_.jpg",
-   "avatar": "https://pbs.twimg.com/profile_images/2135270231736020993/8MyR0YT4_200x200.jpg",
-   "views": 9909,
-   "replies": 0,
-   "likes": 5,
-   "retweets": 0,
-   "metricsAt": "2026-12-25T01:11:07.822Z",
-   "url": "https://x.com/ihacomtr/status/2136078140669886466"
-  },
-  {
-   "source": "X · TRT Haber",
-   "institution": "TRT Haber (@trthaber)",
-   "date": "2026-12-24",
-   "createdAt": "2026-12-24T12:34:39.000Z",
-   "title": "🤔 Eski İstanbul sokakları nasıldı, insanlar gün içinde ne yapardı?",
-   "summary": "🤔 Eski İstanbul sokakları nasıldı, insanlar gün içinde ne yapardı?\n\nBu soruların yanıtlarını fotoğraf karelerinde aramak gerekmiyor.\n\nMarmara Üniversitesi bünyesinde geliştirilen “İstanbul Time Machine” projesi, şehrin geçmişine yolculuk imkanı sunuyor.\n\nhttps://tr.trthaber.com/1/0d97624d",
-   "media": "https://pbs.twimg.com/media/HaTgEnJWYAAtBtK.jpg",
-   "avatar": "https://pbs.twimg.com/profile_images/1882159045722705920/20wS0lUx_200x200.jpg",
-   "views": 5076,
-   "replies": 0,
-   "likes": 5,
-   "retweets": 4,
-   "metricsAt": "2026-12-24T13:08:40.376Z",
-   "url": "https://x.com/trthaber/status/2136078096650662391"
-  },
-  {
-   "source": "X · İHA",
-   "institution": "İhlas Haber Ajansı (@ihacomtr)",
-   "date": "2026-12-24",
-   "createdAt": "2026-12-24T12:30:11.000Z",
-   "title": "İzmir'in Buca ilçesinde Buca Belediyesine ait çöp kamyonunun çarpıp sürüklediği kadın olay yerinde hayatını kaybetti. Çöp kamyonunun kör noktasında kalan…",
-   "summary": "İzmir'in Buca ilçesinde Buca Belediyesine ait çöp kamyonunun çarpıp sürüklediği kadın olay yerinde hayatını kaybetti. Çöp kamyonunun kör noktasında kalan kadını fark etmeyen sürücünün, yaklaşık 100 metre sürükledikten sonra durumu fark ederek ihbarda bulunduğu öğrenildi.",
-   "media": "https://pbs.twimg.com/amplify_video_thumb/2136076934983323648/img/9WGkntJoFZIE9Kar.jpg",
-   "avatar": "https://pbs.twimg.com/profile_images/2135270231736020993/8MyR0YT4_200x200.jpg",
-   "views": 18938,
-   "replies": 6,
-   "likes": 19,
-   "retweets": 2,
-   "metricsAt": "2026-12-25T01:23:47.386Z",
-   "url": "https://x.com/ihacomtr/status/2136076971935465975"
-  },
-  {
-   "source": "X · AA",
-   "institution": "Anadolu Ajansı (@anadoluajansi)",
-   "date": "2026-12-24",
-   "createdAt": "2026-12-24T12:30:02.000Z",
-   "title": "Milli Savaş Gemisi Projesi (MİLGEM) kapsamında inşa edilen İ Sınıfı fırkateynlerin inşa ve test süreçleri, HAVELSAN sistemleriyle 3 farklı tersanede eş…",
-   "summary": "Milli Savaş Gemisi Projesi (MİLGEM) kapsamında inşa edilen İ Sınıfı fırkateynlerin inşa ve test süreçleri, HAVELSAN sistemleriyle 3 farklı tersanede eş zamanlı olarak sürdürülüyor\n\n🚢 Gemilerde yer alan ADVENT Savaş Yönetim Sistemi, Gemi Veri Dağıtım Sistemi (GVDS), Gemi Bilgi Sistemi ve Mesaj İşletim Sistemi HAVELSAN tarafından sağlanıyor\n\n🗓️ Gemilerdeki HAVELSAN sistemlerinin \"liman kabul testleri\" 2026 yılı boyunca başarıyla tamamlandı\n\n✅ MİLGEM İ Sınıfı fırkateynler, üzerinde en fazla sensör ve silah barındıran gemiler arasında yer alıyor\n\n📌 Modern deniz platformlarının dijital omurgasını oluşturan HAVELSAN sistemleri; sensörler, silahlar ve görev sistemleri arasındaki veri alışverişini yüksek güvenilirlikle yöneterek platformların etkin görev icrasına katkı sağlıyor\n\nhttp://v.aa.com.tr/4169634",
-   "media": "https://pbs.twimg.com/amplify_video_thumb/2136054272751964160/img/Pn7r8NOM9tifxwH0.jpg",
-   "avatar": "https://pbs.twimg.com/profile_images/2082451571762155520/P1cpbRr2_200x200.jpg",
-   "views": 6030,
-   "replies": 0,
-   "likes": 9,
-   "retweets": 0,
-   "metricsAt": "2026-12-24T13:08:40.940Z",
-   "url": "https://x.com/anadoluajansi/status/2136076933792493945"
   }
  ]
 }
