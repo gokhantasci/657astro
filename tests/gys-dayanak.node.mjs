@@ -9,8 +9,8 @@ const agac = JSON.parse(readFileSync(new URL('../src/data/gys-agac.json', import
 test('hiçbir soruda arşiv kodu dayanak olarak görünmez', () => {
   assert.deepEqual(havuz.filter((s) => /[A-Z]+_[A-Z]+_\d+/.test(dayanakMetni(s))).map((s) => s.id), []);
   const bul = (id) => dayanakMetni(havuz.find((s) => s.id === id));
-  assert.equal(bul('eh-adl-07818'), '5442 sayılı İl İdaresi Kanunu');
-  assert.equal(bul('eh-adl-07415'), '5393 sayılı Belediye Kanunu');
+  assert.equal(bul('eh-adl-07818'), '5442 s.K. m.2'); // 25.12'de madde atfı eklendi
+  assert.equal(bul('eh-adl-07415'), '5393 s.K. m.6');
   assert.equal(bul('eh-adl-08275'), '5302 sayılı Kanun m. 15');
 });
 

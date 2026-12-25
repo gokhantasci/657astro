@@ -2,16 +2,16 @@
 
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
-Son üretim: 2026-12-21
+Son üretim: 2026-12-25
 
 ## Özet
 
 - Toplam kayıt (dosyalar arası kopya dahil): **37140**
-- Benzersiz etkin soru kimliği: **18156**
-- Aktif (`pasif` değil): **18156**
-- Pasif (karantina/bekleyen dâhil): **18984**
+- Benzersiz etkin soru kimliği: **18149**
+- Aktif (`pasif` değil): **18149**
+- Pasif (karantina/bekleyen dâhil): **18991**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18156 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18149 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -56,10 +56,15 @@ Son üretim: 2026-12-21
 | `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.` | 2 |
 | `guven-esigi-altinda: Kanun metnindeki nominal 500 TL ceza tutarı uygulamada yeniden değerleme ile farklı olabilir; güncel tutar kanıtlanamadı.` | 2 |
 | `sistemde-tekrar: aynı soru kökü başka kayıtta` | 2 |
+| `Doğru şık madde hükmü değil, bölüm başlığı veya ek metni (25.12.2026 taraması).` | 2 |
 | `dot-soru-denetim-duzenleme-gerekli-7578` | 1 |
+| `Sorulan vekâlet ücreti fıkrası 657 ek maddelerinde yürürlükte değil (25.12.2026)` | 1 |
+| `Ek 24 avans ödemeleriyle ilgili; sorunun dayanağı yanlış (25.12.2026)` | 1 |
 | `hatali-madde-atfi-ek43-ek8` | 1 |
 | `pilot-bagimsiz-arsiv-cetveli-birlesik-hucre` | 1 |
 | `pilot-resmi-kaynak-mukerrer` | 1 |
+| `Denetim kaydı fnd_2adfcae4f3c38ad103b41e3c: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)` | 1 |
+| `Denetim kaydı fnd_66624e99a2064a2f008f235f: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)` | 1 |
 | `k955-cmk-253-3-bagimsiz-kabul-bekliyor` | 1 |
 | `pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz` | 1 |
 | `guven-esigi-altinda: 657 m.53 metni Devlet Personel Başkanlığı der; kurum 2018 CBK ile kaldırıldı, görev devri nedeniyle güncellik kanıtlanamadı.` | 1 |
@@ -96,6 +101,7 @@ Son üretim: 2026-12-21
 | `guven-esigi-altinda: Metindeki 'Çalışma, Sosyal Hizmetler ve Aile Bakanlığı' güncel olmayan bakanlık adı; güncel muhatap kanıtlanamadı.` | 1 |
 | `guven-esigi-altinda: 5442 m.2/C'deki Bayındırlık ile Sağlık ve Sosyal Yardım Bakanlıkları artık mevcut değil; hüküm güncel değil.` | 1 |
 | `pilot-bagimsiz-gizlilik-derecesi-guncel-hukum-uyusmazligi` | 1 |
+| `Denetim kaydı fnd_87e7d28d0f4954207e321d2b: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)` | 1 |
 
 ## Dosyalara göre
 
@@ -108,7 +114,7 @@ Son üretim: 2026-12-21
 | `gys-sorular-cikmis-ortak.json` | 110 | 69 | 41 | 0 |
 | `gys-sorular-cmk-yakalama.json` | 10 | 9 | 1 | 0 |
 | `gys-sorular-dot-uretim.json` | 1 | 1 | 0 | 0 |
-| `gys-sorular-eh-657.json` | 1243 | 1114 | 129 | 0 |
+| `gys-sorular-eh-657.json` | 1243 | 1112 | 131 | 0 |
 | `gys-sorular-eh-adalet-personel.json` | 809 | 736 | 73 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 598 | 9 | 0 |
 | `gys-sorular-eh-eksik-dersler.json` | 756 | 629 | 127 | 0 |
@@ -116,7 +122,7 @@ Son üretim: 2026-12-21
 | `gys-sorular-eh-magdur-aile.json` | 1902 | 1632 | 270 | 0 |
 | `gys-sorular-eh-mali-ihale.json` | 476 | 469 | 7 | 0 |
 | `gys-sorular-eh-ortak.json` | 1984 | 1774 | 210 | 0 |
-| `gys-sorular-eh-tebligat.json` | 201 | 96 | 105 | 0 |
+| `gys-sorular-eh-tebligat.json` | 201 | 94 | 107 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 375 | 68 | 0 |
 | `gys-sorular-eh-yargi.json` | 2531 | 2246 | 285 | 0 |
 | `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |
@@ -133,7 +139,7 @@ Son üretim: 2026-12-21
 | `gys-sorular-kamusinav-parti2.json` | 40 | 0 | 40 | 0 |
 | `gys-sorular-kamusinav-parti3.json` | 40 | 0 | 40 | 0 |
 | `gys-sorular-kamusinav-resmi-eslesme.json` | 292 | 219 | 73 | 0 |
-| `gys-sorular-kamusinav-resmi-uretim.json` | 81 | 79 | 2 | 0 |
+| `gys-sorular-kamusinav-resmi-uretim.json` | 81 | 78 | 3 | 0 |
 | `gys-sorular-kamusinav-semantik.json` | 585 | 0 | 585 | 0 |
 | `gys-sorular-kamusinav-uyarlanmis.json` | 204 | 199 | 5 | 0 |
 | `gys-sorular-kamusinav-verified.json` | 1 | 1 | 0 | 0 |
@@ -189,7 +195,7 @@ Son üretim: 2026-12-21
 | `gys-sorular-sorutxt-ortak.json` | 50 | 48 | 2 | 0 |
 | `gys-sorular-sorutxt-parti2.json` | 40 | 40 | 0 | 0 |
 | `gys-sorular-sorutxt-parti3.json` | 40 | 40 | 0 | 0 |
-| `gys-sorular-sorutxt-resmi-uretim.json` | 988 | 940 | 48 | 0 |
+| `gys-sorular-sorutxt-resmi-uretim.json` | 988 | 938 | 50 | 0 |
 | `gys-sorular-uds-gida-mimar-ozgun.json` | 96 | 96 | 0 | 0 |
 | `gys-sorular-uds-insan-hizmetleri-ozgun.json` | 98 | 98 | 0 | 0 |
 | `gys-sorular-uds-konu.json` | 45 | 22 | 23 | 0 |

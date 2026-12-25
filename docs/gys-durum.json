@@ -1,17 +1,17 @@
 {
-  "tarih": "2026-12-21",
+  "tarih": "2026-12-25",
   "testNotu": null,
   "toplam": {
     "toplam": 37140,
-    "aktif": 18156,
-    "pasif": 18984,
+    "aktif": 18149,
+    "pasif": 18991,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18156
+    "benzersizAktif": 18149
   },
   "paketDogrulama": {
-    "aktif": 18156,
-    "kaynakSha256": "ebd85d2298d73eecf7322c736b4d83e1c839bff23c4a2f6a9d3889015a4763d9",
-    "paketSha256": "ebd85d2298d73eecf7322c736b4d83e1c839bff23c4a2f6a9d3889015a4763d9"
+    "aktif": 18149,
+    "kaynakSha256": "8200a471f10f3da38d94ffb65f459233d14c4e756981b4bc1568692061a7c002",
+    "paketSha256": "8200a471f10f3da38d94ffb65f459233d14c4e756981b4bc1568692061a7c002"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1078,
@@ -22,6 +22,8 @@
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
     "dot-soru-denetim-duzenleme-gerekli-7578": 1,
+    "Sorulan vekâlet ücreti fıkrası 657 ek maddelerinde yürürlükte değil (25.12.2026)": 1,
+    "Ek 24 avans ödemeleriyle ilgili; sorunun dayanağı yanlış (25.12.2026)": 1,
     "hatali-madde-atfi-ek43-ek8": 1,
     "kaynak-cevap-anlam-denetimi-bekliyor": 18,
     "tekrar-eden-soru-k1114": 6,
@@ -41,6 +43,8 @@
     "aciklama-yer-tutucu-incelemede": 3,
     "dot-soru-denetim-karantina-1cbk-mulga-iptal": 11,
     "dot-soru-denetim-duzenleme-gerekli-5442-5393": 6,
+    "Denetim kaydı fnd_2adfcae4f3c38ad103b41e3c: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)": 1,
+    "Denetim kaydı fnd_66624e99a2064a2f008f235f: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)": 1,
     "tebligat-yonetmeligi-kaynak-incelemede": 141,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
     "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
@@ -85,6 +89,7 @@
     "guven-esigi-altinda: Metindeki 'Çalışma, Sosyal Hizmetler ve Aile Bakanlığı' güncel olmayan bakanlık adı; güncel muhatap kanıtlanamadı.": 1,
     "guven-esigi-altinda: 5442 m.2/C'deki Bayındırlık ile Sağlık ve Sosyal Yardım Bakanlıkları artık mevcut değil; hüküm güncel değil.": 1,
     "sistemde-tekrar: aynı soru kökü başka kayıtta": 2,
+    "Doğru şık madde hükmü değil, bölüm başlığı veya ek metni (25.12.2026 taraması).": 2,
     "semantik-cevap-dogrulamasi-bekliyor": 213,
     "yeniden-inceleme-bekliyor": 361,
     "dusuk-guven-incelemede": 16,
@@ -92,7 +97,8 @@
     "sik-uzunlugu-ipucu-yeniden-yazim-bekliyor": 6,
     "tekrar-eden-kok-k1112": 4,
     "pilot-bagimsiz-gizlilik-derecesi-guncel-hukum-uyusmazligi": 1,
-    "kural-denetimi-bekliyor": 6
+    "kural-denetimi-bekliyor": 6,
+    "Denetim kaydı fnd_87e7d28d0f4954207e321d2b: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)": 1
   },
   "dosyalar": [
     {
@@ -169,8 +175,8 @@
     {
       "dosya": "gys-sorular-eh-657.json",
       "toplam": 1243,
-      "aktif": 1114,
-      "pasif": 129,
+      "aktif": 1112,
+      "pasif": 131,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "sistemde-tekrar": 39,
@@ -179,6 +185,8 @@
         "dot-soru-denetim-karantina-7573": 5,
         "dot-soru-denetim-duzenleme-gerekli-104f": 11,
         "dot-soru-denetim-duzenleme-gerekli-7578": 1,
+        "Sorulan vekâlet ücreti fıkrası 657 ek maddelerinde yürürlükte değil (25.12.2026)": 1,
+        "Ek 24 avans ödemeleriyle ilgili; sorunun dayanağı yanlış (25.12.2026)": 1,
         "hatali-madde-atfi-ek43-ek8": 1
       }
     },
@@ -280,11 +288,13 @@
     {
       "dosya": "gys-sorular-eh-tebligat.json",
       "toplam": 201,
-      "aktif": 96,
-      "pasif": 105,
+      "aktif": 94,
+      "pasif": 107,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 5,
+        "Denetim kaydı fnd_2adfcae4f3c38ad103b41e3c: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)": 1,
+        "Denetim kaydı fnd_66624e99a2064a2f008f235f: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)": 1,
         "tebligat-yonetmeligi-kaynak-incelemede": 96,
         "sistemde-tekrar": 4
       }
@@ -498,11 +508,12 @@
     {
       "dosya": "gys-sorular-kamusinav-resmi-uretim.json",
       "toplam": 81,
-      "aktif": 79,
-      "pasif": 2,
+      "aktif": 78,
+      "pasif": 3,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "tebligat-yonetmeligi-kaynak-incelemede": 2
+        "tebligat-yonetmeligi-kaynak-incelemede": 2,
+        "Doğru şık madde hükmü değil, bölüm başlığı veya ek metni (25.12.2026 taraması).": 1
       }
     },
     {
@@ -991,12 +1002,14 @@
     {
       "dosya": "gys-sorular-sorutxt-resmi-uretim.json",
       "toplam": 988,
-      "aktif": 940,
-      "pasif": 48,
+      "aktif": 938,
+      "pasif": 50,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "kural-denetimi-bekliyor": 6,
-        "tebligat-yonetmeligi-kaynak-incelemede": 42
+        "Denetim kaydı fnd_87e7d28d0f4954207e321d2b: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)": 1,
+        "tebligat-yonetmeligi-kaynak-incelemede": 42,
+        "Doğru şık madde hükmü değil, bölüm başlığı veya ek metni (25.12.2026 taraması).": 1
       }
     },
     {
