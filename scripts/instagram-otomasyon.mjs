@@ -324,7 +324,9 @@ const BBK_YASI_GUN = 7;
 const bbkBaslikAnahtari = s => String(s)
   .replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr-TR')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i')
-  .replace(/[^a-z0-9]+/g, ' ').trim();
+  .replace(/[^a-z0-9]+/g, ' ').trim()
+  // Kurullar aynı duyuruyu iki yazımla yayımlıyor; tek gönderi çıksın.
+  .replace(/\bret edilen/g, 'reddedilen');
 
 function bbkIsleri(haberler, bugun) {
   const gruplar = new Map();

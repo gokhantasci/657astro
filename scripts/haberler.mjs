@@ -113,18 +113,21 @@ export const baslikDuzelt = t => /[a-zçğıöşü]/u.test(t) ? t : t.replace(/[
 // "27.10.2026", "27/10/2026", "27-10-2026", "2026-10-27" → "2026-10-27"
 const AYLAR_TR = { ocak: 1, subat: 2, mart: 3, nisan: 4, mayis: 5, haziran: 6, temmuz: 7, agustos: 8, eylul: 9, ekim: 10, kasim: 11, aralik: 12 };
 const normAy = s => temiz(s).replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
-const turkceGunAyTarihi = (gunStr, ayStr, ipucu = '') => {
+export const turkceGunAyTarihi = (gunStr, ayStr, ipucu = '', simdi = new Date()) => {
+  // Başlık ya da adresteki yıl çoğu zaman sınav gününe aittir; yayın tarihi ileri bir gün olamaz.
+  const sinir = new Date(simdi.getTime() + 2 * 864e5).toISOString().slice(0, 10);
   const ip = temiz(ipucu);
   const kisa = ip.match(/(\d{1,2})\.(\d{1,2})\.(\d{2})(?!\d)/);
-  if (kisa) return `20${kisa[3]}-${kisa[2].padStart(2, '0')}-${kisa[1].padStart(2, '0')}`;
+  const kisaTarih = kisa && `20${kisa[3]}-${kisa[2].padStart(2, '0')}-${kisa[1].padStart(2, '0')}`;
+  if (kisaTarih && kisaTarih <= sinir) return kisaTarih;
   const gMatch = temiz(gunStr).match(/\d{1,2}/);
   const ay = AYLAR_TR[normAy(ayStr)];
   if (!gMatch || !ay) return '';
-  const simdi = new Date();
   const buYil = simdi.getUTCFullYear();
   const buAy = simdi.getUTCMonth() + 1;
   const yilEs = ip.match(/\b(202[3-9])\b/);
-  const yil = yilEs ? Number(yilEs[1]) : (ay > buAy + 1 ? buYil - 1 : buYil);
+  const yilli = y => `${y}-${String(ay).padStart(2, '0')}-${gMatch[0].padStart(2, '0')}`;
+  const yil = yilEs && yilli(yilEs[1]) <= sinir ? Number(yilEs[1]) : (ay > buAy + 1 ? buYil - 1 : buYil);
   return `${yil}-${String(ay).padStart(2, '0')}-${gMatch[0].padStart(2, '0')}`;
 };
 export const tarihOku = s => {
