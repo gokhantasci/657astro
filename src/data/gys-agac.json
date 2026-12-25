@@ -1486,8 +1486,14 @@
                               "kod": "5235"
                             },
                             "bolumler": [
-                              "5235:adli-yargi"
-                            ]
+                              "5235:adli-yargi",
+                              "yargi:komisyon-orgut"
+                            ],
+                            "bolumMevzuati": {
+                              "yargi:komisyon-orgut": [
+                                "5235"
+                              ]
+                            }
                           },
                           {
                             "id": "yim-ortak-komisyon-2576",
@@ -1497,8 +1503,14 @@
                               "kod": "2576"
                             },
                             "bolumler": [
-                              "2576:bim-idare-vergi"
-                            ]
+                              "2576:bim-idare-vergi",
+                              "yargi:komisyon-orgut"
+                            ],
+                            "bolumMevzuati": {
+                              "yargi:komisyon-orgut": [
+                                "2576"
+                              ]
+                            }
                           },
                           {
                             "id": "yim-ortak-komisyon-adli-yazi",
@@ -1657,16 +1669,28 @@
                             "ad": "a) 5235 sayılı Adli Yargı Kuruluş Kanunu",
                             "tur": "unite",
                             "bolumler": [
-                              "5235:adli-yargi"
-                            ]
+                              "5235:adli-yargi",
+                              "yargi:komisyon-orgut"
+                            ],
+                            "bolumMevzuati": {
+                              "yargi:komisyon-orgut": [
+                                "5235"
+                              ]
+                            }
                           },
                           {
                             "id": "yim-2576",
                             "ad": "b) 2576 sayılı BİM, İdare ve Vergi Mahkemeleri Kuruluş Kanunu",
                             "tur": "unite",
                             "bolumler": [
-                              "2576:bim-idare-vergi"
-                            ]
+                              "2576:bim-idare-vergi",
+                              "yargi:komisyon-orgut"
+                            ],
+                            "bolumMevzuati": {
+                              "yargi:komisyon-orgut": [
+                                "2576"
+                              ]
+                            }
                           }
                         ]
                       },
