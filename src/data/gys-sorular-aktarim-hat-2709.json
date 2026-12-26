@@ -285,5 +285,251 @@
   "uretenModel": "gemini-4-hydrogen-medium",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2709-0008",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 23",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "23"
+   }
+  ],
+  "soru": "2709 sayılı Türkiye Cumhuriyeti Anayasası'nın yerleşme ve seyahat hürriyetine ilişkin düzenlemesi çerçevesinde aşağıdakilerden hangisi doğrudur?",
+  "dogru": [
+   "Vatandaşın yurt dışına çıkma hürriyeti, suç soruşturması veya kovuşturması sebebiyle hâkim kararına bağlı olarak sınırlanabilir."
+  ],
+  "yanlis": [
+   "Vatandaşın yurt dışına çıkma hürriyeti, suç soruşturması veya kovuşturması sebebiyle Cumhuriyet savcısının yazılı emrine bağlı olarak sınırlanabilir.",
+   "Vatandaşın yurt dışına çıkma hürriyeti, suç işlenmesini önlemek ve kamu mallarını korumak amacıyla hâkim kararına bağlı olarak sınırlanabilir.",
+   "Seyahat hürriyeti, sosyal ve ekonomik gelişmeyi sağlamak amacıyla kanunla sınırlanabilir.",
+   "Yerleşme hürriyeti, suç soruşturması ve kovuşturması sebebiyle kanunla sınırlanabilir.",
+   "Vatandaşın yurt dışına çıkma hürriyeti, vergi ve askerlik ödevleri nedeniyle idari kararla sınırlanabilir."
+  ],
+  "aciklama": "2709 sayılı Türkiye Cumhuriyeti Anayasası'nın 23 üncü maddesine göre vatandaşın yurt dışına çıkma hürriyeti, ancak suç soruşturması veya kovuşturması sebebiyle hâkim kararına bağlı olarak sınırlanabilir. Bu hürriyetin sınırlandırılmasında yetkili merci Cumhuriyet savcısı veya idari makamlar değil hâkimdir; ayrıca suç işlenmesini önlemek ya da kamu mallarını korumak gibi yerleşme ve seyahat hürriyetine özgü diğer sebepler yurt dışına çıkma hürriyeti için geçerli değildir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Vatandaşın yurt dışına çıkma hürriyeti, ancak suç soruşturması veya kovuşturması sebebiyle hâkim kararına bağlı olarak sınırlanabilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:1151"
+  ],
+  "uretenModel": "gemini-4-hydrogen-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2709-0009",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 15",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "15"
+   }
+  ],
+  "soru": "Türkiye Cumhuriyeti Anayasası’nın olağanüstü dönemlere ilişkin düzenlemesinde, yaşama hakkına dokunulamaması güvencesinin açıkça belirtilen istisnası hangi ölümlerdir?",
+  "dogru": [
+   "Savaş hukukuna uygun fiiller sonucu meydana gelen ölümlerdir."
+  ],
+  "yanlis": [
+   "Savaş hukukuna aykırı fiiller sonucu meydana gelen ölümlerdir.",
+   "Olağanüstü hâl ilanının ardından uygulanan güvenlik tedbirlerine uygun fiiller sonucu meydana gelen ölümlerdir.",
+   "Seferberlik tedbirlerine uygun fiiller sonucu meydana gelen ölümlerdir.",
+   "Kolluğun silah kullanma yetkisini düzenleyen mevzuata uygun fiiller sonucu meydana gelen ölümlerdir.",
+   "İç güvenlik mevzuatına uygun fiiller sonucu meydana gelen ölümlerdir."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasası’nın 15. maddesi, olağanüstü dönemlerde de yaşama hakkını korur ve savaş hukukuna uygun fiillerden kaynaklanan ölümleri istisna olarak belirtir. En güçlü çeldirici olan olağanüstü hâl güvenlik tedbirlerine uygunluk, maddede aranan savaş hukukuna uygunluk koşulunun yerine geçmez.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "savaş hukukuna uygun fiiller sonucu meydana gelen ölümler (…) dışında, kişinin yaşama hakkına, maddi ve manevi varlığının bütünlüğüne dokunulamaz;",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:1139"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2709-0010",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 148",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "148"
+   }
+  ],
+  "soru": "Bir kişi, Anayasa'da güvence altına alınmış temel haklarından Avrupa İnsan Hakları Sözleşmesi kapsamındaki bir hakkının kamu gücü tarafından ihlal edildiğini ileri sürerek Anayasa Mahkemesine bireysel başvuruda bulunmuştur. Türkiye Cumhuriyeti Anayasası'na göre bu başvurunun incelenebilmesi için gerekli koşul hangisidir?",
+  "dogru": [
+   "Olağan kanun yollarının tüketilmiş olması"
+  ],
+  "yanlis": [
+   "Olağanüstü kanun yollarının tüketilmiş olması",
+   "Kararın kesinleşmiş olması",
+   "Üst mahkemeye başvurulmuş olması",
+   "Avrupa İnsan Hakları Mahkemesine başvurulmuş olması",
+   "İhlal iddiasının bir mahkeme kararıyla tespit edilmiş olması"
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasası'nın 148. maddesine göre bireysel başvuruda bulunabilmek için olağan kanun yollarının tüketilmiş olması şarttır. Başvurucunun önce olağan kanun yollarını kullanıp bu yolları tüketmesi gerekir; üst mahkemeye başvurmuş olması veya kararın kesinleşmiş sayılması tek başına bu şartı karşılamaz. En güçlü çeldirici olan olağanüstü kanun yollarının tüketilmesi ise Anayasa'nın aradığı koşul değildir; metin olağan kanun yollarını esas alır. Avrupa İnsan Hakları Mahkemesine başvuru da bireysel başvurudan önce aranan bir koşul olarak düzenlenmemiştir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Başvuruda bulunabilmek için olağan kanun yollarının tüketilmiş olması şarttır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:666"
+  ],
+  "uretenModel": "opencode/deepseek-v4.1-flash-free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2709-0011",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 151",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "151"
+   }
+  ],
+  "soru": "TBMM'de en fazla üyeye sahip iki siyasi parti grubundan biri, Resmî Gazetede yayımlanan bir kanunun Anayasaya esas bakımından aykırı olduğu iddiasıyla Anayasa Mahkemesinde doğrudan doğruya iptal davası açmak istemektedir. Türkiye Cumhuriyeti Anayasası'na göre bu dava hakkı, kanunun yayımlanmasından başlayarak en geç kaç gün içinde kullanılabilir?",
+  "dogru": [
+   "Altmış gün"
+  ],
+  "yanlis": [
+   "On gün",
+   "Otuz gün",
+   "Kırk beş gün",
+   "Doksan gün",
+   "Yüz yirmi gün"
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasası'nın 151. maddesine göre doğrudan doğruya iptal davası açma hakkı, iptali istenen kanun, Cumhurbaşkanlığı kararnamesi veya içtüzüğün Resmî Gazetede yayımlanmasından başlayarak altmış gün sonra düşer. Bu nedenle yetkili parti grubunun kanuna karşı doğrudan dava hakkını yayımdan itibaren altmış gün içinde kullanması gerekir. En güçlü çeldirici olan on günlük süre, Anayasa'nın 148. maddesinde şekil bakımından denetleme istemine ilişkin ayrı bir süre olup doğrudan doğruya iptal davasının genel süresini değiştirmez.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Anayasa Mahkemesinde doğrudan doğruya iptal davası açma hakkı, iptali istenen kanun, Cumhurbaşkanlığı kararnamesi veya içtüzüğün Resmî Gazetede yayımlanmasından başlayarak altmış gün sonra düşer.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:667"
+  ],
+  "uretenModel": "opencode/deepseek-v4.1-flash-free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2709-0012",
+  "kanun": "anayasa",
+  "bolum": "anayasa:genel-esaslar",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 8",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "8"
+   }
+  ],
+  "soru": "2709 sayılı Türkiye Cumhuriyeti Anayasası'na göre Cumhurbaşkanı tarafından kullanılan yürütme yetkisi ve görevinin yerine getirilmesinde esas alınan hukuki dayanak aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Anayasaya ve kanunlara uygunluk"
+  ],
+  "yanlis": [
+   "Kanunlara uygunluk",
+   "Anayasaya ve yönetmeliklere uygunluk",
+   "Anayasaya, kanunlara ve yönetmeliklere uygunluk",
+   "Kanunlara ve Cumhurbaşkanlığı kararnamelerine uygunluk",
+   "Anayasaya, kanunlara ve Cumhurbaşkanlığı kararnamelerine uygunluk"
+  ],
+  "aciklama": "2709 sayılı Türkiye Cumhuriyeti Anayasası'nın 8'inci maddesine göre yürütme yetkisi ve görevi, Cumhurbaşkanı tarafından Anayasaya ve kanunlara uygun olarak kullanılır ve yerine getirilir. En güçlü çeldirici olan Anayasaya, kanunlara ve Cumhurbaşkanlığı kararnamelerine uygunluk seçeneği, yürütmenin kendi çıkardığı kararnamelere de Anayasa ve kanunlarla aynı düzeyde bağlı olduğu izlenimini vererek yanıltmaktadır; oysa madde açıkça Anayasaya ve kanunlara uygunluğu esas almaktadır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Yürütme yetkisi ve görevi, Cumhurbaşkanı (…) tarafından, Anayasaya ve kanunlara uygun olarak kullanılır ve yerine getirilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:1122"
+  ],
+  "uretenModel": "gemini-4-hydrogen-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2709-0013",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 15",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "15"
+   }
+  ],
+  "soru": "Türkiye Cumhuriyeti Anayasası kapsamında, olağanüstü yönetim halleri ile savaş ve seferberlik durumlarında temel hak ve hürriyetlerin güvence rejimine ilişkin aşağıdakilerden hangisi doğrudur?",
+  "dogru": [
+   "Milletlerarası hukuktan doğan yükümlülükler ihlal edilmemek kaydıyla, durumun gerektirdiği ölçüde temel hak ve hürriyetlerin kullanılması kısmen veya tamamen durdurulabilir."
+  ],
+  "yanlis": [
+   "Milletlerarası hukuktan doğan yükümlülükler saklı tutularak temel hak ve hürriyetlerin kullanılması süre sınırı olmaksızın tamamen durdurulabilir.",
+   "Durumun gerektirdiği ölçüde temel hak ve hürriyetlerin kullanılması kısmen durdurulabilir; Anayasada öngörülen güvencelere aykırı tedbir alınamaz.",
+   "Milletlerarası hukuktan doğan yükümlülükler ihlal edilmemek kaydıyla temel hak ve hürriyetlerin kullanılması durdurulabilir ve bu süreçte suç ve cezalar istisnai olarak geçmişe yürütülebilir.",
+   "Durumun gerektirdiği ölçüde Anayasada öngörülen güvencelere aykırı tedbirler alınabilir ve kamu güvenliği gerekçesiyle kişiler düşünce ve kanaatlerini açıklamaya zorlanabilir.",
+   "Milletlerarası hukuktan doğan yükümlülükler ihlal edilmemek kaydıyla, durumun gerektirdiği ölçüde kişinin yaşama hakkı ile maddi ve manevi varlığının bütünlüğüne de müdahale edilebilir."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasası'nın 15. maddesi uyarınca savaş, seferberlik veya olağanüstü hallerde, milletlerarası hukuktan doğan yükümlülükler ihlal edilmemek kaydıyla durumun gerektirdiği ölçüde temel hak ve hürriyetlerin kullanılması kısmen veya tamamen durdurulabilir. En güçlü çeldirici olan, Anayasada öngörülen güvencelere aykırı tedbir alınamayacağını öne süren ifadeden farklı olarak madde metni bu hallerde güvencelere aykırı tedbir alınabilmesine de imkan tanımaktadır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Savaş, seferberlik (…) veya olağanüstü hallerde, milletlerarası hukuktan doğan yükümlülükler ihlal edilmemek kaydıyla, durumun gerektirdiği ölçüde temel hak ve hürriyetlerin kullanılması kısmen veya tamamen durdurulabilir veya bunlar için Anayasada öngörülen güvencelere aykırı tedbirler alınabilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:2931"
+  ],
+  "uretenModel": "gemini-4-hydrogen-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
