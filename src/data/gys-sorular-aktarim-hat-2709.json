@@ -244,5 +244,46 @@
   "uretenModel": "gpt-6.1-sol-medium",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2709-0007",
+  "kanun": "anayasa",
+  "bolum": "anayasa:genel-esaslar",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 9",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "9"
+   }
+  ],
+  "soru": "2709 sayılı Türkiye Cumhuriyeti Anayasası'na göre bağımsız ve tarafsız mahkemelerce kullanılan yargı yetkisi, aşağıdakilerden hangisi adına yerine getirilir?",
+  "dogru": [
+   "Türk Milleti"
+  ],
+  "yanlis": [
+   "Devlet",
+   "Cumhuriyet",
+   "Türkiye Büyük Millet Meclisi",
+   "Hâkimler ve Savcılar Kurulu",
+   "Anayasa Mahkemesi ve yüksek mahkemeler"
+  ],
+  "aciklama": "2709 sayılı Türkiye Cumhuriyeti Anayasası'nın 9'uncu maddesine göre yargı yetkisi, Türk Milleti adına bağımsız ve tarafsız mahkemelerce kullanılır. En güçlü çeldiriciler olan Devlet ve Türkiye Büyük Millet Meclisi seçenekleri yargı yetkisinin devlet tüzel kişiliği ya da yasama organı adına kullanıldığı izlenimini uyandırsa da anayasal düzenlemede bu yetki doğrudan Türk Milleti adına kullanılır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Yargı yetkisi, Türk Milleti adına bağımsız ve tarafsız mahkemelerce kullanılır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:1124"
+  ],
+  "uretenModel": "gemini-4-hydrogen-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
