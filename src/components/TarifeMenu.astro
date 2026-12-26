@@ -29,8 +29,9 @@ const kumeler = [...KUME.map(([ad, s]) => [ad, s.flatMap(x => tarifeler.find(t =
 <style>
   details { align-self:start; border:1px solid var(--color-rule); background:var(--color-paper-2); border-radius:12px; padding:6px; min-width:0; }
   summary { cursor:pointer; font-weight:700; color:var(--color-ink); padding:9px; }
-  h2 { margin:10px 9px 2px; font-size:var(--text-sm); font-weight:600; line-height:1.3; color:var(--color-ink-2); }
+  h2 { margin:12px 0 3px; padding:6px 9px; font-size:var(--text-sm); font-weight:700; line-height:1.3; color:var(--color-ink); background:color-mix(in srgb,var(--color-ink) 9%,var(--color-paper-2)); border-radius:6px; }
   section:first-child h2 { margin-top:2px; }
+  section a { margin-left:9px; }
   a { display:block; padding:7px 9px; font-size:15px; line-height:1.3; color:var(--color-ink); border-radius:7px; text-decoration:none; }
   a:hover,a[aria-current] { background:color-mix(in srgb,#8f1a2e 10%, var(--color-paper-2)); color:light-dark(#8f1a2e,#ff99aa); }
   a[aria-current] { font-weight:700; }
