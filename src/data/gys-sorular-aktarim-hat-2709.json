@@ -1,0 +1,248 @@
+[
+ {
+  "id": "akt-hat-2709-0001",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 140",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "140"
+   }
+  ],
+  "soru": "Türkiye Cumhuriyeti Anayasası'na göre, hâkim ve savcıların meslekleri dışında başka bir görev üstlenmelerine ilişkin kural aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Kanunda belirtilen istisnalar dışında, resmî veya özel başka bir görev alamazlar."
+  ],
+  "yanlis": [
+   "Adalet Bakanlığının izni dışında, resmî veya özel başka bir görev alamazlar.",
+   "Hâkimler ve Savcılar Kurulunun onayı alınmadıkça, resmî veya özel başka bir görev üstlenemezler.",
+   "Meslek saatleri içinde olmamak şartıyla, ücretli veya ücretsiz özel görevleri serbestçe üstlenebilirler.",
+   "Yükseköğretim kurumlarındaki dersler dışında, resmî görev alamazlar.",
+   "Görev yaptıkları yargı çevresi dışındaki yerlerde, idarenin onayıyla özel görev alabilirler."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasası'nın 140. maddesine göre hâkimler ve savcılar, kanunda belirtilenlerden başka, resmî ve özel görev alamazlar. En güçlü çeldiricilerde yer alan Adalet Bakanlığı izni veya Hâkimler ve Savcılar Kurulu onayı ile görev alınabileceği yönündeki ifadeler yanlıştır; çünkü istisnalar idari bir makamın izniyle değil, doğrudan kanunla belirlenir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Hâkimler ve savcılar, kanunda belirtilenlerden başka, resmî ve özel hiçbir görev alamazlar.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:659"
+  ],
+  "uretenModel": "gemini-4-hydrogen-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2709-0002",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 75",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "75"
+   }
+  ],
+  "soru": "Türkiye Cumhuriyeti Anayasası uyarınca genel oyla oluşan Türkiye Büyük Millet Meclisinin üye sayısı hangi seçenekte doğru verilmiştir?",
+  "dogru": [
+   "Altı yüz milletvekili."
+  ],
+  "yanlis": [
+   "Beş yüz elli milletvekili.",
+   "Dört yüz elli milletvekili.",
+   "Beş yüz milletvekili.",
+   "Altı yüz elli milletvekili.",
+   "Yedi yüz milletvekili."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasası’nın 75. maddesine göre Türkiye Büyük Millet Meclisi, genel oyla seçilen altı yüz milletvekilinden oluşur. Beş yüz elli milletvekili ifadesi güçlü bir sayısal çeldiricidir; ancak verilen hükümdeki üye sayısından elli eksik olduğu için doğru değildir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Türkiye Büyük Millet Meclisi genel oyla seçilen altıyüz milletvekilinden oluşur.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:618"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2709-0003",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 66",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "66"
+   }
+  ],
+  "soru": "Türkiye Cumhuriyeti Anayasası uyarınca, bir kişinin Türk sayılmasında aşağıdaki durumlardan hangisi belirleyicidir?",
+  "dogru": [
+   "Türk Devleti ile vatandaşlık bağı bulunması"
+  ],
+  "yanlis": [
+   "Türkiye'de doğmuş olması",
+   "Türkiye'de yerleşim yeri edinmiş olması",
+   "Türkiye'de geçerli bir çalışma izni bulunması",
+   "Türkiye'de uzun dönem ikamet izni almış olması",
+   "Türkiye'de nüfus kaydına tescil edilmiş olması"
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasası'nın 66. maddesine göre, Türk Devletine vatandaşlık bağı ile bağlı olan herkes Türktür. Bu hüküm, Türklük için belirleyici ölçütü vatandaşlık bağı olarak koyar; doğum yeri, ikamet veya çalışma izni gibi unsurlar bu bağın yerine geçmez. En güçlü çeldirici olan Türkiye'de doğmuş olma, toprak esasına dayalı bir ölçüt izlenimi verir; oysa madde böyle bir koşul öngörmez. Ayrıca Türk babanın veya Türk ananın çocuğu da Türk kabul edilir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Türk Devletine vatandaşlık bağı ile bağlı olan herkes Türktür.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:603"
+  ],
+  "uretenModel": "opencode/deepseek-v4.1-flash-free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2709-0004",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 69",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "69"
+   }
+  ],
+  "soru": "Türkiye Cumhuriyeti Anayasası uyarınca, bir siyasi partinin kapatılması istemiyle dava açma görevini aşağıdakilerden hangisi yerine getirir?",
+  "dogru": [
+   "Yargıtay Cumhuriyet Başsavcısı dava açar."
+  ],
+  "yanlis": [
+   "Anayasa Mahkemesi dava açar.",
+   "Yargıtay Birinci Başkanı dava açar.",
+   "Danıştay Başsavcısı dava açar.",
+   "Sayıştay Başkanı dava açar.",
+   "Türkiye Büyük Millet Meclisi Başkanı dava açar."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasası'nın 69. maddesine göre, siyasi partilerin kapatılması davasını Yargıtay Cumhuriyet Başsavcısı açar; dava üzerine kararı Anayasa Mahkemesi verir. Yani dava açma yetkisi ile yargılama ve karar verme yetkisi farklı organlara aittir. En güçlü çeldirici olan Anayasa Mahkemesi, kendisine açılan davayı karara bağlar; kapatma davasını başlatmaz. Bu ayrım nedeniyle dava açma görevini Yargıtay Cumhuriyet Başsavcısı yerine getirir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Siyasî partilerin kapatılması, Yargıtay Cumhuriyet Başsavcısının açacağı dava üzerine Anayasa Mahkemesince kesin olarak karara bağlanır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:606"
+  ],
+  "uretenModel": "opencode/deepseek-v4.1-flash-free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2709-0005",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 67",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "67"
+   }
+  ],
+  "soru": "Türkiye Cumhuriyeti Anayasası uyarınca, seçme ve halkoylamasına katılma haklarından yararlanacak bir Türk vatandaşının hangi koşulu taşıması gerekir?",
+  "dogru": [
+   "On sekiz yaşını doldurmuş olmak"
+  ],
+  "yanlis": [
+   "On yedi yaşını doldurmuş olmak",
+   "On dokuz yaşını doldurmuş olmak",
+   "Yirmi yaşını doldurmuş olmak",
+   "Yirmi bir yaşını doldurmuş olmak",
+   "Yirmi iki yaşını doldurmuş olmak"
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasası'nın 67. maddesine göre seçme ve halkoylamasına katılma hakları, on sekiz yaşını dolduran her Türk vatandaşına tanınmıştır. Bu nedenle aranan yaş koşulu on sekiz yaşının doldurulmasıdır. En güçlü çeldirici olan on yedi yaşını doldurmuş olmak, hakkın kazanılmasını bir yıl erken başlatmakta ve maddenin belirlediği yaş eşiğiyle çelişmektedir; diğer seçeneklerdeki daha yüksek yaşlar ise hakkı gereksiz biçimde geciktirmektedir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Onsekiz yaşını dolduran her Türk vatandaşı seçme ve halkoylamasına katılma haklarına sahiptir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:604"
+  ],
+  "uretenModel": "opencode/deepseek-v4.1-flash-free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2709-0006",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2709 m. 74",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "74"
+   }
+  ],
+  "soru": "Türkiye Cumhuriyeti Anayasası’na göre Kamu Başdenetçiliği için yapılacak seçimde hangi merci ve görev süresi esas alınır?",
+  "dogru": [
+   "Türkiye Büyük Millet Meclisi tarafından dört yıl için seçilir."
+  ],
+  "yanlis": [
+   "Türkiye Büyük Millet Meclisi Başkanlığı tarafından dört yıl için seçilir.",
+   "Türkiye Büyük Millet Meclisi Dilekçe Komisyonu tarafından dört yıl için seçilir.",
+   "Türkiye Büyük Millet Meclisi tarafından beş yıl için seçilir.",
+   "Türkiye Büyük Millet Meclisi tarafından üç yıl için seçilir.",
+   "Türkiye Büyük Millet Meclisi tarafından altı yıl için seçilir."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasası’nın 74. maddesine göre Kamu Başdenetçisi, Türkiye Büyük Millet Meclisi tarafından gizli oyla dört yıl için seçilir. En güçlü çeldirici olan Meclis Başkanlığı, Kurumun bağlı bulunduğu mercidir; seçim yetkisi ise Başkanlığa değil Türkiye Büyük Millet Meclisine verilmiştir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Kamu Başdenetçisi Türkiye Büyük Millet Meclisi tarafından gizli oyla dört yıl için seçilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:613"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ }
+]
