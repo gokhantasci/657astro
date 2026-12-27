@@ -70,3 +70,11 @@ test('yazı başlığı adliyenin güncel durumunu izler, adresi değişmez', as
     if (!faal) expect(k.icerik).not.toContain('Adliyesi nereye bağlı');
   }
 });
+
+// HSK Adli Yargı Rehberi (17.12.2026) ile karşılaştırmada düzeltilen kayıtlar.
+test('adliyesiz yerde bölge yazılmaz; Özvatan ve Suşehri kayıtları HSK rehberiyle uyumlu', async () => {
+  const bul = (mahal: string) => adliKayitlar.find(k => k.kaynak?.mahal === mahal)!;
+  expect(bul('Özvatan').kaynak!.bagli_adliye).toBe('Kayseri');
+  expect(bul('Suşehri').kaynak!.bolge).toBe('3');
+  for (const k of adliKayitlar) if (k.kaynak && k.kaynak.durum !== 'Faal') expect(k.icerik).not.toMatch(/\d\. bölge/);
+});

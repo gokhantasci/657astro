@@ -82,10 +82,8 @@ function metin(k: AdliKaynak) {
     p.push(`${esc(m)}${il} Adliyesi şu an ${b('faal değildir')} ve halen ${b(`${k.bagli_adliye} Adliyesi`)} yargı çevresindedir.`);
   }
   p.push(`${esc(m)} adli bölgesinde işlenen suçlar ya da bu yer sebebiyle açılacak davalar açısından ${b(`${yetkili} Adliyesi`)} yetkilidir.`);
-  // Faal adliyesi olmayan yer "X Adliyesi" diye anılmaz.
-  if (k.bolge && !faaliyetBekleniyor) p.push(k.durum === 'Faal'
-    ? `${esc(m)} Adliyesi ${b(`${k.bolge}. bölge`)} adliyelerdendir.`
-    : `${esc(m)}, ${b(`${k.bolge}. bölge`)} içindedir.`);
+  // HSK rehberi adliye bölgesini yalnız faal adliyeler için verir.
+  if (k.durum === 'Faal' && k.bolge) p.push(`${esc(m)} Adliyesi ${b(`${k.bolge}. bölge`)} adliyelerdendir.`);
   const acm = k.teskilat === 'Mülhakat' ? `${esc(m)} Adliyesi ${b(k.bagli_acm)} Adliyesinin mülhakat (bağlı) adliyesidir.`
     : k.teskilat === 'ACM' ? `${esc(m)} Adliyesi Ağır Ceza Merkezli adliyelerdendir.`
     : `${esc(m)}, Ağır Ceza Merkezi olarak ${b(k.bagli_acm)} Ağır Ceza Mahkemesi yargı çevresindedir.`;

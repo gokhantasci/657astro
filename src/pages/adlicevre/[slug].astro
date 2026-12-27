@@ -33,7 +33,7 @@ const olgular = s ? [
   ['En yakın ağır ceza', s.en_yakin_acm ? `${s.en_yakin_acm} Ağır Ceza Mahkemesi` : '—'],
   ['Bölge adliye mahkemesi', `${s.bagli_bam} Bölge Adliye Mahkemesi`],
   ['Müstakil başsavcılık', s.durum === 'Faal' ? (s.cbs_var === '1' ? 'Var' : s.cbs_var === '0' ? 'Yok' : '—') : '—'],
-  ['Adliye bölgesi (derece)', !faaliyetBekleniyor && s.bolge ? `${s.bolge}. bölge` : '—'],
+  ['Adliye bölgesi (derece)', s.durum === 'Faal' && s.bolge ? `${s.bolge}. bölge` : '—'],
   ...(idare ? [
     ['İldeki idare mahkemesinin durumu', idare.durumMetni],
     ['Hizmet veren idare mahkemesi', idare.faal ? idare.mahkeme : `${idare.mahkeme} yargı çevresinde`],
