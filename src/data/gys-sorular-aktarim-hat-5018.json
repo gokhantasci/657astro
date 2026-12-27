@@ -367,5 +367,128 @@
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5018-0010",
+  "kanun": "5018",
+  "bolum": "5018:mali",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "5018 m. 74",
+  "maddeler": [
+   {
+    "kanun": "5018",
+    "madde": "74"
+   }
+  ],
+  "soru": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu kapsamında bir kamu zararı ile para cezası için zamanaşımı hesabı yapılmaktadır. Zamanaşımını kesen veya durduran bir durum bulunmadığında, ilgili yılı izleyen malî yılın başında başlayan sürenin hangi aşamasına kadar tespit ve tahsil gerçekleştirilemezse zamanaşımı oluşur?",
+  "dogru": [
+   "Onuncu yılın sonuna kadar."
+  ],
+  "yanlis": [
+   "Beşinci yılın sonuna kadar.",
+   "Sekizinci yılın sonuna kadar.",
+   "Dokuzuncu yılın sonuna kadar.",
+   "On birinci yılın sonuna kadar.",
+   "On beşinci yılın sonuna kadar."
+  ],
+  "aciklama": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu'nun 74. maddesi, kamu zararları ile belirtilen para cezalarında süreyi ilgili yılı izleyen malî yılın başından başlatır ve onuncu yılın sonuna bağlar. Dokuzuncu yılın sonunu esas alan seçenek, başlangıç kuralı aynı tutulsa da kanuni süreyi bir yıl kısalttığı için yanlıştır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Kamu zararının meydana geldiği ve bu Kanunda belirtilen para cezalarının verilmesini gerektiren fiilin işlendiği yılı izleyen malî yılın başından başlamak üzere zamanaşımını kesen ve durduran genel hükümler saklı kalmak kaydıyla onuncu yılın sonuna kadar tespit ve tahsil edilemeyen kamu zararları ile para cezaları zamanaşımına uğrar.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5018.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:66063"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5018-0011",
+  "kanun": "5018",
+  "bolum": "5018:mali",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "5018 m. 23",
+  "maddeler": [
+   {
+    "kanun": "5018",
+    "madde": "23"
+   }
+  ],
+  "soru": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu uyarınca, bütçelerde öngörülmeyen hizmetler için konulacak yedek ödeneğin genel bütçe ödeneklerine oranı en fazla ne olabilir?",
+  "dogru": [
+   "Yüzde iki"
+  ],
+  "yanlis": [
+   "Yüzde bir",
+   "Yüzde bir buçuk",
+   "Yüzde iki buçuk",
+   "Yüzde üç",
+   "Yüzde üç buçuk"
+  ],
+  "aciklama": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu’nun 23. maddesi, yedek ödenek için genel bütçe ödeneklerinin yüzde ikisi kadar üst sınır öngörür. En yakın çeldiricilerden yüzde iki buçuk, kanuni sınırı yarım yüzde puan aşar. Hizmetin bütçede öngörülmemiş olması bu üst sınırı değiştirmez.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "genel bütçe ödeneklerinin yüzde ikisine kadar (…) yedek ödenek konulabilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5018.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:66072"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5018-0012",
+  "kanun": "5018",
+  "bolum": "5018:mali",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "5018 m. 61",
+  "maddeler": [
+   {
+    "kanun": "5018",
+    "madde": "61"
+   }
+  ],
+  "soru": "Ceza İnfaz Kurumları İle Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği ve 5018 sayılı Kanun hükümlerine göre; muhasebe yetkilisinin ödeme aşamasındaki kontrolünde eksik veya hatalı bulunan ödeme emri belgeleri için izlenecek yol aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç bir iş günü içinde gerekçeleriyle birlikte harcama yetkilisine yazılı olarak gönderilir."
+  ],
+  "yanlis": [
+   "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç üç iş günü içinde gerekçeleriyle birlikte harcama yetkilisine yazılı olarak gönderilir.",
+   "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç beş iş günü içinde gerekçeleriyle birlikte harcama yetkilisine yazılı olarak gönderilir.",
+   "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç bir iş günü içinde gerekçeleriyle birlikte üst yöneticiye yazılı olarak gönderilir.",
+   "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç bir iş günü içinde gerekçeleri belirtilmeksizin harcama yetkilisine yazılı olarak gönderilir.",
+   "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç bir iş günü içinde gerekçeleriyle birlikte harcama yetkilisine gönderilir."
+  ],
+  "aciklama": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu'nun 61 inci maddesinde muhasebe yetkilileri ödeme aşamasında ödeme emri belgesi ve eki belgeler üzerinde yetkililerin imzasını, belgelerin tamam olmasını, maddi hatayı ve hak sahibinin kimliğine ilişkin bilgileri kontrolle yükümlü kılınmış; bu konularda hata veya eksiklik bulunması halinde ödeme yapamayacakları ve belgesi eksik veya hatalı olan ödeme emri belgelerinin düzeltilmek veya tamamlanmak üzere en geç bir iş günü içinde gerekçeleriyle birlikte harcama yetkilisine yazılı olarak gönderileceği hükme bağlanmıştır. En güçlü çeldiriciler süreyi üç veya beş iş gününe çeken seçeneklerdir; madde açıkça bir iş günü öngördüğünden bu süreler kurala aykırıdır. Belgeyi üst yöneticiye gönderen seçenek maddenin harcama yetkilisi merciini, gerekçeleri belirtmeksizin gönderen seçenek gerekçe şartını, yazılı bildirimi düşüren seçenek ise yazılı olma koşulunu karşılamamaktadır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç bir iş günü içinde gerekçeleriyle birlikte harcama yetkilisine yazılı olarak gönderilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5018.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61297"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

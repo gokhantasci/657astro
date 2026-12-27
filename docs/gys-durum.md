@@ -2,14 +2,14 @@
 
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
-Son üretim: 2026-12-27
+Son üretim: 2026-12-28
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **37846**
+- Toplam kayıt (dosyalar arası kopya dahil): **37860**
 - Benzersiz etkin soru kimliği: **18221**
 - Aktif (`pasif` değil): **18221**
-- Pasif (karantina/bekleyen dâhil): **19625**
+- Pasif (karantina/bekleyen dâhil): **19639**
 - `durum: ajan_kuyruk` olan: **0**
 - Yerel yayın paketindeki 18221 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
@@ -20,7 +20,7 @@ Son üretim: 2026-12-27
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14276 |
 | `(belirtilmemiş)` | 1597 |
 | `guven-esigi-altinda` | 1130 |
-| `puanlama-bekliyor` | 399 |
+| `puanlama-bekliyor` | 413 |
 | `sistemde-tekrar` | 362 |
 | `yeniden-inceleme-bekliyor` | 361 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
@@ -126,12 +126,12 @@ Son üretim: 2026-12-27
 | `gys-sorular-aktarim-657.json` | 2 | 0 | 2 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
 | `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
-| `gys-sorular-aktarim-hat-2577.json` | 12 | 0 | 12 | 0 |
+| `gys-sorular-aktarim-hat-2577.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-hat-2709.json` | 13 | 0 | 13 | 0 |
 | `gys-sorular-aktarim-hat-4734.json` | 7 | 0 | 7 | 0 |
-| `gys-sorular-aktarim-hat-5018.json` | 9 | 0 | 9 | 0 |
-| `gys-sorular-aktarim-hat-5271.json` | 48 | 0 | 48 | 0 |
-| `gys-sorular-aktarim-hat-6100.json` | 3 | 0 | 3 | 0 |
+| `gys-sorular-aktarim-hat-5018.json` | 12 | 0 | 12 | 0 |
+| `gys-sorular-aktarim-hat-5271.json` | 53 | 0 | 53 | 0 |
+| `gys-sorular-aktarim-hat-6100.json` | 7 | 0 | 7 | 0 |
 | `gys-sorular-amator-telsiz.json` | 202 | 0 | 202 | 0 |
 | `gys-sorular-cikmis-2023.json` | 438 | 264 | 174 | 0 |
 | `gys-sorular-cikmis-2025.json` | 529 | 478 | 51 | 0 |

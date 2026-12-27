@@ -1966,5 +1966,210 @@
   "uretenModel": "opencode/deepseek-v4.1-flash-free",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0049",
+  "kanun": "5271",
+  "bolum": "5271:yazi-isleri-kapsam",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "5271 m. 110/A",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "110/A"
+   }
+  ],
+  "soru": "Yetişkin bir şüpheli hakkındaki iş ağır ceza mahkemesinin görevine girmemektedir. 5271 sayılı Ceza Muhakemesi Kanunu uyarınca, uzatma kararı verilmediğinde bu dosyada uygulanabilecek adli kontrolün süre sınırı aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Adli kontrol en çok iki yıl sürebilir."
+  ],
+  "yanlis": [
+   "Adli kontrol en çok bir yıl sürebilir.",
+   "Adli kontrol en çok bir yıl altı ay sürebilir.",
+   "Adli kontrol en çok iki yıl altı ay sürebilir.",
+   "Adli kontrol en çok üç yıl sürebilir.",
+   "Adli kontrol en çok üç yıl altı ay sürebilir."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 110/A maddesinin birinci fıkrasına göre, ağır ceza mahkemesinin görevine girmeyen işlerde adli kontrolün temel üst sınırı iki yıldır. Üç yıllık süre güçlü bir çeldiricidir; bu dosya türünde temel süre ile gerekçeli uzatmanın toplamına karşılık gelebilir. Ancak soruda uzatma kararı bulunmadığından temel süre esas alınır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Ağır ceza mahkemesinin görevine girmeyen işlerde adli kontrol süresi en çok iki yıldır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76557"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0050",
+  "kanun": "5271",
+  "bolum": "5271:yazi-isleri-kapsam",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "5271 m. 110/A",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "110/A"
+   }
+  ],
+  "soru": "Ağır ceza mahkemesinin görevine girmeyen bir işte, yetişkin kişi için uygulanan adli kontrolün temel süresi dolmaktadır. Zorunlu hâlin gerekçesi kararda gösterildiğine göre, 5271 sayılı Ceza Muhakemesi Kanunu uyarınca bu süreye eklenebilecek en uzun dönem hangisidir?",
+  "dogru": [
+   "Adli kontrol süresine bir yıl eklenebilir."
+  ],
+  "yanlis": [
+   "Adli kontrol süresine altı ay eklenebilir.",
+   "Adli kontrol süresine dokuz ay eklenebilir.",
+   "Adli kontrol süresine bir yıl altı ay eklenebilir.",
+   "Adli kontrol süresine iki yıl eklenebilir.",
+   "Adli kontrol süresine iki yıl altı ay eklenebilir."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 110/A maddesinin birinci fıkrası, ağır ceza mahkemesinin görevine girmeyen işlerde zorunlu hâllerde gerekçe gösterilerek bir yıllık uzatmaya izin verir. İki yıllık ek süre güçlü bir çeldiricidir; aynı fıkradaki temel adli kontrol süresiyle uzatma süresini karıştırır. İki yıl temel sınır, bir yıl ise buna eklenebilecek süredir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Ancak bu süre, zorunlu hâllerde gerekçesi gösterilerek bir yıl daha uzatılabilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76558"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0051",
+  "kanun": "5271",
+  "bolum": "5271:yakalama-arama",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "5271 m. 119",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "119"
+   }
+  ],
+  "soru": "Bir işyerinde yapılacak adli aramaya Cumhuriyet savcısı katılmayacaktır. 5271 sayılı Ceza Muhakemesi Kanunu’na göre, aramada o yer ihtiyar heyetinden veya komşulardan hazır bulundurulması gereken kişi sayısı hangi seçenekte doğru belirtilmiştir?",
+  "dogru": [
+   "İki kişinin hazır bulundurulması gerekir."
+  ],
+  "yanlis": [
+   "Bir kişinin hazır bulundurulması gerekir.",
+   "O yer ihtiyar heyetinden veya komşulardan üç kişinin hazır bulundurulması gerekir.",
+   "Dört kişinin hazır bulundurulması gerekir.",
+   "O yer ihtiyar heyetinden veya komşulardan beş kişinin hazır bulundurulması gerekir.",
+   "Altı kişinin hazır bulundurulması gerekir."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu’nun 119. maddesinin dördüncü fıkrası, Cumhuriyet savcısının katılmadığı işyeri aramasında o yer ihtiyar heyetinden veya komşulardan iki kişinin bulundurulmasını öngörür. Bir kişinin yeterli olduğunu belirten çeldirici, kanunun aradığı sayıyı bir eksiltmektedir; üç kişi öngören seçenek de aynı sayısal koşulu artırmaktadır. [Mevzuat](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5271.htm)",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Cumhuriyet savcısı hazır olmaksızın konut, işyeri veya diğer kapalı yerlerde arama yapabilmek için o yer ihtiyar heyetinden veya komşulardan iki kişi bulundurulur.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76571"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0052",
+  "kanun": "5271",
+  "bolum": "5271:yazi-isleri-kapsam",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "5271 m. 110/A",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "110/A"
+   }
+  ],
+  "soru": "5271 sayılı Ceza Muhakemesi Kanunu'na göre ağır ceza mahkemesinin görev alanına giren işlerde adli kontrol önlemi üst sınır olarak kaç yıl uygulanabilir?",
+  "dogru": [
+   "Ağır ceza mahkemesinin görevine giren işlerde adli kontrol süresi en çok üç yıldır."
+  ],
+  "yanlis": [
+   "Ağır ceza mahkemesinin görevine giren işlerde adli kontrol süresi en çok iki yıldır.",
+   "Ağır ceza mahkemesinin görevine giren işlerde adli kontrol süresi en çok altı yıldır.",
+   "Ağır ceza mahkemesinin görevine giren işlerde adli kontrol süresi çocuklar bakımından en çok beş yıldır.",
+   "Ağır ceza mahkemesinin görevine giren işlerde adli kontrol süresi zorunlu hâllerde gerekçesi gösterilerek bir yıl daha uzatılabilir.",
+   "Ağır ceza mahkemesinin görevine giren işlerde adli kontrol süresi en çok iki yıl olup uzatma süresi toplam bir yılı geçemez."
+  ],
+  "aciklama": "Soru 5271 sayılı Ceza Muhakemesi Kanunu'nun 110/A maddesinin ikinci fıkrasına dayanmaktadır; fıkrada ağır ceza mahkemesinin görevine giren işlerde adli kontrol süresinin en çok üç yıl olduğu açıkça hükme bağlanmıştır. Aynı maddenin birinci fıkrasındaki iki yıllık süre ve bir yıllık uzatma kuralı ağır ceza mahkemesinin görevine girmeyen işler içindir, bu yüzden iki yılı esas alan seçenekler ağır ceza işleri için maddeye aykırıdır. En güçlü çeldirici, birinci fıkradaki iki yıllık süreyi ağır ceza mahkemesinin görevine giren işlere taşıyan seçenektir; oysa madde bu işler için üç yıl öngörmüştür. Üçüncü fıkra uyarınca çocuklar bakımından süreler yarı oranında uygulandığından çocuklara farklı sayı veren veya uzatmayı bir yılla sınırlayan seçenekler de maddenin ikinci fıkrasına aykırıdır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Ağır ceza mahkemesinin görevine giren işlerde, adli kontrol süresi en çok üç yıldır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76559"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0053",
+  "kanun": "5271",
+  "bolum": "5271:yazi-isleri-kapsam",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "5271 m. 110/A",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "110/A"
+   }
+  ],
+  "soru": "5271 sayılı Ceza Muhakemesi Kanunu'na göre ağır ceza mahkemesinin görevine giren işlerde adli kontrol süresi zorunlu hâllerde uzatıldığında, kanunun uzatma bakımından istisna tuttuğu suçlar dışında kalan işlerde uzatma süresi toplam kaç yılı geçemez?",
+  "dogru": [
+   "Ağır ceza mahkemesinin görevine giren işlerde, istisna tutulan suçlar dışında, uzatma süresi toplam üç yılı geçemez."
+  ],
+  "yanlis": [
+   "Ağır ceza mahkemesinin görevine giren işlerde, istisna tutulan suçlar dışında, uzatma süresi toplam iki yılı geçemez.",
+   "Ağır ceza mahkemesinin görevine giren işlerde, istisna tutulan suçlar dışında, uzatma süresi toplam beş yılı geçemez.",
+   "Ağır ceza mahkemesinin görevine giren işlerde çocuklar bakımından uzatma süresi toplam altı yılı geçemez.",
+   "Ağır ceza mahkemesinin görevine giren işlerde uzatma süresi toplam iki yılı geçemez; kanunun istisna tuttuğu suçlarda da aynı sınır geçerlidir.",
+   "Ağır ceza mahkemesinin görevine giren işlerde uzatma süresi toplam bir yılı geçemez."
+  ],
+  "aciklama": "Soru 5271 sayılı Ceza Muhakemesi Kanunu'nun 110/A maddesinin ikinci fıkrasına dayanmaktadır; fıkrada ağır ceza mahkemesinin görevine giren işlerde adli kontrol süresinin en çok üç yıl olduğu, bu sürenin zorunlu hâllerde gerekçesi gösterilerek uzatılabileceği ve uzatma süresi toplamının üç yılı, Türk Ceza Kanununun İkinci Kitap Dördüncü Kısım Dördüncü, Beşinci, Altıncı ve Yedinci Bölümündeki suçlar ile Terörle Mücadele Kanunu kapsamındaki suçlarda dört yılı geçemeyeceği hükme bağlanmıştır. Soru istisna tutulan suçlar dışındaki işleri sorduğundan doğru cevap uzatma süresi toplam üç yıldır. En güçlü çeldirici, dört yıllık istisna sınırını genel sınır gibi sunan veya istisna suçlarda da aynı kısa sınırın geçerli olduğunu ileri süren seçenektir; oysa madde istisna suçlar için dört yıl öngörmüştür. Çocuklar bakımından süreler yarı oranında uygulandığından çocuklara ilişkin seçenek de maddenin üçüncü fıkrasına aykırıdır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "uzatma süresi toplam üç yılı, Türk Ceza Kanununun İkinci Kitap Dördüncü Kısım Dördüncü, Beşinci, Altıncı ve Yedinci Bölümünde tanımlanan suçlar ile Terörle Mücadele Kanunu kapsamına giren suçlarda dört yılı geçemez",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76560"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

@@ -121,5 +121,169 @@
   "uretenModel": "gpt-6.1-sol-medium",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-6100-0004",
+  "kanun": "6100",
+  "bolum": "6100:usul",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "6100 m. 93",
+  "maddeler": [
+   {
+    "kanun": "6100",
+    "madde": "93"
+   }
+  ],
+  "soru": "6100 sayılı Hukuk Muhakemeleri Kanunu'nda kanuni süreler hesaplanırken resmî tatil günlerinin durumu aşağıdakilerin hangisinde doğru olarak ifade edilmiştir?",
+  "dogru": [
+   "Resmî tatil günleri süreye dâhildir; sürenin son gününün resmî tatil gününe rastlaması hâlinde, süre tatili takip eden ilk iş günü çalışma saati sonunda biter."
+  ],
+  "yanlis": [
+   "Resmî tatil günleri süreye dâhildir; sürenin son gününün resmî tatil gününe rastlaması hâlinde, süre tatili takip eden ikinci iş günü çalışma saati sonunda biter.",
+   "Resmî tatil günleri süreye dâhildir; sürenin herhangi bir gününün resmî tatil gününe rastlaması hâlinde, süre tatili takip eden ilk iş günü çalışma saati sonunda biter.",
+   "Resmî tatil günleri süreye dâhildir; sürenin son gününden bir önceki günün resmî tatil gününe rastlaması hâlinde, süre tatili takip eden ilk iş günü çalışma saati sonunda biter.",
+   "Resmî tatil günleri süreye dâhildir; sürenin son gününün resmî tatil gününe rastlaması hâlinde, süre tatili takip eden ilk iş günü kapanış saati sonunda biter.",
+   "Resmî tatil günleri süreye dâhildir; sürenin başlangıç gününün resmî tatil gününe rastlaması hâlinde, süre tatili takip eden ilk iş günü çalışma saati sonunda biter."
+  ],
+  "aciklama": "6100 sayılı Hukuk Muhakemeleri Kanunu'nun 93 üncü maddesinin birinci fıkrası resmî tatil günlerinin süreye dâhil olduğunu ve sürenin son gününün resmî tatil gününe rastlaması hâlinde sürenin tatili takip eden ilk iş günü çalışma saati sonunda biteceğini hükme bağlar. Öteleme kuralı tatilin sürenin son gününe rastlaması koşuluna bağlıdır; tatilin sürenin ara günlerinden birine rastlaması bitişi değiştirmez. En güçlü çeldirici sürenin tatili takip eden ikinci iş günü çalışma saati sonunda bittiğini öne sürer, oysa madde tatili takip eden ilk iş günü çalışma saati sonunu esas alır; bitişin kapanış saatiyle ilişkilendirilmesi, başlangıç gününe veya son günden önceki güne bağlanması maddenin açık lafzıyla çelişir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Resmî tatil günleri, süreye dâhildir. Sürenin son gününün resmî tatil gününe rastlaması hâlinde, süre tatili takip eden ilk iş günü çalışma saati sonunda biter.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6100.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:4227"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-6100-0005",
+  "kanun": "6100",
+  "bolum": "6100:usul",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "6100 m. 140",
+  "maddeler": [
+   {
+    "kanun": "6100",
+    "madde": "140"
+   }
+  ],
+  "soru": "6100 sayılı Hukuk Muhakemeleri Kanunu'na göre ön inceleme duruşmasının sonunda tarafların anlaşmazlıklarını çözme çabalarının sonucuna ilişkin hangi hususların tespit edildiği aşağıdakilerin hangisinde doğru olarak ifade edilmiştir?",
+  "dogru": [
+   "Ön inceleme duruşmasının sonunda, tarafların sulh veya arabuluculuk faaliyetinden bir sonuç alıp almadıkları, sonuç alamadıkları takdirde anlaşamadıkları hususların nelerden ibaret olduğu tutanakla tespit edilir."
+  ],
+  "yanlis": [
+   "Ön inceleme duruşmasının sonunda, tarafların sulh veya arabuluculuk faaliyetinden bir sonuç alıp almadıkları, sonuç alamadıkları takdirde anlaşamadıkları hususların nelerden ibaret olduğu duruşma zaptına geçirilir.",
+   "Ön inceleme duruşmasının sonunda, tarafların sulh veya tahkim faaliyetinden bir sonuç alıp almadıkları, sonuç alamadıkları takdirde anlaşamadıkları hususların nelerden ibaret olduğu tutanakla tespit edilir.",
+   "Ön inceleme duruşmasının sonunda, tarafların sulh veya arabuluculuk faaliyetinden bir sonuç alıp almadıkları, sonuç alamadıkları takdirde anlaşamadıkları hususların dava şartlarından olup olmadığı tutanakla tespit edilir.",
+   "Ön inceleme duruşmasının sonunda, tarafların sulh veya arabuluculuk faaliyetinden bir sonuç alıp almadıkları, sonuç alamadıkları takdirde anlaşamadıkları hususların nelerden ibaret olduğu hâkim kararıyla tespit edilir.",
+   "Ön inceleme duruşmasının sonunda, tarafların sulh veya arabuluculuk faaliyetine katılıp katılmadıkları, sonuç alamadıkları takdirde anlaşamadıkları hususların nelerden ibaret olduğu tutanakla tespit edilir."
+  ],
+  "aciklama": "6100 sayılı Hukuk Muhakemeleri Kanunu'nun 140 ıncı maddesinin üçüncü fıkrası ön inceleme duruşmasının sonunda tarafların sulh veya arabuluculuk faaliyetinden bir sonuç alıp almadıkları, sonuç alamadıkları takdirde anlaşamadıkları hususların nelerden ibaret olduğu tutanakla tespit edileceğini hükme bağlar; tahkikat bu tutanak esas alınmak suretiyle yürütülür. Tespit tutanakla yapılır ve anlaşamadıkları hususların nelerden ibaret olduğunu kapsar; faaliyetin türü, faaliyete katılım veya dava şartları bu tespitin konusu değildir. En güçlü çeldirici sulh veya arabuluculuk yerine tahkim faaliyetinden söz eder, oysa madde sulh veya arabuluculuk faaliyetini esas alır; tespitin duruşma zaptına geçirilmesi, hâkim kararıyla yapılması veya faaliyete katılıma bağlanması maddenin lafzıyla bağdaşmaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Ön inceleme duruşmasının sonunda, tarafların sulh veya arabuluculuk faaliyetinden bir sonuç alıp almadıkları, sonuç alamadıkları takdirde anlaşamadıkları hususların nelerden ibaret olduğu tutanakla tespit edilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6100.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:4232"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-6100-0006",
+  "kanun": "6100",
+  "bolum": "6100:usul",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "6100 m. 127",
+  "maddeler": [
+   {
+    "kanun": "6100",
+    "madde": "127"
+   }
+  ],
+  "soru": "Bir davalı, cevap dilekçesini hazırlamanın çok zor olduğunu belirterek kanuni süresi içinde ek süre istemiştir. 6100 sayılı Hukuk Muhakemeleri Kanunu’na göre olağan cevap süresi ile mahkemenin verebileceği ek sürenin üst sınırı hangi seçenekte doğru gösterilmiştir?",
+  "dogru": [
+   "Olağan cevap süresi iki hafta, ek sürenin üst sınırı bir aydır."
+  ],
+  "yanlis": [
+   "Olağan cevap süresi iki hafta, ek sürenin üst sınırı on beş gündür.",
+   "Olağan cevap süresi iki hafta, ek sürenin üst sınırı üç haftadır.",
+   "Olağan cevap süresi iki hafta, ek sürenin üst sınırı altı haftadır.",
+   "Olağan cevap süresi iki hafta, ek sürenin üst sınırı iki aydır.",
+   "Olağan cevap süresi iki hafta, ek sürenin üst sınırı üç aydır."
+  ],
+  "aciklama": "6100 sayılı Hukuk Muhakemeleri Kanunu’nun 127. maddesine göre olağan cevap süresi tebliğden itibaren iki haftadır. Koşulları oluştuğunda bir defaya mahsus verilebilen ek süre bir ayı geçemez. On beş günlük ek süre üst sınırı, olağan cevap süresine yakınlığı nedeniyle güçlü bir çeldiricidir; ancak kanun ek süreyi gün üzerinden değil, bir aylık üst sınırla düzenlemiştir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Cevap dilekçesini verme süresi, dava dilekçesinin davalıya tebliğinden itibaren iki haftadır. Ancak, durum ve koşullara göre cevap dilekçesinin bu süre içinde hazırlanmasının çok zor yahut imkânsız olduğu durumlarda, yine bu süre zarfında mahkemeye başvuran davalıya, cevap süresinin bitiminden itibaren işlemeye başlamak, bir defaya mahsus olmak ve bir ayı geçmemek üzere ek bir süre verilebilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6100.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:29814"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-6100-0007",
+  "kanun": "6100",
+  "bolum": "6100:usul",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "6100 m. 150",
+  "maddeler": [
+   {
+    "kanun": "6100",
+    "madde": "150"
+   }
+  ],
+  "soru": "Dosyası işlemden kaldırılan bir davayı yenilemek isteyen taraf, yeniden harç alınmasına ilişkin süreyi araştırmaktadır. 6100 sayılı Hukuk Muhakemeleri Kanunu’na göre işlemden kaldırma tarihinden itibaren hangi süre geçtikten sonra yapılan yenileme talebinde yeniden harç alınır?",
+  "dogru": [
+   "İşlemden kaldırma tarihinden itibaren bir ay geçtikten sonra yapılan yenileme talebinde yeniden harç alınır."
+  ],
+  "yanlis": [
+   "İşlemden kaldırma tarihinden itibaren iki hafta geçtikten sonra yapılan yenileme talebinde yeniden harç alınır.",
+   "İşlemden kaldırma tarihinden itibaren yirmi bir gün geçtikten sonra yapılan yenileme talebinde yeniden harç alınır.",
+   "İşlemden kaldırma tarihinden itibaren altı hafta geçtikten sonra yapılan yenileme talebinde yeniden harç alınır.",
+   "İşlemden kaldırma tarihinden itibaren iki ay geçtikten sonra yapılan yenileme talebinde yeniden harç alınır.",
+   "İşlemden kaldırma tarihinden itibaren üç ay geçtikten sonra yapılan yenileme talebinde yeniden harç alınır."
+  ],
+  "aciklama": "6100 sayılı Hukuk Muhakemeleri Kanunu’nun 150. maddesinin dördüncü fıkrası, işlemden kaldırma tarihinden itibaren bir ay geçtikten sonraki yenileme taleplerini yeniden harca bağlar. Üç aylık süre güçlü bir çeldiricidir; bu süre harç alınmasının başlangıcını değil, işlemden kaldırılan davanın yenilenebileceği toplam süreyi belirler.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Dosyanın işlemden kaldırıldığı tarihten başlayarak bir ay geçtikten sonra yenileme talebinde bulunulursa, yeniden harç alınır, bu harç yenileyen tarafça ödenir ve karşı tarafa yüklenemez.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6100.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:29815"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
