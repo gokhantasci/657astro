@@ -3,22 +3,23 @@
   "testNotu": null,
   "toplam": {
     "toplam": 37860,
-    "aktif": 18221,
-    "pasif": 19639,
+    "aktif": 18245,
+    "pasif": 19615,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18221
+    "benzersizAktif": 18245
   },
   "paketDogrulama": {
-    "aktif": 18221,
-    "kaynakSha256": "d2b85f125e327dc0e11b695d415121346520d20c41912593c943a0cfc3f50fc9",
-    "paketSha256": "d2b85f125e327dc0e11b695d415121346520d20c41912593c943a0cfc3f50fc9"
+    "aktif": 18245,
+    "kaynakSha256": "9feed515498bf6a7fb64c046249a779c7f87a0ccdb9119fd4ed119f091687679",
+    "paketSha256": "9feed515498bf6a7fb64c046249a779c7f87a0ccdb9119fd4ed119f091687679"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1130,
     "(belirtilmemiş)": 1597,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
     "sistemde-tekrar": 362,
-    "puanlama-bekliyor": 413,
+    "puanlama-bekliyor": 387,
+    "tekrar": 2,
     "kapsam-disi": 150,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14276,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
@@ -237,21 +238,19 @@
     {
       "dosya": "gys-sorular-aktarim-hat-4734.json",
       "toplam": 7,
-      "aktif": 0,
-      "pasif": 7,
+      "aktif": 7,
+      "pasif": 0,
       "ajanKuyruk": 0,
-      "pasifNedenler": {
-        "puanlama-bekliyor": 7
-      }
+      "pasifNedenler": {}
     },
     {
       "dosya": "gys-sorular-aktarim-hat-5018.json",
       "toplam": 12,
-      "aktif": 0,
-      "pasif": 12,
+      "aktif": 10,
+      "pasif": 2,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 12
+        "tekrar": 2
       }
     },
     {
@@ -267,12 +266,10 @@
     {
       "dosya": "gys-sorular-aktarim-hat-6100.json",
       "toplam": 7,
-      "aktif": 0,
-      "pasif": 7,
+      "aktif": 7,
+      "pasif": 0,
       "ajanKuyruk": 0,
-      "pasifNedenler": {
-        "puanlama-bekliyor": 7
-      }
+      "pasifNedenler": {}
     },
     {
       "dosya": "gys-sorular-amator-telsiz.json",

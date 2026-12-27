@@ -7,11 +7,11 @@ Son üretim: 2026-12-28
 ## Özet
 
 - Toplam kayıt (dosyalar arası kopya dahil): **37860**
-- Benzersiz etkin soru kimliği: **18221**
-- Aktif (`pasif` değil): **18221**
-- Pasif (karantina/bekleyen dâhil): **19639**
+- Benzersiz etkin soru kimliği: **18245**
+- Aktif (`pasif` değil): **18245**
+- Pasif (karantina/bekleyen dâhil): **19615**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18221 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18245 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -20,7 +20,7 @@ Son üretim: 2026-12-28
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14276 |
 | `(belirtilmemiş)` | 1597 |
 | `guven-esigi-altinda` | 1130 |
-| `puanlama-bekliyor` | 413 |
+| `puanlama-bekliyor` | 387 |
 | `sistemde-tekrar` | 362 |
 | `yeniden-inceleme-bekliyor` | 361 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
@@ -59,6 +59,7 @@ Son üretim: 2026-12-28
 | `puanlama-bekliyor: PUAN (Claude) 25.12 düzeltmesi, farklı modelle doğrulanacak` | 3 |
 | `aciklama-yer-tutucu-incelemede` | 3 |
 | `denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda` | 3 |
+| `tekrar` | 2 |
 | `denetim-bulgusu` | 2 |
 | `gecici-madde-guncellik-denetimi-bekliyor` | 2 |
 | `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.` | 2 |
@@ -128,10 +129,10 @@ Son üretim: 2026-12-28
 | `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-hat-2577.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-hat-2709.json` | 13 | 0 | 13 | 0 |
-| `gys-sorular-aktarim-hat-4734.json` | 7 | 0 | 7 | 0 |
-| `gys-sorular-aktarim-hat-5018.json` | 12 | 0 | 12 | 0 |
+| `gys-sorular-aktarim-hat-4734.json` | 7 | 7 | 0 | 0 |
+| `gys-sorular-aktarim-hat-5018.json` | 12 | 10 | 2 | 0 |
 | `gys-sorular-aktarim-hat-5271.json` | 53 | 0 | 53 | 0 |
-| `gys-sorular-aktarim-hat-6100.json` | 7 | 0 | 7 | 0 |
+| `gys-sorular-aktarim-hat-6100.json` | 7 | 7 | 0 | 0 |
 | `gys-sorular-amator-telsiz.json` | 202 | 0 | 202 | 0 |
 | `gys-sorular-cikmis-2023.json` | 438 | 264 | 174 | 0 |
 | `gys-sorular-cikmis-2025.json` | 529 | 478 | 51 | 0 |
