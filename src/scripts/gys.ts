@@ -3023,4 +3023,19 @@ async function gomuluVerileriYukle() {
 }
 
 const root = document.querySelector<HTMLElement>('[data-gys-app]');
-if (root) void gomuluVerileriYukle().then(() => gysKur(root)).catch(() => havuzHatasi(root));
+if (root) {
+  const klasik = () => gomuluVerileriYukle().then(() => gysKur(root)).catch(() => havuzHatasi(root));
+  // Kayıtlı bağlantıların, QR kodların ve klasik sınavların giriş yolunu koru.
+  const eskiBaglanti = [...new URLSearchParams(location.search).keys()].some(k => !/^(utm_|gclid$|fbclid$)/.test(k)) ||
+    (location.hash && !location.hash.startsWith('#/'));
+  if (root.dataset.gysPanel === '1' && !eskiBaglanti) {
+    root.inert = true;
+    root.setAttribute('aria-busy', 'true');
+    void import('../gys-panel/baslat.js').then(m => m.baslat()).catch(() => {
+      root.inert = false;
+      root.removeAttribute('aria-busy');
+      if (root.isConnected) void klasik();
+      else location.replace('/?klasik=1');
+    });
+  } else void klasik();
+}

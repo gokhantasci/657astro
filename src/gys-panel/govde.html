@@ -1,0 +1,39 @@
+
+<header><div class="wrap"><button class="brand" onclick="home()"><b>657</b>GYS<span>Sınav hazırlık platformu</span></button><div class="row"><a class="tool klasik" href="/?klasik=1">Klasik GYS</a><button class="tool" onclick="choiceSettings()" id="choiceMenu" title="Çalışma ayarları" aria-label="Ayarlar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>Ayarlar</span></button><button class="tool" onclick="help()" id="help" aria-label="Yardım"></button><button class="tool" onclick="theme()" id="theme" aria-label="Temayı değiştir"></button></div></div></header>
+<aside class="aktar wrap" id="eskiKayit" hidden><span>Bu tarayıcıda önceki GYS kayıtlarınız var.</span><button class="link" onclick="previousRecords()">Eski çalışmalarım →</button></aside><main id="main"></main><section id="dlg" class="wrap taskView" tabindex="-1" hidden></section><footer class="siteFoot">
+ <div class="wrap">
+  <div class="footGrid">
+   <div class="footIdentity">
+    <button class="footBrand" onclick="home()" aria-label="657 GYS ana sayfası"><b>657</b> GYS</button>
+    <p>Görevde yükselme ve unvan değişikliği sınavlarına ücretsiz hazırlık.</p>
+    <a href="https://657.com.tr/" target="_blank" rel="noopener">657.com.tr <span aria-hidden="true">↗</span></a>
+   </div>
+   <nav aria-label="Sınava hazırlık">
+    <h2>Sınava hazırlık</h2>
+    <button onclick="select()">Kurumlar</button>
+    <button onclick="select(0)">Sınavlar ve unvanlar</button>
+    <button onclick="agenda(-1)">Sınav ve ilan takvimi</button>
+   </nav>
+   <nav aria-label="Resmî kaynaklar">
+    <h2>Resmî kaynaklar</h2>
+    <a href="https://pgm.adalet.gov.tr/" target="_blank" rel="noopener">Adalet Bakanlığı PGM</a>
+    <a href="https://www.mevzuat.gov.tr/" target="_blank" rel="noopener">Mevzuat Bilgi Sistemi</a>
+    <a href="https://www.osym.gov.tr/" target="_blank" rel="noopener">ÖSYM</a>
+   </nav>
+   <nav class="footHelp" aria-label="Yardım ve tercihler">
+    <h2>Yardım ve tercihler</h2>
+    <button onclick="help()">Sınav seçimi yardımı</button>
+    <button onclick="choiceSettings()">Soru ve şık ayarları</button>
+    <button onclick="theme()">Temayı değiştir</button>
+   </nav>
+   <button class="footTop" onclick="document.querySelector('header .brand').focus({preventScroll:true});window.scrollTo(0,0)" aria-label="Sayfa başına dön" title="Sayfa başına dön">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5m-7 7 7-7 7 7"/></svg>
+   </button>
+  </div>
+  <div class="footBase">
+   <span>© 657.com.tr · GYS</span>
+   <span>İlan ve sınav tarihlerinde kurumların resmî duyuruları esas alınır.</span>
+   <a href="/?klasik=1">Klasik GYS’ye geç</a>
+  </div>
+ </div>
+</footer>
