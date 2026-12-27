@@ -6356,41 +6356,41 @@
   "kaynak": "https://www.tcmb.gov.tr/kurlar/today.xml"
  },
  "hava": {
-  "guncelleme": "2026-12-27T19:18:44.068Z",
+  "guncelleme": "2026-12-27T20:33:58.364Z",
   "kaynak": "https://open-meteo.com/",
   "iller": [
    {
     "ad": "Sakarya",
-    "time": "2026-12-27T22:15",
+    "time": "2026-12-27T23:30",
     "interval": 900,
-    "temperature_2m": 8.6,
+    "temperature_2m": 8.8,
     "weather_code": 61
    },
    {
     "ad": "İstanbul",
-    "time": "2026-12-27T22:15",
+    "time": "2026-12-27T23:30",
     "interval": 900,
-    "temperature_2m": 6.8,
+    "temperature_2m": 6.9,
     "weather_code": 61
    },
    {
     "ad": "Ankara",
-    "time": "2026-12-27T22:15",
+    "time": "2026-12-27T23:30",
     "interval": 900,
     "temperature_2m": 6.6,
     "weather_code": 3
    },
    {
     "ad": "İzmir",
-    "time": "2026-12-27T22:15",
+    "time": "2026-12-27T23:30",
     "interval": 900,
-    "temperature_2m": 9.6,
+    "temperature_2m": 9.5,
     "weather_code": 3
    }
   ]
  },
  "piyasa": {
-  "guncelleme": "2026-12-27T19:18:44.068Z",
+  "guncelleme": "2026-12-27T20:33:58.364Z",
   "kaynaklar": [
    "https://www.tcmb.gov.tr/kurlar/today.xml",
    "https://finance.yahoo.com/",
@@ -6407,7 +6407,7 @@
    {
     "id": "dolar",
     "ad": "Dolar",
-    "deger": 51.602,
+    "deger": 51.6008,
     "birim": "₺",
     "degisim": -0.03
    },
@@ -6421,7 +6421,7 @@
    {
     "id": "altin",
     "ad": "Altın",
-    "deger": 6057.99,
+    "deger": 6057.85,
     "birim": "₺",
     "degisim": 0.91
    },
@@ -6442,23 +6442,23 @@
    {
     "id": "btc",
     "ad": "BTC",
-    "deger": 50117,
+    "deger": 50245,
     "birim": "$",
-    "degisim": 1.66
+    "degisim": 1.92
    },
    {
     "id": "sol",
     "ad": "SOL/USDT",
-    "deger": 61.05,
+    "deger": 61.04,
     "birim": "$",
-    "degisim": 1.87
+    "degisim": 1.85
    },
    {
     "id": "xrp",
     "ad": "XRP/USDT",
-    "deger": 0.8056,
+    "deger": 0.8067,
     "birim": "$",
-    "degisim": 0.22
+    "degisim": 0.35
    }
   ]
  },
