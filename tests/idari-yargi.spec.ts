@@ -49,3 +49,8 @@ for(const theme of ['light','dark'])test(`${theme}: idari yargı bilgileri mobil
  await page.addInitScript(t=>{localStorage.setItem('657:tema',t);localStorage.setItem('657:cerez','ret');},theme);
  for(const width of [320,375,414,768,1440]){await page.setViewportSize({width,height:950});await page.goto('/adlicevre/agri-adliyesi-yargi-cevresi/');await expect(page.locator('html')).toHaveAttribute('data-theme',theme);await expect(page.getByRole('heading',{name:'İdari yargı bilgileri'})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
 });
+
+// HSK rehberi Bingöl'ü Erzurum İdare'nin illeri arasında da yazar; Bingöl'ün kendi mahkemesi vardır ve BİM haritasında Diyarbakır'dadır.
+test('kendi idare mahkemesi olan il başka mahkemenin ek ili sayılmaz (Bingöl)', () => {
+  for (const m of rehber.mahkemeler) if (m.tur === 'idare' && m.merkez === 'Erzurum') expect(m.ekIller).not.toContain('Bingöl');
+});
