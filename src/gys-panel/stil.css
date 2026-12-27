@@ -199,7 +199,7 @@ header .row{gap:18px}
 .meter progress::-webkit-progress-bar{background:var(--line)}
 .meter progress::-webkit-progress-value{background:var(--teal)}
 .calHead .close{border-radius:8px}
-@media(max-width:760px){.desk aside:first-child{display:contents}.desk aside:first-child section+section{grid-row:2}.week{margin-block:9px}.desk .stat{padding-block:6px}}
+@media(max-width:760px){.week{margin-block:9px}.desk .stat{padding-block:6px}}
 .platform,.catalogStats,.solutionStats,.platform span{display:flex;align-items:baseline;flex-wrap:wrap}
 .platform{justify-content:space-between;padding:13px 0;gap:10px 22px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
 .catalogStats,.solutionStats{gap:6px 22px}
@@ -245,7 +245,7 @@ textarea{display:block;width:100%;margin-top:10px;font:inherit;color:inherit;bor
 .unit .primary{width:100%}
 .unit .row{justify-content:space-between}
 .backUnit{color:var(--gold);font-weight:600}
-@media(max-width:760px){.unit{grid-template-columns:minmax(0,1fr)}.desk .coaching{grid-row:3}.desk .subjects{grid-row:4}.desk aside:first-child section+section{grid-row:5}.cap .wrap h1{overflow-wrap:anywhere}.desk .coaching{display:contents}.coaching .examBox{grid-row:2}.coaching section:nth-child(2){grid-row:3}}
+@media(max-width:760px){.unit{grid-template-columns:minmax(0,1fr)}}
 
 
 .actions{display:grid;gap:7px;margin-top:12px}
@@ -260,7 +260,21 @@ button:disabled{cursor:default;opacity:.7}
 
 @media(min-width:761px) and (max-width:1100px){.desk aside.coaching{grid-column:1;grid-row:2;grid-template-columns:1fr}.subjects{grid-row:1/4;grid-column:2}}
 
-@media(max-width:760px){.desk aside.coaching{display:contents}}
+@media(max-width:760px){
+  /* Eski kayıt, yer imi ve geçmiş kartları geldikçe aynı sırada alt alta akmalı. */
+  .desk{display:flex;flex-direction:column;align-items:stretch}
+  .desk>aside{display:contents}
+  .desk>aside:first-child>section:first-child{order:-3}
+  .desk>.coaching>section:nth-child(-n+2){order:-2}
+  .desk>.subjects{order:-1}
+  .cap{padding:16px 0}
+  .cap .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px}
+  .cap .who{min-width:0}
+  .cap .wrap h1{font-size:clamp(20px,5.6vw,23px);line-height:1.25;text-wrap:balance;overflow-wrap:break-word}
+  .cap .change{grid-column:2;justify-self:start;padding:8px 12px}
+  .facts{gap:8px 16px;justify-content:space-between;flex-wrap:wrap}
+  .facts>div{white-space:nowrap}
+}
 @media(max-width:510px){.practice .row{flex-wrap:wrap}}
 #pickStatus{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px}
 #pickStatus button{font-size:13px;padding:7px 9px;color:var(--muted);background:var(--bg);border-radius:6px}
