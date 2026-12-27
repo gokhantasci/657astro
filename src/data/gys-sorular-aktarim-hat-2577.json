@@ -39,5 +39,251 @@
   "uretenModel": "gpt-6.1-sol-medium",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2577-0002",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 11",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "11"
+   }
+  ],
+  "soru": "2577 sayılı İdari Yargılama Usulü Kanunu'na göre idari dava açılmadan önce ilgililerce yapılan başvuruya bir cevap verilmemesi hâlinde isteğin reddedilmiş sayılması için geçmesi gereken süre aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Otuz gün"
+  ],
+  "yanlis": [
+   "On beş gün",
+   "Yedi gün",
+   "Üç gün",
+   "Altmış gün",
+   "İki ay"
+  ],
+  "aciklama": "Soru 2577 sayılı İdari Yargılama Usulü Kanunu'nun 11 inci maddesinin ikinci fıkrasına dayanır: ilgililer idari dava açmadan önce idari işlemin kaldırılması, geri alınması, değiştirilmesi veya yeni bir işlem yapılmasını üst makamdan, üst makam yoksa işlemi yapmış olan makamdan isteyebilir; bu başvurma işlemeye başlamış olan idari dava açma süresini durdurur ve otuz gün içinde bir cevap verilmezse istek reddedilmiş sayılır. En güçlü çeldirici on beş gündür çünkü aynı kanunda savunma süresi ve temyiz dilekçelerine cevap verme süresi on beş gün olarak geçer, ancak madde 11 başvuruya cevap için açıkça otuz gün öngörmüştür. Üç gün ivedi yargılamada temyiz dilekçelerinin incelenme süresidir, yedi gün ilk inceleme ve harç eksikliği kararlarına karşı temyiz süresidir, altmış gün ve iki ay ise dava açma ve temyizin karara bağlanma süreleriyle karıştırılmıştır; hiçbiri madde 11'deki başvuru cevabı süresi değildir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Otuz gün içinde bir cevap verilmezse istek reddedilmiş sayılır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:19936"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2577-0003",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 20/B",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20/B"
+   }
+  ],
+  "soru": "Ölçme, Seçme ve Yerleştirme Merkezinin yaptığı merkezî sınavın sonucuna karşı dava açmayı planlayan bir aday için 2577 sayılı İdari Yargılama Usulü Kanunu'nda öngörülen başvuru süresi hangisidir?",
+  "dogru": [
+   "Dava, on gün içinde açılır."
+  ],
+  "yanlis": [
+   "Dava, üç gün içinde açılır.",
+   "Dava, beş gün içinde açılır.",
+   "Dava, yedi gün içinde açılır.",
+   "Dava, on beş gün içinde açılır.",
+   "Dava, otuz gün içinde açılır."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu'nun 20/B maddesinin birinci fıkrası, kapsama giren merkezî ve ortak sınavlara ilişkin dava açma süresini on gün olarak belirler. Beş günlük süre ise aynı maddede nihai kararlara karşı temyiz başvurusu için düzenlenmiştir; ilk davanın açılmasına uygulanmaz. [Resmî metin](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2577.htm)",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "a) Dava açma süresi on gündür.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:20250"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2577-0004",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 4",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "4"
+   }
+  ],
+  "soru": "2577 sayılı İdari Yargılama Usulü Kanunu'na göre idare veya vergi mahkemesi bulunmayan yerlerde dilekçe ve savunmalar ile davalara ilişkin her türlü evrakın büyükşehir belediyesi sınırları içerisinde kalıp kalmadığına bakılmaksızın verilebileceği merciler aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Asliye hukuk hakimlikleri ile yurt dışındaki Türk konsoloslukları"
+  ],
+  "yanlis": [
+   "Asliye ceza hakimlikleri ile yurt dışındaki Türk konsoloslukları",
+   "Sulh hukuk hakimlikleri ile yurt dışındaki Türk konsoloslukları",
+   "Asliye hukuk hakimlikleri ile yurt dışındaki Türk büyükelçilikleri",
+   "Asliye hukuk hakimlikleri ile yurt dışındaki Türk ticaret müşavirlikleri",
+   "Büyükşehir belediyesi sınırları dışındaki yerlerde sulh hukuk hakimlikleri ile yurt dışındaki Türk konsoloslukları"
+  ],
+  "aciklama": "Soru 2577 sayılı İdari Yargılama Usulü Kanunu'nun 4 üncü maddesine dayanır: dilekçe ve savunmalar ile davalara ilişkin her türlü evrak, idare veya vergi mahkemesi bulunmayan yerlerde büyükşehir belediyesi sınırları içerisinde kalıp kalmadığına bakılmaksızın asliye hukuk hakimliklerine veya yabancı memleketlerde Türk konsolosluklarına verilebilir. En güçlü çeldirici, yurt dışında temsilcilik düşünüldüğünde akla gelebilecek Türk büyükelçilikleridir; madde açıkça konsoloslukları saydığından büyükelçilikler bu yetkiyi taşımaz, ticaret müşavirlikleri de aynı gerekçeyle elenir. Asliye ceza ve sulh hukuk gibi adli yargı mercileri maddenin belirttiği asliye hukuk hakimlikleri dışında kaldığından merci değişikliği kurala aykırıdır. Büyükşehir belediyesi sınırı koşuluna bağlayan çeldirici ise maddenin bu sınırlara bakılmaksızın verilebileceği kuralını tersine çevirmektedir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "idare veya vergi mahkemesi bulunmayan yerlerde büyükşehir belediyesi sınırları içerisinde kalıp kalmadığına bakılmaksızın asliye hukuk hakimliklerine veya yabancı memleketlerde Türk konsolosluklarına verilebilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:19916"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2577-0005",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 6",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "6"
+   }
+  ],
+  "soru": "Bir idari davada, yargılama sırasında azalan posta ücreti yapılan iki bildirime rağmen tamamlanmadığından dosya işlemden kaldırılmıştır. Bu kararın tebliğinden itibaren üç ay geçmiş; eksiklik giderilerek dosyanın yeniden işleme alınması istenmemiştir. 2577 sayılı İdari Yargılama Usulü Kanunu uyarınca bu aşamada hangi karar verilir?",
+  "dogru": [
+   "Davanın açılmamış sayılmasına karar verilir."
+  ],
+  "yanlis": [
+   "Dilekçenin reddine karar verilir.",
+   "Davanın süre aşımı nedeniyle reddine karar verilir.",
+   "Dava hakkında karar verilmesine yer olmadığına karar verilir.",
+   "Dosyanın işlemden kaldırılmasına karar verilir.",
+   "Davanın incelenmeksizin reddine karar verilir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 6. maddesinin beşinci fıkrasında, işlemden kaldırma kararının tebliğinden itibaren üç ay içinde eksiklik tamamlanarak yeniden işleme koyma istenmezse davanın açılmamış sayılması öngörülür. En güçlü çeldirici olan dosyanın işlemden kaldırılması, bu sürenin sonunda değil, önceki aşamada uygulanan işlemdir. [Resmî metin](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2577.htm)",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Bu kararın tebliği tarihinden başlayarak üç ay içinde, noksanı tamamlanmak suretiyle yeniden işleme konulması istenmediği takdirde davanın açılmamış sayılmasına karar verilir ve davacıya tebliğ olunur.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:65718"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2577-0006",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 6",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "6"
+   }
+  ],
+  "soru": "Bir vergi davasının açılışında harcın eksik yatırıldığı belirlenmiş ve davacıya eksikliği gidermesi için bildirim hazırlanmıştır. 2577 sayılı İdari Yargılama Usulü Kanunu’na göre bu bildirimde davacıdan hangi süre içinde ödeme yapması istenir?",
+  "dogru": [
+   "Otuz gün içinde ödeme yapması istenir."
+  ],
+  "yanlis": [
+   "On beş gün içinde ödeme yapması istenir.",
+   "Yirmi gün içinde ödeme yapması istenir.",
+   "Kırk beş gün içinde ödeme yapması istenir.",
+   "Altmış gün içinde ödeme yapması istenir.",
+   "Doksan gün içinde ödeme yapması istenir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 6. maddesinin dördüncü fıkrası, dava açılışındaki harç veya posta ücreti eksikliğinin tamamlanması için otuz günlük süre öngörür. On beş günlük süre çeldiricisi de bir tamamlama süresi izlenimi verse de bu fıkradaki süreyi karşılamaz; uygulanacak süre otuz gündür. [Resmî metin](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2577.htm)",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "otuz gün içinde harcın ve posta ücretinin verilmesi ve tamamlanması hususu daire başkanı veya görevlendireceği tetkik hakimi, mahkeme başkanı veya hakim tarafından ilgiliye tebliğ olunur.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:65721"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2577-0007",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 6",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "6"
+   }
+  ],
+  "soru": "Bir dava dilekçesi, doğrudan davayı görecek mahkemeye değil, 2577 sayılı İdari Yargılama Usulü Kanunu’nun 4. maddesinde belirtilen diğer başvuru yerlerinden birine teslim edilmiştir. Dilekçenin yetkili yargı merciine taahhütlü gönderilmesi için öngörülen azami süre nedir?",
+  "dogru": [
+   "En geç üç gün içinde gönderilir."
+  ],
+  "yanlis": [
+   "En geç iki gün içinde gönderilir.",
+   "En geç beş gün içinde gönderilir.",
+   "En geç yedi gün içinde gönderilir.",
+   "En geç on gün içinde gönderilir.",
+   "En geç on beş gün içinde gönderilir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 6. maddesinin üçüncü fıkrası, 4. maddede belirtilen diğer yerlere teslim edilen dilekçelerin en geç üç gün içinde ilgili yargı merciine taahhütlü gönderilmesini düzenler. Beş günlük süre çeldiricisi, gönderme usulünü değiştirmese de kanundaki azami süreyi iki gün uzattığından yanlıştır. [Resmî metin](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2577.htm)",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "4 ncü maddede yazılı diğer yerlere verilen dilekçeler, en geç üç gün içinde Danıştay veya ait olduğu mahkeme başkanlığına taahhütlü olarak gönderilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:65722"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

@@ -1392,5 +1392,456 @@
   "uretenModel": "gpt-6.1-sol-medium",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0035",
+  "kanun": "5271",
+  "bolum": "5271:yazi-isleri-kapsam",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 74",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "74"
+   }
+  ],
+  "soru": "Bir sanığın gözlemini sürdüren resmî sağlık kurumu, incelemenin tamamlanamadığını bildirerek süre uzatımı istemiştir. 5271 sayılı Ceza Muhakemesi Kanunu uyarınca tek bir uzatma kararıyla verilebilecek ek sürenin üst sınırı nedir?",
+  "dogru": [
+   "Üç haftalık ek süre verilebilir."
+  ],
+  "yanlis": [
+   "On günlük ek süre verilebilir.",
+   "İki haftalık ek süre verilebilir.",
+   "Bir aylık ek süre verilebilir.",
+   "Altı haftalık ek süre verilebilir.",
+   "İki aylık ek süre verilebilir."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 74. maddesinin üçüncü fıkrası, her uzatmada verilebilecek ek süreyi üç haftayla sınırlar. İki haftalık süre bu sınırın altında kaldığından uygulanabilir; ancak sorulan en yüksek süreyi karşılamaz. Bir aylık uzatma ise tek karar için öngörülen sınırı aşar. [Resmî metin](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5271.htm).",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "her seferinde üç haftayı geçmemek üzere ek süreler verilebilir",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76408"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0036",
+  "kanun": "5271",
+  "bolum": "5271:yazi-isleri-kapsam",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 74",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "74"
+   }
+  ],
+  "soru": "5271 sayılı Ceza Muhakemesi Kanunu kapsamında gözlem altında tutulan bir şüpheli için birden fazla uzatma kararı verilmiştir. İlk gözlem süresi ile uzatmalar birlikte değerlendirildiğinde uygulanacak toplam süre sınırı nedir?",
+  "dogru": [
+   "Toplam süre üç ayı aşamaz."
+  ],
+  "yanlis": [
+   "Toplam süre bir ayı aşamaz.",
+   "Toplam süre altı haftayı aşamaz.",
+   "Toplam süre iki ayı aşamaz.",
+   "Toplam süre dört ayı aşamaz.",
+   "Toplam süre altı ayı aşamaz."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 74. maddesinin üçüncü fıkrasına göre gözlem sürelerinin toplamı üç ayı geçemez. Bu sınır, başlangıçtaki gözlem süresiyle verilen ek sürelerin birlikte hesaplanmasına ilişkindir. İki aylık toplam süre uygulanabilir olmakla birlikte kanunun izin verdiği azami süre değildir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Gözlem süresi üç haftayı geçemez. Bu sürenin yetmeyeceği anlaşılırsa resmî sağlık kurumunun istemi üzerine, her seferinde üç haftayı geçmemek üzere ek süreler verilebilir; ancak sürelerin toplamı üç ayı geçemez.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76409"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0037",
+  "kanun": "5271",
+  "bolum": "5271:yazi-isleri-kapsam",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 75",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "75"
+   }
+  ],
+  "soru": "Gecikmenin delil elde edilmesini tehlikeye düşüreceği bir soruşturmada Cumhuriyet savcısı, şüpheliden kan örneği alınmasına karar vermiştir. 5271 sayılı Ceza Muhakemesi Kanunu uyarınca bu kararın yargısal onaya sunulması için tanınan azami süre nedir?",
+  "dogru": [
+   "Karar yirmi dört saat içinde onaya sunulmalıdır."
+  ],
+  "yanlis": [
+   "Karar altı saat içinde onaya sunulmalıdır.",
+   "Karar on iki saat içinde onaya sunulmalıdır.",
+   "Karar otuz altı saat içinde onaya sunulmalıdır.",
+   "Karar kırk sekiz saat içinde onaya sunulmalıdır.",
+   "Karar yetmiş iki saat içinde onaya sunulmalıdır."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 75. maddesinin birinci fıkrası, Cumhuriyet savcısının kararının yirmi dört saat içinde hâkim veya mahkemenin onayına sunulmasını öngörür. Kırk sekiz saat, onaya sunma süresi değildir; hâkim veya mahkemeye karar vermesi için ayrıca tanınan yirmi dört saat, sunma süresine eklenemez. [Resmî metin](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5271.htm).",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Cumhuriyet savcısının kararı, yirmidört saat içinde hâkim veya mahkemenin onayına sunulur.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76411"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0038",
+  "kanun": "5271",
+  "bolum": "5271:yakalama-arama",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 91",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "91"
+   }
+  ],
+  "soru": "5271 sayılı Ceza Muhakemesi Kanunu'nun 91. maddesinin dördüncü fıkrası kapsamında, mülki amirin belirlediği kolluk amiri tarafından suçüstü hâlinde gözaltına alınan bir kişi serbest bırakılmamıştır. Suçun toplu olarak işlenmediği bu durumda, kişinin hâkim önüne çıkarılmasında hangi üst sınır uygulanır?",
+  "dogru": [
+   "Kırk sekiz saat içinde hâkim önüne çıkarılır."
+  ],
+  "yanlis": [
+   "On iki saat içinde hâkim önüne çıkarılır.",
+   "Yirmi dört saat içinde hâkim önüne çıkarılır.",
+   "Otuz altı saat içinde hâkim önüne çıkarılır.",
+   "Yetmiş iki saat içinde hâkim önüne çıkarılır.",
+   "Doksan altı saat içinde hâkim önüne çıkarılır."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 91. maddesinin dördüncü fıkrası, bu kapsamda gözaltına alınan kişinin en geç kırk sekiz saat içinde hâkim önüne çıkarılmasını öngörür. Yirmi dört saat, kolluk amirinin ilgili suçlarda verebileceği gözaltına alma kararının süresiyle karıştırılmamalıdır; sorulan, hâkim önüne çıkarılma üst sınırıdır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Ancak kişi en geç kırk sekiz saat, toplu olarak işlenen suçlarda dört gün içinde hâkim önüne çıkarılır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76433"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0039",
+  "kanun": "5271",
+  "bolum": "5271:yazi-isleri-kapsam",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 81",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "81"
+   }
+  ],
+  "soru": "5271 sayılı Ceza Muhakemesi Kanununa göre; şüpheli veya sanığın kimliğinin teşhisi için gerekli olması hâlinde Cumhuriyet savcısının emriyle fotoğraf, parmak ve avuç içi izi ile ses ve görüntü kayıtlarının soruşturma ve kovuşturma işlemlerine ilişkin dosyaya konulabilmesi için suçun gerektirdiği hapis cezasının üst sınırı kaç yıl veya daha fazla olmalıdır?",
+  "dogru": [
+   "Bu işlem, üst sınırı iki yıl veya daha fazla hapis cezasını gerektiren bir suçtan dolayı yapılabilir."
+  ],
+  "yanlis": [
+   "Bu işlem, üst sınırı bir yıl veya daha fazla hapis cezasını gerektiren bir suçtan dolayı yapılabilir.",
+   "Bu işlem, üst sınırı üç yıl veya daha fazla hapis cezasını gerektiren bir suçtan dolayı yapılabilir.",
+   "Bu işlem, üst sınırı dört yıl veya daha fazla hapis cezasını gerektiren bir suçtan dolayı yapılabilir.",
+   "Bu işlem, üst sınırı beş yıl veya daha fazla hapis cezasını gerektiren bir suçtan dolayı yapılabilir.",
+   "Bu işlem, üst sınırı on yıl veya daha fazla hapis cezasını gerektiren bir suçtan dolayı, Cumhuriyet savcısının emriyle yapılabilir."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanununun 81 inci maddesinin birinci fıkrasına göre üst sınırı iki yıl veya daha fazla hapis cezasını gerektiren bir suçtan dolayı şüpheli veya sanığın kimliğinin teşhisi için gerekli olması hâlinde Cumhuriyet savcısının emriyle fotoğrafı, beden ölçüleri, parmak ve avuç içi izi, teşhisini kolaylaştıracak diğer özellikleri ile sesi ve görüntüleri kayda alınarak soruşturma ve kovuşturma işlemlerine ilişkin dosyaya konulur. Soru eşik değeri ölçer ve doğru cevap iki yıldır. En güçlü çeldiriciler bir yıl ve üç yıl rakamlarıdır çünkü maddeyi tam okumayan aday eşiği karıştırabilir; madde metninde iki yıl açıkça yazdığından diğer rakamlar yanlıştır. İkinci fıkradaki kayıtların yok edilmesi kuralıyla karıştırılmamalıdır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Üst sınırı iki yıl veya daha fazla hapis cezasını gerektiren bir suçtan dolayı şüpheli veya sanığın, kimliğinin teşhisi için gerekli olması halinde, Cumhuriyet savcısının emriyle fotoğrafı, beden ölçüleri, parmak ve avuç içi izi, bedeninde yer almış olup teşhisini kolaylaştıracak diğer özellikleri ile sesi ve görüntüleri kayda alınarak, soruşturma ve kovuşturma işlemlerine ilişkin dosyaya konulur.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76420"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0040",
+  "kanun": "5271",
+  "bolum": "5271:yazi-isleri-kapsam",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 69",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "69"
+   }
+  ],
+  "soru": "5271 sayılı Ceza Muhakemesi Kanunu'na göre; hâkim veya mahkeme tarafından atanan bilirkişinin adı ve soyadı, engel sebepler olmadıkça aşağıdakilerden hangisine bildirilir?",
+  "dogru": [
+   "Ret hakkına sahip olanlara"
+  ],
+  "yanlis": [
+   "Taraflara",
+   "Davayı görmekte olan hâkim veya mahkemeye",
+   "Bilirkişilik bölge kuruluna",
+   "Cumhuriyet başsavcılığına",
+   "Şüpheli veya sanığa"
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 69 uncu maddesinin ikinci fıkrasına göre hâkim veya mahkeme tarafından atanan bilirkişinin adı ve soyadı engel sebepler olmadıkça ret hakkına sahip olanlara bildirilir; ret hakkına sahip olanlar Cumhuriyet savcısı, katılan, vekili, şüpheli veya sanık, müdafii veya kanunî temsilcidir. En güçlü çeldirici taraflara bildirilmesidir çünkü sağduyu tarafları öne çıkarır; oysa ret hakkına sahip olanlar taraflardan ibaret değildir, Cumhuriyet savcısı da ret hakkına sahiptir ve bildirim kanunun saydığı hak sahiplerinin tamamına yapılır. Engel sebepler varsa bildirim yapılmaz.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Hâkim veya mahkeme tarafından atanan bilirkişinin adı ve soyadı, engel sebepler olmadıkça ret hakkına sahip olanlara bildirilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76400"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0041",
+  "kanun": "5271",
+  "bolum": "5271:yazi-isleri-kapsam",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 71",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "71"
+   }
+  ],
+  "soru": "5271 sayılı Ceza Muhakemesi Kanunu'na göre; usulünce çağrıldığı hâlde gelmeyen ya da gelip de yeminden, oy ve görüş bildirmekten çekinen bilirkişi bakımından kanunda öngörülen sonuç aşağıdakilerden hangisidir?",
+  "dogru": [
+   "60 ıncı maddenin birinci fıkrası hükmü uygulanır ve durum bilirkişilik bölge kuruluna bildirilir."
+  ],
+  "yanlis": [
+   "58 inci maddenin ikinci fıkrası hükmü uygulanır ve durum bilirkişilik bölge kuruluna bildirilir.",
+   "60 ıncı maddenin ikinci fıkrası hükmü uygulanır ve durum bilirkişilik bölge kuruluna bildirilir.",
+   "60 ıncı maddenin birinci fıkrası hükmü uygulanır ve durum Cumhuriyet başsavcılığına ve bilirkişilik bölge kuruluna bildirilir.",
+   "61 inci maddenin birinci fıkrası hükmü uygulanır.",
+   "60 ıncı maddenin birinci fıkrası hükmü uygulanır ve durum bilirkişilik bölge kurulunca incelenir."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 71 inci maddesinin birinci fıkrasına göre usulünce çağrıldığı hâlde gelmeyen veya gelip de yeminden, oy ve görüş bildirmekten çekinen bilirkişiler hakkında 60 ıncı maddenin birinci fıkrası hükmü uygulanır ve durum bilirkişilik bölge kuruluna bildirilir. En güçlü çeldirici 60 ıncı maddenin ikinci fıkrasıdır çünkü madde numarası doğru tutulup fıkra karıştırılabilir; oysa kanun açıkça birinci fıkraya yollama yapar ve bildirim mercisi bilirkişilik bölge kuruludur, durum kurulca incelenmez bildirilir. Yollanan maddenin numarası ve fıkrası birlikte doğru olmalıdır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Usulünce çağrıldığı hâlde gelmeyen veya gelip de yeminden, oy ve görüş bildirmekten çekinen bilirkişiler hakkında 60 ıncı maddenin birinci fıkrası hükmü uygulanır ve durum bilirkişilik bölge kuruluna bildirilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76402"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0042",
+  "kanun": "5271",
+  "bolum": "5271:koruma-arama",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 100",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "100"
+   }
+  ],
+  "soru": "5271 sayılı Ceza Muhakemesi Kanunu’nda, Türk Ceza Kanunu’nun 220. maddesi bakımından tutuklama nedeni varsayımının kapsamı belirlenirken hangi fıkralar kapsam dışında bırakılmıştır?",
+  "dogru": [
+   "İkinci, yedinci ve sekizinci fıkralar kapsam dışında bırakılmıştır."
+  ],
+  "yanlis": [
+   "Birinci, yedinci ve sekizinci fıkralar kapsam dışında bırakılmıştır.",
+   "Üçüncü, yedinci ve sekizinci fıkralar kapsam dışında bırakılmıştır.",
+   "Dördüncü, yedinci ve sekizinci fıkralar kapsam dışında bırakılmıştır.",
+   "Beşinci, yedinci ve sekizinci fıkralar kapsam dışında bırakılmıştır.",
+   "Altıncı, yedinci ve sekizinci fıkralar kapsam dışında bırakılmıştır."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu’nun 100. maddesinin üçüncü fıkrası, Türk Ceza Kanunu’nun 220. maddesini ikinci, yedinci ve sekizinci fıkralarını hariç tutarak kapsama alır. Üçüncü fıkrayı ikinci fıkranın yerine koyan çeldirici, kapsam dışında bırakılan fıkra numarasını değiştirir; verilen düzenlemede üçüncü fıkra için böyle bir istisna bulunmaz. [Güncel kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5271.htm).",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Suç işlemek amacıyla örgüt kurma (iki, yedi ve sekizinci fıkralar hariç, madde 220)",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76514"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0043",
+  "kanun": "5271",
+  "bolum": "5271:koruma-arama",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 102",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "102"
+   }
+  ],
+  "soru": "5271 sayılı Ceza Muhakemesi Kanunu uyarınca, ağır ceza mahkemesinin görev alanı dışında kalan bir davada yetişkin sanığın tutukluluğu bir yılı doldurmuştur. Mahkeme, zorunlu hâllerin bulunduğunu gerekçelendirdiğinde tutukluluğa en fazla ne kadar ek süre verebilir?",
+  "dogru": [
+   "Altı ay ek süre verebilir."
+  ],
+  "yanlis": [
+   "Üç ay ek süre verebilir.",
+   "Dört ay ek süre verebilir.",
+   "Dokuz ay ek süre verebilir.",
+   "Bir yıl ek süre verebilir.",
+   "Bir yıl altı ay ek süre verebilir."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 102. maddesinin birinci fıkrası, ağır ceza mahkemesinin görevine girmeyen işlerde bir yıllık tutukluluk süresinin zorunlu hâllerde gerekçeleri gösterilerek altı ay uzatılmasını düzenler. Bir yıllık ek süre seçeneği, başlangıçtaki tutukluluk sınırını uzatma süresiyle karıştırdığı için yanlıştır. [Güncel kanun metni](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=5271&mevzuatTertip=5&mevzuatTur=1)",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Ağır ceza mahkemesinin görevine girmeyen işlerde tutukluluk süresi en çok bir yıldır. Ancak bu süre, zorunlu hallerde gerekçeleri gösterilerek altı ay daha uzatılabilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76526"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0044",
+  "kanun": "5271",
+  "bolum": "5271:koruma-arama",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 102",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "102"
+   }
+  ],
+  "soru": "5271 sayılı Ceza Muhakemesi Kanunu'na göre, ağır ceza mahkemesinde 3713 sayılı Terörle Mücadele Kanunu kapsamındaki bir suçtan yargılanan yetişkin sanık hakkında tutukluluğu uzatma kararları verilmiştir. Başlangıçtaki tutukluluk süresi hesaba katılmadan, bu kararlarla verilen sürelerin toplamı hangi üst sınıra tabidir?",
+  "dogru": [
+   "Toplam beş yıl sınırına tabidir."
+  ],
+  "yanlis": [
+   "Toplam iki yıl sınırına tabidir.",
+   "Toplam üç yıl sınırına tabidir.",
+   "Toplam dört yıl sınırına tabidir.",
+   "Toplam altı yıl sınırına tabidir.",
+   "Toplam yedi yıl sınırına tabidir."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 102. maddesinin ikinci fıkrasında, Terörle Mücadele Kanunu kapsamındaki suçlarda uzatma sürelerinin toplamının beş yılı geçemeyeceği belirtilir. Üç yıllık sınır güçlü bir çeldiricidir; bu sınır aynı fıkrada düzenlenen genel uzatma sınırıdır ve sorudaki özel suç grubuna uygulanmaz. [Güncel kanun metni](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=5271&mevzuatTertip=5&mevzuatTur=1)",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "uzatma süresi toplam üç yılı, 5237 sayılı Türk Ceza Kanununun İkinci Kitap Dördüncü Kısım Dördüncü, Beşinci, Altıncı ve Yedinci Bölümünde tanımlanan suçlar ile 12/4/1991 tarihli ve 3713 sayılı Terörle Mücadele Kanunu kapsamına giren suçlarda beş yılı geçemez.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76527"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0045",
+  "kanun": "5271",
+  "bolum": "5271:koruma-arama",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 102",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "102"
+   }
+  ],
+  "soru": "Yetişkin bir şüpheli hakkındaki soruşturma, ağır ceza mahkemesinin görevine girmeyen ve 5271 sayılı Ceza Muhakemesi Kanunu'nun 102. maddesinin dördüncü fıkrasındaki özel suç grupları kapsamında bulunmayan bir işe ilişkindir. Henüz kovuşturmaya geçilmediğine göre, bu evredeki tutukluluk hangi süreyi aşamaz?",
+  "dogru": [
+   "Altı aylık süreyi aşamaz."
+  ],
+  "yanlis": [
+   "Üç aylık süreyi aşamaz.",
+   "Dört aylık süreyi aşamaz.",
+   "Dokuz aylık süreyi aşamaz.",
+   "Bir yıllık süreyi aşamaz.",
+   "Bir yıl altı aylık süreyi aşamaz."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 102. maddesinin dördüncü fıkrası, soruşturma evresinde ağır ceza mahkemesinin görevine girmeyen işler için altı aylık tutukluluk sınırı getirir. Bir yıllık süre en güçlü çeldiricidir; aynı fıkrada bu süre ağır ceza mahkemesinin görevine giren işler için öngörülmüştür. Soruda özel suç grupları kapsam dışında bırakılmıştır. [Güncel kanun metni](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=5271&mevzuatTertip=5&mevzuatTur=1)",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Soruşturma evresinde tutukluluk süresi, ağır ceza mahkemesinin görevine girmeyen işler bakımından altı ayı, ağır ceza mahkemesinin görevine giren işler bakımından ise bir yılı geçemez.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76529"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

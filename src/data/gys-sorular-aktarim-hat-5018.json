@@ -162,5 +162,210 @@
   "uretenModel": "gpt-6.1-sol-medium",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5018-0005",
+  "kanun": "5018",
+  "bolum": "5018:mali",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5018 m. 12",
+  "maddeler": [
+   {
+    "kanun": "5018",
+    "madde": "12"
+   }
+  ],
+  "soru": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanununa göre bu Kanuna ekli (IV) sayılı cetvelde yer alan her bir kamu idaresinin bütçesi aşağıdakilerden hangisidir?",
+  "dogru": [
+   "Sosyal güvenlik kurumu bütçesidir."
+  ],
+  "yanlis": [
+   "Düzenleyici ve denetleyici kurum bütçesidir.",
+   "Özel bütçedir.",
+   "Genel bütçedir.",
+   "Merkezî yönetim bütçesidir.",
+   "Mahallî idare bütçesidir."
+  ],
+  "aciklama": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanununun 12 nci maddesinde sosyal güvenlik kurumu bütçesi, sosyal güvenlik hizmeti sunmak üzere kanunla veya Cumhurbaşkanlığı kararnamesiyle kurulan ve bu Kanuna ekli (IV) sayılı cetvelde yer alan her bir kamu idaresinin bütçesi olarak tanımlanmıştır; doğru seçenek maddenin birebir ifadesidir. En güçlü çeldirici düzenleyici ve denetleyici kurum bütçesidir; maddeye göre bu bütçe kanunla veya Cumhurbaşkanlığı kararnamesiyle kurul, kurum veya üst kurul şeklinde teşkilatlanan ve (III) sayılı cetvelde yer alan idarelere aittir, cetvel numarası ve kuruluş biçimi farklıdır. Özel bütçe (II) sayılı cetveldeki bakanlığa bağlı idarelere, genel bütçe Devlet tüzel kişiliğine dahil (I) sayılı cetvel idarelerine aittir; merkezî yönetim bütçesi (I), (II) ve (III) sayılı cetvellerdeki idarelerin bütçelerinden oluştuğundan (IV) sayılı cetveli kapsamaz; mahallî idare bütçesi ise mahallî idare kapsamındaki idarelerin bütçesidir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Sosyal güvenlik kurumu bütçesi, sosyal güvenlik hizmeti sunmak üzere, kanunla veya Cumhurbaşkanlığı kararnamesiyle kurulan ve bu Kanuna ekli (IV) sayılı cetvelde yer alan her bir kamu idaresinin bütçesidir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5018.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:29034"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5018-0006",
+  "kanun": "5018",
+  "bolum": "5018:mali",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5018 m. 32",
+  "maddeler": [
+   {
+    "kanun": "5018",
+    "madde": "32"
+   }
+  ],
+  "soru": "Bir kamu idaresi, harcama talimatı formundaki usule ilişkin bilgi alanını düzenlemektedir. 5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu'nda harcama talimatının içeriği için açıkça sayılan bilgi hangisidir?",
+  "dogru": [
+   "Giderin gerçekleştirilme usulü."
+  ],
+  "yanlis": [
+   "Giderin muhasebeleştirilme usulü.",
+   "Giderin raporlanma usulü.",
+   "Giderin ön malî kontrolden geçirilme usulü.",
+   "Giderin iç denetime tabi tutulma usulü.",
+   "Giderin bütçe uygulama sonuçlarına yansıtılma usulü."
+  ],
+  "aciklama": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu'nun 32. maddesinde, harcama talimatında bulunacak bilgiler arasında gerçekleştirme usulü açıkça sayılmıştır. Ön malî kontrolden geçirilme usulü de harcama süreciyle ilişkili olmakla birlikte, maddede talimatın içeriği için belirtilen gerçekleştirme usulünün yerine geçmez.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Harcama talimatlarında hizmet gerekçesi, yapılacak işin konusu ve tutarı, süresi, kullanılabilir ödeneği, gerçekleştirme usulü ile gerçekleştirmeyle görevli olanlara ilişkin bilgiler yer alır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5018.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:29063"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5018-0007",
+  "kanun": "5018",
+  "bolum": "5018:mali",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5018 m. 74",
+  "maddeler": [
+   {
+    "kanun": "5018",
+    "madde": "74"
+   }
+  ],
+  "soru": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanununa göre kamu zararının meydana geldiği ve para cezalarının verilmesini gerektiren fiilin işlendiği yılı izleyen malî yılın başından başlamak üzere zamanaşımını kesen ve durduran genel hükümler saklı kalmak kaydıyla tespit ve tahsili yapılamayan kamu zararları ve para cezaları en geç hangi yılın sonunda zamanaşımına uğrar?",
+  "dogru": [
+   "Onuncu yılın sonunda"
+  ],
+  "yanlis": [
+   "Beşinci yılın sonunda",
+   "Yedinci yılın sonunda",
+   "On ikinci yılın sonunda",
+   "On beşinci yılın sonunda",
+   "Yirminci yılın sonunda"
+  ],
+  "aciklama": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu'nun 74 üncü maddesinde kamu zararının meydana geldiği ve para cezalarının verilmesini gerektiren fiilin işlendiği yılı izleyen malî yılın başından başlamak üzere zamanaşımını kesen ve durduran genel hükümler saklı kalmak kaydıyla onuncu yılın sonuna kadar tespit ve tahsil edilemeyen kamu zararları ile para cezalarının zamanaşımına uğrayacağı kurala bağlanmıştır. Doğru seçenek onuncu yılın sonudur; sürenin başlangıcı fiilin işlendiği yılı izleyen malî yılın başıdır ve kesen durduran hükümler saklı tutulmuştur. En güçlü çeldirici on ikinci yılın sonunda ifadesidir; madde açıkça onuncu yılın sonuna kadar demektedir, diğer yıl sayıları madde metninde yer almadığından elenir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "onuncu yılın sonuna kadar tespit ve tahsil edilemeyen kamu zararları ile para cezaları zamanaşımına uğrar",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5018.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:29082"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5018-0008",
+  "kanun": "5018",
+  "bolum": "5018:mali",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5018 m. 23",
+  "maddeler": [
+   {
+    "kanun": "5018",
+    "madde": "23"
+   }
+  ],
+  "soru": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanununa göre merkezî yönetim bütçe kanununda belirtilen hizmet ve amaçları gerçekleştirmek ve ödenek yetersizliğini gidermek amacıyla genel bütçe ödeneklerinin yüzde kaçına kadar yedek ödenek konulabilir?",
+  "dogru": [
+   "yüzde ikisine kadar"
+  ],
+  "yanlis": [
+   "yüzde birine kadar",
+   "yüzde üçüne kadar",
+   "yüzde beşine kadar",
+   "yüzde onuna kadar",
+   "yüzde yirmisine kadar"
+  ],
+  "aciklama": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu'nun 23 üncü maddesinde merkezî yönetim bütçe kanununda belirtilen hizmet ve amaçları gerçekleştirmek, ödenek yetersizliğini gidermek veya bütçelerde öngörülmeyen hizmetler için genel bütçe ödeneklerinin yüzde ikisine kadar yedek ödenek konulabileceği hükme bağlanmıştır. Doğru seçenek yüzde ikisine kadardır çünkü madde metni birebir bu oranı vermektedir. En güçlü çeldirici yüzde beşine kadardır; madde ikisi dediğinden ve cetveldeki idarelere aktarma usulü oranı değiştirmediğinden bu seçenek elenir; bir, üç, on ve yirmi gibi oranlar madde metninde geçmez.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "genel bütçe ödeneklerinin yüzde ikisine kadar",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5018.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:29087"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5018-0009",
+  "kanun": "5018",
+  "bolum": "5018:mali",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5018 m. 60",
+  "maddeler": [
+   {
+    "kanun": "5018",
+    "madde": "60"
+   }
+  ],
+  "soru": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanununa göre alım, satım, yapım, kiralama, kiraya verme, bakım-onarım ve benzeri malî işlemlerden idarenin tamamını ilgilendirenler hangi birim tarafından gerçekleştirilir?",
+  "dogru": [
+   "destek hizmetlerini yürüten birim"
+  ],
+  "yanlis": [
+   "harcama birimleri",
+   "malî hizmetler birimi",
+   "strateji geliştirme ve malî hizmetler birimi",
+   "strateji geliştirme ve bütçe başkanlığı",
+   "iç denetim birimi"
+  ],
+  "aciklama": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanununun 60 ıncı maddesinde alım, satım, yapım, kiralama, kiraya verme, bakım-onarım ve benzeri malî işlemlerden idarenin tamamını ilgilendirenlerin destek hizmetlerini yürüten birim tarafından gerçekleştirileceği hükme bağlanmıştır; bu nedenle doğru birim destek hizmetlerini yürüten birimdir. En güçlü çeldirici harcama birimleridir çünkü aynı fıkrada sadece harcama birimlerini ilgilendirenlerin harcama birimleri tarafından gerçekleştirileceği ve harcama birimlerinin talebi ile üst yöneticinin onayıyla bu işlemlerin destek hizmetlerini yürüten birim tarafından yapılabileceği belirtilmiştir; fark idarenin tamamını ilgilendirme koşuludur. Malî hizmetler birimi maddede sayılan diğer görevleri yürütür, strateji geliştirme ve malî hizmetler birimi planlama ve bütçe görevleriyle ilgilidir, iç denetim birimi denetim yapar.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Alım, satım, yapım, kiralama, kiraya verme, bakım-onarım ve benzeri malî işlemlerden; idarenin tamamını ilgilendirenler destek hizmetlerini yürüten birim, sadece harcama birimlerini ilgilendirenler ise harcama birimleri tarafından gerçekleştirilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5018.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:56465"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

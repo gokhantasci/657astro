@@ -39,5 +39,210 @@
   "uretenModel": "gpt-6.1-sol-medium",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-4734-0002",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 21",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "21"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanunu'na göre, pazarlık usulüyle gerçekleştirilen ihalelerde ilan zorunluluğu bulunmayan hâllerde, yeterlik belgeleri ile fiyat tekliflerini birlikte vermeleri için davet edilecek istekli sayısı en az kaçtır?",
+  "dogru": [
+   "Üç istekli"
+  ],
+  "yanlis": [
+   "İki istekli",
+   "Dört istekli",
+   "Beş istekli",
+   "Altı istekli",
+   "Yedi istekli"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu'nun 21. maddesinde (b), (c) ve (f) bentlerinde belirtilen hâllerde ilan yapılmasının zorunlu olmadığı, ilan yapılmayan hâllerde en az üç isteklinin davet edilerek yeterlik belgelerini ve fiyat tekliflerini birlikte vermelerinin istendiği düzenlenmiştir. Bu hükümde aranan asgari sayı üçtür. En güçlü çeldirici olan beş istekli, daha kalabalık bir davet zorunluluğu izlenimi verse de madde metninde ilan yapılmayan pazarlık usulü için öngörülen sayı değildir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İlan yapılmayan hallerde en az üç istekli davet edilerek, yeterlik belgelerini ve fiyat tekliflerini birlikte vermeleri istenir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:3971"
+  ],
+  "uretenModel": "opencode/deepseek-v4.1-flash-free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-4734-0003",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 4",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "4"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanununun 4 üncü maddesinde tanımlanan ihale yetkilisi aşağıdakilerden hangisidir?",
+  "dogru": [
+   "İdarenin ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlileridir."
+  ],
+  "yanlis": [
+   "İdarenin ihale ve harcama yapma yetkisine sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlileridir.",
+   "İdarenin ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlileri ve yüklenicileridir.",
+   "Kurumun ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlileridir.",
+   "İdarenin ihale ve harcama yapma yetki ve sorumluluğuna sahip kişileri ile usulüne uygun olarak yetki devri yapılmış görevlileridir.",
+   "İdarenin ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlileri ve ihale komisyonu üyeleridir."
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanununun 4 üncü maddesinde ihale yetkilisi; idarenin ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlileri olarak tanımlanmıştır. Tanımda ihale ve harcama yetkisi sorumlulukla birlikte aranır, yetki sahibi kişi veya kurul olabilir ve yetki devrinin usulüne uygun olması şarttır. En güçlü çeldirici, tanıma yüklenicileri katan genişletilmiş ifadedir; yüklenici üzerine ihale yapılan ve sözleşme imzalanan istekli olup yetki devri yapılmış görevli değildir ve maddenin birebir hükmüyle elenir. İhale komisyonu üyelerini kapsayan seçenek de genişletilmiş tanımdır; komisyon ihale ve harcama yetki ve sorumluluğu taşıyan merci değildir. Sorumluluğun, kurulların veya usul kaydının atlanması maddenin unsurlarına aykırıdır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İhale yetkilisi: (Değişik: 30/7/2003-4964/3 md.) İdarenin, ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlilerini",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62203"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-4734-0004",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 6",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "6"
+   }
+  ],
+  "soru": "Bir idare, 4734 sayılı Kamu İhale Kanunu kapsamında ihale komisyonu oluşturacaktır. Muhasebe veya malî işlerden sorumlu personelin yanında yer alacak ve ikisi işin uzmanı olacak ilgili idare personeli grubunun sayısal alt sınırı nedir?",
+  "dogru": [
+   "Bu grupta en az dört personel bulunmalıdır."
+  ],
+  "yanlis": [
+   "Bu grupta en az üç personel bulunmalıdır.",
+   "İlgili idare personelinden oluşan bu grupta en az beş personel bulunmalıdır.",
+   "Bu grupta en az altı personel bulunmalıdır.",
+   "İlgili idare personelinden oluşan bu grupta en az yedi personel bulunmalıdır.",
+   "Bu grupta en az sekiz personel bulunmalıdır."
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 6. maddesine göre, ikisi ihale konusu işin uzmanı olmak üzere ilgili idare personelinden en az dört kişi komisyona katılır. En az beş personel öngören seçenek güçlü çeldiricidir: Beş, sorulan personel grubunun değil, muhasebe veya malî işler personeliyle birlikte komisyonun toplam üye sayısının alt sınırıdır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "ikisinin ihale konusu işin uzmanı olması şartıyla, ilgili idare personelinden en az dört kişinin",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62231"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-4734-0005",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 11",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "11"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanunu uyarınca, bir idarenin ihalesine katılım bakımından ihale yetkilisiyle kan hısımlığına dayanan yasağın derece sınırı nasıl belirlenmiştir?",
+  "dogru": [
+   "Üçüncü derece dâhil olmak üzere bu dereceye kadar uzanır."
+  ],
+  "yanlis": [
+   "Birinci derece dâhil bu dereceye kadar uzanır.",
+   "İkinci derece de kapsam içinde olmak üzere bu dereceye kadar uzanır.",
+   "Dördüncü derece dâhil bu dereceye kadar uzanır.",
+   "Beşinci derece de kapsam içinde olmak üzere bu dereceye kadar uzanır.",
+   "Altıncı derece dâhil bu dereceye kadar uzanır."
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu'nun 11. maddesi, ihale yetkilisinin üçüncü dereceye kadar kan hısımlarını katılım yasağına alır. En güçlü çeldirici olan ikinci derece sınırı ise aynı hükümde kayın hısımları için öngörülmüştür. Hısımlığın türü değiştiğinde uygulanacak derece sınırı da değişir. [Resmî kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4734.htm).",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "üçüncü dereceye kadar kan ve ikinci dereceye kadar kayın hısımları",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62253"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-4734-0006",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 10",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "10"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanununa göre mesleki ve teknik yeterliğin belirlenmesi için isteklilerden deneyim belgesi istenmesinde, geçici kabulü yapılan yapım işleri ile kabul işlemleri tamamlanan yapımla ilgili hizmet işlerine ilişkin deneyim en fazla kaç yıl geriye gidilerek belgelendirilebilir?",
+  "dogru": [
+   "Onbeş yıl"
+  ],
+  "yanlis": [
+   "Beş yıl",
+   "On yıl",
+   "Yirmi yıl",
+   "Yirmibeş yıl",
+   "Otuz yıl"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanununun 10 uncu maddesinin (b) bendinin (2) numaralı alt bendinin (a) alt bendi gereğince mesleki ve teknik yeterliğin belirlenmesi için istekliden son onbeş yıl içinde geçici kabulü yapılan yapım işleri ile kabul işlemleri tamamlanan yapımla ilgili hizmet işleriyle ilgili deneyimi gösteren belgeler istenebilir; bu nedenle geriye dönük süre onbeş yıldır. En güçlü çeldirici yirmi yıldır, çünkü aynı maddenin deneyim belgelerinde yapım işleri için onbeş yıl, mal ve hizmet alımları için beş yıl esas alındığından yirmi yıl hiçbir bentte öngörülmemiştir ve ancak madde metni bilinerek elenebilir. Doğru cevap maddenin birebir metniyle kanıtlanmaktadır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Son onbeş yıl içinde geçici kabulü yapılan yapım işleri ile kabul işlemleri tamamlanan yapımla ilgili hizmet işleriyle ilgili deneyimi gösteren belgeler",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62247"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
