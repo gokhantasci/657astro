@@ -244,5 +244,46 @@
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-4734-0007",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 13",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "13"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanununa göre ilânlar elektronik araçlar ile hazırlandığı ve gönderildiği takdirde açık ihale usulü ile yapılacak ihalelerin ilân süresi kaç gün kısaltılabilir?",
+  "dogru": [
+   "yedi gün"
+  ],
+  "yanlis": [
+   "beş gün",
+   "ondört gün",
+   "yirmibeş gün",
+   "yirmibir gün",
+   "otuz gün"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanununun 13 üncü maddesine 5812 sayılı Kanunla eklenen fıkrada, ilânların elektronik araçlar ile hazırlanması ve gönderilmesi halinde birinci fıkranın (a) bendinin (1) numaralı alt bendindeki ilân süresinin yedi gün kısaltılabileceği öngörülmüştür; açık ihale usulü ile yapılacak ihalelerin ilânları bu alt bent kapsamındadır. En güçlü çeldirici beş gündür; beş günlük kısaltma, ilân ile ihale ve ön yeterlik dokümanına Elektronik Kamu Alımları Platformu üzerinden doğrudan erişimin temin edilmesi halinde ilân ve davet süreleri için tanınmıştır, elektronik araçlarla hazırlama ve gönderme halinde değildir. Diğer süreler ilân süreleridir, kısaltma miktarı değildir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İlanların, elektronik araçlar ile hazırlanması ve gönderilmesi halinde, birinci fıkranın (a) bendinin (1) numaralı alt bendindeki ilan süresi yedi gün kısaltılabilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62265"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

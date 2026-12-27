@@ -1,0 +1,125 @@
+[
+ {
+  "id": "akt-hat-6100-0001",
+  "kanun": "6100",
+  "bolum": "6100:usul",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "6100 m. 96",
+  "maddeler": [
+   {
+    "kanun": "6100",
+    "madde": "96"
+   }
+  ],
+  "soru": "Bir davacı, usul işlemini zamanında yapmasını engelleyen durum sona erince eski hâle getirme yoluna başvurmak istemektedir. 6100 sayılı Hukuk Muhakemeleri Kanunu’na göre engelin kalkmasıyla başlayan başvuru süresi ne kadardır?",
+  "dogru": [
+   "İki haftadır."
+  ],
+  "yanlis": [
+   "Bir haftadır.",
+   "On gündür.",
+   "On beş gündür.",
+   "Üç haftadır.",
+   "Bir aydır."
+  ],
+  "aciklama": "6100 sayılı Hukuk Muhakemeleri Kanunu’nun 96. maddesi, eski hâle getirme talebinin engelin ortadan kalkmasından itibaren iki hafta içinde yapılmasını öngörür. En güçlü çeldirici olan on beş gün, iki haftaya yakın görünse de kanunda belirlenen süreyle aynı değildir; düzenleme süreyi hafta olarak belirlemiştir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Eski hâle getirme, işlemin süresinde yapılamamasına sebep olan engelin ortadan kalkmasından itibaren iki hafta içinde talep edilmelidir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6100.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:7038"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-6100-0002",
+  "kanun": "6100",
+  "bolum": "6100:usul",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "6100 m. 119",
+  "maddeler": [
+   {
+    "kanun": "6100",
+    "madde": "119"
+   }
+  ],
+  "soru": "Bir hâkim, dava dilekçesindeki eksiklikleri 6100 sayılı Hukuk Muhakemeleri Kanunu’nun 119. maddesi kapsamında incelemektedir. Diğer unsurların tamam olduğu varsayıldığında, hangi eksiklik için davacıya bir haftalık kesin süre verilmesi öngörülmüştür?",
+  "dogru": [
+   "Dilekçede açık bir talep sonucunun bulunmaması."
+  ],
+  "yanlis": [
+   "Dilekçede mahkemenin adının bulunmaması.",
+   "Dilekçede davanın konusunun ve malvarlığı haklarına ilişkin davada dava konusunun değerinin bulunmaması.",
+   "Dilekçede iddianın dayanağı olan bütün vakıaların sıra numarası altında açık özetlerinin bulunmaması.",
+   "Dilekçede iddia edilen her bir vakıanın hangi delillerle ispat edileceğinin bulunmaması.",
+   "Dilekçede dayanılan hukuki sebeplerin bulunmaması."
+  ],
+  "aciklama": "6100 sayılı Hukuk Muhakemeleri Kanunu’nun 119. maddesi, açık talep sonucunun eksikliğini bir haftalık kesin sürede tamamlama kapsamına alır. Davanın konusu ve malvarlığına ilişkin değer eksikliğiyle karıştırılmamalıdır: bu unsurlar ikinci fıkradaki istisnalar arasındadır; talep sonucu ise bu istisnalara dahil değildir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "ğ) Açık bir şekilde talep sonucu. h) Davacının, varsa kanuni temsilcisinin veya vekilinin imzası. (2) Birinci fıkranın (a), (d), (e), (f) ve (g) bentleri dışında kalan hususların eksik olması hâlinde, hâkim davacıya eksikliği tamamlaması için bir haftalık kesin süre verir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6100.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:7040"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-6100-0003",
+  "kanun": "6100",
+  "bolum": "6100:usul",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "6100 m. 336",
+  "maddeler": [
+   {
+    "kanun": "6100",
+    "madde": "336"
+   }
+  ],
+  "soru": "Bir kişi, başlatacağı icra takibi için adli yardım istemektedir. 6100 sayılı Hukuk Muhakemeleri Kanunu’na göre bu talebin yöneltileceği icra mahkemesinin bulunduğu yer belirlenirken hangi ölçüt esas alınır?",
+  "dogru": [
+   "Takibin yapılacağı yer esas alınır."
+  ],
+  "yanlis": [
+   "Borçlunun yerleşim yeri esas alınır.",
+   "Alacaklının yerleşim yeri esas alınır.",
+   "Ödeme emrinin borçluya tebliğ edileceği yer esas alınır.",
+   "Takip kapsamında haczedilecek malların bulunduğu yer esas alınır.",
+   "Takibe dayanak oluşturan sözleşmenin kurulduğu yer esas alınır."
+  ],
+  "aciklama": "6100 sayılı Hukuk Muhakemeleri Kanunu’nun 336. maddesi, icra ve iflas takiplerinde adli yardımın takibin yapılacağı yerdeki icra mahkemesinden isteneceğini düzenler. Borçlunun yerleşim yeri güçlü bir çeldiricidir; ancak bu yer somut olayda takip yeriyle örtüşebilse de maddede adli yardım mercii için belirtilen ölçüt takibin yapılacağı yerdir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Adli yardım, asıl talep veya işin karara bağlanacağı mahkemeden; icra ve iflas takiplerinde ise takibin yapılacağı yerdeki icra mahkemesinden istenir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6100.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:7044"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ }
+]

@@ -285,5 +285,210 @@
   "uretenModel": "gpt-6.1-sol-medium",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2577-0008",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 5",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "5"
+   }
+  ],
+  "soru": "2577 sayılı İdari Yargılama Usulü Kanununa göre birden fazla şahsın müşterek dilekçe ile dava açabilmesi davacıların hak veya menfaatlerinde iştirak bulunmasının yanında aşağıdaki koşullardan hangisinin gerçekleşmesine bağlıdır?",
+  "dogru": [
+   "Davaya yol açan maddi olay veya hukuki sebeplerin aynı olması"
+  ],
+  "yanlis": [
+   "Davaya yol açan maddi olay veya hukuki sebeplerin benzer olması",
+   "Davaya yol açan maddi olay veya hukuki sebeplerin bağlantılı olması",
+   "Davaya yol açan maddi olay veya hukuki sebeplerin sebep-sonuç ilişkisi içinde olması",
+   "Davaya yol açan maddi olay veya hukuki sebeplerin aynı idari işleme dayanması",
+   "Davaya yol açan maddi sebeplerin aynı olması"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanununun 5 inci maddesinin ikinci fıkrası, birden fazla şahsın müşterek dilekçe ile dava açabilmesi için davacıların hak veya menfaatlerinde iştirak bulunması ve davaya yol açan maddi olay veya hukuki sebeplerin aynı olması gerektiğini hükme bağlamıştır. Kökte iştirak koşulu zaten belirtildiğinden aranan ikinci koşul, davaya yol açan maddi olay veya hukuki sebeplerin aynı olmasıdır. En güçlü çeldirici, sebeplerin benzer olmasının yeterli sayılacağı düşüncesidir; fıkra açıkça aynı olmasını aramakta, benzerlik müşterek dilekçe şartını karşılamamaktadır. Sebep-sonuç ilişkisi içinde olma, bağlantılı olma ya da aynı idari işleme dayanma seçenekleri maddenin birinci fıkrasındaki birden fazla işleme karşı tek dilekçe hallerine ilişkin bağlılık kurallarıyla karıştırılmaktan kaynaklanır ve ikinci fıkradaki şahıs müşterekliğini karşılamaz; yalnız maddi sebeplerin aynı olması ise hukuki sebepleri dışarıda bıraktığından eksik kalır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Birden fazla şahsın müşterek dilekçe ile dava açabilmesi için davacıların hak veya menfaatlerinde iştirak bulunması ve davaya yol açan maddi olay veya hukuki sebeplerin aynı olması gerekir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:65713"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2577-0009",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 14",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "14"
+   }
+  ],
+  "soru": "2577 sayılı İdari Yargılama Usulü Kanunu uyarınca, dava dilekçesinin ilk incelemesi ile 14. maddenin dördüncü ve beşinci fıkralarındaki işlemler için öngörülen azami süreyi doğru belirten ifade hangisidir?",
+  "dogru": [
+   "Dilekçenin alındığı tarihten itibaren on beş gündür."
+  ],
+  "yanlis": [
+   "Dilekçenin alındığı tarihten itibaren yedi gündür.",
+   "Dilekçenin alındığı tarihten itibaren on gündür.",
+   "Dilekçenin alındığı tarihten itibaren otuz gündür.",
+   "Dilekçenin alındığı tarihten itibaren kırk beş gündür.",
+   "Dilekçenin alındığı tarihten itibaren altmış gündür."
+  ],
+  "aciklama": "[2577 sayılı İdari Yargılama Usulü Kanunu](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.2577.htm)'nun 14. maddesinin dördüncü fıkrası, üçüncü fıkradaki inceleme ile dördüncü ve beşinci fıkralardaki işlemlerin dilekçenin alındığı tarihten itibaren en geç on beş günde sonuçlandırılmasını öngörür. Güçlü çeldirici olan otuz gün, bu işlemler için belirlenen üst sınırı iki katına çıkardığından yanlıştır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "3 üncü fıkraya göre yapılacak inceleme ve bu fıkra ile 5 inci fıkraya göre yapılacak işlemler dilekçenin alındığı tarihten itibaren en geç onbeş gün içinde sonuçlandırılır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:65753"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2577-0010",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 16",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "16"
+   }
+  ],
+  "soru": "2577 sayılı İdari Yargılama Usulü Kanununa göre, Danıştayın ilk derece mahkemesi olarak baktığı bir davada savcının esas hakkındaki yazılı düşüncesi kendilerine tebliğ edilen taraflar, görüşlerini yazılı olarak hangi sürede bildirebilirler?",
+  "dogru": [
+   "Tebliğden itibaren on gün içinde bildirebilirler."
+  ],
+  "yanlis": [
+   "Tebliğden itibaren beş gün içinde bildirebilirler.",
+   "Tebliğden itibaren bir hafta içinde bildirebilirler.",
+   "Tebliğden itibaren on beş gün içinde bildirebilirler.",
+   "Tebliğden itibaren yirmi gün içinde bildirebilirler.",
+   "Tebliğden itibaren otuz gün içinde bildirebilirler."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanununun 16. maddesinin altıncı fıkrası, savcının esas hakkındaki yazılı düşüncesine ilişkin görüşlerin tebliğden itibaren on gün içinde bildirilmesini düzenler. Otuz günlük süre güçlü bir çeldiricidir; aynı maddenin üçüncü fıkrasındaki genel cevap süresiyle karıştırılabilir. Burada savcının düşüncesine ilişkin özel süre uygulanır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Taraflar, tebliğden itibaren on gün içinde görüşlerini yazılı olarak bildirebilirler.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:65761"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2577-0011",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 20",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20"
+   }
+  ],
+  "soru": "2577 sayılı İdari Yargılama Usulü Kanununun 20. maddesi kapsamında, öncelik veya ivedilik tanınan işler dışında kalan bir dava dosyası karar verilmeye hazır hâle gelmiştir. Bu dosyanın tekemmül tarihinden başlayan sonuçlandırılma süresinin üst sınırı nedir?",
+  "dogru": [
+   "Dosya en geç altı ay içinde sonuçlandırılır."
+  ],
+  "yanlis": [
+   "Dosya en geç üç ay içinde sonuçlandırılır.",
+   "Dosya en geç dört ay içinde sonuçlandırılır.",
+   "Dosya en geç beş ay içinde sonuçlandırılır.",
+   "Dosya en geç dokuz ay içinde sonuçlandırılır.",
+   "Dosya en geç on iki ay içinde sonuçlandırılır."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanununun 20. maddesinin beşinci fıkrasına göre, belirtilen öncelikli işlerin dışında kalan dosyalar tekemmül sırasıyla ve tekemmül tarihinden itibaren en geç altı ayda sonuçlandırılır. Beş aylık süre, doğru sınıra yakınlığı nedeniyle güçlü bir çeldiricidir; ancak kanunun belirlediği üst sınırı bir ay kısaltmaktadır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Bunların dışında kalan dosyalar ise tekemmül ettikleri sıraya göre ve tekemmül tarihinden itibaren en geç altı ay içinde sonuçlandırılır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:65771"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-2577-0012",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "zor",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 15",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "15"
+   }
+  ],
+  "soru": "2577 İdari Yargılama Usulü Kanununa göre ilk incelemede davanın husumet yönünden eksik veya hatalı olduğunun anlaşılması halinde Danıştay veya idare ve vergi mahkemelerince aşağıdaki işlemlerden hangisine karar verilir?",
+  "dogru": [
+   "Dava dilekçesinin tespit edilecek gerçek hasma tebliğine karar verilir."
+  ],
+  "yanlis": [
+   "Dava dilekçesinin dilekçede hasım gösterilen tarafa tebliğine karar verilir.",
+   "Dava dilekçesinin tespit edilecek gerçek hasma otuz gün içinde tebliğine karar verilir.",
+   "Dava dilekçesinin tespit edilecek gerçek hasma tevdiine karar verilir.",
+   "Dava dilekçesinin hasım gösterilmeden açılması halinde gerçek hasma tebliğine, yanlış hasım gösterilmesi halinde ise davanın reddine karar verilir.",
+   "Davanın reddine karar verilir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu'nun 15 inci maddesinin birinci fıkrasının (c) bendine göre, 14 üncü maddenin 3/f bendinde yazılı husumet incelemesinde kanuna aykırılık görülmesi üzerine, davanın hasım gösterilmeden veya yanlış hasım gösterilerek açılması halinde dava dilekçesinin tespit edilecek gerçek hasma tebliğine karar verilir. En güçlü çeldirici, dilekçede hasım gösterilen tarafa tebliğ edileceği yönündeki şıktır; oysa kanun gerçek hasmın tespit edilerek ona tebliği emreder, yanlış gösterilen hasma değil. Otuz gün içinde tebliğ öngören şık da yanlıştır çünkü bu bentte tebliğ için herhangi bir süre konulmamıştır; otuz günlük süre aynı fıkranın (d) bendindeki yeniden düzenleme haline aittir.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "c) 3/f bendine göre, davanın hasım gösterilmeden veya yanlış hasım gösterilerek açılması halinde, dava dilekçesinin tespit edilecek gerçek hasma tebliğine",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:65756"
+  ],
+  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

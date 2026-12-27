@@ -1843,5 +1843,128 @@
   "uretenModel": "gpt-6.1-sol-medium",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0046",
+  "kanun": "5271",
+  "bolum": "5271:koruma-arama",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 105",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "105"
+   }
+  ],
+  "soru": "Örgüt faaliyeti kapsamında işlenmeyen bir suçtan tutuklu bulunan sanık, kovuşturma sırasında salıverilmesini istemiştir. 5271 sayılı Ceza Muhakemesi Kanunu'na göre merciin bu istemi karara bağlaması için öngörülen süre nedir?",
+  "dogru": [
+   "Üç gün içinde karara bağlanır."
+  ],
+  "yanlis": [
+   "İki gün içinde karara bağlanır.",
+   "Dört gün içinde karara bağlanır.",
+   "Beş gün içinde karara bağlanır.",
+   "Yedi gün içinde karara bağlanır.",
+   "On beş gün içinde karara bağlanır."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 105. maddesine göre salıverilme istemi üç gün içinde karara bağlanır. En güçlü çeldirici olan yedi günlük süre, maddede belirtilen istisna saklı kalmak üzere örgüt faaliyeti çerçevesinde işlenen suçlara ilişkindir. Olayda suç bu kapsamda bulunmadığından üç günlük süre uygulanır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "üç gün içinde istemin kabulüne, reddine veya adlî kontrol uygulanmasına karar verilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76540"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0047",
+  "kanun": "5271",
+  "bolum": "5271:yazi-isleri-kapsam",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 75",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "75"
+   }
+  ],
+  "soru": "5271 sayılı Ceza Muhakemesi Kanunu'na göre; kişi üzerinde iç beden muayenesi yapılmasının ve kişiden biyolojik örnek alınmasının yasak olduğu suçlarda, suçun üst sınırına ilişkin kanuni ölçüt aşağıdakilerden hangisidir?",
+  "dogru": [
+   "İki yıldan daha az hapis cezası"
+  ],
+  "yanlis": [
+   "Bir yıldan daha az hapis cezası",
+   "Üç yıldan daha az hapis cezası",
+   "Dört yıldan daha az hapis cezası",
+   "Beş yıldan daha az hapis cezası",
+   "Altı aydan daha az hapis cezası"
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 75. maddesinin beşinci fıkrası, üst sınırı iki yıldan daha az hapis cezasını gerektiren suçlarda kişi üzerinde iç beden muayenesi yapılmasını ve kişiden kan, saç, tükürük, tırnak gibi biyolojik örnekler alınmasını yasaklamaktadır. Kanunî ölçüt iki yıldır; bir yıllık veya altı aylık süreler yasağın kapsamını daraltır. Üç yıldan daha az hapis cezası gerektiren suçlarda işlemin yapılabileceği düşüncesi ise iki yıl ile üç yıl arasındaki suçları yanlış biçimde yasak kapsamı dışında bırakır.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(5) Üst sınırı iki yıldan daha az hapis cezasını gerektiren suçlarda, kişi üzerinde iç beden muayenesi yapılamaz; kişiden kan veya benzeri biyolojik örneklerle saç, tükürük, tırnak gibi örnekler alınamaz.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76414"
+  ],
+  "uretenModel": "opencode/deepseek-v4.1-flash-free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-hat-5271-0048",
+  "kanun": "5271",
+  "bolum": "5271:yazi-isleri-kapsam",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "5271 m. 75",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "75"
+   }
+  ],
+  "soru": "Gecikmesinde sakınca bulunan hâllerde Cumhuriyet savcısı, şüpheli üzerinde iç beden muayenesi yapılmasına karar vermiştir. 5271 sayılı Ceza Muhakemesi Kanunu'na göre Cumhuriyet savcısının bu kararı, hâkim veya mahkemenin onayına hangi süre içinde sunulur?",
+  "dogru": [
+   "Yirmi dört saat içinde"
+  ],
+  "yanlis": [
+   "On iki saat içinde",
+   "Kırk sekiz saat içinde",
+   "Yetmiş iki saat içinde",
+   "Otuz altı saat içinde",
+   "Bir hafta içinde"
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu'nun 75. maddesinin birinci fıkrası uyarınca gecikmesinde sakınca bulunan hâllerde Cumhuriyet savcısının verdiği karar, yirmi dört saat içinde hâkim veya mahkemenin onayına sunulur. Hâkim veya mahkeme de bu süre içinde kararını vermek zorundadır; onaylanmayan karar hükümsüz kalır ve elde edilen deliller kullanılamaz. Kırk sekiz saatlik süre, sunma ve karar verme aşamalarının toplamı sanıldığında ortaya çıkan en güçlü yanılgıdır; metin her iki aşama için ayrı ayrı yirmi dört saat öngörür.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Cumhuriyet savcısının kararı, yirmidört saat içinde hâkim veya mahkemenin onayına sunulur. Hâkim veya mahkeme, yirmidört saat içinde kararını verir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:76415"
+  ],
+  "uretenModel": "opencode/deepseek-v4.1-flash-free",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
