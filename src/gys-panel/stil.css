@@ -207,12 +207,30 @@ header .row{gap:18px}
 .platform b{font-size:15px;color:var(--ink);font-weight:600}
 .platform strong,.unit a{color:var(--teal)}
 .platform small{font-size:12px}
-#choiceSettings fieldset{padding:12px 0;border:0;border-bottom:1px solid var(--line);margin:18px 0}
-#choiceSettings legend{font-weight:600}
-#choiceSettings label{display:inline-flex;align-items:center;gap:7px;min-height:38px;cursor:pointer;margin-right:22px}
-#choiceSettings input{width:18px;height:18px;accent-color:var(--teal)}
-#choiceSettings p{color:var(--muted);margin:10px 0 16px;font-size:14px}
-@media(max-width:1100px){#choiceMenu span{display:none}}
+html:has(#settingsDialog[open]){overflow:hidden}
+#settingsDialog{--pad:clamp(16px,4vw,24px);width:min(500px,calc(100% - 24px));max-width:none;max-height:92vh;max-height:92dvh;margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 18px 65px #081e2933}
+#settingsDialog::backdrop{background:rgba(9,29,39,.57)}
+.settingsHead,.settingsActions{display:flex;align-items:center;gap:12px;padding:10px var(--pad);background:var(--card)}
+.settingsHead{position:sticky;top:0;z-index:1;border-bottom:1px solid var(--line)}
+.settingsHead .close{font-size:24px;width:40px;border-radius:6px;margin-right:-8px}
+.settingsHead .close:hover{background:var(--bg)}
+#choiceSettings{padding:0 var(--pad)}
+#choiceSettings fieldset{padding:4px 0 8px;border:0;border-bottom:1px solid var(--line);margin:14px 0 0;min-inline-size:0}
+#choiceSettings legend{font-weight:600;padding:0}
+#choiceSettings label{display:inline-flex;align-items:center;gap:8px;min-height:42px;cursor:pointer;margin-right:24px}
+#choiceSettings input{width:18px;height:18px;margin:0;flex-shrink:0;accent-color:var(--teal)}
+#choiceSettings p{color:var(--muted);margin:12px 0 0;font-size:14px}
+.settingsActions{position:sticky;bottom:0;justify-content:flex-end;margin:6px calc(-1 * var(--pad)) 0;border-top:1px solid var(--line)}
+#settingsDialog{scroll-padding-block:70px 78px}
+@media(max-height:360px){
+ .settingsHead,.settingsActions{position:static}
+ #settingsDialog{scroll-padding-block:0}
+}
+.settingsActions .tool{padding:0 12px}
+#choiceMenu{color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:0 11px;height:40px}
+#choiceMenu:hover{color:var(--teal);border-color:currentColor}
+@media(max-width:410px){#choiceMenu{padding:0 6px;font-size:13px;gap:4px}}
+@media(max-width:359px){#choiceMenu svg{display:none}header .wrap{gap:4px}.brand{gap:5px}}
 @media(max-width:760px){
  .platform{display:block;font-size:12px}
  .catalogStats,.solutionStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
@@ -413,7 +431,7 @@ body .examHint{display:block;color:var(--teal);font-weight:650;margin-top:5px}
 #countdown span{min-width:42px}
 #countdown small{display:block}
 
-#oldRecords{margin-top:16px}
+#oldRecords{margin-top:4px}
 #previousList section{padding:16px 0;border-top:1px solid var(--line);margin-top:12px;overflow-wrap:anywhere}
 #previousList small,.previousEntry small{display:block;margin:6px 0;color:var(--muted)}
 #previousList summary{cursor:pointer;color:var(--teal);padding-block:6px}

@@ -42,6 +42,14 @@ function confirmPick(n){let p=all[n];if(!p)return;dlg.innerHTML=`<div class="row
 function choose(n){if(!all[n])return;saved=all[n].id;try{localStorage.setItem(key,saved)}catch{}closePage();home()}
 document.addEventListener('keydown',e=>{if(!dlg.hidden||!$('query'))return;let buttons=[...document.querySelectorAll('#results .pick,#results .item:enabled')];if(e.key==='/'&&e.target!==$('query')){e.preventDefault();$('query').focus()}if(e.key==='Enter'&&e.target===$('query')&&$('query').value){e.preventDefault();buttons[0]?.click();return}if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();let n=buttons.indexOf(e.target)+(e.key==='ArrowDown'?1:-1);(buttons[n]||$('query')).focus()}if(e.key==='Escape'){$('query').value='';render();$('query').focus()}})
 // Show auxiliary tasks in the document flow. Preserve the question, timers and focus.
+const settingsDialog=$('settingsDialog')
+// Keep page and quiz shortcuts out of the settings form, including Escape.
+settingsDialog.onkeydown=e=>e.stopPropagation()
+settingsDialog.onclick=e=>{
+ if(e.target!==settingsDialog)return
+ const box=settingsDialog.getBoundingClientRect()
+ if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)settingsDialog.close()
+}
 let previousView
 function openPage(){
  if(!previousView)previousView={top:scrollY,focus:document.activeElement,title:document.title}
@@ -72,6 +80,7 @@ document.addEventListener('keydown',e=>{
  else document.querySelector('.library:not([hidden]) .close')?.click()
 })
 document.addEventListener('click',e=>{
+ if(settingsDialog.open||e.target.closest('[aria-controls="settingsDialog"]'))return
  if(previousView&&!dlg.contains(e.target)&&e.target.closest('a,button:not(#theme)'))closePage()
 },true)
 function gotoPage(hash){
@@ -466,16 +475,21 @@ function questionOptions(type,available=[1,2,3,4,5]){
  const bad=shuffle(available.filter(n=>n!==1))
  return shuffle([1,...bad.slice(0,counts[type]-1)])
 }
-function choiceSettings(){
+function choiceSettings(trigger){
+ if(settingsDialog.open)return
+ trigger?.focus({preventScroll:true})
  const row=(type,label)=>`<fieldset><legend>${label}</legend>${[2,5].map(n=>`<label><input type="radio" name="${type}" value="${n}" ${counts[type]===n?'checked':''}> ${n} şık</label>`).join('')}</fieldset>`
- dlg.innerHTML=`<div class="row"><h2>Çalışma ayarları</h2><button class="close" onclick="closePage()" aria-label="Kapat">×</button></div>
+ settingsDialog.innerHTML=`<div class="settingsHead"><h2 id="settingsTitle">Çalışma ayarları</h2><button class="close" aria-label="Kapat" autofocus>×</button></div>
  <form id="choiceSettings">${row('exam','Yazılı sınavlar ve konu testleri')}${row('oral','Mülakat testleri')}
  <fieldset class="studyPrefs"><legend>Günlük çalışma</legend>
  <label>Günlük soru hedefi <input type="number" name="goal" required min="1" max="1000" value="${goal}"></label>
  <label><input type="checkbox" name="automatic" ${automatic?'checked':''}> Doğru yanıttan 3 saniye sonra ilerle</label>
- <small>Otomatik geçiş yalnızca yazılı soru çalışmasında geçerlidir.</small></fieldset>
- <p>Şık seçiminiz yeni testlerde ve yeni açılan çalışma sorularında uygulanır. Başladığınız denemelerin ve basılı kitapçıkların şıkları korunur.</p>
- <button class="primary">Kaydet</button></form><button id="oldRecords" class="link" onclick="previousRecords()">Eski çalışmalarım →</button>`
+ <small>Yalnızca yazılı soru çalışmasında geçerlidir.</small></fieldset>
+ <p>Şık sayısı yeni test ve çalışma sorularına uygulanır. Başladığınız denemeler ve basılı kitapçıklar değişmez.</p>
+ <button id="oldRecords" type="button" class="link">Eski çalışmalarım →</button>
+ <div class="settingsActions"><button type="button" class="tool">Vazgeç</button><button class="primary">Kaydet</button></div></form>`
+ for(const button of settingsDialog.querySelectorAll('.close,.tool'))button.onclick=()=>settingsDialog.close()
+ $('oldRecords').onclick=()=>{settingsDialog.close();closePage();previousRecords()}
  $('choiceSettings').onsubmit=e=>{
   e.preventDefault()
   const values=new FormData(e.target)
@@ -485,11 +499,12 @@ function choiceSettings(){
   const target=main.querySelector('.goal')
   if(target)target.outerHTML=dailyGoal()
   try{localStorage.setItem(optionsKey,JSON.stringify({...counts,goal,automatic}))}catch{e.target.querySelector('p').textContent='Tercih yalnızca bu oturumda uygulanacak.';return}
-  closePage()
+  settingsDialog.close()
   $('oralDeck')?.updateChoices?.()
   $('quiz')?.updateChoices?.()
  }
- openPage()
+ settingsDialog.showModal()
+ settingsDialog.scrollTop=0
 }
 
 
@@ -976,7 +991,7 @@ function autoAdvance(move){
  }
  function stopOnInteraction(e){if(!line.contains(e.target))stop()}
  const timer=setInterval(()=>{
-  if(!line.isConnected||!dlg.hidden||document.hidden||!automatic)return stop()
+  if(!line.isConnected||!dlg.hidden||settingsDialog.open||document.hidden||!automatic)return stop()
   if(--left>0)return paint()
   stop()
   move()
@@ -2139,6 +2154,13 @@ function openUnit(i){
  subjectPage(i)
 }
 function route(){
+ if(settingsDialog.open)settingsDialog.close()
+ if(location.hash==='#/ayarlar'){
+  history.replaceState(history.state,'',location.pathname+location.search)
+  route()
+  choiceSettings($('choiceMenu'))
+  return
+ }
  closePage()
  if(location.hash==='#/unvanlar'||location.hash==='#/unvanlar/tumu'){select(0,null,location.hash.endsWith('/tumu'));return}
  const parts=location.hash.split('/')

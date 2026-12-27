@@ -1,5 +1,6 @@
 
-<header><div class="wrap"><button class="brand" onclick="home()"><b>657</b>GYS<span>Sınav hazırlık platformu</span></button><div class="row"><a class="tool klasik" href="/?klasik=1">Klasik GYS</a><button class="tool" onclick="choiceSettings()" id="choiceMenu" title="Çalışma ayarları" aria-label="Ayarlar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>Ayarlar</span></button><button class="tool" onclick="help()" id="help" aria-label="Yardım"></button><button class="tool" onclick="theme()" id="theme" aria-label="Temayı değiştir"></button></div></div></header>
+<header><div class="wrap"><button class="brand" onclick="home()"><b>657</b>GYS<span>Sınav hazırlık platformu</span></button><div class="row"><a class="tool klasik" href="/?klasik=1">Klasik GYS</a><button class="tool" onclick="choiceSettings(this)" aria-haspopup="dialog" aria-controls="settingsDialog" id="choiceMenu" title="Çalışma ayarları" aria-label="Ayarlar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>Ayarlar</span></button><button class="tool" onclick="help()" id="help" aria-label="Yardım"></button><button class="tool" onclick="theme()" id="theme" aria-label="Temayı değiştir"></button></div></div></header>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle"></dialog>
 <aside class="aktar wrap" id="eskiKayit" hidden><span>Bu tarayıcıda önceki GYS kayıtlarınız var.</span><button class="link" onclick="previousRecords()">Eski çalışmalarım →</button></aside><main id="main"></main><section id="dlg" class="wrap taskView" tabindex="-1" hidden></section><footer class="siteFoot">
  <div class="wrap">
   <div class="footGrid">
@@ -23,7 +24,7 @@
    <nav class="footHelp" aria-label="Yardım ve tercihler">
     <h2>Yardım ve tercihler</h2>
     <button onclick="help()">Sınav seçimi yardımı</button>
-    <button onclick="choiceSettings()">Soru ve şık ayarları</button>
+    <button onclick="choiceSettings(this)" aria-haspopup="dialog" aria-controls="settingsDialog">Soru ve şık ayarları</button>
     <button onclick="theme()">Temayı değiştir</button>
    </nav>
    <button class="footTop" onclick="document.querySelector('header .brand').focus({preventScroll:true});window.scrollTo(0,0)" aria-label="Sayfa başına dön" title="Sayfa başına dön">
