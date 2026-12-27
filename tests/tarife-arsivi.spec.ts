@@ -55,7 +55,8 @@ test('tarife arama, geçmiş yıl ve grafik kalemi birlikte çalışır',async({
 test('harita renkleri ortak portal tokenlarından gelir ve klavye seçimi çalışır',async({page})=>{
  await page.goto('/yargi-haritasi/');const il=page.locator('#il-01');await expect(il).toHaveAttribute('role','button');
  expect(await il.evaluate(el=>el.getAttribute('style'))).toContain('var(--color-');
- expect(await il.evaluate(el=>getComputedStyle(el.querySelector('path')!).fill)).toBe('rgb(89, 101, 122)');
+ // Bölge rengi tokens.css'teki harita paletinden çözülür.
+ expect(await il.evaluate(el=>{const ad=el.getAttribute('style')!.match(/--color-yargi-\d+/)![0];const o=document.createElement('i');o.style.color=getComputedStyle(document.documentElement).getPropertyValue(ad);document.body.append(o);const renk=getComputedStyle(o).color;o.remove();return getComputedStyle(el.querySelector('path')!).fill===renk;})).toBe(true);
  await il.focus();await page.keyboard.press('Enter');await expect(page.locator('#yargi-detay-paneli h2')).toHaveText('Adana');
 });
 test('dönem onayları ayrı saklanır, eski rehber ve sayaç açıklaması korunur',async({page})=>{

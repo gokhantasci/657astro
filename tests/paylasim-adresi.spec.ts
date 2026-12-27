@@ -60,7 +60,7 @@ test('araç araması adli çevre, sözlük ve mülakatta da arar', async ({ page
   await page.goto('/araclar/?q=eceabat');
   const sonuc = page.locator('[data-dir-icerik]');
   await expect(sonuc).toBeVisible();
-  await expect(sonuc.getByRole('link', { name: /Eceabat Adliyesi Yargı Çevresi/ })).toBeVisible();
+  await expect(sonuc.getByRole('link', { name: /Eceabat Hangi Adliyeye Bağlı/ })).toBeVisible();
   await page.goto('/araclar/?q=tüzük');
   await expect(page.locator('[data-dir-icerik] .dir-icerik__grup h3', { hasText: 'Sözlük' })).toBeVisible();
 });

@@ -1,4 +1,5 @@
 import {aracSorgulandi} from './arac-kullanim';
+import {baglantiKatmani, type BaglantiVerisi} from './yargi-baglanti';
 interface DistrictData {
   id: string;
   slug: string;
@@ -38,9 +39,10 @@ interface ProvinceData {
   idare_mahkemesi: string;
   vergi_mahkemesi: string;
   ilceler: DistrictData[];
+  merkez: [number, number];
 }
 
-interface YargiData {
+interface YargiData extends Pick<BaglantiVerisi, 'acmMerkezleri'> {
   viewBox: string;
   iller: Record<string, ProvinceData>;
   bamlar: Record<string, { ad: string; renk: string; iller: { plaka: string; ad: string }[] }>;
@@ -51,7 +53,7 @@ let activeLayer: 'bam' | 'bim' = 'bam';
 export let selectedPlaka: string | null = null;
 let currentViewBox = [1, 0, 1436, 629];
 const defaultViewBox = [1, 0, 1436, 629];
-let isAnimating = false;
+let kare = 0;
 
 function toSlug(s: string): string {
   if (!s) return '';
@@ -86,6 +88,33 @@ export function initYargiHaritasi(data: YargiData) {
   const vbParts = (svg.getAttribute('viewBox') || '1 0 1436 629').split(' ').map(Number);
   currentViewBox = [vbParts[0], vbParts[1], vbParts[2], vbParts[3]];
 
+  // Bağlantı katmanı: seçim, bölge ve yakınlık değiştikçe yeniden çizilir.
+  const cizBaglanti = baglantiKatmani(svg, data);
+  let odakIlce: string | null = null;
+  let bolge: Set<string> | null = null;
+  let duzey: number | null = null;
+  const duzeyNotlari = {
+    bam: ['Uzak görünüm: ağır ceza merkezlerinden BAM’lara. Kırmızı kesikli çizgi, il dışındaki ağır cezaya bağlı ilçedir.', 'Orta görünüm: ağır ceza yargı çevreleri. Kare ağır ceza merkezi, halka BAM.', 'Yakın görünüm: düz çizgi adliyeden ağır cezaya, noktalı çizgi adliyesiz ilçeden baktığı adliyeye. Dolu nokta adliye, boş nokta adliyesiz ilçe.'],
+    bim: Array(3).fill('İdari yargı: ince çizgi ilden BİM’e, kırmızı çizgi başka ildeki idare (düz) veya vergi (noktalı) mahkemesine.') as string[],
+  };
+  function ciz() {
+    cizBaglanti({ viewBox: currentViewBox, katman: activeLayer, plaka: selectedPlaka, ilce: odakIlce, bolge, duzey });
+    const not = document.getElementById('yargi-duzey-notu');
+    const z = Number(document.getElementById('yargi-baglanti')?.dataset.duzey ?? 0);
+    if (not) not.textContent = duzeyNotlari[activeLayer][z];
+    // Tam görünümde parmakla sayfa kaydırılabilsin.
+    svg!.style.touchAction = currentViewBox[2] < defaultViewBox[2] * .98 ? 'none' : 'pan-y';
+  }
+  function duzeySec(deger: number | null) {
+    duzey = deger;
+    document.querySelectorAll<HTMLButtonElement>('[data-yargi-duzey]').forEach(btn => {
+      const active = btn.dataset.yargiDuzey === (deger === null ? '' : String(deger));
+      btn.classList.toggle('btn--primary', active);
+      btn.classList.toggle('btn--quiet', !active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+
   // 1. Apply Layer Colors
   function applyLayer(layer: 'bam' | 'bim') {
     activeLayer = layer;
@@ -105,6 +134,7 @@ export function initYargiHaritasi(data: YargiData) {
       }
     }
     renderLegend();
+    ciz();
   }
 
   // 2. Render Legend
@@ -131,6 +161,9 @@ export function initYargiHaritasi(data: YargiData) {
   function highlightRegion(regionName: string, plakalar: string[], updateUrl = true) {
     const plakaSet = new Set(plakalar);
     selectedPlaka = null;
+    odakIlce = null;
+    bolge = plakaSet;
+    duzeySec(null);
 
     document.querySelectorAll<SVGElement>('.yargi-il').forEach(el => {
       const plaka = el.getAttribute('data-plaka') || '';
@@ -250,9 +283,8 @@ export function initYargiHaritasi(data: YargiData) {
 
   // 3. Smooth Camera Animation (viewBox)
   function animateViewBox(target: number[], duration = 400) {
-    if (isAnimating) return;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){currentViewBox=[...target];svg?.setAttribute('viewBox',target.join(' '));return;}
-    isAnimating = true;
+    cancelAnimationFrame(kare);
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){currentViewBox=[...target];svg?.setAttribute('viewBox',target.join(' '));ciz();return;}
     const start = [...currentViewBox];
     const startTime = performance.now();
 
@@ -275,14 +307,14 @@ export function initYargiHaritasi(data: YargiData) {
       svg?.setAttribute('viewBox', currentViewBox.map(v => Math.round(v * 10) / 10).join(' '));
 
       if (progress < 1) {
-        requestAnimationFrame(step);
+        kare = requestAnimationFrame(step);
       } else {
-        isAnimating = false;
         currentViewBox = [...target];
+        ciz();
       }
     }
 
-    requestAnimationFrame(step);
+    kare = requestAnimationFrame(step);
   }
 
   function zoomToBox(box: [number, number, number, number], paddingRatio = 0.15) {
@@ -298,7 +330,8 @@ export function initYargiHaritasi(data: YargiData) {
     let targetY = minY - padY;
 
     // Maintain aspect ratio (1436 / 629 ~= 2.28)
-    const svgAspect = 1436 / 629;
+    const kutu = svg!.getBoundingClientRect();
+    const svgAspect = kutu.width && kutu.height ? kutu.width / kutu.height : 1436 / 629;
     const targetAspect = targetW / targetH;
 
     if (targetAspect > svgAspect) {
@@ -318,6 +351,9 @@ export function initYargiHaritasi(data: YargiData) {
 
   function resetZoom(updateUrl = true) {
     selectedPlaka = null;
+    odakIlce = null;
+    bolge = null;
+    duzeySec(null);
     document.querySelectorAll('.yargi-il').forEach(el => {
       el.classList.remove('yargi-il--selected', 'yargi-il--dimmed', 'yargi-il--region-active');
     });
@@ -343,9 +379,12 @@ export function initYargiHaritasi(data: YargiData) {
 
   // 4. Province Selection & Detail Panel
   function selectProvince(plaka: string, focusDistrictSlug?: string, updateUrl = true) {
-    selectedPlaka = plaka;
     const il = data.iller[plaka];
     if (!il) return;
+    selectedPlaka = plaka;
+    odakIlce = il.ilceler.find(d => d.slug === focusDistrictSlug)?.id ?? null;
+    bolge = null;
+    duzeySec(null);
     if(updateUrl)aracSorgulandi([plaka,focusDistrictSlug]);
 
     if (updateUrl && typeof window !== 'undefined') {
@@ -420,6 +459,9 @@ export function initYargiHaritasi(data: YargiData) {
           <span class="yargi-ozet-etiket">Toplam İlçe</span>
         </div>
       </div>
+
+      ${zincir(il, focusDistrictSlug)}
+      ${agac(il)}
 
       <div class="yargi-bolum">
         <h3 class="yargi-bolum-baslik">
@@ -515,6 +557,51 @@ export function initYargiHaritasi(data: YargiData) {
     `;
 
     panel.querySelector('[data-yargi-kapat]')?.addEventListener('click', () => resetZoom(true));
+    panel.querySelectorAll<HTMLButtonElement>('[data-yargi-ilce]').forEach(btn => {
+      btn.addEventListener('click', () => selectProvince(btn.dataset.plaka!, btn.dataset.yargiIlce, true));
+    });
+  }
+
+  const tumIlceler = Object.values(data.iller).flatMap(il => il.ilceler.map(d => ({ ...d, plaka: il.plaka, il: il.ad })));
+  const sade = (ad: string) => ad.replace(/\s*\([^)]*\)$/, '');
+
+  function zincir(il: ProvinceData, slug?: string) {
+    const d = il.ilceler.find(c => c.slug === slug);
+    if (!d) return '';
+    const merkezMi = d.has_adliye && d.teskilat === 'ACM';
+    const adimlar = [
+      `<strong>${d.ad}</strong> ${d.has_adliye ? (merkezMi ? 'ağır ceza merkezi' : 'adliyesi') : '(adliyesi yok)'}`,
+      !d.has_adliye && d.bagli_adliye ? `${d.bagli_adliye} Adliyesi` : '',
+      d.bagli_acm ? `${d.bagli_acm} Ağır Ceza Mahkemesi` : '',
+      il.bam.replace(/ BAM$/, ' Bölge Adliye Mahkemesi'),
+      'Yargıtay',
+    ].filter(Boolean);
+    const idari = [...new Set([il.idare_mahkemesi, il.vergi_mahkemesi])].join(' ve ');
+    return `<div class="yargi-bolum"><h3 class="yargi-bolum-baslik">${d.ad}: adli yargı zinciri</h3>
+      <ol class="yargi-zincir">${adimlar.map(a => `<li>${a}</li>`).join('')}</ol>
+      <h3 class="yargi-bolum-baslik" style="margin-top: var(--space-md)">İdari yargı zinciri</h3>
+      <ol class="yargi-zincir"><li>${idari}</li><li>${il.bim.replace(/ BİM$/, ' Bölge İdare Mahkemesi')}</li><li>Danıştay</li></ol></div>`;
+  }
+
+  function agac(il: ProvinceData) {
+    const merkezler = [...new Set([...il.acmler, ...il.ilceler.map(d => d.bagli_acm).filter((a): a is string => !!a)])];
+    const dugme = (d: (typeof tumIlceler)[number], acmPlaka: string) =>
+      `<button type="button" class="yargi-bag-dugme" data-plaka="${d.plaka}" data-yargi-ilce="${d.slug}">${d.ad}</button>${d.plaka !== acmPlaka ? ` (${d.il})` : ''}`;
+    const dallar = merkezler.map(acm => {
+      const merkez = data.acmMerkezleri.find(a => a.ad === acm);
+      if (!merkez) return '';
+      const cevre = tumIlceler.filter(d => d.bagli_acm === acm && (d.plaka === il.plaka || merkez.plaka === il.plaka));
+      const adliyeler = cevre.filter(d => d.has_adliye && d.ad !== sade(acm));
+      const bagli = (d: (typeof tumIlceler)[number], adliye: string) => !d.has_adliye && sade(d.bagli_adliye ?? '') === sade(adliye);
+      const altSatir = (d: (typeof tumIlceler)[number]) => `<li>${dugme(d, merkez.plaka)} <small>adliyesiz</small></li>`;
+      const dal = adliyeler.map(a => {
+        const alt = cevre.filter(d => bagli(d, a.ad));
+        return `<li>${dugme(a, merkez.plaka)}${alt.length ? `<ul>${alt.map(altSatir).join('')}</ul>` : ''}</li>`;
+      });
+      const kalan = cevre.filter(d => !d.has_adliye && !adliyeler.some(a => bagli(d, a.ad)));
+      return `<li><strong>${acm} ACM</strong>${merkez.plaka !== il.plaka ? ` (${data.iller[merkez.plaka].ad} ilinde)` : ''}<ul>${dal.join('')}${kalan.map(altSatir).join('')}</ul></li>`;
+    }).join('');
+    return `<div class="yargi-bolum yargi-agac"><h3 class="yargi-bolum-baslik">Bağlılık ağacı</h3><ul><li><strong>${il.bam}</strong><ul>${dallar}</ul></li></ul></div>`;
   }
 
   function renderDefaultPanel() {
@@ -669,6 +756,61 @@ export function initYargiHaritasi(data: YargiData) {
   });
 
   resetBtn?.addEventListener('click', () => resetZoom(true));
+  document.querySelectorAll<HTMLButtonElement>('[data-yargi-duzey]').forEach(btn => {
+    btn.addEventListener('click', () => { duzeySec(btn.dataset.yargiDuzey === '' ? null : Number(btn.dataset.yargiDuzey)); ciz(); });
+  });
+
+  // Elle gezinme: sürükle, iki parmakla veya Ctrl + tekerlekle yakınlaştır.
+  let bekleyenKare = 0;
+  function kamera(x: number, y: number, w: number, h: number) {
+    cancelAnimationFrame(kare);
+    currentViewBox = [x, y, w, h];
+    svg!.setAttribute('viewBox', currentViewBox.join(' '));
+    cancelAnimationFrame(bekleyenKare);
+    bekleyenKare = requestAnimationFrame(ciz);
+  }
+  function yakinlastir(oran: number, clientX: number, clientY: number) {
+    const nokta = new DOMPoint(clientX, clientY).matrixTransform(svg!.getScreenCTM()!.inverse());
+    const [x, y, w, h] = currentViewBox;
+    const k = Math.min(defaultViewBox[2], Math.max(60, w * oran)) / w;
+    kamera(nokta.x - (nokta.x - x) * k, nokta.y - (nokta.y - y) * k, w * k, h * k);
+  }
+  const parmaklar = new Map<number, PointerEvent>();
+  let surukleniyor = false;
+  let ilkNokta = [0, 0];
+  svg.addEventListener('pointerdown', e => {
+    parmaklar.set(e.pointerId, e);
+    ilkNokta = [e.clientX, e.clientY];
+    surukleniyor = false;
+  });
+  window.addEventListener('pointermove', e => {
+    const onceki = parmaklar.get(e.pointerId);
+    if (!onceki) return;
+    const eski = [...parmaklar.values()];
+    parmaklar.set(e.pointerId, e);
+    if (parmaklar.size === 2) {
+      const yeni = [...parmaklar.values()];
+      const ara = (p: PointerEvent[]) => Math.hypot(p[0].clientX - p[1].clientX, p[0].clientY - p[1].clientY) || 1;
+      surukleniyor = true;
+      yakinlastir(ara(eski) / ara(yeni), (yeni[0].clientX + yeni[1].clientX) / 2, (yeni[0].clientY + yeni[1].clientY) / 2);
+      return;
+    }
+    if (!surukleniyor && Math.hypot(e.clientX - ilkNokta[0], e.clientY - ilkNokta[1]) < 6) return;
+    surukleniyor = true;
+    const olcek = svg!.getScreenCTM()!.a || 1;
+    const [x, y, w, h] = currentViewBox;
+    kamera(x - (e.clientX - onceki.clientX) / olcek, y - (e.clientY - onceki.clientY) / olcek, w, h);
+  });
+  for (const tur of ['pointerup', 'pointercancel'] as const) window.addEventListener(tur, e => parmaklar.delete(e.pointerId));
+  // Sürüklemenin sonundaki tıklama il veya ilçe seçmesin.
+  svg.addEventListener('click', e => { if (surukleniyor) { e.stopPropagation(); surukleniyor = false; } }, true);
+  svg.addEventListener('wheel', e => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    yakinlastir(e.deltaY > 0 ? 1.2 : 1 / 1.2, e.clientX, e.clientY);
+  }, { passive: false });
+  let yenidenKare = 0;
+  window.addEventListener('resize', () => { cancelAnimationFrame(yenidenKare); yenidenKare = requestAnimationFrame(ciz); });
 
   zoomInBtn?.addEventListener('click', () => {
     const [x, y, w, h] = currentViewBox;
@@ -815,8 +957,10 @@ export function initYargiHaritasi(data: YargiData) {
       }
     }
 
+    // Geri tuşuyla haritanın başına dönüldüğünde seçim de temizlenir.
     applyLayer('bam');
-    renderDefaultPanel();
+    if (selectedPlaka || bolge) resetZoom(false);
+    else renderDefaultPanel();
   }
 
   window.addEventListener('popstate', () => {

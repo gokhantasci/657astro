@@ -7,6 +7,6 @@ export const normalize = (value: string) =>
 export function aramaMetni(q: string) {
   const metin = normalize(q.trim());
   if (/^thh ucret(leri|i)?\??$/.test(metin)) return 'thh ucret';
-  if (/ adliyesi nereye bagli\??$/.test(metin)) return 'yargi haritasi';
+  if (/ (adliyesi nereye|hangi adliyeye) bagli\??$/.test(metin)) return 'yargi haritasi';
   return metin.replace(/\s+ne demek\??$/, '');
 }

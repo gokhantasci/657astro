@@ -1,5 +1,27 @@
 /* 657 Hizmet portalı · kullanıcıya ait B tasarım örneklerinden ortak değerler. */
 /* Ana portalda 1310 px içerik ve iki yanda 24 px boşluk. */
+/* Yargı haritası bölge renkleri: her temada okunur, mavi yoktur. */
+:root {
+  --color-yargi-1: #e4572e;
+  --color-yargi-2: #d98e04;
+  --color-yargi-3: #7f9c2c;
+  --color-yargi-4: #2a9461;
+  --color-yargi-5: #a83fd6;
+  --color-yargi-6: #d63a6b;
+  --color-yargi-7: #9c7453;
+  --color-yargi-8: #c13c4d;
+  --color-yargi-9: #72803a;
+  --color-yargi-10: #e8752a;
+  --color-yargi-11: #86558a;
+  --color-yargi-12: #4f8a6f;
+  --color-yargi-13: #a98a1c;
+  --color-yargi-14: #8a2f3b;
+  --color-yargi-15: #b9648f;
+  --color-yargi-16: #5f8264;
+  --color-yargi-17: #a2591c;
+  --color-yargi-18: #767676;
+}
+
 :root[data-portal] { --container:1358px; }
 :root {
  color-scheme:light;

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {idariYargiKaynagi} from '../../lib/idari-yargi';
 import {yargiHaritasiVerisi} from '../../lib/yargi-haritasi-veri';
-import {adliKayitlar,adliSlug,bekleyenKararlar} from '../../lib/adlicevre';
+import {bekleyenKararlar} from '../../lib/adlicevre';
 import {gun} from '../../lib/bicim';
 const yargiVerisi=yargiHaritasiVerisi();
 
@@ -16,8 +16,8 @@ const svgRaw = readFileSync(svgPath, 'utf8').replace(/<g id="il-(\d{2})"[^>]*>/g
 }).replace(/<g id="ilce-[^>]*>/g,tag=>{
  const oku=(ad:string)=>tag.match(new RegExp(`${ad}="([^"]*)"`))?.[1];
  const ilce=yargiVerisi.iller[oku('data-plaka') as keyof typeof yargiVerisi.iller]?.ilceler.find(d=>d.ad===oku('data-ad'));
- // Merkez ilçelere il adliyesi bakar; kendi faal kaydı olmayan ilçenin işareti çizimdeki gibi kalır.
- if(!ilce||!adliKayitlar.some(k=>k.kaynak?.durum==='Faal'&&k.kaynak.mahal===ilce.ad&&adliSlug(k.kaynak.il)===adliSlug(yargiVerisi.iller[oku('data-plaka') as keyof typeof yargiVerisi.iller].ad)))return tag;
+ // Kaydı eşlenemeyen ilçenin işareti çizimdeki gibi kalır.
+ if(!ilce||!(ilce as {durum?:string}).durum)return tag;
  return tag.replace(/class="[^"]*"/,`class="yargi-ilce${ilce.has_adliye?' yargi-ilce--adliyeli':''}"`).replace(/data-has-adliye="[^"]*"/,`data-has-adliye="${ilce.has_adliye?1:0}"`).replace(/data-teskilat="[^"]*"/,`data-teskilat="${ilce.teskilat??''}"`);
 });
 
@@ -93,6 +93,12 @@ const jsonLd = [
         <div id="yargi-arama-sonuclar" class="yargi-arama-dropdown" hidden></div>
       </div>
 
+      <div class="yargi-filtre-grup yargi-duzey" role="group" aria-label="Görünüm düzeyi">
+        {[['', 'Otomatik'], ['0', 'Uzak'], ['1', 'Orta'], ['2', 'Yakın']].map(([deger, ad]) => (
+          <button type="button" class={`btn btn--kucuk ${deger ? 'btn--quiet' : 'btn--primary'}`} data-yargi-duzey={deger} aria-pressed={deger ? 'false' : 'true'}>{ad}</button>
+        ))}
+      </div>
+
       <div class="yargi-zoom-butonlari" role="group" aria-label="Harita Gezinme">
         <button type="button" class="btn btn--quiet btn--kucuk" data-yargi-reset title="Tüm Türkiye görünümüne sıfırla">
           Tüm Harita
@@ -112,7 +118,7 @@ const jsonLd = [
       <section class="panel yargi-harita-paneli" data-solid aria-label="İnteraktif Yargı Haritası">
         <div class="yargi-harita-kapsayici" set:html={svgRaw} />
         <div class="yargi-harita-ipucu">
-          <span>İle tıklayarak ilçelere yakınlaşın veya yukarıdaki arama kutusunu kullanın.</span>
+          <span id="yargi-duzey-notu">İle tıklayarak ilçelere yakınlaşın veya yukarıdaki arama kutusunu kullanın.</span>
         </div>
       </section>
 
@@ -369,15 +375,16 @@ const jsonLd = [
 
   :global(.yargi-harita-svg) {
     width: 100%;
-    height: auto;
-    max-height: 600px;
+    height: 620px;
+    max-height: 75vh;
     display: block;
     user-select: none;
   }
 
   :global(.yargi-il) {
     fill: var(--il-renk, var(--color-banner-rule));
-    stroke: rgba(255, 255, 255, 0.55);
+    fill-opacity: 0.42;
+    stroke: var(--color-muted);
     stroke-width: 0.8px;
     cursor: pointer;
     transition: opacity 0.15s ease;
@@ -432,6 +439,20 @@ const jsonLd = [
     stroke: var(--color-accent) !important;
     stroke-width: 2px !important;
   }
+
+  :global(.yargi-bag) { fill: none; pointer-events: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  :global(.yargi-dugum) { pointer-events: none; vector-effect: non-scaling-stroke; }
+  :global(.yargi-etiket) { fill: var(--color-ink); stroke: var(--color-paper-2); stroke-linejoin: round; paint-order: stroke; text-anchor: middle; font-weight: 600; pointer-events: none; }
+  :global(.yargi-ilce.yargi-ilce--cevre) { opacity: 1; pointer-events: auto; fill: color-mix(in srgb, var(--cevre) var(--cevre-guc), var(--color-paper-2)); stroke: var(--color-rule); }
+  :global(.yargi-ilce.yargi-ilce--cevre:hover) { filter: brightness(1.2); }
+
+  :global(.yargi-agac ul) { list-style: none; margin: 0 0 0 var(--space-2xs); padding: 0 0 0 var(--space-sm); border-left: 1px solid var(--color-rule); }
+  :global(.yargi-agac > ul) { margin: 0; padding: 0; border: 0; }
+  :global(.yargi-agac li) { padding: 2px 0; font-size: var(--text-sm); }
+  :global(.yargi-bag-dugme) { padding: 0; border: 0; background: none; color: var(--color-ink); font: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--color-rule); cursor: pointer; }
+  :global(.yargi-zincir) { list-style: none; margin: 0; padding: 0; counter-reset: basamak; }
+  :global(.yargi-zincir li) { padding: var(--space-2xs) var(--space-sm); border: 1px solid var(--color-rule); border-radius: var(--radius-sm); font-size: var(--text-sm); }
+  :global(.yargi-zincir li + li) { margin-top: var(--space-2xs); }
 
   .yargi-harita-ipucu {
     margin-top: var(--space-sm);
@@ -779,7 +800,7 @@ const jsonLd = [
   .yargi-aciklama-paneli {
     padding: var(--space-lg);
   }
-  @media(max-width:600px){.yargi-arac-cubugu{padding:var(--space-md)}.yargi-arama-kutusu{max-width:none;width:100%}.yargi-filtre-grup{display:grid;width:100%}.yargi-filtre-grup .btn{font-size:var(--text-xs);white-space:nowrap}.yargi-detay-karti{padding:var(--space-md);max-height:none}.yargi-harita-paneli{min-height:220px}.yargi-harita-sayfasi{min-width:0}.yargi-ana-izgara>*{min-width:0}}
+  @media(max-width:600px){:global(.yargi-harita-svg){height:420px}.yargi-filtre-grup.yargi-duzey{grid-template-columns:repeat(4,minmax(0,1fr))}.yargi-arac-cubugu{padding:var(--space-md)}.yargi-arama-kutusu{max-width:none;width:100%}.yargi-filtre-grup{display:grid;width:100%}.yargi-filtre-grup .btn{font-size:var(--text-xs);white-space:nowrap}.yargi-detay-karti{padding:var(--space-md);max-height:none}.yargi-harita-paneli{min-height:220px}.yargi-harita-sayfasi{min-width:0}.yargi-ana-izgara>*{min-width:0}}
   @media(prefers-reduced-motion:reduce){:global(.yargi-il),:global(.yargi-ilce){transition:none}}
 </style>
 

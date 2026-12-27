@@ -203,3 +203,40 @@ test.describe('Türkiye Yargı Haritası & Etik İlkeleri', () => {
     await expect(page.getByRole('link',{name:'58035 sayılı resmî TÜİK bülteni'})).toHaveAttribute('href','https://veriportali.tuik.gov.tr/tr/press/58035/metadata');
   });
 });
+
+test('Parantezli adlı yerler kendi kaydıyla eşleşir, adliyesiz ilçe adliyeli görünmez', async ({ page }) => {
+  await page.goto('/yargi-haritasi/');
+  const data = JSON.parse((await page.locator('#yargi-veri-kutusu').textContent())!);
+  const ilce = (plaka: string, ad: string) => data.iller[plaka].ilceler.find((i: { ad: string }) => i.ad === ad);
+  expect(ilce('58', 'Altınyayla')).toMatchObject({ has_adliye: false, durum: 'Birleştirildi', bagli_adliye: 'Şarkışla' });
+  expect(ilce('07', 'Aksu')).toMatchObject({ has_adliye: false, bagli_adliye: 'Antalya' });
+  expect(ilce('06', 'Sincan')).toMatchObject({ has_adliye: false, bagli_adliye: 'Ankara Batı', bagli_acm: 'Ankara Batı' });
+  expect(ilce('55', '19mayıs').bagli_acm).toBeTruthy();
+  await expect(page.locator('[id="ilce-58-altınyayla"]')).toHaveAttribute('data-has-adliye', '0');
+  const eksik = Object.values(data.iller as Record<string, { ilceler: { bagli_acm?: string }[] }>).flatMap(i => i.ilceler).filter(i => !i.bagli_acm);
+  expect(eksik).toHaveLength(0);
+});
+
+test('Bağlantı çizgileri yakınlığa göre değişir ve il ağacı gösterilir', async ({ page }) => {
+  await page.goto('/yargi-haritasi/');
+  const katman = page.locator('#yargi-baglanti');
+  await expect(katman).toHaveAttribute('data-duzey', '0');
+  expect(await katman.locator('path[data-tur="acm-bam"]').count()).toBeGreaterThan(150);
+  await expect(katman.locator('path[data-tur="ilce-acm"]')).toHaveCount(0);
+
+  await page.goto('/yargi-haritasi/?il=58');
+  await expect(katman).toHaveAttribute('data-duzey', '2');
+  await expect(katman.locator('path[data-tur="ilce-acm"][data-ilce="58-koyulhisar"]')).toHaveAttribute('data-acm', 'Suşehri');
+  const agac = page.locator('.yargi-agac');
+  await expect(agac).toContainText('Sivas ACM');
+  await expect(agac).toContainText('Suşehri ACM');
+  await agac.getByRole('button', { name: 'Altınyayla' }).click();
+  await expect(page.locator('.yargi-zincir').first()).toContainText('Şarkışla Adliyesi');
+  await expect(page.locator('.yargi-zincir').first()).toContainText('Yargıtay');
+
+  await page.locator('[data-yargi-layer="bim"]').click();
+  await page.locator('[data-yargi-reset]').click();
+  await expect(katman).toHaveAttribute('data-duzey', '0');
+  await expect(katman.locator('path[data-tur="il-bim"]').first()).toBeAttached();
+  await expect(katman.locator('path[data-tur="acm-bam"]')).toHaveCount(0);
+});

@@ -1,3 +1,4 @@
+import {adliKayitlar,adliHref} from '../src/lib/adlicevre';
 import { test, expect } from '@playwright/test';
 test('adli çevre dizini Türkçe arar ve eski adres açılır',async({page})=>{
  await page.goto('/adlicevre/');await page.locator('#adli-ara').fill('adana');
@@ -57,4 +58,15 @@ test('Adliye dizini arşiv ve canlı görüntülenmeleri birlikte sıralar', asy
  await expect(rows.first().locator('[data-a-okunma-metin]')).toHaveText((taban+5000).toLocaleString('tr-TR')+' görüntülenme');
  await page.locator('#adli-ara').fill('ağrı');
  await expect(page.locator('#adli-liste li:visible').first()).toHaveAttribute('data-a-yol', agri);
+});
+
+// Başlık veriden gelir: bir yer faaliyete geçince ya da kapanınca elle düzenleme gerekmez.
+test('yazı başlığı adliyenin güncel durumunu izler, adresi değişmez', async () => {
+  for (const k of adliKayitlar) {
+    if (!k.kaynak) continue;
+    const faal = k.kaynak.durum === 'Faal';
+    expect(k.baslik).toBe(faal ? k.kaynak.mahal + " Adliyesi Yargı Çevresi" : k.kaynak.mahal + " Hangi Adliyeye Bağlı?");
+    expect(adliHref(k)).toContain("adliyesi-yargi-cevresi");
+    if (!faal) expect(k.icerik).not.toContain('Adliyesi nereye bağlı');
+  }
 });
