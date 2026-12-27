@@ -1,0 +1,43 @@
+[
+ {
+  "id": "akt-hat-4734-0001",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "4734 m. 2",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "2"
+   }
+  ],
+  "soru": "4734 sayılı Kamu İhale Kanunu'na göre, 4603 sayılı Kanun kapsamındaki bankaların iştiraklerinin yapım ihaleleri bakımından, bankaların birlikte veya ayrı ayrı sahip oldukları doğrudan ya da dolaylı sermaye payına ilişkin kanuni eşik hangisidir?",
+  "dogru": [
+   "Şirket sermayesinin %50'sinden fazlasına sahip olunmasıdır."
+  ],
+  "yanlis": [
+   "Şirket sermayesinin %50'sine veya daha fazlasına sahip olunmasıdır.",
+   "Şirket sermayesinin %51'ine veya daha fazlasına sahip olunmasıdır.",
+   "Şirket sermayesinin üçte birinden fazlasına sahip olunmasıdır.",
+   "Şirket sermayesinin üçte ikisine veya daha fazlasına sahip olunmasıdır.",
+   "Şirket sermayesinin dörtte üçünden fazlasına sahip olunmasıdır."
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu'nun 2. maddesi, belirtilen bankaların sermayesinin yarısından fazlasına sahip oldukları şirketlerin yapım ihalelerini kapsama alır. Tam %50 pay bu koşulu karşılamaz; %50'yi aşan ancak %51'e ulaşmayan pay ise karşılar. Dolayısıyla eşik, %50 ve üzeri ya da %51 ve üzeri şeklinde uygulanamaz. [Kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4734.htm)",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "4603 sayılı Kanun kapsamındaki bankalar ile bu bankaların doğrudan veya dolaylı olarak birlikte ya da ayrı ayrı sermayesinin yarısından fazlasına sahip bulundukları şirketlerin yapım ihaleleri.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:62184"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ }
+]

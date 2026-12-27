@@ -1,0 +1,43 @@
+[
+ {
+  "id": "akt-hat-2577-0001",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-25",
+  "madde": "2577 m. 13",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "13"
+   }
+  ],
+  "soru": "Bir kişi, idari eylem nedeniyle hakkının ihlal edildiğini eylemden iki yıl sonra öğrenmiştir. 2577 sayılı İdari Yargılama Usulü Kanunu’na göre bu kişinin dava açmadan önce ilgili idareden hakkının yerine getirilmesini istemesi için öğrenme tarihinden başlayan başvuru süresi ne kadardır?",
+  "dogru": [
+   "Öğrenme tarihinden itibaren bir yıldır."
+  ],
+  "yanlis": [
+   "Öğrenme tarihinden itibaren altı aydır.",
+   "Öğrenme tarihinden itibaren bir yıl altı aydır.",
+   "Öğrenme tarihinden itibaren iki yıldır.",
+   "Öğrenme tarihinden itibaren üç aydır.",
+   "Öğrenme tarihinden itibaren iki yıl altı aydır."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 13. maddesi, ilgili idareye başvuru için öğrenmeden itibaren bir yıl ve her hâlde eylem tarihinden itibaren beş yıl sınırını birlikte öngörür. Eylemin iki yıl sonra öğrenilmesi, öğrenmeye bağlı süreyi iki yıla çıkarmaz. Bu olayda bir yıllık başvuru süresi, eylem tarihine bağlı beş yıllık sınır dolmadan sona erer.",
+  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "bu eylemleri yazılı bildirim üzerine veya başka süretle öğrendikleri tarihten itibaren bir yıl ve her halde eylem tarihinden itibaren beş yıl içinde ilgili idareye başvurarak haklarının yerine getirilmesini istemeleri gereklidir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2577.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:19889"
+  ],
+  "uretenModel": "gpt-6.1-sol-medium",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ }
+]
