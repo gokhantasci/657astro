@@ -724,7 +724,7 @@ a{color:inherit;}
   .sayfalar{display:grid;grid-template-columns:210mm;gap:6mm;transform-origin:0 0;}
   .sayfalar.is-iki{grid-template-columns:210mm 210mm;}
   .sayfalar.is-iki > .sayfa:first-child{grid-column:1/-1;justify-self:center;}}
-@media print{.sayfalar{display:block!important;transform:none!important;margin:0!important;}body{height:auto!important;background:#fff;}}
+@media print{.sayfalar{display:block!important;width:210mm!important;transform:none!important;margin:0!important;}body{height:auto!important;background:#fff;}}
 `;
 
 /** Mevzuat kitabı: kapak, içindekiler ve her mevzuat ayrı sayfadan başlar; sayfalara scripts/gys-kitap-sayfa.ts böler. */

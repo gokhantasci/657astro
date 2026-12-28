@@ -84,6 +84,8 @@ for(const engine of [webkit,chromium]){
  if(!mobile&&out){
   const pdf=await b.newPage()
   await pdf.setContent(await p.locator('.bookView iframe').evaluate(e=>'<!doctype html>'+e.contentDocument.documentElement.outerHTML))
+  await pdf.emulateMedia({media:'print'})
+  assert(await pdf.evaluate(()=>Math.abs(document.querySelector('.sayfalar').offsetWidth-document.querySelector('.sayfa').offsetWidth)<=1))
   await pdf.pdf({path:out+'/anayasa.pdf',preferCSSPageSize:true,printBackground:true})
   await pdf.close()
  }
