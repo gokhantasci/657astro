@@ -46,7 +46,7 @@ function metinIdUret(grupId, idx) {
 
 const RESMI_GRUPLAR = new Set([
   'pgm-2026', 'cte-2026', 'pgm-2025-gys', 'pgm-2023', 'cte-2023',
-  'pgm-2022', 'cte-2022', 'hsk-2022', 'pgm-2021', 'cte-2021-mart',
+  'pgm-2022', 'cte-2022', 'hsk-2027', 'hsk-2022', 'pgm-2021', 'cte-2021-mart',
   'cte-2021-nisan', 'hsk-2020', 'cte-2019',
 ]);
 

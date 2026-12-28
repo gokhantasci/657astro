@@ -7,8 +7,8 @@ import { TEKRAR_YOLU, arsivYolu } from '../../../lib/onparmak-arsiv-sayfalari';
 import { TEKIL_SINAV_METNI, TEKRAR_EDEN_METIN, digerSinavlar } from '../../../lib/onparmak-tekrar';
 import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
 
-const title = `Resmî Kâtiplik Sınav Metinleri Arşivi (2019–2026 · ${SINAV_METNI} Metin) | onparmak.657.com.tr`;
-const description = `Adalet Bakanlığı PGM, CTE ve HSK’nın 2019–2026 yılları arasında yayımladığı ${SINAV_METNI} zabıt kâtipliği sınav metni ve çalışma paketleri.`;
+const title = `Resmî Kâtiplik Sınav Metinleri Arşivi (2019–2027 · ${SINAV_METNI} Metin) | onparmak.657.com.tr`;
+const description = `Adalet Bakanlığı PGM, CTE ve HSK’nın 2019–2027 sınavları için yayımladığı ${SINAV_METNI} klavye sınavı metni ve çalışma paketleri.`;
 const keywords = hizmetAnahtarKelimeleri('onparmak');
 
 const sinavMi = (g: { kurum: string }) => ['PGM', 'CTE', 'HSK'].includes(g.kurum);
@@ -37,7 +37,7 @@ const tekrarSayisi = (g: { id: string; adet: number }) => Array.from({ length: g
         <div>
           <div class="op-eyebrow">RESMÎ SINAV METİNLERİ</div>
           <h1>Metin arşivi</h1>
-          <p>PGM, CTE ve HSK’nın 2019–2026 yıllarında yayımladığı {SINAV_METNI} sınav metni ile {CALISMA_METNI} çalışma metni.</p>
+          <p>PGM, CTE ve HSK’nın 2019–2027 yıllarında yayımladığı {SINAV_METNI} sınav metni ile {CALISMA_METNI} çalışma metni.</p>
         </div>
         <div class="ar-ara-kap">
           <label class="visually-hidden" for="ar-ara">Arşivde metin veya kelime ara</label>

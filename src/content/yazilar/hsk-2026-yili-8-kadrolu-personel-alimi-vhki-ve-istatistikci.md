@@ -2,7 +2,7 @@
 title: "HSK 8 Kadrolu Personel Alımı İlanı Yayımlandı (7 VHKİ ve 1 İstatistikçi): Başvuru Tarihleri, Şartlar ve Sınav Takvimi"
 description: "HSK Genel Sekreterliği 7 VHKİ ve 1 İstatistikçi olmak üzere 8 kadrolu personel alacak. Başvurular 14–18 Aralık 2026'da Kariyer Kapısı üzerinden, 2026 KPSS en az 70 puanla yapılacak."
 date: "2026-11-27"
-updated: "2026-12-01"
+updated: "2026-12-28"
 kategori: ["Duyuru", "Haberler", "Sınav"]
 odakAnahtar: "hsk 8 kadrolu personel alımı"
 hedefAnahtarlar: ["hsk personel alımı", "hsk vhki klavye sınavı", "hsk 8 kadrolu personel alımı"]
@@ -42,7 +42,7 @@ Adaylar için elektronik başvurular **14 Aralık 2026 – 18 Aralık 2026** tar
 
 ## Klavye Uygulama Sınavı, Sözlü Sınav ve Puanlama Ağırlıkları
 
-VHKİ adayları için **09 Ocak 2027** tarihinde yapılacak uygulamalı klavye sınavında komisyonca belirlenen metnin **imla kurallarına ve noktalama işaretlerine uyularak** **3 dakikada yanlışsız en az 90 net kelime** yazılması gerekiyor. Alternatif sınav metinleri sınav öncesinde `www.hsk.gov.tr` adresinden ilan edilecek; anlam bütünlüğünü bozacak düzeydeki kelime ve cümle tekrarları ile yanlışlar değerlendirmede dikkate alınacak.
+VHKİ adayları için **09 Ocak 2027** tarihinde yapılacak uygulamalı klavye sınavında komisyonca belirlenen metnin **imla kurallarına ve noktalama işaretlerine uyularak** **3 dakikada yanlışsız en az 90 net kelime** yazılması gerekiyor. [Aday listeleri ve 10 sınav metni](/hsk-2027-vhki-klavye-sinav-metinleri-ve-aday-listeleri/) 28 Aralık’ta yayımlandı. Anlam bütünlüğünü bozacak düzeydeki kelime ve cümle tekrarları ile yanlışlar değerlendirmede dikkate alınacak.
 
 **28 Ocak 2027** tarihli sözlü sınavda adaylar şu alanlardan **100 tam puan** üzerinden değerlendirilecek ve başarılı sayılabilmek için en az **70 puan** alma şartı aranacak:
 - Mesleki bilgi: **40 puan**
@@ -56,7 +56,7 @@ VHKİ adayları için **09 Ocak 2027** tarihinde yapılacak uygulamalı klavye s
 
 ## Adaylar İçin Hazırlık Araçları (657.com.tr)
 
-- HSK VHKİ imlalı klavye sınavına hazırlanmak ve geçmiş HSK metinlerini **İmlalı (noktalamalı/büyük harfli)** modda denemek için [**On Parmak Klavye Sınavı — İmlalı Mod (onparmak.657.com.tr)**](https://onparmak.657.com.tr/sinav/?mod=imlali) platformunu ve [**2020 HSK Uygulamalı Sınav Metinleri**](/2020-yili-hsk-uygulamali-sinav-metinleri/) arşivini kullanabilirsiniz.
+- HSK VHKİ imlalı klavye sınavına hazırlanmak ve geçmiş HSK metinlerini **İmlalı (noktalamalı/büyük harfli)** modda denemek için [**On Parmak Klavye Sınavı — İmlalı Mod (onparmak.657.com.tr)**](https://onparmak.657.com.tr/sinav/?mod=imlali&grup=hsk-2027) platformunu ve [**2020 HSK Uygulamalı Sınav Metinleri**](/2020-yili-hsk-uygulamali-sinav-metinleri/) arşivini kullanabilirsiniz.
 - Sözlü mülakat aşamasına hazırlanmak için [**Çıkmış Mülakat Soruları**](/cikmis-mulakat-sorulari/) havuzundan Atatürk İlkeleri, genel kültür ve hukuk kartlarını tekrar edebilirsiniz.
 - Atanacağınız 9’uncu derece **VHKİ** veya **İstatistikçi** kadrosunun güncel net maaşını hesaplamak için [**Kadrolu Memur Maaş Hesaplama**](/memur-maas-hesaplama/) aracını ve önceki [**HSK 2026 yılı 37 kadrolu ve sözleşmeli personel alımı**](/2026-yili-hsk-37-kadrolu-ve-sozlesmeli-personel-alimi-basvuru-tarihleri-ve-sekli/) duyurumuzu inceleyebilirsiniz.
 
