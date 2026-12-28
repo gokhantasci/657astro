@@ -46,8 +46,13 @@ if (root) {
     const prefix = window.location.pathname.startsWith('/on-parmak-app') ? '/on-parmak-app' : '';
     elLinks.forEach((a) => {
       const base = a.dataset.exBase || '/sinav/';
-      const sep = base.includes('?') ? '&' : '?';
-      a.href = `${prefix}${base}${sep}klavye=${duzen}`;
+      const url = new URL(prefix + base, location.origin);
+      url.searchParams.set('klavye', duzen);
+      if (base.startsWith('/sinav/')) {
+        url.searchParams.set('egzersiz', '1');
+        url.searchParams.set('oturum', 'calisma');
+      }
+      a.href = url.href;
     });
   }
 

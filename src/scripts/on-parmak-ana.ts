@@ -25,6 +25,7 @@ interface VeriPaketi {
 
 const OZEL_METIN_SESSION_KEY = '657:onparmak:ozel-metin';
 
+import { sinavAyari } from '../lib/onparmak-sinav-ayari';
 const root = document.querySelector<HTMLElement>('[data-op-ana]');
 if (root) {
   const elGrup = root.querySelector<HTMLSelectElement>('[data-ana-grup]')!;
@@ -80,7 +81,31 @@ if (root) {
   }
 
   const elTekrar = root.querySelector<HTMLElement>('[data-ana-tekrar]');
+  const kalan = root.querySelector<HTMLTimeElement>('[data-sinav-kalan]');
+  const tarih = sinavAyari(kalan?.dataset.sinavKalan || '')?.tarih;
+  if (kalan && tarih) {
+    kalan.dateTime=tarih;
+    const yenile = () => {
+      const ms = Date.parse(tarih) - Date.now();
+      kalan.hidden = ms <= 0;
+      const dk = Math.ceil(ms/60000);
+      const saat = Math.floor(dk/60);
+      kalan.textContent = ms <= 0 ? '' : 'Sınava ' + (saat>=24
+        ? Math.floor(saat/24)+' gün '+(saat%24)+' saat'
+        : (saat ? saat+' saat ' : '')+(dk%60)+' dk') + ' kaldı';
+    };
+    yenile();
+    if (!kalan.hidden) window.setInterval(yenile,60000);
+  }
+  let sonSecim = '';
   function araSenkronla() {
+    const secim = aktifGrupId+':'+aktifMetinIdx;
+    const ayar = sinavAyari(aktifGrupId);
+    if (secim !== sonSecim && ayar) {
+      elSure.value = String(ayar.sure);
+      elMod.value = ayar.imla;
+    }
+    sonSecim = secim;
     const s = secenekler.find((x) => x.idx === aktifMetinIdx);
     elAra.value = s ? s.etiket : '';
     if (elTekrar) {

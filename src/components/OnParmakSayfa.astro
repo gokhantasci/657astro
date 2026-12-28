@@ -1,4 +1,5 @@
 ---
+import OnParmakEller from './OnParmakEller.astro';
 import OnParmakMetinLiderlik from './OnParmakMetinLiderlik.astro';
 import Layout from '../layouts/Layout.astro';
 import { yerelYol } from '../lib/site-yolu';
@@ -50,6 +51,7 @@ const kabukProps = standalone
   : { title, description, path, keywords: onparmakAnahtarlari };
 
 const yilArsivleri = [
+  { yil: '2027', ad: 'HSK VHKİ Uygulama Sınavı (10 Metin)', yol: '/hsk-2027-vhki-klavye-sinav-metinleri-ve-aday-listeleri/' },
   { yil: '2026', ad: '2026 PGM & CTE Sınav Metinleri (60 Metin)', yol: '/2026-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/' },
   { yil: '2025', ad: '2025 PGM Görevde Yükselme Metinleri', yol: '/2025-yili-zabit-katibi-uygulamali-sinav-metinleri/' },
   { yil: '2023', ad: '2023 PGM & CTE Sınav Metinleri (60 Metin)', yol: '/2023-yili-zabit-katibi-ve-cte-uygulamali-sinav-metinleri/' },
@@ -536,6 +538,10 @@ const jsonLd = [
 
     <!-- Ana Sınav Sahnesi -->
     <section class="panel op-sahne" data-op-sahne data-oturum-modu="calisma" data-sure-gizli="false" data-op-ortam-caliyor="false" data-solid aria-label="Klavye sınav alanı">
+      <div class="op-egzersiz-baslik" data-op-egzersiz hidden>
+        <a class="op-link-accent" href="../egzersizler/">← Egzersizler</a>
+        <strong data-op-egzersiz-adi></strong>
+      </div>
       <!-- Canlı HUD -->
       <div class="op-hud">
         <div class="op-hud__sure">
@@ -559,6 +565,7 @@ const jsonLd = [
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-ses-btn aria-pressed="false" title="Klavye tuş sesini aç/kapat">Ses: Kapalı</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-saat-ses-btn aria-pressed="true" title="Kronometre saati sesini aç/kapat">Saat: Açık</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-kb-toggle aria-pressed="true" title="Sanal klavyeyi göster/gizle (Alt+V)">Klavye: Açık</button>
+          <OnParmakEller />
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-tamekran-ac title="Çalışma alanını tam ekranda aç">Tam ekran</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-zen-cik hidden>Zen’den Çık (Esc)</button>
           <button type="button" class="btn btn--kucuk op-tamekran-cik" data-op-tamekran-cik hidden title="Tam ekrandan çık (Esc)">✕ Tam Ekrandan Çık (Esc)</button>
@@ -580,6 +587,12 @@ const jsonLd = [
         <span data-ml-kimlik hidden aria-live="polite"></span>
         <span class="op-sahne__bilgi" data-op-bilgi role="status" aria-live="polite" hidden></span>
         <span class="op-sahne__sayac" data-op-metin-sayac>Bu metin · Bugün: 0 · Hafta: 0 · Ay: 0 · Yıl: 0</span>
+        <details class="op-metin-ozet" data-op-metin-ozet hidden>
+          <summary><span data-op-tekrar></span> · <span data-op-ortalama></span></summary>
+          <div data-op-kelimeler></div>
+          <div data-op-ilanlar></div>
+          <small>Ortalama, bu sınavdaki bu metin için kaydedilen denemelerin net kelime sayısıdır. Süreler farklı olabilir.</small>
+        </details>
         <span class="op-sahne__ipucu">İlk harfe bastığınızda süre otomatik başlar · Kopyala-yapıştır kapalıdır</span>
       </div>
 
@@ -616,7 +629,7 @@ const jsonLd = [
           ></textarea>
           <div class="op-hizli-bar">
             <button type="button" class="btn btn--quiet btn--kucuk" data-op-baska-metin>Başka metinle yeniden başla</button>
-            <button type="button" class="btn btn--quiet btn--kucuk" data-op-duello-ac onclick="try{const t=(document.querySelector('[data-op-hedef]')||document.querySelector('.op-hedef'))?.textContent?.replace(/\s+/g,' ').trim()||'';if(t.length>=20)sessionStorage.setItem('657:duello:prefill',JSON.stringify({title:'Sınav Metni Düellosu',text:t}));}catch{}location.href='/duello/';">⚔️ Bu Metinle Düello Aç</button>
+            <button type="button" class="btn btn--quiet btn--kucuk" data-op-duello-ac>⚔️ Bu Metinle Düello Aç</button>
             <span class="op-kisayol-ipucu"><kbd>Tab</kbd> → <kbd>Enter</kbd> hızlı yeni metin</span>
             <button type="button" class="btn btn--quiet btn--kucuk" data-op-dikte-tekrar hidden>🔊 Bulunduğum Yeri Tekrar Oku</button>
           </div>
@@ -772,7 +785,7 @@ const jsonLd = [
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
           <a class="btn btn--kucuk" href="https://pgm.adalet.gov.tr/Home/SayfaDetay/sozlesmeli-zabit-katibi-uygulamali-sinav-metinleri-ve-degerlendirme-kriterleri13072026120135">2026 PGM resmî metinleri ve ölçütleri</a>
           <a class="btn btn--kucuk" href={standalone ? '/sinav/?mod=imlali&sure=180&grup=danistay-idari' : '/on-parmak/?mod=imlali&sure=180&grup=danistay-idari'}>İmlalı Sınav Başlat (Yargıtay / Danıştay) →</a>
-          <a class="btn btn--quiet btn--kucuk" href={standalone ? '/sinav/?mod=imlali&sure=180&grup=hsk-2022' : '/on-parmak/?mod=imlali&sure=180&grup=hsk-2022'}>HSK VHKİ (İmlalı) →</a>
+          <a class="btn btn--quiet btn--kucuk" href={standalone ? '/sinav/?mod=imlali&sure=180&grup=hsk-2027' : '/on-parmak/?mod=imlali&sure=180&grup=hsk-2027'}>HSK VHKİ 2027 (İmlalı) →</a>
         </div>
       </div>
     </section>
@@ -884,7 +897,13 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
 
 
 /* Sınav Sahnesi */
-.op-sahne{position:relative;overflow:hidden;}
+.op-sahne{position:relative;overflow:hidden;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+.op-metin-ozet{font-size:.86rem;line-height:1.65;min-width:0}
+.op-metin-ozet[open]{width:100%}
+.op-metin-ozet summary{cursor:pointer;color:var(--color-ink);font-weight:600}
+.op-metin-ozet small{font-size:.8rem}
+.op-metin-ozet[hidden]{display:none}
+.op-sahne:is(.is-tamekran,:fullscreen) .op-metin-ozet:not([open]) ~ .op-sahne__ipucu{display:none}
 .op-sahne:fullscreen,.op-sahne.is-tamekran{position:fixed;inset:0;z-index:999;background:var(--color-paper);padding:0 0 var(--space-lg);overflow:auto;border-radius:0;max-width:none;margin:0;}
 .op-sahne:fullscreen .op-hud,.op-sahne.is-tamekran .op-hud{position:sticky;top:0;z-index:30;box-shadow:0 4px 16px rgba(0,0,0,.22);}
 .op-tamekran-cik{background:var(--color-accent);color:var(--color-accent-ink);border-color:var(--color-accent);font-weight:700;}
@@ -908,7 +927,10 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
 .op-sahne__meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-sm);padding:var(--space-xs) var(--space-lg);font-size:var(--text-xs);color:var(--color-muted);background:var(--color-paper-3);border-bottom:1px solid var(--color-rule);}
 .op-yukleniyor{padding:var(--space-md) var(--space-lg);margin:0;font-size:var(--text-sm);color:var(--color-muted);}
 
-.op-perde{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:color-mix(in srgb,var(--color-banner) 88%,transparent);backdrop-filter:blur(4px);color:var(--color-on-dark);}
+.op-egzersiz-baslik:not([hidden]){display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--op-line);}
+.op-sahne{scroll-margin-top:5rem;}
+:global(html:has([data-op-perde]:not([hidden]))){overflow:hidden;}
+.op-perde{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:1rem;background:#11151b;color:#fff;}
 .op-perde[hidden]{display:none;}
 .op-perde__kutu{text-align:center;display:grid;gap:var(--space-sm);}
 .op-perde__kutu strong{font-size:5rem;line-height:1;}
@@ -1039,9 +1061,8 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
 .op-sahne[data-oturum-modu="sinav"] .op-ilerleme-cubugu{display:none !important;}
 .op-sahne[data-oturum-modu="sinav"] .op-sg4-kapat{display:inline-grid;place-items:center;width:40px;height:40px;border:0;border-radius:999px;background:#e26c6c;color:#fff;font-size:18px;font-weight:700;line-height:1;cursor:pointer;transition:background var(--dur-micro);}
 .op-sahne[data-oturum-modu="sinav"] .op-sg4-kapat:hover{background:#cb696a;}
-.op-sahne[data-oturum-modu="sinav"] .op-perde{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.9);backdrop-filter:none;}
-.op-sahne[data-oturum-modu="sinav"] .op-perde__kutu p{margin:0;color:#f8c108;font-family:Tahoma,Arial,sans-serif;font-size:clamp(1.6rem,3.5vw,2.375rem);font-weight:700;letter-spacing:.03em;text-transform:uppercase;}
-.op-sahne[data-oturum-modu="sinav"] .op-perde__kutu strong{color:#f8c108;font-family:Tahoma,Arial,sans-serif;font-size:clamp(4.5rem,11vw,8.25rem);font-weight:700;line-height:1;}
+.op-perde[data-mod="sinav"] .op-perde__kutu p{margin:0;color:#f8c108;font-family:Tahoma,Arial,sans-serif;font-size:clamp(1.6rem,3.5vw,2.375rem);font-weight:700;letter-spacing:.03em;text-transform:uppercase;}
+.op-perde[data-mod="sinav"] .op-perde__kutu strong{color:#f8c108;font-family:Tahoma,Arial,sans-serif;font-size:clamp(4.5rem,11vw,8.25rem);font-weight:700;line-height:1;}
 .op-sahne[data-oturum-modu="sinav"] .op-sinav-cerceve{width:min(1120px,calc(100% - 96px));max-width:none;margin:0 auto;padding:6px 0 var(--space-lg) 38px;gap:20px;flex:1;}
 .op-sahne[data-oturum-modu="sinav"] .op-hedef-kap{position:relative;display:block;border:2px solid #e4e7eb;border-radius:2px;overflow:visible;background:#fff;box-shadow:none;}
 :global(html[data-theme="dark"]) .op-sahne[data-oturum-modu="sinav"] .op-hedef-kap{background:#222222;border-color:#2b2b2b;}
@@ -1220,4 +1241,28 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
   .op-kb :global(.op-kb__key--space){min-width:160px;}
 }
   :global(textarea.op-yazi-gizli) { color: transparent !important; text-shadow: none !important; caret-color: var(--op-ink); }
+  .op-sahne[data-oturum-modu]:is(:fullscreen,.is-tamekran)[style*="--el-pay"] { padding-inline:var(--el-pay) !important;box-sizing:border-box; }
+  .op-hud__eylem [data-op-eller][hidden]{display:none!important}
+  @media(min-width:1500px){
+    .op-hud__eylem:has([data-op-eller]:not([hidden])){gap:6px;}
+    .op-hud__eylem:has([data-op-eller]:not([hidden])) .btn{padding-inline:9px;font-size:14px}
+    .op-sahne:is(:fullscreen,.is-tamekran) .op-hud__eylem:has([data-op-eller]) .btn{padding-inline:6px;font-size:13px}
+  }
+  @media(min-width:1000px) and (max-height:950px){
+    .op-sahne[data-oturum-modu="calisma"]:is(:fullscreen,.is-tamekran) .op-hud{gap:6px;padding:8px 12px}
+    .op-sahne[data-oturum-modu="calisma"]:is(:fullscreen,.is-tamekran) .op-sinav-cerceve{min-height:310px}
+    .op-sahne[data-oturum-modu="calisma"]:is(:fullscreen,.is-tamekran) .op-giris-kap{min-height:170px;padding:6px 12px;gap:6px}
+    .op-sahne:is(:fullscreen,.is-tamekran) .op-sahne__meta{padding:5px 12px;gap:4px 10px}
+    .op-sahne:is(:fullscreen,.is-tamekran) .op-kb{gap:3px;padding:4px 12px}
+    .op-sahne:is(:fullscreen,.is-tamekran) .op-baraj{padding-block:4px}
+    .op-sahne:is(:fullscreen,.is-tamekran) .op-parmak-ipucu{padding-block:3px}
+    .op-sahne:is(:fullscreen,.is-tamekran) .op-kb :global(.op-kb__key){height:30px}
+  }
+  @media(max-width:640px){
+    .op-sahne .op-sahne__meta{padding:10px 12px;gap:6px}
+    .op-sahne .op-metin-ozet{width:100%;font-size:.8rem}
+    .op-sahne .op-metin-ozet summary{display:block;padding:8px 24px 8px 0;position:relative}
+    .op-sahne .op-metin-ozet summary::after{position:absolute;right:4px;top:8px}
+    .op-sahne .op-sahne__bilgi{border-radius:6px}
+  }
 </style>
