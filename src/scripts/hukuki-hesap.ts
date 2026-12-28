@@ -10,6 +10,7 @@ if(form){
  const bicim=(n:number,birim?:string)=>birim==='TL'?tl(n):`${n.toLocaleString('tr-TR',{maximumFractionDigits:2})}${birim?' '+birim:''}`;
  let metin='';
  function gorunur(a:HukukiAlan,visited=new Set<string>()):boolean{
+  if(a.id==='ulasildi'&&(field('tarih').value<d.kurallar.arabulucu2027.baslangic||Number(field('taraf').value)<=2))return false;
   if(!a.kosul)return true;if(visited.has(a.id))return false;visited.add(a.id);
   const parent=d.alanlar.find(x=>x.id===a.kosul!.alan);
   return !!parent&&gorunur(parent,visited)&&a.kosul.degerler.includes(field(parent.id).value);
@@ -29,7 +30,8 @@ if(form){
    for(const secenek of alan.options)secenek.disabled=!kullanilabilir(secenek.value);
    if(alan.selectedOptions[0]?.disabled)alan.selectedIndex=0;
   };
-  sinirla(sonuc,deger=>(deger!=='ucretsiz'||zorunlu)&&(deger!=='parasiz'||!['ticari','ortaklik'].includes(konu)));
+  const yeni=field('tarih').value>=d.kurallar.arabulucu2027.baslangic;
+  sinirla(sonuc,deger=>(deger!=='ucretsiz'||zorunlu)&&(deger!=='parasiz'||yeni||!['ticari','ortaklik'].includes(konu)));
   sinirla(matrah,deger=>deger==='bedel'||(deger==='ise-iade'?konu==='isci':konu==='kira'));
  }
  function hesapla(){try{

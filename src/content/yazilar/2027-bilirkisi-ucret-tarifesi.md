@@ -2,6 +2,7 @@
 title: "2027 bilirkişi ücretleri belli oldu: asliye hukukta 4.600, ağır cezada 5.300 TL"
 description: "1 Ocak 2027’de asgari bilirkişi ücreti asliye hukukta 4.600 TL, sulh hukukta 3.000 TL, ağır cezada 5.300 TL olacak. Mahkeme türüne göre tam liste."
 date: "2026-12-26"
+updated: "2026-12-29"
 kategori: ["Adalet", "Haberler", "Tarifeler"]
 odakAnahtar: "2027 bilirkişi ücreti"
 hedefAnahtarlar: ["2027 bilirkişi ücreti", "26 Aralık 2026 Resmî Gazete"]
@@ -50,6 +51,12 @@ sorular:
 <div class="yan"><div class="k" style="border-color:var(--v)"><b>Vekâlet (asliye)</b><div><span>2023: 9.200</span><span>2024: 17.900</span><span>2025: 30.000</span><span>2026: 45.000</span><span>2027: 62.000</span></div></div><div class="k" style="border-color:var(--t)"><b>THH bilgisayar (brüt)</b><div><span>2023: 910,74</span><span>2024: 1.597,83</span><span>2025: 2.126,37</span><span>2026: 2.914,53</span><span>2027: 3.583,03*</span></div></div><div class="k" style="border-color:var(--b)"><b>Asliye ceza bilirkişi</b><div><span>2023: 960</span><span>2024: 1.820</span><span>2025: 2.700</span><span>2026: 3.600</span><span>2027: 4.600</span></div></div><div class="k" style="border-color:var(--u)"><b>Uzlaştırma (2 kişi, olumlu)</b><div><span>2023: 1.202–1.606</span><span>2024: 1.775–2.375</span><span>2025: 2.631–3.520</span><span>2026: 3.486–4.664</span><span>2027: —</span></div></div></div>
 <figcaption><strong>2027 uzlaştırmacı ücreti henüz yayımlanmadı.</strong> * 2027 THH tahmindir: Aralık 2026 enflasyonu %0,79 (TCMB anketi) varsayılırsa Temmuz–Aralık %10,36, Ocak zammı %8,30, katsayı 1,706205. Kesin tutar Ocak 2027 katsayısıyla belli olur. Dikey eksen logaritmiktir: eşit aralık, eşit oranda artışı gösterir. Mor alan uzlaştırmada alt–üst sınır aralığıdır. Her yılın 1 Ocak günü yürürlükte olan tutarlar. THH ücreti = 2100 gösterge × memur aylık katsayısı (Temmuz’da artar). Vekâlet: Asliye Mahkemeleri maktu ücreti. Uzlaştırma tarifesi “2–3 kişi” için alt–üst sınır verir; açık renk üst sınırı gösterir.</figcaption>
 </figure>
+
+## Yıl değişirse hangi ücret uygulanacak?
+
+Bilirkişilikte **görevlendirme tarihi** esas alınıyor. Örneğin 28 Aralık 2026’da görevlendirilen bilirkişi raporunu 12 Ocak 2027’de teslim etse bile ücreti 2026 tarifesine göre belirlenir. Aynı iş için 1 Ocak 2027’de veya sonrasında yapılan bir görevlendirmede ise yukarıdaki tutarlar geçerlidir.
+
+29 Aralık’ta yayımlanan [2027 arabuluculuk tarifesinde](/2027-arabuluculuk-ucret-tarifesi/) ise **faaliyetin sona erdiği tarih** belirleyici. Aralıkta başlayıp ocakta biten bir görüşme için [arabuluculuk ücreti hesaplanırken](/arabuluculuk-ucreti-hesaplama/) ocak ayındaki bitiş tarihi girilmeli.
 
 ## Bu tutarlar değişebilir mi?
 

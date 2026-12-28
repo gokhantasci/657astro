@@ -73,6 +73,7 @@ export function adaylar() {
     if (!f || !f.title || !f.date) continue;
     if (!Array.isArray(f.kategori) || !f.kategori.includes('Haberler')) continue;
     // Güvenli taraf: taslak yalnız açıkça false ise (ya da hiç yoksa) geçer; anlaşılamayan değer taslak sayılır.
+    if (f.instagram === false || f.instagram === "false") continue;
     if (f.taslak !== undefined && !(f.taslak === false || /^false$/i.test(String(f.taslak).trim()))) continue;
     if (yayinDisi(String(f.title), govdeyiAl(metin))) continue;   // Astro şemasıyla aynı kural
     if (/<!--\s*657:[^>]*otomatik/.test(metin.slice(0, 1500))) continue; // yıllık/aylık otomatik üretilen yazılar

@@ -8,6 +8,7 @@ export interface HukukiKurallar {
  vergi:VergiTarifesi;tavanlar:Tavan[];prim:{sgk:number;issizlik:number;tavanKat:number};
  vekalet:(VekaletTarifesi&{baslangic:string;bitis:string|null})[];faiz:FaizVeri;
  arabulucu:{baslangic:string;bitis:string;asgari:number;ticariAsgari:number;seri:number;seriTicari:number;saatler:Record<string,number[]>;dilimler:{miktar:number|null;tek:number;cok:number}[]};
+ arabulucu2027:{baslangic:string;bitis:string;ilk:number;saat:number;ek:number;asgari:number;seri:number;dilimler:{miktar:number|null;tek:number;cok:number}[]};
  icra:{baslangic:string;bitis:string;basvuru:number;suret:number;pul:number;pesinYuzde:number;cezaeviYuzde:number;oranlar:Record<string,number>};
 }
 export interface HesapSatiri {ad:string;deger:number|string;birim?:'TL'|'gün'|'saat'|'%'}
@@ -78,7 +79,9 @@ export function hukukiHesap(tur:HukukiTur,g:Girdiler,k:HukukiKurallar):HukukiSon
    'Mesai ve tatil kalemlerinde girilen aynı brüt ücretin bütün dönem boyunca geçerli olduğu varsayılır. Haftalık saatler ara dinlenmeleri içermez. Denkleştirme, özel iş kolları ve sözleşme artırımları ayrıca değerlendirilir.',
    'UBGT için aylık ücretin dışında 1 günlük, hafta tatilinde 1,5 günlük ek ücret hesaplanır. Aynı çalışmayı mesai ve tatil alanlarına iki kez girmeyin. Hakkaniyet indirimi yalnız mesai ve tatil kalemlerine uygulanır.'];
  }else if(tur==='arabuluculuk'){
-  const t=k.arabulucu;aralik(s('tarih'),t.baslangic,t.bitis);
+  const t=k.arabulucu;
+  const yeni=s('tarih')>=k.arabulucu2027.baslangic?k.arabulucu2027:null;
+  aralik(s('tarih'),(yeni??t).baslangic,(yeni??t).bitis);
   const konu=sec(g,'konu',Object.keys(t.saatler));
   const sonuc=sec(g,'sonuc',['anlasma','anlasmama','parasiz','ucretsiz']);
   const zorunlu=sec(g,'surec',['zorunlu','ihtiyari'])==='zorunlu';
@@ -86,10 +89,11 @@ export function hukukiHesap(tur:HukukiTur,g:Girdiler,k:HukukiKurallar):HukukiSon
   const anlasma=sonuc==='anlasma'||sonuc==='parasiz';
   const seri=anlasma?n('seri',100000,0,true):0;
   const grup=taraf===2?0:taraf<=5?1:taraf<=10?2:3;
-  const saatlik=t.saatler[konu][grup]*(taraf===2?2:1)*adet;
-  const ikiSaat=saatlik*2;
-  const tarifeAltSiniri=['ticari','ortaklik'].includes(konu)?t.ticariAsgari:t.asgari;
-  const altSinir=Math.max(tarifeAltSiniri,zorunlu?ikiSaat:0);
+  const saatlik=yeni?yeni.saat*adet:t.saatler[konu][grup]*(taraf===2?2:1)*adet;
+  const ikiSaat=yeni?yeni.ilk*adet:saatlik*2;
+  let tarifeAltSiniri=yeni?yeni.asgari:['ticari','ortaklik'].includes(konu)?t.ticariAsgari:t.asgari;
+  let ozelSinir=false;
+  const altSinir=()=>Math.max(tarifeAltSiniri,zorunlu?ikiSaat:0);
   let butce=0,toplam=0,paylasimBelirsiz=false;
   notlar=[
    'Ücret, faaliyetin sona erdiği tarihte yürürlükteki tarife üzerinden hesaplanır. Dava şartında Yönetmelik m. 26, ihtiyari süreçte Yönetmelik m. 9 ile tarife hükümleri esas alınır.',
@@ -99,13 +103,14 @@ export function hukukiHesap(tur:HukukiTur,g:Girdiler,k:HukukiKurallar):HukukiSon
 
   if(sonuc==='ucretsiz'){
    if(!zorunlu)throw new Error('Bu ücretsiz kapanış türü dava şartı başvuruları için geçerlidir.');
-   satirlar.push(satir('Uygulanan hüküm','Tarife m. 5/2 · Ücret ödenmez'));
+   satirlar.push(satir('Uygulanan hüküm',yeni?'Tarife m. 4/6 · Ücret ödenmez':'Tarife m. 5/2 · Ücret ödenmez'));
+   if(yeni)notlar.push('Faaliyet başladıktan sonra elverişsizlik anlaşılırsa kusursuz arabulucu m. 4/2 uyarınca ücrete hak kazanır. Bu durumda ücretsiz kapanışı seçmeyin.');
   }else if(seri){
    if(seri<10)throw new Error('Seri uyuşmazlık için bir tarafın aynı olduğu, bir ay içinde yapılmış en az 10 başvuru gerekir.');
-   const maktu=konu==='ticari'?t.seriTicari:t.seri;
+   const maktu=yeni?yeni.seri:konu==='ticari'?t.seriTicari:t.seri;
    const basina=Math.max(maktu,zorunlu?ikiSaat:0);
    toplam=seri*basina;
-   satirlar.push(satir('Tarife m. 7/4 · Dosya başına maktu ücret',maktu));
+   satirlar.push(satir(yeni?'Tarife m. 6/2 · Dosya başına alt sınır':'Tarife m. 7/4 · Dosya başına maktu ücret',maktu));
    if(zorunlu)satirlar.push(satir('Yönetmelik m. 26/1 · Dosya başına iki saatlik alt sınır',ikiSaat));
    satirlar.push(satir('Uygulanan dosya başına ücret',basina));
    notlar.push('Seri hesabı aynı uyuşmazlık alanı, taraf grubu ve arabulucu sayısına sahip, anlaşmayla kapanan dosyalar içindir.');
@@ -119,7 +124,7 @@ export function hukukiHesap(tur:HukukiTur,g:Girdiler,k:HukukiKurallar):HukukiSon
    const matrahEtiketi={bedel:'Üzerinde anlaşılan tutar',tahliye:'Tahliye matrahı · yıllık kiranın yarısı','kira-tespit':'Kira tespiti matrahı · yıllık kira farkı','ise-iade':'İşe iade matrahı · tazminat, ücret ve diğer haklar'}[ozel]!;
    satirlar.push(satir(matrahEtiketi,matrah));
    let kalan=matrah;
-   for(const [i,d] of t.dilimler.entries()){
+   for(const [i,d] of (yeni??t).dilimler.entries()){
     const parca=Math.min(kalan,d.miktar??Infinity);
     if(parca<=0)break;
     const oran=adet===1?d.tek:d.cok,ucret=parca*oran/100;
@@ -127,12 +132,27 @@ export function hukukiHesap(tur:HukukiTur,g:Girdiler,k:HukukiKurallar):HukukiSon
     satirlar.push(satir('Dilim '+(i+1)+': '+para(parca).toLocaleString('tr-TR')+' TL × %'+oran,ucret));
    }
    satirlar.push(satir('Tarife İkinci Kısım · Nispi ücret',toplam));
-   toplam=Math.max(toplam,altSinir);
+   if(yeni&&matrah<yeni.asgari){
+    tarifeAltSiniri=yeni.seri;
+    ozelSinir=true;
+   }
+   toplam=Math.max(toplam,altSinir());
   }else{
-   if(sonuc==='parasiz'&&['ticari','ortaklik'].includes(konu)){
+   if(!yeni&&sonuc==='parasiz'&&['ticari','ortaklik'].includes(konu)){
     throw new Error('Ticari ve ortaklığın giderilmesi anlaşmaları İkinci Kısma göre hesaplanır. Nispi anlaşma seçeneğini kullanın.');
    }
    const saat=n('saat',10000)+(g.dakika===undefined?0:n('dakika',59,0,true)/60);
+   if(yeni){
+    const ulasilan=taraf>2&&!anlasma?n('ulasildi',taraf,0,true):0;
+    const ek=Math.min(10,Math.max(0,ulasilan-2))*yeni.ek*adet;
+    const asim=Math.max(0,saat-2)*saatlik;
+    toplam=ikiSaat+ek+asim;
+    if(anlasma)toplam=Math.max(toplam,altSinir());
+    else if(zorunlu)butce=ikiSaat+ek;
+    satirlar.push(satir('İlk iki saat toplamı',ikiSaat),satir('İki saati aşan bölüm',asim));
+    if(!anlasma&&taraf>2)satirlar.push(satir('Ulaşılan ek taraf ücreti',ek));
+    if(asim)notlar.push('İki saati aşan bölüm girilen dakikaya göre orantılanır.');
+   }else{
    satirlar.push(satir('Tarife Birinci Kısım · Saatlik toplam ücret',saatlik));
    satirlar.push(satir('Girilen görüşme süresi',saat,'saat'));
    notlar.push('Görüşme ücreti girilen saat ve dakikaya göre orantılanır.');
@@ -142,12 +162,13 @@ export function hukukiHesap(tur:HukukiTur,g:Girdiler,k:HukukiKurallar):HukukiSon
     satirlar.push(satir('Yönetmelik m. 26/2 · İlk iki saat',butce),satir('İki saati aşan görüşme ücreti',toplam-butce));
    }else{
     toplam=saatlik*saat;
-    if(sonuc==='parasiz')toplam=Math.max(toplam,altSinir);
+    if(sonuc==='parasiz')toplam=Math.max(toplam,altSinir());
+   }
    }
   }
 
   if(anlasma&&!seri){
-   satirlar.push(satir('Tarife m. 7 · Anlaşma alt sınırı',tarifeAltSiniri));
+   satirlar.push(satir(yeni?(ozelSinir?'Tarife m. 6/3 · Özel alt sınır':'Tarife m. 6/1 · Anlaşma alt sınırı'):'Tarife m. 7 · Anlaşma alt sınırı',tarifeAltSiniri));
    if(zorunlu)satirlar.push(satir('Yönetmelik m. 26/1 · İki saatlik alt sınır',ikiSaat));
   }
 

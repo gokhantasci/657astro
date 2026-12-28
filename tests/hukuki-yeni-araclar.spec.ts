@@ -52,7 +52,23 @@ test('arabuluculukta dava şartı anlaşmasının iki saatlik alt sınırı ve i
  expect(kalem(ihtiyari,'Tarafların kalan ücret borcu')).toBe(7000);
  expect(arabulucu({konu:'ticari',bedel:100000}).ana).toBe(13000);
  expect(arabulucu({bedel:700000}).ana).toBe(41000);
- expect(()=>arabulucu({tarih:'2027-01-01'})).toThrow(/doğrulanmış tarih aralığı/);
+ expect(()=>arabulucu({tarih:'2028-01-01'})).toThrow(/doğrulanmış tarih aralığı/);
+});
+
+test('2027 arabuluculuk tarifesinde dilimler, alt sınırlar ve ulaşılan ek taraflar',()=>{
+ const hesap=(g:Girdiler)=>arabulucu({tarih:'2027-01-01',...g});
+ expect(hesap({bedel:1000000}).ana).toBe(69000);
+ expect(hesap({bedel:1000000,arabulucu:2}).ana).toBe(103500);
+ expect(hesap({bedel:11999}).ana).toBe(9000);
+ expect(hesap({bedel:12000}).ana).toBe(12000);
+ expect(hesap({seri:10}).ana).toBe(90000);
+ const g={sonuc:'anlasmama',taraf:20,saat:2};
+ expect(hesap({...g,ulasildi:2}).ana).toBe(6000);
+ expect(hesap({...g,ulasildi:4}).ana).toBe(6600);
+ const uzun=hesap({...g,ulasildi:19,saat:3});
+ expect(uzun.ana).toBe(11000);
+ expect(kalem(uzun,'Bakanlık bütçesinden karşılanacak')).toBe(9000);
+ expect(()=>hesap({...g,ulasildi:21})).toThrow();
 });
 
 test('arabuluculuk anlaşmama, ücret alınmayan kapanış ve tüketici payı',()=>{

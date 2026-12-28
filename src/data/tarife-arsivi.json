@@ -9017,7 +9017,7 @@
       },
       {
         "baslangic": "2026-01-01",
-        "bitis": null,
+        "bitis": "2026-12-31",
         "kaynak": "https://adb.adalet.gov.tr/Resimler/SayfaDokuman/202512261346231902026 Yılı Arabuluculuk Asgari Ücret Tarifesi.pdf",
         "kalemler": [
           {
@@ -9252,9 +9252,96 @@
           }
         ],
         "notu": "Saatlik tutarlarda iki taraf için taraf başına; 3 ve üzeri taraf için toplam ücret esas alınır. Nispi dilim genişlikleri: 600000, 960000, 1560000, 3120000, 9360000, 12480000, 24960000, kalan kısım TL. Seri uyuşmazlıklar ve özel hükümler için resmî belgeyi inceleyin."
+      },
+      {
+        "baslangic": "2027-01-01",
+        "bitis": null,
+        "kaynak": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-4.htm",
+        "ekKaynak": {
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-4-1.pdf",
+          "ad": "Ücret tablosu (PDF)"
+        },
+        "kalemler": [
+          {
+            "ad": "İlk iki saat toplamı",
+            "tutar": 6000,
+            "birim": "TL"
+          },
+          {
+            "ad": "Sonraki her saat",
+            "tutar": 2000,
+            "birim": "TL"
+          },
+          {
+            "ad": "Ulaşılan ek taraf başına (en fazla 10)",
+            "tutar": 300,
+            "birim": "TL"
+          },
+          {
+            "ad": "Anlaşmada genel alt sınır",
+            "tutar": 12000,
+            "birim": "TL"
+          },
+          {
+            "ad": "Seri uyuşmazlıkta dosya başına alt sınır",
+            "tutar": 9000,
+            "birim": "TL"
+          },
+          {
+            "ad": "Nispi dilim 1 · İlk 800.000 TL",
+            "tutar": 7,
+            "birim": "%"
+          },
+          {
+            "ad": "Nispi dilim 2 · Sonraki 800.000 TL",
+            "tutar": 6.5,
+            "birim": "%"
+          },
+          {
+            "ad": "Nispi dilim 3 · Sonraki 1.600.000 TL",
+            "tutar": 5.5,
+            "birim": "%"
+          },
+          {
+            "ad": "Nispi dilim 4 · Sonraki 1.600.000 TL",
+            "tutar": 4.5,
+            "birim": "%"
+          },
+          {
+            "ad": "Nispi dilim 5 · Sonraki 2.400.000 TL",
+            "tutar": 3.5,
+            "birim": "%"
+          },
+          {
+            "ad": "Nispi dilim 6 · Sonraki 3.200.000 TL",
+            "tutar": 3,
+            "birim": "%"
+          },
+          {
+            "ad": "Nispi dilim 7 · Sonraki 4.000.000 TL",
+            "tutar": 2.75,
+            "birim": "%"
+          },
+          {
+            "ad": "Nispi dilim 8 · Sonraki 4.800.000 TL",
+            "tutar": 2.5,
+            "birim": "%"
+          },
+          {
+            "ad": "Nispi dilim 9 · Sonraki 5.600.000 TL",
+            "tutar": 1.75,
+            "birim": "%"
+          },
+          {
+            "ad": "Nispi dilim 10 · 24.800.000 üzeri TL",
+            "tutar": 1,
+            "birim": "%"
+          }
+        ],
+        "notu": "Ek taraf ücreti yalnız anlaşmama halinde uygulanır. Anlaşılan tutar 12.000 TL’nin altındaysa m. 6/3 uyarınca 9.000 TL alt sınır uygulanır. Birden fazla arabulucuda ikinci kısım ücreti %50 artırılıp eşit bölünür."
       }
     ],
-    "arac": null
+    "arac": "/arabuluculuk-ucreti-hesaplama/"
   },
   {
     "slug": "bilirkisilik-asgari",
