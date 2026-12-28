@@ -230,3 +230,68 @@ DeepSeek üretimi beş adayın kör yanıtları [Anayasa](https://www.mevzuat.go
 55 kimlik başka aktarımlarda bulunmadı. 42 seçenek birleşimi tek kayıtlı doğru ve dört farklı yanlış içeriyor. 14.473 arşiv çözümü ve 38.018 banka kaydıyla karşılaştırmada yeni soruların açıklamaları benzerlik eşiğini aşmadı. Yerel kural modülü eksik. Ortak motor 23 kayıtta hata bildirmedi. 082 için K12 bilgi notu elle kontrol edildi. Din kültürü ve ahlâk öğretimi programına katılım isteğe bağlıdır.
 
 Paket ve durum doğrulaması, yedi bağımsız dosya ve 86 test geçti. Genel doğrulama ve kapsam denetimi çıktıları işlem öncesiyle aynı. 845 ihlal ve kategori ile kart hataları sürüyor. Merkezi API yanıt vermedi. Bulgular, yazışmalar ve Dot raporu doğrulanamadı. Yayın yapılmadı. Sonraki adım m. 29 ve devamı ile komisyon açıklamalarının bağımsız incelemesi.
+
+## Altıncı aktarım · Çalışma ve gelişim puanları
+
+[Yönetmeliğin 29–33. maddeleri](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=36118&mevzuatTertip=5&mevzuatTur=KurumVeKurulusYonetmeligi) üzerinden 4 KS ve 53 ST kimliğinden 20 aday yazıldı. 088–107 pasif ve puansız. 100 için dört raporun ortalaması 300 ÷ 4 = 75, 102 için üç dönemin ortalaması 204 ÷ 3 = 68. 104 için 50 ayın onda biri 5 ay. Erken ayrılma kurulun takdirinde.
+
+| Aday | Hüküm | Arşiv kimlikleri |
+|---|---|---|
+| akt-cte-gozlem-088 | 29/1 | KS:60808, ST:38375 |
+| akt-cte-gozlem-089 | 29/2 | ST:38478, ST:44346, ST:90005, ST:90098, ST:116969 |
+| akt-cte-gozlem-090 | 29/3 | ST:44380, ST:109675 |
+| akt-cte-gozlem-091 | 30/1 | ST:44367, ST:38470 |
+| akt-cte-gozlem-092 | 30/2 | ST:44326, ST:90022, ST:38367 |
+| akt-cte-gozlem-093 | 3/1, 30/3 | KS:60811, ST:38399, ST:38445, ST:44299, ST:116941 |
+| akt-cte-gozlem-094 | 31/1, 33/2 | ST:44298, ST:38468, ST:90089, ST:90052, ST:90017 |
+| akt-cte-gozlem-095 | 31/2 | KS:60816, ST:90074 |
+| akt-cte-gozlem-096 | 31/3 | ST:44279, ST:89998, ST:90105 |
+| akt-cte-gozlem-097 | 32/2 | ST:90060, ST:44331 |
+| akt-cte-gozlem-098 | 32/3 | ST:44277, ST:90110 |
+| akt-cte-gozlem-099 | 32/4 | ST:44366, ST:90080, ST:90186 |
+| akt-cte-gozlem-100 | 32/5 | ST:90135, ST:38463 |
+| akt-cte-gozlem-101 | 32/5 | ST:90092 |
+| akt-cte-gozlem-102 | 32/6 | ST:90119, ST:90182, ST:44376, ST:90111 |
+| akt-cte-gozlem-103 | 32/8 | ST:90116, ST:109691 |
+| akt-cte-gozlem-104 | 32/9 | KS:60823, ST:38378, ST:90149, ST:90177 |
+| akt-cte-gozlem-105 | 33/2 | ST:38439, ST:44324, ST:90000, ST:90003, ST:109672 |
+| akt-cte-gozlem-106 | 33/5 | ST:44363, ST:90104 |
+| akt-cte-gozlem-107 | 33/6 | ST:44401 |
+
+### İYUK incelemesi
+
+Intellect-4 üretimi altı aday anahtarsız çözüldü. [2577 sayılı Kanun](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2577.pdf) ve anahtar ile cevaplar uyumlu. Etkin karşılıklar bulunduğundan pasif kaldılar. Puan sırası doğruluk, kök, seçenekler ve açıklamadır.
+
+| akt-hat-2577 son eki | Kör yanıt ve kalite notu | Puan | Asıl kayıt |
+|---|---|---|---|
+| 0002 · KS:19936 | m. 11, otuz gün. Üst makam başvurusu kökte belirtilmeli. Açıklama farklı yargılama usullerindeki süreleri bağlam vermeden sıralıyor. | 35+16+17+8 = 76 | eh-adl-04160 |
+| 0004 · KS:19916 | m. 4, asliye hukuk hâkimlikleri ve yurt dışında Türk konsoloslukları. Kök yurt içi ile dışını açıkça ayırmalı. Büyükşehir koşulu çeldiriciyi ele veriyor. | 35+15+17+11 = 78 | eh-adl-04168 |
+| 0008 · KS:65713 | m. 5/2, maddi olay veya hukuki sebeplerin aynı olması. Maddi sebeplerin aynılığı seçeneği bu koşulun bir kısmı olarak okunabilir. | 32+18+13+12 = 75 | esk-adl-04130 |
+| 0012 · KS:65756 | m. 15/1-c, belirlenen gerçek hasma tebliğ. Otuz gün farklı bir bentten alınmış. İki hâli de yazan seçenek belirgin biçimde uzun. | 35+19+14+12 = 80 | esk-adl-04186 |
+| 0013 · KS:65775 | m. 20/A, tekemmülden itibaren bir ay. İlk derece ve temyiz ayrımı yerinde. Kovuşturma ve başka süreler açıklamayı gereksiz uzatıyor. | 35+20+18+10 = 83 | eh-adl-04220 |
+| 0014 · KS:65794 | m. 20/B, tekemmülden itibaren on beş gün. Açıklama on günlük dava açma süresini ayırıyor. Üç günlük uzatma içeren uzun seçenek yerine on beş günü tebliğden başlatan bir seçenek başlangıç bilgisini sınayabilir. | 35+21+17+13 = 86 | eh-adl-04227 |
+
+### Komisyon açıklamaları · İnceleme taslakları
+
+[2802 sayılı Kanun m. 113–114](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2802.pdf) ile kontrol edildi. Kimliklerin ortak başı eh-adl-2802-onuncu-ckkstd40-. Üretici bilgisi eksik olduğundan bağımsız onay verilmedi. Etkin veriler korunmuştur.
+
+- **0008** · 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/b, bölge idare mahkemesi başkanına idari yargı adalet komisyonunu yönetme görevini de verir. İki asıl ve bir yedek üyenin belirlenmesi ayrı bir işlemdir. Başkan için bu üyeler arasından yeni bir seçim yapılmaz.
+- **0009** · Başkanın bulunmadığı toplantıda iki asıl üyenin kıdemi karşılaştırılır. 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/b gereğince kıdemli asıl üye başkanlığı üstlenir. Yedek üye ise başkanlığa geçen üyenin boşalttığı yeri doldurur.
+- **0011** · 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/2 uyarınca önce olağan üyelerin yerine katılacak kişilerin de bulunmadığı belirlenir. Birinci sınıfa ayrılma incelemesinden geçip ayrılamayan hâkimler sıralamaya alınmaz. Kalan hâkimler arasında en kıdemliden başlanır ve komisyonu kıdemli olan yönetir.
+- **0016** · 2802 sayılı Hâkimler ve Savcılar Kanunu m. 114 uyarınca ilk atama işlemlerini komisyon yürütüyorsa başarılı adaylar için atama teklifi hazırlar. Bakanlığın bu görevi sınav kuruluna verebilmesi, teklifin tek başına atama sonucu doğurduğu anlamına gelmez. Atama Bakanlık onayıyla tamamlanır.
+- **0025** · İlçede asliye ve sulh mahkemelerinin bulunması komisyon kurulması için yeterli olmaz. 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/a ağır ceza mahkemesinin bulunduğu yeri esas alır. Örnekte bu şart sağlanmadığı için ilçede ayrıca komisyon kurulmaz.
+- **0026** · İdare ve vergi mahkemelerinin aynı ilde bulunması, o ili komisyon merkezi yapmaz. 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/b uyarınca komisyon bölge idare mahkemesinin bulunduğu diğer ilde kurulur.
+- **0027** · 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/a uyarınca toplantıda hazır olan asıl üye başkanın yerini alır. Yedek üyenin katılması da bu görev değişikliğinin sonucudur. Yedek üye toplantıya başkanlık etmek için çağrılmaz.
+
+**0011 için ek düzeltme önerisi** · Mevcut anahtar açıklamadaki istisnayı dışarıda bırakıyor. Yeni kök ve seçenekler bağımsız çözümden geçmeden uygulanmamalı.
+
+Olağan üyeler ve kanunda onların yerine öngörülen kişiler bulunmamaktadır. Kıdem sırasındaki ilk hâkim birinci sınıfa ayrılma incelemesine tabi tutulmuş ancak ayrılamamıştır. Sonraki iki hâkim için bu engel yoktur. **2802 sayılı Hâkimler ve Savcılar Kanunu’na göre komisyon oluşturulurken hangi yol izlenir?**
+
+- Doğru aday — İlk hâkim atlanır, ikinci sıradaki hâkimden başlanır ve bu hâkim başkanlık eder.
+- Çeldiriciler — İlk hâkim kıdemi nedeniyle başkanlık eder ve ikinci sıradaki hâkim üye olur. / İlk hâkim üye olarak katılır, ikinci sıradaki hâkim komisyona başkanlık eder. / İlk iki hâkim atlanır ve komisyon üçüncü sıradaki hâkimden başlanarak kurulur. / İlk hâkim atlanır, diğer iki hâkim arasından başkan kura ile belirlenir.
+
+### Kontroller
+
+57 kimlik başka aktarımda bulunmadı. 82 seçenek birleşiminde bir kayıtlı doğru ve dört ayrı yanlış var. 14.473 arşiv çözümü ve 38.038 banka kaydında yeni açıklamalar için benzerlik eşiği aşılmadı. Yerel modül bulunamadığından biçim motoru ortak konumdan salt okunur çalıştırıldı. 26 kayıtta hata yok. 105 ve 106 için yaş istisnası ve ceza puanının tek sefer hesaplanması kontrol edildi. İYUK 0014 için K15 ortak başlangıç uyarısı var. Sürenin başlangıcı kökte zaten yer aldığından seçenekler sürelere indirilebilir.
+
+Paket ve durum doğrulaması, yedi bağımsız test dosyası ve 86 test geçti. Kapsam denetimi ve genel doğrulama çıktılarının özetleri öncekiyle aynı. 845 ihlal ve mevcut kategori ile kart hataları sürüyor. Merkezi API başlangıç ve kapanışta yanıt vermedi. Bulgular, yazışmalar ve Dot raporu doğrulanamadı. Etkin paket değişmedi. Sırada m. 33 kapsamındaki eşik puan istisnaları, tutukluların durumu, kurumlar arası birleştirme ve m. 34 raporları var.

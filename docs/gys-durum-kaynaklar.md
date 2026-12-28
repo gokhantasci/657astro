@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+28.12 · CTE çalışma ve puanlama aktarımı ile yedi komisyon taslağı [inceleme notunda](gys-daimi/2026-12-28-cte-gozlem.md). Etkin paket değişmedi.
+
 28.12 · CTE m. 26–28 aktarımı ve dört komisyon açıklama taslağı [inceleme notunda](gys-daimi/2026-12-28-cte-gozlem.md). Etkin paket değişmedi.
 
 28.12 · CTE gözlem yönetmeliğinin 19–25. maddeleri için [dördüncü aktarım](gys-daimi/2026-12-28-cte-gozlem.md) tamamlandı. Etkin paket değişmedi.
@@ -44,6 +46,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+28.12 · Altı İYUK adayı puanlandı ve etkin asıllarına bağlanarak pasif tutuldu.
+
 28.12 · DeepSeek üretimi beş Anayasa sorusu puanlandı, etkin karşılıklarına bağlandı ve pasif tutuldu.
 
 28.12 · Anayasa aktarımındaki dört aday puanlandı. Kıyı ve kamulaştırma hükümlerini tekrarladıkları için etkin asıllarına bağlanıp pasif tutuldu.
@@ -72,6 +76,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+28.12 · 57 kaynak kimliğinden 20 yeni aday eklendi. Gözlem yönetmeliğinde 107 pasif aday bağımsız inceleme bekliyor. Sırada m. 33 ve 34 var.
 
 28.12 · 55 eski kimlikten 18 yeni aday eklendi. Gözlem yönetmeliğinde 87 pasif aday bağımsız inceleme bekliyor. Sırada m. 29 var.
 
@@ -108,6 +114,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+28.12 · Paket, durum, yedi bağımsız dosya ve 86 test geçti. Mevcut genel doğrulama ve kapsam hataları değişmedi.
 
 28.12 · Paket, durum, yedi bağımsız dosya ve 86 test geçti. Genel doğrulama ve kapsam denetimi çıktıları değişmedi.
 
