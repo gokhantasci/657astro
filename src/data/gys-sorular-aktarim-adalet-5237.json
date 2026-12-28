@@ -211,7 +211,8 @@
     "kaynakSoruIds": [
       "KS:60659",
       "KS:40105",
-      "ST:128020"
+      "ST:128020",
+      "KS:60672"
     ]
   },
   {
@@ -2348,7 +2349,8 @@
       "KS:40150",
       "KS:40165",
       "KS:60607",
-      "KS:60611"
+      "KS:60611",
+      "KS:60606"
     ]
   },
   {
@@ -3752,7 +3754,13 @@
     "kaynakTuru": "ozgun",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
-    "pasifNeden": "puanlama-bekliyor"
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:20539"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "akt-adalet-5237-100",
@@ -4766,7 +4774,8 @@
       "KS:40041",
       "KS:60703",
       "KS:87123",
-      "KS:40103"
+      "KS:40103",
+      "KS:60697"
     ]
   },
   {
@@ -6623,5 +6632,343 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-169",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 32/2, 57/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "32",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "57",
+        "fikra": "1"
+      }
+    ],
+    "soru": "2026 yılında işlenen ve müebbet hapis gerektiren bir suçta sanık fiilinin hukuki anlamını kavramaktadır. Akıl hastalığı yüzünden davranışlarını yönlendirme yeteneği azalmış, ancak azalma önemli dereceye ulaşmamıştır. Başka bir indirim nedeni yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme hangi yaptırıma hükmetmelidir?**",
+    "dogru": [
+      "Yirmi yıl hapis ve ayrıca güvenlik tedbiri"
+    ],
+    "yanlis": [
+      "Yirmi beş yıl hapis ve ayrıca güvenlik tedbiri",
+      "Yirmi yıl hapis yerine aynı süreyle güvenlik tedbiri",
+      "Müebbet hapis ve ayrıca güvenlik tedbiri",
+      "Hapis cezası vermeden koruma ve tedavi tedbiri"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 32. maddesinin ikinci fıkrası bu durumda müebbet hapis yerine yirmi yıl hapis öngörür. Mahkeme ayrıca 57. madde kapsamında kişinin korunması ve tedavisi için güvenlik tedbirine hükmeder. Bu tedbir hapis cezasının yerini almaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Birinci fıkrada yazılı derecede olmamakla birlikte işlediği fiille ilgili olarak davranışlarını yönlendirme yeteneği azalmış olan kişiye, ağırlaştırılmış müebbet hapis cezası yerine yirmibeş yıl, müebbet hapis cezası yerine yirmi yıl hapis cezası verilir. Diğer hallerde verilecek ceza, altıda birden fazla olmamak üzere indirilebilir. (Değişik cümle:24/12/2025-7571/14 md.) Kişi hakkında ayrıca akıl hastalarına özgü güvenlik tedbirine hükmolunur. Madde 57- (1) Fiili işlediği sırada akıl hastası olan kişi hakkında, koruma ve tedavi amaçlı olarak güvenlik tedbirine hükmedilir. Hakkında güvenlik tedbirine hükmedilen akıl hastaları, yüksek güvenlikli sağlık kurumlarında koruma ve tedavi altına alınırlar.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "mevzuatDegisiklikTarihi": "2025-12-25",
+    "kaynakSoruIds": [
+      "KS:60636"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-170",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 57/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "57",
+        "fikra": "2"
+      }
+    ],
+    "soru": "2026 yılında üst sınırı on iki yıl hapis olan bir suçu işleyen kişiye akıl hastalığı nedeniyle ceza verilmemiş ve hakkında güvenlik tedbirine hükmedilmiştir. Kurumdaki dördüncü ayın sonunda sağlık kurulu toplum açısından tehlikeliliğin ortadan kalktığını bildirmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre serbest bırakma bakımından kurumda geçirilmesi gereken __en az__ ne kadar süre kalmıştır?**",
+    "dogru": [
+      "İki ay"
+    ],
+    "yanlis": [
+      "Bir ay",
+      "Dört ay",
+      "Altı ay",
+      "Sekiz ay"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 57. maddesinin ikinci fıkrasında on yılı aşan üst sınır nedeniyle kurumda en az altı ay geçirilmesi gerekir. Dört ay tamamlandığından iki ay daha kalmıştır. Olumlu rapor süreyi kısaltmaz ve süre dolunca da serbest bırakma için infaz hâkiminin kararı gerekir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Hakkında güvenlik tedbirine hükmedilmiş olan akıl hastası, yerleştirildiği kurumun sağlık kurulunca düzenlenen raporda toplum açısından tehlikeliliğinin ortadan kalktığının veya önemli ölçüde azaldığının belirtilmesi üzerine infaz hâkimi kararıyla serbest bırakılabilir. (Ek cümle:24/12/2025-7571/15 md.) Ancak, hakkında 32 nci maddenin birinci fıkrası uyarınca güvenlik tedbirine hükmedilen akıl hastaları için kurumda geçirilecek süre, ağırlaştırılmış müebbet hapis ve müebbet hapis cezasını gerektiren suçlarda bir yıldan, üst sınırı on yıldan fazla hapis cezasını gerektiren suçlarda ise altı aydan az olamaz.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "mevzuatDegisiklikTarihi": "2025-12-25",
+    "kaynakSoruIds": [
+      "ST:136694"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-171",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 16/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "16",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Bir kişi aynı suç nedeniyle yabancı ülkede önce on gün boyunca imza verme yükümlülüğüyle serbest kalmış, sonra beş gün gözlem altında ve yirmi gün hükümlü olarak tutulmuştur. Dönemler çakışmamaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre Türkiye’de verilecek cezadan hangi iki dönem mahsup edilir?**",
+    "dogru": [
+      "Gözlem altında ve hükümlülükte geçen süreler"
+    ],
+    "yanlis": [
+      "İmza yükümlülüğünde ve gözlem altında geçen süreler",
+      "İmza yükümlülüğünde ve hükümlülükte geçen süreler",
+      "Gözlem süresi ile hükümlülük süresinin yarısı",
+      "İmza yükümlülüğü süresi ile gözlem süresinin yarısı"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 16. maddesi aynı suç nedeniyle yabancı ülkede gözlem altında ve hükümlülükte geçen süreleri mahsup kapsamına alır. Beş günlük gözlem ile yirmi günlük hükümlülük birlikte değerlendirilir. Serbestken imza verme yükümlülüğü maddede sayılan sürelerden biri değildir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 16- (1) Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye'de verilecek cezadan mahsup edilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:131016",
+      "ST:136752"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-172",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 8/2, 9/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "8",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "9",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Türkiye’nin münhasır ekonomik bölgesinde kurulu sabit bir platforma karşı işlenen suç nedeniyle yabancı bir mahkeme hüküm vermiştir. Fail saldırı sırasında platformun dışındadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre Türkiye’de yeniden yargılama bakımından hangi değerlendirme doğrudur?**",
+    "dogru": [
+      "Suç Türkiye’de işlenmiş sayılır ve yeniden yargılama yapılır."
+    ],
+    "yanlis": [
+      "Suç Türkiye’de işlenmiş sayılır ancak yabancı hüküm yargılamayı engeller.",
+      "Fail platformda bulunmadığı için suç yurt dışında işlenmiş sayılır.",
+      "Yeniden yargılama için platformun Türk karasularında bulunması gerekir.",
+      "Yeniden yargılama için yabancı mahkemenin hükmünü kaldırması gerekir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 8. maddesinin ikinci fıkrası sabit platformun üzerinde işlenen suçlar yanında platforma karşı işlenenleri de kapsar. Bu nedenle failin dışarıda olması suçun Türkiye’de işlenmiş sayılmasını engellemez. Kanun’un 9. maddesi uyarınca yabancı hükme rağmen yeniden yargılama yapılır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Suç; a) Türk kara ve hava sahaları ile Türk karasularında, b) Açık denizde ve bunun üzerindeki hava sahasında, Türk deniz ve hava araçlarında veya bu araçlarla, c) Türk deniz ve hava savaş araçlarında veya bu araçlarla, d) Türkiye'nin kıt'a sahanlığında veya münhasır ekonomik bölgesinde tesis edilmiş sabit platformlarda veya bunlara karşı, işlendiğinde Türkiye'de işlenmiş sayılır. Madde 9- (1) Türkiye'de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye'de yeniden yargılanır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:20534",
+      "ST:77145"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-173",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 12/1, 12/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "12",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "12",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Türkiye’de bulunan iki yabancı, yurt dışında ayrı ayrı alt sınırı iki yıl hapis olan suçlar işlemiştir. İlk suç Türkiye’nin, ikincisi bir Türk vatandaşının zararınadır. Suçlar 13. madde kapsamında değildir ve rüşvet veya nüfuz ticareti söz konusu değildir. Yabancı ülkede hüküm verilmemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yargılama için iki dosyada __sırasıyla__ hangi koşullar aranır?**",
+    "dogru": [
+      "Adalet Bakanının istemi ve zarar görenin şikâyeti"
+    ],
+    "yanlis": [
+      "Zarar görenin şikâyeti ve Adalet Bakanının istemi",
+      "Yabancı hükûmetin şikâyeti ve Adalet Bakanının istemi",
+      "Adalet Bakanının istemi ve yabancı hükûmetin şikâyeti",
+      "Cumhuriyet savcısının istemi ve zarar görenin şikâyeti"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 12. maddesinin ilk fıkrası Türkiye’nin zararına işlenen suçta Adalet Bakanının istemini arar. İkinci fıkrada zarar gören Türk vatandaşı olduğundan onun şikâyeti gerekir. Faillerin ikisinin de yabancı olması başvuru yetkisini aynı makama vermez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 12- (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır. (2) Yukarıdaki fıkrada belirtilen suçun bir Türk vatandaşının veya Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisinin zararına işlenmesi ve failin Türkiye'de bulunması halinde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması koşulu ile suçtan zarar görenin şikayeti üzerine fail, Türk kanunlarına göre cezalandırılır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:20520",
+      "ST:20549"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-174",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 9/1, 11/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "9",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "11",
+        "fikra": "1"
+      }
+    ],
+    "soru": "İki Türk vatandaşından biri Türkiye’de, diğeri yurt dışında kişisel bir suç işlemiştir. Her ikisi hakkında da yabancı ülkede mahkûmiyet hükmü verilmiştir. İkinci suç 13. madde dışında kalmakta ve alt sınırı iki yıl hapis gerektirmektedir. Her iki kişi Türkiye’dedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yabancı hükmün Türkiye’de yargılamaya etkisi bakımından hangi sonuç doğar?**",
+    "dogru": [
+      "İlk kişi Türkiye’de yeniden yargılanır, ikincisi için yabancı hüküm engeldir."
+    ],
+    "yanlis": [
+      "İki kişi de Türk vatandaşı olduklarından Türkiye’de yeniden yargılanır.",
+      "İlk kişi için yabancı hüküm engeldir, ikinci kişi Türkiye’de yeniden yargılanır.",
+      "Yabancı ülkede mahkûmiyet hükmü verilmiş olması iki kişi için de yargılamayı engeller.",
+      "İlk kişi yeniden yargılanır, ikincisi için yabancı hükûmetin şikâyeti yeterlidir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 9. maddesi Türkiye’deki suç bakımından yabancı hükme rağmen yeniden yargılama öngörür. İkinci olayda ise 11. maddenin ilk fıkrası aynı suçtan yabancı hüküm bulunmamasını arar. Ortak vatandaşlığa rağmen suçların farklı ülkelerde işlenmesi sonucu değiştirir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 9- (1) Türkiye'de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye'de yeniden yargılanır. Madde 11- (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-175",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 57/3, 57/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "57",
+        "fikra": "3"
+      },
+      {
+        "kanun": "5237",
+        "madde": "57",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Sağlık kurulu, serbest bırakılan kişinin tıbbi kontrol ve takibinin gerekli olduğunu belirlemiştir. Dosyada hem kontrol aralıklarının saptanması hem de kişinin uygun sağlık kuruluşuna gönderilmesi gerekmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu görevleri __sırasıyla__ kimler yerine getirir?**",
+    "dogru": [
+      "Sağlık kurulu ve Cumhuriyet savcılığı"
+    ],
+    "yanlis": [
+      "Cumhuriyet savcılığı ve sağlık kurulu",
+      "İnfaz hâkimliği ve Cumhuriyet savcılığı",
+      "Sağlık kurulu ve hükmü veren mahkeme",
+      "Hükmü veren mahkeme ve infaz hâkimliği"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 57. maddesinin üçüncü fıkrası kontrol aralıklarının sağlık kurulu raporunda gösterilmesini gerektirir. Dördüncü fıkraya göre Cumhuriyet savcılığı bu aralıklara uyarak kişiyi yetkili sağlık kuruluşuna gönderir. Gönderme görevini üstlenen savcılık tıbbi takvimi belirlemez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Sağlık kurulu raporunda, akıl hastalığının ve işlenen fiilin niteliğine göre, güvenlik bakımından kişinin tıbbi kontrol ve takibinin gerekip gerekmediği, gerekiyor ise, bunun süre ve aralıkları belirtilir. (4) Tıbbi kontrol ve takip, raporda gösterilen süre ve aralıklarla, Cumhuriyet savcılığınca bu kişilerin teknik donanımı ve yetkili uzmanı olan sağlık kuruluşuna gönderilmeleri ile sağlanır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-176",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 57/2, 57/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "57",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "57",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Akıl hastalığı nedeniyle güvenlik tedbiri uygulanan kişi, gerekli süreyi tamamladıktan sonra infaz hâkimi kararıyla serbest bırakılmıştır. Tıbbi takip sırasında toplum açısından tehlikeliliğinin yeniden arttığı raporla saptanmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu rapor üzerine infaz hâkimliği hangi işlemi yapar?**",
+    "dogru": [
+      "Yeniden koruma ve tedavi amaçlı güvenlik tedbirine hükmeder."
+    ],
+    "yanlis": [
+      "Önceki kararla belirlenen kontrol aralıklarını kısaltmakla yetinir.",
+      "Yeni bir suç işleninceye kadar güvenlik tedbiri kararını erteler.",
+      "Önceki tedbiri kalan süreyle sınırlı bir hapis cezasına dönüştürür.",
+      "İlk serbest bırakma kararını koruyarak tıbbi takibe son verir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 57. maddesinin beşinci fıkrası tehlikeliliğin arttığını gösteren rapor üzerine yeniden güvenlik tedbiri uygulanmasını gerektirir. Daha önce serbest bırakılmış olmak yeni tedbire engel oluşturmaz. Sadece kontrol aralığını değiştirmek koruma ve tedavi sürecini yeniden başlatmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Hakkında güvenlik tedbirine hükmedilmiş olan akıl hastası, yerleştirildiği kurumun sağlık kurulunca düzenlenen raporda toplum açısından tehlikeliliğinin ortadan kalktığının veya önemli ölçüde azaldığının belirtilmesi üzerine infaz hâkimi kararıyla serbest bırakılabilir. (Ek cümle:24/12/2025-7571/15 md.) Ancak, hakkında 32 nci maddenin birinci fıkrası uyarınca güvenlik tedbirine hükmedilen akıl hastaları için kurumda geçirilecek süre, ağırlaştırılmış müebbet hapis ve müebbet hapis cezasını gerektiren suçlarda bir yıldan, üst sınırı on yıldan fazla hapis cezasını gerektiren suçlarda ise altı aydan az olamaz. (5) Tıbbi kontrol ve takipte, kişinin akıl hastalığı itibarıyla toplum açısından tehlikeliliğinin arttığı anlaşıldığında, hazırlanan rapora dayanılarak, infaz hâkimliğince yeniden koruma ve tedavi amaçlı olarak güvenlik tedbirine hükmedilir. Bu durumda, bir ve devamı fıkralarda belirlenen işlemler tekrarlanır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "mevzuatDegisiklikTarihi": "2025-12-25"
   }
 ]

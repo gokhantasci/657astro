@@ -21115,7 +21115,14 @@
     "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 10. maddesi, görevden doğan suçta yabancı mahkûmiyete rağmen Türkiye’de yeniden yargılama yapılmasını gerektirir. Kanunun 16. maddesi uyarınca aynı suçtan hükümlü geçirilen otuz gün burada verilecek cezadan düşülür. Yabancı ülkede geçen süreyi dikkate almak, o ülkenin hükmünü doğrudan infaz etmek anlamına gelmez.",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
-    "pasifNeden": "yeniden-inceleme-bekliyor"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakSoruIds": [
+      "ST:20536",
+      "ST:20538"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0009",
@@ -23326,7 +23333,8 @@
     ],
     "kaynakSoruIds": [
       "KS:60632",
-      "ST:115237"
+      "ST:115237",
+      "ST:110427"
     ]
   },
   {
@@ -24497,7 +24505,8 @@
       "sorular.txt"
     ],
     "kaynakSoruIds": [
-      "ST:20196"
+      "ST:20196",
+      "ST:109941"
     ]
   },
   {
@@ -26067,7 +26076,8 @@
       "KS:60551",
       "KS:40081",
       "ST:20209",
-      "ST:20242"
+      "ST:20242",
+      "ST:77302"
     ]
   },
   {
