@@ -23877,7 +23877,14 @@
     "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 69. maddesi, hükümde belirtilen hak yoksunluğunun süresini ceza zamanaşımına bağlar. Dava zamanaşımı ise kamu davasıyla ilgilidir. Burada süreyi belirleyen, kesinleşmiş cezanın infaz edilebileceği dönemin sonudur.",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
-    "pasifNeden": "yeniden-inceleme-bekliyor"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakSoruIds": [
+      "KS:40134",
+      "KS:60701"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0067",
@@ -24143,10 +24150,13 @@
     "pasifNeden": "yeniden-inceleme-bekliyor",
     "uretenModel": "gpt-6-codex",
     "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
       "sorular.txt"
     ],
     "kaynakSoruIds": [
-      "ST:115235"
+      "ST:115235",
+      "KS:40137",
+      "KS:60714"
     ]
   },
   {
@@ -26782,7 +26792,8 @@
       "kamusinav_sorular.txt"
     ],
     "kaynakSoruIds": [
-      "KS:60627"
+      "KS:60627",
+      "KS:40076"
     ]
   },
   {
@@ -27582,7 +27593,8 @@
     "kaynakSoruIds": [
       "KS:60710",
       "KS:86934",
-      "ST:130733"
+      "ST:130733",
+      "KS:40086"
     ]
   },
   {

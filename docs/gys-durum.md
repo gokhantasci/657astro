@@ -2,14 +2,14 @@
 
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
-Son üretim: 2026-12-28
+Son üretim: 2026-12-29
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38381**
+- Toplam kayıt (dosyalar arası kopya dahil): **38389**
 - Benzersiz etkin soru kimliği: **18065**
 - Aktif (`pasif` değil): **18065**
-- Pasif (karantina/bekleyen dâhil): **20316**
+- Pasif (karantina/bekleyen dâhil): **20324**
 - `durum: ajan_kuyruk` olan: **0**
 - Yerel yayın paketindeki 18065 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
@@ -20,9 +20,9 @@ Son üretim: 2026-12-28
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14270 |
 | `(belirtilmemiş)` | 1594 |
 | `guven-esigi-altinda` | 1111 |
-| `puanlama-bekliyor` | 840 |
+| `puanlama-bekliyor` | 848 |
 | `yeniden-inceleme-bekliyor` | 576 |
-| `sistemde-tekrar` | 417 |
+| `sistemde-tekrar` | 418 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
 | `kapsam-disi` | 167 |
@@ -89,7 +89,6 @@ Son üretim: 2026-12-28
 | `guven-esigi-altinda: İdari para cezası üst sınırı yıllık yeniden değerleme/güncel tutarlara tabi olabilir; eski nominal tutar güncel sayılamaz.` | 1 |
 | `guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; bildirim merciinin güncelliği kanıtlanamadı.` | 1 |
 | `guven-esigi-altinda: #6 ile yinelenen; stem bozuk ("aşağıdakilerden hangisi" iki kez).` | 1 |
-| `guven-esigi-altinda: #34 ile yinelenen.` | 1 |
 | `guven-esigi-altinda: #58 ile yinelenen; çeldiriciler ("İhale teklif usulü" vb.) uydurma terimler.` | 1 |
 | `guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncellik kanıtlanamadı, stemde madde metni olduğu gibi kopya.` | 1 |
 | `guven-esigi-altinda: Yeni Türk Lirası tutarı ezber sorusu; tutar güncel eşik/değerlemeye tabi olabilir, güncellik kanıtlanamadı.` | 1 |
@@ -123,7 +122,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
 | `gys-sorular-aktarim-657.json` | 2 | 0 | 2 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
-| `gys-sorular-aktarim-adalet-5237.json` | 136 | 0 | 136 | 0 |
+| `gys-sorular-aktarim-adalet-5237.json` | 144 | 0 | 144 | 0 |
 | `gys-sorular-aktarim-adalet-kultur.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-adalet-matematik.json` | 12 | 0 | 12 | 0 |
 | `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |

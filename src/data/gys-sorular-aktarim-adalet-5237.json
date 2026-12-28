@@ -1584,7 +1584,14 @@
     "kaynakTuru": "ozgun",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
-    "pasifNeden": "puanlama-bekliyor"
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:130789",
+      "ST:130983"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "akt-adalet-5237-043",
@@ -5289,6 +5296,332 @@
     "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "(6) Zamanaşımı, tamamlanmış suçlarda suçun işlendiği günden, teşebbüs halinde kalan suçlarda son hareketin yapıldığı günden, kesintisiz suçlarda kesintinin gerçekleştiği ve zincirleme suçlarda son suçun işlendiği günden, çocuklara karşı üstsoy veya bunlar üzerinde hüküm ve nüfuzu olan kimseler tarafından işlenen suçlarda çocuğun onsekiz yaşını bitirdiği günden itibaren işlemeye başlar.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-137",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/1, 75/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Uzlaşma dışında kalan bir suç için altı aya kadar hapis veya 8.000 lira maktu adli para cezası öngörülmüştür. Hapis cezasının alt sınırının parasal karşılığı 3.000 lira, soruşturma giderleri 500 liradır. Artırım nedeni yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre failin önödeme kapsamında giderlerle birlikte ödeyeceği toplam tutar kaç liradır?**",
+    "dogru": [
+      "8.500"
+    ],
+    "yanlis": [
+      "3.000",
+      "3.500",
+      "8.000",
+      "11.500"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin dördüncü fıkrasında seçimlik cezalarda adli para cezası esas alınır. Birinci fıkra gereğince maktu tutara soruşturma gideri eklenince toplam 8.500 lira olur. Hapis karşılığını da eklemek, iki yaptırımı birlikte öngörülmüş gibi hesaplamak olur.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 75- (1) Uzlaşma kapsamındaki suçlar hariç olmak üzere, yalnız adlî para cezasını gerektiren veya kanun maddesinde öngörülen hapis cezasının yukarı sınırı altı ayı aşmayan suçların faili; a) Adlî para cezası maktu ise bu miktarı, değilse aşağı sınırını, b) Hapis cezasının aşağı sınırının karşılığı olarak her gün için yüz Türk Lirası üzerinden bulunacak miktarı, c) Hapis cezası ile birlikte adlî para cezası da öngörülmüş ise, hapis cezası için bu fıkranın (b) bendine göre belirlenecek miktar ile adlî para cezasının aşağı sınırını, Soruşturma giderleri ile birlikte, Cumhuriyet savcılığınca yapılacak tebliğ üzerine on gün içinde ödediği takdirde hakkında kamu davası açılmaz. (Ek cümleler:17/10/2019- 7188/16 md.) Failin on gün içinde talep etmesi koşuluyla bu miktarın birer ay ara ile üç eşit taksit hâlinde ödenmesine Cumhuriyet savcısı tarafından karar verilir. Taksitlerin süresinde ödenmemesi hâlinde önödeme hükümsüz kalır ve soruşturmaya devam edilir. (Ek cümle: 24/11/2016-6763/12 md.) Taksirli suçlar hariç olmak üzere, önödemeye bağlı olarak kovuşturmaya yer olmadığına veya kamu davasının düşmesine karar verildiği tarihten itibaren beş yıl içinde önödemeye tabi bir suçu işleyen faile bu fıkra uyarınca teklif edilecek önödeme miktarı yarı oranında artırılır. (4) Suçla ilgili kanun maddesinde yukarı sınırı altı ayı aşmayan hapis cezası veya adlî para cezasından yalnız birinin uygulanabileceği hallerde ödenmesi gereken miktar, yukarıdaki fıkralara göre adlî para cezası esas alınarak belirlenir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:130784"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-138",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 53/1, 53/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "53",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "53",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Kasıtlı suçlardan mahkûm olan iki yetişkinin de kısa süreli hapis cezası vardır. İlk hükümlünün cezası ertelenmiş, ikincisinin cezasının infazına başlanmıştır. Başka bir istisna yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkûmiyetin kanuni sonucu olarak şirket denetçisi olma yasağı kime uygulanır?**",
+    "dogru": [
+      "Hapis cezası ertelenmeyen kişiye"
+    ],
+    "yanlis": [
+      "Hapis cezası ertelenmiş kişiye",
+      "Kısa süreli hapse mahkûm iki kişiye de",
+      "İki kişiye de infaz tamamlandıktan sonra",
+      "İlk kişiye erteleme süresi bittikten sonra"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 53. maddesinin ilk fıkrası şirket denetçiliğini de kapsar. Dördüncü fıkradaki istisna için yetişkinin kısa süreli hapis cezasının ertelenmiş olması gerekir. İkinci hükümlü bakımından erteleme koşulu eksiktir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 53- (1) Kişi, kasten işlemiş olduğu suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; d) Vakıf, dernek, sendika, şirket, kooperatif ve siyasi parti tüzel kişiliklerinin yöneticisi veya denetçisi olmaktan, e) Bir kamu kurumunun veya kamu kurumu niteliğindeki meslek kuruluşunun iznine tabi bir meslek veya sanatı, kendi sorumluluğu altında serbest meslek erbabı veya tacir olarak icra etmekten, yoksun bırakılır. (4) Kısa süreli hapis cezası ertelenmiş veya fiili işlediği sırada onsekiz yaşını doldurmamış olan kişiler hakkında birinci fıkra hükmü uygulanmaz.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:131019",
+      "ST:20309"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-139",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 53/5, 53/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "53",
+        "fikra": "5"
+      },
+      {
+        "kanun": "5237",
+        "madde": "53",
+        "fikra": "6"
+      }
+    ],
+    "soru": "Birinci dosyada kanunda sayılan yetkisini kötüye kullanarak suç işleyen kişi hapse mahkûm edilmiştir. İkinci dosyada trafik düzeninin gerektirdiği özeni göstermeyen sürücü taksirli suçtan mahkûm olmuştur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ilk dosyada ek yasaklama ve ikinci dosyada sürücü belgesinin geri alınması konusunda mahkemenin takdir yetkisi nasıl düzenlenmiştir?**",
+    "dogru": [
+      "Yasaklamaya karar verilir, belge geri alınabilir."
+    ],
+    "yanlis": [
+      "Yasaklamaya karar verilebilir, belge geri alınır.",
+      "Yasaklama ve belgenin geri alınması zorunludur.",
+      "Her iki tedbire de mahkemenin takdiriyle karar verilebilir.",
+      "Yasaklama savcının istemine bağlıdır, belgenin geri alınması zorunludur."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 53. maddesinin beşinci fıkrası kötüye kullanılan yetkinin infaz sonrasında ayrıca yasaklanmasını zorunlu tutar. Altıncı fıkrada ise sürücü belgesinin geri alınması mahkemenin takdirindedir. İki mahkûmiyetin de tedbire dayanak oluşturması, iki tedbiri de zorunlu kılmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(5) Birinci fıkrada sayılan hak ve yetkilerden birinin kötüye kullanılması suretiyle işlenen suçlar dolayısıyla hapis cezasına mahkûmiyet halinde, ayrıca, cezanın infazından sonra işlemek üzere, hükmolunan cezanın yarısından bir katına kadar bu hak ve yetkinin kullanılmasının yasaklanmasına karar verilir. Bu hak ve yetkilerden birinin kötüye kullanılması suretiyle işlenen suçlar dolayısıyla sadece adlî para cezasına mahkûmiyet halinde, hükümde belirtilen gün sayısının yarısından bir katına kadar bu hak ve yetkinin kullanılmasının yasaklanmasına karar verilir. Hükmün kesinleşmesiyle icraya konan yasaklama ile ilgili süre, adlî para cezasının tamamen infazından itibaren işlemeye başlar. (6) Belli bir meslek veya sanatın ya da trafik düzeninin gerektirdiği dikkat ve özen yükümlülüğüne aykırılık dolayısıyla işlenen taksirli suçtan mahkûmiyet halinde, üç aydan az ve üç yıldan fazla olmamak üzere, bu meslek veya sanatın icrasının yasaklanmasına ya da sürücü belgesinin geri alınmasına karar verilebilir. Yasaklama ve geri alma hükmün kesinleşmesiyle yürürlüğe girer ve süre, cezanın tümüyle infazından itibaren işlemeye başlar.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:130978"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-140",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 53/1, 53/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "53",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "53",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Koşullu salıverilen bir hükümlü, kamu kurumu iznine tabi mesleğini kendi sorumluluğunda serbest meslek erbabı olarak yeniden icra etmek istemektedir. Mesleki yetkisini kötüye kullanmamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkûmiyetin kanuni sonucu olan mesleki hak yoksunluğu hakkında hangi karar verilebilir?**",
+    "dogru": [
+      "Hak yoksunluğunun uygulanmamasına"
+    ],
+    "yanlis": [
+      "Hak yoksunluğunun para cezasına çevrilmesine",
+      "Yasağın infazdan sonra yeniden başlatılmasına",
+      "Meslek izninin süresiz olarak iptaline",
+      "Yasağın denetim süresinin yarısına indirilmesine"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 53. maddesinin üçüncü fıkrası koşullu salıverilen hükümlü bakımından izin gerektiren serbest mesleğe ilişkin yasağın uygulanmamasına imkân tanır. Kendi altsoyu üzerindeki velayetten farklı olarak bu sonuç kendiliğinden doğmaz. Meslek yönünden ayrıca karar verilmesi gerekir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 53- (1) Kişi, kasten işlemiş olduğu suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; d) Vakıf, dernek, sendika, şirket, kooperatif ve siyasi parti tüzel kişiliklerinin yöneticisi veya denetçisi olmaktan, e) Bir kamu kurumunun veya kamu kurumu niteliğindeki meslek kuruluşunun iznine tabi bir meslek veya sanatı, kendi sorumluluğu altında serbest meslek erbabı veya tacir olarak icra etmekten, yoksun bırakılır. (3) Mahkûm olduğu hapis cezası ertelenen veya denetimli serbestlik tedbiri uygulanarak cezası infaz edilen ya da koşullu salıverilen hükümlünün kendi altsoyu üzerindeki velayet, vesayet ve kayyımlık yetkileri açısından yukarıdaki fıkralar hükümleri uygulanmaz. Mahkûm olduğu hapis cezası ertelenen veya denetimli serbestlik tedbiri uygulanarak cezası infaz edilen ya da koşullu salıverilen hükümlü hakkında birinci fıkranın (e) bendinde söz konusu edilen hak yoksunluğunun uygulanmamasına karar verilebilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-141",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/1, 75/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "6"
+      }
+    ],
+    "soru": "Bir kişi, genel güvenliği taksirle tehlikeye sokma suçunda önödemeden yararlanmıştır. İki yıl sonra yeniden aynı suçu işlemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ikinci suç bakımından hangi işlem yapılır?**",
+    "dogru": [
+      "Aynı suçtan dolayı önödeme uygulanmaz."
+    ],
+    "yanlis": [
+      "Yeni teklif tutarı yarı oranında artırılır.",
+      "Suç taksirli olduğu için artırım yapılmadan önödeme uygulanır.",
+      "Yeni teklif tutarı iki katına çıkarılır.",
+      "İlk ödeme mahsup edilerek yeni bir önödeme teklifi yapılır."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin altıncı fıkrası genel güvenliğin taksirle tehlikeye sokulmasını özel olarak sayar. Aynı suçun beş yıl içinde tekrarı önödemeyi engeller. Birinci fıkrada taksirli suçların artırım dışında tutulması, özel tekrar engelini kaldırmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 75- (1) Uzlaşma kapsamındaki suçlar hariç olmak üzere, yalnız adlî para cezasını gerektiren veya kanun maddesinde öngörülen hapis cezasının yukarı sınırı altı ayı aşmayan suçların faili; a) Adlî para cezası maktu ise bu miktarı, değilse aşağı sınırını, b) Hapis cezasının aşağı sınırının karşılığı olarak her gün için yüz Türk Lirası üzerinden bulunacak miktarı, c) Hapis cezası ile birlikte adlî para cezası da öngörülmüş ise, hapis cezası için bu fıkranın (b) bendine göre belirlenecek miktar ile adlî para cezasının aşağı sınırını, Soruşturma giderleri ile birlikte, Cumhuriyet savcılığınca yapılacak tebliğ üzerine on gün içinde ödediği takdirde hakkında kamu davası açılmaz. (Ek cümleler:17/10/2019- 7188/16 md.) Failin on gün içinde talep etmesi koşuluyla bu miktarın birer ay ara ile üç eşit taksit hâlinde ödenmesine Cumhuriyet savcısı tarafından karar verilir. Taksitlerin süresinde ödenmemesi hâlinde önödeme hükümsüz kalır ve soruşturmaya devam edilir. (Ek cümle: 24/11/2016-6763/12 md.) Taksirli suçlar hariç olmak üzere, önödemeye bağlı olarak kovuşturmaya yer olmadığına veya kamu davasının düşmesine karar verildiği tarihten itibaren beş yıl içinde önödemeye tabi bir suçu işleyen faile bu fıkra uyarınca teklif edilecek önödeme miktarı yarı oranında artırılır. (6) (Ek: 24/11/2016-6763/12 md.) Bu madde hükümleri; a) Bu Kanunda yer alan; 1. Yardım veya bildirim yükümlülüğünün yerine getirilmemesi (98 inci maddenin birinci fıkrası), 2. (Ek:7/11/2024-7531/15 md.) (Değişik:24/12/2025-7571/16 md.) Hakaret (üçüncü fıkranın (a) bendi hariç, madde 125), 3. Genel güvenliğin taksirle tehlikeye sokulması (madde 171), 4. Çevrenin taksirle kirletilmesi (182 nci maddenin birinci fıkrası), 5. Özel işaret ve kıyafetleri usulsüz kullanma (264 üncü maddenin birinci fıkrası), 6. Suçu bildirmeme (278 inci maddenin birinci ve ikinci fıkraları), suçları, b) 31/8/1956 tarihli ve 6831 sayılı Orman Kanununun 108 inci maddesinin birinci fıkrasında yer alan suç, c) (Ek:17/10/2019-7188/16 md.) 21/7/1983 tarihli ve 2863 sayılı Kültür ve Tabiat Varlıklarını Koruma Kanununun 74 üncü maddesinin ikinci fıkrasının birinci cümlesinde yer alan suç, d) (Ek:17/10/2019-7188/16 md.) 4/11/2004 tarihli ve 5253 sayılı Dernekler Kanununun 32 nci maddesinin birinci fıkrasının (d) bendinde yer alan suç, bakımından da uygulanır. Bu fıkra kapsamındaki suçların beş yıl içinde tekrar işlenmesi hâlinde fail hakkında aynı suçtan dolayı önödeme hükümleri uygulanmaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-142",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/2, 75/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Dava açılırken önödeme kapsamında bulunmayan bir fiilin hukuki niteliği duruşmada değişmiş ve fiil önödemeye tabi bir suça dönüşmüştür. Sanık hâkimin bildirdiği tutarı yargılama giderleriyle birlikte süresinde ödemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu ödemenin sonucu nedir?**",
+    "dogru": [
+      "Kamu davası düşer."
+    ],
+    "yanlis": [
+      "İddianame iade edilir.",
+      "Kamu davası durur.",
+      "Sanık beraat eder.",
+      "Hükmün açıklanması geri bırakılır."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin üçüncü fıkrası, fiilin niteliği değişerek önödeme kapsamına girmesi durumunda ikinci fıkraya gönderme yapar. Ödeme giderlerle birlikte yapıldığı için açılmış dava düşer. Başlangıçtaki nitelendirme, dosyanın savcılığa geri gönderilmesini gerektirmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Özel kanun hükümleri gereğince işin doğrudan mahkemeye intikal etmesi halinde de fail, hakim tarafından yapılacak bildirim üzerine birinci fıkra hükümlerine göre saptanacak miktardaki parayı yargılama giderleriyle birlikte ödediğinde kamu davası düşer. (3) Cumhuriyet savcılığınca madde kapsamına giren suç nedeniyle önödeme işlemi yapılmadan dava açılması veya dava konusu fiilin niteliğinin değişmesi suretiyle madde kapsamına giren bir suça dönüşmesi halinde de yukarıdaki fıkra uygulanır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-143",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Uzlaşmaya tabi olmayan bir suç için kanunda yalnız adli para cezası öngörülmüştür. Ceza maktu değildir. Alt sınır 6.000 lira, üst sınır 12.000 lira, soruşturma giderleri 750 liradır. Artırım nedeni yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre soruşturma giderleri dâhil önödeme tutarı kaç liradır?**",
+    "dogru": [
+      "6.750"
+    ],
+    "yanlis": [
+      "6.000",
+      "9.750",
+      "12.000",
+      "12.750"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin birinci fıkrasının (a) bendinde maktu olmayan adli para cezası için alt sınır esas alınır. Altı bin liraya soruşturma giderleri eklenince 6.750 lira bulunur. İki sınırın ortalaması üzerinden hesap yapılmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 75- (1) Uzlaşma kapsamındaki suçlar hariç olmak üzere, yalnız adlî para cezasını gerektiren veya kanun maddesinde öngörülen hapis cezasının yukarı sınırı altı ayı aşmayan suçların faili; a) Adlî para cezası maktu ise bu miktarı, değilse aşağı sınırını, b) Hapis cezasının aşağı sınırının karşılığı olarak her gün için yüz Türk Lirası üzerinden bulunacak miktarı, c) Hapis cezası ile birlikte adlî para cezası da öngörülmüş ise, hapis cezası için bu fıkranın (b) bendine göre belirlenecek miktar ile adlî para cezasının aşağı sınırını, Soruşturma giderleri ile birlikte, Cumhuriyet savcılığınca yapılacak tebliğ üzerine on gün içinde ödediği takdirde hakkında kamu davası açılmaz. (Ek cümleler:17/10/2019- 7188/16 md.) Failin on gün içinde talep etmesi koşuluyla bu miktarın birer ay ara ile üç eşit taksit hâlinde ödenmesine Cumhuriyet savcısı tarafından karar verilir. Taksitlerin süresinde ödenmemesi hâlinde önödeme hükümsüz kalır ve soruşturmaya devam edilir. (Ek cümle: 24/11/2016-6763/12 md.) Taksirli suçlar hariç olmak üzere, önödemeye bağlı olarak kovuşturmaya yer olmadığına veya kamu davasının düşmesine karar verildiği tarihten itibaren beş yıl içinde önödemeye tabi bir suçu işleyen faile bu fıkra uyarınca teklif edilecek önödeme miktarı yarı oranında artırılır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-144",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/1, 75/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "2"
+      }
+    ],
+    "soru": "İlk dosyada Cumhuriyet savcılığı önödeme tebliği yapmıştır. İkinci dosya özel bir kanun gereğince doğrudan mahkemeye gelmiş ve hâkim bildirimde bulunmuştur. Her iki dosyada da ödeme süresinde ve eksiksiz yapılmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre önödeme tutarına eklenen giderler iki dosyada __sırasıyla__ hangileridir?**",
+    "dogru": [
+      "Soruşturma giderleri ve yargılama giderleri"
+    ],
+    "yanlis": [
+      "Yargılama giderleri ve soruşturma giderleri",
+      "Soruşturma giderleri ve soruşturma giderleri",
+      "Yargılama giderleri ve yargılama giderleri",
+      "Soruşturma giderleri ve cezanın infaz giderleri"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin birinci fıkrasında savcılığın teklifine soruşturma giderleri eklenir. İkinci fıkrada doğrudan mahkemeye gelen işte yargılama giderleri esas alınır. Suçun her iki dosyada da önödemeye tabi olması giderlerin türünü aynı hâle getirmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 75- (1) Uzlaşma kapsamındaki suçlar hariç olmak üzere, yalnız adlî para cezasını gerektiren veya kanun maddesinde öngörülen hapis cezasının yukarı sınırı altı ayı aşmayan suçların faili; a) Adlî para cezası maktu ise bu miktarı, değilse aşağı sınırını, b) Hapis cezasının aşağı sınırının karşılığı olarak her gün için yüz Türk Lirası üzerinden bulunacak miktarı, c) Hapis cezası ile birlikte adlî para cezası da öngörülmüş ise, hapis cezası için bu fıkranın (b) bendine göre belirlenecek miktar ile adlî para cezasının aşağı sınırını, Soruşturma giderleri ile birlikte, Cumhuriyet savcılığınca yapılacak tebliğ üzerine on gün içinde ödediği takdirde hakkında kamu davası açılmaz. (Ek cümleler:17/10/2019- 7188/16 md.) Failin on gün içinde talep etmesi koşuluyla bu miktarın birer ay ara ile üç eşit taksit hâlinde ödenmesine Cumhuriyet savcısı tarafından karar verilir. Taksitlerin süresinde ödenmemesi hâlinde önödeme hükümsüz kalır ve soruşturmaya devam edilir. (Ek cümle: 24/11/2016-6763/12 md.) Taksirli suçlar hariç olmak üzere, önödemeye bağlı olarak kovuşturmaya yer olmadığına veya kamu davasının düşmesine karar verildiği tarihten itibaren beş yıl içinde önödemeye tabi bir suçu işleyen faile bu fıkra uyarınca teklif edilecek önödeme miktarı yarı oranında artırılır. (2) Özel kanun hükümleri gereğince işin doğrudan mahkemeye intikal etmesi halinde de fail, hakim tarafından yapılacak bildirim üzerine birinci fıkra hükümlerine göre saptanacak miktardaki parayı yargılama giderleriyle birlikte ödediğinde kamu davası düşer.",
     "kaynakTuru": "ozgun",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
