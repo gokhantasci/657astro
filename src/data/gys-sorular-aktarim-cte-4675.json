@@ -125,7 +125,8 @@
   ],
   "kaynakSoruIds": [
    "KS:42822",
-   "ST:47639"
+   "ST:47639",
+   "KS:86595"
   ]
  },
  {
@@ -378,7 +379,10 @@
    "sorular.txt"
   ],
   "kaynakSoruIds": [
-   "ST:41072"
+   "ST:41072",
+   "ST:92904",
+   "ST:92913",
+   "ST:103414"
   ]
  },
  {
@@ -643,7 +647,8 @@
   ],
   "kaynakSoruIds": [
    "KS:42808",
-   "ST:41066"
+   "ST:41066",
+   "ST:92900"
   ]
  },
  {
@@ -815,5 +820,459 @@
   "kaynakSoruIds": [
    "ST:92905"
   ]
+ },
+ {
+  "id": "akt-cte-4675-020",
+  "kanun": "4675",
+  "bolum": "4675:infaz-hakimligi",
+  "seviye": "kolay",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "4675 sayılı İnfaz Hâkimliği Kanunu m. 1/1",
+  "maddeler": [
+   {
+    "kanun": "4675",
+    "madde": "1",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir eğitim programının ilk oturumunda infaz hâkimliklerinin kuruluşu ve görevleri işlenecektir. Programın kanunda belirtilen amacı bütünüyle kapsaması istenmektedir.\n\n**4675 sayılı İnfaz Hâkimliği Kanunu’na göre amaç hükmünde sayılan hangi konu da programa eklenmelidir?**",
+  "dogru": [
+   "Çalışma esas ve usulleri"
+  ],
+  "yanlis": [
+   "Hâkimlerin özlük hakları",
+   "İnfaz kurumlarının iç düzeni",
+   "Kurum personelinin görevleri",
+   "Hükümlülerin disiplin rejimi"
+  ],
+  "aciklama": "İnfaz Hâkimliği Kanunu’nun 1. maddesi kuruluş ve görevin yanında hâkimliklerin nasıl çalışacağını da düzenleme amacı taşır. Hâkimlerin özlük hakları meslekle ilgili olsa da amaç hükmündeki üçüncü başlık çalışma esas ve usulleridir.",
+  "kaynak": "4675 sayılı İnfaz Hâkimliği Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Bu Kanunun amacı, infaz hâkimliklerinin kuruluş, görev, çalışma esas ve usullerini düzenlemektir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:42798",
+   "KS:42802"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-4675-021",
+  "kanun": "4675",
+  "bolum": "4675:infaz-hakimligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "4675 sayılı İnfaz Hâkimliği Kanunu m. 2/2, 2/3",
+  "maddeler": [
+   {
+    "kanun": "4675",
+    "madde": "2",
+    "fikra": "2"
+   },
+   {
+    "kanun": "4675",
+    "madde": "2",
+    "fikra": "3"
+   }
+  ],
+  "soru": "İş yoğunluğu nedeniyle aynı ilçede ikinci bir infaz hâkimliği kurulmuştur. İlçede ayrı adlarla anılan iki ceza infaz kurumu vardır.\n\n**4675 sayılı İnfaz Hâkimliği Kanunu’na göre iki hâkimliğin adlandırılmasında hangi yol izlenir?**",
+  "dogru": [
+   "İlçenin adı kullanılır ve hâkimlikler numaralandırılır."
+  ],
+  "yanlis": [
+   "Kurumların adı kullanılır ve hâkimlikler numaralandırılır.",
+   "İlin adı kullanılır ve hâkimlikler kurum türüyle ayrılır.",
+   "İlçenin adı kullanılır ve hâkimlikler kurum adıyla ayrılır.",
+   "Adalet komisyonunun adı kullanılır ve hâkimlikler numaralandırılır."
+  ],
+  "aciklama": "İnfaz Hâkimliği Kanunu’nun 2. maddesinin üçüncü fıkrası adlandırmada hâkimliğin bulunduğu il veya ilçeyi esas alır. Aynı ilçedeki iki hâkimliği ayırmak için ikinci fıkra uyarınca numara verilir. Ceza infaz kurumlarının farklı adlar taşıması bu yöntemi değiştirmez.",
+  "kaynak": "4675 sayılı İnfaz Hâkimliği Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İş durumunun gerekli kıldığı yerlerde birden fazla infaz hâkimliği kurulabilir. Bu durumda infaz hâkimlikleri numaralandırılır. Müstakilen infaz hâkimliğine atanan hâkimler, adli yargı adalet komisyonlarınca başka mahkemelerde veya işlerde görevlendirilemez. İnfaz hâkimliği bulunduğu il veya ilçenin adı ile anılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "ST:92908",
+   "ST:103415",
+   "ST:103417"
+  ],
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-4675-022",
+  "kanun": "4675",
+  "bolum": "4675:infaz-hakimligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "4675 sayılı İnfaz Hâkimliği Kanunu m. 2/2",
+  "maddeler": [
+   {
+    "kanun": "4675",
+    "madde": "2",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Bir adli yargı adalet komisyonu, müstakilen infaz hâkimliğine atanmış hâkimi izinli bir hâkimin yerine iki günlüğüne başka bir mahkemede görevlendirmek istemektedir.\n\n**4675 sayılı İnfaz Hâkimliği Kanunu’na göre komisyonun bu konudaki yetkisi nasıl düzenlenmiştir?**",
+  "dogru": [
+   "Komisyon başka mahkemede görevlendirme yapamaz."
+  ],
+  "yanlis": [
+   "Komisyon hâkimin yazılı rızasıyla görevlendirme yapabilir.",
+   "Komisyon izin süresini aşmamak üzere görevlendirme yapabilir.",
+   "Komisyon aynı adliyede kalmak şartıyla görevlendirme yapabilir.",
+   "Komisyon iş cetvelini inceleyerek geçici görevlendirme yapabilir."
+  ],
+  "aciklama": "İnfaz Hâkimliği Kanunu’nun 2. maddesinin ikinci fıkrasında belirleyici koşul hâkimin infaz hâkimliğine müstakilen atanmasıdır. Bu atama, adli yargı adalet komisyonunun hâkime başka bir mahkemede görev vermesine engeldir. İki günlük süre ya da hâkimin rızası komisyona yetki kazandırmaz.",
+  "kaynak": "4675 sayılı İnfaz Hâkimliği Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İş durumunun gerekli kıldığı yerlerde birden fazla infaz hâkimliği kurulabilir. Bu durumda infaz hâkimlikleri numaralandırılır. Müstakilen infaz hâkimliğine atanan hâkimler, adli yargı adalet komisyonlarınca başka mahkemelerde veya işlerde görevlendirilemez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:42814",
+   "ST:47643",
+   "ST:41069"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-4675-023",
+  "kanun": "4675",
+  "bolum": "4675:infaz-hakimligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "4675 sayılı İnfaz Hâkimliği Kanunu m. 2/4",
+  "maddeler": [
+   {
+    "kanun": "4675",
+    "madde": "2",
+    "fikra": "4"
+   }
+  ],
+  "soru": "Büyükşehir belediyesi bulunmayan bir ilde K ilçesi adli yönden il merkezine bağlıdır. Komşu L ilçesi ise başka bir yargı çevresindedir. Özel bir yargı çevresi değişikliği yapılmamıştır.\n\n**4675 sayılı İnfaz Hâkimliği Kanunu’na göre il merkezindeki infaz hâkimliğinin yargı çevresine bu iki ilçeden hangi alan girer?**",
+  "dogru": [
+   "K ilçesinin idari sınırları içindeki alan"
+  ],
+  "yanlis": [
+   "K ve L ilçelerinin belediye sınırları içindeki alan",
+   "K ilçesinin yalnız belediye sınırları içindeki alan",
+   "K ve L ilçelerinin idari sınırları içindeki alan",
+   "L ilçesinin idari sınırları içindeki alan"
+  ],
+  "aciklama": "İnfaz Hâkimliği Kanunu’nun 2. maddesinin dördüncü fıkrasına göre önce ilçenin adli yönden nereye bağlı olduğuna bakılır. Bu bağ K ilçesi için vardır ve ilçenin idari sınırları esas alınır. Belediye sınırıyla yetinmek kapsamı daraltır, komşuluk ise L ilçesini kapsama sokmaz.",
+  "kaynak": "4675 sayılı İnfaz Hâkimliği Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İnfaz hâkimliğinin yargı çevresi, kurulduğu il merkezi ve ilçeler ile bunlara adli yönden bağlanan ilçelerin idari sınırlarıdır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "ST:47646",
+   "ST:103421",
+   "ST:103425"
+  ],
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-4675-024",
+  "kanun": "4675",
+  "bolum": "4675:infaz-hakimligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "4675 sayılı İnfaz Hâkimliği Kanunu m. 2/5",
+  "maddeler": [
+   {
+    "kanun": "4675",
+    "madde": "2",
+    "fikra": "5"
+   }
+  ],
+  "soru": "Ağır ceza mahkemeleri ile büyükşehir belediyesi bulunan bir ilde, büyükşehir sınırları içindeki bir ilçenin adıyla anılan infaz hâkimliğinin yargı çevresi ilk kez belirlenecektir. Adalet Bakanlığı önerisini sunmuştur.\n\n**4675 sayılı İnfaz Hâkimliği Kanunu’na göre kararı kim verir ve il veya ilçe sınırları kararı nasıl etkiler?**",
+  "dogru": [
+   "Hâkimler ve Savcılar Kurulu bu sınırlarla bağlı olmadan karar verir."
+  ],
+  "yanlis": [
+   "Hâkimler ve Savcılar Kurulu ilçe sınırları içinde kalmak zorundadır.",
+   "Adalet Bakanlığı bu sınırlarla bağlı olmadan karar verir.",
+   "Adli yargı adalet komisyonu il sınırları içinde kalmak zorundadır.",
+   "Adli yargı adalet komisyonu bu sınırlarla bağlı olmadan karar verir."
+  ],
+  "aciklama": "İnfaz Hâkimliği Kanunu’nun 2. maddesinin beşinci fıkrası belirtilen büyükşehirlerde yargı çevresini belirleme yetkisini Hâkimler ve Savcılar Kuruluna verir. Bakanlık öneride bulunur. Kurulun hâkimliğe adını veren ilçenin idari sınırlarıyla bağlı olduğu varsayımı bu özel düzenlemeyi gözden kaçırır.",
+  "kaynak": "4675 sayılı İnfaz Hâkimliği Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Ağır ceza mahkemeleri ile büyükşehir belediyesi bulunan illerde, büyükşehir belediyesi sınırları içerisindeki il ve ilçenin adı ile anılan infaz hâkimliğinin yargı çevresi, il veya ilçe sınırlarına bakılmaksızın Adalet Bakanlığının önerisi üzerine Hâkimler ve Savcılar Kurulunca belirlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:42812",
+   "ST:41074",
+   "ST:47635"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-4675-025",
+  "kanun": "4675",
+  "bolum": "4675:infaz-hakimligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "4675 sayılı İnfaz Hâkimliği Kanunu m. 3/2",
+  "maddeler": [
+   {
+    "kanun": "4675",
+    "madde": "3",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Selin doğrudan infaz hâkimi olarak atanmış, aynı yerde başka bir mahkemede görevli Murat’a ise infaz hâkimliği yetkisi verilmiştir.\n\n**4675 sayılı İnfaz Hâkimliği Kanunu’na göre Selin’in yükselmesini hangi organ yapar ve Murat’ın infaz hâkimliği çalışmaları yükselmesine nasıl yansır?**",
+  "dogru": [
+   "Hâkimler ve Savcılar Kurulu yapar, Murat’ın çalışmaları ayrıca değerlendirilir."
+  ],
+  "yanlis": [
+   "Hâkimler ve Savcılar Kurulu yapar, Murat’ın çalışmaları değerlendirme dışında kalır.",
+   "Adalet Bakanlığı yapar, Murat’ın çalışmaları ayrıca değerlendirilir.",
+   "Adli yargı adalet komisyonu yapar, Murat’ın çalışmaları ayrıca değerlendirilir.",
+   "Adli yargı adalet komisyonu yapar, Murat’ın çalışmaları değerlendirme dışında kalır."
+  ],
+  "aciklama": "İnfaz Hâkimliği Kanunu’nun 3. maddesinin ikinci fıkrası doğrudan atanan Selin’in yükselmesini Hâkimler ve Savcılar Kuruluna bırakır. Murat’ın infaz hâkimliği görevini yetkiyle yürütmesi, yaptığı işlerin göz ardı edilmesine yol açmaz. Bu çalışmalar yükselme sırasında ayrıca ele alınır.",
+  "kaynak": "4675 sayılı İnfaz Hâkimliği Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Doğrudan doğruya infaz hâkimi olarak atananların yükselmeleri, müfettiş hal kâğıtları ile çıkardıkları iş miktarına göre Hâkimler ve Savcılar Kurulu tarafından yapılır. Yetki verilenlerin bu çalışmaları ise, yükselmelerinde ayrıca değerlendirilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:42810",
+   "ST:47649",
+   "ST:103416"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-4675-026",
+  "kanun": "4675",
+  "bolum": "4675:infaz-hakimligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "4675 sayılı İnfaz Hâkimliği Kanunu m. 4/1",
+  "maddeler": [
+   {
+    "kanun": "4675",
+    "madde": "4",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir tutuklu, kurumda ruh sağlığının korunması için gerekli muayenesinin yaptırılmadığını ileri sürmüştür. Başka bir hükümlü de kurumun beslenme uygulamasından şikâyetçidir.\n\n**4675 sayılı İnfaz Hâkimliği Kanunu’na göre infaz hâkimliğinin bu şikâyetler bakımından görevi nedir?**",
+  "dogru": [
+   "Muayene ve beslenme şikâyetlerini inceleyip karara bağlamak"
+  ],
+  "yanlis": [
+   "Muayene şikâyetini karara bağlayıp diğerini idare mahkemesine göndermek",
+   "Beslenme şikâyetini karara bağlayıp diğerini tutuklama kararı veren mercie göndermek",
+   "Muayene ve beslenme şikâyetlerini ağır ceza mahkemesine göndermek",
+   "Muayene ve beslenme şikâyetlerini izleme kurulunun kararına sunmak"
+  ],
+  "aciklama": "İnfaz Hâkimliği Kanunu’nun 4. maddesinin birinci fıkrasının ilk bendi hem sağlık hizmetlerine hem beslenmeye ilişkin şikâyetleri infaz hâkimliğine verir. Muayene talebinin tutukludan gelmesi görevli mercii değiştirmez. Tedaviyi sağlama sorumluluğu ile şikâyeti karara bağlama görevi farklıdır.",
+  "kaynak": "4675 sayılı İnfaz Hâkimliği Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "1. Hükümlü ve tutukluların ceza infaz kurumları ve tutukevlerine kabul edilmeleri, yerleştirilmeleri, barındırılmaları, ısıtılmaları ve giydirilmeleri, beslenmeleri, temizliklerinin sağlanması, bedensel ve ruhsal sağlıklarının korunması amacıyla muayene ve tedavilerinin yaptırılması, dışarıyla ilişkileri, çalıştırılmaları gibi işlem veya faaliyetlere ilişkin şikâyetleri incelemek ve karara bağlamak.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:42819",
+   "ST:92911",
+   "ST:103420",
+   "ST:103426"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-4675-027",
+  "kanun": "4675",
+  "bolum": "4675:infaz-hakimligi",
+  "seviye": "kolay",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "4675 sayılı İnfaz Hâkimliği Kanunu m. 4/1",
+  "maddeler": [
+   {
+    "kanun": "4675",
+    "madde": "4",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir infaz dosyasında ceza zamanaşımı, diğerinde ise hükümlünün ölümü nedeniyle yargısal karar alınması gerekmektedir.\n\n**4675 sayılı İnfaz Hâkimliği Kanunu’na göre bu iki hâlin yanında aynı görev bendinde açıkça sayılan bir başka karar konusu hangisidir?**",
+  "dogru": [
+   "Mahsup"
+  ],
+  "yanlis": [
+   "Tahliye",
+   "Nakil",
+   "Disiplin cezası",
+   "Açık cezaevine ayrılma"
+  ],
+  "aciklama": "İnfaz Hâkimliği Kanunu’nun 4. maddesinin birinci fıkrasının altıncı bendi mahsup kararını zamanaşımı ve ölümle birlikte sayar. Nakil ve açık cezaevine ayrılma da maddede geçer ancak ikinci bent bunlarla ilgili şikâyetlerin incelenmesini düzenler.",
+  "kaynak": "4675 sayılı İnfaz Hâkimliği Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Ceza ve güvenlik tedbirlerinin infazına ilişkin mahsup, ceza zamanaşımı ve hükümlünün ölümü hâllerinde verilecek kararlar da dahil olmak üzere hâkim veya mahkeme tarafından verilmesi gerekli kararları almak ve işleri yapmak.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:42809",
+   "ST:92907"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-4675-028",
+  "kanun": "4675",
+  "bolum": "4675:infaz-hakimligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "4675 sayılı İnfaz Hâkimliği Kanunu m. 6/2",
+  "maddeler": [
+   {
+    "kanun": "4675",
+    "madde": "6",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Bir disiplin cezasından şikâyet eden hükümlü, olayın kamera kaydının incelenmesini istemiştir. Hâkim hükümlünün savunmasını almış, istenen kayıt henüz dosyaya gelmemiştir.\n\n**4675 sayılı İnfaz Hâkimliği Kanunu’na göre karardan önce hangi işlem yapılmalıdır?**",
+  "dogru": [
+   "Hâkim talep edilen delili toplayıp değerlendirmelidir."
+  ],
+  "yanlis": [
+   "Hâkim savunmayla yetinerek dosyayı karara bağlamalıdır.",
+   "Hâkim kaydın incelenmesini itiraz merciine bırakmalıdır.",
+   "Hâkim delil toplama talebini disiplin kuruluna devretmelidir.",
+   "Hâkim kaydı incelemek için savcının da talebini beklemelidir."
+  ],
+  "aciklama": "İnfaz Hâkimliği Kanunu’nun 6. maddesinin ikinci fıkrası disiplin cezasına yönelik şikâyette savunmanın alınmasını ve istenen diğer delillerin değerlendirilmesini birlikte arar. Dosya üzerinden inceleme yapılması, talep edilen kamera kaydını toplamadan karar vermeye imkân sağlamaz.",
+  "kaynak": "4675 sayılı İnfaz Hâkimliği Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Disiplin cezasına karşı yapılan şikâyet üzerine infaz hâkimi, hükümlü veya tutuklunun savunmasını aldıktan ve talep edilen diğer delilleri toplayıp değerlendirdikten sonra kararını verir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "ST:92915",
+   "ST:103428"
+  ],
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-4675-029",
+  "kanun": "4675",
+  "bolum": "4675:infaz-hakimligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "4675 sayılı İnfaz Hâkimliği Kanunu m. 6/3",
+  "maddeler": [
+   {
+    "kanun": "4675",
+    "madde": "6",
+    "fikra": "3"
+   }
+  ],
+  "soru": "İnfaz hâkimi iki şikâyeti de yerinde bulmuştur. İlk dosya tamamlanmış bir idari işleme, ikinci dosya ise sürmekte olan bir faaliyete ilişkindir.\n\n**4675 sayılı İnfaz Hâkimliği Kanunu’na göre işlem ve faaliyet hakkında __sırasıyla__ hangi kararlar verilebilir?**",
+  "dogru": [
+   "İşlemin iptali ve faaliyetin ertelenmesi"
+  ],
+  "yanlis": [
+   "İşlemin ertelenmesi ve faaliyetin iptali",
+   "İşlemin iptali ve faaliyetin iptali",
+   "İşlemin düzeltilmesi ve faaliyetin durdurulması",
+   "İşlemin durdurulması ve faaliyetin düzeltilmesi"
+  ],
+  "aciklama": "İnfaz Hâkimliği Kanunu’nun 6. maddesinin üçüncü fıkrası şikâyetin kabulünde sonucu başvurunun konusuna göre ayırır. Yapılmış işlem iptal edilirken devam eden faaliyet durdurulabilir veya ertelenebilir. İki dosyada da iptal kararı vermek bu ayrımı ortadan kaldırır.",
+  "kaynak": "4675 sayılı İnfaz Hâkimliği Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İnfaz hâkimi, inceleme sonunda şikâyeti yerinde görmezse reddine; yerinde görürse, verilen kararın veya yapılan işlemin iptaline ya da faaliyetin durdurulmasına veya ertelenmesine karar verir.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-4675-030",
+  "kanun": "4675",
+  "bolum": "4675:infaz-hakimligi",
+  "seviye": "kolay",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "4675 sayılı İnfaz Hâkimliği Kanunu m. 6/4",
+  "maddeler": [
+   {
+    "kanun": "4675",
+    "madde": "6",
+    "fikra": "4"
+   }
+  ],
+  "soru": "Bir şikâyetin incelenmesi sırasında izlenecek usul hakkında İnfaz Hâkimliği Kanunu’nda hüküm bulunmadığı anlaşılmıştır.\n\n**4675 sayılı İnfaz Hâkimliği Kanunu’na göre hâkim incelemesini hangi kanun hükümlerine göre yürütür?**",
+  "dogru": [
+   "Ceza Muhakemesi Kanunu"
+  ],
+  "yanlis": [
+   "Hukuk Muhakemeleri Kanunu",
+   "İdari Yargılama Usulü Kanunu",
+   "Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+   "Türk Ceza Kanunu"
+  ],
+  "aciklama": "İnfaz Hâkimliği Kanunu’nun 6. maddesinin dördüncü fıkrası usul boşluğunda Ceza Muhakemesi Kanunu’na başvurulmasını öngörür. Uyuşmazlığın infazla ilgili olması, bu durumda 5275 sayılı Kanun’un tamamlayıcı usul kaynağı olarak uygulanmasını gerektirmez.",
+  "kaynak": "4675 sayılı İnfaz Hâkimliği Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İnfaz hâkimi, bu Kanunda hüküm bulunmayan hallerde 4/12/2004 tarihli ve 5271 sayılı Ceza Muhakemesi Kanunu hükümlerine göre inceleme ve işlemlerini yürütür ve kararını verir.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
