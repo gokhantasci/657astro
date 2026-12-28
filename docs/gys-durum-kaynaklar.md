@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 29.12.2026 · 4675 aktarımında etkinleştirme yapılmadı. Paket 18.065 etkin soruda kaldı.
+
 - 29.12.2026 · CTE infaz hâkimliği aktarımında etkinleştirme yapılmadı. Genel paket 18.065 etkin soru içeriyor.
 
 - 29.12.2026 · CTE gözlem etkin sayısını değiştirmedi. Genel paket 18.065 etkin soru içeriyor.
@@ -122,6 +124,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 29.12.2026 · [4675 sayılı Kanun 031–045](gys-daimi/2026-12-29-cte-4675-031-045.md) için 13 uyarlama ve iki özgün vaka pasif. 54 ST bağlantısı eklendi, 12 KS metni puanlandı.
+
 - 29.12.2026 · [4675 sayılı Kanun 020–030](gys-daimi/2026-12-29-cte-4675-020-030.md) için dokuz uyarlama ve iki özgün vaka pasif. 30 kaynak bağlantısı eklendi, dokuz arşiv sorusu puanlandı.
 
 - 29.12.2026 · [CTE gözlem 191–196 ve yedi arşiv puanı](gys-daimi/2026-12-29-cte-gozlem-191-196.md). Üç konu aktarımı ve üç özgün soru pasif.
@@ -228,6 +232,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 29.12.2026 · 4675 başlığında 109 ST kaydından 101’i bağlı. Sekiz kesik metin ve KS 42800 bekliyor. Yeni adaylar farklı sağlayıcının doğrulamasına ayrıldı.
 
 - 29.12.2026 · 4675 başlık taramasında 62 ST kaydı bağlantısız. KS 42800 ile kesik ST 38424 bekliyor. Yeni sorular farklı sağlayıcının incelemesine ayrıldı.
 
@@ -342,6 +348,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 29.12.2026 · CTE 4675 için paket ve durum doğrulaması, yedi bağımsız kontrol ve 86 test geçti. 845 kapsam ihlali ve genel doğrulama hataları değişmedi. Merkezi API erişilemedi.
 
 - 29.12.2026 · CTE 4675 için paket ve durum doğrulaması, yedi bağımsız kontrol ve 86 test geçti. Kapsam denetiminde önceki 845 ihlal sürüyor. Merkezi API erişilemedi.
 
