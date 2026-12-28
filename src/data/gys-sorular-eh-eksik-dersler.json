@@ -21496,39 +21496,43 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "Madde 21",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 21/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "21"
-      },
-      {
-        "kanun": "5237",
-        "madde": "2"
+        "madde": "21",
+        "fikra": "1"
       }
     ],
-    "kaynak": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 2 ULTRA DETAYLI + Görsel Çalışma Rehberi",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 21 – (1) Suçun oluşması kastın varlığına bağlıdır. Kast, suçun kanuni tanımındaki unsurların bilerek ve istenerek gerçekleştirilmesidir.\n(2) Kişinin, suçun kanuni tanımındaki unsurların gerçekleşebileceğini öngörmesine rağmen, fiili işlemesi halinde olası kast vardır. Bu halde, ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda müebbet hapis cezasına, müebbet hapis cezasını gerektiren suçlarda yirmi yıldan yirmibeş yıla kadar hapis cezasına hükmolunur; diğer suçlarda ise temel ceza üçte birden yarısına kadar indirilir.\nMadde 2 – (1) Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz. Kanunda yazılı cezalardan ve güvenlik tedbirlerinden başka bir ceza ve güvenlik tedbirine hükmolunamaz.\n(3) Kanunların suç ve ceza içeren hükümlerinin uygulanmasında kıyas yapılamaz. Suç ve ceza içeren hükümler, kıyasa yol açacak biçimde geniş yorumlanamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Madde 21 — Kast hükmünün çekirdek sonucu hangisidir?",
+    "mevzuatAlinti": "Madde 21- (1) Suçun oluşması kastın varlığına bağlıdır. Kast, suçun kanuni tanımındaki unsurların bilerek ve istenerek gerçekleştirilmesidir.",
+    "soru": "Fail, suçun kanuni tanımındaki bütün unsurları bilmekte ve bunların gerçekleşmesini amaçlamaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre failin bu iradesi hangi kavramla ifade edilir?**",
     "dogru": [
-      "Suçun oluşması kastın varlığına bağlıdır."
+      "Doğrudan kast"
     ],
     "yanlis": [
-      "Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz.",
-      "Ceza sorumluluğu şahsidir.",
-      "Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.",
-      "Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir."
+      "Olası kast",
+      "Bilinçli taksir",
+      "Basit taksir",
+      "Maddi unsurda hata"
     ],
-    "aciklama": "<b>Kaynak:</b> Madde 21<br><b>Hükmün bağlamı:</b> TCK Birinci Kitap, Genel Hükümler, Ders 2.<br><b>Hükmün özü:</b> Suçun oluşması kastın varlığına bağlıdır.<br><b>Doğru cevabın gerekçesi:</b> Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 2. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Suçun oluşması kastın varlığına bağlıdır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.<br><b>Uygulama sonucu:</b> Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Suçun oluşması kastın varlığına bağlıdır.<br><b>Sınavda ölçülen kritik ayrım:</b> Kast kurumunu yakın maddelerdeki düzenlemelerden ayırmak.<br><b>Aklında kalsın:</b> Madde 21 = Kast.<br><b>Soru tekniği:</b> Doğrudan hüküm / süre-sayı-makam | <b>Zorluk:</b> Orta",
-    "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 21. maddesinin birinci fıkrasında kast için bilme ve isteme birlikte aranır. Fail suçun unsurlarının gerçekleşmesini hedeflediği için doğrudan kastla hareket eder. Olası kastta ise sonucun gerçekleşmesi failin amacı olmak zorunda değildir.",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60558",
+      "KS:40141",
+      "ST:20228"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0019",
@@ -21542,37 +21546,44 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 22, 2",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 22/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "22"
-      },
-      {
-        "kanun": "5237",
-        "madde": "2"
+        "madde": "22",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 22 – (1) Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.\n(3) Kişinin öngördüğü neticeyi istememesine karşın, neticenin meydana gelmesi halinde bilinçli taksir vardır; bu halde taksirli suça ilişkin ceza üçte birden yarısına kadar artırılır.\n(6) Taksirli hareket sonucu neden olunan netice, münhasıran failin kişisel ve ailevi durumu bakımından, artık bir cezanın hükmedilmesini gereksiz kılacak derecede mağdur olmasına yol açmışsa ceza verilmez; bilinçli taksir halinde verilecek ceza yarıdan altıda bire kadar indirilebilir.\nMadde 2 – (1) Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz. Kanunda yazılı cezalardan ve güvenlik tedbirlerinden başka bir ceza ve güvenlik tedbirine hükmolunamaz.\n(3) Kanunların suç ve ceza içeren hükümlerinin uygulanmasında kıyas yapılamaz. Suç ve ceza içeren hükümler, kıyasa yol açacak biçimde geniş yorumlanamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanununun 22 uncu maddesine göre aşağıdakilerden hangisi bu maddenin hükmünü doğru yansıtır?",
+    "mevzuatAlinti": "Madde 22- (1) Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.",
+    "soru": "Bir davranışın kasten işlenmesi kanunda suç olarak düzenlenmiştir. Mahkeme aynı davranışın taksirle işlenmesi hâlinde cezalandırılıp cezalandırılamayacağını incelemektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre taksirli fiilin cezalandırılabilmesi için hangi hukuki dayanak gerekir?**",
     "dogru": [
-      "Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır."
+      "Kanunun açıkça belirttiği bir hâl olması"
     ],
     "yanlis": [
-      "Ceza sorumluluğu şahsidir.",
-      "Suçun oluşması kastın varlığına bağlıdır.",
-      "Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.",
-      "Kanunun hükmünü yerine getiren kimseye ceza verilmez."
+      "Kasten işlenen biçimi için hapis öngörülmesi",
+      "İhlal edilen ödevin yönetmelikte gösterilmesi",
+      "Benzer bir fiilin taksirle cezalandırılması",
+      "Zarar görenin şikâyetçi olması"
     ],
-    "aciklama": "Kaynak: Madde 22\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 2.\nHükmün özü: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 2. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.\nSınavda ölçülen kritik ayrım: Taksir kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 22 = Taksir.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 22. maddesinin birinci fıkrası taksirle işlenen fiillerde açık kanun hükmü arar. Kasıtlı biçim için bir ceza bulunması taksirli biçimi kendiliğinden suç hâline getirmez. Başka bir fiile ait düzenleme de bu eksikliği gidermez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20387",
+      "ST:20396",
+      "ST:20475",
+      "ST:20482",
+      "ST:20537"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0020",
@@ -21587,36 +21598,33 @@
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-08",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 23, 2",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 23/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "23"
-      },
-      {
-        "kanun": "5237",
-        "madde": "2"
+        "madde": "23",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 23 – (1) Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.\nMadde 2 – (1) Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz. Kanunda yazılı cezalardan ve güvenlik tedbirlerinden başka bir ceza ve güvenlik tedbirine hükmolunamaz.\n(3) Kanunların suç ve ceza içeren hükümlerinin uygulanmasında kıyas yapılamaz. Suç ve ceza içeren hükümler, kıyasa yol açacak biçimde geniş yorumlanamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "TCK Birinci Kitap kapsamında Madde 23 bakımından doğru ifade hangisidir?",
+    "mevzuatAlinti": "Madde 23- (1) Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.",
+    "soru": "I. Failin kastettiğinden daha ağır bir netice doğması\nII. Failin kastettiğinden başka bir netice doğması\nIII. Failin sadece kastettiği neticenin gerçekleşmesi\n\n**5237 sayılı Türk Ceza Kanunu’na göre netice sebebiyle ağırlaşmış suç hükmünde yukarıdaki durumlardan hangileri sayılmıştır?**",
     "dogru": [
-      "Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir."
+      "I ve II"
     ],
     "yanlis": [
-      "Suçun oluşması kastın varlığına bağlıdır.",
-      "Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.",
-      "Kanunun hükmünü yerine getiren kimseye ceza verilmez.",
-      "Gerek kendisine ve gerek başkasına ait bir hakka yönelmiş, gerçekleşen, gerçekleşmesi veya tekrarı muhakkak olan haksız bir saldırıyı o anda hal ve koşullara göre saldırı ile orantılı biçimde defetmek zorunluluğu ile işlenen fiillerden dolayı faile ceza verilmez."
+      "I ve III",
+      "II ve III",
+      "I, II ve III",
+      "Sadece I"
     ],
-    "aciklama": "Kaynak: Madde 23\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 2.\nHükmün özü: Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 2. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.\nSınavda ölçülen kritik ayrım: Netice sebebiyle ağırlaşmış suç kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 23 = Netice sebebiyle ağırlaşmış suç.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 23. maddesi failin amaçladığından daha ağır bir sonuç doğmasını ve başka bir sonucun ortaya çıkmasını ayrı ayrı kapsar. Bu nedenle ilk iki ihtimalde gerçekleşen sonuç bakımından kusur incelenir. Üçüncü durumda kastın ötesine geçen bir netice bulunmaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0021",
@@ -21630,37 +21638,34 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 24, 2",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 24/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "24"
-      },
-      {
-        "kanun": "5237",
-        "madde": "2"
+        "madde": "24",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 24 – (1) Kanunun hükmünü yerine getiren kimseye ceza verilmez.\n(2) Yetkili bir merciden verilip, yerine getirilmesi görev gereği zorunlu olan bir emri uygulayan sorumlu olmaz.\n(4) Emrin, hukuka uygunluğunun denetlenmesinin kanun tarafından engellendiği hallerde, yerine getirilmesinden emri veren sorumlu olur.\nMadde 2 – (1) Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz. Kanunda yazılı cezalardan ve güvenlik tedbirlerinden başka bir ceza ve güvenlik tedbirine hükmolunamaz.\n(3) Kanunların suç ve ceza içeren hükümlerinin uygulanmasında kıyas yapılamaz. Suç ve ceza içeren hükümler, kıyasa yol açacak biçimde geniş yorumlanamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Kanunun hükmü ve amirin emri düzenlemesine ilişkin aşağıdaki ifadelerden hangisi TCK Madde 24 ile uyumludur?",
+    "mevzuatAlinti": "Madde 24- (1) Kanunun hükmünü yerine getiren kimseye ceza verilmez.",
+    "soru": "Bir kamu görevlisi, doğrudan kanunun kendisine yüklediği işlemi kanunda gösterilen sınırlar içinde yapmıştır. İşlem için ayrıca bir amir emri öngörülmemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kanun hükmünü yerine getiren görevli hakkında hangi sonuç doğar?**",
     "dogru": [
-      "Kanunun hükmünü yerine getiren kimseye ceza verilmez."
+      "Görevliye ceza verilmez."
     ],
     "yanlis": [
-      "Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.",
-      "Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.",
-      "Gerek kendisine ve gerek başkasına ait bir hakka yönelmiş, gerçekleşen, gerçekleşmesi veya tekrarı muhakkak olan haksız bir saldırıyı o anda hal ve koşullara göre saldırı ile orantılı biçimde defetmek zorunluluğu ile işlenen fiillerden dolayı faile ceza verilmez.",
-      "Hakkını kullanan kimseye ceza verilmez."
+      "Görevlinin cezası ertelenir.",
+      "Ceza yarıya indirilir.",
+      "Görevliye adli para cezası verilir.",
+      "Ceza üçte bir indirilir."
     ],
-    "aciklama": "Kaynak: Madde 24\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 2.\nHükmün özü: Kanunun hükmünü yerine getiren kimseye ceza verilmez.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 2. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Kanunun hükmünü yerine getiren kimseye ceza verilmez sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Kanunun hükmünü yerine getiren kimseye ceza verilmez.\nSınavda ölçülen kritik ayrım: Kanunun hükmü ve amirin emri kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 24 = Kanunun hükmü ve amirin emri.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 24. maddesinin birinci fıkrası doğrudan kanun hükmünü uygulayan kişiye ceza verilmesini önler. Görevlinin işlemi için kanun yeterli dayanağı sağlamıştır. Ceza indirimi veya erteleme ise önce cezaya hükmedilmesini gerektirir.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0022",
@@ -24650,33 +24655,43 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 21",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 21/2",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "21"
+        "madde": "21",
+        "fikra": "2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 21 – (1) Suçun oluşması kastın varlığına bağlıdır. Kast, suçun kanuni tanımındaki unsurların bilerek ve istenerek gerçekleştirilmesidir.\n(2) Kişinin, suçun kanuni tanımındaki unsurların gerçekleşebileceğini öngörmesine rağmen, fiili işlemesi halinde olası kast vardır. Bu halde, ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda müebbet hapis cezasına, müebbet hapis cezasını gerektiren suçlarda yirmi yıldan yirmibeş yıla kadar hapis cezasına hükmolunur; diğer suçlarda ise temel ceza üçte birden yarısına kadar indirilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı TCK'da “Suçun oluşması kastın varlığına bağlıdır.” hükmü hangi başlık altında yer alır?",
+    "mevzuatAlinti": "(2) Kişinin, suçun kanuni tanımındaki unsurların gerçekleşebileceğini öngörmesine rağmen, fiili işlemesi halinde olası kast vardır. Bu halde, ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda müebbet hapis cezasına, müebbet hapis cezasını gerektiren suçlarda yirmi yıldan yirmibeş yıla kadar hapis cezasına hükmolunur; diğer suçlarda ise temel ceza üçte birden yarısına kadar indirilir.",
+    "soru": "Fail, arzuladığı amaca ulaşmaya çalışırken suçun kanuni tanımındaki bir unsurun gerçekleşebileceğini öngörmüştür. Bu ihtimali kabullenip fiili işlemiş ve öngördüğü sonuç gerçekleşmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre failin kabullendiği sonuç bakımından hangi kavram söz konusudur?**",
     "dogru": [
-      "Kast"
+      "Olası kast"
     ],
     "yanlis": [
-      "Taksir",
-      "Ceza sorumluluğunun şahsiliği",
-      "Netice sebebiyle ağırlaşmış suç",
-      "Yabancı kanunun göz önünde bulundurulması"
+      "Doğrudan kast",
+      "Bilinçli taksir",
+      "Basit taksir",
+      "Hata"
     ],
-    "aciklama": "Kaynak: Madde 21\nHükmün bağlamı: Genel Hükümlerde kurumun kanuni çerçevesi.\nHükmün özü: Suçun oluşması kastın varlığına bağlıdır.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, genel hükümlerde kurumun kanuni çerçevesi. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Suçun oluşması kastın varlığına bağlıdır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Suçun oluşması kastın varlığına bağlıdır.\nSınavda ölçülen kritik ayrım: Hükmü yakın görünen başka ceza hukuku kurumlarına değil doğru madde başlığına bağlamak.\nAklında kalsın: Madde 21: Kast.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 21. maddesinin ikinci fıkrası, suçun unsurlarının gerçekleşme ihtimalini öngörmesine rağmen fiili işleyen kişiyi ele alır. Fail sonucu amaçlamasa da gerçekleşmesini göze almıştır. Sonucun gerçekleşmeyeceğine güvenmesi hâlinde aynı kabullenmeden söz edilemez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60559",
+      "KS:40088",
+      "ST:20360"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0087",
@@ -24690,35 +24705,41 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "Madde 22",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 22/2",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "22"
+        "madde": "22",
+        "fikra": "2"
       }
     ],
-    "kaynak": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 2 ULTRA DETAYLI + Görsel Çalışma Rehberi",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 22 – (1) Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.\n(3) Kişinin öngördüğü neticeyi istememesine karşın, neticenin meydana gelmesi halinde bilinçli taksir vardır; bu halde taksirli suça ilişkin ceza üçte birden yarısına kadar artırılır.\n(6) Taksirli hareket sonucu neden olunan netice, münhasıran failin kişisel ve ailevi durumu bakımından, artık bir cezanın hükmedilmesini gereksiz kılacak derecede mağdur olmasına yol açmışsa ceza verilmez; bilinçli taksir halinde verilecek ceza yarıdan altıda bire kadar indirilebilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Verilen hükmün TCK Genel Hükümler içindeki doğru hukuki kurum karşılığı hangisidir?\n“Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.”",
+    "mevzuatAlinti": "(2) Taksir, dikkat ve özen yükümlülüğüne aykırılık dolayısıyla, bir davranışın suçun kanuni tanımında belirtilen neticesi öngörülmeyerek gerçekleştirilmesidir.",
+    "soru": "Bir bakım görevlisi zorunlu kontrolü ihmal etmiş, gerekli özeni gösterse öngörebileceği zararlı sonucu hiç öngörmemiştir. Bu ihmali yüzünden kanunda belirtilen sonuç gerçekleşmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre görevlinin davranışı hangi kavrama karşılık gelir?**",
     "dogru": [
-      "Taksir"
+      "Basit taksir"
     ],
     "yanlis": [
-      "Netice sebebiyle ağırlaşmış suç",
-      "Kast",
-      "Kanunun hükmü ve amirin emri",
-      "Ceza sorumluluğunun şahsiliği"
+      "Bilinçli taksir",
+      "Doğrudan kast",
+      "Olası kast",
+      "Haksızlık yanılgısı"
     ],
-    "aciklama": "<b>Kaynak:</b> Madde 22<br><b>Hükmün bağlamı:</b> Genel Hükümlerde kurumun kanuni çerçevesi.<br><b>Hükmün özü:</b> Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.<br><b>Doğru cevabın gerekçesi:</b> Soruda ölçülen belirleyici unsur, genel hükümlerde kurumun kanuni çerçevesi. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.<br><b>Uygulama sonucu:</b> Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.<br><b>Sınavda ölçülen kritik ayrım:</b> Hükmü yakın görünen başka ceza hukuku kurumlarına değil doğru madde başlığına bağlamak.<br><b>Aklında kalsın:</b> Madde 22: Taksir.<br><b>Soru tekniği:</b> Doğrudan hüküm / süre-sayı-makam | <b>Zorluk:</b> Orta",
-    "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 22. maddesinin ikinci fıkrasında dikkat ve özen yükümlülüğüne aykırılık nedeniyle sonucun öngörülmemesi belirleyicidir. Görevli kontrolü yapmayınca öngörebileceği sonucu fark etmemiştir. Bilinçli taksirde ise kişi ihtimali fiilen öngörür.",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60563",
+      "KS:40059"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0121",
@@ -24732,33 +24753,43 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 23",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 23/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "23"
+        "madde": "23",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 23 – (1) Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Kastedilenden daha ağır veya başka neticeden sorumluluk için en az hangi manevi bağ aranır?",
+    "mevzuatAlinti": "Madde 23- (1) Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.",
+    "soru": "Fail bir kişiyi yaralamak istemiş, yaralama sonucunda mağdur ölmüştür. Ölüm ile fiil arasında nedensellik bağı kurulmuştur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre failin ağırlaşan neticeden sorumlu tutulabilmesi için ölüm bakımından aranan asgari koşul hangisidir?**",
     "dogru": [
-      "Bu ağır/başka netice bakımından en az taksir"
+      "Taksirle hareket etmesi"
     ],
     "yanlis": [
-      "Mutlaka doğrudan kast",
-      "Objektif olarak neticenin meydana gelmesi yeterli",
-      "En az olası kast",
-      "Hiçbir kusur şartı aranmaz"
+      "Bilinçli taksirle hareket etmesi",
+      "Olası kastla hareket etmesi",
+      "Ölümü doğrudan istemesi",
+      "Kusuru olmaksızın ölüme yol açması"
     ],
-    "aciklama": "Kaynak: Madde 23\nHükmün bağlamı: Netice sebebiyle ağırlaşmış suç.\nHükmün özü: Bu ağır/başka netice bakımından en az taksir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, netice sebebiyle ağırlaşmış suç. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Bu ağır/başka netice bakımından en az taksir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Bu ağır/başka netice bakımından en az taksir.\nSınavda ölçülen kritik ayrım: Ağır neticeye en az taksir.\nAklında kalsın: Ağır neticeye en az taksir.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 23. maddesi kastı aşan sonuç için de en az taksir düzeyinde kusur arar. Yaralama ile ölüm arasındaki nedensellik bağı tek başına yeterli değildir. Ölümün fiilen öngörülmesini şart koşmak ise eşiği bilinçli taksire yükseltir.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60564",
+      "KS:40166",
+      "ST:130787"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0088",
@@ -24772,33 +24803,34 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 24",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 24/2",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "24"
+        "madde": "24",
+        "fikra": "2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 24 – (1) Kanunun hükmünü yerine getiren kimseye ceza verilmez.\n(3) Konusu suç teşkil eden emir hiçbir surette yerine getirilemez. Aksi takdirde yerine getiren ile emri veren sorumlu olur.\n(4) Emrin, hukuka uygunluğunun denetlenmesinin kanun tarafından engellendiği hallerde, yerine getirilmesinden emri veren sorumlu olur.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu kapsamında Madde 24: Kanunun hükmü ve amirin emri hakkında aşağıdakilerden hangisi doğrudur?",
+    "mevzuatAlinti": "(2) Yetkili bir merciden verilip, yerine getirilmesi görev gereği zorunlu olan bir emri uygulayan sorumlu olmaz.",
+    "soru": "Bir memura konusu suç oluşturmayan bir emir verilmiştir. Memur, emri yerine getirmesi hâlinde sorumluluğunu belirleyen koşulları araştırmaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre emri uygulayan memurun sorumlu olmaması için hangi iki koşul birlikte aranır?**",
     "dogru": [
-      "Kanunun hükmü ve amirin emri"
+      "Yetkili merciden verilmesi ve görev gereği zorunlu olması"
     ],
     "yanlis": [
-      "Meşru savunma ve zorunluluk hali",
-      "Netice sebebiyle ağırlaşmış suç",
-      "Hakkın kullanılması ve ilgilinin rızası",
-      "Taksir"
+      "Yazılı olarak verilmesi ve amir tarafından tekrarlanması",
+      "Görevle ilgili olması ve uygulama süresinin belirlenmesi",
+      "Yetkili merciden verilmesi ve başka bir makamca onaylanması",
+      "Görev gereği zorunlu olması ve tanık huzurunda bildirilmesi"
     ],
-    "aciklama": "Kaynak: Madde 24\nHükmün bağlamı: Genel Hükümlerde kurumun kanuni çerçevesi.\nHükmün özü: Kanunun hükmünü yerine getiren kimseye ceza verilmez.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, genel hükümlerde kurumun kanuni çerçevesi. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Kanunun hükmünü yerine getiren kimseye ceza verilmez sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Kanunun hükmünü yerine getiren kimseye ceza verilmez.\nSınavda ölçülen kritik ayrım: Hükmü yakın görünen başka ceza hukuku kurumlarına değil doğru madde başlığına bağlamak.\nAklında kalsın: Madde 24: Kanunun hükmü ve amirin emri.\nSoru tekniği: Hangisi doğrudur? | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 24. maddesinin ikinci fıkrası hem emri veren merciin yetkisine hem de emri uygulamanın görev bakımından zorunlu olmasına bakar. Bir emrin görevle bağlantılı olması, yerine getirilmesinin zorunlu olduğunu göstermez. Ayrıca bir onay makamı aranmaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0089",
@@ -25639,34 +25671,41 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 2 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 22",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 22/4-5",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "22"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 22 – (1) Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.\n(3) Kişinin öngördüğü neticeyi istememesine karşın, neticenin meydana gelmesi halinde bilinçli taksir vardır; bu halde taksirli suça ilişkin ceza üçte birden yarısına kadar artırılır.\n(5) Birden fazla kişinin taksirle işlediği suçlarda, herkes kendi kusurundan dolayı sorumlu olur. Her failin cezası kusuruna göre ayrı ayrı belirlenir.\n(6) Taksirli hareket sonucu neden olunan netice, münhasıran failin kişisel ve ailevi durumu bakımından, artık bir cezanın hükmedilmesini gereksiz kılacak derecede mağdur olmasına yol açmışsa ceza verilmez; bilinçli taksir halinde verilecek ceza yarıdan altıda bire kadar indirilebilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı TCK Madde 22 ve ilgili hükümler bakımından;\nI) Taksirli fiil ancak kanunun açıkça belirttiği hâllerde cezalandırılır.\nII) Bilinçli taksirde ceza 1/3'ten 1/2'ye kadar artırılır.\nIII) Birden fazla kişinin taksirinde herkes kendi kusurundan sorumludur.\nifadelerinden hangileri doğrudur?",
+    "mevzuatAlinti": "(4) Taksirle işlenen suçtan dolayı verilecek olan ceza failin kusuruna göre belirlenir. (5) Birden fazla kişinin taksirle işlediği suçlarda, herkes kendi kusurundan dolayı sorumlu olur. Her failin cezası kusuruna göre ayrı ayrı belirlenir.",
+    "soru": "İki kişi farklı özen yükümlülüklerini ihlal ederek aynı taksirli suça neden olmuştur. Mahkeme kişilerin kusur derecelerinin farklı olduğunu belirlemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu iki kişinin cezaları nasıl belirlenir?**",
     "dogru": [
-      "I, II ve III"
+      "Her failin kendi kusuruna göre ayrı ayrı"
     ],
     "yanlis": [
-      "Yalnız I",
-      "I ve II",
-      "II ve III",
-      "Yalnız III"
+      "Toplam kusur iki faile eşit paylaştırılarak",
+      "Kusuru ağır olanın cezası ikisine de uygulanarak",
+      "Zararın tamamı son hareketi yapana yüklenerek",
+      "Her failin gelirine göre ayrı ayrı"
     ],
-    "aciklama": "Kaynak: Madde 22\nHükmün bağlamı: Taksir.\nHükmün özü: I, II ve III.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, taksir. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme I, II ve III sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: I, II ve III.\nSınavda ölçülen kritik ayrım: Taksirde kanunilik + kişisel kusur + bilinçli artırım.\nAklında kalsın: Taksirde kanunilik + kişisel kusur + bilinçli artırım.\nSoru tekniği: Maddeli / I-II-III | Zorluk: Zor",
-    "guven": 94
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 22. maddesinin dördüncü ve beşinci fıkralarında taksirli suçun cezası kişinin kendi kusuruna bağlanır. Aynı sonuca katkıda bulunmaları iki kişinin kusurlarını eşitlemez. Bu yüzden ortak bir ceza belirlenip aralarında paylaştırılamaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60560",
+      "KS:40104"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0170",
@@ -25679,34 +25718,42 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 2 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 24",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 24/4",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "24"
+        "madde": "24",
+        "fikra": "4"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 24 – (1) Kanunun hükmünü yerine getiren kimseye ceza verilmez.\n(3) Konusu suç teşkil eden emir hiçbir surette yerine getirilemez. Aksi takdirde yerine getiren ile emri veren sorumlu olur.\n(4) Emrin, hukuka uygunluğunun denetlenmesinin kanun tarafından engellendiği hallerde, yerine getirilmesinden emri veren sorumlu olur.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı TCK Madde 24 ve ilgili hükümler bakımından;\nI) Kanunun hükmünü yerine getirene ceza verilmez.\nII) Konusu suç teşkil eden emir hiçbir surette yerine getirilemez.\nIII) Hukuka uygunluğu denetlenemeyen emirde yerine getiren değil, kural olarak emri veren sorumlu olur.\nifadelerinden hangileri doğrudur?",
+    "mevzuatAlinti": "(4) Emrin, hukuka uygunluğunun denetlenmesinin kanun tarafından engellendiği hallerde, yerine getirilmesinden emri veren sorumlu olur.",
+    "soru": "Bir görevlinin aldığı emrin hukuka uygunluğunu denetlemesi kanunla engellenmiştir. Emrin konusu suç teşkil etmemektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu emrin yerine getirilmesinden kim sorumludur?**",
     "dogru": [
-      "I, II ve III"
+      "Emri veren kişi"
     ],
     "yanlis": [
-      "Yalnız I",
-      "I ve II",
-      "II ve III",
-      "Yalnız III"
+      "Emri uygulayan kişi",
+      "Emri ileten görevli",
+      "Emri verenle uygulayan birlikte",
+      "Emri kayda alan görevli"
     ],
-    "aciklama": "Kaynak: Madde 24\nHükmün bağlamı: Amirin emri.\nHükmün özü: I, II ve III.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, amirin emri. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme I, II ve III sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: I, II ve III.\nSınavda ölçülen kritik ayrım: Suç emri istisnasız yerine getirilmez.\nAklında kalsın: Suç emri istisnasız yerine getirilmez.\nSoru tekniği: Maddeli / I-II-III | Zorluk: Zor",
-    "guven": 94
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 24. maddesinin dördüncü fıkrası denetim imkânını kanunun kaldırdığı durumda sorumluluğu emri verene yükler. Burada görevli kendi tercihiyle denetimden vazgeçmemiştir. Konusu suç olan emirdeki ortak sorumluluk bu olaya taşınamaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60565",
+      "KS:40146"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0171",
@@ -26376,37 +26423,41 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 2 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 24",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 24/3",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "24"
+        "madde": "24",
+        "fikra": "3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 24 – (1) Kanunun hükmünü yerine getiren kimseye ceza verilmez.\n(3) Konusu suç teşkil eden emir hiçbir surette yerine getirilemez. Aksi takdirde yerine getiren ile emri veren sorumlu olur.\n(4) Emrin, hukuka uygunluğunun denetlenmesinin kanun tarafından engellendiği hallerde, yerine getirilmesinden emri veren sorumlu olur.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu bakımından ceza sorumluluğunu kaldıran veya azaltan nedenler konusunda aşağıdakilerden hangisi doğru değildir?",
+    "mevzuatAlinti": "(3) Konusu suç teşkil eden emir hiçbir surette yerine getirilemez. Aksi takdirde yerine getiren ile emri veren sorumlu olur.",
+    "soru": "I. Suç teşkil eden emri veren amir\nII. Emre önce itiraz edip ardından emri bilerek uygulayan memur\nIII. Olayı sonradan öğrenen ve işleme katılmayan görevli\n\n**5237 sayılı Türk Ceza Kanunu’na göre konusu suç teşkil eden emrin yerine getirilmesinden yukarıdakilerden hangileri sorumludur?**",
     "dogru": [
-      "Madde 24: Kanunun hükmü ve amirin emri: Hakkını kullanan kimseye ceza verilmez."
+      "I ve II"
     ],
     "yanlis": [
-      "Madde 33: Sağır ve dilsizlik: Bu Kanunun, fiili işlediği sırada oniki yaşını doldurmamış olan çocuklara ilişkin hükümleri, onbeş yaşını doldurmamış olan sağır ve dilsizler hakkında; oniki yaşını doldurmuş olup da onbeş yaşını doldurmamış olanlara ilişkin hükümleri, onbeş yaşını doldurmuş olup da onsekiz yaşını doldurmamış olan sağır ve dilsizler hakkında; onbeş.",
-      "Madde 34: Geçici nedenler, alkol veya uyuşturucu madde etkisinde olma: Geçici bir nedenle ya da irade dışı alınan alkol veya uyuşturucu madde etkisiyle, işlediği fiilin hukuki anlam ve sonuçlarını algılayamayan veya bu fiille ilgili olarak davranışlarını yönlendirme yeteneği önemli derecede azalmış olan kişiye ceza verilmez.",
-      "Madde 24: Kanunun hükmü ve amirin emri: Kanunun hükmü ve amirin emri.",
-      "Madde 25: Meşru savunma ve zorunluluk hali: Meşru savunma ve zorunluluk hali."
+      "I ve III",
+      "II ve III",
+      "I, II ve III",
+      "Sadece II"
     ],
-    "aciklama": "Kaynak: Madde 24\nHükmün bağlamı: ceza sorumluluğunu kaldıran veya azaltan nedenler hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 24: Kanunun hükmü ve amirin emri: Hakkını kullanan kimseye ceza verilmez.” biçimindedir. Kaynak hükümde doğru kural: Madde 24: Kanunun hükmü ve amirin emri: Kanunun hükmünü yerine getiren kimseye ceza verilmez.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 24 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Kanunun hükmünü yerine getiren kimseye ceza verilmez” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 24: Kanunun hükmü ve amirin emri: Hakkını kullanan kimseye ceza verilmez.” biçimindedir. Kaynak hükümde doğru kural: Madde 24: Kanunun hükmü ve amirin emri: Kanunun hükmünü yerine getiren kimseye ceza verilmez.\nSınavda ölçülen kritik ayrım: Madde 24: Kanunun hükmü ve amirin emri hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 24 = Kanunun hükmü ve amirin emri.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 24. maddesinin üçüncü fıkrasına göre suç oluşturan emri veren amir ile emri uygulayan memur birlikte sorumludur. Önceden itiraz etmiş olması memurun emri yerine getirmesine izin vermez. Üçüncü görevli ise emri vermemiş ve uygulamaya katılmamıştır.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-1001-8ef5c6bc"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:136939"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0005",
@@ -26698,36 +26749,41 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 21",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 21/2",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "21"
+        "madde": "21",
+        "fikra": "2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 21 – (1) Suçun oluşması kastın varlığına bağlıdır. Kast, suçun kanuni tanımındaki unsurların bilerek ve istenerek gerçekleştirilmesidir.\n(2) Kişinin, suçun kanuni tanımındaki unsurların gerçekleşebileceğini öngörmesine rağmen, fiili işlemesi halinde olası kast vardır. Bu halde, ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda müebbet hapis cezasına, müebbet hapis cezasını gerektiren suçlarda yirmi yıldan yirmibeş yıla kadar hapis cezasına hükmolunur; diğer suçlarda ise temel ceza üçte birden yarısına kadar indirilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerine göre şahsilik, kast ve taksir konusunda aşağıdaki ifadelerden hangisi yanlıştır?",
+    "mevzuatAlinti": "(2) Kişinin, suçun kanuni tanımındaki unsurların gerçekleşebileceğini öngörmesine rağmen, fiili işlemesi halinde olası kast vardır. Bu halde, ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda müebbet hapis cezasına, müebbet hapis cezasını gerektiren suçlarda yirmi yıldan yirmibeş yıla kadar hapis cezasına hükmolunur; diğer suçlarda ise temel ceza üçte birden yarısına kadar indirilir.",
+    "soru": "Olası kastla işlenen iki ayrı suçtan birincisi ağırlaştırılmış müebbet hapis, ikincisi müebbet hapis cezası gerektirmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu suçlarda olası kast nedeniyle __sırasıyla__ hangi hapis cezalarına hükmolunur?**",
     "dogru": [
-      "Madde 21: Kast: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır."
+      "Müebbet ve 20–25 yıl"
     ],
     "yanlis": [
-      "Madde 21: Olası kast: Olası kast.",
-      "Madde 22: Bilinçli taksir: Üçte birden yarısına kadar artırılır.",
-      "Madde 23: Netice sebebiyle ağırlaşmış suç: Bu ağır/başka netice bakımından en az taksir.",
-      "Madde 20: Ceza sorumluluğunun şahsiliği: Ceza sorumluluğu şahsidir."
+      "Müebbet ve 18–24 yıl",
+      "25–30 yıl ve 20–25 yıl",
+      "20–25 yıl ve 15–20 yıl",
+      "Müebbet ve 12–18 yıl"
     ],
-    "aciklama": "Kaynak: Madde 21\nHükmün bağlamı: şahsilik, kast ve taksir hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 21: Kast: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.” biçimindedir. Kaynak hükümde doğru kural: Madde 21: Kast: Suçun oluşması kastın varlığına bağlıdır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 21 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Suçun oluşması kastın varlığına bağlıdır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 21: Kast: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.” biçimindedir. Kaynak hükümde doğru kural: Madde 21: Kast: Suçun oluşması kastın varlığına bağlıdır.\nSınavda ölçülen kritik ayrım: Madde 21: Kast hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 21 = Kast.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Orta",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 21. maddesinin ikinci fıkrasında ağırlaştırılmış müebbetin karşılığı müebbet hapistir. Yirmi yıldan yirmi beş yıla kadar süreli hapis ise müebbet gerektiren ikinci suç için öngörülür. İlk suçta doğrudan süreli hapse geçilmez.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-1008-3cd384a0"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20335",
+      "ST:77276"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0012",
@@ -27057,36 +27113,44 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 22",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 22/3",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "22"
+        "madde": "22",
+        "fikra": "3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 22 – (1) Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.\n(5) Birden fazla kişinin taksirle işlediği suçlarda, herkes kendi kusurundan dolayı sorumlu olur. Her failin cezası kusuruna göre ayrı ayrı belirlenir.\n(6) Taksirli hareket sonucu neden olunan netice, münhasıran failin kişisel ve ailevi durumu bakımından, artık bir cezanın hükmedilmesini gereksiz kılacak derecede mağdur olmasına yol açmışsa ceza verilmez; bilinçli taksir halinde verilecek ceza yarıdan altıda bire kadar indirilebilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu bakımından şahsilik, kast ve taksir konusunda aşağıdakilerden hangisi doğru değildir?",
+    "mevzuatAlinti": "(3) Kişinin öngördüğü neticeyi istememesine karşın, neticenin meydana gelmesi halinde bilinçli taksir vardır; bu halde taksirli suça ilişkin ceza üçte birden yarısına kadar artırılır.",
+    "soru": "Sürücü, görüşün azaldığı virajda hızını korursa bir yayaya çarpabileceğini öngörmüş, ancak sürüş becerisine güvenerek bunu önleyebileceğini düşünmüştür. İstemediği ve kabullenmediği çarpma sonucu gerçekleşmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre sürücünün meydana gelen sonuç bakımından kusur biçimi hangisidir?**",
     "dogru": [
-      "Madde 22: Taksir: Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir."
+      "Bilinçli taksir"
     ],
     "yanlis": [
-      "Madde 23: Netice sebebiyle ağırlaşmış suç: Bu ağır/başka netice bakımından en az taksir.",
-      "Madde 20: Ceza sorumluluğunun şahsiliği: Ceza sorumluluğu şahsidir.",
-      "Madde 21: Kast: Suçun oluşması kastın varlığına bağlıdır.",
-      "Madde 22: Taksir: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır."
+      "Bilinçsiz taksir",
+      "Olası kast",
+      "Doğrudan kast",
+      "Maddi unsurda hata"
     ],
-    "aciklama": "Kaynak: Madde 22\nHükmün bağlamı: şahsilik, kast ve taksir hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 22: Taksir: Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.” biçimindedir. Kaynak hükümde doğru kural: Madde 22: Taksir: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 22 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 22: Taksir: Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.” biçimindedir. Kaynak hükümde doğru kural: Madde 22: Taksir: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.\nSınavda ölçülen kritik ayrım: Madde 22: Taksir hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 22 = Taksir.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Orta",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 22. maddesinin üçüncü fıkrasındaki bilinçli taksirde kişi gerçekleşen sonucu önceden öngörür ancak istemez. Sürücü çarpma ihtimalini görmüş, önleyebileceğine güvenmiştir. Bu güven, sonucun gerçekleşmesini göze almaktan ayrılır.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-1016-cfe1e018"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60561",
+      "KS:40049",
+      "ST:20338",
+      "ST:20506"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0020",
@@ -27433,34 +27497,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 2 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 23",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 21/1 ve 23/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "23"
+        "madde": "21",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "23",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 23 – (1) Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu kapsamında şahsilik, kast ve taksir bakımından aşağıdaki değerlendirmelerden hangisi kaynak düzenlemeye aykırıdır?",
+    "mevzuatAlinti": "Madde 21- (1) Suçun oluşması kastın varlığına bağlıdır. Kast, suçun kanuni tanımındaki unsurların bilerek ve istenerek gerçekleştirilmesidir. Madde 23- (1) Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.",
+    "soru": "Failin temel suçun bütün unsurlarını bilerek ve isteyerek gerçekleştirdiği belirlenmiştir. Aynı fiil, failin amaçladığından daha ağır bir sonuca da yol açmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme temel suçun kastla işlendiğini saptadıktan sonra ağırlaşan netice yönünden hangi hususu ayrıca incelemelidir?**",
     "dogru": [
-      "Madde 23: Netice sebebiyle ağırlaşmış suç: Kanunun hükmünü yerine getiren kimseye ceza verilmez."
+      "Bu netice bakımından failin kusurunu"
     ],
     "yanlis": [
-      "Madde 21: Kast: Suçun oluşması kastın varlığına bağlıdır.",
-      "Madde 22: Taksir: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.",
-      "Madde 23: Netice sebebiyle ağırlaşmış suç: Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.",
-      "Madde 20: Ceza sorumluluğunun şahsiliği: Ceza sorumluluğunun şahsiliği."
+      "Temel suç için kastın oluştuğu tarihi",
+      "Temel suçun şikâyete bağlı olup olmadığını",
+      "Failin temel suçu hangi saikle işlediğini",
+      "Temel suça ilişkin cezanın türünü"
     ],
-    "aciklama": "Kaynak: Madde 23\nHükmün bağlamı: şahsilik, kast ve taksir hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 23: Netice sebebiyle ağırlaşmış suç: Kanunun hükmünü yerine getiren kimseye ceza verilmez.” biçimindedir. Kaynak hükümde doğru kural: Madde 23: Netice sebebiyle ağırlaşmış suç: Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 23 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 23: Netice sebebiyle ağırlaşmış suç: Kanunun hükmünü yerine getiren kimseye ceza verilmez.” biçimindedir. Kaynak hükümde doğru kural: Madde 23: Netice sebebiyle ağırlaşmış suç: Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.\nSınavda ölçülen kritik ayrım: Madde 23: Netice sebebiyle ağırlaşmış suç hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 23 = Netice sebebiyle ağırlaşmış suç.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 87
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 21. maddesinin birinci fıkrası uyarınca failin bilerek ve isteyerek gerçekleştirdiği unsurlar temel suça ilişkin kastı gösterir. Kanunun 23. maddesi, ağırlaşan sonucun faile yüklenmesi için bu sonuç yönünden ayrı bir kusur incelemesi gerektirir. Temel fiilin işleniş amacı bu incelemenin yerini tutmaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0028",
@@ -28121,37 +28191,42 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 2 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 21",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 21/2",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "21"
+        "madde": "21",
+        "fikra": "2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 21 – (1) Suçun oluşması kastın varlığına bağlıdır. Kast, suçun kanuni tanımındaki unsurların bilerek ve istenerek gerçekleştirilmesidir.\n(2) Kişinin, suçun kanuni tanımındaki unsurların gerçekleşebileceğini öngörmesine rağmen, fiili işlemesi halinde olası kast vardır. Bu halde, ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda müebbet hapis cezasına, müebbet hapis cezasını gerektiren suçlarda yirmi yıldan yirmibeş yıla kadar hapis cezasına hükmolunur; diğer suçlarda ise temel ceza üçte birden yarısına kadar indirilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu uyarınca şahsilik, kast ve taksir hakkında aşağıdaki ifadelerden hangisi mevzuat hükmünü yanlış yansıtır?",
+    "mevzuatAlinti": "(2) Kişinin, suçun kanuni tanımındaki unsurların gerçekleşebileceğini öngörmesine rağmen, fiili işlemesi halinde olası kast vardır. Bu halde, ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda müebbet hapis cezasına, müebbet hapis cezasını gerektiren suçlarda yirmi yıldan yirmibeş yıla kadar hapis cezasına hükmolunur; diğer suçlarda ise temel ceza üçte birden yarısına kadar indirilir.",
+    "soru": "Bir suç için temel ceza 12 yıl süreli hapis olarak belirlenmiştir. Mahkeme olası kast hükümlerini uygulayacaktır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre başka bir değişiklik yapılmazsa sonuç ceza __en az__ ve __en çok__ kaç yıl olur?**",
     "dogru": [
-      "Madde 21: Kast: Netice sebebiyle ağırlaşmış suç."
+      "6 ve 8"
     ],
     "yanlis": [
-      "Madde 21: Kast: Kast.",
-      "Madde 22: Taksir: Taksir.",
-      "Madde 20: Şahsilik ve tüzel kişi: Ceza sorumluluğu şahsidir; tüzel kişiye ceza yaptırımı uygulanamaz ancak kanunda öngörülen güvenlik tedbirleri saklıdır.",
-      "Madde 21: Olası kast: Olası kast."
+      "4 ve 6",
+      "6 ve 9",
+      "8 ve 10",
+      "16 ve 18"
     ],
-    "aciklama": "Kaynak: Madde 21\nHükmün bağlamı: şahsilik, kast ve taksir hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 21: Kast: Netice sebebiyle ağırlaşmış suç.” biçimindedir. Kaynak hükümde doğru kural: Madde 21: Kast: Kast.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 21 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Kast” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 21: Kast: Netice sebebiyle ağırlaşmış suç.” biçimindedir. Kaynak hükümde doğru kural: Madde 21: Kast: Kast.\nSınavda ölçülen kritik ayrım: Madde 21: Kast hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 21: Kast.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 90,
-    "pasifNeden": "mukerrer-soru",
-    "denetimDurumu": "ayni-kok:eh-ek-adl-tck1-f-nal-neg-0003",
-    "pasif": true
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 21. maddesinin ikinci fıkrasına göre temel cezadan üçte bir ile yarı arasında indirim yapılır. On iki yıldan altı yıl düşülürse altı yıl, dört yıl düşülürse sekiz yıl kalır. Dört ile altı yıl arasındaki miktarlar indirim tutarını gösterir.",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20201",
+      "ST:20290"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0044",
@@ -28492,36 +28567,47 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 22",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 22/3",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "22"
+        "madde": "22",
+        "fikra": "3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 22 – (1) Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.\n(3) Kişinin öngördüğü neticeyi istememesine karşın, neticenin meydana gelmesi halinde bilinçli taksir vardır; bu halde taksirli suça ilişkin ceza üçte birden yarısına kadar artırılır.\n(5) Birden fazla kişinin taksirle işlediği suçlarda, herkes kendi kusurundan dolayı sorumlu olur. Her failin cezası kusuruna göre ayrı ayrı belirlenir.\n(6) Taksirli hareket sonucu neden olunan netice, münhasıran failin kişisel ve ailevi durumu bakımından, artık bir cezanın hükmedilmesini gereksiz kılacak derecede mağdur olmasına yol açmışsa ceza verilmez; bilinçli taksir halinde verilecek ceza yarıdan altıda bire kadar indirilebilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerine göre şahsilik, kast ve taksir konusunda aşağıdaki ifadelerden hangisi yanlıştır?",
+    "mevzuatAlinti": "(3) Kişinin öngördüğü neticeyi istememesine karşın, neticenin meydana gelmesi halinde bilinçli taksir vardır; bu halde taksirli suça ilişkin ceza üçte birden yarısına kadar artırılır.",
+    "soru": "Taksirli suç için belirlenen 18 aylık hapis cezasına bilinçli taksir nedeniyle artırım yapılacaktır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu aşamada cezaya eklenecek süre __en az__ ve __en çok__ kaç aydır?**",
     "dogru": [
-      "Madde 22: Taksir: Kanunun hükmü ve amirin emri."
+      "6 ve 9"
     ],
     "yanlis": [
-      "Madde 20: Şahsilik ve tüzel kişi: Ceza sorumluluğu şahsidir; tüzel kişiye ceza yaptırımı uygulanamaz ancak kanunda öngörülen güvenlik tedbirleri saklıdır.",
-      "Madde 21: Olası kast: Olası kast.",
-      "Madde 22: Bilinçli taksir: Üçte birden yarısına kadar artırılır.",
-      "Madde 23: Netice sebebiyle ağırlaşmış suç: Bu ağır/başka netice bakımından en az taksir."
+      "3 ve 6",
+      "6 ve 12",
+      "9 ve 12",
+      "24 ve 27"
     ],
-    "aciklama": "Kaynak: Madde 22\nHükmün bağlamı: şahsilik, kast ve taksir hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 22: Taksir: Kanunun hükmü ve amirin emri.” biçimindedir. Kaynak hükümde doğru kural: Madde 22: Taksir: Taksir.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 22 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Taksir” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 22: Taksir: Kanunun hükmü ve amirin emri.” biçimindedir. Kaynak hükümde doğru kural: Madde 22: Taksir: Taksir.\nSınavda ölçülen kritik ayrım: Madde 22: Taksir hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 22: Taksir.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Orta",
-    "guven": 90,
-    "pasifNeden": "mukerrer-soru",
-    "denetimDurumu": "ayni-kok:eh-ek-adl-tck1-f-nal-neg-0011",
-    "pasif": true
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 22. maddesinin üçüncü fıkrası bilinçli taksirde cezayı üçte birden yarısına kadar artırır. On sekiz ayın üçte biri altı ay, yarısı dokuz aydır. Yirmi dört ve yirmi yedi ay ise artırım eklendikten sonraki cezaların sınırlarıdır.",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60562",
+      "KS:40155",
+      "ST:20189",
+      "ST:20260",
+      "ST:20361",
+      "ST:20380",
+      "ST:20528"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0052",

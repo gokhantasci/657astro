@@ -3457,5 +3457,79 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-093",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 22/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "22",
+        "fikra": "6"
+      }
+    ],
+    "soru": "Bilinçli taksirle işlenen bir suçun sonucu, sadece failin kişisel ve ailevi durumu bakımından kendisini ceza verilmesini gereksiz kılacak derecede mağdur etmiştir. Bu aşamada ceza 24 aydır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme bu mağduriyete dayanarak indirim yapmayı seçerse cezadan __en az__ ve __en çok__ kaç ay düşebilir?**",
+    "dogru": [
+      "4 ve 12"
+    ],
+    "yanlis": [
+      "4 ve 8",
+      "6 ve 12",
+      "8 ve 12",
+      "12 ve 20"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 22. maddesinin altıncı fıkrası bilinçli taksirde cezanın altıda biri ile yarısı arasında indirim yapılmasına imkân tanır. Yirmi dört ayın altıda biri dört, yarısı on iki aydır. On iki ile yirmi ay arasındaki süreler indirim sonrası kalan cezayı gösterir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(6) Taksirli hareket sonucu neden olunan netice, münhasıran failin kişisel ve ailevi durumu bakımından, artık bir cezanın hükmedilmesini gereksiz kılacak derecede mağdur olmasına yol açmışsa ceza verilmez; bilinçli taksir halinde verilecek ceza yarıdan altıda bire kadar indirilebilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:77184"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-094",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 22/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "22",
+        "fikra": "6"
+      }
+    ],
+    "soru": "Basit taksirle işlenen bir fiilin sonucu, münhasıran failin kişisel ve ailevi durumu bakımından kendisini artık ceza verilmesini gereksiz kılacak ölçüde mağdur etmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu durumda mahkeme hangi sonuca ulaşır?**",
+    "dogru": [
+      "Faile ceza verilmez."
+    ],
+    "yanlis": [
+      "Ceza yarıya indirilir.",
+      "Ceza ertelenir.",
+      "Ceza altıda bir indirilebilir.",
+      "Ceza yarısına kadar indirilebilir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 22. maddesinin altıncı fıkrası basit taksirde bu ağırlıktaki mağduriyet gerçekleştiğinde ceza verilmesini engeller. Failin kişisel ve ailevi durumunda doğan sonuç bu eşiğe ulaşmıştır. Hâkime indirim konusunda seçim hakkı veren düzenleme bilinçli taksire aittir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(6) Taksirli hareket sonucu neden olunan netice, münhasıran failin kişisel ve ailevi durumu bakımından, artık bir cezanın hükmedilmesini gereksiz kılacak derecede mağdur olmasına yol açmışsa ceza verilmez; bilinçli taksir halinde verilecek ceza yarıdan altıda bire kadar indirilebilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]
