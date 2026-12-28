@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 28.12.2026 · TCK Birinci Kitap atıf incelemesinde etkinleştirme yapılmadı. Etkin paket 18.065 soru içeriyor.
+
 - 28.12.2026 · TCK 1–6 incelemesinde etkinleştirme yapılmadı. Pakette 18.068 etkin soru var.
 
 - 28.12.2026 · TCK 7–10 incelemesinde etkinleştirme yapılmadı. Pakette 18.080 etkin soru var.
@@ -98,6 +100,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 28.12.2026 · [Atıf ve tekrar incelemesinde](gys-daimi/2026-12-28-tck-atifyenileme.md) altı soru yenilendi, dört aktarım ve bir özgün soru eklendi. Üç tekrar asıl kayda bağlandı.
+
 - 28.12.2026 · [Temel ilkeler ve tanımlar](gys-daimi/2026-12-28-tck-temel-ilkeler.md) kapsamında 13 düzeltme, 10 aktarım ve iki özgün soru pasif. Dört tekrar asıl kayda bağlandı.
 
 - 28.12.2026 · [Zaman ve yer bakımından uygulama](gys-daimi/2026-12-28-tck-yer-zaman.md) kapsamında 12 düzeltme, bir aktarım ve iki özgün soru pasif. İki mükerrer kayıt asıl sorularına bağlandı.
@@ -180,6 +184,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 28.12.2026 · TCK Birinci Kitapta 11 pasif tekrarın asıl kaydı araştırılacak. Bu turdaki 11 aday bağımsız doğrulama bekliyor.
 
 - 28.12.2026 · Sırada TCK Birinci Kitap f-nal-neg-0025 ile kalan tekrar ve yanlış atıflar var. 25 soru farklı modelin doğrulamasını bekliyor.
 
@@ -270,6 +276,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 28.12.2026 · Paket doğrulaması, 86 test ve yedi ek kontrol geçti. Önceki 845 kapsam ihlali ve genel doğrulama hataları sürüyor.
 
 - 28.12.2026 · TCK 1–6 paket doğrulaması, 86 test ve yedi ek kontrol geçti. Önceki 845 kapsam ihlali ve genel doğrulama hataları sürüyor.
 

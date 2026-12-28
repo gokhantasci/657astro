@@ -22642,7 +22642,8 @@
     ],
     "kaynakSoruIds": [
       "KS:60599",
-      "ST:20540"
+      "ST:20540",
+      "ST:77303"
     ]
   },
   {
@@ -26150,7 +26151,9 @@
       "Kusursuz sorumluluk"
     ],
     "aciklama": "Kaynak: Madde 22\nHükmün bağlamı: Olası kast-bilinçli taksir.\nHükmün özü: Bilinçli taksir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, olası kast-bilinçli taksir. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Bilinçli taksir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Bilinçli taksir.\nSınavda ölçülen kritik ayrım: Öngörür + olmayacağına güvenir = bilinçli taksir.\nAklında kalsın: Öngörür + olmayacağına güvenir = bilinçli taksir.\nSoru tekniği: Senaryo / somut olay | Zorluk: Zor",
-    "guven": 90
+    "pasif": true,
+    "pasifNeden": "sistemde-tekrar",
+    "tekrarAsliId": "eh-ek-adl-tck1-f-nal-neg-0019"
   },
   {
     "id": "eh-ek-adl-tck1-det-0151",
@@ -26163,34 +26166,41 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 2 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 25",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 25/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "25"
+        "madde": "25",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 25 – (1) Gerek kendisine ve gerek başkasına ait bir hakka yönelmiş, gerçekleşen, gerçekleşmesi veya tekrarı muhakkak olan haksız bir saldırıyı o anda hal ve koşullara göre saldırı ile orantılı biçimde defetmek zorunluluğu ile işlenen fiillerden dolayı faile ceza verilmez.\n(2) Gerek kendisine gerek başkasına ait bir hakka yönelik olup, bilerek neden olmadığı ve başka suretle korunmak olanağı bulunmayan ağır ve muhakkak bir tehlikeden kurtulmak veya başkasını kurtarmak zorunluluğu ile ve tehlikenin ağırlığı ile konu ve kullanılan vasıta arasında orantı bulunmak koşulu ile işlenen fiillerden dolayı faile ceza verilmez.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Kişi, kendisine yönelmiş gerçekleşmekte olan haksız saldırıyı o andaki koşullara göre saldırıyla orantılı biçimde defetmektedir. Bu olayda öncelikle hangi hukuka uygunluk nedeni değerlendirilir?",
+    "mevzuatAlinti": "Madde 25- (1) Gerek kendisine ve gerek başkasına ait bir hakka yönelmiş, gerçekleşen, gerçekleşmesi veya tekrarı muhakkak olan haksız bir saldırıyı o anda hal ve koşullara göre saldırı ile orantılı biçimde defetmek zorunluluğu ile işlenen fiillerden dolayı faile ceza verilmez.",
+    "soru": "Kişi kendisine yönelen ve sürmekte olan haksız saldırıyı durdurmak için zorunlu olarak müdahale etmiştir. Mahkeme, müdahalenin saldırıyla orantılı olup olmadığını inceliyor.\n\n**5237 sayılı Türk Ceza Kanunu’na göre meşru savunmada orantı değerlendirilirken hangi andaki koşullar esas alınır?**",
     "dogru": [
-      "Meşru savunma"
+      "Saldırının defedildiği andaki koşullar"
     ],
     "yanlis": [
-      "Zorunluluk hâli",
-      "Haksız tahrik",
-      "Gönüllü vazgeçme",
-      "Bilinçli taksir"
+      "Saldırganın eylemi planladığı andaki koşullar",
+      "Savunma sonrasında zararın kesinleştiği andaki koşullar",
+      "Şikâyetin yapıldığı tarihteki koşullar",
+      "Duruşma günündeki koşullar"
     ],
-    "aciklama": "Kaynak: Madde 25\nHükmün bağlamı: Meşru savunma-zorunluluk.\nHükmün özü: Meşru savunma.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, meşru savunma-zorunluluk. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Meşru savunma sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Meşru savunma.\nSınavda ölçülen kritik ayrım: Haksız saldırı = meşru savunma; ağır tehlike = zorunluluk.\nAklında kalsın: Haksız saldırı = meşru savunma; ağır tehlike = zorunluluk.\nSoru tekniği: Senaryo / somut olay | Zorluk: Zor",
-    "guven": 87
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 25. maddesinin birinci fıkrası savunmanın ölçüsünü saldırının savuşturulduğu sıradaki şartlara bağlar. Mahkeme o anda saldırıyı durdurmak için gereken müdahaleyi değerlendirir. Zararın sonradan kesinleştiği tarih değerlendirme anını değiştirmez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:76810"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0152",
@@ -26203,34 +26213,43 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 2 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 28/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "28"
+        "madde": "28",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 28 – (1) Karşı koyamayacağı veya kurtulamayacağı cebir ve şiddet veya muhakkak ve ağır bir korkutma veya tehdit sonucu suç işleyen kimseye ceza verilmez. Bu gibi hallerde cebir ve şiddet, korkutma ve tehdidi kullanan kişi suçun faili sayılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "A, B'yi karşı koyamayacağı ağır tehdit altında bir suç işlemeye zorlamıştır. TCK Madde 28 bakımından sorumluluk nasıl kurulur?",
+    "mevzuatAlinti": "Madde 28- (1) Karşı koyamayacağı veya kurtulamayacağı cebir ve şiddet veya muhakkak ve ağır bir korkutma veya tehdit sonucu suç işleyen kimseye ceza verilmez. Bu gibi hallerde cebir ve şiddet, korkutma ve tehdidi kullanan kişi suçun faili sayılır.",
+    "soru": "Bir kişi, başkasına yönelttiği muhakkak ve ağır bir tehditle ona suç işletmiştir. Fiilin bu tehdidin sonucu olduğu saptanmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre fiili gerçekleştiren ile tehdidi kullananın ceza sorumluluğu nasıl belirlenir?**",
     "dogru": [
-      "B'ye ceza verilmez; tehdidi kullanan A suçun faili sayılır."
+      "Fiili işleyene ceza verilmez, tehdidi kullanan fail sayılır."
     ],
     "yanlis": [
-      "Her ikisi de müşterek fail sayılır.",
-      "Yalnız B fail sayılır.",
-      "B'nin cezası yarıya indirilir; A azmettiren sayılır.",
-      "Hiç kimse sorumlu olmaz."
+      "Fiili işleyen fail, tehdidi kullanan ise azmettiren sayılır.",
+      "Fiili işleyenin cezası indirilir, tehdidi kullanan yardım eden sayılır.",
+      "Fiili işleyen ve tehdidi kullanan birlikte fail sayılır.",
+      "Fiili işleyene ceza verilmez, tehdidi kullanan yardım eden sayılır."
     ],
-    "aciklama": "Kaynak: Madde 28\nHükmün bağlamı: Cebir ve tehdit.\nHükmün özü: B'ye ceza verilmez; tehdidi kullanan A suçun faili sayılır..\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, cebir ve tehdit. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme B'ye ceza verilmez; tehdidi kullanan A suçun faili sayılır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: B'ye ceza verilmez; tehdidi kullanan A suçun faili sayılır.\nSınavda ölçülen kritik ayrım: m.28 zorlananı cezasız bırakır, zorlayanı fail sayar.\nAklında kalsın: m.28 zorlananı cezasız bırakır, zorlayanı fail sayar.\nSoru tekniği: Senaryo / somut olay | Zorluk: Zor",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 28. maddesi kesin ve ağır tehdidin etkisiyle suç işleyen kişiye ceza verilmesini engeller. Tehditle suçu işleten kişi ise doğrudan fail sayılır. Bu nedenle fiili gerçekleştirenin fail, tehdidi kullananın azmettiren olduğu değerlendirmesi yanlıştır.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40042",
+      "ST:128035"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0153",
@@ -26439,37 +26458,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 2",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 2/2 ve 5/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "2"
+        "madde": "2",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "5",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 2 – (1) Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz. Kanunda yazılı cezalardan ve güvenlik tedbirlerinden başka bir ceza ve güvenlik tedbirine hükmolunamaz.\n(3) Kanunların suç ve ceza içeren hükümlerinin uygulanmasında kıyas yapılamaz. Suç ve ceza içeren hükümler, kıyasa yol açacak biçimde geniş yorumlanamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerine göre kanunîlik, eşitlik ve zaman bakımından uygulama konusunda aşağıdaki ifadelerden hangisi yanlıştır?",
+    "mevzuatAlinti": "(2) İdarenin düzenleyici işlemleriyle suç ve ceza konulamaz. Madde 5- (1) Bu Kanunun genel hükümleri, özel ceza kanunları ve ceza içeren kanunlardaki suçlar hakkında da uygulanır.",
+    "soru": "Bir bakanlık, özel bir kanunda düzenlenen suçlara yeni bir suç ve buna bağlı ceza eklemek için yönetmelik çıkarmıştır. Bakanlık, suçun özel bir kanunla ilgili olması nedeniyle Türk Ceza Kanunu’nun genel hükümlerinin uygulanmayacağını ileri sürmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu görüş hangi gerekçeyle reddedilir?**",
     "dogru": [
-      "Madde 2: Suçta ve cezada kanunîlik ilkesi: Genel af, özel af ve şikâyetten vazgeçme; müsadere edilmiş şeylerin veya ödenmiş adli para cezasının geri alınmasını gerektirmez."
+      "Özel ceza kanunlarında da idare suç ve ceza koyamaz."
     ],
     "yanlis": [
-      "Madde 2: Suçta ve cezada kanunîlik ilkesi: Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz.",
-      "Madde 3: Adalet ve kanun önünde eşitlik ilkesi: Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.",
-      "Madde 4: Kanunun bağlayıcılığı: Ceza kanunlarını bilmemek mazeret sayılmaz.",
-      "Madde 5: Özel kanunlarla ilişki: Bu Kanunun genel hükümleri, özel ceza kanunları ve ceza içeren kanunlardaki suçlar hakkında da uygulanır."
+      "Yönetmelik yerine genelge çıkarılması gerekir.",
+      "Suç konulabilir ancak ceza için mahkeme onayı gerekir.",
+      "Özel kanundaki suçlara yalnızca adli para cezası eklenebilir.",
+      "Bakanlığın düzenlemesi savcının istemiyle geçerlik kazanır."
     ],
-    "aciklama": "Kaynak: Madde 2\nHükmün bağlamı: kanunîlik, eşitlik ve zaman bakımından uygulama hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 2: Suçta ve cezada kanunîlik ilkesi: Genel af, özel af ve şikâyetten vazgeçme; müsadere edilmiş şeylerin veya ödenmiş adli para cezasının geri alınmasını gerektirmez.” biçimindedir. Kaynak hükümde doğru kural: Madde 2: Suçta ve cezada kanunîlik ilkesi: Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 2 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 2: Suçta ve cezada kanunîlik ilkesi: Genel af, özel af ve şikâyetten vazgeçme; müsadere edilmiş şeylerin veya ödenmiş adli para cezasının geri alınmasını gerektirmez.” biçimindedir. Kaynak hükümde doğru kural: Madde 2: Suçta ve cezada kanunîlik ilkesi: Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz.\nSınavda ölçülen kritik ayrım: Madde 2: Suçta ve cezada kanunîlik ilkesi hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 2 = Suçta ve cezada kanunîlik ilkesi.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 5. maddesi genel hükümleri özel ceza kanunlarındaki suçlar için de geçerli kılar. Dolayısıyla 2. maddenin ikinci fıkrasındaki yasak bakanlığın düzenlemesine de uygulanır. Yönetmeliği genelgeye dönüştürmek idari işlemle suç ve ceza koyma sorununu çözmez.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-0998-0c363283"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0002",
@@ -27162,37 +27184,34 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 4",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 7",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "4"
+        "madde": "7"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 4 – (1) Ceza kanunlarını bilmemek mazeret sayılmaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu kapsamında kanunîlik, eşitlik ve zaman bakımından uygulama bakımından aşağıdaki değerlendirmelerden hangisi kaynak düzenlemeye aykırıdır?",
+    "mevzuatAlinti": "(2) Suçun işlendiği zaman yürürlükte bulunan kanun ile sonradan yürürlüğe giren kanunların hükümleri farklı ise, failin lehine olan kanun uygulanır ve infaz olunur. (4) Geçici veya süreli kanunların, yürürlükte bulundukları süre içinde işlenmiş olan suçlar hakkında uygulanmasına devam edilir.",
+    "soru": "İlk dosyada sürekli bir kanun değişmiş ve yeni hüküm fail için daha hafif sonuç doğurmuştur. İkinci dosyada ise suç, baştan altı ay için çıkarılan bir kanun yürürlükteyken işlenmiş, daha sonra bu kanunun süresi dolmuştur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre iki dosyada __sırasıyla__ hangi hükümler uygulanır?**",
     "dogru": [
-      "Madde 4: Kanunun bağlayıcılığı: Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz."
+      "Failin lehine olan yeni kanun ve süreli kanun"
     ],
     "yanlis": [
-      "Madde 2: Kanunilik ve kıyas: İdarenin düzenleyici işlemleriyle suç ve ceza konulamaz; suç ve ceza içeren hükümlerde kıyas yapılamaz.",
-      "Madde 7: Lehe kanun ve derhal uygulama: Eski ve yeni kanun farklıysa failin lehine olan uygulanır; infaz rejimi hükümleri ise kanundaki istisnalar dışında derhal uygulanır.",
-      "Madde 2: Suçta ve cezada kanunîlik ilkesi: Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz.",
-      "Madde 3: Adalet ve kanun önünde eşitlik ilkesi: Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur."
+      "Her iki dosyada da sonradan yürürlüğe giren genel kanun",
+      "Her iki dosyada da suç tarihindeki kanun",
+      "İlk dosyada eski kanun, ikinci dosyada sonraki genel kanun",
+      "İlk dosyada lehe kanun, ikinci dosyada cezasızlık"
     ],
-    "aciklama": "Kaynak: Madde 4\nHükmün bağlamı: kanunîlik, eşitlik ve zaman bakımından uygulama hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 4: Kanunun bağlayıcılığı: Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz.” biçimindedir. Kaynak hükümde doğru kural: Madde 4: Kanunun bağlayıcılığı: Ceza kanunlarını bilmemek mazeret sayılmaz.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 4 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Ceza kanunlarını bilmemek mazeret sayılmaz” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 4: Kanunun bağlayıcılığı: Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz.” biçimindedir. Kaynak hükümde doğru kural: Madde 4: Kanunun bağlayıcılığı: Ceza kanunlarını bilmemek mazeret sayılmaz.\nSınavda ölçülen kritik ayrım: Madde 4: Kanunun bağlayıcılığı hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 4 = Kanunun bağlayıcılığı.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 7. maddesinin ikinci fıkrası uyarınca ilk dosyada failin lehine olan yeni düzenleme uygulanır. Dördüncü fıkra ise süreli kanunun yürürlük döneminde işlenen suça uygulanmasını sürdürür. İkinci dosyada sürenin dolması tek başına genel kanuna geçiş sağlamaz.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-1014-344253e7"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0018",
@@ -27547,36 +27566,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 5",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 3/1 ve 5/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "5"
+        "madde": "3",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "5",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 5 – (1) Bu Kanunun genel hükümleri, özel ceza kanunları ve ceza içeren kanunlardaki suçlar hakkında da uygulanır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerinde kanunîlik, eşitlik ve zaman bakımından uygulama düzenlenirken aşağıdaki sonuçlardan hangisine yer verilmemiştir?",
+    "mevzuatAlinti": "Madde 3- (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur. Madde 5- (1) Bu Kanunun genel hükümleri, özel ceza kanunları ve ceza içeren kanunlardaki suçlar hakkında da uygulanır.",
+    "soru": "Bir suç, özel bir ceza kanununda düzenlenmiştir. Bu kanunda orantılılık konusunda ayrı bir düzenleme yoktur. Mahkeme, Türk Ceza Kanunu’nun genel hükümlerini dikkate alarak yaptırımı belirleyecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu suçta fiilin ağırlığıyla orantılı olma ölçütü hangi yaptırımlara uygulanır?**",
     "dogru": [
-      "Madde 5: Özel kanunlarla ilişki: Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur."
+      "Ceza ve güvenlik tedbirine"
     ],
     "yanlis": [
-      "Madde 4: Kanunun bağlayıcılığı: Ceza kanunlarını bilmemek mazeret sayılmaz.",
-      "Madde 5: Özel kanunlarla ilişki: Bu Kanunun genel hükümleri, özel ceza kanunları ve ceza içeren kanunlardaki suçlar hakkında da uygulanır.",
-      "Madde 7: Zaman bakımından uygulama: İşlendiği zaman yürürlükte bulunan kanuna göre suç sayılmayan bir fiilden dolayı kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz.",
-      "Madde 2: Suçta ve cezada kanunîlik ilkesi: Suçta ve cezada kanunîlik ilkesi."
+      "Hapis cezasına, adli para cezası hariç",
+      "Adli para cezasına",
+      "Güvenlik tedbirine, ceza hariç",
+      "Hapis ve adli para cezalarına, güvenlik tedbiri hariç"
     ],
-    "aciklama": "Kaynak: Madde 5\nHükmün bağlamı: kanunîlik, eşitlik ve zaman bakımından uygulama hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 5: Özel kanunlarla ilişki: Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.” biçimindedir. Kaynak hükümde doğru kural: Madde 5: Özel kanunlarla ilişki: Bu Kanunun genel hükümleri, özel ceza kanunları ve ceza içeren kanunlardaki suçlar hakkında da uygulanır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 5 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Bu Kanunun genel hükümleri, özel ceza kanunları ve ceza içeren kanunlardaki suçlar hakkında da uygulanır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 5: Özel kanunlarla ilişki: Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.” biçimindedir. Kaynak hükümde doğru kural: Madde 5: Özel kanunlarla ilişki: Bu Kanunun genel hükümleri, özel ceza kanunları ve ceza içeren kanunlardaki suçlar hakkında da uygulanır.\nSınavda ölçülen kritik ayrım: Madde 5: Özel kanunlarla ilişki hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 5 = Özel kanunlarla ilişki.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 87,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 5. maddesi genel hükümleri özel ceza kanunlarındaki suçlara da taşır. Bu nedenle 3. maddenin birinci fıkrasındaki orantı ölçütü hem cezayı hem güvenlik tedbirini kapsar. Özel kanunda aynı kuralın tekrarlanmaması güvenlik tedbirini kapsam dışına çıkarmaz.",
     "pasif": true,
-    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0026",
@@ -27763,36 +27786,46 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 48",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 47/1 ve 48/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "48"
+        "madde": "47",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "48",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 48 – (1) Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerinde cezalar, hapis cezaları ve adlî para cezası düzenlenirken aşağıdaki sonuçlardan hangisine yer verilmemiştir?",
+    "mevzuatAlinti": "Madde 47- (1) Ağırlaştırılmış müebbet hapis cezası hükümlünün hayatı boyunca devam eder, kanun ve Cumhurbaşkanınca çıkarılan yönetmelikte belirtilen sıkı güvenlik rejimine göre çektirilir. Madde 48- (1) Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder.",
+    "soru": "İki mahkûmiyet hükmünden birinde ağırlaştırılmış müebbet, diğerinde müebbet hapis cezası verilmiştir. Mahkeme bu cezaların kanuni sürelerini karşılaştırmaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu iki cezaya ilişkin hangi özellik ortaktır?**",
     "dogru": [
-      "Madde 48: Müebbet hapis cezası: Ağırlaştırılmış müebbet hapis cezası hükümlünün hayatı boyunca devam eder, kanun ve tüzükte belirtilen sıkı güvenlik rejimine göre çektirilir."
+      "Hükümlünün hayatı boyunca devam etmeleri"
     ],
     "yanlis": [
-      "Madde 50: Zorunlu seçenek yaptırım: Kısa süreli hapis seçenek yaptırımlardan birine çevrilir.",
-      "Madde 51: Erteleme: Kural ≤2 yıl; 18 yaş altı veya 65 yaş üstü için ≤3 yıl.",
-      "Madde 52: Adlî para cezası: 5–730 tam gün; bir gün 100–500 TL.",
-      "Madde 45: Cezalar: Suç karşılığında uygulanan yaptırım olarak cezalar, hapis ve adlî para cezalarıdır."
+      "Sıkı güvenlik rejiminde çektirilmelerinin iki tanımda da belirtilmesi",
+      "Sürelerinin mahkemece yıl olarak belirlenmesi",
+      "Yirmi yıllık genel üst sınıra bağlı olmaları",
+      "Sürelerinin hükümlünün yaşına göre hesaplanması"
     ],
-    "aciklama": "Kaynak: Madde 48\nHükmün bağlamı: cezalar, hapis cezaları ve adlî para cezası hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 48: Müebbet hapis cezası: Ağırlaştırılmış müebbet hapis cezası hükümlünün hayatı boyunca devam eder, kanun ve tüzükte belirtilen sıkı güvenlik rejimine göre çektirilir.” biçimindedir. Kaynak hükümde doğru kural: Madde 48: Müebbet hapis cezası: Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 48 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 48: Müebbet hapis cezası: Ağırlaştırılmış müebbet hapis cezası hükümlünün hayatı boyunca devam eder, kanun ve tüzükte belirtilen sıkı güvenlik rejimine göre çektirilir.” biçimindedir. Kaynak hükümde doğru kural: Madde 48: Müebbet hapis cezası: Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder.\nSınavda ölçülen kritik ayrım: Madde 48: Müebbet hapis cezası hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 48 = Müebbet hapis cezası.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 47. ve 48. maddeleri iki hapis cezasının da hükümlünün yaşamı boyunca devam edeceğini belirtir. Sıkı güvenlik rejimi ise 47. maddede ağırlaştırılmış müebbet için ayrıca öngörülür. Bu nedenle kanuni süre ortak olsa da iki tanımın infaz rejimine ilişkin ifadeleri aynı değildir.",
     "pasif": true,
-    "pasifNeden": "guncel-mevzuatla-celisiyor",
-    "denetimDurumu": "TCK 47 ve 48 karışmış, eski tüzük atfı. Güncel karşılıklar eh-ek-adl-tck1-det-0044 ve eh-ek-adl-tck1-det-0045."
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:77144"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0031",
@@ -28067,7 +28100,13 @@
     "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 28. maddesi tehdidin hem kesin hem ağır olmasını arar. Ağır bir tehdidin herkesin önünde yapılması, gerçekleşmesinin kesin olduğu anlamına gelmez. Tehdidin yazılı olması veya tekrarlanması da bu iki koşulun yerini tutmaz.",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
-    "pasifNeden": "yeniden-inceleme-bekliyor"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakSoruIds": [
+      "ST:136914"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0037",
@@ -28285,10 +28324,10 @@
       "Madde 5: Özel kanunlarla ilişki: Bu Kanunun genel hükümleri, özel ceza kanunları ve ceza içeren kanunlardaki suçlar hakkında da uygulanır."
     ],
     "aciklama": "Kaynak: Madde 2\nHükmün bağlamı: kanunîlik, eşitlik ve zaman bakımından uygulama hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 2: Suçta ve cezada kanunîlik ilkesi: Adalet ve kanun önünde eşitlik ilkesi.” biçimindedir. Kaynak hükümde doğru kural: Madde 2: Suçta ve cezada kanunîlik ilkesi: Suçta ve cezada kanunîlik ilkesi.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 2 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Suçta ve cezada kanunîlik ilkesi” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 2: Suçta ve cezada kanunîlik ilkesi: Adalet ve kanun önünde eşitlik ilkesi.” biçimindedir. Kaynak hükümde doğru kural: Madde 2: Suçta ve cezada kanunîlik ilkesi: Suçta ve cezada kanunîlik ilkesi.\nSınavda ölçülen kritik ayrım: Madde 2: Suçta ve cezada kanunîlik ilkesi hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 2: Suçta ve cezada kanunîlik ilkesi.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 87,
-    "pasifNeden": "mukerrer-soru",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "ayni-kok:eh-ek-adl-tck1-f-nal-neg-0001",
-    "pasif": true
+    "pasif": true,
+    "tekrarAsliId": "eh-ek-adl-tck1-f-nal-neg-0001"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0042",
@@ -29034,10 +29073,10 @@
       "Madde 3: Adalet ve kanun önünde eşitlik ilkesi: Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur."
     ],
     "aciklama": "Kaynak: Madde 7\nHükmün bağlamı: kanunîlik, eşitlik ve zaman bakımından uygulama hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 7: Zaman bakımından uygulama: Yer bakımından uygulama.” biçimindedir. Kaynak hükümde doğru kural: Madde 7: Zaman bakımından uygulama: Zaman bakımından uygulama.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 7 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Zaman bakımından uygulama” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 7: Zaman bakımından uygulama: Yer bakımından uygulama.” biçimindedir. Kaynak hükümde doğru kural: Madde 7: Zaman bakımından uygulama: Zaman bakımından uygulama.\nSınavda ölçülen kritik ayrım: Madde 7: Zaman bakımından uygulama hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 7: Zaman bakımından uygulama.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 90,
-    "pasifNeden": "mukerrer-soru",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "ayni-kok:eh-ek-adl-tck1-f-nal-neg-0017",
-    "pasif": true
+    "pasif": true,
+    "tekrarAsliId": "eh-ek-adl-tck1-f-nal-neg-0017"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0058",

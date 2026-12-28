@@ -4346,5 +4346,208 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-115",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 25/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "25",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Yürüyüş sırasında kayan bir kaya, patikadaki bir kişiyi ağır ve muhakkak bir tehlikeyle karşı karşıya bırakmıştır. Tehlikeye neden olmayan bir başkası, onu kurtarmak için bir kulübenin kapısını kırmıştır. Oysa hemen yanındaki açık kapıdan aynı sürede ve güvenle geçmek mümkündür.\n\n**5237 sayılı Türk Ceza Kanunu’na göre zorunluluk hâlinin hangi koşulu bu olayda __gerçekleşmemiştir__?**",
+    "dogru": [
+      "Başka suretle korunma olanağının bulunmaması"
+    ],
+    "yanlis": [
+      "Tehlikenin ağır ve muhakkak olması",
+      "Tehlikenin bir kişiye ait hakka yönelmiş olması",
+      "Kurtaranın tehlikeye bilerek neden olmaması",
+      "Başkasını tehlikeden kurtarma amacıyla hareket edilmesi"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 25. maddesinin ikinci fıkrası tehlikeden başka bir yolla korunma imkânı bulunmamasını arar. Açık kapı aynı hız ve güvenlikle kullanılabildiğinden kapıyı kırmaya gerek yoktur. Tehlikenin ağır ve kesin olması bu eksikliği gidermez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Gerek kendisine gerek başkasına ait bir hakka yönelik olup, bilerek neden olmadığı ve başka suretle korunmak olanağı bulunmayan ağır ve muhakkak bir tehlikeden kurtulmak veya başkasını kurtarmak zorunluluğu ile ve tehlikenin ağırlığı ile konu ve kullanılan vasıta arasında orantı bulunmak koşulu ile işlenen fiillerden dolayı faile ceza verilmez.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:77082"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-116",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 45/1 ve 46/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "45",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "46",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Bir aday ceza türlerini sayarken ağırlaştırılmış müebbet, müebbet ve süreli hapis cezalarını ayrı birer ana ceza türü kabul etmiş, bunlara adli para cezasını eklemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre cezaların ana türlerinin sayısı ile hapis cezalarının tür sayısı __sırasıyla__ kaçtır?**",
+    "dogru": [
+      "2 ve 3"
+    ],
+    "yanlis": [
+      "3 ve 2",
+      "4 ve 3",
+      "2 ve 4",
+      "3 ve 4"
+    ],
+    "aciklama": "Aday, 5237 sayılı Türk Ceza Kanunu’nun 46. maddesindeki üç hapis türünü ayrı ana gruplar olarak saydığı için dört sonucuna ulaşmıştır. Oysa ağırlaştırılmış müebbet, müebbet ve süreli hapis aynı başlık altındadır. Kanunun 45. maddesinde bu başlığın yanında adli para cezası yer aldığından ana tür sayısı ikidir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 45- (1) Suç karşılığında uygulanan yaptırım olarak cezalar, hapis ve adlî para cezalarıdır. Madde 46- (1) Hapis cezaları şunlardır: a) Ağırlaştırılmış müebbet hapis cezası. b) Müebbet hapis cezası. c) Süreli hapis cezası.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40054"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-117",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 43",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "43"
+      }
+    ],
+    "soru": "Bir kişi tek fiille üç ayrı mağdura karşı aynı suçu işlemiştir. Suç, zincirleme suç hükümlerinin dışında bırakılan suçlardan değildir. Artırım öncesindeki ceza 12 ay hapistir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu fiil nedeniyle tek ceza üzerinden yapılacak artırımın alt ve üst sınırları __sırasıyla__ kaç aydır?**",
+    "dogru": [
+      "3 ve 9"
+    ],
+    "yanlis": [
+      "3 ve 6",
+      "4 ve 9",
+      "6 ve 12",
+      "15 ve 21"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 43. maddesinin ikinci fıkrası tek fiille birden çok kişiye karşı aynı suç işlendiğinde ilk fıkradaki artırıma gönderme yapar. On iki ayın dörtte biri üç, dörtte üçü dokuz aydır. On beş ve yirmi bir ay ise artırım miktarlarıyla temel cezanın toplamıdır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 43- (1) Bir suç işleme kararının icrası kapsamında, değişik zamanlarda bir kişiye karşı aynı suçun birden fazla işlenmesi durumunda, bir cezaya hükmedilir. Ancak bu ceza, dörtte birinden dörtte üçüne kadar artırılır. Bir suçun temel şekli ile daha ağır veya daha az cezayı gerektiren nitelikli şekilleri, aynı suç sayılır. (Ek cümle: 29/6/2005 – 5377/6 md.) Mağduru belli bir kişi olmayan suçlarda da bu fıkra hükmü uygulanır. (2) Aynı suçun birden fazla kişiye karşı tek bir fiille işlenmesi durumunda da, birinci fıkra hükmü uygulanır. (3) Kasten öldürme, kasten yaralama, işkence ve yağma suçlarında bu madde hükümleri uygulanmaz.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:136980"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-118",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 3/2 ve 5/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "3",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "5",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Ceza içeren özel bir kanuna göre yargılanan sanığın siyasal düşüncesi nedeniyle diğer sanıklardan daha ağır bir yaptırımla karşılaşması önerilmiştir. Dosyalar arasında fiilin ağırlığı yönünden fark yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu öneriye hangi gerekçeyle karşı çıkılabilir?**",
+    "dogru": [
+      "Siyasal düşünce nedeniyle ayrım yapılamaz."
+    ],
+    "yanlis": [
+      "Siyasal düşünce ancak hüküm kesinleşince dikkate alınır.",
+      "Farklı yaptırım için savcının onayı gerekir.",
+      "Özel kanunda ayrıca eşitlik hükmü bulunmalıdır.",
+      "Siyasal düşünce ancak güvenlik tedbirinde esas alınır."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 3. maddesinin ikinci fıkrası siyasal düşünceyi ayrım yapılamayacak nedenler arasında sayar. Kanunun 5. maddesi bu korumanın ceza içeren diğer kanunlardaki suçlarda da uygulanmasını sağlar. Özel kanunda ayrıca bir eşitlik hükmü bulunması gerekmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz. Madde 5- (1) Bu Kanunun genel hükümleri, özel ceza kanunları ve ceza içeren kanunlardaki suçlar hakkında da uygulanır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20259",
+      "ST:20362"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-119",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 25",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "25"
+      }
+    ],
+    "soru": "Bir kişi arkadaşına yönelmiş haksız saldırıyı defetmiş, bir başka kişi ise komşusunu ağır ve muhakkak bir tehlikeden kurtarmıştır. Her iki olayda da diğer kanuni koşullar sağlanmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre başkasına ait bir hakkı koruma imkânı bu iki olayda __sırasıyla__ hangi hükümlere dayanır?**",
+    "dogru": [
+      "Meşru savunma ve zorunluluk hâli"
+    ],
+    "yanlis": [
+      "Zorunluluk hâli ve meşru savunma",
+      "Meşru savunma ve ilgilinin rızası",
+      "İlgilinin rızası ve zorunluluk hâli",
+      "Hakkın kullanılması ve meşru savunma"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 25. maddesinin ilk fıkrası başkasının hakkına yönelen saldırının defedilmesini, ikinci fıkrası başkasının tehlikeden kurtarılmasını kapsar. Bu yüzden iki olayda da hakkın müdahale eden kişiye ait olması gerekmez. Sıralamayı belirleyen, ilk olayda saldırının, ikincisinde tehlikenin bulunmasıdır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Meşru savunma ve zorunluluk hali Madde 25- (1) Gerek kendisine ve gerek başkasına ait bir hakka yönelmiş, gerçekleşen, gerçekleşmesi veya tekrarı muhakkak olan haksız bir saldırıyı o anda hal ve koşullara göre saldırı ile orantılı biçimde defetmek zorunluluğu ile işlenen fiillerden dolayı faile ceza verilmez. (2) Gerek kendisine gerek başkasına ait bir hakka yönelik olup, bilerek neden olmadığı ve başka suretle korunmak olanağı bulunmayan ağır ve muhakkak bir tehlikeden kurtulmak veya başkasını kurtarmak zorunluluğu ile ve tehlikenin ağırlığı ile konu ve kullanılan vasıta arasında orantı bulunmak koşulu ile işlenen fiillerden dolayı faile ceza verilmez.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]

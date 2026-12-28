@@ -6,12 +6,12 @@ Son üretim: 2026-12-28
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38359**
-- Benzersiz etkin soru kimliği: **18068**
-- Aktif (`pasif` değil): **18068**
-- Pasif (karantina/bekleyen dâhil): **20291**
+- Toplam kayıt (dosyalar arası kopya dahil): **38364**
+- Benzersiz etkin soru kimliği: **18065**
+- Aktif (`pasif` değil): **18065**
+- Pasif (karantina/bekleyen dâhil): **20299**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18068 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18065 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -20,9 +20,9 @@ Son üretim: 2026-12-28
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14273 |
 | `(belirtilmemiş)` | 1594 |
 | `guven-esigi-altinda` | 1111 |
-| `puanlama-bekliyor` | 818 |
-| `yeniden-inceleme-bekliyor` | 559 |
-| `sistemde-tekrar` | 423 |
+| `puanlama-bekliyor` | 823 |
+| `yeniden-inceleme-bekliyor` | 565 |
+| `sistemde-tekrar` | 424 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
 | `kapsam-disi` | 167 |
@@ -34,11 +34,11 @@ Son üretim: 2026-12-28
 | `sistemde-tekrar: 168 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif sorularda temsil ediliyor` | 46 |
 | `sistemde-tekrar: 154/2 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 43 |
 | `sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 36 |
-| `denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor` | 34 |
+| `denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor` | 33 |
 | `sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor` | 27 |
 | `kapsam-disi-2828-dogrulama-bekliyor` | 23 |
-| `mukerrer-soru` | 22 |
 | `resmi-madde-eslesmesi-bekliyor` | 21 |
+| `mukerrer-soru` | 20 |
 | `kaynak-cevap-anlam-denetimi-bekliyor` | 18 |
 | `denetim: uydurma ya da yanlış madde atfı (D1)` | 17 |
 | `dusuk-guven-incelemede` | 16 |
@@ -55,11 +55,11 @@ Son üretim: 2026-12-28
 | `kural-denetimi-bekliyor` | 6 |
 | `dot-soru-denetim-karantina-7573` | 5 |
 | `dot-soru-denetim-duzenleme-gerekli-7573` | 4 |
-| `guncel-mevzuatla-celisiyor` | 4 |
 | `tekrar-eden-kok-k1112` | 4 |
 | `puanlama-bekliyor: PUAN (Claude) 25.12 düzeltmesi, farklı modelle doğrulanacak` | 3 |
 | `aciklama-yer-tutucu-incelemede` | 3 |
 | `denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda` | 3 |
+| `guncel-mevzuatla-celisiyor` | 3 |
 | `tekrar` | 2 |
 | `denetim-bulgusu` | 2 |
 | `gecici-madde-guncellik-denetimi-bekliyor` | 2 |
@@ -123,7 +123,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
 | `gys-sorular-aktarim-657.json` | 2 | 0 | 2 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
-| `gys-sorular-aktarim-adalet-5237.json` | 114 | 0 | 114 | 0 |
+| `gys-sorular-aktarim-adalet-5237.json` | 119 | 0 | 119 | 0 |
 | `gys-sorular-aktarim-adalet-kultur.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-adalet-matematik.json` | 12 | 0 | 12 | 0 |
 | `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
@@ -149,7 +149,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-eh-657.json` | 1243 | 1083 | 160 | 0 |
 | `gys-sorular-eh-adalet-personel.json` | 809 | 725 | 84 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 597 | 10 | 0 |
-| `gys-sorular-eh-eksik-dersler.json` | 756 | 495 | 261 | 0 |
+| `gys-sorular-eh-eksik-dersler.json` | 756 | 492 | 264 | 0 |
 | `gys-sorular-eh-genelge.json` | 1759 | 948 | 811 | 0 |
 | `gys-sorular-eh-magdur-aile.json` | 1902 | 1632 | 270 | 0 |
 | `gys-sorular-eh-mali-ihale.json` | 476 | 468 | 8 | 0 |

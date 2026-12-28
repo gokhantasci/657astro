@@ -2,28 +2,28 @@
   "tarih": "2026-12-28",
   "testNotu": null,
   "toplam": {
-    "toplam": 38359,
-    "aktif": 18068,
-    "pasif": 20291,
+    "toplam": 38364,
+    "aktif": 18065,
+    "pasif": 20299,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18068
+    "benzersizAktif": 18065
   },
   "paketDogrulama": {
-    "aktif": 18068,
-    "kaynakSha256": "a1d07cf8353957dfd75ba9849337ad35baf35bfaf8ebc3e46a0af6b3fe61b1ec",
-    "paketSha256": "a1d07cf8353957dfd75ba9849337ad35baf35bfaf8ebc3e46a0af6b3fe61b1ec"
+    "aktif": 18065,
+    "kaynakSha256": "77b5b70575099a325f28940fa0fd553858b5a7524e668d3acfcbb83cc66ded5b",
+    "paketSha256": "77b5b70575099a325f28940fa0fd553858b5a7524e668d3acfcbb83cc66ded5b"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1111,
     "(belirtilmemiş)": 1594,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "sistemde-tekrar": 423,
-    "puanlama-bekliyor": 818,
+    "sistemde-tekrar": 424,
+    "puanlama-bekliyor": 823,
     "kapsam-disi": 167,
-    "yeniden-inceleme-bekliyor": 559,
+    "yeniden-inceleme-bekliyor": 565,
     "tekrar": 2,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14273,
-    "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
+    "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 33,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
     "dot-soru-denetim-duzenleme-gerekli-7578": 1,
@@ -39,8 +39,7 @@
     "tekrar-eden-soru-k1114": 6,
     "resmi-madde-eslesmesi-bekliyor": 21,
     "gecici-madde-guncellik-denetimi-bekliyor": 2,
-    "mukerrer-soru": 22,
-    "guncel-mevzuatla-celisiyor": 4,
+    "mukerrer-soru": 20,
     "sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 149,
     "sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 64,
     "sistemde-tekrar: 154/2 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 43,
@@ -61,6 +60,7 @@
     "tebligat-yonetmeligi-kaynak-incelemede": 141,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
     "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
+    "guncel-mevzuatla-celisiyor": 3,
     "kapsam-disi-2828-dogrulama-bekliyor": 23,
     "kaynak-yeniden-kullanim-izni-bekliyor": 179,
     "pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz": 1,
@@ -205,12 +205,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-adalet-5237.json",
-      "toplam": 114,
+      "toplam": 119,
       "aktif": 0,
-      "pasif": 114,
+      "pasif": 119,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 114
+        "puanlama-bekliyor": 119
       }
     },
     {
@@ -491,18 +491,17 @@
     {
       "dosya": "gys-sorular-eh-eksik-dersler.json",
       "toplam": 756,
-      "aktif": 495,
-      "pasif": 261,
+      "aktif": 492,
+      "pasif": 264,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 52,
         "resmi-madde-eslesmesi-bekliyor": 21,
         "gecici-madde-guncellik-denetimi-bekliyor": 2,
-        "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 4,
-        "sistemde-tekrar": 17,
-        "mukerrer-soru": 6,
-        "yeniden-inceleme-bekliyor": 158,
-        "guncel-mevzuatla-celisiyor": 1
+        "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 3,
+        "sistemde-tekrar": 18,
+        "mukerrer-soru": 4,
+        "yeniden-inceleme-bekliyor": 164
       }
     },
     {
