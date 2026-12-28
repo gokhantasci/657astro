@@ -1603,5 +1603,555 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-044",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Mahkeme, hapis cezasının ertelenmesini değerlendirirken sanığın daha önceki tek mahkûmiyetini incelemektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre aşağıdaki önceki mahkûmiyetlerden hangisi ertelemeye engel oluşturur?**",
+    "dogru": [
+      "Kasıtlı suçtan dört ay hapis"
+    ],
+    "yanlis": [
+      "Kasıtlı suçtan üç ay hapis",
+      "Taksirli suçtan bir yıl hapis",
+      "Kasıtlı suçtan adli para cezası",
+      "Taksirli suçtan altı ay hapis"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin birinci fıkrasının (a) bendine göre kasıtlı suçtan üç ayı aşan önceki hapis cezası ertelemeye engeldir. Dört ay bu eşiği geçer, tam üç ay geçmez. Taksirli suçtan verilen daha uzun hapis cezası da bu bentteki engeli oluşturmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 51- (1) İşlediği suçtan dolayı iki yıl veya daha az süreyle hapis cezasına mahkûm edilen kişinin cezası ertelenebilir. Bu sürenin üst sınırı, fiili işlediği sırada onsekiz yaşını doldurmamış veya altmışbeş yaşını bitirmiş olan kişiler bakımından üç yıldır. Ancak, erteleme kararının verilebilmesi için kişinin; a) Daha önce kasıtlı bir suçtan dolayı üç aydan fazla hapis cezasına mahkûm edilmemiş olması, b) Suçu işledikten sonra yargılama sürecinde gösterdiği pişmanlık dolayısıyla tekrar suç işlemeyeceği konusunda mahkemede bir kanaatin oluşması, gerekir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40149",
+      "ST:128007"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-045",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "1"
+      }
+    ],
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre hapis cezasının ertelenmesinde kişinin yargılama sürecinde gösterdiği pişmanlık mahkemede hangi kanaati oluşturmalıdır?**",
+    "dogru": [
+      "Tekrar suç işlemeyeceği"
+    ],
+    "yanlis": [
+      "Mağdurun zararını tamamen gidereceği",
+      "Düzenli bir işte çalışmaya başlayacağı",
+      "Meslek eğitimini başarıyla tamamlayacağı",
+      "Denetim süresince adresini değiştirmeyeceği"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin birinci fıkrasının (b) bendi, pişmanlığın gelecekteki suç işleme ihtimali bakımından değerlendirilmesini ister. Mahkeme kişinin yeniden suç işlemeyeceği kanaatine varmalıdır. Zararı ödeme niyeti tek başına bu kanaatin yerini tutmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 51- (1) İşlediği suçtan dolayı iki yıl veya daha az süreyle hapis cezasına mahkûm edilen kişinin cezası ertelenebilir. Bu sürenin üst sınırı, fiili işlediği sırada onsekiz yaşını doldurmamış veya altmışbeş yaşını bitirmiş olan kişiler bakımından üç yıldır. Ancak, erteleme kararının verilebilmesi için kişinin; a) Daha önce kasıtlı bir suçtan dolayı üç aydan fazla hapis cezasına mahkûm edilmemiş olması, b) Suçu işledikten sonra yargılama sürecinde gösterdiği pişmanlık dolayısıyla tekrar suç işlemeyeceği konusunda mahkemede bir kanaatin oluşması, gerekir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-046",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Mahkeme hapis cezasının ertelenmesini mağdurun zararının tamamen giderilmesine bağlamıştır. Hükümlü tazminatın yarısını ödemiş, kalan kısmı için süre istemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre koşul gerçekleşinceye kadar hapis cezası nasıl infaz edilir?**",
+    "dogru": [
+      "İnfaz kurumunda çektirilmeye devam edilir."
+    ],
+    "yanlis": [
+      "Kalan ödeme için infaz kendiliğinden durur.",
+      "Ödenen miktar oranında hapis süresi kısalır.",
+      "İnfaz denetimli serbestlik altında sürdürülür.",
+      "Kalan hapis cezası adli para cezasına çevrilir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin ikinci fıkrası uyarınca erteleme tam giderim koşuluna bağlandığında kısmi ödeme yeterli olmaz. Zararın yarısı hâlâ karşılanmadığından hükümlü kurumda kalır. Tazminatın ödenen bölümü hapis süresinden düşülmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Cezanın ertelenmesi, mağdurun veya kamunun uğradığı zararın aynen iade, suçtan önceki hale getirme veya tazmin suretiyle tamamen giderilmesi koşuluna bağlı tutulabilir. Bu durumda, koşul gerçekleşinceye kadar cezanın infaz kurumunda çektirilmesine devam edilir. Koşulun yerine getirilmesi halinde, infaz hâkimi kararıyla hükümlü infaz kurumundan derhal salıverilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-047",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Erteleme kararında aranan eski hâle getirme koşulu tamamen yerine getirilmiştir. Hükümlü hâlen infaz kurumundadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hükümlünün derhal salıverilmesi için kimin karar vermesi gerekir?**",
+    "dogru": [
+      "İnfaz hâkiminin"
+    ],
+    "yanlis": [
+      "Cumhuriyet savcısının",
+      "İnfaz kurumu müdürünün",
+      "Hükmü veren mahkemenin",
+      "İdare ve gözlem kurulunun"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin ikinci fıkrası koşulun gerçekleşmesi üzerine salıverme yetkisini infaz hâkimine verir. Erteleme koşulunu belirleyen mahkemenin yeniden karar vermesi beklenmez. Yetkili hâkimin kararıyla hükümlü derhal salıverilir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Cezanın ertelenmesi, mağdurun veya kamunun uğradığı zararın aynen iade, suçtan önceki hale getirme veya tazmin suretiyle tamamen giderilmesi koşuluna bağlı tutulabilir. Bu durumda, koşul gerçekleşinceye kadar cezanın infaz kurumunda çektirilmesine devam edilir. Koşulun yerine getirilmesi halinde, infaz hâkimi kararıyla hükümlü infaz kurumundan derhal salıverilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-048",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Cezası ertelenen yetişkin bir hükümlü marangozdur. Mahkeme, denetim süresinde bu mesleği icra eden başka bir kişinin gözetiminde çalışmasına karar verecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu çalışmanın hangi esasa göre yürütülmesi gerekir?**",
+    "dogru": [
+      "Ücret karşılığında çalışma"
+    ],
+    "yanlis": [
+      "Kamu yararına ücretsiz çalışma",
+      "Yalnız yol gideri karşılığında çalışma",
+      "Mağdurun işyerinde bedelsiz çalışma",
+      "Ücretin tümünü Hazineye aktarma"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin dördüncü fıkrasının (b) bendi meslek sahibi hükümlünün gözetim altında ücretle çalıştırılmasını düzenler. Marangozun aynı mesleği yapan birinin yanında bulunması çalışma karşılığını ortadan kaldırmaz. Bedelsiz çalışma bu düzenlemeye uymaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Denetim süresi içinde; a) Bir meslek veya sanat sahibi olmayan hükümlünün, bu amaçla bir eğitim programına devam etmesine, b) Bir meslek veya sanat sahibi hükümlünün, bir kamu kurumunda veya özel olarak aynı meslek veya sanatı icra eden bir başkasının gözetimi altında ücret karşılığında çalıştırılmasına, c) Onsekiz yaşından küçük olan hükümlülerin, bir meslek veya sanat edinmelerini sağlamak amacıyla, gerektiğinde barınma imkanı da bulunan bir eğitim kurumuna devam etmesine, mahkemece karar verilebilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-049",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Denetim süresinde hükümlüye rehberlik etmekle görevlendirilen uzman, hükümlünün sosyal uyumunu ve sorumluluk bilincindeki gelişmeyi izlemektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre uzman raporunu hangi aralıklarla ve kime verir?**",
+    "dogru": [
+      "Üç ayda bir infaz hâkimine"
+    ],
+    "yanlis": [
+      "Her ay Cumhuriyet savcısına",
+      "Üç ayda bir hükmü veren mahkemeye",
+      "Altı ayda bir infaz hâkimine",
+      "Altı ayda bir Cumhuriyet savcısına"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin beşinci fıkrası, uzmanın üçer aylık dönemlerde rapor hazırlamasını öngörür. Uzmanı mahkeme görevlendirir ancak raporu infaz hâkimi alır. Görevlendirme yetkisi raporun muhatabını belirlemez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(5) Mahkeme, denetim süresi içinde hükümlüye rehberlik edecek bir uzman kişiyi görevlendirebilir. Bu kişi, kötü alışkanlıklardan kurtulmasını ve sorumluluk bilinciyle iyi bir hayat sürmesini temin hususunda hükümlüye öğütte bulunur; eğitim gördüğü kurum yetkilileri veya nezdinde çalıştığı kişilerle görüşerek, istişarelerde bulunur; hükümlünün davranışları, sosyal uyumu ve sorumluluk bilincindeki gelişme hakkında üçer aylık sürelerle rapor düzenleyerek infaz hâkimine verir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:136950"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-050",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "6"
+      }
+    ],
+    "soru": "Hapis cezasını erteleyen mahkeme denetim süresinde yükümlülük belirlememeyi veya uzman görevlendirmemeyi değerlendirmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkemenin bu değerlendirmede dikkate alacağı iki ölçüt hangileridir?**",
+    "dogru": [
+      "Hükümlünün kişiliği ve sosyal durumu"
+    ],
+    "yanlis": [
+      "Suçun işleniş biçimi ve işlendiği yer",
+      "Mağdurun talebi ve uğradığı zararın miktarı",
+      "Hapis cezasının süresi ve suçun işlendiği tarih",
+      "Hükümlünün mesleği ve mağdurun ekonomik durumu"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin altıncı fıkrası bu kararı hükümlünün kişiliğine ve sosyal durumuna bağlar. Suçun nerede ve nasıl işlendiği bu fıkrada sayılan ölçüt çifti değildir. Mahkeme kişinin koşullarını değerlendirerek denetimin nasıl yürütüleceğini belirler.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(6) Mahkeme, hükümlünün kişiliğini ve sosyal durumunu göz önünde bulundurarak, denetim süresinin herhangi bir yükümlülük belirlemeden veya uzman kişi görevlendirmeden geçirilmesine de karar verebilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-051",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/7",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "7"
+      }
+    ],
+    "soru": "Cezası ertelenen hükümlü, denetim süresinde kendisine yüklenen yükümlülüklere infaz hâkiminin uyarısına rağmen uymamakta ısrar etmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre infaz hâkimliği ertelenen hapis cezası hakkında hangi kararı verir?**",
+    "dogru": [
+      "Kısmen veya tamamen kurumda çektirilmesine"
+    ],
+    "yanlis": [
+      "Kalan denetim süresinin iki katına çıkarılmasına",
+      "Hapis cezasının tamamının para cezasına çevrilmesine",
+      "Denetim süresinin baştan itibaren yeniden işletilmesine",
+      "Kalan sürenin kamu hizmetinde çalışarak geçirilmesine"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin yedinci fıkrasında uyarıya rağmen süren aykırılık, ertelenen cezanın kurumda infazını gerektirir. İnfaz hâkimliği cezanın bir bölümünün veya tamamının çektirilmesine karar verir. Denetim süresini uzatmak bu fıkranın öngördüğü sonuç değildir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(7) Hükümlünün denetim süresi içinde kasıtlı bir suç işlemesi veya kendisine yüklenen yükümlülüklere, infaz hâkiminin uyarısına rağmen, uymamakta ısrar etmesi halinde; ertelenen cezanın kısmen veya tamamen infaz kurumunda çektirilmesine infaz hâkimliğince karar verilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-052",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/8",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "8"
+      }
+    ],
+    "soru": "Hapis cezası ertelenen kişi, denetim süresini kendisine yüklenen yükümlülüklere uygun olarak tamamlamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ertelenen ceza bakımından hangi sonuç doğar?**",
+    "dogru": [
+      "Ceza infaz edilmiş sayılır."
+    ],
+    "yanlis": [
+      "Mahkûmiyet hükmü ortadan kalkar.",
+      "Ceza adli para cezasına dönüşür.",
+      "Hükmün açıklanması geri bırakılır.",
+      "Denetim süresi yeniden başlar."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin sekizinci fıkrası, denetimin kurallara uygun tamamlanmasına infaz sonucu bağlar. Hükümlünün ayrıca aynı süreyi kurumda geçirmesi gerekmez. Cezanın infaz edilmiş sayılması mahkûmiyet hükmünü kendiliğinden ortadan kaldırmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(8) Denetim süresi yükümlülüklere uygun veya iyi halli olarak geçirildiği takdirde, ceza infaz edilmiş sayılır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-053",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 52/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "52",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Bir kişi 2026 yılında işlediği suç nedeniyle adli para cezasına mahkûm edilmiştir. Hâkim kişinin ekonomik ve diğer şahsi hâllerini değerlendirerek bir günün karşılığını belirleyecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre günlük tutarın alt ve üst sınırları __sırasıyla__ kaç Türk lirasıdır?**",
+    "dogru": [
+      "100 ve 500"
+    ],
+    "yanlis": [
+      "50 ve 500",
+      "100 ve 250",
+      "250 ve 500",
+      "100 ve 1.000"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 52. maddesinin ikinci fıkrasında bir günün karşılığı için 100 TL ile 500 TL arasında bir aralık belirlenmiştir. Ekonomik durum bu sınırlar içinde tutar seçmeye yarar. Ödeme gücünün düşük olması günlük tutarın 50 TL’ye indirilmesine izin vermez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) En az yüz ve en fazla beşyüz Türk Lirası olan bir gün karşılığı adlî para cezasının miktarı, kişinin ekonomik ve diğer şahsi halleri göz önünde bulundurularak takdir edilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "mevzuatDegisiklikTarihi": "2024-06-01",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40060",
+      "KS:40153",
+      "KS:60622",
+      "KS:60624",
+      "KS:87224"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-054",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 52/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "52",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Hâkim adli para cezasının taksitler hâlinde ödenmesine karar vermiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre taksit süresi __en çok__ kaç yıl, taksit sayısı __en az__ kaç olabilir?**",
+    "dogru": [
+      "2 yıl ve 4 taksit"
+    ],
+    "yanlis": [
+      "1 yıl ve 4 taksit",
+      "2 yıl ve 3 taksit",
+      "3 yıl ve 4 taksit",
+      "2 yıl ve 6 taksit"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 52. maddesinin dördüncü fıkrası ödemelerin en fazla iki yıla yayılmasına izin verir ve en az dört taksit arar. Altı taksit kararlaştırılabilir ancak bu sayı zorunlu alt sınır değildir. Bir yıllık sınır ise ödeme için mehil verilmesine ilişkindir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Hakim, ekonomik ve şahsi hallerini göz önünde bulundurarak, kişiye adlî para cezasını ödemesi için hükmün kesinleşme tarihinden itibaren bir yıldan fazla olmamak üzere mehil verebileceği gibi, bu cezanın belirli taksitler halinde ödenmesine de karar verebilir. Taksit süresi iki yılı geçemez ve taksit miktarı dörtten az olamaz. Kararda, taksitlerden birinin zamanında ödenmemesi halinde geri kalan kısmın tamamının tahsil edileceği ve ödenmeyen adlî para cezasının hapse çevrileceği belirtilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40101",
+      "KS:40163",
+      "KS:60623",
+      "KS:60626"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-055",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 52/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "52",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Hâkim adli para cezasının tek seferde ödenmesi için hükümlüye mehil vermeyi uygun bulmuştur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu süre hangi tarihten itibaren __en fazla__ ne kadar olabilir?**",
+    "dogru": [
+      "Hükmün kesinleşmesinden itibaren bir yıl"
+    ],
+    "yanlis": [
+      "Kararın tebliğinden itibaren bir yıl",
+      "Hükmün kesinleşmesinden itibaren iki yıl",
+      "Ödeme emrinin tebliğinden itibaren iki yıl",
+      "Kararın açıklandığı tarihten itibaren altı ay"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 52. maddesinin dördüncü fıkrası, ödeme için verilen mehlin başlangıcını hükmün kesinleşmesine bağlar. Bu tarihten itibaren bir yıllık sınır geçerlidir. İki yıllık süre taksitli ödemeye aittir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Hakim, ekonomik ve şahsi hallerini göz önünde bulundurarak, kişiye adlî para cezasını ödemesi için hükmün kesinleşme tarihinden itibaren bir yıldan fazla olmamak üzere mehil verebileceği gibi, bu cezanın belirli taksitler halinde ödenmesine de karar verebilir. Taksit süresi iki yılı geçemez ve taksit miktarı dörtten az olamaz. Kararda, taksitlerden birinin zamanında ödenmemesi halinde geri kalan kısmın tamamının tahsil edileceği ve ödenmeyen adlî para cezasının hapse çevrileceği belirtilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:136655"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-056",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 52/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "52",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Mahkeme adli para cezasının toplam tutarını belirlemiş ve gerekçeli kararı hazırlamaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hesabın denetlenebilmesi için kararda hangi iki değer ayrı ayrı gösterilmelidir?**",
+    "dogru": [
+      "Tam gün sayısı ve bir gün karşılığı tutar"
+    ],
+    "yanlis": [
+      "Toplam ceza tutarı ve hükümlünün aylık geliri",
+      "Günlük tutar ve hükümlünün yıllık kazancı",
+      "Taksit sayısı ve hükümlünün aylık giderleri",
+      "Tam gün sayısı ve yargılama giderlerinin toplamı"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 52. maddesinin üçüncü fıkrası, hesabın iki çarpanının kararda ayrı ayrı yer almasını gerektirir. Bunlar tam gün sayısı ile her güne karşılık belirlenen tutardır. Hükümlünün gelirini yazmak günlük tutarı gösterme yükümlülüğünü karşılamaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Kararda, adlî para cezasının belirlenmesinde esas alınan tam gün sayısı ile bir gün karşılığı olarak takdir edilen miktar ayrı ayrı gösterilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-057",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 52/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "52",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Bir yetişkin hakkında hükmedilen adli para cezasının taksitle ödenmesine karar verilmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bir taksitin zamanında ödenmemesi hâlinde tahsil edilecek tutar konusunda karara hangi kayıt konulmalıdır?**",
+    "dogru": [
+      "Geri kalan kısmın tamamı tahsil edilir."
+    ],
+    "yanlis": [
+      "Vadesi geçen taksit ile bir sonraki taksit alınır.",
+      "Kalan taksitlerin yarısı derhal tahsil edilir.",
+      "Vadesi geçen tutar son taksite eklenir.",
+      "Kalan tutar için yeni taksit planı düzenlenir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 52. maddesinin dördüncü fıkrası, bir taksit aksadığında kalan borcun tamamının tahsil edileceğinin kararda belirtilmesini ister. Tahsilat geciken taksitle sınırlı kalmaz. Kararda ayrıca ödenmeyen adli para cezasının hapse çevrileceği belirtilir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Hakim, ekonomik ve şahsi hallerini göz önünde bulundurarak, kişiye adlî para cezasını ödemesi için hükmün kesinleşme tarihinden itibaren bir yıldan fazla olmamak üzere mehil verebileceği gibi, bu cezanın belirli taksitler halinde ödenmesine de karar verebilir. Taksit süresi iki yılı geçemez ve taksit miktarı dörtten az olamaz. Kararda, taksitlerden birinin zamanında ödenmemesi halinde geri kalan kısmın tamamının tahsil edileceği ve ödenmeyen adlî para cezasının hapse çevrileceği belirtilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-058",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 52/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "52",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Mahkeme adli para cezasına esas tam gün sayısını ve bir günün karşılığını takdir etmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hesaplanan cezanın ödeneceği yer neresidir?**",
+    "dogru": [
+      "Devlet Hazinesi"
+    ],
+    "yanlis": [
+      "Suçtan zarar görenin hesabı",
+      "Kararı veren mahkemenin emanet hesabı",
+      "Suçun işlendiği yer belediyesi",
+      "İnfaz kurumu işyurdu hesabı"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 52. maddesinin birinci fıkrasında adli para cezası Devlet Hazinesine yapılan ödeme olarak düzenlenir. Suçtan zarar görenin tazminat alacağı ayrı bir konudur. Mağdura yapılan ödeme bu cezanın kanuni muhatabını değiştirmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 52- (1) Adlî para cezası, beş günden az ve kanunda aksine hüküm bulunmayan hallerde yediyüzotuz günden fazla olmamak üzere belirlenen tam gün sayısının, bir gün karşılığı olarak takdir edilen miktar ile çarpılması suretiyle hesaplanan meblağın hükümlü tarafından Devlet Hazinesine ödenmesinden ibarettir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]

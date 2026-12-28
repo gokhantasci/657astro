@@ -22823,39 +22823,42 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "Madde 51",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "51"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
+        "madde": "51",
+        "fikra": "1"
       }
     ],
-    "kaynak": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 51 – (1) İşlediği suçtan dolayı iki yıl veya daha az süreyle hapis cezasına mahkûm edilen kişinin cezası ertelenebilir. Bu sürenin üst sınırı, fiili işlediği sırada onsekiz yaşını doldurmamış veya altmışbeş yaşını bitirmiş olan kişiler bakımından üç yıldır. Ancak, erteleme kararının verilebilmesi için kişinin;\na) Daha önce kasıtlı bir suçtan dolayı üç aydan fazla hapis cezasına mahkûm edilmemiş olması,\nb) Bir meslek veya sanat sahibi hükümlünün, bir kamu kurumunda veya özel olarak aynı meslek veya sanatı icra eden bir başkasının gözetimi altında ücret karşılığında çalıştırılmasına,\nMadde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Madde 51 — Hapis cezasının ertelenmesi hükmünün çekirdek sonucu hangisidir?",
+    "mevzuatAlinti": "Madde 51- (1) İşlediği suçtan dolayı iki yıl veya daha az süreyle hapis cezasına mahkûm edilen kişinin cezası ertelenebilir. Bu sürenin üst sınırı, fiili işlediği sırada onsekiz yaşını doldurmamış veya altmışbeş yaşını bitirmiş olan kişiler bakımından üç yıldır.",
+    "soru": "İki kişi ayrı suçlardan hapis cezasına mahkûm edilmiştir. Fiili işledikleri sırada biri otuz, diğeri altmış altı yaşındadır. Ertelemenin süre dışındaki koşulları gerçekleşmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu kişilerin hapis cezalarının ertelenebilmesi için ceza süreleri __sırasıyla__ __en çok__ kaç yıl olabilir?**",
     "dogru": [
-      "İki yıl veya daha az süreli hapis cezası ertelenebilir."
+      "2 ve 3"
     ],
     "yanlis": [
-      "Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz.",
-      "Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına...",
-      "Adlî para cezası, beş günden az ve kanunda aksine hüküm bulunmayan hallerde yediyüzotuz günden fazla olmamak üzere belirlenen tam gün sayısının, bir gün karşılığı miktarla çarpılması suretiyle hesaplanır.",
-      "Kişi, kasten işlediği suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; kamu görevi üstlenmekten, seçme ve seçilme ehliyetinden, velayet/vesayet/kayyımlık hizmetlerinden, vakıf-dernek-sendika-şirket-kooperatif-siyasi parti yöneticiliği veya denetçiliğinden ve izne tabi meslek veya sanatı kendi sorumluluğu altında icra etmekten yoksun bırakılır."
+      "2 ve 2",
+      "3 ve 2",
+      "3 ve 3",
+      "2 ve 5"
     ],
-    "aciklama": "<b>Kaynak:</b> Madde 51<br><b>Hükmün bağlamı:</b> TCK Birinci Kitap, Genel Hükümler, Ders 3.<br><b>Hükmün özü:</b> İki yıl veya daha az süreli hapis cezası ertelenebilir.<br><b>Doğru cevabın gerekçesi:</b> Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 3. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme İki yıl veya daha az süreli hapis cezası ertelenebilir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.<br><b>Uygulama sonucu:</b> Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: İki yıl veya daha az süreli hapis cezası ertelenebilir.<br><b>Sınavda ölçülen kritik ayrım:</b> Hapis cezasının ertelenmesi kurumunu yakın maddelerdeki düzenlemelerden ayırmak.<br><b>Aklında kalsın:</b> Madde 51 = Hapis cezasının ertelenmesi.<br><b>Soru tekniği:</b> Doğrudan hüküm / süre-sayı-makam | <b>Zorluk:</b> Orta",
-    "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin ilk fıkrasında genel üst sınır iki yıldır. Fiil tarihinde altmış beş yaşını bitirenler için sınır üç yıla çıkar. Bu nedenle ikinci kişiye de genel sınırı uygulamak yaş istisnasını gözden kaçırır.",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40034",
+      "KS:40136",
+      "KS:60620"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0049",
@@ -22870,36 +22873,45 @@
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-08",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 52, 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 52/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "52"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
+        "madde": "52",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 52 – (1) Adlî para cezası, beş günden az ve kanunda aksine hüküm bulunmayan hallerde yediyüzotuz günden fazla olmamak üzere belirlenen tam gün sayısının, bir gün karşılığı olarak takdir edilen miktar ile çarpılması suretiyle hesaplanan meblağın hükümlü tarafından Devlet Hazinesine ödenmesinden ibarettir.\n(2) En az yüz ve en fazla beşyüz Türk Lirası olan bir gün karşılığı adlî para cezasının miktarı, kişinin ekonomik ve diğer şahsi halleri göz önünde bulundurularak takdir edilir.\n(4) Hakim, ekonomik ve şahsi hallerini göz önünde bulundurarak, kişiye adlî para cezasını ödemesi için hükmün kesinleşme tarihinden itibaren bir yıldan fazla olmamak üzere mehil verebileceği gibi, bu cezanın belirli taksitler halinde ödenmesine de karar verebilir. Taksit süresi iki yılı geçemez ve taksit miktarı dörtten az olamaz. Kararda, taksitlerden birinin zamanında ödenmemesi halinde geri kalan kısmın tamamının tahsil edileceği ve ödenmeyen adlî para cezasının hapse çevrileceği belirtilir.\nMadde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanununun 52 uncu maddesine göre aşağıdakilerden hangisi bu maddenin hükmünü doğru yansıtır?",
+    "mevzuatAlinti": "Madde 52- (1) Adlî para cezası, beş günden az ve kanunda aksine hüküm bulunmayan hallerde yediyüzotuz günden fazla olmamak üzere belirlenen tam gün sayısının, bir gün karşılığı olarak takdir edilen miktar ile çarpılması suretiyle hesaplanan meblağın hükümlü tarafından Devlet Hazinesine ödenmesinden ibarettir.",
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre kanunda aksine bir hüküm bulunmadığında adli para cezasına esas tam gün sayısının alt ve üst sınırları __sırasıyla__ kaç gündür?**",
     "dogru": [
-      "Adlî para cezası, beş günden az ve kanunda aksine hüküm bulunmayan hallerde yediyüzotuz günden fazla olmamak üzere belirlenen tam gün sayısının, bir gün karşılığı miktarla çarpılması suretiyle hesaplanır."
+      "5 ve 730"
     ],
     "yanlis": [
-      "Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına...",
-      "İki yıl veya daha az süreli hapis cezası ertelenebilir.",
-      "Kişi, kasten işlediği suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; kamu görevi üstlenmekten, seçme ve seçilme ehliyetinden, velayet/vesayet/kayyımlık hizmetlerinden, vakıf-dernek-sendika-şirket-kooperatif-siyasi parti yöneticiliği veya denetçiliğinden ve izne tabi meslek veya sanatı kendi sorumluluğu altında icra etmekten yoksun bırakılır.",
-      "İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir."
+      "5 ve 365",
+      "10 ve 730",
+      "10 ve 365",
+      "1 ve 720"
     ],
-    "aciklama": "Kaynak: Madde 52\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 3.\nHükmün özü: Adlî para cezası, beş günden az ve kanunda aksine hüküm bulunmayan hallerde yediyüzotuz günden fazla olmamak üzere belirlenen tam gün sayısının, bir gün karşılığı miktarla çarpılması suretiyle hesaplanır.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 3. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Adlî para cezası, beş günden az ve kanunda aksine hüküm bulunmayan hallerde yediyüzotuz günden fazla olmamak üzere belirlenen tam gün sayısının, bir gün karşılığı miktarla çarpılması suretiyle hesaplanır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Adlî para cezası, beş günden az ve kanunda aksine hüküm bulunmayan hallerde yediyüzotuz günden fazla olmamak üzere belirlenen tam gün sayısının, bir gün karşılığı miktarla çarpılması suretiyle hesaplanır.\nSınavda ölçülen kritik ayrım: Adlî para cezası kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 52 = Adlî para cezası.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 52. maddesinin ilk fıkrası gün sayısını en az beş, genel kural olarak en çok yedi yüz otuz günle sınırlar. Üst sınırı bir takvim yılı kabul etmek süreyi yarıya indirir. Burada belirlenen gün sayısı, günlük tutarla çarpılacak ilk değerdir.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40048",
+      "KS:40109",
+      "KS:60621",
+      "KS:60625",
+      "KS:86700",
+      "ST:76813"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0050",
@@ -28363,37 +28375,44 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 51",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/3",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "51"
+        "madde": "51",
+        "fikra": "3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 51 – (1) İşlediği suçtan dolayı iki yıl veya daha az süreyle hapis cezasına mahkûm edilen kişinin cezası ertelenebilir. Bu sürenin üst sınırı, fiili işlediği sırada onsekiz yaşını doldurmamış veya altmışbeş yaşını bitirmiş olan kişiler bakımından üç yıldır. Ancak, erteleme kararının verilebilmesi için kişinin;\nb) Suçu işledikten sonra yargılama sürecinde gösterdiği pişmanlık dolayısıyla tekrar suç işlemeyeceği konusunda mahkemede bir kanaatin oluşması,\n(2) Cezanın ertelenmesi, mağdurun veya kamunun uğradığı zararın aynen iade, suçtan önceki hale getirme veya tazmin suretiyle tamamen giderilmesi koşuluna bağlı tutulabilir. Bu durumda, koşul gerçekleşinceye kadar cezanın infaz kurumunda çektirilmesine devam edilir. Koşulun yerine getirilmesi halinde, infaz hâkimi kararıyla hükümlü infaz kurumundan derhal salıverilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu bakımından cezalar, hapis cezaları ve adlî para cezası konusunda aşağıdakilerden hangisi doğru değildir?",
+    "mevzuatAlinti": "(3) Cezası ertelenen hükümlü hakkında, bir yıldan az, üç yıldan fazla olmamak üzere, bir denetim süresi belirlenir. Bu sürenin alt sınırı, mahkûm olunan ceza süresinden az olamaz.",
+    "soru": "Bir yıl sekiz ay hapis cezasına mahkûm edilen kişinin cezası ertelenmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkemenin belirleyebileceği denetim süresinin alt ve üst sınırları __sırasıyla__ kaç aydır?**",
     "dogru": [
-      "Madde 51: Hapis cezasının ertelenmesi: Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına."
+      "20 ay ve 36 ay"
     ],
     "yanlis": [
-      "Madde 51: Hapis cezasının ertelenmesi: Hapis cezasının ertelenmesi.",
-      "Madde 52: Adlî para cezası: Adlî para cezası.",
-      "Madde 49: Süreli hapis: Kural olarak 1 ay–20 yıl; hükmedilen 1 yıl veya daha az hapis kısa sürelidir.",
-      "Madde 50: Zorunlu seçenek yaptırım: Kısa süreli hapis seçenek yaptırımlardan birine çevrilir."
+      "12 ay ve 36 ay",
+      "20 ay ve 24 ay",
+      "24 ay ve 36 ay",
+      "20 ay ve 60 ay"
     ],
-    "aciklama": "Kaynak: Madde 51\nHükmün bağlamı: cezalar, hapis cezaları ve adlî para cezası hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 51: Hapis cezasının ertelenmesi: Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına.” biçimindedir. Kaynak hükümde doğru kural: Madde 51: Hapis cezasının ertelenmesi: İki yıl veya daha az süreli hapis cezası ertelenebilir.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 51 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “İki yıl veya daha az süreli hapis cezası ertelenebilir” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 51: Hapis cezasının ertelenmesi: Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına.” biçimindedir. Kaynak hükümde doğru kural: Madde 51: Hapis cezasının ertelenmesi: İki yıl veya daha az süreli hapis cezası ertelenebilir.\nSınavda ölçülen kritik ayrım: Madde 51: Hapis cezasının ertelenmesi hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 51 = Hapis cezasının ertelenmesi.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 77,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin üçüncü fıkrası denetim süresi için bir ila üç yıllık aralık öngörür. Alt sınır aynı zamanda hükmedilen hapis cezasından kısa olamaz. Bir yıl sekiz aylık ceza alt sınırı 20 aya çıkarır. Üç yıllık üst sınır ise 36 aydır.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:eh-ek-adl-tck1-f-nal-neg-0014"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40044",
+      "KS:40094",
+      "KS:60618",
+      "KS:60619"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0055",
