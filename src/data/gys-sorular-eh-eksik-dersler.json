@@ -22733,36 +22733,46 @@
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-08",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 49, 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 49/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "49"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
+        "madde": "49",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 49 – (1) Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz.\n(2) Hükmedilen bir yıl veya daha az süreli hapis cezası, kısa süreli hapis cezasıdır.\nMadde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Türk Ceza Kanununun 49 uncu maddesinde yer alan Süreli hapis cezası konusunda hangi seçenek doğrudur?",
+    "mevzuatAlinti": "Madde 49- (1) Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz.",
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre kanunda aksi belirtilmediğinde süreli hapis cezasının alt ve üst sınırları __sırasıyla__ hangileridir?**",
     "dogru": [
-      "Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz."
+      "Bir ay ve yirmi yıl"
     ],
     "yanlis": [
-      "Ağırlaştırılmış müebbet hapis cezası hükümlünün hayatı boyunca devam eder, kanun ve tüzükte belirtilen sıkı güvenlik rejimine göre çektirilir.",
-      "Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder.",
-      "Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına...",
-      "İki yıl veya daha az süreli hapis cezası ertelenebilir."
+      "Bir ay ve on beş yıl",
+      "Üç ay ve yirmi yıl",
+      "Altı ay ve yirmi beş yıl",
+      "Bir yıl ve on yıl"
     ],
-    "aciklama": "Kaynak: Madde 49\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 3.\nHükmün özü: Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 3. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz.\nSınavda ölçülen kritik ayrım: Süreli hapis cezası kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 49 = Süreli hapis cezası.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 49. maddesinin ilk fıkrası, özel bir düzenleme bulunmadığında süreli hapis cezası için bir aylık alt sınır ve yirmi yıllık üst sınır koyar. Alt sınırı üç ay kabul etmek, kanunun izin verdiği daha kısa süreleri dışarıda bırakır.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40110",
+      "KS:40160",
+      "KS:60604",
+      "KS:60605",
+      "KS:86851",
+      "ST:130804",
+      "ST:136949"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0047",
@@ -22777,39 +22787,42 @@
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-08",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 50, 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "50"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
+        "madde": "50",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 50 – (1) Kısa süreli hapis cezası, suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre;\nc) En az iki yıl süreyle, bir meslek veya sanat edinmeyi sağlamak amacıyla, gerektiğinde barınma imkanı da bulunan bir eğitim kurumuna devam etmeye,\nd) Mahkûm olunan cezanın yarısından bir katına kadar süreyle, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya,\ne) Sağladığı hak ve yetkiler kötüye kullanılmak suretiyle veya gerektirdiği dikkat ve özen yükümlülüğüne aykırı davranılarak suç işlenmiş olması durumunda; mahkûm olunan cezanın yarısından bir katına kadar süreyle, ilgili ehliyet ve ruhsat belgelerinin geri alınmasına, belli bir meslek ve sanatı yapmaktan yasaklanmaya,\nMadde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
-    "soru": "TCK Genel Hükümler içinde Madde 50'in kurduğu temel kural aşağıdakilerden hangisidir?",
+    "mevzuatAlinti": "Madde 50- (1) Kısa süreli hapis cezası, suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; a) Adlî para cezasına, b) Mağdurun veya kamunun uğradığı zararın aynen iade, suçtan önceki hale getirme veya tazmin suretiyle, tamamen giderilmesine, c) En az iki yıl süreyle, bir meslek veya sanat edinmeyi sağlamak amacıyla, gerektiğinde barınma imkanı da bulunan bir eğitim kurumuna devam etmeye, d) Mahkûm olunan cezanın yarısından bir katına kadar süreyle, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, e) Sağladığı hak ve yetkiler kötüye kullanılmak suretiyle veya gerektirdiği dikkat ve özen yükümlülüğüne aykırı davranılarak suç işlenmiş olması durumunda; mahkûm olunan cezanın yarısından bir katına kadar süreyle, ilgili ehliyet ve ruhsat belgelerinin geri alınmasına, belli bir meslek ve sanatı yapmaktan yasaklanmaya, f) Mahkûm olunan cezanın yarısından bir katına kadar süreyle ve gönüllü olmak koşuluyla kamuya yararlı bir işte çalıştırılmaya, çevrilebilir.",
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre aşağıdakilerden hangisi kısa süreli hapis cezası yerine uygulanabilecek seçenek yaptırımlar arasında __sayılmamıştır__?**",
     "dogru": [
-      "Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına..."
+      "Tedavi ve denetimli serbestlik"
     ],
     "yanlis": [
-      "Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder.",
-      "Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz.",
-      "İki yıl veya daha az süreli hapis cezası ertelenebilir.",
-      "Adlî para cezası, beş günden az ve kanunda aksine hüküm bulunmayan hallerde yediyüzotuz günden fazla olmamak üzere belirlenen tam gün sayısının, bir gün karşılığı miktarla çarpılması suretiyle hesaplanır."
+      "Belirli etkinlikleri yapmaktan yasaklanma",
+      "Adli para cezası",
+      "Gönüllü olarak kamuya yararlı bir işte çalıştırılma",
+      "Zararın tazmin yoluyla tamamen giderilmesi"
     ],
-    "aciklama": "Kaynak: Madde 50\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 3.\nHükmün özü: Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına...\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 3. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına.\nSınavda ölçülen kritik ayrım: Kısa süreli hapis cezasına seçenek yaptırımlar kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 50 = Kısa süreli hapis cezasına seçenek yaptırımlar.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 87,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin ilk fıkrasında tedavi ve denetimli serbestlik birlikte bir seçenek yaptırım olarak yer almaz. Buna karşılık belirli etkinliklerden yasaklanma açıkça sayılmıştır. Kamuya yararlı bir işte çalışma için de gönüllülük aranır.",
     "alintiKapsamEski": 0.789,
     "alintiKapsamYeni": 0.895,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60616"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0048",
@@ -27677,34 +27690,41 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 49",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 49/2",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "49"
+        "madde": "49",
+        "fikra": "2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 49 – (1) Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz.\n(2) Hükmedilen bir yıl veya daha az süreli hapis cezası, kısa süreli hapis cezasıdır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu uyarınca cezalar, hapis cezaları ve adlî para cezası hakkında aşağıdaki ifadelerden hangisi mevzuat hükmünü yanlış yansıtır?",
+    "mevzuatAlinti": "(2) Hükmedilen bir yıl veya daha az süreli hapis cezası, kısa süreli hapis cezasıdır.",
+    "soru": "Aynı mahkeme iki ayrı dosyanın ilkinde tam bir yıl, ikincisinde bir yıl bir ay hapis cezasına hükmetmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu iki cezanın kısa süreli sayılması bakımından hangi değerlendirme doğrudur?**",
     "dogru": [
-      "Madde 49: Süreli hapis cezası: Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder."
+      "Yalnız ilk ceza kısa sürelidir."
     ],
     "yanlis": [
-      "Madde 51: Hapis cezasının ertelenmesi: İki yıl veya daha az süreli hapis cezası ertelenebilir.",
-      "Madde 52: Adlî para cezası: Adlî para cezası, beş günden az ve kanunda aksine hüküm bulunmayan hallerde yediyüzotuz günden fazla olmamak üzere belirlenen tam gün sayısının, bir gün karşılığı miktarla çarpılması suretiyle hesaplanır.",
-      "Madde 50: Kısa süreli hapis cezasına seçenek yaptırımlar: Kısa süreli hapis cezasına seçenek yaptırımlar.",
-      "Madde 51: Hapis cezasının ertelenmesi: Hapis cezasının ertelenmesi."
+      "Yalnız ikinci ceza kısa sürelidir.",
+      "İki ceza da kısa süreli hapis cezasıdır.",
+      "Her iki ceza da kısa süre sınırını aşar.",
+      "Her iki cezanın niteliği infazda geçen süreye bağlıdır."
     ],
-    "aciklama": "Kaynak: Madde 49\nHükmün bağlamı: cezalar, hapis cezaları ve adlî para cezası hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 49: Süreli hapis cezası: Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder.” biçimindedir. Kaynak hükümde doğru kural: Madde 49: Süreli hapis cezası: Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 49 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 49: Süreli hapis cezası: Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder.” biçimindedir. Kaynak hükümde doğru kural: Madde 49: Süreli hapis cezası: Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz.\nSınavda ölçülen kritik ayrım: Madde 49: Süreli hapis cezası hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 49 = Süreli hapis cezası.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 49. maddesinin ikinci fıkrasına göre kısa süreli hapis için bir yıllık sınır dahildir. İlk hüküm bu sınırdadır, ikinci hüküm ise sınırı bir ay aşar. Sınıflandırmada mahkemenin hükmettiği süre esas alınır.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:77143"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0039",
@@ -28022,37 +28042,44 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
+    "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-08",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 50",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "50"
+        "madde": "50",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 50 – (1) Kısa süreli hapis cezası, suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre;\nd) Mahkûm olunan cezanın yarısından bir katına kadar süreyle, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya,\ne) Sağladığı hak ve yetkiler kötüye kullanılmak suretiyle veya gerektirdiği dikkat ve özen yükümlülüğüne aykırı davranılarak suç işlenmiş olması durumunda; mahkûm olunan cezanın yarısından bir katına kadar süreyle, ilgili ehliyet ve ruhsat belgelerinin geri alınmasına, belli bir meslek ve sanatı yapmaktan yasaklanmaya,",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerine göre cezalar, hapis cezaları ve adlî para cezası konusunda aşağıdaki ifadelerden hangisi yanlıştır?",
+    "mevzuatAlinti": "Madde 50- (1) Kısa süreli hapis cezası, suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre;",
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre kısa süreli hapis cezasını seçenek yaptırıma çevirirken suçlunun kişiliği ile sosyal ve ekonomik durumu dışında hangi iki ölçüt kanunda açıkça sayılmıştır?**",
     "dogru": [
-      "Madde 50: Kısa süreli hapis cezasına seçenek yaptırımlar: Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz."
+      "Yargılama sürecindeki pişmanlık ve suçun işlenmesindeki özellikler"
     ],
     "yanlis": [
-      "Madde 45: Cezalar: Suç karşılığında uygulanan yaptırım olarak cezalar, hapis ve adlî para cezalarıdır.",
-      "Madde 46: Hapis cezaları: Hapis cezaları şunlardır: a) Ağırlaştırılmış müebbet hapis cezası.",
-      "Madde 47: Ağırlaştırılmış müebbet hapis cezası: Ağırlaştırılmış müebbet hapis cezası hükümlünün hayatı boyunca devam eder, kanun ve tüzükte belirtilen sıkı güvenlik rejimine göre çektirilir.",
-      "Madde 48: Müebbet hapis cezası: Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder."
+      "Soruşturmanın tamamlanma süresi ve suçun işlendiği yerdeki nüfus yoğunluğu",
+      "Mağdurun ekonomik durumu ve yargılama giderlerinin ödenme tarihi",
+      "Suçun öğrenilme biçimi ve mağdurun seçenek yaptırıma ilişkin tercihi",
+      "Mahkûmiyet kararının kesinleşme tarihi ve hükümlünün ikamet süresi"
     ],
-    "aciklama": "Kaynak: Madde 50\nHükmün bağlamı: cezalar, hapis cezaları ve adlî para cezası hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 50: Kısa süreli hapis cezasına seçenek yaptırımlar: Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz.” biçimindedir. Kaynak hükümde doğru kural: Madde 50: Kısa süreli hapis cezasına seçenek yaptırımlar: Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 50 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 50: Kısa süreli hapis cezasına seçenek yaptırımlar: Süreli hapis cezası, kanunda aksi belirtilmeyen hallerde bir aydan az, yirmi yıldan fazla olamaz.” biçimindedir. Kaynak hükümde doğru kural: Madde 50: Kısa süreli hapis cezasına seçenek yaptırımlar: Kısa süreli hapis cezası; suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; adlî para cezasına, zararın giderilmesine, en az iki yıl süreyle eğitim kurumuna devam etmeye, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, ilgili ehliyet/ruhsatın geri alınmasına.\nSınavda ölçülen kritik ayrım: Madde 50: Kısa süreli hapis cezasına seçenek yaptırımlar hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 50 = Kısa süreli hapis cezasına seçenek yaptırımlar.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 90,
-    "pasifNeden": "mukerrer-soru",
-    "denetimDurumu": "ayni-kok:eh-ek-adl-tck1-f-nal-neg-0006",
-    "pasif": true
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin ilk fıkrası, yargılama sırasında duyulan pişmanlığı ve suçun nasıl işlendiğini değerlendirmeye katar. Suçun işleniş özellikleri ile olayın sonradan nasıl öğrenildiği farklı konulardır. Mağdurun yaptırım tercihi de bu ölçütler arasında sayılmaz.",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40058",
+      "KS:60609",
+      "ST:136885"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0047",

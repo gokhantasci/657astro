@@ -2153,5 +2153,503 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-059",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Mahkeme, sekiz aylık hapis cezasını meslek edinme amacıyla bir eğitim kurumuna devam etme yaptırımına çevirecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre eğitim kurumuna devam süresi __en az__ ne kadar olmalıdır?**",
+    "dogru": [
+      "İki yıl"
+    ],
+    "yanlis": [
+      "Dört ay",
+      "Sekiz ay",
+      "Bir yıl",
+      "Bir yıl altı ay"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin birinci fıkrasının (c) bendi eğitime devam için iki yıllık alt sınır belirler. Bu süre, hükmedilen sekiz aylık hapis cezasıyla sınırlı değildir. Eğitim yaptırımında cezanın yarısını almak da dört aylık hatalı bir sonuca götürür.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 50- (1) Kısa süreli hapis cezası, suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; a) Adlî para cezasına, b) Mağdurun veya kamunun uğradığı zararın aynen iade, suçtan önceki hale getirme veya tazmin suretiyle, tamamen giderilmesine, c) En az iki yıl süreyle, bir meslek veya sanat edinmeyi sağlamak amacıyla, gerektiğinde barınma imkanı da bulunan bir eğitim kurumuna devam etmeye,\nçevrilebilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60617",
+      "ST:136658"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-060",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Bir suç için kanunda hapis ve adli para cezası seçimlik olarak öngörülmüştür. Mahkeme bu iki cezadan hapsi seçerek altı ay hapis cezasına hükmetmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hükmedilen cezanın adli para cezasına çevrilmesi bakımından hangi sonuç doğar?**",
+    "dogru": [
+      "Seçilen hapis cezası adli para cezasına çevrilmez."
+    ],
+    "yanlis": [
+      "Ceza kısa süreli olduğu için adli para cezasına çevrilir.",
+      "Hükümlü isterse hapis cezası adli para cezasına çevrilir.",
+      "Cezanın yarısı infaz edilince kalan kısım para cezasına çevrilir.",
+      "Mağdur onay verirse hapis cezası para cezasına çevrilir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin ikinci fıkrası, seçimlik yaptırımlar arasından hapis tercih edildiğinde sonradan adli para cezasına çevirmeyi engeller. Altı aylık cezanın kısa süreli olması bu engeli kaldırmaz. ",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Suç tanımında hapis cezası ile adlî para cezasının seçenek olarak öngörüldüğü hallerde, hapis cezasına hükmedilmişse; bu ceza artık adlî para cezasına çevrilmez.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60615"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-061",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Fiil tarihinde otuz beş yaşında olan ve daha önce hapis cezasına mahkûm edilmemiş bir kişi hakkında ilk kez hapis cezası verilecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yaşa özgü bir istisna bulunmayan bu olayda cezanın seçenek yaptırımlardan birine çevrilmesinin zorunlu olduğu __en uzun__ süre kaç gündür?**",
+    "dogru": [
+      "30"
+    ],
+    "yanlis": [
+      "15",
+      "20",
+      "45",
+      "60"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin üçüncü fıkrası, daha önce hapis cezasına mahkûm edilmemiş kişi için otuz gün ve altındaki cezaların çevrilmesini zorunlu tutar. Tam otuz gün de kapsamdadır. Kırk beş günlük bir cezanın kısa süreli olması tek başına zorunluluk doğurmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Daha önce hapis cezasına mahkûm edilmemiş olmak koşuluyla, mahkûm olunan otuz gün ve daha az süreli hapis cezası ile fiili işlediği tarihte onsekiz yaşını doldurmamış veya altmışbeş yaşını bitirmiş bulunanların mahkûm edildiği bir yıl veya daha az süreli hapis cezası, birinci fıkrada yazılı seçenek yaptırımlardan birine çevrilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40107",
+      "KS:60610"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-062",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Daha önce hapis cezasına mahkûm edilmemiş üç kişiye ayrı dosyalarda onar ay hapis cezası verilmiştir. Fiili işledikleri tarihte Deniz on yedi, Ekin kırk ve Selim altmış altı yaşındadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kimlerin cezalarının yaşları nedeniyle seçenek yaptırımlardan birine çevrilmesi zorunludur?**",
+    "dogru": [
+      "Deniz ve Selim"
+    ],
+    "yanlis": [
+      "Deniz ve Ekin",
+      "Ekin ve Selim",
+      "Yalnızca Deniz",
+      "Deniz, Ekin ve Selim"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin üçüncü fıkrasında fiil tarihinde on sekiz yaşını doldurmamış veya altmış beş yaşını bitirmiş kişiler için sınır bir yıldır. Deniz ve Selim bu kapsama girer. Ekin için on aylık ceza genel otuz günlük sınırı aştığından zorunlu çevirme koşulu oluşmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Daha önce hapis cezasına mahkûm edilmemiş olmak koşuluyla, mahkûm olunan otuz gün ve daha az süreli hapis cezası ile fiili işlediği tarihte onsekiz yaşını doldurmamış veya altmışbeş yaşını bitirmiş bulunanların mahkûm edildiği bir yıl veya daha az süreli hapis cezası, birinci fıkrada yazılı seçenek yaptırımlardan birine çevrilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40150",
+      "KS:40165",
+      "KS:60607",
+      "KS:60611"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-063",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "4"
+      }
+    ],
+    "soru": "İki ayrı dosyada ikişer yıl hapis cezasına hükmedilmiştir. İlk suç basit taksirle, ikinci suç bilinçli taksirle işlenmiştir. Her iki dosyada da adli para cezasına çevirmenin diğer koşulları gerçekleşmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre uzun süreli hapis cezasını adli para cezasına çevirme imkânından hangi durumda yararlanılabilir?**",
+    "dogru": [
+      "Basit taksirle işlenen suçta"
+    ],
+    "yanlis": [
+      "Bilinçli taksirle işlenen suçta",
+      "İki dosyada da doğrudan",
+      "İki dosyada da mağdurun onayıyla",
+      "İki dosyada da zararın giderilmesiyle"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin dördüncü fıkrası, taksirli suçlarda uzun süreli hapsin de adli para cezasına çevrilebilmesine imkân verir. Bilinçli taksir bu özel hükmün dışında tutulmuştur. İki yıllık cezalar bakımından bu nedenle ilk dosyada çevirme mümkündür.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Taksirli suçlardan dolayı hükmolunan hapis cezası uzun süreli de olsa; bu ceza, diğer koşulların varlığı halinde, birinci fıkranın (a) bendine göre adlî para cezasına çevrilebilir. Ancak, bu hüküm, bilinçli taksir halinde uygulanmaz.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60608"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-064",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "6"
+      }
+    ],
+    "soru": "Kısa süreli hapis cezası seçenek tedbire çevrilmiş, hüküm kesinleşmiş ve Cumhuriyet savcılığı hükümlüye tebligat yapmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre seçenek tedbirin gereklerini yerine getirmeye başlamak için tebligattan itibaren kaç günlük süre öngörülmüştür?**",
+    "dogru": [
+      "30"
+    ],
+    "yanlis": [
+      "10",
+      "15",
+      "20",
+      "60"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin altıncı fıkrası, savcılığın tebligatından sonra otuz gün içinde tedbire başlanmasını arar. Hükmün kesinleşmesi tebligattan önceki aşamadır. Süreyi kesinleşme tarihinden başlatmak hükümlünün kullanabileceği zamanı kısaltır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(6) Hüküm kesinleştikten sonra Cumhuriyet savcılığınca yapılan tebligata rağmen otuz gün içinde seçenek tedbirin gereklerinin yerine getirilmesine başlanmaması veya başlanıp da devam edilmemesi halinde, infaz hâkimliği kısa süreli hapis cezasının tamamen veya kısmen infazına karar verir ve bu karar derhal infaz edilir. Bu durumda, beşinci fıkra hükmü uygulanmaz.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40068",
+      "KS:60612"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-065",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "6"
+      }
+    ],
+    "soru": "Hükümlü, kısa süreli hapis cezasının çevrildiği seçenek tedbire süresinde başlamış ancak elinde olmayan bir neden bulunmaksızın tedbiri uygulamayı bırakmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kısa süreli hapis cezasının tamamen veya kısmen infazına hangi merci karar verir?**",
+    "dogru": [
+      "İnfaz hâkimliği"
+    ],
+    "yanlis": [
+      "Hükmü veren mahkeme",
+      "Cumhuriyet başsavcılığı",
+      "Sulh ceza hâkimliği",
+      "Denetimli serbestlik müdürlüğü"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin altıncı fıkrası, tedbire başlandıktan sonra devam edilmemesini de kapsar. Hapis cezasının ne ölçüde infaz edileceğini infaz hâkimliği kararlaştırır. Savcılığın tebligatı yapması bu karar yetkisini savcılığa vermez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(6) Hüküm kesinleştikten sonra Cumhuriyet savcılığınca yapılan tebligata rağmen otuz gün içinde seçenek tedbirin gereklerinin yerine getirilmesine başlanmaması veya başlanıp da devam edilmemesi halinde, infaz hâkimliği kısa süreli hapis cezasının tamamen veya kısmen infazına karar verir ve bu karar derhal infaz edilir. Bu durumda, beşinci fıkra hükmü uygulanmaz.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60613"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-066",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/7",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "7"
+      }
+    ],
+    "soru": "Hükümlünün devam ettiği eğitim kurumu kapanmış ve hükmedilen seçenek tedbirin hükümlünün elinde olmayan nedenlerle yerine getirilemediği saptanmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu durumda hangi işlem yapılır?**",
+    "dogru": [
+      "İnfaz hâkimliği tedbiri değiştirir."
+    ],
+    "yanlis": [
+      "Hükmü veren mahkeme tedbiri değiştirir.",
+      "Cumhuriyet savcısı tedbiri sona erdirir.",
+      "İnfaz hâkimliği hapis cezasının tamamını infaz ettirir.",
+      "Denetimli serbestlik müdürlüğü yeni bir yaptırım belirler."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin yedinci fıkrası, hükümlünün iradesi dışında ortaya çıkan imkânsızlıkta tedbiri değiştirme görevini infaz hâkimliğine verir. Eğitim kurumunun kapanması hükümlünün tedbiri kendi isteğiyle bırakmasından farklıdır. Bu nedenle doğrudan hapis cezasının infazına geçilmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(7) Hükmedilen seçenek tedbirin hükümlünün elinde olmayan nedenlerle yerine getirilememesi durumunda, infaz hâkimliğince tedbir değiştirilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40117",
+      "KS:60614"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-067",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Mahkeme, kısa süreli hapis cezasının yerine mağdurun zararının giderilmesine karar vermeyi değerlendirmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu seçenek yaptırımın kapsamı bakımından hangi ifade doğrudur?**",
+    "dogru": [
+      "Zararın tazmin yoluyla tamamen giderilmesi mümkündür."
+    ],
+    "yanlis": [
+      "Zararın yarısının ödenmesi yaptırımın tamamlanması için yeterlidir.",
+      "Zararın giderilmesi için mağdura aynen iade yapılması zorunludur.",
+      "Ödeme tutarı hükümlünün bir aylık kazancıyla sınırlıdır.",
+      "Zararın dörtte birinin karşılanmasıyla yükümlülük sona erer."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin birinci fıkrasının (b) bendi, mağdurun veya kamunun zararının bütünüyle karşılanmasını arar. Aynen iade ve suçtan önceki hâle getirme yanında tazmin de mümkündür. Giderim yönteminin seçilebilmesi kısmi ödemeyi yeterli kılmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 50- (1) Kısa süreli hapis cezası, suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; a) Adlî para cezasına, b) Mağdurun veya kamunun uğradığı zararın aynen iade, suçtan önceki hale getirme veya tazmin suretiyle, tamamen giderilmesine,\nçevrilebilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-068",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Sekiz aylık hapis cezası, belirli etkinlikleri yapmaktan yasaklanma yaptırımına çevrilecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yasaklama süresinin alt ve üst sınırları __sırasıyla__ kaç aydır?**",
+    "dogru": [
+      "4 ve 8"
+    ],
+    "yanlis": [
+      "2 ve 8",
+      "4 ve 12",
+      "6 ve 12",
+      "8 ve 16"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin birinci fıkrasının (d) bendinde sürenin alt sınırı hükmedilen cezanın yarısı, üst sınırı cezanın bir katıdır. Sekiz ayın yarısı dört aydır. Bir katı sekiz ay olduğundan ceza süresini ikiyle çarpmak üst sınırı hatalı biçimde on altı aya çıkarır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 50- (1) Kısa süreli hapis cezası, suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre;\nd) Mahkûm olunan cezanın yarısından bir katına kadar süreyle, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya,\nçevrilebilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-069",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Mahkeme kısa süreli hapis cezasını ilgili ruhsat belgesinin geri alınmasına çevirmeyi değerlendirmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre aşağıdaki olgulardan hangisi bu yaptırım için suç ile ruhsat arasında aranan bağlantıyı kurar?**",
+    "dogru": [
+      "Suçun ruhsatın sağladığı yetki kötüye kullanılarak işlenmesi"
+    ],
+    "yanlis": [
+      "Suçun ruhsat başvurusunun yapıldığı ilde işlenmiş olması",
+      "Suçun ruhsat yenileme başvurusundan hemen sonra işlenmesi",
+      "Ruhsat harcının suçun işlendiği tarihte henüz ödenmemiş olması",
+      "Ruhsat sahibinin suç tarihinde birden fazla işyerinin bulunması"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin birinci fıkrasının (e) bendi, yetkinin kötüye kullanılması veya gereken dikkat ve özenin gösterilmemesiyle işlenen suçları kapsar. Ruhsat yetkisinin suçta kullanılması bu bağı kurar. Suçun ruhsatın yenilendiği tarihe yakın işlenmesi tek başına yeterli olmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 50- (1) Kısa süreli hapis cezası, suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre;\ne) Sağladığı hak ve yetkiler kötüye kullanılmak suretiyle veya gerektirdiği dikkat ve özen yükümlülüğüne aykırı davranılarak suç işlenmiş olması durumunda; mahkûm olunan cezanın yarısından bir katına kadar süreyle, ilgili ehliyet ve ruhsat belgelerinin geri alınmasına, belli bir meslek ve sanatı yapmaktan yasaklanmaya,\nçevrilebilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-070",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Kısa süreli hapis cezasının kamuya yararlı bir işte çalıştırılmaya çevrilmesi için işin yapılacağı kurum uygun yer bulunduğunu bildirmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hükümlü yönünden ayrıca hangi koşul aranır?**",
+    "dogru": [
+      "Gönüllü olması"
+    ],
+    "yanlis": [
+      "Meslek sahibi olması",
+      "İşsiz olarak kayıtlı bulunması",
+      "Kamu görevinde çalışmış olması",
+      "Mesleki eğitim belgesi sunması"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin birinci fıkrasının (f) bendi, kamuya yararlı işte çalıştırmayı kişinin gönüllü olmasına bağlar. Kurumda yer bulunması hükümlünün iradesinin yerine geçmez. Meslek sahibi olmak da bu bentte gönüllülüğe alternatif bir koşul olarak düzenlenmemiştir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 50- (1) Kısa süreli hapis cezası, suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre;\nf) Mahkûm olunan cezanın yarısından bir katına kadar süreyle ve gönüllü olmak koşuluyla kamuya yararlı bir işte çalıştırılmaya, çevrilebilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-071",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Kısa süreli hapis cezası belirli yerlere gitmekten yasaklanma tedbirine çevrilmiştir. Hükümlü tedbirin gereklerini yerine getirmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre uygulamada asıl mahkûmiyet hangisidir?**",
+    "dogru": [
+      "Çevrilen tedbir"
+    ],
+    "yanlis": [
+      "İlk hapis cezası",
+      "Eş değer para cezası",
+      "Hapis ve tedbir birlikte",
+      "Hapsin infaz edilmeyen kısmı"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin beşinci fıkrasında uygulamada esas alınacak mahkûmiyet, çevirme sonucunda belirlenen yaptırımdır. Bu olayda hükümlü yasaklama tedbirini yerine getirmiştir. İlk hapis cezası ayrıca tedbire eklenmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(5) Uygulamada asıl mahkûmiyet, bu madde hükümlerine göre çevrilen adlî para cezası veya tedbirdir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]
