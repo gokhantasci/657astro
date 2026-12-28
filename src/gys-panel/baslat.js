@@ -131,6 +131,11 @@ export async function baslat(){
         body:JSON.stringify({istekId:crypto.randomUUID(),soruId,dogru,surum}),keepalive:true,signal:AbortSignal.timeout(5000)}).catch(()=>{})
     },
     resource:async path=>reply(await resources(path)),
+    async previewBook(frame,html){
+      const {kitapOnizle,kitapMi}=await import('../scripts/gys-kitap-sayfa')
+      if(!kitapMi(html))throw Error('Kitap sayfaları oluşturulamadı')
+      return kitapOnizle(frame,html)
+    },
     document:resources
   }
   const js=document.createElement('script')

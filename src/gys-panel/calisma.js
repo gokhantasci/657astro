@@ -1979,6 +1979,7 @@ async function showSources(p,u){
    if(!mode)return
    if(mode==='solve'){if(!d.hidden)closeSource();progress.unitTests?.[u[4]]?examPage(u[4]):setupTest(u);return}
    revoke()
+   d.classList.toggle('bookView',mode==='kitap')
    d.classList.toggle('studio',mode==='deneme')
    const group=groups.find(g=>g[2]===mode)
    d.innerHTML='<header class="sourceTop"><div><h2>'+esc(group?.[0]||(mode==='kitap'?'Mevzuat kitabı':'Deneme kitapçığı'))+'</h2><small>'+esc(p.name)+' › '+esc(u[0])+'</small></div><button class="close" aria-label="Konuya dön">← Geri</button></header>'+
@@ -2024,8 +2025,15 @@ async function showSources(p,u){
    if(mode==='kitap'){
     const jump=document.createElement('button')
     jump.textContent='İçindekiler';jump.className='link'
-    jump.onclick=()=>{viewPDF(false);frame.contentDocument.querySelector('.icindekiler')?.scrollIntoView()}
-    body.querySelector('.docActions').append(jump)
+    jump.id='bookIndex'
+    jump.onclick=()=>{
+     const page=frame.contentDocument.querySelector('.mk-icindekiler-ad')?.closest('.sayfa')
+     if(page)frame.contentWindow.scrollBy(0,page.getBoundingClientRect().top-8)
+    }
+    body.querySelector('.docActions').append($('printBook'))
+    $('printBook').className='primary'
+    jump.className='link indexButton'
+    body.querySelector('.docActions').insertBefore(jump,$('printBook'))
    }
    if(mode==='deneme'){
     const actions=body.querySelector('.docActions'),dest=body.querySelector('.sourceTop')
@@ -2071,6 +2079,24 @@ async function showSources(p,u){
     $('printBook').disabled=true
     const solve=body.querySelector('#solvePaper')
     if(solve)solve.disabled=true
+    if(mode==='kitap'){
+     const jump=$('bookIndex')
+     jump.disabled=true
+     frame.style.visibility='hidden'
+     gysPanel.document(src).then(async html=>{
+      if(step!==serial||!frame.isConnected)return
+      const info=await gysPanel.previewBook(frame,html)
+      if(step!==serial||!frame.isConnected)return
+      if(!info?.sayfa)throw Error('Kitap boş')
+      const doc=frame.contentDocument
+      const summary=doc.querySelector('.mk-not')?.dataset.ozet||'Mevzuat kitabı'
+      status.textContent=summary+' · '+info.sayfa+' sayfa'
+      frame.style.visibility=''
+      jump.disabled=!doc.querySelector('.mk-icindekiler-ad')
+      print.disabled=false
+     }).catch(()=>{if(step===serial)status.textContent='Kitap hazırlanamadı. Lütfen tekrar deneyin.'})
+     return
+    }
     frame.onload=()=>{
      const doc=frame.contentDocument
      if(!doc?.body||!doc.title){status.textContent='Belge hazırlanamadı.';return}
@@ -2093,8 +2119,7 @@ async function showSources(p,u){
      style.textContent='@media screen{.kitap-arac,.printDoc{display:none!important}body{zoom:'+Math.min(1,frame.clientWidth/840)+'}}'
      doc.head.append(style)
 
-     const summary=mode==='kitap'?(doc.querySelector('.mk-not')?.dataset.ozet||'Mevzuat kitabı'):amount+' soru'
-     status.textContent=summary+' · '+size+' pt'
+     status.textContent=amount+' soru · '+size+' pt'
      print.disabled=false
     }
     gysPanel.document(src).then(html=>{

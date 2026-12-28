@@ -91,5 +91,11 @@ export function prepareIndex(html){
  .icindekiler ol>li{grid-template-columns:7mm 1fr}
  .pageRef{display:inline-block;white-space:nowrap;text-align:right;width:14mm;flex:none;color:#12695f;font:600 8.5pt Arial}
  .mk-not{border-left:0;padding-left:0}
+ body[data-kitap] .toc-aralik [data-no],body[data-kitap] .toc-ad [data-no]{color:#12695f}
+ @media screen{
+  body[data-kitap]{background:#d7dee2}
+  .sayfa{box-shadow:0 1px 6px #102a3730}
+ }
+ @media print{html,body[data-kitap]{height:auto!important;overflow:visible!important}.sayfa{box-shadow:none}}
  </style></head>`)
 }
