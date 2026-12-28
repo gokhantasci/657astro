@@ -4715,7 +4715,8 @@
       "kamusinav_sorular.txt"
     ],
     "kaynakSoruIds": [
-      "KS:40052"
+      "KS:40052",
+      "KS:60698"
     ]
   },
   {
@@ -4810,7 +4811,9 @@
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor",
     "kaynakSoruIds": [
-      "KS:40089"
+      "KS:40089",
+      "KS:60695",
+      "KS:41329"
     ],
     "kaynakHavuzlari": [
       "kamusinav_sorular.txt"
@@ -5943,6 +5946,355 @@
     "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "(2) Suçun olası kastla ya da bilinçli taksirle işlenmesi nedeniyle indirim veya artırım, birinci fıkra hükmüne göre belirlenen ceza üzerinden yapılır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-153",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 68/1, 68/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Türkiye’de işlediği fiil sırasında on dört yaşında olan bir kişi hakkında altı yıl hapis cezasına hükmedilmiştir. Karar, kişi on altı yaşındayken kesinleşmiş ve henüz infaza başlanmamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu mahkûmiyet için ceza zamanaşımı süresi ne kadardır?**",
+    "dogru": [
+      "10 yıl"
+    ],
+    "yanlis": [
+      "5 yıl",
+      "8 yıl",
+      "13 yıl 4 ay",
+      "20 yıl"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 68. maddesinin ilk fıkrasında altı yıllık hapis için yirmi yıllık süre öngörülür. İkinci fıkra gereğince fiil tarihinde on dört yaşında olan kişi için bunun yarısı alınır. Kesinleşme tarihindeki yaşa bakarak üçte iki oranını uygulamak hatalı olur.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 68- (1) Bu maddede yazılı cezalar aşağıdaki sürelerin geçmesiyle infaz edilmez: a) Ağırlaştırılmış müebbet hapis cezalarında kırk yıl. b) Müebbet hapis cezalarında otuz yıl. c) Yirmi yıl ve daha fazla süreli hapis cezalarında yirmidört yıl. d) Beş yıldan fazla hapis cezalarında yirmi yıl. e) Beş yıla kadar hapis ve adlî para cezalarında on yıl. (2) Fiili işlediği sırada oniki yaşını doldurmuş olup da onbeş yaşını doldurmamış olanlar hakkında, bu sürelerin yarısının; onbeş yaşını doldurmuş olup da onsekiz yaşını doldurmamış olan kişiler hakkında ise, üçte ikisinin geçmesiyle ceza infaz edilmez.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "KS:40159",
+      "KS:60699"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-154",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 41/1, 41/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "41",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "41",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Birlikte suç işleyen iki kişiden biri gönüllü olarak vazgeçip suçu önlemek için bütün çabasını göstermiştir. Diğeri icraya devam etmiş, ancak suç bu çabadan bağımsız bir nedenle tamamlanamamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre gönüllü vazgeçme hükümlerinin uygulanması bakımından hangi sonuç doğar?**",
+    "dogru": [
+      "Yalnız gönüllü vazgeçen suç ortağı yararlanır."
+    ],
+    "yanlis": [
+      "Suç tamamlanmadığı için iki ortak da yararlanır.",
+      "Suç başka nedenle önlendiği için iki ortak da yararlanamaz.",
+      "İcraya devam eden ortağın onayıyla vazgeçme geçerlilik kazanır.",
+      "İki ortak da ancak suçtan doğan zararı giderirse yararlanabilir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 41. maddesinin ikinci fıkrası suçun başka bir nedenle önlenmesi durumunda da vazgeçen ortağı korur. Bu nedenle önleme çabasının sonuca doğrudan yol açması gerekmez. İlk fıkra uyarınca icrayı sürdüren ortak bu korumadan yararlanamaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 41- (1) İştirak halinde işlenen suçlarda, sadece gönüllü vazgeçen suç ortağı, gönüllü vazgeçme hükümlerinden yararlanır. (2) Suçun; a) Gönüllü vazgeçenin gösterdiği gayreti dışında başka bir sebeple işlenmemiş olması, b) Gönüllü vazgeçenin bütün gayretine rağmen işlenmiş olması, Hallerinde de gönüllü vazgeçme hükümleri uygulanır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:130870",
+      "ST:136895"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-155",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 35/1, 36/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "35",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "36",
+        "fikra": "1"
+      }
+    ],
+    "soru": "İki ayrı olayda failler elverişli hareketlerle suçun icrasına doğrudan başlamıştır. İlk olayda fail, iradesi dışında üçüncü bir kişinin müdahalesiyle durdurulmuştur. İkincisinde fail kendi çabasıyla neticeyi önlemiştir. Tamamlanan kısımlar ayrı bir suç oluşturmamaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu iki olay __sırasıyla__ hangi kavramlarla açıklanır?**",
+    "dogru": [
+      "Suça teşebbüs ve gönüllü vazgeçme"
+    ],
+    "yanlis": [
+      "Gönüllü vazgeçme ve suça teşebbüs",
+      "Hazırlık hareketi ve gönüllü vazgeçme",
+      "Suça teşebbüs ve tamamlanmış suç",
+      "Gönüllü vazgeçme ve hazırlık hareketi"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 35. maddesine göre ilk fail doğrudan icraya başlamış ve dış müdahale nedeniyle suçu tamamlayamamıştır. İkinci fail ise sonucu kendi çabasıyla önlediği için 36. maddeden yararlanır. Her iki olayda da sonuç gerçekleşmemiş olsa bile bunu önleyen etken farklıdır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 35- (1) Kişi, işlemeyi kastettiği bir suçu elverişli hareketlerle doğrudan doğruya icraya başlayıp da elinde olmayan nedenlerle tamamlayamaz ise teşebbüsten dolayı sorumlu tutulur. Madde 36- (1) Fail, suçun icra hareketlerinden gönüllü vazgeçer veya kendi çabalarıyla suçun tamamlanmasını veya neticenin gerçekleşmesini önlerse, teşebbüsten dolayı cezalandırılmaz; fakat tamam olan kısım esasen bir suç oluşturduğu takdirde, sadece o suça ait ceza ile cezalandırılır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:110405"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-156",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 39/2, 40/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "39",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "40",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Bir kişi, suç işlemeye karar vermiş arkadaşına kullanacağı aracı bilerek sağlamıştır. Arkadaşı hazırlıkları bitirmiş ancak henüz doğrudan icraya başlamadan yakalanmıştır. Aracın sağlanması başlı başına suç oluşturmamaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre aracı sağlayanın bu suça iştirakten sorumluluğu bakımından hangi değerlendirme doğrudur?**",
+    "dogru": [
+      "Suç teşebbüs aşamasına varmadığı için sorumluluk doğmaz."
+    ],
+    "yanlis": [
+      "Araç teslim edildiği anda yardım eden sıfatıyla sorumluluk doğar.",
+      "Hazırlıklar bittiğinde yardım eden sıfatıyla sorumluluk doğar.",
+      "Aracın sağlanması kişiyi doğrudan fail olarak sorumlu kılar.",
+      "Failin önceden karar vermesi araç sağlayanı azmettiren yapar."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 39. maddesi suçta kullanılan araçları sağlamayı yardım biçimleri arasında sayar. Ancak 40. maddenin üçüncü fıkrası iştirak sorumluluğu için suçun teşebbüse ulaşmasını arar. Hazırlığın bitmesi bu eşiğin geçildiğini göstermez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Aşağıdaki hallerde kişi işlenen suçtan dolayı yardım eden sıfatıyla sorumlu olur: a) Suç işlemeye teşvik etmek veya suç işleme kararını kuvvetlendirmek veya fiilin işlenmesinden sonra yardımda bulunacağını vaat etmek. b) Suçun nasıl işleneceği hususunda yol göstermek veya fiilin işlenmesinde kullanılan araçları sağlamak. c) Suçun işlenmesinden önce veya işlenmesi sırasında yardımda bulunarak icrasını kolaylaştırmak. (3) Suça iştirakten dolayı sorumlu tutulabilmek için ilgili suçun en azından teşebbüs aşamasına varmış olması gerekir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:137005"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-157",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 40/2, 39/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "40",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "39",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Özgü bir suç için gereken özel niteliği taşımayan bir kişi, suç işlemeye zaten karar vermiş olan özel nitelikli faile suçun nasıl işleneceğini anlatmış ve bu kararı kuvvetlendirmiştir. Fail suçu tamamlamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yol gösteren kişinin bu suçtaki sıfatı nedir?**",
+    "dogru": [
+      "Yardım eden"
+    ],
+    "yanlis": [
+      "Azmettiren",
+      "Müşterek fail",
+      "Dolaylı fail",
+      "Doğrudan fail"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 40. maddesinin ikinci fıkrası özgü suçta fail olmayı özel niteliğin varlığına bağlar. Suç kararı önceden alındığı için olayda azmettirme yoktur. Yol gösterme ve mevcut kararı kuvvetlendirme 39. maddeye göre yardım sayılır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Özgü suçlarda, ancak özel faillik niteliğini taşıyan kişi fail olabilir. Bu suçların işlenişine iştirak eden diğer kişiler ise azmettiren veya yardım eden olarak sorumlu tutulur. (2) Aşağıdaki hallerde kişi işlenen suçtan dolayı yardım eden sıfatıyla sorumlu olur: a) Suç işlemeye teşvik etmek veya suç işleme kararını kuvvetlendirmek veya fiilin işlenmesinden sonra yardımda bulunacağını vaat etmek. b) Suçun nasıl işleneceği hususunda yol göstermek veya fiilin işlenmesinde kullanılan araçları sağlamak. c) Suçun işlenmesinden önce veya işlenmesi sırasında yardımda bulunarak icrasını kolaylaştırmak.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:77277"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-158",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 42/1, 44/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "42",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "44",
+        "fikra": "1"
+      }
+    ],
+    "soru": "İlk olayda bir suç diğerinin ağırlaştırıcı nedenini oluşturduğu için davranış tek fiil sayılmıştır. İkinci olayda tek fiille birbirinden farklı iki bağımsız suç oluşmuş, özel bir içtima hükmü bulunmadığı saptanmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu olaylara __sırasıyla__ hangi hükümler uygulanır?**",
+    "dogru": [
+      "Bileşik suç ve fikrî içtima"
+    ],
+    "yanlis": [
+      "Fikrî içtima ve bileşik suç",
+      "Zincirleme suç ve fikrî içtima",
+      "Bileşik suç ve zincirleme suç",
+      "Fikrî içtima ve zincirleme suç"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 42. maddesi ilk olayda suçlardan birinin diğerinin ağırlaştırıcı nedeni olmasını bileşik suç kapsamında düzenler. İkinci olayda bu ilişki bulunmadığından 44. madde uyarınca en ağır cezayı gerektiren suç esas alınır. İki olayda da tek fiilden söz edilmesi aynı kuralın uygulanmasını gerektirmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 42- (1) Biri diğerinin unsurunu veya ağırlaştırıcı nedenini oluşturması dolayısıyla tek fiil sayılan suça bileşik suç denir. Bu tür suçlarda içtima hükümleri uygulanmaz. Madde 44- (1) İşlediği bir fiil ile birden fazla farklı suçun oluşmasına sebebiyet veren kişi, bunlardan en ağır cezayı gerektiren suçtan dolayı cezalandırılır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-159",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 43/1, 43/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "43",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "43",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Zincirleme suç hükümlerinin uygulanacağı bir dosyada artırım öncesi hapis cezası sekiz yıl olarak belirlenmiştir. Başka bir artırım veya indirim yapılmayacaktır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre artırımdan sonra verilebilecek hapis cezası __en az__ ve __en çok__ kaç yıldır?**",
+    "dogru": [
+      "10 ve 14"
+    ],
+    "yanlis": [
+      "9 ve 12",
+      "10 ve 12",
+      "12 ve 14",
+      "12 ve 16"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 43. maddesinin ilk fıkrasındaki artırımın alt sınırı dörtte bir, üst sınırı dörtte üçtür. Sekiz yılın dörtte biri iki, dörtte üçü altı yıldır. Bu miktarlar başlangıç cezasına eklendiğinde on ve on dört yıllık sınırlar bulunur.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 43- (1) Bir suç işleme kararının icrası kapsamında, değişik zamanlarda bir kişiye karşı aynı suçun birden fazla işlenmesi durumunda, bir cezaya hükmedilir. Ancak bu ceza, dörtte birinden dörtte üçüne kadar artırılır. Bir suçun temel şekli ile daha ağır veya daha az cezayı gerektiren nitelikli şekilleri, aynı suç sayılır. (Ek cümle: 29/6/2005 – 5377/6 md.) Mağduru belli bir kişi olmayan suçlarda da bu fıkra hükmü uygulanır. (3) Kasten öldürme, kasten yaralama, işkence ve yağma suçlarında bu madde hükümleri uygulanmaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-160",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 68/1, 68/2, 68/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Fiili işlediğinde on dört yaşında olan bir hükümlünün altı yıllık hapis cezasının infazı, bir yılı tamamlandığı gün kesintiye uğramıştır. Hükümlü kesinti tarihinde on sekiz yaşını doldurmuştur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kesinti gününden itibaren hesaplanacak ceza zamanaşımı süresi kaç yıldır?**",
+    "dogru": [
+      "5 yıl"
+    ],
+    "yanlis": [
+      "3 yıl",
+      "6 yıl",
+      "10 yıl",
+      "20 yıl"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 68. maddesinin beşinci fıkrası kesintiden sonra kalan beş yılı esas alır. İlk fıkrada bu miktara karşılık gelen on yıllık süre, ikinci fıkra uyarınca fiil tarihindeki yaş nedeniyle yarıya iner. Kesinti tarihinde yetişkin olmak bu indirimi ortadan kaldırmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 68- (1) Bu maddede yazılı cezalar aşağıdaki sürelerin geçmesiyle infaz edilmez: a) Ağırlaştırılmış müebbet hapis cezalarında kırk yıl. b) Müebbet hapis cezalarında otuz yıl. c) Yirmi yıl ve daha fazla süreli hapis cezalarında yirmidört yıl. d) Beş yıldan fazla hapis cezalarında yirmi yıl. e) Beş yıla kadar hapis ve adlî para cezalarında on yıl. (2) Fiili işlediği sırada oniki yaşını doldurmuş olup da onbeş yaşını doldurmamış olanlar hakkında, bu sürelerin yarısının; onbeş yaşını doldurmuş olup da onsekiz yaşını doldurmamış olan kişiler hakkında ise, üçte ikisinin geçmesiyle ceza infaz edilmez. (5) Ceza zamanaşımı, hükmün kesinleştiği veya infazın herhangi bir suretle kesintiye uğradığı günden itibaren işlemeye başlar ve kalan ceza miktarı esas alınarak süre hesaplanır.",
     "kaynakTuru": "ozgun",
     "uretenModel": "gpt-6-codex",
     "pasif": true,

@@ -22254,7 +22254,13 @@
     "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 35. maddesinin ilk fıkrasında teşebbüs için hazırlık aşamasının geçilerek doğrudan icraya başlanması aranır. Olayda icra başlamış ve dış müdahaleyle kesilmiştir. Fail kendi iradesiyle durmadığı için gönüllü vazgeçme söz konusu olmaz.",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
-    "pasifNeden": "yeniden-inceleme-bekliyor"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakSoruIds": [
+      "KS:86600"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0033",
@@ -22496,7 +22502,8 @@
       "kamusinav_sorular.txt"
     ],
     "kaynakSoruIds": [
-      "KS:60592"
+      "KS:60592",
+      "KS:40154"
     ]
   },
   {
@@ -22544,7 +22551,8 @@
     ],
     "kaynakSoruIds": [
       "ST:115340",
-      "ST:115587"
+      "ST:115587",
+      "ST:136894"
     ]
   },
   {
@@ -22593,7 +22601,8 @@
     ],
     "kaynakSoruIds": [
       "KS:60595",
-      "ST:136915"
+      "ST:136915",
+      "KS:40130"
     ]
   },
   {
@@ -22643,7 +22652,8 @@
     "kaynakSoruIds": [
       "KS:60599",
       "ST:20540",
-      "ST:77303"
+      "ST:77303",
+      "KS:40120"
     ]
   },
   {
@@ -22690,7 +22700,8 @@
       "kamusinav_sorular.txt"
     ],
     "kaynakSoruIds": [
-      "KS:60600"
+      "KS:60600",
+      "KS:40115"
     ]
   },
   {
@@ -25545,7 +25556,8 @@
     "kaynakSoruIds": [
       "KS:40108",
       "KS:60596",
-      "ST:77251"
+      "ST:77251",
+      "KS:87337"
     ]
   },
   {
@@ -28556,10 +28568,12 @@
     "pasifNeden": "yeniden-inceleme-bekliyor",
     "uretenModel": "gpt-6-codex",
     "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
       "sorular.txt"
     ],
     "kaynakSoruIds": [
-      "ST:77164"
+      "ST:77164",
+      "KS:87223"
     ]
   },
   {
