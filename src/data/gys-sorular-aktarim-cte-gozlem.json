@@ -7841,5 +7841,392 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-182",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 31/1, 33/2",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "31",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-gozlem",
+    "madde": "33",
+    "fikra": "2"
+   }
+  ],
+  "soru": "İki yıldır ceza infaz kurumunda bulunan 72 yaşındaki bir hükümlü, değerlendirme döneminde destekleyici bir programa katılmış ve başka bir davranışı nedeniyle disiplin cezası almıştır.\n\n**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu iki kayıt gelişim puanlamasına nasıl yansır?**",
+  "dogru": [
+   "Katılıma artı puan verilir, cezaya eksi puan verilmez."
+  ],
+  "yanlis": [
+   "Katılıma artı puan verilir, cezaya da eksi puan verilir.",
+   "Katılıma artı puan verilmez, cezaya eksi puan verilir.",
+   "Katılım ve ceza için puanlama bir sonraki döneme bırakılır.",
+   "Katılım ve ceza kayıtları dönem puanının dışında tutulur."
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 31. maddesi destekleyici programa katılımı olumlu bir unsur sayar. 33. maddedeki yaş istisnası 72 yaşındaki hükümlüyü ceza puanından korur. Disiplin cezası kayıtlarda kalsa da puan düşürmez ve programa katılımın puanlanmasına engel olmaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 31 – (1) Hükmün infazına başlanması ile birlikte, ceza infaz kurumlarında bulunduğu süre içerisindeki tutum ve davranışları, kurum düzeni ve güvenliğine katkısı, yükümlülüklerini yerine getirmesi ile yürütülen iyileştirme ve topluma kazandırma programlarına katılımı sonucunda hükümlünün gösterdiği gelişim ölçülerek puanlanır. Bu amaçla hükümlülerin; a) Katıldıkları eğitim-öğretim faaliyetleri, psiko-sosyal yardım programları, destekleyici programlar ile infaz sürecindeki tutum ve davranışları “artı puan”, b) Aldığı disiplin cezaları “eksi puan”, şeklinde puanlanarak iyi hâl değerlendirmesine esas “gelişim puanı” belirlenir. (2) Çocuk ve 70 yaş üzeri hükümlülere ceza puanı verilmez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:60814",
+   "ST:38426"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-gozlem-183",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 32/5, 32/6, 33/8",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "32",
+    "fikra": "5"
+   },
+   {
+    "kanun": "cte-gozlem",
+    "madde": "32",
+    "fikra": "6"
+   },
+   {
+    "kanun": "cte-gozlem",
+    "madde": "33",
+    "fikra": "8"
+   }
+  ],
+  "soru": "Bir hükümlünün nakilden önceki iki dönem puanı 60 ve 72’dir. Yeni kurumda geçirdiği tek dönemde dört servis birer rapor düzenlemiş, 72, 80, 88 ve 96 puan vermiştir. Açık kuruma ayrılma öncesinde hesaplama yapılacaktır.\n\n**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre son dönem puanı ve gelişim puanı __sırasıyla__ kaçtır?**",
+  "dogru": [
+   "84 ve 72"
+  ],
+  "yanlis": [
+   "84 ve 75",
+   "84 ve 84",
+   "72 ve 84",
+   "72 ve 78"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 32. maddesine göre dört rapordaki puanların toplamı olan 336 dörde bölünür ve son dönem için 84 bulunur. 33. madde uyarınca nakilden önceki dönemler de hesaba katılır. Üç dönemin ortalaması (60 + 72 + 84) / 3 = 72 olur. İlk iki dönemi tek dönem sayıp 66 ile 84’ün ortalamasını almak hatalı biçimde 75 sonucunu verir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(5) Yönetim, eğitim ve öğretim, psiko-sosyal, güvenlik ve gözetim servislerince verilen servis puanları toplamının değerlendirme raporu sayısına bölümü ile dönem puanı hesaplanır. İdare ve gözlem kurulu sekretaryası tarafından hazırlanan dönem puanı icmal tablosu ilgilinin gözlem ve değerlendirme dosyasında saklanır. (6) Ceza infaz kurumundan ayrılmaya ilişkin iyi hâl değerlendirmesinin yapılacağı son idare ve gözlem kurulu toplantısı öncesinde, o güne kadar alınan dönem puanları toplamının, toplam değerlendirme dönemi sayısına bölümü ile hükümlünün gelişim puanı belirlenir. (8) Hükümlünün daha önce kaldığı ceza infaz kurumlarınca verilen dönem puanları, en son bulunduğu ceza infaz kurumu tarafından birleştirilir ve açık ceza infaz kurumuna ayrılma, kalan cezasını denetimli serbestlik tedbiri altında infaz etme veya ceza infaz kurumlarından doğrudan koşullu salıverilme öncesindeki değerlendirmeye esas gelişim puanı bulunur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "ST:38370"
+  ],
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-gozlem-184",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/4, 33/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "4"
+   },
+   {
+    "kanun": "cte-gozlem",
+    "madde": "33",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir hükümlü cezasının tamamını aynı ceza infaz kurumunda geçirecektir. Kurumda kalacağı toplam süre dört aydır. İyi hâl incelemesi için raporlar hazırlanacaktır.\n\n**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre hangi rapor düzenlenir ve gelişim puanı hesaplanır mı?**",
+  "dogru": [
+   "Gözlem değerlendirme raporu düzenlenir, puan hesaplanmaz."
+  ],
+  "yanlis": [
+   "Gözlem değerlendirme raporu düzenlenir, puan hesaplanır.",
+   "Gelişim değerlendirme raporu düzenlenir, puan hesaplanmaz.",
+   "Gelişim değerlendirme raporu düzenlenir, puan hesaplanır.",
+   "Gözlem ve gelişim değerlendirme raporları birlikte düzenlenir, puan hesaplanır."
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesi uyarınca dört aylık kalış, altmış günü aştığı için dört servisin gözlem değerlendirme raporu hazırlamasını gerektirir. Toplam kalış altı ayın altında olduğundan 33. madde gelişim puanı hesaplanmasını engeller. Rapor hazırlanması tek başına puanlama yapılacağı anlamına gelmez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(4) Bulunduğu ceza infaz kurumunda kalacağı süre 60 günden fazla, altı aydan az olan hükümlüler hakkında yönetim, eğitim ve öğretim, psiko-sosyal yardım ile güvenlik ve gözetim servislerince “gözlem değerlendirme raporu” düzenlenir. Ancak ceza infaz kurumunda kalma süresi 60 günden az olan hükümlü hakkında yalnızca yönetim ve psiko-sosyal yardım servisi tarafından gözlem değerlendirme raporu düzenlenir. MADDE 33 – (1) Ceza infaz kurumlarında kalacağı toplam süre altı aydan daha az olanlar ile artık dönem içinde olanlar hakkında gelişim puanlaması yapılmaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "ST:38366",
+   "ST:90161"
+  ],
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-gozlem-185",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/5, 16/6",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "5"
+   },
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "6"
+   }
+  ],
+  "soru": "Koşullu salıverilme öncesindeki son toplantıda kurul, risk değerlendirme raporu ile infaz dosyasındaki bilgilerin çeliştiğini görür. Hükümlünün mülakat talebi yoktur.\n\n**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre kurulun bu toplantıdaki yetkileri hangi seçenekte doğru verilmiştir?**",
+  "dogru": [
+   "Kendiliğinden mülakat yapabilir ve araştırma isteyebilir."
+  ],
+  "yanlis": [
+   "Mülakat için hükümlünün talebini bekler, araştırma isteyebilir.",
+   "Kendiliğinden mülakat yapabilir, araştırmayı ara toplantıya bırakır.",
+   "Mülakat için savcıdan izin alır, ek rapor düzenlenmesini isteyebilir.",
+   "Araştırma için hükümlünün talebini bekler, kendiliğinden mülakat yapabilir."
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesi kurula, hükümlü başvurmasa da onunla görüşme yetkisi verir. Koşullu salıverilmeden önceki son toplantıda kurul ayrıca araştırma yaptırabilir veya rapor isteyebilir. Mülakat talebinin bulunmaması çelişkinin bu yollarla giderilmesini engellemez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(5) İdare ve gözlem kurulu; hükümlü hakkındaki değerlendirmesini yaparken, gözlem değerlendirme ve gelişim değerlendirme raporları, risk değerlendirme raporu ile infaz dosyalarındaki tüm bilgi ve belgelere göre karar verir. Kurullar bu değerlendirme sırasında talebi üzerine veya re’sen hükümlü ile mülakat yapabilir. (6) İdare ve gözlem kurulu; açık ceza infaz kurumuna ayrılma ve kalan cezasını denetimli serbestlik tedbiri altında infaz etme ya da koşullu salıverilme öncesindeki değerlendirmenin yapıldığı son toplantıda hükümlü hakkında inceleme ya da araştırma yapılmasına veya rapor tanzim edilmesine karar verebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "ST:38390",
+   "ST:116954"
+  ],
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-gozlem-186",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 33/7",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "33",
+    "fikra": "7"
+   }
+  ],
+  "soru": "Yedi aydır tutuklu olan bir kişi hükümlülere sunulan iyileştirme programına gönüllü katılmıştır. Katılım bilgileri UYAP’a işlenmiştir.\n\n**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu bilgiler ile tutum ve davranışlar değerlendirildiğinde hangi puanlar belirlenir ve hangi rapor hazırlanır?**",
+  "dogru": [
+   "Servis ve dönem puanları, gelişim değerlendirme raporu"
+  ],
+  "yanlis": [
+   "Servis ve dönem puanları, gözlem değerlendirme raporu",
+   "Dönem ve gelişim puanları, gelişim değerlendirme raporu",
+   "Servis ve gelişim puanları, gözlem değerlendirme raporu",
+   "Dönem ve gelişim puanları, risk değerlendirme raporu"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 33. maddesi altı ayı aşan tutuklulukta gönüllü katılım kayıtlarının davranışlarla birlikte değerlendirilmesini öngörür. Yedinci ayda servis ve dönem puanları belirlenir ve gelişim değerlendirme raporu hazırlanır. Rapordaki gelişim ifadesi, bu aşamada gelişim puanı da hesaplanacağı anlamına gelmez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(7) Tutuklular iyileştirme programlarına katılmaya zorlanamaz; ancak iyileştirme programlarına katılmaları yönünde teşvik edilir. Hükümlülere uygulanan iyileştirme programlarına gönüllü olarak katılan tutuklulara ait bilgiler UYAP’ın ilgili bölümlerine kaydedilir. Tutukluluğun altı aydan fazla sürmesi durumunda, UYAP’ın ilgili bölümlerine kaydedilen bu bilgiler ile tutum ve davranışlarına göre servis ve dönem puanları belirlenerek gelişim değerlendirme raporları tanzim edilir. Tutuklu iken düzenlenen bu raporlar, ilgilinin hükümlülüğünde değerlendirilmek üzere gözlem ve değerlendirme dosyasında saklanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "ST:38368"
+  ],
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-gozlem-187",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 18/4",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "18",
+    "fikra": "4"
+   }
+  ],
+  "soru": "5275 sayılı Kanun’un 89. maddesinin üçüncü fıkrası kapsamındaki bir kurul toplantısına 36 saat kalmıştır. Acil bir durum yoktur. Üyelerden Ece elektronik bildirime onay vermiş, Ali vermemiştir. Sekretarya ilk bildirimi şimdi yapacaktır.\n\n**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre elektronik ileti ve bildirim süresi bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Elektronik ileti Ece için uygundur, bildirim en az 48 saat önce yapılmalıdır."
+  ],
+  "yanlis": [
+   "Ece için elektronik ileti uygundur, bildirim en az 24 saat önce yapılmalıdır.",
+   "Her iki üye için elektronik ileti uygundur, bildirim en az 48 saat önce yapılmalıdır.",
+   "Her iki üye için elektronik ileti uygundur, bildirim en az 36 saat önce yapılmalıdır.",
+   "Elektronik ileti için üyelerin ortak onayı gerekir, bildirim en az 24 saat önce yapılmalıdır."
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 18. maddesi elektronik yolla bildirim için her üyenin kendi onayını arar. Ece’nin onayı iletişim yolunu değiştirir, olağan durumda tanınması gereken 48 saati kısaltmaz. Toplantıya 36 saat kaldığı için iki üyeye de süresinde bildirim yapılamaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(4) 5275 sayılı Kanunun 89 uncu maddesinin üçüncü fıkrası uyarınca yapılacak olan idare ve gözlem kurulu toplantısının gün ve saati ile gündemi, kurul sekretaryası tarafından acil durumlar hariç en az 48 saat önce kurul üyelerine bildirilir. Bu bildirim, ilgili üyenin onay vermesi durumunda elektronik ileti yoluyla da yapılabilir.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-188",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 36/2, 35/2",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "36",
+    "fikra": "2"
+   },
+   {
+    "kanun": "cte-gozlem",
+    "madde": "35",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Şekil şartlarını taşıyan bir başvuruyu işleme alan sekretarya, hükümlünün gözlem ve değerlendirme dosyasını hazırlamıştır. Kurul gündemi için belgeler tamamlanacaktır.\n\n**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre sekretarya hazırladığı dosyayla birlikte hangi dosyayı hangi mercie sunar?**",
+  "dogru": [
+   "İnfaz dosyasını idare ve gözlem kuruluna"
+  ],
+  "yanlis": [
+   "İnfaz dosyasını Cumhuriyet başsavcılığına",
+   "Disiplin dosyasını idare ve gözlem kuruluna",
+   "Sağlık dosyasını idare ve gözlem kuruluna",
+   "Gözlem dosyasını infaz hâkimliğine"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 36. maddesi şartları sağlayan başvuru için sekretaryanın hazırlayacağı dosyayı belirler. 35. maddeye göre sekretarya bu dosyaya infaz dosyasını da ekleyerek ikisini idare ve gözlem kuruluna sunar. Disiplin cezasının başvuru aşamasında kontrol edilmesi, ikinci dosyanın disiplin dosyası olduğu anlamına gelmez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Talebin bulunması, süre şartını sağlaması ve kaldırılmamış disiplin cezası bulunmaması gibi mevzuatta belirtilen şekil şartlarını taşıyan dosyalar; idare ve gözlem kurulu sekretaryası tarafından işleme alınarak ilgili hakkında gözlem ve değerlendirme dosyası hazırlanır. Dosyanın 5275 sayılı Kanunun 89 uncu maddesinin üçüncü fıkrası kapsamında bulunup bulunmadığı belirlenerek müteakip işlemlerin ikmali sağlanır. (2) Gözlem ve değerlendirme dosyası ile infaz dosyası, kurul sekretaryası tarafından idare ve gözlem kuruluna sunulur.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-189",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 37/1, 38/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "37",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-gozlem",
+    "madde": "38",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Açık kuruma ayrılmasına karar verilen bir hükümlü, işlem gününden önce iyi hâlini ortadan kaldıran bir disiplin eyleminde bulunmuştur. Disiplin süreci tamamlandıktan sonra yapılan yeni değerlendirmede açık kuruma ayrılma bakımından olumsuz karar verilmiştir. Önceki eğitim kararı hakkında ayrıca bir karar alınmamıştır.\n\n**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre ilk olayda kurulun yapması gereken işlem ve son kararın eğitim bakımından sonucu nedir?**",
+  "dogru": [
+   "Kurul derhal toplanıp iyi hâl kararını kaldırır, eğitim kararı korunur."
+  ],
+  "yanlis": [
+   "Kurul derhal toplanıp iyi hâl kararını kaldırır, eğitim kararı da kalkar.",
+   "Kurul soruşturmanın bitiminde toplanıp iyi hâl kararını kaldırır, eğitim kararı korunur.",
+   "Kurul olağan toplantıya kadar kararı askıya alır, eğitim kararı da kalkar.",
+   "Kurul işlem gününde iyi hâl kararını kaldırır, eğitim kararı askıya alınır."
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 37. maddesi gereğince kurul eylem üzerine hemen toplanır ve iyi hâl kararını kaldırır. Soruşturmanın sonucu yeni değerlendirme için beklenir. 38. madde uyarınca açık kuruma ayrılmaya özgü olumsuz karar, aksi açıkça kararlaştırılmadıkça eğitime ilişkin önceki iyi hâl değerlendirmesini değiştirmez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 37 – (1) Kurulun, hükümlünün iyi hâlli olduğuna karar verdiği tarih ile işlem tarihi arasında geçen sürede iyi hâli etkileyen başkaca bir olumsuzluk yaşanmaması halinde, günü geldiğinde diğer işlemlerin ikmaline idarece devam edilir. Karar tarihi ile işlem tarihi arasında iyi hâli ortadan kaldıran herhangi bir disiplin eyleminin gerçekleşmesi durumunda, idare ve gözlem kurulu derhal toplanarak hükümlü hakkındaki iyi hâl kararı kaldırılır ve disiplin soruşturmasının neticelenmesi, şayet bir disiplin cezası verilmiş ise infazının yapılması ve mevzuatta belirtilen kaldırılma sürelerinin geçmesi beklenir. Bu sürecin sonunda hükümlü hakkında yeniden değerlendirme yapılır. MADDE 38 – (1) Açık ceza infaz kurumuna ayrılma, kalan cezayı denetimli serbestlik tedbiri kapsamında infaz etme veya ceza infaz kurumundan doğrudan koşullu salıverme gibi kurumdan ayrılma aşamalarında, bu işlemlere münhasıran yapılan değerlendirme sonunda verilen olumsuz iyi hâl kararı; a) Aksi yönde açık bir karar alınmadığı sürece, idare ve gözlem kurulunun eğitim, çalıştırma, nakil, özel izin ve benzeri işlemler için geçmişte vermiş olduğu iyi hâlliliğe dair değerlendirmelerine tesir etmez. b) Kapalı ceza infaz kurumuna iade nedenlerinden biri gerçekleşmeden ve idare tarafından bu yönde açık bir karar alınmadan, hükümlünün kapalı ceza infaz kurumuna iade nedeni sayılamaz.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-190",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/3, 16/4",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "3"
+   },
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "4"
+   }
+  ],
+  "soru": "Aynı kurumda bir yıldan uzun süredir kalan Selim’in doğrudan koşullu salıverilmeden önceki son dönemi artık dönemdir. Burak’ın ise kurumda kalacağı toplam süre 45 gündür.\n\n**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre Selim ve Burak için __sırasıyla__ hangi değerlendirme raporları düzenlenir?**",
+  "dogru": [
+   "Gözlem değerlendirme – Gözlem değerlendirme"
+  ],
+  "yanlis": [
+   "Gelişim değerlendirme – Gözlem değerlendirme",
+   "Gözlem değerlendirme – Gelişim değerlendirme",
+   "Gelişim değerlendirme – Gelişim değerlendirme",
+   "Risk değerlendirme – Gözlem değerlendirme"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesi uyarınca Selim’in son dönemi artık dönem olduğundan uzun süreli kalışlarda kullanılan gelişim raporunun yerini gözlem değerlendirme raporu alır. Burak için de gözlem değerlendirme raporu hazırlanır. Onun 45 günlük kalışı, raporu hazırlayacak servisleri yönetim ve psiko-sosyal yardımla sınırlar.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Bulunduğu ceza infaz kurumunda kalacağı süre, altı aydan fazla olan hükümlüler hakkında yönetim, eğitim ve öğretim, psiko-sosyal yardım ile güvenlik ve gözetim servislerince “gelişim değerlendirme raporu” düzenlenir. Ancak açık ceza infaz kurumuna ayrılma, kalan cezasını denetimli serbestlik tedbiri altında infaz etme veya ceza infaz kurumundan doğrudan koşullu salıverilme tarihi öncesindeki son dönemin artık dönem olması durumunda, bu artık döneme ait değerlendirme ilgili servislerce düzenlenen gözlem değerlendirme raporuna göre yapılır. (4) Bulunduğu ceza infaz kurumunda kalacağı süre 60 günden fazla, altı aydan az olan hükümlüler hakkında yönetim, eğitim ve öğretim, psiko-sosyal yardım ile güvenlik ve gözetim servislerince “gözlem değerlendirme raporu” düzenlenir. Ancak ceza infaz kurumunda kalma süresi 60 günden az olan hükümlü hakkında yalnızca yönetim ve psiko-sosyal yardım servisi tarafından gözlem değerlendirme raporu düzenlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "ST:90167",
+   "ST:116946"
+  ],
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ]
  }
 ]
