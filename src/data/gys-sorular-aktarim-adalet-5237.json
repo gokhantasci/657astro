@@ -1,0 +1,391 @@
+[
+  {
+    "id": "akt-adalet-5237-001",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 64/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "64",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Hükümlü, hakkında verilen karar kesinleştikten sonra ölmüştür. Karar hapis cezasını, henüz infaz edilmemiş adli para cezasını, müsadereyi ve yargılama giderlerini içermektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu karardaki hangi iki kalem infaz edilir?**",
+    "dogru": [
+      "Müsadere ve yargılama giderleri"
+    ],
+    "yanlis": [
+      "Hapis cezası ve adli para cezası",
+      "Adli para cezası ve müsadere",
+      "Hapis cezası ve yargılama giderleri",
+      "Adli para cezası ve yargılama giderleri"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 64. maddesinin ikinci fıkrası ölümle birlikte hapis ve henüz infaz edilmemiş adli para cezalarını kaldırır. Ölümden önce kesinleşen müsadere ve yargılama giderleri ise infaz edilir. Para cezası ile yargılama gideri arasındaki fark burada belirleyicidir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Hükümlünün ölümü, hapis ve henüz infaz edilmemiş adlî para cezalarını ortadan kaldırır. Ancak, müsadereye ve yargılama giderlerine ilişkin olup ölümden önce kesinleşmiş bulunan hüküm, infaz olunur.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:130891"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-002",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 65/2,3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "65"
+      }
+    ],
+    "soru": "Özel af kapsamında bir hükümlünün infaz kurumunda geçireceği süre kısaltılmıştır. Hükümde ayrıca bir hak yoksunluğu vardır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre özel affın bu hak yoksunluğuna etkisi nedir?**",
+    "dogru": [
+      "Hak yoksunluğu etkisini sürdürür."
+    ],
+    "yanlis": [
+      "Hak yoksunluğu af tarihinde kalkar.",
+      "Süresi hapis cezasıyla aynı oranda kısalır.",
+      "Uygulanması tahliye tarihine kadar ertelenir.",
+      "Süresi af tarihinden itibaren yeniden başlar."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 65. maddesi özel afla kurumda geçirilecek sürenin kısaltılmasına imkân tanır. Üçüncü fıkra hükümdeki hak yoksunluğunun etkisini korur. İnfaz süresindeki indirim oranı bu yaptırıma taşınmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Özel af ile hapis cezasının infaz kurumunda çektirilmesine son verilebilir veya infaz kurumunda çektirilecek süresi kısaltılabilir ya da adlî para cezasına çevrilebilir. (3) Cezaya bağlı olan veya hükümde belirtilen hak yoksunlukları, özel affa rağmen etkisini devam ettirir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60651",
+      "ST:20420"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-003",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 66/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Bir suç ağırlaştırılmış müebbet, başka bir suç müebbet hapis cezası gerektirmektedir. Failler yetişkindir ve özel bir zamanaşımı hükmü yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre olağan dava zamanaşımı süreleri __sırasıyla__ kaç yıldır?**",
+    "dogru": [
+      "30 ve 25"
+    ],
+    "yanlis": [
+      "40 ve 30",
+      "30 ve 20",
+      "25 ve 20",
+      "40 ve 25"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 66. maddesinin ilk fıkrasında ağırlaştırılmış müebbet için otuz, müebbet için yirmi beş yıl öngörülür. Kırk ve otuz yıllık süreler kesinleşmiş cezaların infazıyla ilgilidir. Soruda henüz kamu davasının süresi hesaplanmaktadır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 66- (1) Kanunda başka türlü yazılmış olan haller dışında kamu davası; a) Ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda otuz yıl, b) Müebbet hapis cezasını gerektiren suçlarda yirmibeş yıl, c) Yirmi yıldan aşağı olmamak üzere hapis cezasını gerektiren suçlarda yirmi yıl, d) Beş yıldan fazla ve yirmi yıldan az hapis cezasını gerektiren suçlarda onbeş yıl, e) Beş yıldan fazla olmamak üzere hapis veya adlî para cezasını gerektiren suçlarda sekiz yıl, geçmesiyle düşer.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60655",
+      "KS:60656"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-004",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 66/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Aynı fiil nedeniyle yeniden yargılama talebi 3 Mart’ta mahkemeye sunulmuş, 12 Mart’ta kabul edilmiştir. Karar 18 Mart’ta taraflara tebliğ edilmiş, ilk duruşma 25 Mart’ta yapılmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre fiile ilişkin dava zamanaşımı hangi tarihte yeniden işlemeye başlar?**",
+    "dogru": [
+      "12 Mart"
+    ],
+    "yanlis": [
+      "3 Mart",
+      "18 Mart",
+      "25 Mart",
+      "13 Mart"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 66. maddesinin beşinci fıkrası, sürenin yeniden başlamasını mahkemenin talebi kabul etmesine bağlar. Başvurunun yapıldığı 3 Mart henüz kabul kararı bulunmadığı için esas alınamaz. Tebliğ veya duruşma beklenmeden süre 12 Mart’ta başlar.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(5) (Değişik: 29/6/2005 – 5377/8 md.) Aynı fiilden dolayı tekrar yargılamayı gerektiren hallerde, mahkemece bu husustaki talebin kabul edildiği tarihten itibaren fiile ilişkin zamanaşımı süresi yeni baştan işlemeye başlar.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60657"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-005",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 67/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "67",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Bir suç için kanunda belirlenen dava zamanaşımı sekiz yıldır. Süre birkaç kez kesilmiş, durma nedeni ortaya çıkmamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kesilmeler dâhil toplam süre __en çok__ kaç yıl olabilir?**",
+    "dogru": [
+      "12"
+    ],
+    "yanlis": [
+      "10",
+      "14",
+      "16",
+      "20"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 67. maddesinin dördüncü fıkrası uzamayı kanuni sürenin yarısıyla sınırlar. Sekiz yılın yarısı dört yıl olduğundan toplam süre on iki yılı aşamaz. Her kesilmede ayrı bir dört yıllık ek süre doğmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Kesilme halinde, zamanaşımı süresi ilgili suça ilişkin olarak Kanunda belirlenen sürenin en fazla yarısına kadar uzar.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60659"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-006",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 71/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "71",
+        "fikra": "2"
+      }
+    ],
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre hükümlünün sonradan işlediği hangi suç, önceki mahkûmiyetine ilişkin ceza zamanaşımını keser?**",
+    "dogru": [
+      "Üst sınırı üç yıl hapis olan kasıtlı suç"
+    ],
+    "yanlis": [
+      "Üst sınırı iki yıl hapis olan kasıtlı suç",
+      "Üst sınırı dört yıl hapis olan taksirli suç",
+      "Üst sınırı bir yıl hapis olan kasıtlı suç",
+      "Üst sınırı beş yıl hapis olan taksirli suç"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 71. maddesinin ikinci fıkrası yeni suçun kasıtlı olmasını ve hapis cezasının üst sınırının iki yılı aşmasını birlikte arar. Tam iki yıllık üst sınır yeterli olmaz. Taksirli suçta ise daha yüksek bir üst sınır da kesilme sağlamaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Bir suçtan dolayı mahkûm olan kimse üst sınırı iki yıldan fazla hapis cezasını gerektiren kasıtlı bir suç işlediği takdirde, ceza zamanaşımı kesilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:137018"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-007",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 72/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "72",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Dava zamanaşımı dolan sanık, bu süreden vazgeçtiğini bildirerek yargılamanın sürmesini istemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme zamanaşımı konusunda nasıl hareket etmelidir?**",
+    "dogru": [
+      "Zamanaşımını kendiliğinden uygulamalıdır."
+    ],
+    "yanlis": [
+      "Sanığın yazılı beyanıyla süreyi yeniden başlatmalıdır.",
+      "Savcının zamanaşımı itirazında bulunmasını beklemelidir.",
+      "Katılanın onayını alarak vazgeçmeyi kabul etmelidir.",
+      "Sanığın talebi üzerine zamanaşımı incelemesini ertelemelidir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 72. maddesinin ikinci fıkrası mahkemeye zamanaşımını kendiliğinden uygulama görevi verir. Sanık bu süreden vazgeçemez. Savcının talepte bulunması da uygulamanın ön koşulu değildir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Dava ve ceza zamanaşımı re'sen uygulanır ve bundan şüpheli, sanık ve hükümlü vazgeçemezler.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:136813"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-008",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 74/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "74",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Genel af kapsamına giren bir mahkûmiyet hükmünde mağdura ödenecek tazminat ile yargılama giderleri de belirlenmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre genel aftan sonra bu iki kalemin durumu ne olur?**",
+    "dogru": [
+      "Tazminat istenebilir, yargılama giderleri istenemez."
+    ],
+    "yanlis": [
+      "Yargılama giderleri istenebilir, tazminat istenemez.",
+      "Tazminat ve yargılama giderleri birlikte istenebilir.",
+      "Tazminat ile yargılama giderlerinin ikisi de düşer.",
+      "Tazminat ve yargılama giderlerinin tahsili ertelenir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 74. maddesinin üçüncü fıkrası cezanın düşmesine rağmen tazminat hükmünü korur. Genel affa özgü istisna yargılama giderlerini kapsar. Bu giderlerin istenememesi mağdurun tazminat alacağını ortadan kaldırmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Cezanın düşmesi şahsi haklar, tazminat ve yargılama giderlerine ilişkin hükümleri etkilemez. Ancak, genel af halinde yargılama giderleri de istenemez.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:115435"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-009",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 68/1,5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "68"
+      }
+    ],
+    "soru": "Yetişkin bir hükümlünün sekiz yıllık hapis cezasının infazı, üç yılı tamamladığı gün kesintiye uğramıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kesinti gününden itibaren hesaplanacak ceza zamanaşımı kaç yıldır?**",
+    "dogru": [
+      "10"
+    ],
+    "yanlis": [
+      "15",
+      "20",
+      "24",
+      "30"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 68. maddesinin beşinci fıkrası infaz kesildiğinde kalan cezayı esas alır. Sekiz yıldan üç yıl düşünce kalan beş yıl, on yıllık zamanaşımı dilimindedir. Yirmi yıl sonucuna ulaşmak, infaz edilen kısmı hesaba katmamak olur.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 68- (1) Bu maddede yazılı cezalar aşağıdaki sürelerin geçmesiyle infaz edilmez: a) Ağırlaştırılmış müebbet hapis cezalarında kırk yıl. b) Müebbet hapis cezalarında otuz yıl. c) Yirmi yıl ve daha fazla süreli hapis cezalarında yirmidört yıl. d) Beş yıldan fazla hapis cezalarında yirmi yıl. e) Beş yıla kadar hapis ve adlî para cezalarında on yıl.\n(5) Ceza zamanaşımı, hükmün kesinleştiği veya infazın herhangi bir suretle kesintiye uğradığı günden itibaren işlemeye başlar ve kalan ceza miktarı esas alınarak süre hesaplanır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-010",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 73/7",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "73",
+        "fikra": "7"
+      }
+    ],
+    "soru": "Mağdurun şikâyetten vazgeçmesi üzerine kamu davası düşmüştür. Mağdur şimdi aynı olaydan doğan zararını hukuk mahkemesinde talep etmek istemektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre vazgeçme sırasında yapılan hangi açıklama bu davanın açılmasına __engel olur__?**",
+    "dogru": [
+      "Şahsi haklarından da vazgeçtiğini bildirmesi"
+    ],
+    "yanlis": [
+      "Ceza davasına katılmak istemediğini belirtmesi",
+      "Sanığın cezalandırılmasını istemediğini açıklaması",
+      "Duruşmalara bundan sonra gelmeyeceğini söylemesi",
+      "Düşme kararına itiraz etmeyeceğini bildirmesi"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 73. maddesinin yedinci fıkrası, şikâyetten vazgeçme sırasında şahsi haklardan da vazgeçildiğinin ayrıca açıklanmasını arar. Bu beyan varsa kamu davasının düşmesinden sonra hukuk mahkemesinde dava açılamaz. Ceza talebinden vazgeçmek tek başına şahsi hakları kapsamaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(7) Kamu davasının düşmesi, suçtan zarar gören kişinin şikayetten vazgeçmiş olmasından ileri gelmiş ve vazgeçtiği sırada şahsi haklarından da vazgeçtiğini ayrıca açıklamış ise artık hukuk mahkemesinde de dava açamaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  }
+]

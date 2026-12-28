@@ -6,12 +6,12 @@ Son üretim: 2026-12-28
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38245**
-- Benzersiz etkin soru kimliği: **18204**
-- Aktif (`pasif` değil): **18204**
-- Pasif (karantina/bekleyen dâhil): **20041**
+- Toplam kayıt (dosyalar arası kopya dahil): **38255**
+- Benzersiz etkin soru kimliği: **18192**
+- Aktif (`pasif` değil): **18192**
+- Pasif (karantina/bekleyen dâhil): **20063**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18204 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18192 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -20,9 +20,9 @@ Son üretim: 2026-12-28
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14273 |
 | `(belirtilmemiş)` | 1594 |
 | `guven-esigi-altinda` | 1125 |
-| `puanlama-bekliyor` | 704 |
+| `puanlama-bekliyor` | 714 |
 | `sistemde-tekrar` | 428 |
-| `yeniden-inceleme-bekliyor` | 395 |
+| `yeniden-inceleme-bekliyor` | 407 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
 | `kapsam-disi` | 167 |
@@ -127,6 +127,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
 | `gys-sorular-aktarim-657.json` | 2 | 0 | 2 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
+| `gys-sorular-aktarim-adalet-5237.json` | 10 | 0 | 10 | 0 |
 | `gys-sorular-aktarim-adalet-kultur.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-adalet-matematik.json` | 12 | 0 | 12 | 0 |
 | `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
@@ -152,7 +153,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-eh-657.json` | 1243 | 1083 | 160 | 0 |
 | `gys-sorular-eh-adalet-personel.json` | 809 | 725 | 84 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 597 | 10 | 0 |
-| `gys-sorular-eh-eksik-dersler.json` | 756 | 625 | 131 | 0 |
+| `gys-sorular-eh-eksik-dersler.json` | 756 | 613 | 143 | 0 |
 | `gys-sorular-eh-genelge.json` | 1759 | 948 | 811 | 0 |
 | `gys-sorular-eh-magdur-aile.json` | 1902 | 1632 | 270 | 0 |
 | `gys-sorular-eh-mali-ihale.json` | 476 | 468 | 8 | 0 |

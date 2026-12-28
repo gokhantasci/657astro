@@ -23360,37 +23360,40 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 63, 4",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 63/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "63"
-      },
-      {
-        "kanun": "5237",
-        "madde": "4"
+        "madde": "63",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 63 – (1) Hüküm kesinleşmeden önce gerçekleşen ve şahsi hürriyeti sınırlama sonucunu doğuran bütün haller nedeniyle geçirilmiş süreler, hükmolunan hapis cezasından indirilir. Adlî para cezasına hükmedilmesi durumunda, bir gün beşyüz Türk Lirası sayılmak üzere, bu cezadan indirim yapılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Madde 63 — Mahsup hükmünün çekirdek sonucu hangisidir?",
+    "mevzuatAlinti": "Madde 63- (1) Hüküm kesinleşmeden önce gerçekleşen ve şahsi hürriyeti sınırlama sonucunu doğuran bütün haller nedeniyle geçirilmiş süreler, hükmolunan hapis cezasından indirilir. Adlî para cezasına hükmedilmesi durumunda, bir gün beşyüz Türk Lirası sayılmak üzere, bu cezadan indirim yapılır.",
+    "soru": "Bir kişi aynı dosyada hüküm kesinleşmeden önce iki gün gözaltında, dört gün tutuklu kalmıştır. Mahkeme sonuç olarak 12.000 TL adli para cezasına hükmetmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahsup sonrası ödenecek tutar kaç liradır?**",
     "dogru": [
-      "Hüküm kesinleşmeden önce şahsi hürriyeti sınırlayan bütün süreler hapis cezasından indirilir."
+      "9.000"
     ],
     "yanlis": [
-      "Hâkim, somut olayda; suçun işleniş biçimini, kullanılan araçları, zaman ve yeri, suç konusunun önem ve değerini, meydana gelen zarar veya tehlikenin ağırlığını, failin kast veya taksire dayalı kusurunun ağırlığını ve failin amaç ve saiki göz önünde bulundurarak kanuni alt ve üst sınır arasında temel cezayı...",
-      "Takdiri neden varsa ağırlaştırılmış müebbet yerine müebbet; müebbet yerine 25 yıl hapis verilir.",
-      "Sanığın ölümü kamu davasını düşürür; niteliği gereği müsadereye tabi eşya ve maddi menfaatler bakımından davaya devam edilebilir.",
-      "Genel af kamu davasını düşürür; hükmolunan cezaları bütün neticeleriyle ortadan kaldırır."
+      "6.000",
+      "8.000",
+      "10.000",
+      "11.000"
     ],
-    "aciklama": "Kaynak: Madde 63\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 4.\nHükmün özü: Hüküm kesinleşmeden önce şahsi hürriyeti sınırlayan bütün süreler hapis cezasından indirilir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 4. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Hüküm kesinleşmeden önce şahsi hürriyeti sınırlayan bütün süreler hapis cezasından indirilir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Hüküm kesinleşmeden önce şahsi hürriyeti sınırlayan bütün süreler hapis cezasından indirilir.\nSınavda ölçülen kritik ayrım: Mahsup kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 63 = Mahsup.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 63. maddesi, hüküm kesinleşmeden önce kişi özgürlüğünü sınırlayan sürelerin her günü için 500 TL indirim öngörür. Gözaltı ve tutukluluk birlikte altı gün eder. Sadece tutukluluk üzerinden hesaplanan 2.000 TL yerine 3.000 TL düşülür ve 9.000 TL kalır.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60648"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0061",
@@ -23404,37 +23407,43 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 64, 4",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 64/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "64"
-      },
-      {
-        "kanun": "5237",
-        "madde": "4"
+        "madde": "64",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 64 – (1) Sanığın ölümü halinde kamu davasının düşürülmesine karar verilir. Ancak, niteliği itibarıyla müsadereye tabi eşya ve maddi menfaatler hakkında davaya devam olunarak bunların müsaderesine hükmolunabilir.\n(2) Hükümlünün ölümü, hapis ve henüz infaz edilmemiş adlî para cezalarını ortadan kaldırır. Ancak, müsadereye ve yargılama giderlerine ilişkin olup ölümden önce kesinleşmiş bulunan hüküm, infaz olunur.\nMadde 4 – (1) Ceza kanunlarını bilmemek mazeret sayılmaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanununun 64 uncu maddesine göre aşağıdakilerden hangisi bu maddenin hükmünü doğru yansıtır?",
+    "mevzuatAlinti": "Madde 64- (1) Sanığın ölümü halinde kamu davasının düşürülmesine karar verilir. Ancak, niteliği itibarıyla müsadereye tabi eşya ve maddi menfaatler hakkında davaya devam olunarak bunların müsaderesine hükmolunabilir.",
+    "soru": "Sanık yargılama sırasında ölmüştür. Dosyada niteliği gereği müsadereye tabi bir eşya da bulunmaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme kamu davası ve eşya hakkında nasıl bir yol izleyebilir?**",
     "dogru": [
-      "Sanığın ölümü kamu davasını düşürür; niteliği gereği müsadereye tabi eşya ve maddi menfaatler bakımından davaya devam edilebilir."
+      "Davayı düşürüp eşya yönünden incelemeyi sürdürebilir."
     ],
     "yanlis": [
-      "Takdiri neden varsa ağırlaştırılmış müebbet yerine müebbet; müebbet yerine 25 yıl hapis verilir.",
-      "Hüküm kesinleşmeden önce şahsi hürriyeti sınırlayan bütün süreler hapis cezasından indirilir.",
-      "Genel af kamu davasını düşürür; hükmolunan cezaları bütün neticeleriyle ortadan kaldırır.",
-      "Süreler: ağırlaştırılmış müebbet 30 yıl; müebbet 25 yıl; 20 yıldan aşağı olmayan hapis 20 yıl; 5 yıldan fazla ve 20 yıldan az hapis 15 yıl; 5 yıldan fazla olmayan hapis veya adli para 8 yıl."
+      "Davayı durdurup eşya hakkında mirasçıların talebini bekleyebilir.",
+      "Beraat kararı verip eşyayı mirasçılara teslim edebilir.",
+      "Davayı mirasçılara yöneltip eşya hakkında karar verebilir.",
+      "Eşyayı ayırıp sanık hakkında mahkûmiyet hükmü kurabilir."
     ],
-    "aciklama": "Kaynak: Madde 64\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 4.\nHükmün özü: Sanığın ölümü kamu davasını düşürür; niteliği gereği müsadereye tabi eşya ve maddi menfaatler bakımından davaya devam edilebilir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 4. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Sanığın ölümü kamu davasını düşürür; niteliği gereği müsadereye tabi eşya ve maddi menfaatler bakımından davaya devam edilebilir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Sanığın ölümü kamu davasını düşürür; niteliği gereği müsadereye tabi eşya ve maddi menfaatler bakımından davaya devam edilebilir.\nSınavda ölçülen kritik ayrım: Sanığın veya hükümlünün ölümü kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 64 = Sanığın veya hükümlünün ölümü.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 64. maddesinin ilk fıkrası, sanığın ölümüyle kamu davasının düşmesini gerektirir. Eşyanın kendi niteliği müsadereyi gerektiriyorsa mahkeme bu konuda yargılamaya devam edebilir. Bu istisna mirasçıları sanık hâline getirmez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60649",
+      "ST:136760",
+      "ST:77147"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0062",
@@ -23448,37 +23457,42 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 65, 4",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 65/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "65"
-      },
-      {
-        "kanun": "5237",
-        "madde": "4"
+        "madde": "65",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 65 – (1) Genel af halinde, kamu davası düşer, hükmolunan cezalar bütün neticeleri ile birlikte ortadan kalkar.\n(2) Özel af ile hapis cezasının infaz kurumunda çektirilmesine son verilebilir veya infaz kurumunda çektirilecek süresi kısaltılabilir ya da adlî para cezasına çevrilebilir.\n(3) Cezaya bağlı olan veya hükümde belirtilen hak yoksunlukları, özel affa rağmen etkisini devam ettirir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "TCK Birinci Kitap kapsamında Madde 65 bakımından doğru ifade hangisidir?",
+    "mevzuatAlinti": "Madde 65- (1) Genel af halinde, kamu davası düşer, hükmolunan cezalar bütün neticeleri ile birlikte ortadan kalkar.",
+    "soru": "Genel af kapsamındaki iki dosyadan birinde kamu davası sürmektedir. Diğerinde kesinleşmiş cezanın infazına henüz başlanmamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre genel af bu iki dosyayı __sırasıyla__ nasıl etkiler?**",
     "dogru": [
-      "Genel af kamu davasını düşürür; hükmolunan cezaları bütün neticeleriyle ortadan kaldırır."
+      "Dava düşer, ceza bütün sonuçlarıyla kalkar."
     ],
     "yanlis": [
-      "Hüküm kesinleşmeden önce şahsi hürriyeti sınırlayan bütün süreler hapis cezasından indirilir.",
-      "Sanığın ölümü kamu davasını düşürür; niteliği gereği müsadereye tabi eşya ve maddi menfaatler bakımından davaya devam edilebilir.",
-      "Süreler: ağırlaştırılmış müebbet 30 yıl; müebbet 25 yıl; 20 yıldan aşağı olmayan hapis 20 yıl; 5 yıldan fazla ve 20 yıldan az hapis 15 yıl; 5 yıldan fazla olmayan hapis veya adli para 8 yıl.",
-      "İzin/karar/başka merci çözümüne bağlı hâllerde veya kaçaklık kararında süre durur."
+      "Dava durur, cezanın infazı ileri bir tarihe bırakılır.",
+      "Dava düşer, cezanın infaz süresi kısalır.",
+      "Dava sürer, ceza adli para cezasına çevrilir.",
+      "Dava durur, cezanın bütün sonuçları kalkar."
     ],
-    "aciklama": "Kaynak: Madde 65\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 4.\nHükmün özü: Genel af kamu davasını düşürür; hükmolunan cezaları bütün neticeleriyle ortadan kaldırır.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 4. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Genel af kamu davasını düşürür; hükmolunan cezaları bütün neticeleriyle ortadan kaldırır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Genel af kamu davasını düşürür; hükmolunan cezaları bütün neticeleriyle ortadan kaldırır.\nSınavda ölçülen kritik ayrım: Af kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 65 = Af.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 65. maddesinin ilk fıkrası genel affın etkisini dosyanın aşamasına göre belirler. Görülmekte olan dava sona erer, hükmedilmiş cezanın ise hukuki sonuçları da ortadan kalkar. İnfaz süresinin kısaltılması özel affın olası sonuçlarındandır.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60650",
+      "ST:136669"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0063",
@@ -23492,53 +23506,43 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 66, 4, 30, 25, 20, 5",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 66/1,4",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "66"
-      },
-      {
-        "kanun": "5237",
-        "madde": "4"
-      },
-      {
-        "kanun": "5237",
-        "madde": "30"
-      },
-      {
-        "kanun": "5237",
-        "madde": "25"
-      },
-      {
-        "kanun": "5237",
-        "madde": "20"
-      },
-      {
-        "kanun": "5237",
-        "madde": "5"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 66 – (1) Kanunda başka türlü yazılmış olan haller dışında kamu davası;\ne) Beş yıldan fazla olmamak üzere hapis veya adlî para cezasını gerektiren suçlarda sekiz yıl,\n(4) Yukarıdaki fıkralarda yer alan sürelerin belirlenmesinde suçun kanunda yer alan cezasının yukarı sınırı göz önünde bulundurulur; seçimlik cezaları gerektiren suçlarda zamanaşımı bakımından hapis cezası esas alınır.\n(7) Bu Kanunun İkinci Kitabının Dördüncü Kısmında yazılı ağırlaştırılmış müebbet veya müebbet veya on yıldan fazla hapis cezalarını gerektiren suçların yurt dışında işlenmesi halinde dava zamanaşımı uygulanmaz.\nMadde 30 – (1) Fiilin icrası sırasında suçun kanuni tanımındaki maddi unsurları bilmeyen bir kimse, kasten hareket etmiş olmaz. Bu hata dolayısıyla taksirli sorumluluk hali saklıdır.\n(2) Bir suçun daha ağır veya daha az cezayı gerektiren nitelikli hallerinin gerçekleştiği hususunda hataya düşen kişi, bu hatasından yararlanır.\n(3) Ceza sorumluluğunu kaldıran veya azaltan nedenlere ait koşulların gerçekleştiği hususunda kaçınılmaz bir hataya düşen kişi, bu hatasından yararlanır.\nMadde 25 – (1) Gerek kendisine ve gerek başkasına ait bir hakka yönelmiş, gerçekleşen, gerçekleşmesi veya tekrarı muhakkak olan haksız bir saldırıyı o anda hal ve koşullara göre saldırı ile orantılı biçimde defetmek zorunluluğu ile işlenen fiillerden dolayı faile ceza verilmez.\n(2) Gerek kendisine gerek başkasına ait bir hakka yönelik olup, bilerek neden olmadığı ve başka suretle korunmak olanağı bulunmayan ağır ve muhakkak bir tehlikeden kurtulmak veya başkasını kurtarmak zorunluluğu ile ve tehlikenin ağırlığı ile konu ve kullanılan vasıta arasında orantı bulunmak koşulu ile işlenen fiillerden dolayı faile ceza verilmez.\nMadde 20 – (1) Ceza sorumluluğu şahsidir. Kimse başkasının fiilinden dolayı sorumlu tutulamaz.\n(2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır.\nMadde 5 – (1) Bu Kanunun genel hükümleri, özel ceza kanunları ve ceza içeren kanunlardaki suçlar hakkında da uygulanır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Dava zamanaşımı düzenlemesine ilişkin aşağıdaki ifadelerden hangisi TCK Madde 66 ile uyumludur?",
+    "mevzuatAlinti": "Madde 66- (1) Kanunda başka türlü yazılmış olan haller dışında kamu davası; a) Ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda otuz yıl, b) Müebbet hapis cezasını gerektiren suçlarda yirmibeş yıl, c) Yirmi yıldan aşağı olmamak üzere hapis cezasını gerektiren suçlarda yirmi yıl, d) Beş yıldan fazla ve yirmi yıldan az hapis cezasını gerektiren suçlarda onbeş yıl, e) Beş yıldan fazla olmamak üzere hapis veya adlî para cezasını gerektiren suçlarda sekiz yıl, geçmesiyle düşer.\n(4) Yukarıdaki fıkralarda yer alan sürelerin belirlenmesinde suçun kanunda yer alan cezasının yukarı sınırı göz önünde bulundurulur; seçimlik cezaları gerektiren suçlarda zamanaşımı bakımından hapis cezası esas alınır.",
+    "soru": "Üç ayrı suç için öngörülen hapis cezalarının üst sınırları beş, altı ve yirmi yıldır. Failler yetişkindir ve özel bir zamanaşımı hükmü yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu suçlarda olağan dava zamanaşımı süreleri __sırasıyla__ kaç yıldır?**",
     "dogru": [
-      "Süreler: ağırlaştırılmış müebbet 30 yıl; müebbet 25 yıl; 20 yıldan aşağı olmayan hapis 20 yıl; 5 yıldan fazla ve 20 yıldan az hapis 15 yıl; 5 yıldan fazla olmayan hapis veya adli para 8 yıl."
+      "8 – 15 – 20"
     ],
     "yanlis": [
-      "Sanığın ölümü kamu davasını düşürür; niteliği gereği müsadereye tabi eşya ve maddi menfaatler bakımından davaya devam edilebilir.",
-      "Genel af kamu davasını düşürür; hükmolunan cezaları bütün neticeleriyle ortadan kaldırır.",
-      "İzin/karar/başka merci çözümüne bağlı hâllerde veya kaçaklık kararında süre durur.",
-      "Ağırlaştırılmış müebbet 40 yıl; müebbet 30 yıl; 20 yıl ve fazla hapis 24 yıl; 5 yıldan fazla hapis 20 yıl; 5 yıla kadar hapis ve adli para 10 yıl."
+      "8 – 15 – 15",
+      "8 – 20 – 24",
+      "10 – 15 – 20",
+      "15 – 15 – 25"
     ],
-    "aciklama": "Kaynak: Madde 66\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 4.\nHükmün özü: Süreler: ağırlaştırılmış müebbet 30 yıl; müebbet 25 yıl; 20 yıldan aşağı olmayan hapis 20 yıl; 5 yıldan fazla ve 20 yıldan az hapis 15 yıl; 5 yıldan fazla olmayan hapis veya adli para 8 yıl.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 4. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Süreler: ağırlaştırılmış müebbet 30 yıl; müebbet 25 yıl; 20 yıldan aşağı olmayan hapis 20 yıl; 5 yıldan fazla ve 20 yıldan az hapis 15 yıl; 5 yıldan fazla olmayan hapis veya adli para 8 yıl sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Süreler: ağırlaştırılmış müebbet 30 yıl; müebbet 25 yıl; 20 yıldan aşağı olmayan hapis 20 yıl; 5 yıldan fazla ve 20 yıldan az hapis 15 yıl; 5 yıldan fazla olmayan hapis veya adli para 8 yıl.\nSınavda ölçülen kritik ayrım: Dava zamanaşımı kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 66 = Dava zamanaşımı.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 66. maddesi uyarınca sınıflandırma, hapis cezasının kanuni üst sınırına göre yapılır. Beş yıl ilk dilime dahildir ve sekiz yıllık süre uygulanır. Altı yıl için süre on beş yıldır, tam yirmi yıl ise bir üst dilime girer ve yirmi yıllık süreyi gerektirir.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60652",
+      "KS:60653",
+      "KS:60654",
+      "ST:76474"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0064",
@@ -23552,37 +23556,40 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 67, 4",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 67/1,2",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "67"
-      },
-      {
-        "kanun": "5237",
-        "madde": "4"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 67 – (1) Soruşturma ve kovuşturma yapılmasının, izin veya karar alınması veya diğer bir mercide çözülmesi gereken bir meselenin sonucuna bağlı bulunduğu hallerde; izin veya kararın alınmasına veya meselenin çözümüne veya kanun gereğince hakkında kaçak olduğu hususunda karar verilmiş olan suç faili hakkında bu karar kaldırılıncaya kadar dava zamanaşımı durur.\n(3) Dava zamanaşımı kesildiğinde, zamanaşımı süresi yeniden işlemeye başlar. Dava zamanaşımını kesen birden fazla nedenin bulunması halinde, zamanaşımı süresi son kesme nedeninin gerçekleştiği tarihten itibaren yeniden işlemeye başlar.\n(4) Kesilme halinde, zamanaşımı süresi ilgili suça ilişkin olarak Kanunda belirlenen sürenin en fazla yarısına kadar uzar.\nMadde 4 – (1) Ceza kanunlarını bilmemek mazeret sayılmaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Türk Ceza Kanununun 67 uncu maddesinde yer alan Dava zamanaşımının durması veya kesilmesi konusunda hangi seçenek doğrudur?",
+    "mevzuatAlinti": "Madde 67- (1) Soruşturma ve kovuşturma yapılmasının, izin veya karar alınması veya diğer bir mercide çözülmesi gereken bir meselenin sonucuna bağlı bulunduğu hallerde; izin veya kararın alınmasına veya meselenin çözümüne veya kanun gereğince hakkında kaçak olduğu hususunda karar verilmiş olan suç faili hakkında bu karar kaldırılıncaya kadar dava zamanaşımı durur. (2) Bir suçla ilgili olarak; a) Şüpheli veya sanıklardan birinin savcı huzurunda ifadesinin alınması veya sorguya çekilmesi, b) Şüpheli veya sanıklardan biri hakkında tutuklama kararının verilmesi, c) Suçla ilgili olarak iddianame düzenlenmesi, d) Sanıklardan bir kısmı hakkında da olsa, mahkûmiyet kararı verilmesi, halinde, dava zamanaşımı kesilir.",
+    "soru": "Bir soruşturmada kanunen gerekli izin beklenmiş, izin alındıktan sonra savcı şüphelinin ifadesini almıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu iki olayın dava zamanaşımına etkisi __sırasıyla__ hangisidir?**",
     "dogru": [
-      "İzin/karar/başka merci çözümüne bağlı hâllerde veya kaçaklık kararında süre durur."
+      "Durma ve kesilme"
     ],
     "yanlis": [
-      "Genel af kamu davasını düşürür; hükmolunan cezaları bütün neticeleriyle ortadan kaldırır.",
-      "Süreler: ağırlaştırılmış müebbet 30 yıl; müebbet 25 yıl; 20 yıldan aşağı olmayan hapis 20 yıl; 5 yıldan fazla ve 20 yıldan az hapis 15 yıl; 5 yıldan fazla olmayan hapis veya adli para 8 yıl.",
-      "Ağırlaştırılmış müebbet 40 yıl; müebbet 30 yıl; 20 yıl ve fazla hapis 24 yıl; 5 yıldan fazla hapis 20 yıl; 5 yıla kadar hapis ve adli para 10 yıl.",
-      "Cezaya bağlı veya hükümde belirtilen hak yoksunlukları ceza zamanaşımı doluncaya kadar devam eder."
+      "Kesilme ve durma",
+      "Durma ve yeniden durma",
+      "Kesilme ve yeniden kesilme",
+      "Durma ve sürenin değişmeden işlemesi"
     ],
-    "aciklama": "Kaynak: Madde 67\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 4.\nHükmün özü: İzin/karar/başka merci çözümüne bağlı hâllerde veya kaçaklık kararında süre durur.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 4. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme İzin/karar/başka merci çözümüne bağlı hâllerde veya kaçaklık kararında süre durur sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: İzin/karar/başka merci çözümüne bağlı hâllerde veya kaçaklık kararında süre durur.\nSınavda ölçülen kritik ayrım: Dava zamanaşımının durması veya kesilmesi kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 67 = Dava zamanaşımının durması veya kesilmesi.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 67. maddesi, gereken izin alınana kadar zamanaşımının işlemesini durdurur. Savcı huzurunda ifade alınması ise süreyi keser. İzin beklenirken geçen süre ile ifade işlemini birbirinden ayırmak gerekir.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60658",
+      "KS:60665"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0065",
@@ -23596,53 +23603,33 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 68, 4, 40, 30, 20, 24",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 68/1,4",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "68"
-      },
-      {
-        "kanun": "5237",
-        "madde": "4"
-      },
-      {
-        "kanun": "5237",
-        "madde": "40"
-      },
-      {
-        "kanun": "5237",
-        "madde": "30"
-      },
-      {
-        "kanun": "5237",
-        "madde": "20"
-      },
-      {
-        "kanun": "5237",
-        "madde": "24"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 68 – (1) Bu maddede yazılı cezalar aşağıdaki sürelerin geçmesiyle infaz edilmez:\n(3) Bu Kanunun İkinci Kitabının Dördüncü Kısmında yazılı yurt dışında işlenmiş suçlar dolayısıyla verilmiş ağırlaştırılmış müebbet hapis veya müebbet hapis veya on yıldan fazla hapis cezalarında zamanaşımı uygulanmaz.\n(4) Türleri başka başka cezaları içeren hükümler, en ağır ceza için konulan sürenin geçmesiyle infaz edilmez.\n(5) Ceza zamanaşımı, hükmün kesinleştiği veya infazın herhangi bir suretle kesintiye uğradığı günden itibaren işlemeye başlar ve kalan ceza miktarı esas alınarak süre hesaplanır.\nMadde 4 – (1) Ceza kanunlarını bilmemek mazeret sayılmaz.\nMadde 30 – (1) Fiilin icrası sırasında suçun kanuni tanımındaki maddi unsurları bilmeyen bir kimse, kasten hareket etmiş olmaz. Bu hata dolayısıyla taksirli sorumluluk hali saklıdır.\n(2) Bir suçun daha ağır veya daha az cezayı gerektiren nitelikli hallerinin gerçekleştiği hususunda hataya düşen kişi, bu hatasından yararlanır.\n(3) Ceza sorumluluğunu kaldıran veya azaltan nedenlere ait koşulların gerçekleştiği hususunda kaçınılmaz bir hataya düşen kişi, bu hatasından yararlanır.\nMadde 20 – (1) Ceza sorumluluğu şahsidir. Kimse başkasının fiilinden dolayı sorumlu tutulamaz.\n(2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır.\nMadde 24 – (1) Kanunun hükmünü yerine getiren kimseye ceza verilmez.\n(4) Emrin, hukuka uygunluğunun denetlenmesinin kanun tarafından engellendiği hallerde, yerine getirilmesinden emri veren sorumlu olur.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "TCK Genel Hükümler içinde Madde 68'in kurduğu temel kural aşağıdakilerden hangisidir?",
+    "mevzuatAlinti": "Madde 68- (1) Bu maddede yazılı cezalar aşağıdaki sürelerin geçmesiyle infaz edilmez: a) Ağırlaştırılmış müebbet hapis cezalarında kırk yıl. b) Müebbet hapis cezalarında otuz yıl. c) Yirmi yıl ve daha fazla süreli hapis cezalarında yirmidört yıl. d) Beş yıldan fazla hapis cezalarında yirmi yıl. e) Beş yıla kadar hapis ve adlî para cezalarında on yıl.\n(4) Türleri başka başka cezaları içeren hükümler, en ağır ceza için konulan sürenin geçmesiyle infaz edilmez.",
+    "soru": "Yetişkin bir kişi hakkında aynı hükümde altı yıl hapis ve adli para cezası verilmiştir. İnfaza henüz başlanmamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu hüküm için esas alınacak ceza zamanaşımı süresi kaç yıldır?**",
     "dogru": [
-      "Ağırlaştırılmış müebbet 40 yıl; müebbet 30 yıl; 20 yıl ve fazla hapis 24 yıl; 5 yıldan fazla hapis 20 yıl; 5 yıla kadar hapis ve adli para 10 yıl."
+      "20"
     ],
     "yanlis": [
-      "Süreler: ağırlaştırılmış müebbet 30 yıl; müebbet 25 yıl; 20 yıldan aşağı olmayan hapis 20 yıl; 5 yıldan fazla ve 20 yıldan az hapis 15 yıl; 5 yıldan fazla olmayan hapis veya adli para 8 yıl.",
-      "İzin/karar/başka merci çözümüne bağlı hâllerde veya kaçaklık kararında süre durur.",
-      "Cezaya bağlı veya hükümde belirtilen hak yoksunlukları ceza zamanaşımı doluncaya kadar devam eder.",
-      "Müsadere hükmü kesinleşmeden itibaren 20 yıl geçince infaz edilmez."
+      "10",
+      "15",
+      "24",
+      "30"
     ],
-    "aciklama": "Kaynak: Madde 68\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 4.\nHükmün özü: Ağırlaştırılmış müebbet 40 yıl; müebbet 30 yıl; 20 yıl ve fazla hapis 24 yıl; 5 yıldan fazla hapis 20 yıl; 5 yıla kadar hapis ve adli para 10 yıl.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 4. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Ağırlaştırılmış müebbet 40 yıl; müebbet 30 yıl; 20 yıl ve fazla hapis 24 yıl; 5 yıldan fazla hapis 20 yıl; 5 yıla kadar hapis ve adli para 10 yıl sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Ağırlaştırılmış müebbet 40 yıl; müebbet 30 yıl; 20 yıl ve fazla hapis 24 yıl; 5 yıldan fazla hapis 20 yıl; 5 yıla kadar hapis ve adli para 10 yıl.\nSınavda ölçülen kritik ayrım: Ceza zamanaşımı kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 68 = Ceza zamanaşımı.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 68. maddesine göre farklı türde cezalar içeren hükümde en ağır cezanın süresi esas alınır. Altı yıllık hapis cezası beş yılı aştığından süre yirmi yıldır. Para cezası için öngörülen on yıl bu süreye eklenmez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0066",
@@ -23656,37 +23643,34 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 69, 4",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 69/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "69"
-      },
-      {
-        "kanun": "5237",
-        "madde": "4"
+        "madde": "69",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 69 – (1) Cezaya bağlı olan veya hükümde belirtilen hak yoksunluklarının süresi ceza zamanaşımı doluncaya kadar devam eder.\nMadde 4 – (1) Ceza kanunlarını bilmemek mazeret sayılmaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Madde 69 — Ceza zamanaşımı ve hak yoksunlukları hükmünün çekirdek sonucu hangisidir?",
+    "mevzuatAlinti": "Madde 69- (1) Cezaya bağlı olan veya hükümde belirtilen hak yoksunluklarının süresi ceza zamanaşımı doluncaya kadar devam eder.",
+    "soru": "Mahkûmiyet hükmünde bir hak yoksunluğuna da yer verilmiştir. Hapis cezasının infazına başlanamadan ceza zamanaşımı gündeme gelmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hak yoksunluğu ne zamana kadar etkisini sürdürür?**",
     "dogru": [
-      "Cezaya bağlı veya hükümde belirtilen hak yoksunlukları ceza zamanaşımı doluncaya kadar devam eder."
+      "Ceza zamanaşımı doluncaya kadar"
     ],
     "yanlis": [
-      "İzin/karar/başka merci çözümüne bağlı hâllerde veya kaçaklık kararında süre durur.",
-      "Ağırlaştırılmış müebbet 40 yıl; müebbet 30 yıl; 20 yıl ve fazla hapis 24 yıl; 5 yıldan fazla hapis 20 yıl; 5 yıla kadar hapis ve adli para 10 yıl.",
-      "Müsadere hükmü kesinleşmeden itibaren 20 yıl geçince infaz edilmez.",
-      "İnfaz için hükümlüye yapılan tebligat veya yakalama ceza zamanaşımını keser."
+      "Dava zamanaşımı doluncaya kadar",
+      "Mahkûmiyet kararı kesinleşinceye kadar",
+      "İnfaz için ilk tebligat yapılıncaya kadar",
+      "Hüküm infaz savcılığına gönderilinceye kadar"
     ],
-    "aciklama": "Kaynak: Madde 69\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 4.\nHükmün özü: Cezaya bağlı veya hükümde belirtilen hak yoksunlukları ceza zamanaşımı doluncaya kadar devam eder.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 4. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Cezaya bağlı veya hükümde belirtilen hak yoksunlukları ceza zamanaşımı doluncaya kadar devam eder sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Cezaya bağlı veya hükümde belirtilen hak yoksunlukları ceza zamanaşımı doluncaya kadar devam eder.\nSınavda ölçülen kritik ayrım: Ceza zamanaşımı ve hak yoksunlukları kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 69 = Ceza zamanaşımı ve hak yoksunlukları.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 69. maddesi, hükümde belirtilen hak yoksunluğunun süresini ceza zamanaşımına bağlar. Dava zamanaşımı ise kamu davasıyla ilgilidir. Burada süreyi belirleyen, kesinleşmiş cezanın infaz edilebileceği dönemin sonudur.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0067",
@@ -23700,41 +23684,34 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 70, 4, 20",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 70/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "70"
-      },
-      {
-        "kanun": "5237",
-        "madde": "4"
-      },
-      {
-        "kanun": "5237",
-        "madde": "20"
+        "madde": "70",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 70 – (1) Müsadereye ilişkin hüküm, kesinleşmeden itibaren yirmi yıl geçtikten sonra infaz edilmez.\nMadde 4 – (1) Ceza kanunlarını bilmemek mazeret sayılmaz.\nMadde 20 – (1) Ceza sorumluluğu şahsidir. Kimse başkasının fiilinden dolayı sorumlu tutulamaz.\n(2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanununun 70 uncu maddesine göre aşağıdakilerden hangisi bu maddenin hükmünü doğru yansıtır?",
+    "mevzuatAlinti": "Madde 70- (1) Müsadereye ilişkin hüküm, kesinleşmeden itibaren yirmi yıl geçtikten sonra infaz edilmez.",
+    "soru": "Bir eşyanın müsaderesine ilişkin karar, verildiği tarihten iki yıl sonra kesinleşmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre müsadere hükmünün infazı için öngörülen yirmi yıllık süre hangi tarihten başlar?**",
     "dogru": [
-      "Müsadere hükmü kesinleşmeden itibaren 20 yıl geçince infaz edilmez."
+      "Kararın kesinleştiği tarihten"
     ],
     "yanlis": [
-      "Ağırlaştırılmış müebbet 40 yıl; müebbet 30 yıl; 20 yıl ve fazla hapis 24 yıl; 5 yıldan fazla hapis 20 yıl; 5 yıla kadar hapis ve adli para 10 yıl.",
-      "Cezaya bağlı veya hükümde belirtilen hak yoksunlukları ceza zamanaşımı doluncaya kadar devam eder.",
-      "İnfaz için hükümlüye yapılan tebligat veya yakalama ceza zamanaşımını keser.",
-      "Gün/ay/yıl hesabı: 1 gün 24 saat, 1 ay 30 gün, yıl resmî takvim."
+      "Eşyaya el konulduğu tarihten",
+      "İddianamenin düzenlendiği tarihten",
+      "İlk derece kararının verildiği tarihten",
+      "Gerekçeli kararın tebliğ edildiği tarihten"
     ],
-    "aciklama": "Kaynak: Madde 70\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 4.\nHükmün özü: Müsadere hükmü kesinleşmeden itibaren 20 yıl geçince infaz edilmez.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 4. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Müsadere hükmü kesinleşmeden itibaren 20 yıl geçince infaz edilmez sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Müsadere hükmü kesinleşmeden itibaren 20 yıl geçince infaz edilmez.\nSınavda ölçülen kritik ayrım: Müsaderede zamanaşımı kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 70 = Müsaderede zamanaşımı.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 70. maddesinde yirmi yıllık sürenin başlangıcı müsadere hükmünün kesinleşmesidir. Kararın verilmesiyle kesinleşmesi arasındaki iki yıl bu süreden sayılmaz. Eşyaya daha önce el konulmuş olması da başlangıcı öne çekmez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0068",
@@ -23749,36 +23726,39 @@
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-08",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 71, 4",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 71/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "71"
-      },
-      {
-        "kanun": "5237",
-        "madde": "4"
+        "madde": "71",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 71 – (1) Mahkûmiyet hükmünün infazı için yetkili merci tarafından hükümlüye kanuna göre yapılan tebligat veya bu maksatla hükümlünün yakalanması ceza zamanaşımını keser.\n(2) Bir suçtan dolayı mahkûm olan kimse üst sınırı iki yıldan fazla hapis cezasını gerektiren kasıtlı bir suç işlediği takdirde, ceza zamanaşımı kesilir.\nMadde 4 – (1) Ceza kanunlarını bilmemek mazeret sayılmaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "TCK Birinci Kitap kapsamında Madde 71 bakımından doğru ifade hangisidir?",
+    "mevzuatAlinti": "Madde 71- (1) Mahkûmiyet hükmünün infazı için yetkili merci tarafından hükümlüye kanuna göre yapılan tebligat veya bu maksatla hükümlünün yakalanması ceza zamanaşımını keser.",
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre hangi işlem ceza zamanaşımını keser?**",
     "dogru": [
-      "İnfaz için hükümlüye yapılan tebligat veya yakalama ceza zamanaşımını keser."
+      "Yetkili merciin infaz için hükümlüye usulüne uygun tebligat yapması"
     ],
     "yanlis": [
-      "Cezaya bağlı veya hükümde belirtilen hak yoksunlukları ceza zamanaşımı doluncaya kadar devam eder.",
-      "Müsadere hükmü kesinleşmeden itibaren 20 yıl geçince infaz edilmez.",
-      "Gün/ay/yıl hesabı: 1 gün 24 saat, 1 ay 30 gün, yıl resmî takvim.",
-      "Yetkili kişi 6 ay içinde şikâyet etmezse soruşturma/kovuşturma yapılamaz."
+      "Mahkemenin gerekçeli mahkûmiyet kararını sanığın müdafiine tebliğ etmesi",
+      "Savcılığın infaz evrakını görevli cumhuriyet başsavcılığına göndermesi",
+      "Kolluğun hükümlünün adresini belirlemek üzere araştırma başlatması",
+      "Mahkeme kaleminin hükme kesinleşme şerhi işlemesi"
     ],
-    "aciklama": "Kaynak: Madde 71\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 4.\nHükmün özü: İnfaz için hükümlüye yapılan tebligat veya yakalama ceza zamanaşımını keser.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 4. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme İnfaz için hükümlüye yapılan tebligat veya yakalama ceza zamanaşımını keser sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: İnfaz için hükümlüye yapılan tebligat veya yakalama ceza zamanaşımını keser.\nSınavda ölçülen kritik ayrım: Ceza zamanaşımının kesilmesi kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 71 = Ceza zamanaşımının kesilmesi.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 71. maddesinin ilk fıkrasında tebligatın hem amacı hem muhatabı belirleyicidir. Yetkili merci hükümlüye cezanın infazı için kanuna uygun bildirim yaptığında süre kesilir. Dosyanın başka bir savcılığa gönderilmesi kurum içi bir işlemdir.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:128021"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0069",
@@ -23793,48 +23773,39 @@
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-08",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 72, 4, 1, 24, 30",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 72/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "72"
-      },
-      {
-        "kanun": "5237",
-        "madde": "4"
-      },
-      {
-        "kanun": "5237",
-        "madde": "1"
-      },
-      {
-        "kanun": "5237",
-        "madde": "24"
-      },
-      {
-        "kanun": "5237",
-        "madde": "30"
+        "madde": "72",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 72 – (1) Dava ve ceza zamanaşımı süreleri gün, ay ve yıl hesabıyla belirlenir. Bir gün, yirmidört saat; bir ay, otuz gündür. Yıl, resmi takvime göre hesap edilir.\n(2) Dava ve ceza zamanaşımı re'sen uygulanır ve bundan şüpheli, sanık ve hükümlü vazgeçemezler.\nMadde 4 – (1) Ceza kanunlarını bilmemek mazeret sayılmaz.\nMadde 1 – (1) Ceza Kanununun amacı; kişi hak ve özgürlüklerini, kamu düzen ve güvenliğini, hukuk devletini, kamu sağlığını ve çevreyi, toplum barışını korumak, suç işlenmesini önlemektir. Kanunda, bu amacın gerçekleştirilmesi için ceza sorumluluğunun temel esasları ile suçlar, ceza ve güvenlik tedbirlerinin türleri düzenlenmiştir.\nMadde 24 – (1) Kanunun hükmünü yerine getiren kimseye ceza verilmez.\nMadde 30 – (1) Fiilin icrası sırasında suçun kanuni tanımındaki maddi unsurları bilmeyen bir kimse, kasten hareket etmiş olmaz. Bu hata dolayısıyla taksirli sorumluluk hali saklıdır.\n(2) Bir suçun daha ağır veya daha az cezayı gerektiren nitelikli hallerinin gerçekleştiği hususunda hataya düşen kişi, bu hatasından yararlanır.\n(3) Ceza sorumluluğunu kaldıran veya azaltan nedenlere ait koşulların gerçekleştiği hususunda kaçınılmaz bir hataya düşen kişi, bu hatasından yararlanır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Zamanaşımının hesabı ve uygulanması düzenlemesine ilişkin aşağıdaki ifadelerden hangisi TCK Madde 72 ile uyumludur?",
+    "mevzuatAlinti": "Madde 72- (1) Dava ve ceza zamanaşımı süreleri gün, ay ve yıl hesabıyla belirlenir. Bir gün, yirmidört saat; bir ay, otuz gündür. Yıl, resmi takvime göre hesap edilir.",
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre dava ve ceza zamanaşımı hesaplanırken bir ay ve bir yıl için __sırasıyla__ hangi ölçüler kullanılır?**",
     "dogru": [
-      "Gün/ay/yıl hesabı: 1 gün 24 saat, 1 ay 30 gün, yıl resmî takvim."
+      "30 gün – resmî takvim"
     ],
     "yanlis": [
-      "Müsadere hükmü kesinleşmeden itibaren 20 yıl geçince infaz edilmez.",
-      "İnfaz için hükümlüye yapılan tebligat veya yakalama ceza zamanaşımını keser.",
-      "Yetkili kişi 6 ay içinde şikâyet etmezse soruşturma/kovuşturma yapılamaz.",
-      "Genel af, özel af ve şikâyetten vazgeçme; müsadere edilmiş şeylerin veya ödenmiş adli para cezasının geri alınmasını gerektirmez."
+      "Takvim ayı – 365 günlük süre",
+      "30 gün – 360 gün",
+      "Takvim ayı – resmî takvim",
+      "Takvim ayı – 360 günlük süre"
     ],
-    "aciklama": "Kaynak: Madde 72\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 4.\nHükmün özü: Gün/ay/yıl hesabı: 1 gün 24 saat, 1 ay 30 gün, yıl resmî takvim.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 4. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Gün/ay/yıl hesabı: 1 gün 24 saat, 1 ay 30 gün, yıl resmî takvim sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Gün/ay/yıl hesabı: 1 gün 24 saat, 1 ay 30 gün, yıl resmî takvim.\nSınavda ölçülen kritik ayrım: Zamanaşımının hesabı ve uygulanması kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 72 = Zamanaşımının hesabı ve uygulanması.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 72. maddesinin ilk fıkrası ayı otuz gün kabul ederken yılı resmî takvime göre hesaplatır. Bu nedenle yıl hesabında on iki ayı otuzla çarparak 360 gün sonucuna gidilemez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:136838"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0070",
@@ -23848,41 +23819,33 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 73, 4, 6",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 73/1,2",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "73"
-      },
-      {
-        "kanun": "5237",
-        "madde": "4"
-      },
-      {
-        "kanun": "5237",
-        "madde": "6"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 73 – (1) Soruşturulması ve kovuşturulması şikayete bağlı olan suç hakkında yetkili kimse altı ay içinde şikayette bulunmadığı takdirde soruşturma ve kovuşturma yapılamaz.\n(2) Zamanaşımı süresini geçmemek koşuluyla bu süre, şikayet hakkı olan kişinin fiili ve failin kim olduğunu bildiği veya öğrendiği günden başlar. (Ek cümle:7/11/2024-7531/14 md.) Ancak, soruşturulması ve kovuşturulması şikâyete bağlı olan hakaret suçu bakımından şikâyet süresi, her ne suretle olursa olsun fiilin gerçekleştiği tarihten itibaren iki yılı geçemez.\n(4) Kovuşturma yapılabilmesi şikayete bağlı suçlarda kanunda aksi yazılı olmadıkça suçtan zarar gören kişinin vazgeçmesi davayı düşürür ve hükmün kesinleşmesinden sonraki vazgeçme cezanın infazına engel olmaz.\nMadde 4 – (1) Ceza kanunlarını bilmemek mazeret sayılmaz.\nMadde 6 – (1) Ceza kanunlarının uygulanmasında;\nh) İtiyadi suçlu deyiminden; kasıtlı bir suçun temel şeklini ya da daha ağır veya daha az cezayı gerektiren nitelikli şekillerini bir yıl içinde ve farklı zamanlarda ikiden fazla işleyen kişi,\nj) Örgüt mensubu suçlu deyiminden; bir suç örgütünü kuran, yöneten, örgüte katılan veya örgüt adına diğerleriyle birlikte veya tek başına suç işleyen kişi,",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Türk Ceza Kanununun 73 uncu maddesinde yer alan Soruşturulması ve kovuşturulması şikâyete bağlı suçlar konusunda hangi seçenek doğrudur?",
+    "mevzuatAlinti": "Madde 73- (1) Soruşturulması ve kovuşturulması şikayete bağlı olan suç hakkında yetkili kimse altı ay içinde şikayette bulunmadığı takdirde soruşturma ve kovuşturma yapılamaz. (2) Zamanaşımı süresini geçmemek koşuluyla bu süre, şikayet hakkı olan kişinin fiili ve failin kim olduğunu bildiği veya öğrendiği günden başlar. (Ek cümle:7/11/2024-7531/14 md.) Ancak, soruşturulması ve kovuşturulması şikâyete bağlı olan hakaret suçu bakımından şikâyet süresi, her ne suretle olursa olsun fiilin gerçekleştiği tarihten itibaren iki yılı geçemez.",
+    "soru": "Şikâyete bağlı bir hakaret fiili 10 Ocak 2026’da gerçekleşmiştir. Mağdur, fiili aynı gün öğrenmiş ancak failin kimliğini 10 Kasım 2027’de öğrenebilmiştir. Dava zamanaşımı henüz dolmamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre şikâyet süresi hangi tarihi __geçemez__?**",
     "dogru": [
-      "Yetkili kişi 6 ay içinde şikâyet etmezse soruşturma/kovuşturma yapılamaz."
+      "10 Ocak 2028"
     ],
     "yanlis": [
-      "İnfaz için hükümlüye yapılan tebligat veya yakalama ceza zamanaşımını keser.",
-      "Gün/ay/yıl hesabı: 1 gün 24 saat, 1 ay 30 gün, yıl resmî takvim.",
-      "Genel af, özel af ve şikâyetten vazgeçme; müsadere edilmiş şeylerin veya ödenmiş adli para cezasının geri alınmasını gerektirmez.",
-      "Uzlaşma kapsamındaki suçlar hariç, yalnız adli para cezası veya üst sınırı 6 ayı aşmayan hapis gerektiren suçlarda; adli para maktu ise miktarı/değilse alt sınırı, hapis için alt sınırın her günü 100 TL, birlikte öngörülmüşse ikisinin toplamı; soruşturma giderleriyle birlikte tebliğden itibaren 10 gün içinde ödenirse..."
+      "10 Temmuz 2026",
+      "10 Mayıs 2028",
+      "10 Kasım 2028",
+      "10 Kasım 2029"
     ],
-    "aciklama": "Kaynak: Madde 73\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 4.\nHükmün özü: Yetkili kişi 6 ay içinde şikâyet etmezse soruşturma/kovuşturma yapılamaz.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 4. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Yetkili kişi 6 ay içinde şikâyet etmezse soruşturma/kovuşturma yapılamaz sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yetkili kişi 6 ay içinde şikâyet etmezse soruşturma/kovuşturma yapılamaz.\nSınavda ölçülen kritik ayrım: Soruşturulması ve kovuşturulması şikâyete bağlı suçlar kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 73 = Soruşturulması ve kovuşturulması şikâyete bağlı suçlar.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 73. maddesi uyarınca altı aylık süre fiil ve fail birlikte öğrenildiğinde başlar. Şikâyete bağlı hakarette ayrıca fiil tarihinden itibaren iki yıllık üst sınır vardır. Bu nedenle öğrenmeden itibaren hesaplanan 10 Mayıs 2028 tarihi, 10 Ocak 2028 sınırını aşar.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0071",
@@ -23896,37 +23859,34 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 74, 4",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 74/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "74"
-      },
-      {
-        "kanun": "5237",
-        "madde": "4"
+        "madde": "74",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 74 – (1) Genel af, özel af ve şikayetten vazgeçme, müsadere olunan şeylerin veya ödenen adlî para cezasının geri alınmasını gerektirmez.\n(2) Kamu davasının düşmesi, malların geri alınması ve uğranılan zararın tazmini için açılan şahsi hak davasını etkilemez.\n(3) Cezanın düşmesi şahsi haklar, tazminat ve yargılama giderlerine ilişkin hükümleri etkilemez. Ancak, genel af halinde yargılama giderleri de istenemez.\nMadde 4 – (1) Ceza kanunlarını bilmemek mazeret sayılmaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "TCK Genel Hükümler içinde Madde 74'in kurduğu temel kural aşağıdakilerden hangisidir?",
+    "mevzuatAlinti": "Madde 74- (1) Genel af, özel af ve şikayetten vazgeçme, müsadere olunan şeylerin veya ödenen adlî para cezasının geri alınmasını gerektirmez.",
+    "soru": "Adli para cezasını ödeyen kişinin bir eşyası da müsadere edilmiştir. Daha sonra suç genel af kapsamına alınmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre genel af bu iki değer bakımından hangi iade yükümlülüğünü doğurur?**",
     "dogru": [
-      "Genel af, özel af ve şikâyetten vazgeçme; müsadere edilmiş şeylerin veya ödenmiş adli para cezasının geri alınmasını gerektirmez."
+      "Af, eşya ve paranın geri alınmasını gerektirmez."
     ],
     "yanlis": [
-      "Gün/ay/yıl hesabı: 1 gün 24 saat, 1 ay 30 gün, yıl resmî takvim.",
-      "Yetkili kişi 6 ay içinde şikâyet etmezse soruşturma/kovuşturma yapılamaz.",
-      "Uzlaşma kapsamındaki suçlar hariç, yalnız adli para cezası veya üst sınırı 6 ayı aşmayan hapis gerektiren suçlarda; adli para maktu ise miktarı/değilse alt sınırı, hapis için alt sınırın her günü 100 TL, birlikte öngörülmüşse ikisinin toplamı; soruşturma giderleriyle birlikte tebliğden itibaren 10 gün içinde ödenirse...",
-      "Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz."
+      "Af, eşyanın ve ödenen tutarın iadesini gerektirir.",
+      "Para geri ödenir, eşya Hazineye kalır.",
+      "Eşyanın bedeli ile ödenen cezanın yarısı iade edilir.",
+      "Eşya geri verilir, para cezası Hazineye kalır."
     ],
-    "aciklama": "Kaynak: Madde 74\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 4.\nHükmün özü: Genel af, özel af ve şikâyetten vazgeçme; müsadere edilmiş şeylerin veya ödenmiş adli para cezasının geri alınmasını gerektirmez.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 4. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Genel af, özel af ve şikâyetten vazgeçme; müsadere edilmiş şeylerin veya ödenmiş adli para cezasının geri alınmasını gerektirmez sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Genel af, özel af ve şikâyetten vazgeçme; müsadere edilmiş şeylerin veya ödenmiş adli para cezasının geri alınmasını gerektirmez.\nSınavda ölçülen kritik ayrım: Dava veya cezanın düşmesinin etkisi kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 74 = Dava veya cezanın düşmesinin etkisi.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 74. maddesinin ilk fıkrası, genel affın tamamlanmış mali işlemlere etkisini ayrıca düzenler. Ödenmiş para cezası ile müsadere edilmiş eşya aynı kurala tabidir. Affın cezayı kaldırması, daha önce ödenen tutarın geri verilmesini gerektirmez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0072",
