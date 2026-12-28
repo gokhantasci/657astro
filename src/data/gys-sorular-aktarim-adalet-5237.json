@@ -278,7 +278,8 @@
       "sorular.txt"
     ],
     "kaynakSoruIds": [
-      "ST:136813"
+      "ST:136813",
+      "ST:128032"
     ]
   },
   {
@@ -386,7 +387,13 @@
     "kaynakTuru": "ozgun",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
-    "pasifNeden": "puanlama-bekliyor"
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:115224"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "akt-adalet-5237-011",
@@ -4726,7 +4733,9 @@
       "kamusinav_sorular.txt"
     ],
     "kaynakSoruIds": [
-      "KS:40041"
+      "KS:40041",
+      "KS:60703",
+      "KS:87123"
     ]
   },
   {
@@ -4768,6 +4777,183 @@
     "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 68- (1) Bu maddede yazılı cezalar aşağıdaki sürelerin geçmesiyle infaz edilmez: a) Ağırlaştırılmış müebbet hapis cezalarında kırk yıl. b) Müebbet hapis cezalarında otuz yıl. c) Yirmi yıl ve daha fazla süreli hapis cezalarında yirmidört yıl. d) Beş yıldan fazla hapis cezalarında yirmi yıl. e) Beş yıla kadar hapis ve adlî para cezalarında on yıl. (5) Ceza zamanaşımı, hükmün kesinleştiği veya infazın herhangi bir suretle kesintiye uğradığı günden itibaren işlemeye başlar ve kalan ceza miktarı esas alınarak süre hesaplanır. Madde 69- (1) Cezaya bağlı olan veya hükümde belirtilen hak yoksunluklarının süresi ceza zamanaşımı doluncaya kadar devam eder.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-125",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 73/1, 73/2, 73/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "73",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "73",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "73",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Şikâyete bağlı bir suçta iki kişi birbirinden bağımsız olarak şikâyet hakkına sahiptir. Fiili ve failin kimliğini Ece sekiz ay, Oya üç ay önce öğrenmiştir. İkisi de henüz şikâyette bulunmamıştır. Dava zamanaşımı dolmamış ve özel bir süre öngörülmemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre iki kişinin şikâyet hakkı bakımından hangi değerlendirme doğrudur?**",
+    "dogru": [
+      "Ece süreyi geçirmiştir, Oya’nın hakkı düşmez."
+    ],
+    "yanlis": [
+      "Oya süreyi geçirmiştir, Ece’nin hakkı düşmez.",
+      "Oya’nın başvurusu Ece’nin hakkını yeniden doğurur.",
+      "İkisinin de süresi Oya’nın öğrenmesiyle başlamıştır.",
+      "Ece’nin süresinin dolması Oya’nın hakkını da düşürmüştür."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 73. maddesinin ilk üç fıkrası her hak sahibi için altı aylık süreyi kendi öğrenme tarihinden başlatır. Ece süresini geçirmiş olsa da Oya henüz üçüncü aydadır. Oya’nın başvurusu için Ece’nin izni gerekmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 73- (1) Soruşturulması ve kovuşturulması şikayete bağlı olan suç hakkında yetkili kimse altı ay içinde şikayette bulunmadığı takdirde soruşturma ve kovuşturma yapılamaz. (2) Zamanaşımı süresini geçmemek koşuluyla bu süre, şikayet hakkı olan kişinin fiili ve failin kim olduğunu bildiği veya öğrendiği günden başlar. (Ek cümle:7/11/2024-7531/14 md.) Ancak, soruşturulması ve kovuşturulması şikâyete bağlı olan hakaret suçu bakımından şikâyet süresi, her ne suretle olursa olsun fiilin gerçekleştiği tarihten itibaren iki yılı geçemez. (3) Şikayet hakkı olan birkaç kişiden birisi altı aylık süreyi geçirirse bundan dolayı diğerlerinin hakları düşmez.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "KS:40063",
+      "KS:60709",
+      "KS:40112",
+      "KS:60707",
+      "KS:87281"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-126",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 73/4, 73/5, 73/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "73",
+        "fikra": "4"
+      },
+      {
+        "kanun": "5237",
+        "madde": "73",
+        "fikra": "5"
+      },
+      {
+        "kanun": "5237",
+        "madde": "73",
+        "fikra": "6"
+      }
+    ],
+    "soru": "Şikâyete bağlı bir suçu birlikte işleyen iki sanığın yargılaması sürmektedir. Mağdur yalnız birinci sanık hakkındaki şikâyetinden vazgeçer. Birinci sanık vazgeçmeyi kabul ederken ikincisi reddeder. Kanunda aksine hüküm yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre vazgeçmenin davaya etkisi nedir?**",
+    "dogru": [
+      "Vazgeçme davayı yalnız ilk sanık için düşürür."
+    ],
+    "yanlis": [
+      "Vazgeçme davayı her iki sanık yönünden düşürür.",
+      "Vazgeçme davayı yalnız ikinci sanık için düşürür.",
+      "İki sanık yönünden de yargılama devam eder.",
+      "İlk sanık için dava durur, ikinci için sürer."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 73. maddesinin beşinci fıkrası vazgeçmenin kapsamını diğer suç ortağına da genişletir. Ancak altıncı fıkra uyarınca bunu reddeden ikinci sanık etkilenmez. Dördüncü fıkradaki düşme sonucu bu olayda vazgeçmeyi kabul eden ilk sanık için doğar.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Kovuşturma yapılabilmesi şikayete bağlı suçlarda kanunda aksi yazılı olmadıkça suçtan zarar gören kişinin vazgeçmesi davayı düşürür ve hükmün kesinleşmesinden sonraki vazgeçme cezanın infazına engel olmaz. (5) İştirak halinde suç işlemiş sanıklardan biri hakkındaki şikayetten vazgeçme, diğerlerini de kapsar. (6) Kanunda aksi yazılı olmadıkça, vazgeçme onu kabul etmeyen sanığı etkilemez.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:115363"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-127",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 73/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "73",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Şikâyete bağlı aynı türden iki suç için ayrı dosyalar açılmıştır. İlk dosyada yargılama sürerken, ikinci dosyada mahkûmiyet kesinleştikten sonra mağdurlar şikâyetlerinden vazgeçmiştir. İlk dosyadaki sanık da ikinci dosyadaki hükümlü de vazgeçmeyi kabul etmiştir. Aksine bir kanun hükmü yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ilk dosyadaki dava ile ikinci dosyadaki cezanın infazı nasıl etkilenir?**",
+    "dogru": [
+      "Dava düşer, infaza engel doğmaz."
+    ],
+    "yanlis": [
+      "Dava düşer, cezanın infazı durur.",
+      "Dava sürer, cezanın infazı durur.",
+      "Dava durur, infaza engel doğmaz.",
+      "Dava sürer, cezanın infazı ertelenir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 73. maddesinin dördüncü fıkrasında belirleyici aşama hükmün kesinleşmesidir. İlk dosyada vazgeçme davayı düşürür. İkinci dosyada hükümlünün vazgeçmeyi kabul etmesi, kesinleşmiş cezanın infazını durdurmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Kovuşturma yapılabilmesi şikayete bağlı suçlarda kanunda aksi yazılı olmadıkça suçtan zarar gören kişinin vazgeçmesi davayı düşürür ve hükmün kesinleşmesinden sonraki vazgeçme cezanın infazına engel olmaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-128",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 73/1, 73/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "73",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "73",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Hakaret dışındaki şikâyete bağlı bir suçta mağdur, fiili daha önce öğrenmiş ancak faili dava zamanaşımının dolmasına iki ay kala belirleyebilmiştir. Zamanaşımını durduran veya kesen bir olay olmamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre failin öğrenildiği gün itibarıyla şikâyet için kullanılabilecek süre ne kadardır?**",
+    "dogru": [
+      "İki ay"
+    ],
+    "yanlis": [
+      "Bir ay",
+      "Üç ay",
+      "Dört ay",
+      "Altı ay"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 73. maddesinin ikinci fıkrasına göre mağdurun hem fiili hem de faili öğrenmesiyle süre işlemeye başlar. İlk fıkradaki altı aylık süre dava zamanaşımını aşamaz. Bu yüzden olayda kalan iki ay kullanılabilir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 73- (1) Soruşturulması ve kovuşturulması şikayete bağlı olan suç hakkında yetkili kimse altı ay içinde şikayette bulunmadığı takdirde soruşturma ve kovuşturma yapılamaz. (2) Zamanaşımı süresini geçmemek koşuluyla bu süre, şikayet hakkı olan kişinin fiili ve failin kim olduğunu bildiği veya öğrendiği günden başlar. (Ek cümle:7/11/2024-7531/14 md.) Ancak, soruşturulması ve kovuşturulması şikâyete bağlı olan hakaret suçu bakımından şikâyet süresi, her ne suretle olursa olsun fiilin gerçekleştiği tarihten itibaren iki yılı geçemez.",
     "kaynakTuru": "ozgun",
     "uretenModel": "gpt-6-codex",
     "pasif": true,

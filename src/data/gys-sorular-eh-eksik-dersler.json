@@ -23693,7 +23693,9 @@
     ],
     "kaynakSoruIds": [
       "KS:60650",
-      "ST:136669"
+      "ST:136669",
+      "KS:40144",
+      "KS:86598"
     ]
   },
   {
@@ -23959,7 +23961,8 @@
       "sorular.txt"
     ],
     "kaynakSoruIds": [
-      "ST:128021"
+      "ST:128021",
+      "ST:136840"
     ]
   },
   {
@@ -24088,7 +24091,13 @@
     "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 74. maddesinin ilk fıkrası, genel affın tamamlanmış mali işlemlere etkisini ayrıca düzenler. Ödenmiş para cezası ile müsadere edilmiş eşya aynı kurala tabidir. Affın cezayı kaldırması, daha önce ödenen tutarın geri verilmesini gerektirmez.",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
-    "pasifNeden": "yeniden-inceleme-bekliyor"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakSoruIds": [
+      "ST:130716"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0072",
