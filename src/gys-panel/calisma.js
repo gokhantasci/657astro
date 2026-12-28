@@ -2093,8 +2093,8 @@ async function showSources(p,u){
      style.textContent='@media screen{.kitap-arac,.printDoc{display:none!important}body{zoom:'+Math.min(1,frame.clientWidth/840)+'}}'
      doc.head.append(style)
 
-     const note=doc.querySelector('.kapak__not')?.textContent.split('.')[0]||amount+' soru · '+size+' pt'
-     status.textContent=note
+     const summary=mode==='kitap'?(doc.querySelector('.mk-not')?.dataset.ozet||'Mevzuat kitabı'):amount+' soru'
+     status.textContent=summary+' · '+size+' pt'
      print.disabled=false
     }
     gysPanel.document(src).then(html=>{

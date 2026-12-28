@@ -112,7 +112,8 @@ export async function documentFor(url,p,pool){
   if(texts.length){
    const count=texts.reduce((n,x)=>n+x.maddeler.length,0)
    const note='Bu kitapta '+(texts.length===1?'':texts.length+' mevzuat metninden ')+count+' madde yer alır. Sorumlu olduğunuz maddeleri sınav ilanından, güncel metni mevzuat.gov.tr üzerinden kontrol edin.'
-   html=book.mevzuatKitapcikHtml(texts,options).replace(/<p class="kapak__not">.*?<\/p>/s,'<p class="kapak__not">'+note+'</p>')
+   html=book.mevzuatKitapcikHtml(texts,options).replace(/<p class="mk-not">.*?<\/p>/s,
+    '<p class="mk-not" data-ozet="'+texts.length+' mevzuat · '+count+' madde">'+note+'</p>')
   }
  }else if(type==='sureler'&&sureler.length)html=book.surelerTablosuHtml(sureler,options)
  else if(type==='cezalar'&&cezalar.length)html=book.cezalarTablosuHtml(cezalar,options)

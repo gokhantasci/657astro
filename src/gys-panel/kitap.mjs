@@ -90,6 +90,6 @@ export function prepareIndex(html){
  .icindekiler ol>li>span{display:none}
  .icindekiler ol>li{grid-template-columns:7mm 1fr}
  .pageRef{display:inline-block;white-space:nowrap;text-align:right;width:14mm;flex:none;color:#12695f;font:600 8.5pt Arial}
- .kapak__not{border-left:0;padding-left:0}
+ .mk-not{border-left:0;padding-left:0}
  </style></head>`)
 }
