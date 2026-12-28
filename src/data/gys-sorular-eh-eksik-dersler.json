@@ -23745,7 +23745,10 @@
       "KS:60652",
       "KS:60653",
       "KS:60654",
-      "ST:76474"
+      "ST:76474",
+      "KS:40033",
+      "KS:40039",
+      "KS:40138"
     ]
   },
   {
@@ -29061,7 +29064,13 @@
     "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 67. maddesinin ikinci ve üçüncü fıkralarına göre süre, birden çok kesme nedeni varsa sonuncusundan itibaren yeniden işler. İfade ve tutuklamayı izleyen son kesme nedeni iddianamenin düzenlenmesidir. Mahkemenin iddianameyi kabul etmesi ayrı bir kesme nedeni sayılmaz.",
     "pasifNeden": "yeniden-inceleme-bekliyor",
     "pasif": true,
-    "uretenModel": "gpt-6-codex"
+    "uretenModel": "gpt-6-codex",
+    "kaynakSoruIds": [
+      "ST:136805"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0057",

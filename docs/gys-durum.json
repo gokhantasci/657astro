@@ -2,9 +2,9 @@
   "tarih": "2026-12-28",
   "testNotu": null,
   "toplam": {
-    "toplam": 38373,
+    "toplam": 38381,
     "aktif": 18065,
-    "pasif": 20308,
+    "pasif": 20316,
     "ajanKuyruk": 0,
     "benzersizAktif": 18065
   },
@@ -17,12 +17,12 @@
     "guven-esigi-altinda": 1111,
     "(belirtilmemiş)": 1594,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "sistemde-tekrar": 414,
-    "puanlama-bekliyor": 832,
+    "sistemde-tekrar": 417,
+    "puanlama-bekliyor": 840,
     "kapsam-disi": 167,
     "yeniden-inceleme-bekliyor": 576,
     "tekrar": 2,
-    "ham-kaynak-resmi-dogrulama-bekliyor": 14273,
+    "ham-kaynak-resmi-dogrulama-bekliyor": 14270,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 33,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
@@ -205,12 +205,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-adalet-5237.json",
-      "toplam": 128,
+      "toplam": 136,
       "aktif": 0,
-      "pasif": 128,
+      "pasif": 136,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 128
+        "puanlama-bekliyor": 136
       }
     },
     {
@@ -650,9 +650,10 @@
       "pasif": 14199,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "ham-kaynak-resmi-dogrulama-bekliyor": 14173,
+        "ham-kaynak-resmi-dogrulama-bekliyor": 14170,
         "guncel-mevzuatla-celisiyor": 3,
-        "kapsam-disi-2828-dogrulama-bekliyor": 23
+        "kapsam-disi-2828-dogrulama-bekliyor": 23,
+        "sistemde-tekrar": 3
       }
     },
     {

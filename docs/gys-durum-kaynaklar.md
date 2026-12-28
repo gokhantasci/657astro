@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 28.12.2026 · TCK dava zamanaşımı çalışmasında etkinleştirme yapılmadı. Etkin paket 18.065 soru.
+
 - 28.12.2026 · TCK şikâyet hakkı incelemesinde etkinleştirme yapılmadı. 18.065 etkin soru korundu.
 
 - 28.12.2026 · TCK tekrar incelemesinde etkinleştirme yapılmadı. Etkin paket 18.065 soru.
@@ -104,6 +106,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 28.12.2026 · [Dava zamanaşımı ve üç ham kayıt](gys-daimi/2026-12-28-tck-dava-zamanasimi.md) · 16 kaynak eşleştirildi. 129–136 farklı modelin doğrulamasını bekliyor.
+
 - 28.12.2026 · [TCK arşiv ve şikâyet incelemesi](gys-daimi/2026-12-28-tck-sikayet.md) · 16 ham kimlik düzeltildi, 14 eski kaynak bağlandı. 125–128 pasif ve farklı model incelemesini bekliyor.
 
 - 28.12.2026 · [TCK tekrarları ve zamanaşımı](gys-daimi/2026-12-28-tck-tekrar.md) · 11 yeniden yazım, 8 KS kaydından 4 uyarlama ve 1 özgün soru farklı modelin denetimini bekliyor.
@@ -192,6 +196,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 28.12.2026 · 0955, 0990 ve 0994 incelemesi tamamlandı. Sırada hak yoksunluğu için KS 40134 ve 60701 ile önödeme için KS 40036 var.
 
 - 28.12.2026 · Beş tekrar incelendi, bağlantıları korundu. Ham 0955, 0990 ve 0994 metin farklılıkları ile dava zamanaşımının kesilmesine ilişkin ST 128020 ve 136805 sırada.
 
@@ -288,6 +294,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 28.12.2026 · TCK · 86 test, 7 bağımsız kontrol ve paket karşılaştırması geçti. Kapsam ve genel doğrulama çıktıları önceki turla aynı.
 
 - 28.12.2026 · TCK · Paket, 86 test ve 7 bağımsız kontrol geçti. Genel doğrulama ve 845 kapsam ihlali önceki turla aynı.
 

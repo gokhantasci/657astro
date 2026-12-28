@@ -118,7 +118,12 @@
     ],
     "kaynakSoruIds": [
       "KS:60655",
-      "KS:60656"
+      "KS:60656",
+      "KS:7248",
+      "KS:40080",
+      "KS:40119",
+      "KS:86802",
+      "KS:87279"
     ]
   },
   {
@@ -158,7 +163,8 @@
       "kamusinav_sorular.txt"
     ],
     "kaynakSoruIds": [
-      "KS:60657"
+      "KS:60657",
+      "KS:40067"
     ]
   },
   {
@@ -195,10 +201,13 @@
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor",
     "kaynakHavuzlari": [
-      "kamusinav_sorular.txt"
+      "kamusinav_sorular.txt",
+      "sorular.txt"
     ],
     "kaynakSoruIds": [
-      "KS:60659"
+      "KS:60659",
+      "KS:40105",
+      "ST:128020"
     ]
   },
   {
@@ -4954,6 +4963,332 @@
     "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 73- (1) Soruşturulması ve kovuşturulması şikayete bağlı olan suç hakkında yetkili kimse altı ay içinde şikayette bulunmadığı takdirde soruşturma ve kovuşturma yapılamaz. (2) Zamanaşımı süresini geçmemek koşuluyla bu süre, şikayet hakkı olan kişinin fiili ve failin kim olduğunu bildiği veya öğrendiği günden başlar. (Ek cümle:7/11/2024-7531/14 md.) Ancak, soruşturulması ve kovuşturulması şikâyete bağlı olan hakaret suçu bakımından şikâyet süresi, her ne suretle olursa olsun fiilin gerçekleştiği tarihten itibaren iki yılı geçemez.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-129",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 66/1, 66/2, 66/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Suç için öngörülen süreli hapis cezasının üst sınırı yirmi yıldır. Fiili işlediğinde on dört yaşında olan sanık, dava açıldığında on beş yaşını doldurmuştur. Özel bir zamanaşımı hükmü yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu sanık için olağan dava zamanaşımı süresi ne kadardır?**",
+    "dogru": [
+      "10 yıl"
+    ],
+    "yanlis": [
+      "8 yıl",
+      "13 yıl 4 ay",
+      "15 yıl",
+      "20 yıl"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 66. maddesinin birinci fıkrasına göre yirmi yıllık üst sınır, yirmi yıllık dava zamanaşımı dilimine girer. İkinci fıkra yaş grubunu fiil tarihine göre belirlediğinden bu sürenin yarısı alınır. Davanın daha sonra açılması üçte iki oranına geçilmesini gerektirmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 66- (1) Kanunda başka türlü yazılmış olan haller dışında kamu davası; a) Ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda otuz yıl, b) Müebbet hapis cezasını gerektiren suçlarda yirmibeş yıl, c) Yirmi yıldan aşağı olmamak üzere hapis cezasını gerektiren suçlarda yirmi yıl, d) Beş yıldan fazla ve yirmi yıldan az hapis cezasını gerektiren suçlarda onbeş yıl, e) Beş yıldan fazla olmamak üzere hapis veya adlî para cezasını gerektiren suçlarda sekiz yıl, geçmesiyle düşer. (2) Fiili işlediği sırada oniki yaşını doldurmuş olup da onbeş yaşını doldurmamış olanlar hakkında, bu sürelerin yarısının; onbeş yaşını doldurmuş olup da onsekiz yaşını doldurmamış olan kişiler hakkında ise, üçte ikisinin geçmesiyle kamu davası düşer. (4) Yukarıdaki fıkralarda yer alan sürelerin belirlenmesinde suçun kanunda yer alan cezasının yukarı sınırı göz önünde bulundurulur; seçimlik cezaları gerektiren suçlarda zamanaşımı bakımından hapis cezası esas alınır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:109944"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-130",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 66/1, 66/3, 66/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "3"
+      },
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Bir suçun temel şekli için hapis cezasının üst sınırı dört yıl, daha ağır cezayı gerektiren nitelikli şekli için yedi yıldır. Dosyadaki deliller nitelikli şeklin gerçekleştiğini göstermektedir. Fail yetişkindir ve özel bir zamanaşımı hükmü yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre dava zamanaşımı hesaplanırken hangi üst sınır ve süre esas alınır?**",
+    "dogru": [
+      "7 yıl üst sınır ve 15 yıl süre"
+    ],
+    "yanlis": [
+      "4 yıl üst sınır ve 8 yıl süre",
+      "7 yıl üst sınır ve 8 yıl süre",
+      "4 yıl üst sınır ve 15 yıl süre",
+      "7 yıl üst sınır ve 20 yıl süre"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 66. maddesinin üçüncü fıkrası, delillerin desteklediği ağırlaştırıcı nitelikli hâlin hesaba katılmasını gerektirir. Dördüncü fıkra uyarınca bu hâlin yedi yıllık üst sınırı esas alınır. Temel şekle göre bulunacak sekiz yıl yerine birinci fıkradaki on beş yıllık süre uygulanır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 66- (1) Kanunda başka türlü yazılmış olan haller dışında kamu davası; a) Ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda otuz yıl, b) Müebbet hapis cezasını gerektiren suçlarda yirmibeş yıl, c) Yirmi yıldan aşağı olmamak üzere hapis cezasını gerektiren suçlarda yirmi yıl, d) Beş yıldan fazla ve yirmi yıldan az hapis cezasını gerektiren suçlarda onbeş yıl, e) Beş yıldan fazla olmamak üzere hapis veya adlî para cezasını gerektiren suçlarda sekiz yıl, geçmesiyle düşer. (3) Dava zamanaşımı süresinin belirlenmesinde dosyadaki mevcut deliller itibarıyla suçun daha ağır cezayı gerektiren nitelikli halleri de göz önünde bulundurulur. (4) Yukarıdaki fıkralarda yer alan sürelerin belirlenmesinde suçun kanunda yer alan cezasının yukarı sınırı göz önünde bulundurulur; seçimlik cezaları gerektiren suçlarda zamanaşımı bakımından hapis cezası esas alınır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:130924"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-131",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 66/1, 66/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Yetişkin bir sanığın yargılandığı suç için kanunda iki yıldan altı yıla kadar hapis veya adli para cezası öngörülmüştür. Savcı, sanığa adli para cezası verilmesini istemiştir. Özel bir zamanaşımı hükmü yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre olağan dava zamanaşımını hangi ölçüt belirler?**",
+    "dogru": [
+      "Hapis cezasının üst sınırı"
+    ],
+    "yanlis": [
+      "Hapis cezasının alt sınırı",
+      "İstenen adli para cezası",
+      "Hapis cezasının iki sınırının ortalaması",
+      "Adli para cezasının günlük miktarı"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 66. maddesinin dördüncü fıkrası seçimlik yaptırımlarda hapsi esas alır. Altı yıllık üst sınır birinci fıkraya göre on beş yıllık dava zamanaşımı doğurur. Savcının para cezası istemesi kanundaki ölçütü değiştirmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 66- (1) Kanunda başka türlü yazılmış olan haller dışında kamu davası; a) Ağırlaştırılmış müebbet hapis cezasını gerektiren suçlarda otuz yıl, b) Müebbet hapis cezasını gerektiren suçlarda yirmibeş yıl, c) Yirmi yıldan aşağı olmamak üzere hapis cezasını gerektiren suçlarda yirmi yıl, d) Beş yıldan fazla ve yirmi yıldan az hapis cezasını gerektiren suçlarda onbeş yıl, e) Beş yıldan fazla olmamak üzere hapis veya adlî para cezasını gerektiren suçlarda sekiz yıl, geçmesiyle düşer. (4) Yukarıdaki fıkralarda yer alan sürelerin belirlenmesinde suçun kanunda yer alan cezasının yukarı sınırı göz önünde bulundurulur; seçimlik cezaları gerektiren suçlarda zamanaşımı bakımından hapis cezası esas alınır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:136690"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-132",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 66/7",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "7"
+      }
+    ],
+    "soru": "Yurt dışında işlenen iki suç da Türk Ceza Kanunu’nun İkinci Kitabının Dördüncü Kısmında yer almaktadır. İlk suç on yıl, ikinci suç on bir yıl sabit süreli hapis cezası gerektirmektedir. Başka bir istisna yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre dava zamanaşımının uygulanması bakımından hangi sonuç doğar?**",
+    "dogru": [
+      "İlk suçta uygulanır, ikinci suçta uygulanmaz."
+    ],
+    "yanlis": [
+      "İkinci suçta uygulanır, ilk suçta uygulanmaz.",
+      "İki suçta da aynı zamanaşımı süresi uygulanır.",
+      "İki suçta farklı zamanaşımı süreleri uygulanır.",
+      "İki suç da dava zamanaşımı dışında kalır."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 66. maddesinin yedinci fıkrasında süreli hapis için öngörülen istisna on yılın aşılmasına bağlıdır. İlk suç tam on yıl gerektirdiğinden bu eşiği aşmaz. İkinci suçta ise hem yer ve kapsam koşulları sağlanmış hem de on yıl aşılmıştır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(7) Bu Kanunun İkinci Kitabının Dördüncü Kısmında yazılı ağırlaştırılmış müebbet veya müebbet veya on yıldan fazla hapis cezalarını gerektiren suçların yurt dışında işlenmesi halinde dava zamanaşımı uygulanmaz.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:136766"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-133",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 67/2, 67/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "67",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "67",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Aynı suçtan birlikte yargılanan iki sanık hakkında 4 Mart’ta iddianame düzenlenmiş, 12 Mart’ta iddianame kabul edilmiştir. Mahkeme 5 Eylül’de bir sanık hakkında mahkûmiyet kararı vermiş, diğerinin dosyasını ayırmıştır. Gerekçeli karar 6 Eylül’de yazılmış ve 16 Eylül’de tebliğ edilmiştir. Başka bir kesme nedeni yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre dosyası ayrılan sanık bakımından dava zamanaşımı hangi tarihten itibaren yeniden işlemeye başlar?**",
+    "dogru": [
+      "Mahkûmiyet kararının verildiği tarihten"
+    ],
+    "yanlis": [
+      "İddianamenin düzenlendiği tarihten",
+      "İddianamenin mahkemece kabul edildiği tarihten",
+      "Kararın sanığa tebliğ edildiği tarihten",
+      "Gerekçeli kararın mahkemece yazıldığı tarihten"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 67. maddesinin ikinci fıkrasına göre aynı suçtan yargılanan sanıkların bir kısmı hakkında mahkûmiyet kararı verilmesi kesme nedenidir. Üçüncü fıkra gereğince son kesme işlemi olan 5 Eylül tarihli karar esas alınır. Tebliğ veya kesinleşme beklenmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Bir suçla ilgili olarak; a) Şüpheli veya sanıklardan birinin savcı huzurunda ifadesinin alınması veya sorguya çekilmesi, b) Şüpheli veya sanıklardan biri hakkında tutuklama kararının verilmesi, c) Suçla ilgili olarak iddianame düzenlenmesi, d) Sanıklardan bir kısmı hakkında da olsa, mahkûmiyet kararı verilmesi, halinde, dava zamanaşımı kesilir. (3) Dava zamanaşımı kesildiğinde, zamanaşımı süresi yeniden işlemeye başlar. Dava zamanaşımını kesen birden fazla nedenin bulunması halinde, zamanaşımı süresi son kesme nedeninin gerçekleştiği tarihten itibaren yeniden işlemeye başlar.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-134",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 67/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "67",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Sanığa 7 Ocak’ta ulaşılamamış, 20 Ocak’ta kanun gereğince hakkında kaçak olduğuna karar verilmiştir. Sanık 10 Mart’ta bir dilekçe göndermiş, kaçaklık kararı 18 Mart’ta kaldırılmıştır. Dosyada zamanaşımını etkileyen başka işlem yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kaçaklık nedeniyle dava zamanaşımı hangi tarihler arasında durur?**",
+    "dogru": [
+      "Kaçaklık kararının verildiği günden karar kaldırılıncaya kadar"
+    ],
+    "yanlis": [
+      "Sanığa ulaşılamadığı ilk günden kaçaklık kararı kaldırılıncaya kadar",
+      "Sanığa ulaşılamadığı ilk günden dilekçenin gönderildiği güne kadar",
+      "Kaçaklık kararı verilmesinden dilekçenin gönderildiği güne kadar",
+      "Dilekçenin gönderilmesinden kaçaklık kararı kaldırılıncaya kadar"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 67. maddesinin ilk fıkrasında durma nedeni, sanık hakkında verilen kaçaklık kararıdır. Sanığa ulaşılamayan ilk gün yerine kararın verildiği 20 Ocak esas alınır. Dilekçe gönderilmesi kararı kaldırmadığından durma 18 Mart’a kadar sürer.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 67- (1) Soruşturma ve kovuşturma yapılmasının, izin veya karar alınması veya diğer bir mercide çözülmesi gereken bir meselenin sonucuna bağlı bulunduğu hallerde; izin veya kararın alınmasına veya meselenin çözümüne veya kanun gereğince hakkında kaçak olduğu hususunda karar verilmiş olan suç faili hakkında bu karar kaldırılıncaya kadar dava zamanaşımı durur.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-135",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 66/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "6"
+      }
+    ],
+    "soru": "Bir baba on dört yaşındaki çocuğuna karşı ani bir suç işlemiştir. Suç aynı gün tamamlanmış, çocuk on altı yaşında durumu bir yakınına anlatmış ve on yedi yaşında savcılığa başvurmuştur. Özel bir zamanaşımı hükmü yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre dava zamanaşımı hangi gün işlemeye başlar?**",
+    "dogru": [
+      "Çocuğun on sekiz yaşını bitirdiği gün"
+    ],
+    "yanlis": [
+      "Babanın suç oluşturan fiili tamamladığı gün",
+      "Çocuğun olayı bir yakınına anlattığı gün",
+      "Çocuğun savcılığa başvuruda bulunduğu gün",
+      "Savcılığın ilk soruşturma işlemini yaptığı gün"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 66. maddesinin altıncı fıkrasında üstsoyun çocuğa karşı işlediği suç için özel bir başlangıç öngörülür. Fail baba olduğundan çocuğun on sekiz yaşını bitirdiği gün esas alınır. Çocuğun daha önce savcılığa başvurması bu tarihi öne çekmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(6) Zamanaşımı, tamamlanmış suçlarda suçun işlendiği günden, teşebbüs halinde kalan suçlarda son hareketin yapıldığı günden, kesintisiz suçlarda kesintinin gerçekleştiği ve zincirleme suçlarda son suçun işlendiği günden, çocuklara karşı üstsoy veya bunlar üzerinde hüküm ve nüfuzu olan kimseler tarafından işlenen suçlarda çocuğun onsekiz yaşını bitirdiği günden itibaren işlemeye başlar.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-136",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 66/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "66",
+        "fikra": "6"
+      }
+    ],
+    "soru": "Yetişkin mağdura karşı 2 Nisan’da başlayan kesintisiz suç 6 Nisan’da öğrenilmiş, 10 Nisan’da kolluğa bildirilmiştir. Suç oluşturan durum 12 Nisan’da sona ermiş, mağdurun ifadesi 15 Nisan’da alınmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre dava zamanaşımı hangi tarihte başlar?**",
+    "dogru": [
+      "Kesintinin gerçekleştiği gün"
+    ],
+    "yanlis": [
+      "Suçun işlenmeye başladığı gün",
+      "Suçun öğrenildiği gün",
+      "Kolluğa bildirim yapılan gün",
+      "Mağdurun ifadesinin alındığı gün"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 66. maddesinin altıncı fıkrası kesintisiz suçta zamanaşımını kesintinin gerçekleştiği güne bağlar. Olayda suç oluşturan durum 12 Nisan’a kadar sürmüştür. Kolluğa daha önce bildirim yapılması bu durumu sona erdirmemiştir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(6) Zamanaşımı, tamamlanmış suçlarda suçun işlendiği günden, teşebbüs halinde kalan suçlarda son hareketin yapıldığı günden, kesintisiz suçlarda kesintinin gerçekleştiği ve zincirleme suçlarda son suçun işlendiği günden, çocuklara karşı üstsoy veya bunlar üzerinde hüküm ve nüfuzu olan kimseler tarafından işlenen suçlarda çocuğun onsekiz yaşını bitirdiği günden itibaren işlemeye başlar.",
     "kaynakTuru": "ozgun",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
