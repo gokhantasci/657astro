@@ -1943,6 +1943,94 @@ function resultPage(code,t){
  scrollTo(0,0)
 }
 
+function reminderDeck(reader){
+ reader.innerHTML=`
+  <div class="deckTools">
+   <button type="button" class="deckPlay" aria-pressed="false">Oynat</button>
+   <label><input type="checkbox" class="deckAuto" checked> Otomatik çevir</label>
+   <label><span>Her yüz için</span> <select class="deckTime" aria-label="Her yüzün ekranda kalma süresi">
+    <option value="3">3 sn</option><option value="5">5 sn</option><option value="8" selected>8 sn</option>
+    <option value="12">12 sn</option><option value="20">20 sn</option>
+   </select></label>
+  </div>
+  <div class="deckStage">
+   <div class="deckNav">
+    <button type="button" class="deckPrev">← Önceki</button>
+    <div class="deckHeading" aria-live="polite" aria-atomic="true"><strong></strong><span></span></div>
+    <button type="button" class="deckNext">Sonraki →</button>
+   </div>
+   <progress aria-label="Kart ilerlemesi"></progress>
+   <button type="button" class="deckFace"></button>
+   <a class="deckSource" target="_blank" rel="noopener noreferrer"></a>
+  </div>`
+ const get=s=>reader.querySelector(s)
+ const play=get('.deckPlay'),auto=get('.deckAuto'),speed=get('.deckTime')
+ const face=get('.deckFace'),prev=get('.deckPrev'),next=get('.deckNext'),source=get('a')
+ const progress=get('progress'),stage=get('.deckStage')
+ let rows=[],index=0,back=false,running=false,timer
+ function stop(){
+  clearTimeout(timer)
+  running=false
+  play.setAttribute('aria-pressed','false')
+  play.textContent='Oynat'
+ }
+ function schedule(){
+  clearTimeout(timer)
+  if(!running||!rows.length)return
+  timer=setTimeout(()=>{
+   if(!reader.isConnected||document.hidden)return stop()
+   if(!back&&auto.checked)back=true
+   else if(index<rows.length-1){index++;back=false}
+   else return stop()
+   render()
+  },Number(speed.value)*1000)
+ }
+ function render(){
+  const card=rows[index]
+  stage.hidden=!card
+  play.disabled=!card
+  if(!card)return
+  progress.max=rows.length;progress.value=index+1
+  get('.deckHeading strong').textContent='Kart '+(index+1)+' / '+rows.length
+  get('.deckHeading span').textContent=back?'Arka yüz':'Ön yüz'
+  prev.disabled=index===0
+  next.textContent=index===rows.length-1?'Başa dön ↺':'Sonraki →'
+  face.classList.toggle('answer',back)
+  face.innerHTML='<strong>'+esc(card.baslik)+'</strong>'+
+   (back?'<span>'+esc(card.acilim||card.ipucu||'')+'</span>'+
+    (card.sinir?'<span class="deckNote"><b>Dikkat</b> '+esc(card.sinir)+'</span>':''):'')+
+   '<span class="deckHint">'+(back?'Ön yüze dön':'Kartı çevir')+' ↻</span>'
+  source.textContent=back?card.kaynak||'Kaynak':''
+  source.hidden=!back||!(card.kaynak||card.mevzuatUrl)
+  if(/^https:\/\//i.test(card.mevzuatUrl))source.href=card.mevzuatUrl
+  else source.removeAttribute('href')
+  schedule()
+ }
+ function move(i){index=i;back=false;render()}
+ face.onclick=()=>{back=!back;render()}
+ prev.onclick=()=>move(Math.max(0,index-1))
+ next.onclick=()=>move((index+1)%rows.length)
+ play.onclick=()=>{
+  if(running)return stop()
+  if(index===rows.length-1&&(back||!auto.checked))move(0)
+  running=true
+  play.setAttribute('aria-pressed','true')
+  play.textContent='Duraklat'
+  schedule()
+ }
+ speed.onchange=auto.onchange=schedule
+ reader.onkeydown=e=>{
+  if(e.target.tagName==='SELECT')return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();(e.key==='ArrowLeft'?prev:next).click()
+  }
+ }
+ return {stop,show(items){
+  stop();rows=items;move(0)
+  get('.deckTools').hidden=!rows.length
+ }}
+}
+
 async function showSources(p,u){
  const box=$('sources'),url='/resources?'+new URLSearchParams({title:p.id,unit:u[4]})
  try{
@@ -1980,6 +2068,7 @@ async function showSources(p,u){
    if(mode==='solve'){if(!d.hidden)closeSource();progress.unitTests?.[u[4]]?examPage(u[4]):setupTest(u);return}
    revoke()
    d.classList.toggle('bookView',mode==='kitap')
+   d.classList.toggle('cardView',mode==='kartlar')
    d.classList.toggle('studio',mode==='deneme')
    const group=groups.find(g=>g[2]===mode)
    d.innerHTML='<header class="sourceTop"><div><h2>'+esc(group?.[0]||(mode==='kitap'?'Mevzuat kitabı':'Deneme kitapçığı'))+'</h2><small>'+esc(p.name)+' › '+esc(u[0])+'</small></div><button class="close" aria-label="Konuya dön">← Geri</button></header>'+
@@ -2004,17 +2093,25 @@ async function showSources(p,u){
     }
 
     const reader=body.querySelector('.reader')
+    const deck=type==='kartlar'?reminderDeck(reader):null
+    if(deck){
+     revoke=deck.stop
+     reader.insertAdjacentHTML('afterbegin','<p class="deckEmpty" role="status" hidden>Eşleşen kart yok.</p>')
+    }
     function filter(){
-     const found=rows.filter(x=>norm([x[key],...fields.map(([, ...keys])=>val(x,keys))].join(' ')).includes(norm(body.querySelector('input').value)))
-     if(!found.length){reader.textContent='Eşleşen kayıt yok.';return}
-     if(type==='kartlar'){
-      reader.innerHTML=found.map(x=>'<details><summary>'+esc(x.baslik)+'</summary>'+fields.map(([label,...keys])=>'<p><strong>'+label+'</strong> '+val(x,keys)+'</p>').join('')+'</details>').join('')
+     const query=norm(body.querySelector('input').value.trim())
+     const found=rows.filter(x=>norm([x[key],...fields.map(([, ...keys])=>val(x,keys))].join(' ')).includes(query))
+     if(deck){
+      reader.querySelector('.deckEmpty').hidden=found.length>0
+      deck.show(found)
       return
      }
+     if(!found.length){reader.textContent='Eşleşen kayıt yok.';return}
      const cols=[[type==='sifre'?'Şifre':type==='cezalar'?'Fiil':'Konu',key],...fields]
      reader.innerHTML='<table><thead><tr>'+cols.map(([label])=>'<th>'+label+'</th>').join('')+'</tr></thead><tbody>'+found.map(x=>'<tr>'+cols.map(([label,...keys])=>'<td data-label="'+label+'">'+val(x,keys)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
     }
     body.querySelector('input').oninput=filter;filter()
+    if(deck)d.scrollIntoView({block:'start'})
     return
    }
    const max=Math.min(100,questions)
@@ -2022,7 +2119,23 @@ async function showSources(p,u){
     '<button class="link" id="smaller">A−</button><strong id="pt"></strong><button class="link" id="larger">A+</button><button class="link" id="resetFont">Sıfırla</button><select aria-label="Yazı tipi">'+fonts.map(f=>'<option value="'+f.id+'">'+esc(f.ad)+'</option>').join('')+'</select>'+(mode==='kitap'?'':
     '<label>Soru sayısı <input type="number" min="1" max="'+max+'" value="'+Math.min(10,max)+'"></label><button class="primary" id="generate">Yeni sorular seç</button><small>'+questions+' uygun soru · Cevap anahtarlı</small>')+
     '</div><div class="sourceTop"><small role="status"></small><button class="link" id="printBook">Yazdır / PDF kaydet</button><button class="link" id="paged" hidden>Sayfa görünümü</button><a class="link" download="'+mode+'.pdf" hidden>PDF indir</a></div><iframe title="Kitap önizlemesi"></iframe>'
+   const fontSelect=body.querySelector('select')
    if(mode==='kitap'){
+    const bar=body.querySelector('.docActions')
+    fontSelect.id='bookFont'
+    const fontField=document.createElement('label')
+    fontField.textContent='Yazı tipi'
+    fontField.append(fontSelect)
+    const sizeField=document.createElement('div')
+    sizeField.className='bookSize'
+    sizeField.innerHTML='<label for="bookSize">Yazı boyutu</label><select id="bookSize"></select>'
+    for(let pt=8;pt<=13;pt+=0.5)sizeField.lastChild.add(new Option(pt.toLocaleString('tr-TR')+' pt',pt))
+    $('smaller').setAttribute('aria-label','Yazıyı küçült')
+    $('larger').setAttribute('aria-label','Yazıyı büyüt')
+    $('pt').remove()
+    sizeField.insertBefore($('smaller'),sizeField.lastChild)
+    sizeField.append($('larger'))
+    bar.prepend(fontField,sizeField)
     const jump=document.createElement('button')
     jump.textContent='İçindekiler';jump.className='link'
     jump.id='bookIndex'
@@ -2062,6 +2175,15 @@ async function showSources(p,u){
    function viewPDF(){frame.hidden=false}
    print.onclick=()=>frame.contentWindow.print()
    let seed=Math.floor(Math.random()*4294967296),amount=Math.min(10,max),size=mode==='deneme'?10:11,timer,blob,serial=0
+   const bookSize=body.querySelector('#bookSize'),bookPrefs='gys.kitap.yazi.v1'
+   if(bookSize){
+    try{
+     const prefs=JSON.parse(localStorage.getItem(bookPrefs))
+     if(fonts.some(f=>f.id===prefs?.font))fontSelect.value=prefs.font
+     if(prefs?.size>=8&&prefs.size<=13&&Number.isInteger(prefs.size*2))size=Number(prefs.size)
+    }catch{}
+    bookSize.onchange=()=>{size=Number(bookSize.value);draw()}
+   }
    revoke=()=>{clearTimeout(timer);serial++;if(blob)URL.revokeObjectURL(blob)}
    function draw(){
     const input=body.querySelector('input')
@@ -2071,10 +2193,10 @@ async function showSources(p,u){
     download.hidden=paged.hidden=true
 
     viewPDF(false)
-    const src=url+'&type='+mode+'&size='+size+'&font='+body.querySelector('select').value+(input?'&amount='+amount+'&seed='+seed+'&layout='+$('layout').value+'&sheet='+Number($('extraSheet').checked):'')
-    {
-     $('pt').textContent=size+' pt';$('smaller').disabled=size<=8;$('larger').disabled=size>=(input?16:13)
-    }
+    const src=url+'&type='+mode+'&size='+size+'&font='+fontSelect.value+(input?'&amount='+amount+'&seed='+seed+'&layout='+$('layout').value+'&sheet='+Number($('extraSheet').checked):'')
+    if(bookSize)bookSize.value=String(size)
+    else $('pt').textContent=size+' pt'
+    $('smaller').disabled=size<=8;$('larger').disabled=size>=(input?16:13)
     status.textContent='Önizleme hazırlanıyor…'
     $('printBook').disabled=true
     const solve=body.querySelector('#solvePaper')
@@ -2091,6 +2213,7 @@ async function showSources(p,u){
       const doc=frame.contentDocument
       const summary=doc.querySelector('.mk-not')?.dataset.ozet||'Mevzuat kitabı'
       status.textContent=summary+' · '+info.sayfa+' sayfa'
+      try{localStorage.setItem(bookPrefs,JSON.stringify({font:fontSelect.value,size}))}catch{}
       frame.style.visibility=''
       jump.disabled=!doc.querySelector('.mk-icindekiler-ad')
       print.disabled=false
@@ -2129,9 +2252,9 @@ async function showSources(p,u){
 
    }
    {
-    $('smaller').onclick=()=>{size--;draw()};$('larger').onclick=()=>{size++;draw()}
-    $('resetFont').onclick=()=>{size=mode==='deneme'?10:11;body.querySelector('select').value=mode==='deneme'?'arial':fonts[0].id;draw()}
-    body.querySelector('select').onchange=draw
+    $('smaller').onclick=()=>{size-=bookSize?0.5:1;draw()};$('larger').onclick=()=>{size+=bookSize?0.5:1;draw()}
+    $('resetFont').onclick=()=>{size=mode==='deneme'?10:11;fontSelect.value=mode==='deneme'?'arial':fonts[0].id;draw()}
+    fontSelect.onchange=draw
    }
    if(mode==='deneme'){
     const n=body.querySelector('input')
