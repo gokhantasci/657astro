@@ -178,3 +178,55 @@ Claude üretimi dört soru anahtar ve açıklama görülmeden çözüldü. Yanı
 - Paket, durum doğrulaması, yedi bağımsız dosya ve 86 test geçti. Genel doğrulama ve kapsam denetimi çıktılarının SHA-256 değerleri işlem öncesiyle aynı. 845 kapsam ihlali ile kategori ve kart hataları sürüyor. Etkin paket değişmedi.
 - Merkezi API yanıt vermedi. Eklenti okuma çağrıları onay gerektirdiği için bulgular, yazışmalar ve Dot raporu doğrulanamadı. Yayın yapılmadı.
 - Sırada 26. maddeyle başlayan eğitim ve öğretim programları ve 69 pasif adayın bağımsız incelemesi var.
+
+## Beşinci aktarım · Eğitim, psiko-sosyal yardım ve destek
+
+[Yönetmeliğin 26–28. maddeleri](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=36118&mevzuatTertip=5&mevzuatTur=KurumVeKurulusYonetmeligi) esas alındı. Üç KS ve 52 ST kaydı 18 yeni soruya bağlandı. 070–087 pasif ve bağımsız inceleme bekliyor. 070 iki programın ortak dayanağını, 073 eğitim planının sorumlusunu ve güncelleme aralığını, 080 psiko-sosyal yardım planını hazırlayan servisi ölçer.
+
+| Aday | Hüküm | Arşiv kimlikleri |
+|---|---|---|
+| akt-cte-gozlem-070 | 26/1, 27/1 | ST:38369, ST:90090, ST:90173, ST:109690, ST:116964, ST:38447, ST:90118, ST:90188, ST:90021 |
+| akt-cte-gozlem-071 | 26/2 | KS:60769 |
+| akt-cte-gozlem-072 | 26/2 | ST:38452, ST:109694, ST:116936 |
+| akt-cte-gozlem-073 | 26/3 | ST:90075, ST:109680, ST:116958, ST:90103, ST:90150 |
+| akt-cte-gozlem-074 | 26/3 | ST:38414, ST:44394 |
+| akt-cte-gozlem-075 | 27/1 | ST:38388, ST:109686 |
+| akt-cte-gozlem-076 | 27/2 | KS:60774, ST:90114 |
+| akt-cte-gozlem-077 | 27/3 | ST:90095, ST:90124, ST:90185, ST:109692, ST:116948 |
+| akt-cte-gozlem-078 | 27/3 | ST:109666 |
+| akt-cte-gozlem-079 | 27/4 | ST:38467, ST:44396, ST:90109, ST:90172, ST:109695 |
+| akt-cte-gozlem-080 | 27/5 | ST:38431, ST:44341, ST:109697 |
+| akt-cte-gozlem-081 | 28/1 | ST:38372, ST:90163, ST:116957 |
+| akt-cte-gozlem-082 | 28/1 | ST:44333, ST:90171 |
+| akt-cte-gozlem-083 | 28/1 | ST:44301 |
+| akt-cte-gozlem-084 | 28/1 | ST:116960 |
+| akt-cte-gozlem-085 | 28/2 | KS:60778, ST:38409, ST:44365, ST:110547 |
+| akt-cte-gozlem-086 | 28/2 | ST:38371, ST:38446, ST:38462, ST:44342, ST:90143 |
+| akt-cte-gozlem-087 | 28/3 | ST:44305 |
+
+### Anayasa incelemesi
+
+DeepSeek üretimi beş adayın kör yanıtları [Anayasa](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf) ve anahtarla uyumluydu. Aynı kazanımlar etkin havuzda bulunduğu için hepsi pasif tutuldu. Puan sırası doğruluk, kök, seçenekler ve açıklamadır.
+
+| akt-hat-2709 eki ve kaynak | Kör çözüm ve açıklama değerlendirmesi | Puan | Etkin karşılık |
+|---|---|---|---|
+| 0003 · ST:603 | m. 66, vatandaşlık bağı. Doğum yeri ayrımı doğru. Türkiye’de ifadesinin beş yanlışta tekrarı anahtarı belirginleştiriyor. | 35+19+16+12 = 82 | eh-adl-04759 |
+| 0004 · ST:606 | m. 69, Yargıtay Cumhuriyet Başsavcısı. Davayı açanla karar veren ayrılmış. Ortak yüklem ve açıklamadaki tekrarlar çıkarılabilir. | 35+19+17+10 = 81 | anayasa-pilot-002 |
+| 0005 · ST:604 | m. 67, 18 yaşını doldurma. Kök asgari yaşı sormalı. Açıklama oy kullanma sınırlamalarını ayırmadan yaş şartını yineliyor. | 35+16+19+10 = 80 | anayasa-pilot-001 |
+| 0010 · ST:666 | m. 148, olağan kanun yollarının tüketilmesi. Kesinleşme tek başına yeterli olmayabilir. Açıklamadaki aynı koşulu yineleyen cümleler kısaltılabilir. | 35+21+16+11 = 83 | eh-adl-04995 |
+| 0011 · ST:667 | m. 150–151, yayımdan itibaren 60 gün. Açıklama şekil denetiminin 10 günlük süresini ayırıyor. Başlangıcı kabul tarihine taşıyan bir seçenek, sürenin hangi olayla başladığını da sınayabilir. | 35+23+18+13 = 89 | eh-adl-05009 |
+
+### Komisyon açıklama taslakları
+
+[2802 sayılı Hâkimler ve Savcılar Kanunu m. 113](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2802.pdf) ile kör yanıtlar kontrol edildi. Üreten sağlayıcı kayıtlı olmadığı için bağımsız kabul verilmedi. Aşağıdaki öneriler etkin metinlere uygulanmadı.
+
+- **eh-adl-2802-onuncu-ckkstd40-0001** · 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/a, adli yargı ilk derece komisyonunun kurulacağı yeri ağır ceza mahkemesine bağlar. Bu mahkemenin bulunduğu bir ilçe de koşulu karşılar. İl merkezi olmak tek başına belirleyici değildir.
+- **eh-adl-2802-onuncu-ckkstd40-0002** · Bir yerde idare mahkemesi bulunması, orada idari yargı adalet komisyonu kurulması için yeterli olmaz. 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/b uyarınca bölge idare mahkemesinin bulunduğu yer esas alınır. Mahkemenin adındaki “bölge” sözcüğü bu ayrımı gösterir.
+- **eh-adl-2802-onuncu-ckkstd40-0003** · 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/a uyarınca adli komisyonda başkanın yanında bir asıl ve bir yedek hâkim belirlenir. O yer Cumhuriyet savcısı da komisyonda yer alır. Yazı işleri müdürü komisyon bürosunda görev yapar ve savcının yerine üye olmaz.
+- **eh-adl-2802-onuncu-ckkstd40-0006** · Başkan gelmezse asıl üye başkanlığı üstlenir ve boşalan üyelik için yedek hâkim toplantıya katılır. 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/a, asıl üyenin bulunmadığı durumda da aynı çözümü öngörür. Başsavcı bulunmadığında ise toplantıya ona vekâlet eden Cumhuriyet savcısı katılır.
+
+### Kontroller
+
+55 kimlik başka aktarımlarda bulunmadı. 42 seçenek birleşimi tek kayıtlı doğru ve dört farklı yanlış içeriyor. 14.473 arşiv çözümü ve 38.018 banka kaydıyla karşılaştırmada yeni soruların açıklamaları benzerlik eşiğini aşmadı. Yerel kural modülü eksik. Ortak motor 23 kayıtta hata bildirmedi. 082 için K12 bilgi notu elle kontrol edildi. Din kültürü ve ahlâk öğretimi programına katılım isteğe bağlıdır.
+
+Paket ve durum doğrulaması, yedi bağımsız dosya ve 86 test geçti. Genel doğrulama ve kapsam denetimi çıktıları işlem öncesiyle aynı. 845 ihlal ve kategori ile kart hataları sürüyor. Merkezi API yanıt vermedi. Bulgular, yazışmalar ve Dot raporu doğrulanamadı. Yayın yapılmadı. Sonraki adım m. 29 ve devamı ile komisyon açıklamalarının bağımsız incelemesi.
