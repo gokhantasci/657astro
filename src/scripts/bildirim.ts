@@ -107,10 +107,11 @@ async function initBildirim() {
       return;
     }
     if (Notification.permission === 'denied') {
-      anaMetin.textContent = 'Bildirimler Engellendi';
+      anaMetin.textContent = 'Bildirimler Kapalı';
       onaylaBtn.disabled = true;
       ikincilMetin.textContent = 'Kapat';
-      setStatus('Tarayıcı ayarlarından 657.com.tr için bildirim iznini açtıktan sonra tekrar deneyebilirsiniz.', 'hata');
+      // Gizli pencere de 'denied' döner ve ayırt edilemez; orada izin açılamaz.
+      setStatus('Bu pencerede bildirim açılamıyor. Gizli penceredeyseniz normal pencerede deneyin; değilseniz adres çubuğundaki site ayarlarından bildirime izin verin.', 'hata');
       return;
     }
     onaylaBtn.disabled = false;
