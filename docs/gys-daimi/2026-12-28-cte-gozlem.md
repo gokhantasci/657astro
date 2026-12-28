@@ -354,3 +354,46 @@ DeepSeek üretimi iki aday anahtar ve açıklama gösterilmeden çözüldü. [65
 Paket ve durum doğrulaması, yedi bağımsız test dosyası ve 86 test geçti. Etkin paket değişmedi. 845 kapsam ihlali ve genel doğrulama hatalarının çıktıları tur öncesiyle aynı. Merkezi API başlangıçta ve kapanışta yanıt vermedi. Bulgular, yazışmalar ve Dot raporu doğrulanamadı. Yayın yapılmadı.
 
 Sırada m. 39’daki başvuru yollarını 4675 havuzuyla karşılaştırmak, kalan eski kayıtları kazanımlara göre ayırmak ve komisyon taslaklarını bağımsız incelemek var.
+
+## Sekizinci aktarım · Başvuru yolları, kapsam ve tanımlar
+
+[Resmî yönetmelik](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=36118&mevzuatTertip=5&mevzuatTur=KurumVeKurulusYonetmeligi) m. 1–3 ve 39 esas alındı. 4675 havuzundaki süre ve merci soruları tekrar edilmedi. 128, yönetmelikte birlikte anılan iki yolu soruyor. 135 ve 136’da tam altı aylık sınır vakası kullanılmadı. 135 rapor içeriğini, 136 kısa süreli kalışta belgenin adını ölçüyor.
+
+| akt-cte-gozlem | Kazanım | Eski havuz |
+| --- | --- | --- |
+| 128 | Başvuru yolları | ST:38364, ST:90125, ST:90155, ST:109685 |
+| 129 | Gözlemin zaman bakımından kapsamı | KS:60660, ST:90078 |
+| 130 | Uygun kuruma dağıtım | KS:60661 |
+| 131 | Kanuni dayanak | ST:38391, ST:44280, ST:128711 |
+| 132 | Artık dönem | KS:60662, KS:86967, ST:44320, ST:44395, ST:109660 |
+| 133 | Bireyselleştirme | KS:60663 |
+| 134 | Dönemin başlangıcı ve süresi | ST:44300, ST:90025, ST:90063, ST:116945 |
+| 135 | Gelişim raporunda puan | KS:60666, ST:44314, ST:44386 |
+| 136 | Kısa süreli kalışta rapor | KS:60667, ST:44302, ST:44358, ST:89996, ST:90034, ST:90157, ST:116971, ST:116937 |
+| 137 | Kurul | KS:60668, ST:90081 |
+| 138 | İyileştirme | KS:60669, ST:90138, ST:90184, ST:109655 |
+| 139 | Sınıflandırma | KS:60670, ST:89993, ST:90151, ST:116938 |
+| 140 | Gözlemin amacı | KS:60664 |
+| 141 | Bakanlık ve Genel Müdürlük | ST:44334 |
+
+11 KS ve 32 ST kimliği başka bir kayda bağlanmamış. 14 yeni soru pasif ve puansız. Dosyada 141 aday var. Başlık taramasında eşleşen 630 kimliğin 422’si bağlı. Geriye kalan 208 eşleşme içinde başka mevzuata ait kayıtlar ve aynı kazanımın tekrarları da var.
+
+### Komisyon soruları
+
+[2802 sayılı Hâkimler ve Savcılar Kanunu](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2802.pdf) m. 113 ve 114 üzerinden kör çözüm yapıldı. Tabloda eh-adl-2802-onuncu-ckkstd40 serisinin değişiklik öncesi metinleri değerlendirildi. Sıralama doğruluk, kök, seçenekler ve açıklama şeklinde. Üretici bilgisi eksik olduğundan bunlar editoryal puanlardır. Bağımsız kabul verilmedi.
+
+| Son ek | Kör yanıt ve inceleme | Puan | İşlem |
+| --- | --- | --- | --- |
+| 0037 | Komisyon kendi alanında görüş alarak atama yapar. Kök makamı sorarken seçenekler usul anlatıyor. | 32+17+12+10 = 71 | esk-adl-2802-0019 ile aynı kazanım, pasif |
+| 0039 | Adalet Bakanlığı. Anahtarın makam adı kesilmiş. | 12+21+6+9 = 48 | Anahtar tamamlandı, esk-adl-2802-0023 tekrarı olarak pasif |
+| 0047 | Bakanlık onayı. Bir yıllık görevlendirme seçeneği ilk atamayla ilgisiz. | 35+21+10+10 = 76 | İlgisiz seçenek çıkarıldı, esk-adl-2802-0022 tekrarı olarak pasif |
+| 0048 | Bölge idare mahkemesi başkanı, iki asıl ve bir yedek idari yargı hâkimi. Savcı üye değil. | 35+23+17+11 = 86 | Değişmedi. Yakın çeldirici önerisi “Bölge idare mahkemesi başkanı ile Kurulun belirlediği bir asıl ve iki yedek idari yargı hâkimi” |
+| 0058 | I ve II. Mezuniyet önceliği sınav muafiyeti sağlamaz. Geçici görev seçeneği öncüllerle ilişkisiz. | 35+20+9+9 = 73 | Meslek lisesi örneğiyle yeniden yazıldı. Önceki puan kaldırıldı, pasif |
+
+### Kontrol ve devir
+
+15 adayın 45 seçenek birleşiminde kayıtlı bir doğru ve dört farklı yanlış var. Açıklamalar 14.473 arşiv çözümü ve 38.072 banka kaydıyla karşılaştırıldı. Benzerlik eşiği aşılmadı. Ortak kural motoru hata veya uyarı vermedi. 0058’deki üç K6 bilgi notu tek öncüllü “Yalnız” seçeneklerinden geliyor.
+
+Etkin paket karşılaştırmasında yalnızca yukarıdaki dört kayıt çıkarıldı. Kalan 18.247 kayıt değişmedi. Paket ve durum doğrulaması, yedi bağımsız dosya ve 86 test geçti. Genel doğrulama hatalarının çıktı özeti değişmedi, kapsam denetiminde 845 ihlal sürüyor. Merkezi API iki kontrolde de erişilemediği için yazışmalar ve Dot raporu doğrulanamadı. Yayın yapılmadı.
+
+Sırada 208 eşleşmeyi ayırmak, 141 CTE sorusunu ve 0058’i farklı sağlayıcıya inceletmek ve komisyon serisinde 0058 sonrasına geçmek var.

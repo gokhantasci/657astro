@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+28.12 · Etkinleştirme yapılmadı. Üç tekrar ve bir yeniden yazım çıkarılınca pakette 18.247 soru kaldı. [İnceleme ve kimlikler](gys-daimi/2026-12-28-cte-gozlem.md#sekizinci-aktarım--başvuru-yolları-kapsam-ve-tanımlar).
+
 28.12 · CTE m. 33–38 ve yedi komisyon açıklama taslağı [inceleme notunda](gys-daimi/2026-12-28-cte-gozlem.md). Etkin paket değişmedi.
 
 28.12 · CTE çalışma ve puanlama aktarımı ile yedi komisyon taslağı [inceleme notunda](gys-daimi/2026-12-28-cte-gozlem.md). Etkin paket değişmedi.
@@ -48,6 +50,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+28.12 · Komisyon serisinde 0037, 0039 ve 0047 etkin asıllarına bağlandı. 0058 yeniden yazıldı. Dört kayıt da pasif.
+
 28.12 · İki 657 adayı puanlandı ve etkin asıllarına bağlanarak pasif tutuldu.
 
 28.12 · Altı İYUK adayı puanlandı ve etkin asıllarına bağlanarak pasif tutuldu.
@@ -80,6 +84,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+28.12 · 43 arşiv kimliğinden 14 pasif CTE adayı eklendi. Gözlem yönetmeliğinde 141 soru farklı sağlayıcı denetimini bekliyor. Kalan 208 başlık eşleşmesi ayrıştırılacak.
 
 28.12 · 61 eski kaynak kimliğinden 20 yeni aday yazıldı. Gözlem yönetmeliğinde 127 pasif aday bağımsız inceleme bekliyor. Sırada m. 39 var.
 
@@ -120,6 +126,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+28.12 · Paket ve durum doğrulaması, yedi bağımsız test dosyası ve 86 test geçti. 845 kapsam ihlali ve genel doğrulama hataları sürüyor.
 
 28.12 · Paket, durum, yedi bağımsız dosya ve 86 test geçti. Genel doğrulama ve kapsam denetiminde değişiklik yok.
 

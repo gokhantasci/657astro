@@ -6,12 +6,12 @@ Son üretim: 2026-12-28
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38058**
-- Benzersiz etkin soru kimliği: **18251**
-- Aktif (`pasif` değil): **18251**
-- Pasif (karantina/bekleyen dâhil): **19807**
+- Toplam kayıt (dosyalar arası kopya dahil): **38072**
+- Benzersiz etkin soru kimliği: **18247**
+- Aktif (`pasif` değil): **18247**
+- Pasif (karantina/bekleyen dâhil): **19825**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18251 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18247 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -20,9 +20,9 @@ Son üretim: 2026-12-28
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14276 |
 | `(belirtilmemiş)` | 1595 |
 | `guven-esigi-altinda` | 1133 |
-| `puanlama-bekliyor` | 518 |
-| `sistemde-tekrar` | 405 |
-| `yeniden-inceleme-bekliyor` | 361 |
+| `puanlama-bekliyor` | 532 |
+| `sistemde-tekrar` | 408 |
+| `yeniden-inceleme-bekliyor` | 362 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
 | `kapsam-disi` | 167 |
@@ -130,7 +130,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-aktarim-adalet-matematik.json` | 12 | 0 | 12 | 0 |
 | `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-cte-4675.json` | 19 | 0 | 19 | 0 |
-| `gys-sorular-aktarim-cte-gozlem.json` | 127 | 0 | 127 | 0 |
+| `gys-sorular-aktarim-cte-gozlem.json` | 141 | 0 | 141 | 0 |
 | `gys-sorular-aktarim-cte-odul.json` | 20 | 0 | 20 | 0 |
 | `gys-sorular-aktarim-hat-2577.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-hat-2709.json` | 13 | 0 | 13 | 0 |
@@ -156,7 +156,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-eh-ortak.json` | 1984 | 1771 | 213 | 0 |
 | `gys-sorular-eh-tebligat.json` | 201 | 93 | 108 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 372 | 71 | 0 |
-| `gys-sorular-eh-yargi.json` | 2531 | 2227 | 304 | 0 |
+| `gys-sorular-eh-yargi.json` | 2531 | 2223 | 308 | 0 |
 | `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |
 | `gys-sorular-eski-havuz-5271_sayili_ceza_muhakemesi_kanunu-01.json` | 37 | 37 | 0 | 0 |
 | `gys-sorular-eski-havuz-denetlenen.json` | 395 | 395 | 0 | 0 |
