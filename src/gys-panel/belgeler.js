@@ -23,7 +23,9 @@ export async function documentFor(url,p,pool){
   if(!title.interview?.extra)return []
   return [{...c,baslik:'Adalet Bakanlığı · 2025 sınav aşamaları',ipucu:'GYS ve ÜDS için yazılı ve sözlü sınav',acilim:title.interview.summary,sinir:'2025 PGM ilanı kapsamındadır.',kaynak:'Personel Genel Müdürlüğü · Sözlü sınav duyurusu',mevzuatUrl:title.interview.extra}]
  })
- const rawScope=unit.mevzuatKapsami
+ const subs=unit.cocuklar||[]
+ const rawScope=unit.mevzuatKapsami??(subs.length&&subs.every(c=>c.mevzuatKapsami)
+  ?subs.flatMap(c=>c.mevzuatKapsami):undefined)
  const scope=rawScope && !Array.isArray(rawScope)?[rawScope]:rawScope
 
  const list=laws.filter(x=>!x.pasif&&(scope?scope.some(s=>s.kod===x.kod):matches(x)))
