@@ -3383,5 +3383,79 @@
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor",
     "mevzuatDegisiklikTarihi": "2026-08-18"
+  },
+  {
+    "id": "akt-adalet-5237-091",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 30/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "30",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Fail, yaptığı işlemin bütün maddi özelliklerini bilmektedir. Mahkeme, failin bu fiilin haksızlık oluşturduğu konusunda kaçınılmaz bir yanılgıya düştüğünü saptamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu yanılgı fail hakkında hangi sonucu doğurur?**",
+    "dogru": [
+      "Fail cezalandırılmaz."
+    ],
+    "yanlis": [
+      "Cezası yarıya indirilir.",
+      "Cezası ertelenir.",
+      "Taksirli suçtan ceza verilir.",
+      "Cezası altıda bir indirilir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 30. maddesinin dördüncü fıkrası fiilin haksızlığına ilişkin kaçınılmaz hatada ceza verilmesini önler. Fail ne yaptığını bilmekte, bunun haksızlık oluşturduğunu kavrayamamaktadır. Bu yüzden maddi unsur yanılgısına ilişkin taksir değerlendirmesi burada uygulanmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) (Ek fıkra: 29/6/2005 – 5377/4 md.) İşlediği fiilin haksızlık oluşturduğu hususunda kaçınılmaz bir hataya düşen kişi, cezalandırılmaz.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:77275"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-092",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 25/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "25",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Bir kişi, tehlikeyi bizzat yaratmış fakat bunu bilerek yapmamıştır. Tehlikenin ağır ve muhakkak olduğu, başka korunma imkânı bulunmadığı ve müdahalenin orantılı olduğu belirlenmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre tehlikenin doğmasına kişinin katkısı yönünden zorunluluk hâlinde hangi ölçüt esas alınır?**",
+    "dogru": [
+      "Tehlikeye bilerek neden olup olmadığı"
+    ],
+    "yanlis": [
+      "Tehlikeyi ilk fark eden kişi olup olmadığı",
+      "Tehlikenin ne kadar sürdüğü",
+      "Tehlikenin başkalarını da etkileyip etkilemediği",
+      "Tehlikenin doğduğu yerin kime ait olduğu"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 25. maddesinin ikinci fıkrası kişinin tehlikeye bilerek neden olmamasını arar. Tehlikenin oluşumuna katkı sunmuş olması tek başına zorunluluk hâlini engellemez. Bu olayda katkının bilinçli olup olmadığı belirleyicidir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Gerek kendisine gerek başkasına ait bir hakka yönelik olup, bilerek neden olmadığı ve başka suretle korunmak olanağı bulunmayan ağır ve muhakkak bir tehlikeden kurtulmak veya başkasını kurtarmak zorunluluğu ile ve tehlikenin ağırlığı ile konu ve kullanılan vasıta arasında orantı bulunmak koşulu ile işlenen fiillerden dolayı faile ceza verilmez.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]

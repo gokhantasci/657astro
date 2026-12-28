@@ -2,25 +2,25 @@
   "tarih": "2026-12-28",
   "testNotu": null,
   "toplam": {
-    "toplam": 38335,
-    "aktif": 18140,
-    "pasif": 20195,
+    "toplam": 38337,
+    "aktif": 18129,
+    "pasif": 20208,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18140
+    "benzersizAktif": 18129
   },
   "paketDogrulama": {
-    "aktif": 18140,
-    "kaynakSha256": "c93c676d3bc8983816dfc5dbf9737ee8aab693479e63de6f410f73d1ad7ad288",
-    "paketSha256": "c93c676d3bc8983816dfc5dbf9737ee8aab693479e63de6f410f73d1ad7ad288"
+    "aktif": 18129,
+    "kaynakSha256": "563daf29b01e355637e5b660fe5532cf7d6cc826fd0d4097edc5508682cfe23e",
+    "paketSha256": "563daf29b01e355637e5b660fe5532cf7d6cc826fd0d4097edc5508682cfe23e"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1117,
+    "guven-esigi-altinda": 1114,
     "(belirtilmemiş)": 1594,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "sistemde-tekrar": 422,
-    "puanlama-bekliyor": 794,
+    "sistemde-tekrar": 420,
+    "puanlama-bekliyor": 796,
     "kapsam-disi": 167,
-    "yeniden-inceleme-bekliyor": 476,
+    "yeniden-inceleme-bekliyor": 492,
     "tekrar": 2,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14273,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
@@ -209,12 +209,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-adalet-5237.json",
-      "toplam": 90,
+      "toplam": 92,
       "aktif": 0,
-      "pasif": 90,
+      "pasif": 92,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 90
+        "puanlama-bekliyor": 92
       }
     },
     {
@@ -495,17 +495,17 @@
     {
       "dosya": "gys-sorular-eh-eksik-dersler.json",
       "toplam": 756,
-      "aktif": 561,
-      "pasif": 195,
+      "aktif": 550,
+      "pasif": 206,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 58,
+        "guven-esigi-altinda": 55,
         "resmi-madde-eslesmesi-bekliyor": 21,
         "gecici-madde-guncellik-denetimi-bekliyor": 2,
         "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 4,
-        "sistemde-tekrar": 20,
+        "sistemde-tekrar": 18,
         "mukerrer-soru": 8,
-        "yeniden-inceleme-bekliyor": 81,
+        "yeniden-inceleme-bekliyor": 97,
         "guncel-mevzuatla-celisiyor": 1
       }
     },
