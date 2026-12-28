@@ -1,3 +1,4 @@
+import { aciklamaHtml } from '../lib/gys-aciklama'
 import script from './calisma.js?url&no-inline'
 import katalog from './katalog.json?url&no-inline'
 import { gysHavuzKur } from '../scripts/gys-havuz'
@@ -72,6 +73,30 @@ export async function baslat(){
       const rows=await load(ids(p))
       return reply(Object.fromEntries(rows.map(q=>[q.id,[q.soru,q.dogru[0],...q.yanlis.slice(0,4),
         q.aciklama||'',String(q.madde||''),q.mevzuatUrl||'',q.mevzuatAlinti||'',q.sayfaYolu||'']])))
+    },
+    explain(text,order=[]){
+      const key='ABCDE'[order.indexOf(1)]
+      // Geçmişte seçenek sırası saklanmamışsa özgün şık harfini gösterme.
+      if(key)return aciklamaHtml(text,key)
+      return aciklamaHtml(String(text||'').replace(/(?:Doğru (?:cevap|seçenek|yanıt|şık):?\s*)[A-E](?![\p{L}\d])[. ]*/giu,''),'Doğru')
+    },
+    async articles(id){
+      const refs=store.get(id)?.maddeler||[]
+      const pending=new Map(),seen=new Set()
+      const parts=[]
+      for(const {kanun:raw,madde} of refs){
+        const kanun=raw==='anayasa'?'2709':raw
+        if(!/^[a-z0-9-]+$/.test(kanun)||!madde)continue
+        const key=kanun+':'+String(madde).trim().toLocaleLowerCase('tr')
+        if(seen.has(key))continue
+        seen.add(key)
+        if(!pending.has(kanun))pending.set(kanun,json('/veri/gys-panel-mevzuat/'+kanun+'.json'))
+        parts.push(pending.get(kanun).then(data=>{
+          const article=data.maddeler.find(m=>kanun+':'+String(m.no).trim().toLocaleLowerCase('tr')===key)
+          return article?.fikralar?.length?{article,law:kanun==='7201'?'7201 sayılı Tebligat Kanunu':data.ad,version:data.surum}:null
+        }).catch(()=>null))
+      }
+      return Promise.all(parts)
     },
     async exam(p){
       const [{examPlan},{default:nodes},rows]=await Promise.all([import('./deneme.mjs'),import('./agac.json'),load(ids(p))])

@@ -1122,14 +1122,53 @@ function showTopics(){
  $('syllabus').innerHTML=html||(oral&&!oral.hidden?'':'<p>Konu bulunamadı.</p>')
  $('syllabus').querySelectorAll('a').forEach(b=>b.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();openUnit(Number(b.dataset.unit))}})
 }
+function showBasis(host,id,y){
+ const detail=document.createElement('details')
+ detail.className='questionBasis'
+ detail.innerHTML='<summary>Dayanak'+(y[7]?' · '+esc(y[7]):'')+'</summary>'+
+  (y[9]?'<blockquote>'+esc(y[9])+'</blockquote><button class="link" onclick="listenTo(this)">Dinle</button>':'')+
+  '<div class="basisFull"></div>'
+ const full=detail.querySelector('.basisFull')
+ let loaded=false
+ detail.ontoggle=async()=>{
+  if(!detail.open){
+   if(speaker&&detail.contains(speaker))stopSpeech()
+   return
+  }
+  if(loaded)return
+  loaded=true
+  full.textContent='Madde metni yükleniyor…'
+  const parts=await gysPanel.articles(id)
+  if(!detail.isConnected)return
+  full.replaceChildren()
+  for(const part of parts){
+   if(!part){loaded=false;full.insertAdjacentHTML('beforeend','<p>Madde metni alınamadı. Yeniden denemek için kapatıp açın.</p>');continue}
+   const {law,article,version}=part
+   const quote=String(y[9]||'').trim()
+   full.insertAdjacentHTML('beforeend','<h3>'+esc(law)+' · Madde '+esc(article.no)+'</h3>'+
+    '<small>'+esc(article.baslik||'')+(version?' · '+esc(version)+' sürümü':'')+'</small>'+
+    '<div class="provisions">'+article.fikralar.map(s=>'<p>'+(quote&&s.trim()===quote?'<mark>'+esc(s)+'</mark>':esc(s))+'</p>').join('')+'</div>'+
+    '<button class="link" onclick="listenTo(this)">Maddeyi dinle</button>')
+  }
+  try{
+   const url=new URL(y[8])
+   if(url.protocol==='https:'&&/(^|\.)gov\.tr$/.test(url.hostname)){
+    const a=document.createElement('a')
+    a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Resmî kaynağı aç ↗'
+    full.append(a)
+   }
+  }catch{}
+ }
+ host.append(detail)
+}
 function practice(id,sequence=items,unit=null,round=new Map(),bank={},restoredOrder){
  if(!bank[id]&&needBank(()=>practice(id,sequence,unit,round,bank,restoredOrder)))return
  const y=bank[id]||audit.examples[id]||progress.savedQuestions[id],order=round.get(id)?.order||restoredOrder||round.preset?.[id]||questionOptions('exam',[1,2,3,4,5].filter(n=>y[n])),i=sequence.indexOf(id)
  const persist=!/^#\/(?:okuma|gecmis)\//.test(location.hash)&&!bank[id]&&items.includes(id)&&(unit===null||current.units[unit])
  if(persist)checkpoint(unit,id,sequence,round,order)
 
- main.innerHTML=`<div class="wrap practice"><div class="row"><button class="link" id="exitQuiz">← ${unit===null?"Hazırlık panelim":"Konuya dön"}</button><small>Soru · ${i+1} / ${sequence.length}</small></div><div class="box" id="quiz"><small>${esc(current.units.find(u=>u[3].includes(id))?.[0]||current.units[unit]?.[0]||current.name)}</small><h2>${questionHTML(y[0])}</h2>${order.map((n,j)=>'<button class="item"><strong>'+'ABCDE'[j]+'</strong>'+esc(y[n])+'</button>').join('')}<div id="feedback" role="status"></div></div></div>`
- $('exitQuiz').after(Object.assign(document.createElement('button'),{id:'starQ',className:'link',textContent:progress.bookmarks[id]?'★ Kaydedildi':'☆ Soruyu kaydet',onclick:e=>bookmark(id,e.currentTarget,y)}))
+ main.innerHTML=`<div class="wrap practice"><div class="box" id="quiz"><div class="row quizNav"><button class="link" id="exitQuiz">← ${unit===null?"Hazırlık panelim":"Konuya dön"}</button><small aria-label="Soru ${i+1} / ${sequence.length}">${i+1}/${sequence.length}</small></div><small>${esc(current.units.find(u=>u[3].includes(id))?.[0]||current.units[unit]?.[0]||current.name)}</small><h2>${questionHTML(y[0])}</h2>${order.map((n,j)=>'<button class="item"><strong>'+'ABCDE'[j]+'</strong>'+esc(y[n])+'</button>').join('')}<div id="feedback" role="status"></div></div></div>`
+ $('exitQuiz').parentElement.append(Object.assign(document.createElement('button'),{id:'starQ',className:'link',textContent:progress.bookmarks[id]?'★ Kaydedildi':'☆ Soruyu kaydet',onclick:e=>bookmark(id,e.currentTarget,y)}))
  $('quiz').updateChoices=()=>{
   if(!round.has(id)&&order.length!==counts.exam)practice(id,sequence,unit,round,bank)
  }
@@ -1140,7 +1179,7 @@ function practice(id,sequence=items,unit=null,round=new Map(),bank={},restoredOr
  if(location.hash.startsWith('#/okuma/'))$('exitQuiz').textContent='← Maddeye dön'
  if(location.hash.startsWith('#/gecmis/'))$('exitQuiz').textContent='← Geçmişe dön'
  $('exitQuiz').onclick=leave
- const buttons=$('quiz').querySelectorAll('button')
+ const buttons=$('quiz').querySelectorAll('button.item')
  const move=step=>{if(sequence[i+step])practice(sequence[i+step],sequence,unit,round,bank)}
  quizTools(id,()=>move(-1),()=>sequence[i+1]?move(1):$('forward')?.click(),y)
  if(i){
@@ -1165,8 +1204,8 @@ function practice(id,sequence=items,unit=null,round=new Map(),bank={},restoredOr
    el.setAttribute('aria-label',result+' · '+el.textContent)
   }
  })
- $('feedback').innerHTML=(y[6]?'<p>'+esc(y[6])+'</p>':'')+'<button id="forward" class="primary">'+(sequence[i+1]?'Sonraki soru →':$('exitQuiz').textContent.replace('← ',''))+'</button>'
- if(y[9])$('feedback').insertAdjacentHTML('beforeend','<details><summary>Madde metni</summary><p>'+esc(y[9])+'</p><button class="link" onclick="listenTo(this)">Dinle</button></details>')
+ $('feedback').innerHTML=gysPanel.explain(y[6],order)+'<button id="forward" class="primary">'+(sequence[i+1]?'Sonraki soru →':$('exitQuiz').textContent.replace('← ',''))+'</button>'
+ if(y[9]||y[7])showBasis($('feedback'),id,y)
  $('forward').onclick=()=>{
   if(sequence[i+1])return move(1)
   if(persist){delete progress.practice[practiceKey(unit)];savePanel()}
@@ -1301,7 +1340,7 @@ function notes(){
  const list=items.filter(id=>id in progress.answers).sort((a,b)=>Number(progress.answers[a])-Number(progress.answers[b]))
  dlg.innerHTML='<div class="row"><h2>Çalışma defterim</h2><button aria-label="Kapat" class="close" onclick="closePage()">✕</button></div><small>'+esc(current.name)+' · Yanlışlar önce</small>'+ (list.map(id=>{
  const y=audit.examples[id],ref=y[7]||''
- return '<details class="noteCard"><summary>'+questionHTML(y[0])+'</summary><p><b>Doğru yanıt</b> · '+esc(y[1])+'</p><p>'+esc(y[6])+'</p>'+(/^https:\/\/(www\.)?mevzuat\.gov\.tr\//.test(y[8])?'<a href="'+encodeURI(y[8])+'" target="_blank" rel="noopener">'+esc(ref||'Mevzuat')+' ↗</a>':esc(ref))+'</details>'
+ return '<details class="noteCard"><summary>'+questionHTML(y[0])+'</summary><p><b>Doğru yanıt</b> · '+esc(y[1])+'</p>'+gysPanel.explain(y[6])+(/^https:\/\/(www\.)?mevzuat\.gov\.tr\//.test(y[8])?'<a href="'+encodeURI(y[8])+'" target="_blank" rel="noopener">'+esc(ref||'Mevzuat')+' ↗</a>':esc(ref))+'</details>'
  }).join('')||'<p>İlk soruyu çözdüğünde burada açıklamasını ve varsa mevzuat dayanağını bulacaksın.</p>')+'<label>Kendi notlarım<textarea rows="4" id="memo" placeholder="Bu unvan için hatırlamak istediklerim…"></textarea></label><small id="memoStatus">Yalnız bu tarayıcıda saklanır.</small>'
  $('memo').value=progress.memo||''
  $('memo').oninput=()=>{progress.memo=$('memo').value;savePanel();$('memoStatus').textContent=progress.temporary?'Yalnız oturumda tutuldu':'Bu tarayıcıya kaydedildi'}
@@ -1548,10 +1587,12 @@ async function fullExam(){
   if(!response.ok||plan.title!==p.id||plan.version!==p.date||plan.total!==p.target||plan.minutes!==p.time)throw Error()
   const allowed=new Set(items)
   const ready=plan.seq.length===plan.total&&new Set(plan.seq).size===plan.total&&plan.seq.every(id=>allowed.has(id))
-  el.innerHTML='<p>'+esc(p.name)+' · '+short(plan.version)+' ilanı</p>'+
-   '<div class="stat"><span>Soru sayısı</span><b>'+plan.total+'</b></div><div class="stat"><span>Süre</span><b>'+plan.minutes+' dakika</b></div>'+
-   plan.areas.map(a=>'<div class="stat">'+esc(a.name)+'</div>').join('')+
-   '<div class="stat"><span>İlan barajı</span><b>'+plan.threshold+' puan</b></div>'
+  el.innerHTML=`<p class="planTitle">${esc(p.name)} · ${short(plan.version)} ilanı</p>
+   <dl class="planStats"><div><dt>Soru sayısı</dt><dd>${plan.total}</dd></div>
+   <div><dt>Süre</dt><dd>${plan.minutes} dk</dd></div>
+   <div><dt>İlan barajı</dt><dd>${plan.threshold} puan</dd></div></dl>
+   <h3>Konu dağılımı</h3>
+   ${plan.areas.map(a=>'<div class="stat"><span>'+esc(a.name.replace(/\s*\(\d+\s+soru\)$/i,''))+'</span><strong>'+a.count+' soru</strong></div>').join('')}`
   if(!ready){
    el.insertAdjacentHTML('beforeend','<p>Tüm konu kotaları karşılanamadı. Özel deneme ile çalışabilirsiniz.</p>'+plan.missing.map(x=>'<small>'+esc(x.name)+' · '+x.missing+' soru eksik</small>').join(''))
    return
@@ -1608,7 +1649,7 @@ function dayDetails(period){
     if(q&&subjects.has(id)){
      if(version===audit.poolVersion&&q[slot]&&Number.isInteger(slot)&&slot>=1&&slot<=5){
       const review=document.createElement('details')
-      review.innerHTML='<summary>Son seçimi ve açıklamayı incele</summary><p>'+esc(q[slot])+'</p>'+(last?'':'<p><strong>Doğru seçenek</strong> · '+esc(q[1])+'</p>')+(q[6]?'<p>'+esc(q[6])+'</p>':'')
+      review.innerHTML='<summary>Son seçimi ve açıklamayı incele</summary><p>'+esc(q[slot])+'</p>'+(last?'':'<p><strong>Doğru seçenek</strong> · '+esc(q[1])+'</p>')+gysPanel.explain(q[6])
       row.append(review)
      }
      const b=document.createElement('button')
@@ -1773,6 +1814,7 @@ function bookmark(id,el,y){
  el.textContent=progress.bookmarks[id]?'★ Kaydedildi':'☆ Soruyu kaydet'
  el.setAttribute('aria-pressed',!!progress.bookmarks[id])
  const hint=$('savedHint')
+ if(hint)hint.classList.toggle('transient',!!progress.temporary)
  if(hint)hint.textContent=progress.temporary?'Bu değişiklik yalnızca bu oturumda saklanıyor.':progress.bookmarks[id]?'Hazırlık panelinizde “Kaydettiklerimi çöz” ile bu soruya dönebilirsiniz.':'Soru kaydettiklerinizden çıkarıldı.'
 }
 function returnFromExam(code){
@@ -1850,11 +1892,46 @@ function examPage(code){
 function resultPage(code,t){
  if(!t.questions&&needBank(()=>resultPage(code,t)))return
  const yes=t.seq.filter(k=>t.marked[k]===1).length,no=t.seq.filter(k=>t.marked[k]>1)
- main.innerHTML=`<div class="wrap practice"><button class="link" id="exitResult">← ${code?"Konuya dön":"Hazırlık panelim"}</button><h1>Deneme sonucu</h1><p>${esc(t.label||'Özel deneme')}${t.expired?' · Süre doldu':''}${t.started?' · '+examTime(t.finished-t.started)+' dk:sn':''}</p><button class="link" id="viewHistory">Deneme geçmişi</button><h2>${yes} doğru · ${no.length} yanlış · ${t.seq.length-yes-no.length} boş</h2>${examScore(t,yes)}<p>Çözümü görmek için soruyu aç.</p>${t.seq.map((id,i)=>{
- const y=items.includes(id)&&(t.questions?.[id]||audit.examples[id])
- if(!y)return '<p>'+(i+1)+'. Soru bu sürümde bulunamadı.</p>'
- return '<details class="noteCard"><summary>'+ (i+1)+'. '+(!t.marked[id]?'Boş':t.marked[id]===1?'Doğru':'Yanlış')+' · '+questionHTML(y[0])+'</summary><p>Yanıtın · '+esc(y[t.marked[id]]||'Boş')+'</p><p><b>Doğru yanıt · '+esc(y[1])+'</b></p><p>'+esc(y[6])+'</p><small>'+esc(y[7])+'</small></details>'
- }).join('')}${no.length?'<button class="primary" id="again">Yanlışları tekrar çöz</button>':''}</div>`
+ const counts={all:t.seq.length,wrong:no.length,right:yes,blank:t.seq.length-yes-no.length}
+ const labels={all:'Tümü',wrong:'Yanlış',right:'Doğru',blank:'Boş'}
+ const elapsed=t.started&&t.finished?Math.max(0,Math.ceil((t.finished-t.started)/1000)):null
+ const duration=elapsed===null?'':(elapsed>=60?Math.floor(elapsed/60)+' dk ':'')+elapsed%60+' sn'
+ const state=id=>!t.marked[id]?'blank':t.marked[id]===1?'right':'wrong'
+ function review(id,i){
+  const y=items.includes(id)&&(t.questions?.[id]||audit.examples[id])
+  const kind=state(id)
+  const badge='<span class="outcome">'+labels[kind]+'</span>'
+  if(!y)return '<div class="reviewRow" data-kind="'+kind+'"><p>'+(i+1)+'. '+badge+' Soru bu sürümde bulunamadı.</p></div>'
+  const preview=String(y[0]).replace(/\*\*|__/g,'').replace(/\s+/g,' ').trim()
+  const options=t.choices?.[i]||[]
+  const answer=n=>{
+   const pos=options.indexOf(n)
+   return (pos<0?'':'ABCDE'[pos]+') ')+esc(y[n]||'')
+  }
+  return `<details class="reviewRow" data-kind="${kind}">
+   <summary><span class="reviewNo">${i+1}.</span>${badge}<span class="reviewText">${esc(preview)}</span></summary>
+   <div class="reviewBody"><div class="reviewQuestion">${questionHTML(y[0])}</div>
+   ${kind==='wrong'?'<p><b>İşaretlediğiniz</b> '+answer(t.marked[id])+'</p>':''}
+   <p class="reviewKey"><b>Doğru cevap</b> ${answer(1)}</p>
+   ${gysPanel.explain(y[6],options)}${y[7]?'<small>'+esc(y[7])+'</small>':''}</div>
+  </details>`
+ }
+ main.innerHTML=`<div class="wrap examReview">
+  <div class="reviewNav"><button class="link" id="exitResult">← ${code?"Konuya dön":"Hazırlık panelim"}</button>
+  <button class="link" id="viewHistory">Deneme geçmişi →</button></div>
+  <section class="reviewPaper">
+   <div class="reviewHead"><div><h1>Deneme sonucu</h1><p>${esc(t.label||'Özel deneme')}</p>
+   <small>${t.seq.length} soru${duration?' · '+duration:''}${t.expired?' · Süre doldu':''}</small>${examScore(t,yes)}</div>
+   ${no.length?'<button class="primary" id="again">Yanlışları tekrar çöz</button>':''}</div>
+   <div class="reviewFilters" role="group" aria-label="Soruları süz">${Object.keys(labels).map(k=>
+    '<button data-view="'+k+'" aria-pressed="'+(k==='all')+'" '+(!counts[k]?'disabled':'')+'>'+labels[k]+' <b>'+counts[k]+'</b></button>').join('')}</div>
+   <div id="reviewItems">${t.seq.map(review).join('')}</div>
+  </section></div>`
+ const filters=main.querySelectorAll('[data-view]')
+ for(const b of filters)b.onclick=()=>{
+  for(const f of filters)f.setAttribute('aria-pressed',String(f===b))
+  for(const row of $('reviewItems').children)row.hidden=b.dataset.view!=='all'&&b.dataset.view!==row.dataset.kind
+ }
  $('viewHistory').onclick=()=>examHistory(code)
  if(location.hash.startsWith('#/gecmis/')){
   $('exitResult').textContent='← Çalışma geçmişim'
@@ -1879,11 +1956,18 @@ async function showSources(p,u){
    ['Hatırlatma kartları',kartlar,'kartlar','baslik',[['Açıklama','acilim'],['Dikkat','sinir'],['Kaynak','kaynak']]],
    ['Şifreler',kartlar.filter(x=>x.ipucu),'sifre','ipucu',[['Konu','baslik'],['Açılım','acilim'],['Kaynak','kaynak']]]
   ]
-  const tools=(laws.length?'<a class="link" id="openReader" href="'+readerPath(p,u)+'">Madde okuyucu →</a>':'')+(laws.length?'<button class="primary" data-mode="kitap">Kitap oluştur</button>':'')+
-    (questions?'<button class="link" data-mode="deneme">Deneme kitapçığı oluştur</button>':'')+
-    (u[3].length||progress.unitTests?.[u[4]]?'<button class="link" data-mode="solve">'+(progress.unitTests?.[u[4]]?'Denemeye devam et':'Deneme oluştur')+'</button>':'')
+  const actions=[
+   laws.length&&['reader','Madde okuyucu','M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0zM12 6v14'],
+   laws.length&&['kitap','Kitap oluştur','M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 17h15M9 3v9l3-2 3 2V3'],
+   questions&&['deneme','Deneme kitapçığı oluştur','M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h6'],
+   (u[3].length||progress.unitTests?.[u[4]])&&['solve',progress.unitTests?.[u[4]]?'Denemeye devam et':'Deneme oluştur','M12 4a9 9 0 1 1-9 9 9 9 0 0 1 9-9ZM10 1h4M12 8v5l3 2']
+  ].filter(Boolean)
+  const tools=actions.map(([mode,label,path])=>{
+   const icon='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'
+   return mode==='reader'?'<a id="openReader" href="'+readerPath(p,u)+'">'+icon+label+'</a>':'<button data-mode="'+mode+'">'+icon+label+'</button>'
+  }).join('')
   const shelf='<div class="shelf">'+groups.map(([name,rows,type])=>'<button data-mode="'+type+'" '+(!rows.length?'disabled':'')+'>'+name+' <span>'+(rows.length?rows.length+' ›':'Kayıt yok')+'</span></button>').join('')+'</div>'
-  box.innerHTML='<h2>Konu kaynakları</h2><div class="docActions">'+tools+'</div>'+shelf
+  box.innerHTML='<h2>Konu kaynakları</h2><div class="resourceTools">'+tools+'</div>'+shelf
   const d=document.createElement('section')
   d.hidden=true
   d.className='library'
@@ -2226,7 +2310,7 @@ function subjectPage(i){
 }
 let speaker
 function stopSpeech(){
- if(speaker){speaker.textContent='Dinle';speaker=null;speechSynthesis.cancel()}
+ if(speaker){speaker.textContent=speaker.dataset.playLabel||'Dinle';speaker=null;speechSynthesis.cancel()}
 }
 function listenTo(b){
  const same=speaker===b
@@ -2234,10 +2318,11 @@ function listenTo(b){
  if(same)return
  const voice=window.speechSynthesis?.getVoices().find(v=>v.localService&&/^tr(-|_)/i.test(v.lang))
  if(!voice){b.textContent='Cihazda Türkçe ses bulunamadı';return}
+ b.dataset.playLabel??=b.textContent
  speaker=b;b.textContent='Durdur'
- const msg=new SpeechSynthesisUtterance(b.previousElementSibling.textContent)
+ const msg=new SpeechSynthesisUtterance(b.previousElementSibling.innerText)
  msg.lang='tr-TR';msg.voice=voice
- msg.onend=msg.onerror=()=>{if(speaker===b){speaker=null;b.textContent='Dinle'}}
+ msg.onend=msg.onerror=()=>{if(speaker===b){speaker=null;b.textContent=b.dataset.playLabel}}
  speechSynthesis.speak(msg)
 }
 new MutationObserver(()=>{if(speaker&&!speaker.isConnected)stopSpeech()}).observe(main,{childList:true,subtree:true})
