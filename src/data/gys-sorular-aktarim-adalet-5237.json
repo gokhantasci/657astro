@@ -2651,5 +2651,197 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-072",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 40/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "40",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Bir kişi başkasının işlemeyi planladığı suça katkı sağlamıştır. Sorumluluk değerlendirilirken asıl suçun hangi aşamaya ulaştığı araştırılmaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre suça iştirakten dolayı sorumluluk için ilgili suçun __en az__ hangi aşamaya varması gerekir?**",
+    "dogru": [
+      "Teşebbüs aşamasına"
+    ],
+    "yanlis": [
+      "Suç işleme kararının alınmasına",
+      "Hazırlık hareketlerine başlanmasına",
+      "Suçun bütün unsurlarıyla tamamlanmasına",
+      "Suçtan beklenen menfaatin elde edilmesine"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 40. maddesinin üçüncü fıkrasında iştirak sorumluluğunun alt sınırı teşebbüstür. Sadece hazırlık yapılması bu eşiği karşılamaz. Suçun tamamlanmış olmasını aramak ise kanunun belirlediği sınırı gereksiz yere yükseltir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Suça iştirakten dolayı sorumlu tutulabilmek için ilgili suçun en azından teşebbüs aşamasına varmış olması gerekir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40061",
+      "KS:60593",
+      "ST:136867"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-073",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 43/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "43",
+        "fikra": "3"
+      }
+    ],
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre diğer şartlar gerçekleşse bile hangi suç bakımından zincirleme suç hükümleri __uygulanmaz__?**",
+    "dogru": [
+      "Kasten yaralama"
+    ],
+    "yanlis": [
+      "Nitelikli hırsızlık",
+      "Güveni kötüye kullanma",
+      "Dolandırıcılık",
+      "Mala zarar verme"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 43. maddesinin üçüncü fıkrası kasten öldürme, kasten yaralama, işkence ve yağmayı zincirleme suç kapsamı dışında tutar. Kasten yaralama bu gruptadır. Hırsızlığın nitelikli şekilde işlenmesi ise bu istisnayı doğurmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Kasten öldürme, kasten yaralama, işkence ve yağma suçlarında bu madde hükümleri uygulanmaz.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40070",
+      "KS:40162",
+      "KS:60597",
+      "KS:60598"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-074",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 43/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "43",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Bir suç işleme kararı kapsamında aynı kişiye karşı farklı günlerde önce bir suçun temel şekli, sonra daha ağır cezayı gerektiren nitelikli şekli işlenmiştir. Suç kanuni istisnalar arasında değildir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre zincirleme suç bakımından bu iki şekil nasıl değerlendirilir?**",
+    "dogru": [
+      "Aynı suç sayılır."
+    ],
+    "yanlis": [
+      "Farklı suçlar sayılır.",
+      "Bileşik suç sayılır.",
+      "İlk fiil hazırlık hareketi sayılır.",
+      "İkinci fiil ayrı bir kararın kanıtı sayılır."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 43. maddesinin ilk fıkrası, temel şekil ile nitelikli şekli aynı suç kapsamında değerlendirir. Nitelikli şeklin cezasının daha ağır olması bu bağı koparmaz. Daha az ceza gerektiren nitelikli şekil için de aynı kural geçerlidir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 43- (1) Bir suç işleme kararının icrası kapsamında, değişik zamanlarda bir kişiye karşı aynı suçun birden fazla işlenmesi durumunda, bir cezaya hükmedilir. Ancak bu ceza, dörtte birinden dörtte üçüne kadar artırılır. Bir suçun temel şekli ile daha ağır veya daha az cezayı gerektiren nitelikli şekilleri, aynı suç sayılır. (Ek cümle: 29/6/2005 – 5377/6 md.) Mağduru belli bir kişi olmayan suçlarda da bu fıkra hükmü uygulanır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-075",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 43/1,2 ve 44/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "43"
+      },
+      {
+        "kanun": "5237",
+        "madde": "44",
+        "fikra": "1"
+      }
+    ],
+    "soru": "İlk dosyada tek fiille birden fazla kişiye karşı aynı suç, ikinci dosyada ise tek fiille birden fazla farklı suç işlenmiştir. İlk dosyadaki suç kanuni istisnalardan değildir. Özel bir içtima kuralı bulunmamaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre iki dosyada __sırasıyla__ hangi hükümler uygulanır?**",
+    "dogru": [
+      "Zincirleme suç ve fikrî içtima"
+    ],
+    "yanlis": [
+      "Fikrî içtima ve zincirleme suç",
+      "Gerçek içtima ve zincirleme suç",
+      "Zincirleme suç ve gerçek içtima",
+      "Fikrî içtima ve bileşik suç"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 43. maddesinin ikinci fıkrası, aynı suçun tek fiille birden çok kişiye karşı işlenmesini zincirleme suç hükümlerine bağlar. Aynı Kanunun 44. maddesinde ise tek fiille farklı suçlar oluşur ve fikrî içtima uygulanır. Her iki dosyada da fiil sayısı bir olduğu için ayrımı oluşan suçların türü belirler.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Zincirleme suç\nMadde 43- (1) Bir suç işleme kararının icrası kapsamında, değişik zamanlarda bir kişiye karşı aynı suçun birden fazla işlenmesi durumunda, bir cezaya hükmedilir. Ancak bu ceza, dörtte birinden dörtte üçüne kadar artırılır. Bir suçun temel şekli ile daha ağır veya daha az cezayı gerektiren nitelikli şekilleri, aynı suç sayılır. (Ek cümle: 29/6/2005 – 5377/6 md.) Mağduru belli bir kişi olmayan suçlarda da bu fıkra hükmü uygulanır. (2) Aynı suçun birden fazla kişiye karşı tek bir fiille işlenmesi durumunda da, birinci fıkra hükmü uygulanır.\nFikri içtima\nMadde 44- (1) İşlediği bir fiil ile birden fazla farklı suçun oluşmasına sebebiyet veren kişi, bunlardan en ağır cezayı gerektiren suçtan dolayı cezalandırılır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-076",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 43/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "43",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Bir suç işleme kararının uygulanması kapsamında aynı suç farklı zamanlarda tekrarlanmıştır. Mağduru belli bir kişi olmayan bu suç için diğer kanuni koşullar sağlanmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mağdurun belirli bir kişi olmaması zincirleme suç hükümlerini nasıl etkiler?**",
+    "dogru": [
+      "Bu suçlarda da zincirleme suç hükümleri uygulanır."
+    ],
+    "yanlis": [
+      "Her fiil için ayrı ayrı ceza verilmesi zorunlu olur.",
+      "Fiillerin tamamı tek bir bileşik suç sayılır.",
+      "Ceza artırılmadan tek fiil üzerinden belirlenir.",
+      "Fikrî içtima hükümlerine göre ceza belirlenmesi gerekir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 43. maddesinin ilk fıkrasının son cümlesi mağduru belli bir kişi olmayan suçları da kapsar. Bu nedenle mağdurun belirli bir kişi olmaması her fiile ayrı ceza verilmesini gerektirmez. Aynı karar kapsamında farklı zamanlarda işlenen fiiller birlikte değerlendirilir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Zincirleme suç\nMadde 43- (1) Bir suç işleme kararının icrası kapsamında, değişik zamanlarda bir kişiye karşı aynı suçun birden fazla işlenmesi durumunda, bir cezaya hükmedilir. Ancak bu ceza, dörtte birinden dörtte üçüne kadar artırılır. Bir suçun temel şekli ile daha ağır veya daha az cezayı gerektiren nitelikli şekilleri, aynı suç sayılır. (Ek cümle: 29/6/2005 – 5377/6 md.) Mağduru belli bir kişi olmayan suçlarda da bu fıkra hükmü uygulanır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]

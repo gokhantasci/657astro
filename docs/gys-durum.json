@@ -2,25 +2,25 @@
   "tarih": "2026-12-28",
   "testNotu": null,
   "toplam": {
-    "toplam": 38316,
-    "aktif": 18170,
-    "pasif": 20146,
+    "toplam": 38321,
+    "aktif": 18157,
+    "pasif": 20164,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18170
+    "benzersizAktif": 18157
   },
   "paketDogrulama": {
-    "aktif": 18170,
-    "kaynakSha256": "69d724bca427ac39f97a36a03884a30ac81cce3d68c4bbf988147df1cdafcfdc",
-    "paketSha256": "69d724bca427ac39f97a36a03884a30ac81cce3d68c4bbf988147df1cdafcfdc"
+    "aktif": 18157,
+    "kaynakSha256": "b9170808ad1eb0c89108afc0568e8ea01f3684fa71fff0bb0e4e9195df4d1363",
+    "paketSha256": "b9170808ad1eb0c89108afc0568e8ea01f3684fa71fff0bb0e4e9195df4d1363"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1124,
+    "guven-esigi-altinda": 1123,
     "(belirtilmemiş)": 1594,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "sistemde-tekrar": 423,
-    "puanlama-bekliyor": 775,
+    "sistemde-tekrar": 422,
+    "puanlama-bekliyor": 780,
     "kapsam-disi": 167,
-    "yeniden-inceleme-bekliyor": 439,
+    "yeniden-inceleme-bekliyor": 453,
     "tekrar": 2,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14273,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
@@ -40,6 +40,7 @@
     "resmi-madde-eslesmesi-bekliyor": 21,
     "gecici-madde-guncellik-denetimi-bekliyor": 2,
     "mukerrer-soru": 24,
+    "guncel-mevzuatla-celisiyor": 4,
     "sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 149,
     "sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 64,
     "sistemde-tekrar: 154/2 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 43,
@@ -60,7 +61,6 @@
     "tebligat-yonetmeligi-kaynak-incelemede": 141,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
     "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
-    "guncel-mevzuatla-celisiyor": 3,
     "kapsam-disi-2828-dogrulama-bekliyor": 23,
     "kaynak-yeniden-kullanim-izni-bekliyor": 179,
     "pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz": 1,
@@ -209,12 +209,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-adalet-5237.json",
-      "toplam": 71,
+      "toplam": 76,
       "aktif": 0,
-      "pasif": 71,
+      "pasif": 76,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 71
+        "puanlama-bekliyor": 76
       }
     },
     {
@@ -495,17 +495,18 @@
     {
       "dosya": "gys-sorular-eh-eksik-dersler.json",
       "toplam": 756,
-      "aktif": 591,
-      "pasif": 165,
+      "aktif": 578,
+      "pasif": 178,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 65,
+        "guven-esigi-altinda": 64,
         "resmi-madde-eslesmesi-bekliyor": 21,
         "gecici-madde-guncellik-denetimi-bekliyor": 2,
         "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 4,
-        "sistemde-tekrar": 21,
+        "sistemde-tekrar": 20,
         "mukerrer-soru": 8,
-        "yeniden-inceleme-bekliyor": 44
+        "yeniden-inceleme-bekliyor": 58,
+        "guncel-mevzuatla-celisiyor": 1
       }
     },
     {
