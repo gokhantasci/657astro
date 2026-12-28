@@ -766,5 +766,477 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-021",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 57/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "57",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Akıl hastalarına özgü güvenlik tedbiri uygulanan kişinin kurumda geçirmesi gereken asgari süre dolmuştur. Kurumun sağlık kurulu, toplum açısından tehlikeliliğinin önemli ölçüde azaldığını raporlamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu rapor üzerine kişinin serbest bırakılmasına kim karar verebilir?**",
+    "dogru": [
+      "İnfaz hâkimi"
+    ],
+    "yanlis": [
+      "Cumhuriyet savcısı",
+      "Kurumun başhekimi",
+      "Sağlık kurulu başkanı",
+      "Sulh ceza hâkimi"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 57. maddesinin ikinci fıkrası uyarınca sağlık kurulu tehlikelilikteki değişimi tıbben değerlendirir. Asgari süre dolmuş olsa da rapor tek başına kişiyi serbest bırakmaz. Karar yetkisi infaz hâkimindedir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Hakkında güvenlik tedbirine hükmedilmiş olan akıl hastası, yerleştirildiği kurumun sağlık kurulunca düzenlenen raporda toplum açısından tehlikeliliğinin ortadan kalktığının veya önemli ölçüde azaldığının belirtilmesi üzerine infaz hâkimi kararıyla serbest bırakılabilir. (Ek cümle:24/12/2025-7571/15 md.) Ancak, hakkında 32 nci maddenin birinci fıkrası uyarınca güvenlik tedbirine hükmedilen akıl hastaları için kurumda geçirilecek süre, ağırlaştırılmış müebbet hapis ve müebbet hapis cezasını gerektiren suçlarda bir yıldan, üst sınırı on yıldan fazla hapis cezasını gerektiren suçlarda ise altı aydan az olamaz.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "mevzuatDegisiklikTarihi": "2025-12-25",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60633"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-022",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 57/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "57",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Akıl hastalığı nedeniyle ceza verilmeyen iki kişi hakkında 32. maddenin birinci fıkrası uyarınca güvenlik tedbirine hükmedilmiştir. İlk fiil müebbet hapis, ikinci fiil ise üst sınırı on iki yıl olan süreli hapis cezası gerektirmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu kişilerin kurumda geçirmesi gereken asgari süreler __sırasıyla__ hangileridir?**",
+    "dogru": [
+      "Bir yıl – altı ay"
+    ],
+    "yanlis": [
+      "Altı ay – bir yıl",
+      "Bir yıl – üç ay",
+      "İki yıl – altı ay",
+      "İki yıl – bir yıl"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 57. maddesinin ikinci fıkrası, müebbet hapis gerektiren fiil için en az bir yıl kurumda kalmayı öngörür. İkinci fiilde üst sınır on yılı aştığı için altı aylık alt sınır uygulanır. Bu süreler dolduğunda kendiliğinden serbest bırakılma sonucu doğmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(Ek cümle:24/12/2025-7571/15 md.) Ancak, hakkında 32 nci maddenin birinci fıkrası uyarınca güvenlik tedbirine hükmedilen akıl hastaları için kurumda geçirilecek süre, ağırlaştırılmış müebbet hapis ve müebbet hapis cezasını gerektiren suçlarda bir yıldan, üst sınırı on yıldan fazla hapis cezasını gerektiren suçlarda ise altı aydan az olamaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "mevzuatDegisiklikTarihi": "2025-12-25"
+  },
+  {
+    "id": "akt-adalet-5237-023",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 57/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "57",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Akıl hastalarına özgü güvenlik tedbiri kapsamında düzenlenen raporda tıbbi kontrol aralıkları gösterilmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kişiyi teknik donanımı ve yetkili uzmanı bulunan sağlık kuruluşuna göndermekle hangi merci görevlidir?**",
+    "dogru": [
+      "Cumhuriyet savcılığı"
+    ],
+    "yanlis": [
+      "İnfaz hâkimliği",
+      "İl sağlık müdürlüğü",
+      "Denetimli serbestlik müdürlüğü",
+      "Tedavi kurumunun sağlık kurulu"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 57. maddesinin dördüncü fıkrası, rapordaki takvime göre kişinin sağlık kuruluşuna gönderilmesini Cumhuriyet savcılığına verir. Sağlık kurulu kontrol aralıklarını belirler. Takvimi hazırlamak ile sevki sağlamak farklı görevlerdir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Tıbbi kontrol ve takip, raporda gösterilen süre ve aralıklarla, Cumhuriyet savcılığınca bu kişilerin teknik donanımı ve yetkili uzmanı olan sağlık kuruluşuna gönderilmeleri ile sağlanır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60634"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-024",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 57/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "57",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Tıbbi takip sırasında kişinin akıl hastalığı nedeniyle toplum açısından tehlikeliliğinin arttığı raporla belirlenmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yeniden koruma ve tedavi amaçlı güvenlik tedbirine hangi merci hükmeder?**",
+    "dogru": [
+      "İnfaz hâkimliği"
+    ],
+    "yanlis": [
+      "Cumhuriyet savcılığı",
+      "Sulh ceza hâkimliği",
+      "Kurumun sağlık kurulu",
+      "İl sağlık müdürlüğü"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 57. maddesinin beşinci fıkrasına göre artan tehlikelilik raporla saptandığında yeniden tedbire infaz hâkimliği hükmeder. Savcılığın kişiyi kontrole gönderme görevi bu kararı verme yetkisini kapsamaz. Yeni kararla koruma ve tedavi işlemleri tekrarlanır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(5) Tıbbi kontrol ve takipte, kişinin akıl hastalığı itibarıyla toplum açısından tehlikeliliğinin arttığı anlaşıldığında, hazırlanan rapora dayanılarak, infaz hâkimliğince yeniden koruma ve tedavi amaçlı olarak güvenlik tedbirine hükmedilir. Bu durumda, bir ve devamı fıkralarda belirlenen işlemler tekrarlanır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60635"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-025",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 57/7",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "57",
+        "fikra": "7"
+      }
+    ],
+    "soru": "Suç işleyen ve alkol bağımlılığı bulunan kişi, güvenlik tedbiri kapsamında tedavi altına alınmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre tedavinin sona erme koşulu ve sağlık kurulu raporu üzerine serbest bırakmaya karar verebilecek merci __sırasıyla__ hangileridir?**",
+    "dogru": [
+      "Bağımlılıktan kurtulma ve infaz hâkimi"
+    ],
+    "yanlis": [
+      "Bağımlılıktan kurtulma ve Cumhuriyet savcısı",
+      "Hapis cezasının sona ermesi ve infaz hâkimi",
+      "Koşullu salıverilme tarihi ve kurum başhekimi",
+      "Tedavi programının bitmesi ve sağlık kurulu"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 57. maddesinin yedinci fıkrası tedavi süresini kişinin bağımlılıktan kurtulmasına bağlar. Kurumun sağlık kurulu bunu raporla saptadığında infaz hâkimi serbest bırakma kararı verebilir. Hapis cezasının bitiş tarihi tedavinin sona ereceği günü belirlemez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(7) Suç işleyen alkol ya da uyuşturucu veya uyarıcı madde bağımlısı kişilerin, güvenlik tedbiri olarak, alkol ya da uyuşturucu veya uyarıcı madde bağımlılarına özgü sağlık kuruluşunda tedavi altına alınmasına karar verilir. Bu kişilerin tedavisi, alkol ya da uyuşturucu veya uyarıcı madde bağımlılığından kurtulmalarına kadar devam eder. Bu kişiler, yerleştirildiği kurumun sağlık kurulunca bu yönde düzenlenecek rapor üzerine infaz hâkimi kararıyla serbest bırakılabilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60637",
+      "KS:60638"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-026",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 58/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "58",
+        "fikra": "2"
+      }
+    ],
+    "soru": "İki yetişkinden biri tam beş yıl, diğeri altı yıl hapis cezasına mahkûm edilmiştir. Her iki ceza da infaz edilmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre infaz tarihinden itibaren __sırasıyla__ kaç yıl geçtikten sonra işlenen suçlar bakımından bu mahkûmiyetlere dayalı tekerrür hükümleri __uygulanmaz__?**",
+    "dogru": [
+      "3 ve 5"
+    ],
+    "yanlis": [
+      "5 ve 3",
+      "3 ve 3",
+      "5 ve 5",
+      "2 ve 3"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 58. maddesinin ikinci fıkrası beş yıllık hapis cezasını üç yıllık süreye tabi tutar. Altı yıllık ceza beş yılı aştığı için ikinci kişi bakımından süre beş yıldır. Her iki süre de cezanın infaz edildiği tarihten başlar.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Tekerrür hükümleri, önceden işlenen suçtan dolayı; a) Beş yıldan fazla süreyle hapis cezasına mahkûmiyet halinde, bu cezanın infaz edildiği tarihten itibaren beş yıl, b) Beş yıl veya daha az süreli hapis ya da adlî para cezasına mahkûmiyet halinde, bu cezanın infaz edildiği tarihten itibaren üç yıl, geçtikten sonra işlenen suçlar dolayısıyla uygulanmaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-027",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 58/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "58",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Tekerrür koşullarının oluştuğu bir dosyada sonraki suçun kanuni karşılığı seçimlik olarak hapis cezası veya adli para cezasıdır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme yaptırım türünü nasıl belirlemelidir?**",
+    "dogru": [
+      "Hapis cezasına hükmetmelidir."
+    ],
+    "yanlis": [
+      "Adli para cezasına hükmetmelidir.",
+      "Her iki cezaya birlikte hükmetmelidir.",
+      "Önceki mahkûmiyetteki ceza türünü seçmelidir.",
+      "Yaptırım seçimini infaz hâkimine bırakmalıdır."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 58. maddesinin üçüncü fıkrası, tekerrür hâlinde sonraki suç için seçimlik yaptırımlardan hapsin seçilmesini zorunlu kılar. Önceki mahkûmiyetin türü bu seçimi belirlemez. Seçimlik düzenleme iki cezanın birlikte verilmesine de izin vermez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Tekerrür halinde, sonraki suça ilişkin kanun maddesinde seçimlik olarak hapis cezası ile adlî para cezası öngörülmüşse, hapis cezasına hükmolunur.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-028",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 58/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "58",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Yetişkin bir kişinin önceki ve sonraki suçları Türkiye’de işlenmiş ve önceki mahkûmiyeti kesinleşmiştir. Suçların hiçbiri sırf askerî suç kapsamına girmemektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre aşağıdaki suç çiftlerinden hangisinde suçların işleniş biçimi nedeniyle tekerrür hükümleri __uygulanmaz__?**",
+    "dogru": [
+      "Kasten yaralama ile taksirle yaralama"
+    ],
+    "yanlis": [
+      "Kasten öldürme ile kasten yaralama",
+      "Taksirle yaralama ile taksirle öldürme",
+      "Kasten yaralama ile dolandırıcılık",
+      "Kasten öldürmeye teşebbüs ile kasten yaralama"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 58. maddesinin dördüncü fıkrası, kasıtlı suçlarla taksirli suçlar arasında tekerrürü engeller. İki fiilin de yaralama olması kusur türlerindeki farkı gidermez. İki taksirli suçta ise bu özel engel bulunmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Kasıtlı suçlarla taksirli suçlar ve sırf askerî suçlarla diğer suçlar arasında tekerrür hükümleri uygulanmaz. Kasten öldürme, kasten yaralama, yağma, dolandırıcılık, uyuşturucu veya uyarıcı madde imal ve ticareti ile parada veya kıymetli damgada sahtecilik suçları hariç olmak üzere; yabancı ülke mahkemelerinden verilen hükümler tekerrüre esas olmaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-029",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 58/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "58",
+        "fikra": "4"
+      }
+    ],
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre yabancı ülke mahkemesinin hangi suçtan verdiği mahkûmiyet, diğer koşullar da varsa Türkiye’de tekerrüre esas alınabilir?**",
+    "dogru": [
+      "Dolandırıcılık"
+    ],
+    "yanlis": [
+      "Güveni kötüye kullanma",
+      "Mala zarar verme",
+      "Karşılıksız yararlanma",
+      "Bilişim sistemine girme"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 58. maddesinin dördüncü fıkrasında yabancı mahkeme hükümlerinin tekerrüre esas alınmaması genel kuraldır. Dolandırıcılık bu kuralın istisnaları arasında açıkça sayılır. Benzer biçimde malvarlığına karşı işlenen güveni kötüye kullanma suçu listede yer almaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Kasıtlı suçlarla taksirli suçlar ve sırf askerî suçlarla diğer suçlar arasında tekerrür hükümleri uygulanmaz. Kasten öldürme, kasten yaralama, yağma, dolandırıcılık, uyuşturucu veya uyarıcı madde imal ve ticareti ile parada veya kıymetli damgada sahtecilik suçları hariç olmak üzere; yabancı ülke mahkemelerinden verilen hükümler tekerrüre esas olmaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-030",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 58/6,7",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "58"
+      }
+    ],
+    "soru": "Mükerrir hakkında mahkûmiyet kararı yazılırken mükerrirlere özgü infaz rejiminin uygulanacağı belirtilmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kararda ayrıca hangi tedbirin ne zaman uygulanacağı gösterilmelidir?**",
+    "dogru": [
+      "İnfazdan sonra denetimli serbestlik"
+    ],
+    "yanlis": [
+      "İnfaz başlamadan önce denetimli serbestlik",
+      "Cezanın infazı sırasında adli kontrol",
+      "Cezanın infazından sonra konutu terk etmeme",
+      "İnfazın başlamasından önce güvence yatırma"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 58. maddesinin altıncı ve yedinci fıkraları, mükerrir hakkında infaz rejimiyle birlikte denetimli serbestliğin de hükümde gösterilmesini gerektirir. Buradaki tedbir cezanın infazı tamamlandıktan sonra uygulanır. İnfaz öncesine yerleştirilen bir tedbir bu sırayı karşılamaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(6) Tekerrür halinde hükmolunan ceza, mükerrirlere özgü infaz rejimine göre çektirilir. Ayrıca, mükerrir hakkında cezanın infazından sonra denetimli serbestlik tedbiri uygulanır. (7) Mahkûmiyet kararında, hükümlü hakkında mükerrirlere özgü infaz rejiminin ve cezanın infazından sonra denetimli serbestlik tedbirinin uygulanacağı belirtilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-031",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 58/9",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "58",
+        "fikra": "9"
+      }
+    ],
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre mükerrirlere özgü infaz rejimi ile infaz sonrasında denetimli serbestliğin birlikte uygulanacağı kişiler arasında hangi grup açıkça sayılmıştır?**",
+    "dogru": [
+      "Suçu meslek edinenler"
+    ],
+    "yanlis": [
+      "Suçu ilk kez işleyenler",
+      "Suça yardım edenler",
+      "Suç işlemekten gönüllü vazgeçenler",
+      "Suçu bilinçli taksirle işleyenler"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 58. maddesinin dokuzuncu fıkrası suçu meslek edinen kişiyi, itiyadi suçluyu ve örgüt mensubu suçluyu kapsar. Bir suça yardım etmek bu gruplardan birine girildiğini tek başına göstermez. Ölçüt, belirli bir suça katılma biçiminden ziyade kanunda sayılan sıfatın bulunmasıdır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(9) Mükerrirlere özgü infaz rejiminin ve cezanın infazından sonra denetimli serbestlik tedbirinin, itiyadi suçlu, suçu meslek edinen kişi veya örgüt mensubu suçlu hakkında da uygulanmasına hükmedilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-032",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 60/3,4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "60"
+      }
+    ],
+    "soru": "Kanunda ayrıca belirtilen bir suçta özel hukuk tüzel kişisi hakkında güvenlik tedbirlerinin uygulanmasının işlenen fiile göre daha ağır sonuçlara yol açabileceği anlaşılmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hâkim bu durumda hangi yetkiyi kullanabilir?**",
+    "dogru": [
+      "Bu tedbirlere hükmetmeyebilir."
+    ],
+    "yanlis": [
+      "Tedbiri idari para cezasına çevirebilir.",
+      "Kararı izin veren kamu kurumuna bırakabilir.",
+      "Tedbirin türünü belirleme yetkisini savcıya devredebilir.",
+      "Tedbir yerine tüzel kişiye adli para cezası verebilir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 60. maddesinin üçüncü fıkrası, tedbirin fiile göre daha ağır sonuçlar doğurabileceği hâllerde hâkime tedbiri uygulamama yetkisi tanır. Bu bir takdir yetkisidir. Hâkimin karar verme görevini izin veren kuruma devretmesi anlamına gelmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 60- (1) Bir kamu kurumunun verdiği izne dayalı olarak faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle ve bu iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçlardan mahkûmiyet halinde, iznin iptaline karar verilir. (2) Müsadere hükümleri, yararına işlenen suçlarda özel hukuk tüzel kişileri hakkında da uygulanır. (3) Yukarıdaki fıkralar hükümlerinin uygulanmasının işlenen fiile nazaran daha ağır sonuçlar ortaya çıkarabileceği durumlarda, hakim bu tedbirlere hükmetmeyebilir. (4) Bu madde hükümleri kanunun ayrıca belirttiği hallerde uygulanır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:128040"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-033",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 60/2,4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "60"
+      }
+    ],
+    "soru": "Kanunda özel olarak belirtilen bir suçtan elde edilen kazancın müsaderesi istenmektedir. Mahkeme, suçla bir özel hukuk tüzel kişisi arasındaki ilişkiyi incelemektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre müsadere hükümlerinin tüzel kişiye uygulanması bakımından hangi bağlantı aranır?**",
+    "dogru": [
+      "Suçun tüzel kişi yararına işlenmesi"
+    ],
+    "yanlis": [
+      "Suçun tüzel kişinin merkezinde işlenmesi",
+      "Suçun tüzel kişinin kuruluşundan önce planlanması",
+      "Suçun tüzel kişinin bütün ortaklarınca işlenmesi",
+      "Suçun tüzel kişinin çalışanlarına karşı işlenmesi"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 60. maddesinin ikinci fıkrasında müsadere bakımından belirleyici nokta suçun özel hukuk tüzel kişisinin yararına işlenmesidir. Suçun şirket merkezinde işlenmesi tek başına bu bağı kurmaz. Dördüncü fıkra ayrıca kanunun ilgili hâli belirtmesini gerektirir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Müsadere hükümleri, yararına işlenen suçlarda özel hukuk tüzel kişileri hakkında da uygulanır.\n(4) Bu madde hükümleri kanunun ayrıca belirttiği hallerde uygulanır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]

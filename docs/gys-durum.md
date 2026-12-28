@@ -6,12 +6,12 @@ Son üretim: 2026-12-28
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38265**
-- Benzersiz etkin soru kimliği: **18186**
-- Aktif (`pasif` değil): **18186**
-- Pasif (karantina/bekleyen dâhil): **20079**
+- Toplam kayıt (dosyalar arası kopya dahil): **38278**
+- Benzersiz etkin soru kimliği: **18181**
+- Aktif (`pasif` değil): **18181**
+- Pasif (karantina/bekleyen dâhil): **20097**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18186 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18181 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -20,9 +20,9 @@ Son üretim: 2026-12-28
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14273 |
 | `(belirtilmemiş)` | 1594 |
 | `guven-esigi-altinda` | 1124 |
-| `puanlama-bekliyor` | 724 |
+| `puanlama-bekliyor` | 737 |
 | `sistemde-tekrar` | 426 |
-| `yeniden-inceleme-bekliyor` | 417 |
+| `yeniden-inceleme-bekliyor` | 424 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
 | `kapsam-disi` | 167 |
@@ -35,8 +35,8 @@ Son üretim: 2026-12-28
 | `sistemde-tekrar: 154/2 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 43 |
 | `sistemde-tekrar: 128/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 36 |
 | `denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor` | 34 |
-| `mukerrer-soru` | 27 |
 | `sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor` | 27 |
+| `mukerrer-soru` | 25 |
 | `kapsam-disi-2828-dogrulama-bekliyor` | 23 |
 | `resmi-madde-eslesmesi-bekliyor` | 21 |
 | `kaynak-cevap-anlam-denetimi-bekliyor` | 18 |
@@ -127,7 +127,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
 | `gys-sorular-aktarim-657.json` | 2 | 0 | 2 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
-| `gys-sorular-aktarim-adalet-5237.json` | 20 | 0 | 20 | 0 |
+| `gys-sorular-aktarim-adalet-5237.json` | 33 | 0 | 33 | 0 |
 | `gys-sorular-aktarim-adalet-kultur.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-adalet-matematik.json` | 12 | 0 | 12 | 0 |
 | `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
@@ -153,7 +153,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-eh-657.json` | 1243 | 1083 | 160 | 0 |
 | `gys-sorular-eh-adalet-personel.json` | 809 | 725 | 84 | 0 |
 | `gys-sorular-eh-anayasa.json` | 607 | 597 | 10 | 0 |
-| `gys-sorular-eh-eksik-dersler.json` | 756 | 607 | 149 | 0 |
+| `gys-sorular-eh-eksik-dersler.json` | 756 | 602 | 154 | 0 |
 | `gys-sorular-eh-genelge.json` | 1759 | 948 | 811 | 0 |
 | `gys-sorular-eh-magdur-aile.json` | 1902 | 1632 | 270 | 0 |
 | `gys-sorular-eh-mali-ihale.json` | 476 | 468 | 8 | 0 |

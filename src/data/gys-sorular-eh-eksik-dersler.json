@@ -23092,37 +23092,42 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 57, 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 57/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "57"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
+        "madde": "57",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 57 – (1) Fiili işlediği sırada akıl hastası olan kişi hakkında, koruma ve tedavi amaçlı olarak güvenlik tedbirine hükmedilir. Hakkında güvenlik tedbirine hükmedilen akıl hastaları, yüksek güvenlikli sağlık kurumlarında koruma ve tedavi altına alınırlar.\n(2) Hakkında güvenlik tedbirine hükmedilmiş olan akıl hastası, yerleştirildiği kurumun sağlık kurulunca düzenlenen raporda toplum açısından tehlikeliliğinin ortadan kalktığının veya önemli ölçüde azaldığının belirtilmesi üzerine infaz hâkimi kararıyla serbest bırakılabilir. (Ek cümle:24/12/2025-7571/15 md.) Ancak, hakkında 32 nci maddenin birinci fıkrası uyarınca güvenlik tedbirine hükmedilen akıl hastaları için kurumda geçirilecek süre, ağırlaştırılmış müebbet hapis ve müebbet hapis cezasını gerektiren suçlarda bir yıldan, üst sınırı on yıldan fazla hapis cezasını gerektiren suçlarda ise altı aydan az olamaz.\n(7) Suç işleyen alkol ya da uyuşturucu veya uyarıcı madde bağımlısı kişilerin, güvenlik tedbiri olarak, alkol ya da uyuşturucu veya uyarıcı madde bağımlılarına özgü sağlık kuruluşunda tedavi altına alınmasına karar verilir. Bu kişilerin tedavisi, alkol ya da uyuşturucu veya uyarıcı madde bağımlılığından kurtulmalarına kadar devam eder. Bu kişiler, yerleştirildiği kurumun sağlık kurulunca bu yönde düzenlenecek rapor üzerine infaz hâkimi kararıyla serbest bırakılabilir.\nMadde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Madde 57 — Akıl hastalarına özgü güvenlik tedbirleri hükmünün çekirdek sonucu hangisidir?",
+    "mevzuatAlinti": "Madde 57- (1) Fiili işlediği sırada akıl hastası olan kişi hakkında, koruma ve tedavi amaçlı olarak güvenlik tedbirine hükmedilir. Hakkında güvenlik tedbirine hükmedilen akıl hastaları, yüksek güvenlikli sağlık kurumlarında koruma ve tedavi altına alınırlar.",
+    "soru": "Fiili işlediği sırada akıl hastası olan kişi hakkında mahkeme koruma ve tedavi amaçlı güvenlik tedbirine hükmetmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kişinin yerleştirileceği kurum için kanunda hangi nitelik aranır?**",
     "dogru": [
-      "Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır."
+      "Yüksek güvenlikli sağlık kurumu olması"
     ],
     "yanlis": [
-      "Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir.",
-      "Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.",
-      "Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez.",
-      "İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir."
+      "Tam teşekküllü bir eğitim hastanesi olması",
+      "Ceza infaz kurumuna bağlı bir revir olması",
+      "Adli tıp incelemesi yapmaya yetkili olması",
+      "İl merkezindeki sevk hastanesi olması"
     ],
-    "aciklama": "Kaynak: Madde 57\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 3.\nHükmün özü: Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 3. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır.\nSınavda ölçülen kritik ayrım: Akıl hastalarına özgü güvenlik tedbirleri kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 57 = Akıl hastalarına özgü güvenlik tedbirleri.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 57. maddesinin ilk fıkrası, koruma ve tedavinin yüksek güvenlikli bir sağlık kurumunda yürütülmesini öngörür. Hastanenin eğitim vermesi veya kapsamlı sağlık hizmeti sunması tek başına bu güvenlik koşulunu karşılamaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60632",
+      "ST:115237"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0055",
@@ -23136,37 +23141,41 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 58, 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 58/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "58"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
+        "madde": "58",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 58 – (1) Önceden işlenen suçtan dolayı verilen hüküm kesinleştikten sonra yeni bir suçun işlenmesi halinde, tekerrür hükümleri uygulanır. Bunun için cezanın infaz edilmiş olması gerekmez.\n(6) Tekerrür halinde hükmolunan ceza, mükerrirlere özgü infaz rejimine göre çektirilir. Ayrıca, mükerrir hakkında cezanın infazından sonra denetimli serbestlik tedbiri uygulanır.\n(9) Mükerrirlere özgü infaz rejiminin ve cezanın infazından sonra denetimli serbestlik tedbirinin, itiyadi suçlu, suçu meslek edinen kişi veya örgüt mensubu suçlu hakkında da uygulanmasına hükmedilir.\nMadde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanununun 58 uncu maddesine göre aşağıdakilerden hangisi bu maddenin hükmünü doğru yansıtır?",
+    "mevzuatAlinti": "Madde 58- (1) Önceden işlenen suçtan dolayı verilen hüküm kesinleştikten sonra yeni bir suçun işlenmesi halinde, tekerrür hükümleri uygulanır. Bunun için cezanın infaz edilmiş olması gerekmez.",
+    "soru": "Yetişkin bir kişinin kasıtlı suçtan aldığı mahkûmiyet hükmü kesinleşmiştir. Kişi, cezanın infazına başlanmadan önce yeni bir kasıtlı suç işlemiştir. Tekerrürün diğer koşulları gerçekleşmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre önceki cezanın henüz infaz edilmemiş olması tekerrürü nasıl etkiler?**",
     "dogru": [
-      "Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez."
+      "Hüküm kesinleştiği için tekerrür uygulanır."
     ],
     "yanlis": [
-      "Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.",
-      "Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır.",
-      "İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.",
-      "Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir."
+      "Tekerrür için önceki cezanın infazına başlanması beklenir.",
+      "Tekerrür için önceki cezanın tamamen infazı gerekir.",
+      "İnfaz başlamadığı için tekerrür süresi ertelenir.",
+      "Tekerrür önceki cezanın yarısı infaz edilince uygulanır."
     ],
-    "aciklama": "Kaynak: Madde 58\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 3.\nHükmün özü: Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 3. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez.\nSınavda ölçülen kritik ayrım: Suçta tekerrür ve özel tehlikeli suçlular kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 58 = Suçta tekerrür ve özel tehlikeli suçlular.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 58. maddesinin birinci fıkrası, yeni suçun önceki hüküm kesinleştikten sonra işlenmesini arar. Olayda bu sıra gerçekleşmiştir. Hükmün kesinleşmesi ile cezanın infazı ayrı aşamalardır ve infazın başlaması aranmaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20276",
+      "ST:20286"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0056",
@@ -23180,37 +23189,42 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 59, 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 59/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "59"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
+        "madde": "59",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 59 – (Değişik: 31/3/2005 – 5328/1 md.)\n(1) İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezasının infazı tamamlandıktan sonra, durumu, sınır dışı işlemleriyle ilgili olarak değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.\nMadde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "TCK Birinci Kitap kapsamında Madde 59 bakımından doğru ifade hangisidir?",
+    "mevzuatAlinti": "Madde 59- (Değişik: 31/3/2005 – 5328/1 md.) (1) İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezasının infazı tamamlandıktan sonra, durumu, sınır dışı işlemleriyle ilgili olarak değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.",
+    "soru": "Hapis cezasına mahkûm edilen bir yabancının cezasının infazı tamamlanmıştır. Sınır dışı işlemleri yönünden değerlendirme yapılması için durumu derhal bildirilecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bildirimin yapılacağı makam hangisidir?**",
     "dogru": [
-      "İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir."
+      "İçişleri Bakanlığı"
     ],
     "yanlis": [
-      "Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır.",
-      "Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez.",
-      "Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir.",
-      "Hâkim, somut olayda; suçun işleniş biçimini, kullanılan araçları, zaman ve yeri, suç konusunun önem ve değerini, meydana gelen zarar veya tehlikenin ağırlığını, failin kast veya taksire dayalı kusurunun ağırlığını ve failin amaç ve saiki göz önünde bulundurarak kanuni alt ve üst sınır arasında temel cezayı..."
+      "Adalet Bakanlığı",
+      "Dışişleri Bakanlığı",
+      "Göç İdaresi Başkanlığı",
+      "Ceza ve Tevkifevleri Genel Müdürlüğü"
     ],
-    "aciklama": "Kaynak: Madde 59\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 3.\nHükmün özü: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 3. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.\nSınavda ölçülen kritik ayrım: Sınır dışı edilme kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 59 = Sınır dışı edilme.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 59. maddesi, bildirimin İçişleri Bakanlığına yapılmasını öngörür. Konunun yabancı bir kişiyle ilgili olması bildirimi Dışişleri Bakanlığına yöneltmez. Bildirim, sınır dışı işlemlerinin değerlendirilmesini sağlar.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40071",
+      "ST:128016"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0057",
@@ -23224,37 +23238,33 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 60, 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 60/1,4",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "60"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 60 – (1) Bir kamu kurumunun verdiği izne dayalı olarak faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle ve bu iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçlardan mahkûmiyet halinde, iznin iptaline karar verilir.\n(2) Müsadere hükümleri, yararına işlenen suçlarda özel hukuk tüzel kişileri hakkında da uygulanır.\nGöz önünde bulundurarak, işlenen suçun kanuni tanımında öngörülen cezanın alt ve üst sınırı arasında temel cezayı belirler.\nMadde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Tüzel kişiler hakkında güvenlik tedbirleri düzenlemesine ilişkin aşağıdaki ifadelerden hangisi TCK Madde 60 ile uyumludur?",
+    "mevzuatAlinti": "Madde 60- (1) Bir kamu kurumunun verdiği izne dayalı olarak faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle ve bu iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçlardan mahkûmiyet halinde, iznin iptaline karar verilir.\n(4) Bu madde hükümleri kanunun ayrıca belirttiği hallerde uygulanır.",
+    "soru": "Bir özel hukuk tüzel kişisinin temsilcisi, kamu kurumunun verdiği faaliyet izninden doğan yetkiyi kötüye kullanarak tüzel kişi yararına kasıtlı bir suç işlemiş ve mahkûm olmuştur. Kanun bu suç için tüzel kişilere özgü güvenlik tedbirlerini öngörmektedir. Hâkim tedbiri uygulamaya karar vermiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kötüye kullanılan izin hakkında hangi işlem yapılır?**",
     "dogru": [
-      "Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir."
+      "İznin iptaline karar verilir."
     ],
     "yanlis": [
-      "Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez.",
-      "İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.",
-      "Hâkim, somut olayda; suçun işleniş biçimini, kullanılan araçları, zaman ve yeri, suç konusunun önem ve değerini, meydana gelen zarar veya tehlikenin ağırlığını, failin kast veya taksire dayalı kusurunun ağırlığını ve failin amaç ve saiki göz önünde bulundurarak kanuni alt ve üst sınır arasında temel cezayı...",
-      "Takdiri neden varsa ağırlaştırılmış müebbet yerine müebbet; müebbet yerine 25 yıl hapis verilir."
+      "İznin kapsamı mahkemece daraltılır.",
+      "İzin cezanın infazı süresince askıya alınır.",
+      "İznin süresi yarı oranında kısaltılır.",
+      "İzin yeni temsilci atanana kadar dondurulur."
     ],
-    "aciklama": "Kaynak: Madde 60\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 3.\nHükmün özü: Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 3. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir.\nSınavda ölçülen kritik ayrım: Tüzel kişiler hakkında güvenlik tedbirleri kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 60 = Tüzel kişiler hakkında güvenlik tedbirleri.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 60. maddesinin birinci ve dördüncü fıkralarına göre kanunun ayrıca belirttiği hâllerde, izinden doğan yetkinin tüzel kişi yararına bu şekilde kötüye kullanılması iznin iptaline yol açar. Geçici olarak askıya alma, iptalden farklı olarak iznin yeniden kullanılmasına imkân tanır.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0058",
@@ -27666,33 +27676,42 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 57",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 57/3",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "57"
+        "madde": "57",
+        "fikra": "3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 57 – (1) Fiili işlediği sırada akıl hastası olan kişi hakkında, koruma ve tedavi amaçlı olarak güvenlik tedbirine hükmedilir. Hakkında güvenlik tedbirine hükmedilen akıl hastaları, yüksek güvenlikli sağlık kurumlarında koruma ve tedavi altına alınırlar.\n(2) Hakkında güvenlik tedbirine hükmedilmiş olan akıl hastası, yerleştirildiği kurumun sağlık kurulunca düzenlenen raporda toplum açısından tehlikeliliğinin ortadan kalktığının veya önemli ölçüde azaldığının belirtilmesi üzerine infaz hâkimi kararıyla serbest bırakılabilir. (Ek cümle:24/12/2025-7571/15 md.) Ancak, hakkında 32 nci maddenin birinci fıkrası uyarınca güvenlik tedbirine hükmedilen akıl hastaları için kurumda geçirilecek süre, ağırlaştırılmış müebbet hapis ve müebbet hapis cezasını gerektiren suçlarda bir yıldan, üst sınırı on yıldan fazla hapis cezasını gerektiren suçlarda ise altı aydan az olamaz.\n(7) Suç işleyen alkol ya da uyuşturucu veya uyarıcı madde bağımlısı kişilerin, güvenlik tedbiri olarak, alkol ya da uyuşturucu veya uyarıcı madde bağımlılarına özgü sağlık kuruluşunda tedavi altına alınmasına karar verilir. Bu kişilerin tedavisi, alkol ya da uyuşturucu veya uyarıcı madde bağımlılığından kurtulmalarına kadar devam eder. Bu kişiler, yerleştirildiği kurumun sağlık kurulunca bu yönde düzenlenecek rapor üzerine infaz hâkimi kararıyla serbest bırakılabilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu bakımından güvenlik tedbirleri ve tekerrür konusunda aşağıdakilerden hangisi doğru değildir?",
+    "mevzuatAlinti": "(3) Sağlık kurulu raporunda, akıl hastalığının ve işlenen fiilin niteliğine göre, güvenlik bakımından kişinin tıbbi kontrol ve takibinin gerekip gerekmediği, gerekiyor ise, bunun süre ve aralıkları belirtilir.",
+    "soru": "Sağlık kurulu, akıl hastalığının ve işlenen fiilin niteliğini değerlendirerek kişinin tıbbi kontrol ve takibinin gerekli olduğu sonucuna varmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kurul bu sonuca ek olarak raporunda hangi iki bilgiyi göstermelidir?**",
     "dogru": [
-      "Madde 57: Akıl hastalarına özgü güvenlik tedbirleri: Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez."
+      "Takibin süresini ve kontrol aralıklarını"
     ],
     "yanlis": [
-      "Madde 59: Sınır dışı edilme: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.",
-      "Madde 60: Tüzel kişiler hakkında güvenlik tedbirleri: Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir.",
-      "Madde 54: Eşya müsaderesi: Eşya müsaderesi.",
-      "Madde 58: Suçta tekerrür ve özel tehlikeli suçlular: Suçta tekerrür ve özel tehlikeli suçlular."
+      "Kontrolü yapacak hekimin adını ve uzmanlık süresini",
+      "Sevk edilecek kuruluşu ve sevk evrakının tarihini",
+      "Tedbirin başlangıcını ve hükmün kesinleşme tarihini",
+      "İnfaz dosyasının numarasını ve görevli savcılığı"
     ],
-    "aciklama": "Kaynak: Madde 57\nHükmün bağlamı: güvenlik tedbirleri ve tekerrür hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 57: Akıl hastalarına özgü güvenlik tedbirleri: Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez.” biçimindedir. Kaynak hükümde doğru kural: Madde 57: Akıl hastalarına özgü güvenlik tedbirleri: Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 57 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 57: Akıl hastalarına özgü güvenlik tedbirleri: Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez.” biçimindedir. Kaynak hükümde doğru kural: Madde 57: Akıl hastalarına özgü güvenlik tedbirleri: Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır.\nSınavda ölçülen kritik ayrım: Madde 57: Akıl hastalarına özgü güvenlik tedbirleri hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 57 = Akıl hastalarına özgü güvenlik tedbirleri.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Orta",
-    "guven": 87
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 57. maddesinin üçüncü fıkrası, gerekli görülen takibin ne kadar süreceğinin ve kontrollerin hangi aralıklarla yapılacağının rapora yazılmasını ister. Kuruluş adının belirtilmesi zaman planının yerini tutmaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40158",
+      "ST:115423"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0040",
@@ -28004,37 +28023,42 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 58",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 58/5",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "58"
+        "madde": "58",
+        "fikra": "5"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 58 – (1) Önceden işlenen suçtan dolayı verilen hüküm kesinleştikten sonra yeni bir suçun işlenmesi halinde, tekerrür hükümleri uygulanır. Bunun için cezanın infaz edilmiş olması gerekmez.\n(6) Tekerrür halinde hükmolunan ceza, mükerrirlere özgü infaz rejimine göre çektirilir. Ayrıca, mükerrir hakkında cezanın infazından sonra denetimli serbestlik tedbiri uygulanır.\n(7) Mahkûmiyet kararında, hükümlü hakkında mükerrirlere özgü infaz rejiminin ve cezanın infazından sonra denetimli serbestlik tedbirinin uygulanacağı belirtilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu kapsamında güvenlik tedbirleri ve tekerrür bakımından aşağıdaki değerlendirmelerden hangisi kaynak düzenlemeye aykırıdır?",
+    "mevzuatAlinti": "(5) Fiili işlediği sırada onsekiz yaşını doldurmamış olan kişilerin işlediği suçlar dolayısıyla tekerrür hükümleri uygulanmaz.",
+    "soru": "Bir kişi ilk suçunu on yedi yaşındayken işlemiştir. Mahkûmiyet hükmü on dokuz yaşında kesinleşmiş, kişi yirmi yaşında yeniden suç işlemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ilk suçun tekerrüre esas alınmasında hangi tarihteki yaş belirleyicidir?**",
     "dogru": [
-      "Madde 58: Suçta tekerrür ve özel tehlikeli suçlular: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir."
+      "İlk fiili işlediği sıradaki yaş"
     ],
     "yanlis": [
-      "Madde 59: Sınır dışı edilme: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.",
-      "Madde 60: Tüzel kişiler hakkında güvenlik tedbirleri: Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir.",
-      "Madde 54: Eşya müsaderesi: Eşya müsaderesi.",
-      "Madde 58: Suçta tekerrür ve özel tehlikeli suçlular: Suçta tekerrür ve özel tehlikeli suçlular."
+      "İlk dava açıldığı sıradaki yaş",
+      "İlk hüküm verildiği sıradaki yaş",
+      "İlk hüküm kesinleştiği sıradaki yaş",
+      "Sonraki suçu işlediği sıradaki yaş"
     ],
-    "aciklama": "Kaynak: Madde 58\nHükmün bağlamı: güvenlik tedbirleri ve tekerrür hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 58: Suçta tekerrür ve özel tehlikeli suçlular: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.” biçimindedir. Kaynak hükümde doğru kural: Madde 58: Suçta tekerrür ve özel tehlikeli suçlular: Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 58 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 58: Suçta tekerrür ve özel tehlikeli suçlular: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.” biçimindedir. Kaynak hükümde doğru kural: Madde 58: Suçta tekerrür ve özel tehlikeli suçlular: Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez.\nSınavda ölçülen kritik ayrım: Madde 58: Suçta tekerrür ve özel tehlikeli suçlular hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 58 = Suçta tekerrür ve özel tehlikeli suçlular.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 87,
-    "pasifNeden": "mukerrer-soru",
-    "denetimDurumu": "ayni-kok:eh-ek-adl-tck1-f-nal-neg-0007",
-    "pasif": true
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 58. maddesinin beşinci fıkrasında on sekiz yaş sınırı fiilin işlendiği ana göre değerlendirilir. İlk suç on yedi yaşında işlendiğinden tekerrüre esas alınamaz. Hükmün kişi yetişkin olduktan sonra kesinleşmesi bu sonucu değiştirmez.",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40065",
+      "KS:60639"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0048",
@@ -28352,37 +28376,41 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 59",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 59/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "59"
+        "madde": "59",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 59 – (Değişik: 31/3/2005 – 5328/1 md.)\n(1) İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezasının infazı tamamlandıktan sonra, durumu, sınır dışı işlemleriyle ilgili olarak değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerinde güvenlik tedbirleri ve tekerrür düzenlenirken aşağıdaki sonuçlardan hangisine yer verilmemiştir?",
+    "mevzuatAlinti": "Madde 59- (Değişik: 31/3/2005 – 5328/1 md.) (1) İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezasının infazı tamamlandıktan sonra, durumu, sınır dışı işlemleriyle ilgili olarak değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.",
+    "soru": "Hapis cezasına mahkûm bir yabancının kalan cezasının denetimli serbestlik tedbiri uygulanarak infazına karar verilmiştir. İnfaz henüz tamamlanmamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre sınır dışı işlemlerinin değerlendirilmesi için bildirim ne zaman yapılmalıdır?**",
     "dogru": [
-      "Madde 59: Sınır dışı edilme: Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir."
+      "Denetimli serbestlikle infaz kararından hemen sonra"
     ],
     "yanlis": [
-      "Madde 59: Sınır dışı edilme: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.",
-      "Madde 60: Tüzel kişiler hakkında güvenlik tedbirleri: Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir.",
-      "Madde 54: Eşya müsaderesi: Eşya müsaderesi.",
-      "Madde 58: Suçta tekerrür ve özel tehlikeli suçlular: Suçta tekerrür ve özel tehlikeli suçlular."
+      "Denetimli serbestlik yükümlülüklerinin tümü tamamlandığında",
+      "Denetimli serbestlik müdürlüğündeki ilk görüşme bitince",
+      "Koşullu salıverilme için ayrıca bir karar verildiğinde",
+      "Hapis cezasının tamamının infaz edildiği tarihte"
     ],
-    "aciklama": "Kaynak: Madde 59\nHükmün bağlamı: güvenlik tedbirleri ve tekerrür hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 59: Sınır dışı edilme: Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir.” biçimindedir. Kaynak hükümde doğru kural: Madde 59: Sınır dışı edilme: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 59 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 59: Sınır dışı edilme: Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir.” biçimindedir. Kaynak hükümde doğru kural: Madde 59: Sınır dışı edilme: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.\nSınavda ölçülen kritik ayrım: Madde 59: Sınır dışı edilme hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 59 = Sınır dışı edilme.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 87,
-    "pasifNeden": "mukerrer-soru",
-    "denetimDurumu": "ayni-kok:eh-ek-adl-tck1-f-nal-neg-0015",
-    "pasif": true
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 59. maddesi, denetimli serbestlik uygulanarak infaza karar verilmesini derhal bildirim için yeterli görür. Bu olayda ayrıca koşullu salıverilme kararı beklenmez. İnfazın tamamlanması her durumda bildirim yapılmasını gerektiren son aşamadır.",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:136685"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0056",
