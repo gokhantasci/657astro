@@ -16,7 +16,7 @@ const seal=i=>'<img class="seal" src="'+orgs[i].img+'" alt="">'
 const list=i=>all.filter(p=>p.inst===i),find=id=>all.find(x=>x.id===id)
 function theme(){document.body.classList.toggle('dark');$('theme').innerHTML=icon(document.body.classList.contains('dark')?'sun':'moon')}
 $('help').innerHTML=icon('help')+'<span class="helptext">Yardım</span>';$('theme').innerHTML=icon('moon')
-function help(){dlg.innerHTML='<div class="row"><h2>Sınavınızı nasıl seçersiniz?</h2><button class="close" onclick="closePage()">✕</button></div><p>Adalet Bakanlığının sınavlarını ve unvanlarını seçebilir ya da adlarıyla arayabilirsiniz. Diğer kurumlar geçici olarak pasif. Aramada Türkçe karakter kullanmanız gerekmez.</p><p>Tercihleriniz ve yeni çalışmalarınız bu tarayıcıda saklanır. Klasik GYS kayıtlarınıza Ayarlar altında Eski çalışmalarım üzerinden ulaşabilirsiniz. İki sürümün çalışma geçmişi ayrı tutulur.</p><button class="primary" onclick="closePage()">Anladım</button>';openPage()}
+function help(){dlg.innerHTML='<div class="row"><h2>Sınavınızı nasıl seçersiniz?</h2><button class="close" onclick="closePage()">✕</button></div><p>Adalet Bakanlığının sınavlarını ve unvanlarını seçebilir ya da adlarıyla arayabilirsiniz. Diğer kurumlar geçici olarak pasif. Aramada Türkçe karakter kullanmanız gerekmez.</p><p>Tercihleriniz ve yeni çalışmalarınız bu tarayıcıda saklanır. Önceki kayıtlarınıza Ayarlar bölümündeki Eski çalışmalarım bağlantısından ulaşabilirsiniz.</p><button class="primary" onclick="closePage()">Anladım</button>';openPage()}
 function home(){document.title='657 GYS · Sınav hazırlık platformu';if(location.hash)history.replaceState(null,'',location.pathname);if(find(saved))dashboard(find(saved));else select()}
 function reset(){saved='';try{localStorage.removeItem(key)}catch{}select()}
 function select(i=-1,profile=null,showAll=false){
@@ -2251,5 +2251,43 @@ try {
  const old=all.find(p=>p.id===prior.seciliDugumId)
  if(!saved&&old&&previousEligible(old,prior.sinavlar[old.previousPath]))saved=old.id
 } catch { $('eskiKayit').hidden=false }
-route()
+function openEntry(){
+ if(location.hash.startsWith('#/'))return route()
+ const params=new URLSearchParams(location.search)
+ const selection=params.get('secim')
+ const {linked}=window.gysPanel
+ const profiles=all.filter(p=>!p.archiveOnly)
+ const matches=p=>p.id===selection||p.units.some(u=>u[4]===selection)
+ const profile=selection?profiles.find(matches):null
+ if(linked.length){
+  const targets=new Set(linked)
+  const available=p=>p?.units.some(u=>u[3].some(id=>targets.has(id)))
+  const p=[profile,find(saved),...profiles].find(p=>!p?.archiveOnly&&available(p))
+  if(p){
+   const allowed=new Set(p.units.flatMap(u=>u[3]))
+   const ids=linked.filter(id=>allowed.has(id))
+   dashboard(p)
+   return practice(ids[0],ids)
+  }
+ }
+ if(profile){
+  dashboard(profile)
+  const i=profile.units.findIndex(u=>u[4]===selection)
+  const method=params.get('yontem')
+  if(i>=0)subjectPage(i)
+  const subset=i>=0?profile.units[i][3]:items
+  if(method==='hata'||method==='kayitli'){
+   const chosen=subset.filter(id=>method==='hata'?progress.answers[id]===false:progress.bookmarks[id])
+   if(chosen.length)practice(chosen[0],chosen,i<0?null:i)
+  }else if(method==='deneme'&&i<0&&profile.planAvailable)fullExam()
+  else if(method==='mulakat'&&profile.interview)interviewPage(profile)
+  else if(params.get('baslat')==='1'||method==='hizli'){
+   if(i>=0)$('unitStart')?.click()
+   else if(items.length)practice(items[0],items)
+  }
+  return
+ }
+ route()
+}
+openEntry()
 window.gysPanel.started=true

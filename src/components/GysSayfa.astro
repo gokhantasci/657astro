@@ -39,7 +39,6 @@ const icraTakvimi = icra2026?.adayTakvimi;
 
 type Panel = 'sinav' | 'mulakat' | 'canli' | 'performans' | 'hatalar' | 'kitapcik' | 'ekle' | 'takvim';
 interface Props {
-  hazirlik?: boolean;
   standalone?: boolean;
   initialTab?: Panel;
   activeHref?: string;
@@ -153,7 +152,7 @@ const jsonLd = [
     <span data-gys-secim-ad>Sınav seç</span>
   </button>
 
-  <div class="gys-sayfa gys-uygulama" id="gys-sinav-alani" data-gys-app data-gys-panel={Astro.props.hazirlik ? '1' : undefined} data-gys-initial-tab={baslangic} data-mul-unvan={seciliMulakatUnvani?.id} data-mul-unvan-ad={seciliMulakatUnvani?.ad}>
+  <div class="gys-sayfa gys-uygulama" id="gys-sinav-alani" data-gys-app data-gys-initial-tab={baslangic} data-mul-unvan={seciliMulakatUnvani?.id} data-mul-unvan-ad={seciliMulakatUnvani?.ad}>
     <script id="gys-mufredat-veri" type="application/json" set:html={JSON.stringify(mufredat)}></script>
     <script id="gys-agac-veri" type="application/json" data-kaynak={gysAgacYolu} is:inline></script>
     <script id="gys-konular-veri" type="application/json" set:html={JSON.stringify(konular)}></script>

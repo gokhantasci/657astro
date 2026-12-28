@@ -1,4 +1,79 @@
 ---
-import GysSayfa from '../../components/GysSayfa.astro';
+import { ayarlar } from '../../lib/settings';
+import { markaKisalt } from '../../lib/seo-baslik';
+import sayfa from '../../gys-panel/govde.html?raw';
+import stil from '../../gys-panel/stil.css?raw';
+
+const brand = '657.com.tr | GYS';
+const title = 'GYS Soru Çöz: Adalet Görevde Yükselme | 657.com.tr | GYS';
+const description = 'Adalet Bakanlığı görevde yükselme ve unvan değişikliği sınavlarına ücretsiz hazırlanın. Konu çalışın, soru çözün ve deneme sınavlarıyla ilerlemenizi takip edin.';
+const canonical = 'https://gys.657.com.tr/';
+const manifest = '/gys-manifest.webmanifest';
+const socialImage = 'https://657.com.tr/paylasim.png';
+const analitik = ayarlar.site.analitik;
+const zenginLd = [{
+  '@context': 'https://schema.org', '@type': 'WebApplication',
+  name: brand, url: canonical, description, applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Tarayıcı', inLanguage: 'tr-TR', isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
+}];
 ---
-<GysSayfa standalone={true} hazirlik={true}/>
+<!doctype html>
+<html lang="tr">
+ <head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <title>{markaKisalt(title)}</title>
+  <meta name="description" content={description}/>
+  <link rel="canonical" href={canonical}/>
+  <link rel="alternate" hreflang="tr" href={canonical}/>
+  <link rel="alternate" hreflang="x-default" href={canonical}/>
+  <link rel="preconnect" href="https://657.com.tr" crossorigin/>
+  <meta name="robots" content={'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}/>
+  <meta name="theme-color" content="#193b43"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content={brand}/>
+  <link rel="apple-touch-icon" href="/logo.png"/>
+  <link rel="manifest" href={manifest}/>
+  <link rel="icon" type="image/svg+xml" href={'/favicon-gys.svg'}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="tr_TR"/>
+  <meta property="og:site_name" content={brand}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:image" content={socialImage}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content={title}/>
+  <meta name="twitter:description" content={description}/>
+  <meta name="twitter:image" content={socialImage}/>
+  {zenginLd.map(j => <script type="application/ld+json" set:html={JSON.stringify(j).replace(/</g, '\\u003c')}/>)}
+  {analitik.ga4 && (
+   <script is:inline define:vars={{ id: analitik.ga4 }}>
+    window.addEventListener('load',function(){
+     setTimeout(function(){
+      if(!/657\.com\.tr$/.test(location.hostname))return;
+      window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+      var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+id;
+      document.head.appendChild(g);gtag('js',new Date());gtag('config',id);
+     },1200);
+    },{once:true});
+   </script>
+  )}
+  <script is:inline>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});</script>
+  <style is:inline set:html={stil}></style>
+ </head>
+ <body>
+  <Fragment set:html={sayfa} />
+  <script>
+    import { baslat } from '../../gys-panel/baslat.js';
+    baslat().catch(() => {
+      document.getElementById('main')!.hidden = true;
+      document.getElementById('panelError')!.hidden = false;
+    });
+  </script>
+ </body>
+</html>

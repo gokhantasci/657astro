@@ -1,5 +1,3 @@
-import sayfa from './govde.html?raw'
-import css from './stil.css?raw'
 import script from './calisma.js?url&no-inline'
 import katalog from './katalog.json?url&no-inline'
 import { gysHavuzKur } from '../scripts/gys-havuz'
@@ -49,7 +47,26 @@ export async function baslat(){
     const [lib,questions]=await Promise.all([import('./belgeler.js'),load(u[3])])
     return lib.documentFor(url,p,questions)
   }
+  const url=new URL(location.href)
+  const params=url.searchParams
+  if(params.has('klasik')){
+    params.delete('klasik')
+    history.replaceState(history.state,'',url)
+  }
+  // Eski QR ve ders bağlantılarında yalnız etkin havuzdaki kimlikleri kullan.
+  let linked=[]
+  if(params.has('soru')){
+    const id=params.get('soru')
+    if(Object.hasOwn(active,id))linked=[id]
+  }else if(params.has('konu')||params.has('ders')){
+    const topic=params.get('konu')
+    const unit=topic?(await import('../data/gys-konular.json')).default.find(k=>k.id===topic):null
+    const sections=unit?await pool.bolumDizini():null
+    const course=params.get('ders')
+    linked=Object.keys(active).filter(id=>unit?unit.bolumler.includes(sections[id]):active[id]===course)
+  }
   window.gysPanel={
+    linked,
     data:[orgs,all,events,{examples:{},questions:coverage.size,hold:[],poolVersion:surum}],
     async questions(p){
       const rows=await load(ids(p))
@@ -97,15 +114,8 @@ export async function baslat(){
     js.onload=()=>window.gysPanel.started?resolve():reject(Error('Panel başlatılamadı'))
     js.onerror=reject
   })
-  document.head.querySelectorAll('style,link[rel=stylesheet]').forEach(el=>el.remove())
-  document.documentElement.removeAttribute('class')
-  document.documentElement.removeAttribute('data-theme')
-  const style=document.createElement('style')
-  style.textContent=css
-  document.head.append(style)
-  const body=document.createElement('body')
-  body.innerHTML=sayfa
-  document.body.replaceWith(body)
-  body.append(js)
+  document.body.append(js)
   await ready
+  document.getElementById('main').removeAttribute('aria-busy')
+  document.querySelectorAll('header[inert],footer[inert]').forEach(el=>el.inert=false)
 }
