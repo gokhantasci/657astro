@@ -2,25 +2,25 @@
   "tarih": "2026-12-28",
   "testNotu": null,
   "toplam": {
-    "toplam": 38344,
-    "aktif": 18094,
-    "pasif": 20250,
+    "toplam": 38347,
+    "aktif": 18080,
+    "pasif": 20267,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18094
+    "benzersizAktif": 18080
   },
   "paketDogrulama": {
-    "aktif": 18094,
-    "kaynakSha256": "6713acb77eb4badf2225f4c92cc86e549e736478e29371b35cf15b59616d7a88",
-    "paketSha256": "6713acb77eb4badf2225f4c92cc86e549e736478e29371b35cf15b59616d7a88"
+    "aktif": 18080,
+    "kaynakSha256": "368758e3180f2f03c9f188d21cce54e6f4ada699305b7fd66f92b7e2bd1964c9",
+    "paketSha256": "368758e3180f2f03c9f188d21cce54e6f4ada699305b7fd66f92b7e2bd1964c9"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1112,
     "(belirtilmemiş)": 1594,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "sistemde-tekrar": 417,
-    "puanlama-bekliyor": 803,
+    "sistemde-tekrar": 419,
+    "puanlama-bekliyor": 806,
     "kapsam-disi": 167,
-    "yeniden-inceleme-bekliyor": 534,
+    "yeniden-inceleme-bekliyor": 546,
     "tekrar": 2,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14273,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
@@ -209,12 +209,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-adalet-5237.json",
-      "toplam": 99,
+      "toplam": 102,
       "aktif": 0,
-      "pasif": 99,
+      "pasif": 102,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 99
+        "puanlama-bekliyor": 102
       }
     },
     {
@@ -495,17 +495,17 @@
     {
       "dosya": "gys-sorular-eh-eksik-dersler.json",
       "toplam": 756,
-      "aktif": 515,
-      "pasif": 241,
+      "aktif": 503,
+      "pasif": 253,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 53,
         "resmi-madde-eslesmesi-bekliyor": 21,
         "gecici-madde-guncellik-denetimi-bekliyor": 2,
         "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 4,
-        "sistemde-tekrar": 15,
+        "sistemde-tekrar": 17,
         "mukerrer-soru": 6,
-        "yeniden-inceleme-bekliyor": 139,
+        "yeniden-inceleme-bekliyor": 149,
         "guncel-mevzuatla-celisiyor": 1
       }
     },
@@ -753,8 +753,8 @@
     {
       "dosya": "gys-sorular-kamusinav-resmi-eslesme.json",
       "toplam": 292,
-      "aktif": 219,
-      "pasif": 73,
+      "aktif": 217,
+      "pasif": 75,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda: 657 m.53 metni Devlet Personel Başkanlığı der; kurum 2018 CBK ile kaldırıldı, görev devri nedeniyle güncellik kanıtlanamadı.": 1,
@@ -767,6 +767,7 @@
         "guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.": 2,
         "guven-esigi-altinda: Çevre ve Şehircilik Bakanı adı değişti; güncellik kanıtlanamadı.": 1,
         "guven-esigi-altinda: İdari para cezası üst sınırı yıllık yeniden değerleme/güncel tutarlara tabi olabilir; eski nominal tutar güncel sayılamaz.": 1,
+        "yeniden-inceleme-bekliyor": 2,
         "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; bildirim merciinin güncelliği kanıtlanamadı.": 1,
         "guven-esigi-altinda: #6 ile yinelenen; stem bozuk (\"aşağıdakilerden hangisi\" iki kez).": 1,
         "guven-esigi-altinda: #40 ile yinelenen.": 1,

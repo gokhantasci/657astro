@@ -1668,41 +1668,41 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "cikmis-benzeri",
-    "surum": "2026-12-08",
-    "kaynakTuru": "kamusinav-resmi-metin-eslesmesi",
-    "madde": "5237 m. 10",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 10/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "10"
+        "madde": "10",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 10 – (1) Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye'de yeniden yargılanır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanununa göre, yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş olanlarla ilgili yapılacak işlem aşağıdakilerden hangisidir?",
+    "mevzuatAlinti": "Madde 10- (1) Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye'de yeniden yargılanır.",
+    "soru": "Yurt dışında Türkiye adına görev üstlenen bir kişi, görevi nedeniyle işlediği suçtan o ülkede mahkûm edilmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu mahkûmiyete rağmen Türkiye’de yapılacak işlem hangisidir?**",
     "dogru": [
-      "Türkiye'de yeniden yargılanır."
+      "Kişi Türkiye’de yeniden yargılanır."
     ],
     "yanlis": [
-      "Yabancı ülkenin vermiş olduğu hüküm, Türkiye'de de geçerli olur.",
-      "Yabancı ülke ile Türkiye'nin vereceği hükümler farklı olamaz.",
-      "Mahkûmiyet hükmü Türkiye'de aynen infaz edilir.",
-      "Fail hakkında bir defa karar verilmiş olduğundan, yeniden bir karar verilmez."
+      "Yabancı ceza değiştirilmeden infaz edilir.",
+      "Görev süresinin sona ermesi beklenir.",
+      "Yargılama ilgili kurumun şikâyetine bağlanır.",
+      "Yabancı hükmün onaylanmasıyla yetinilir."
     ],
-    "aciklama": "İlgili madde: 5237 m. 10.\nHükmün özü: Madde 10 – (1) Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye'de yeniden yargılanır.\nNeden doğru: Doğru seçenek, yürürlükteki resmî madde metnindeki hükümle örtüşmektedir.\nNerede karışır: Diğer seçenekler aynı alandaki yakın kavram, merci veya süreleri değiştirerek kurulmuştur.\nAklında kalsın: Sorudaki işlem ile resmî hükmün özne, koşul ve sonucunu birlikte eşleştir.",
-    "guven": 88,
-    "pasif": false,
-    "cevapEslemeSkoru": 0.702,
-    "cevapEslemeFarki": 0.702,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 10. maddesi Türkiye adına üstlenilen görevden doğan suçlarda yurt dışındaki mahkûmiyete rağmen yeniden yargılama yapılmasını gerektirir. Olayda fiil ile görev arasında doğrudan bağ vardır. Görevin sona ermesi beklenmez.",
+    "pasif": true,
     "kaynakSorularTxtIds": [
       "20217",
       "20325",
-      "20536"
-    ]
+      "20536",
+      "20291",
+      "20538"
+    ],
+    "uretenModel": "gpt-6-codex",
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "ks-resmi-40085",
@@ -1760,41 +1760,47 @@
       "60548"
     ],
     "kaynakHavuzlari": [
-      "kamusinav_sorular.txt"
+      "kamusinav_sorular.txt",
+      "sorular.txt"
     ],
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "cikmis-benzeri",
-    "surum": "2026-12-08",
-    "kaynakTuru": "kamusinav-resmi-metin-eslesmesi",
-    "madde": "5237 m. 9",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 9/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "9"
+        "madde": "9",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 9 – (1) Türkiye'de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye'de yeniden yargılanır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanununa göre, Türkiye'de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse ile ilgili Türkiye'de yapılacak işlem aşağıdakilerden hangisidir?",
+    "mevzuatAlinti": "Madde 9- (1) Türkiye'de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye'de yeniden yargılanır.",
+    "soru": "Bir kişi Ankara’da işlediği suçtan dolayı yabancı bir mahkemede yargılanmış ve hakkında hüküm verilmiştir. Türkiye’de aynı fiil hakkında işlem yapılması gündemdedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yabancı hükmün Türkiye’deki yargılamaya etkisi nedir?**",
     "dogru": [
-      "Türkiye'de yeniden yargılanır."
+      "Kişi Türkiye’de yeniden yargılanır."
     ],
     "yanlis": [
-      "Yabancı ülkenin vermiş olduğu hüküm, Türkiye'de de geçerli olur.",
-      "Yabancı ülke ile Türkiye'nin vereceği hükümler farklı olamaz.",
-      "Türkiye'de de hüküm verilir ve hangi ülkenin hükümlerinin geçerli olacağına Avrupa İnsan Hakları Mahkemesi karar verir.",
-      "Fail hakkında bir defa karar verilmiş olduğundan, yeniden bir karar verilmez."
+      "Yabancı hüküm doğrudan infaz edilir.",
+      "Yabancı hükmün kaldırılması beklenir.",
+      "Yargılama yabancı devletin iznine bağlanır.",
+      "Yabancı mahkemenin hükmüyle yetinilir."
     ],
-    "aciklama": "İlgili madde: 5237 m. 9.\nHükmün özü: Madde 9 – (1) Türkiye'de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye'de yeniden yargılanır.\nNeden doğru: Doğru seçenek, yürürlükteki resmî madde metnindeki hükümle örtüşmektedir.\nNerede karışır: Diğer seçenekler aynı alandaki yakın kavram, merci veya süreleri değiştirerek kurulmuştur.\nAklında kalsın: Sorudaki işlem ile resmî hükmün özne, koşul ve sonucunu birlikte eşleştir.",
-    "guven": 88,
-    "pasif": false,
-    "cevapEslemeSkoru": 0.588,
-    "cevapEslemeFarki": 0.588
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 9. maddesi suç Türkiye’de işlendiğinde başka bir ülkede hüküm verilmiş olsa da burada yeniden yargılama yapılmasını öngörür. Ankara’da işlenen suç yer bakımından bu kapsamdadır. Yabancı hükmün ortadan kaldırılması yeni yargılamanın ön koşulu değildir.",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakSorularTxtIds": [
+      "20240",
+      "20252",
+      "20265",
+      "20534",
+      "77145"
+    ]
   },
   {
     "id": "ks-resmi-40095",

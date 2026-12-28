@@ -3721,5 +3721,115 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-100",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 8/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "8",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Bir kişi Türkiye’nin münhasır ekonomik bölgesinde kurulmuş sabit bir platforma, platformun dışından saldırmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre suçun Türkiye’de işlenmiş sayılması bakımından hangi değerlendirme doğrudur?**",
+    "dogru": [
+      "Sabit platforma karşı işlenmesi yeterlidir."
+    ],
+    "yanlis": [
+      "Failin platformun üzerinde bulunması gerekir.",
+      "Platformun Türk karasularında bulunması gerekir.",
+      "Failin Türk vatandaşı olması aranır.",
+      "Saldırının Türk gemisinden yapılması aranır."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 8. maddesinin ikinci fıkrasının d bendi, sabit platformun üzerinde işlenen suçların yanında platformu hedef alan suçları da kapsar. Saldırının dışarıdan yapılması bu bağlantıyı kesmez. Platformun münhasır ekonomik bölgede kurulu olması yeterli olduğundan ayrıca karasularında bulunması aranmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Suç; a) Türk kara ve hava sahaları ile Türk karasularında, b) Açık denizde ve bunun üzerindeki hava sahasında, Türk deniz ve hava araçlarında veya bu araçlarla, c) Türk deniz ve hava savaş araçlarında veya bu araçlarla, d) Türkiye'nin kıt'a sahanlığında veya münhasır ekonomik bölgesinde tesis edilmiş sabit platformlarda veya bunlara karşı, işlendiğinde Türkiye'de işlenmiş sayılır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20194",
+      "ST:20275",
+      "ST:20302"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-101",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 8/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "8",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Yabancı bir devletin limanında bulunan Türk deniz savaş aracında, bütünüyle aracın içinde kalan bir suç işlenmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre suçun Türkiye’de işlenmiş sayılmasını doğrudan sağlayan özellik hangisidir?**",
+    "dogru": [
+      "Türk deniz savaş aracında işlenmesi"
+    ],
+    "yanlis": [
+      "Aracın yabancı bir limana bağlı olması",
+      "Aracın Türkiye’ye dönecek olması",
+      "Suçun kıyıya yakın bir yerde işlenmesi",
+      "Limanın ticaret gemilerine açık olması"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 8. maddesinin ikinci fıkrasının c bendi Türk deniz ve hava savaş araçları için özel bir kural getirir. Savaş aracında işlenen suç için açık denizde bulunma koşulu aranmaz. Bu nedenle yabancı limanda bulunmak olayın Türkiye’de işlenmiş sayılmasını engellemez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Suç; a) Türk kara ve hava sahaları ile Türk karasularında, b) Açık denizde ve bunun üzerindeki hava sahasında, Türk deniz ve hava araçlarında veya bu araçlarla, c) Türk deniz ve hava savaş araçlarında veya bu araçlarla, d) Türkiye'nin kıt'a sahanlığında veya münhasır ekonomik bölgesinde tesis edilmiş sabit platformlarda veya bunlara karşı, işlendiğinde Türkiye'de işlenmiş sayılır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-102",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 7/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "7",
+        "fikra": "3"
+      }
+    ],
+    "soru": "I. Hapis cezasının ertelenmesi\nII. Koşullu salıverilme\nIII. Tekerrür\nIV. Hükümlülerin ziyaret saatlerinin düzenlenmesi\n\n**5237 sayılı Türk Ceza Kanunu’na göre infaz rejimine ilişkin hükümlerin derhâl uygulanması kuralının istisnaları arasında hangileri yer alır?**",
+    "dogru": [
+      "I, II ve III"
+    ],
+    "yanlis": [
+      "I, II ve IV",
+      "I, III ve IV",
+      "II, III ve IV",
+      "I ve II"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 7. maddesinin üçüncü fıkrası erteleme, koşullu salıverilme ve tekerrürü derhâl uygulama kuralından ayrı tutar. Ertelemenin yalnızca hapis cezasına ilişkin biçimi sayılmıştır. Ziyaret saatleri ise sayılan üç istisnadan birine girmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) (Değişik: 29/6/2005 – 5377/2 md.) Hapis cezasının ertelenmesi, koşullu salıverilme ve tekerrürle ilgili olanlar hariç; infaz rejimine ilişkin hükümler, derhal uygulanır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]
