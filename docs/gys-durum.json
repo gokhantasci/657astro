@@ -2,25 +2,25 @@
   "tarih": "2026-12-28",
   "testNotu": null,
   "toplam": {
-    "toplam": 38341,
-    "aktif": 18108,
-    "pasif": 20233,
+    "toplam": 38344,
+    "aktif": 18094,
+    "pasif": 20250,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18108
+    "benzersizAktif": 18094
   },
   "paketDogrulama": {
-    "aktif": 18108,
-    "kaynakSha256": "17cab3e66ce2037210c085fffd7cda84b863001a53cd61a3f5b38a8b9b75def0",
-    "paketSha256": "17cab3e66ce2037210c085fffd7cda84b863001a53cd61a3f5b38a8b9b75def0"
+    "aktif": 18094,
+    "kaynakSha256": "6713acb77eb4badf2225f4c92cc86e549e736478e29371b35cf15b59616d7a88",
+    "paketSha256": "6713acb77eb4badf2225f4c92cc86e549e736478e29371b35cf15b59616d7a88"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1113,
+    "guven-esigi-altinda": 1112,
     "(belirtilmemiş)": 1594,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
     "sistemde-tekrar": 417,
-    "puanlama-bekliyor": 800,
+    "puanlama-bekliyor": 803,
     "kapsam-disi": 167,
-    "yeniden-inceleme-bekliyor": 519,
+    "yeniden-inceleme-bekliyor": 534,
     "tekrar": 2,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14273,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
@@ -209,12 +209,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-adalet-5237.json",
-      "toplam": 96,
+      "toplam": 99,
       "aktif": 0,
-      "pasif": 96,
+      "pasif": 99,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 96
+        "puanlama-bekliyor": 99
       }
     },
     {
@@ -495,17 +495,17 @@
     {
       "dosya": "gys-sorular-eh-eksik-dersler.json",
       "toplam": 756,
-      "aktif": 529,
-      "pasif": 227,
+      "aktif": 515,
+      "pasif": 241,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 54,
+        "guven-esigi-altinda": 53,
         "resmi-madde-eslesmesi-bekliyor": 21,
         "gecici-madde-guncellik-denetimi-bekliyor": 2,
         "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 4,
         "sistemde-tekrar": 15,
         "mukerrer-soru": 6,
-        "yeniden-inceleme-bekliyor": 124,
+        "yeniden-inceleme-bekliyor": 139,
         "guncel-mevzuatla-celisiyor": 1
       }
     },

@@ -21084,41 +21084,41 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 11, 1, 13",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 11/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "11"
-      },
-      {
-        "kanun": "5237",
-        "madde": "1"
-      },
-      {
-        "kanun": "5237",
-        "madde": "13"
+        "madde": "11",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 11 – (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.\n(2) Suç, aşağı sınırı bir yıldan az hapis cezasını gerektirdiğinde yargılama yapılması zarar görenin veya yabancı hükûmetin şikayetine bağlıdır. Bu durumda şikayet, vatandaşın Türkiye'ye girdiği tarihten itibaren altı ay içinde yapılmalıdır.\nMadde 1 – (1) Ceza Kanununun amacı; kişi hak ve özgürlüklerini, kamu düzen ve güvenliğini, hukuk devletini, kamu sağlığını ve çevreyi, toplum barışını korumak, suç işlenmesini önlemektir. Kanunda, bu amacın gerçekleştirilmesi için ceza sorumluluğunun temel esasları ile suçlar, ceza ve güvenlik tedbirlerinin türleri düzenlenmiştir.\nMadde 13 – (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır:\n(2) (Ek ikinci fıkra: 29/6/2005 – 5377/3 md.) İkinci Kitap, Dördüncü Kısım altındaki Üçüncü, Dördüncü, Beşinci, Altıncı ve Yedinci Bölümlerde yer alanlar hariç; birinci fıkra kapsamına giren suçlardan dolayı Türkiye'de yargılama yapılması, Adalet Bakanının talebine bağlıdır\n(3) Birinci fıkranın (a) ve (b) bentlerinde yazılı suçlar dolayısıyla yabancı bir ülkede mahkûmiyet veya beraat kararı verilmiş olsa bile, Adalet Bakanının talebi üzerine Türkiye'de yargılama yapılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Vatandaş tarafından işlenen suç düzenlemesine ilişkin aşağıdaki ifadelerden hangisi TCK Madde 11 ile uyumludur?",
+    "mevzuatAlinti": "Madde 11- (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.",
+    "soru": "Bir Türk vatandaşı yabancı ülkede 13. maddede sayılanların dışında bir suç işlemiş ve Türkiye’ye dönmüştür. Yabancı ülkede hüküm verilmemiştir. Türkiye’de kovuşturma mümkündür ve suç için tek yaptırım hapistir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yurt dışında suç işleyen vatandaşa ilişkin genel hükümde şikâyet aranmadan yargılama yapılabilmesi için hapis cezasının alt sınırı __en az__ ne kadar olmalıdır?**",
     "dogru": [
-      "Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile..."
+      "Bir yıl"
     ],
     "yanlis": [
-      "Türkiye’de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye’de yeniden yargılanır.",
-      "Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye’de yeniden yargılanır.",
-      "Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.",
-      "Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır."
+      "Altı ay",
+      "Üç ay",
+      "İki yıl",
+      "Üç yıl"
     ],
-    "aciklama": "Kaynak: Madde 11\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 1.\nHükmün özü: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile...\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 1. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile.\nSınavda ölçülen kritik ayrım: Vatandaş tarafından işlenen suç kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 11 = Vatandaş tarafından işlenen suç.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 11. maddesinin birinci fıkrası Türk kanunlarındaki hapis cezasının alt sınırını esas alır. Bir yıllık alt sınır bu koşulu karşılar. Altı aylık bir alt sınır ise şikâyet aranan grupta kalır.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60550",
+      "KS:40030"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0010",
@@ -21132,41 +21132,43 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 12, 1, 13",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 12/1 ve 12/5",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "12"
-      },
-      {
-        "kanun": "5237",
-        "madde": "1"
-      },
-      {
-        "kanun": "5237",
-        "madde": "13"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 12 – (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır.\n(2) Yukarıdaki fıkrada belirtilen suçun bir Türk vatandaşının veya Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisinin zararına işlenmesi ve failin Türkiye'de bulunması halinde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması koşulu ile suçtan zarar görenin şikayeti üzerine fail, Türk kanunlarına göre cezalandırılır.\n(4) Birinci fıkra kapsamına giren suçtan dolayı yabancı mahkemece mahkûm edilen veya herhangi bir nedenle davası veya cezası düşen veya beraat eden yahut suçu kovuşturulabilir olmaktan çıkan yabancı hakkında Adalet Bakanının istemi üzerine Türkiye'de yeniden yargılama yapılır.\nMadde 1 – (1) Ceza Kanununun amacı; kişi hak ve özgürlüklerini, kamu düzen ve güvenliğini, hukuk devletini, kamu sağlığını ve çevreyi, toplum barışını korumak, suç işlenmesini önlemektir. Kanunda, bu amacın gerçekleştirilmesi için ceza sorumluluğunun temel esasları ile suçlar, ceza ve güvenlik tedbirlerinin türleri düzenlenmiştir.\nMadde 13 – (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır:\n(2) (Ek ikinci fıkra: 29/6/2005 – 5377/3 md.) İkinci Kitap, Dördüncü Kısım altındaki Üçüncü, Dördüncü, Beşinci, Altıncı ve Yedinci Bölümlerde yer alanlar hariç; birinci fıkra kapsamına giren suçlardan dolayı Türkiye'de yargılama yapılması, Adalet Bakanının talebine bağlıdır\n(3) Birinci fıkranın (a) ve (b) bentlerinde yazılı suçlar dolayısıyla yabancı bir ülkede mahkûmiyet veya beraat kararı verilmiş olsa bile, Adalet Bakanının talebi üzerine Türkiye'de yargılama yapılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Türk Ceza Kanununun 12 uncu maddesinde yer alan Yabancı tarafından işlenen suç konusunda hangi seçenek doğrudur?",
+    "mevzuatAlinti": "Madde 12- (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır. (5) (Ek: 18/6/2014-6545/56 md.) Birinci fıkra kapsamına giren hâllerde rüşvet ve nüfuz ticareti suçlarından dolayı yargılama yapılması Adalet Bakanının istemine bağlı değildir.",
+    "soru": "Bir yabancının yurt dışında Türkiye’nin zararına işlediği ve 12. maddenin birinci fıkrası kapsamına giren suçlar bakımından yargılama koşulları incelenmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hangi suç çiftinde yargılama Adalet Bakanının istemine __bağlı değildir__?**",
     "dogru": [
-      "Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır."
+      "Rüşvet ve nüfuz ticareti"
     ],
     "yanlis": [
-      "Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye’de yeniden yargılanır.",
-      "Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile...",
-      "Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.",
-      "11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz."
+      "Rüşvet ve zimmet",
+      "Nüfuz ticareti ve irtikâp",
+      "Zimmet ve görevi kötüye kullanma",
+      "İrtikâp ve ihaleye fesat karıştırma"
     ],
-    "aciklama": "Kaynak: Madde 12\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 1.\nHükmün özü: Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 1. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.\nSınavda ölçülen kritik ayrım: Yabancı tarafından işlenen suç kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 12 = Yabancı tarafından işlenen suç.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 12. maddesinin beşinci fıkrası rüşvet ile nüfuz ticaretini istem koşulundan istisna tutar. İstisna kamu idaresine karşı işlenen her suça yayılmaz. Rüşvet ile birlikte anılması zimmeti bu kapsama sokmaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60553",
+      "KS:40037",
+      "ST:20281",
+      "ST:20373"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0011",
@@ -21180,37 +21182,41 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 13, 1",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 13/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "13"
-      },
-      {
-        "kanun": "5237",
-        "madde": "1"
+        "madde": "13",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 13 – (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır:\n(2) (Ek ikinci fıkra: 29/6/2005 – 5377/3 md.) İkinci Kitap, Dördüncü Kısım altındaki Üçüncü, Dördüncü, Beşinci, Altıncı ve Yedinci Bölümlerde yer alanlar hariç; birinci fıkra kapsamına giren suçlardan dolayı Türkiye'de yargılama yapılması, Adalet Bakanının talebine bağlıdır\n(3) Birinci fıkranın (a) ve (b) bentlerinde yazılı suçlar dolayısıyla yabancı bir ülkede mahkûmiyet veya beraat kararı verilmiş olsa bile, Adalet Bakanının talebi üzerine Türkiye'de yargılama yapılır.\nMadde 1 – (1) Ceza Kanununun amacı; kişi hak ve özgürlüklerini, kamu düzen ve güvenliğini, hukuk devletini, kamu sağlığını ve çevreyi, toplum barışını korumak, suç işlenmesini önlemektir. Kanunda, bu amacın gerçekleştirilmesi için ceza sorumluluğunun temel esasları ile suçlar, ceza ve güvenlik tedbirlerinin türleri düzenlenmiştir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "TCK Genel Hükümler içinde Madde 13'in kurduğu temel kural aşağıdakilerden hangisidir?",
+    "mevzuatAlinti": "Madde 13- (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır: a) İkinci Kitap, Birinci Kısım altında yer alan suçlar. b) İkinci Kitap, Dördüncü Kısım altındaki Üçüncü, Dördüncü, Beşinci, Altıncı, Yedinci ve Sekizinci Bölümlerde yer alan suçlar. c) İşkence (madde 94, 95). d) Çevrenin kasten kirletilmesi (madde 181). e) Uyuşturucu veya uyarıcı madde imal ve ticareti (madde 188), uyuşturucu veya uyarıcı madde kullanılmasını kolaylaştırma (madde 190). f) Parada sahtecilik (madde 197), para ve kıymetli damgaları imale yarayan araçların üretimi ve ticareti (madde 200), mühürde sahtecilik (madde 202). g) Fuhuş (madde 227). h) (Mülga : 26/6/2009 – 5918/1 md.) i) Deniz, demiryolu veya havayolu ulaşım araçlarının kaçırılması veya alıkonulması (madde 223, fıkra 2, 3) ya da bu araçlara karşı işlenen zarar verme (madde 152) suçları.",
+    "soru": "Yabancı bir ülkede aynı işkence suçuna katılan iki kişiden biri Türk vatandaşı, diğeri yabancıdır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre suçun yurt dışında işlenmesi bakımından Türk kanunları kimlere uygulanır?**",
     "dogru": [
-      "Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır."
+      "Vatandaşa ve yabancıya"
     ],
     "yanlis": [
-      "Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile...",
-      "Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.",
-      "11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.",
-      "Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır."
+      "Vatandaş olan faile",
+      "Yabancı olan faile",
+      "Türkiye’de ikamet şartıyla iki faile de",
+      "Mağdur Türk ise her iki faile de"
     ],
-    "aciklama": "Kaynak: Madde 13\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 1.\nHükmün özü: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 1. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.\nSınavda ölçülen kritik ayrım: Diğer suçlar kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 13 = Diğer suçlar.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 13. maddesinin birinci fıkrasında işkence açıkça sayılmıştır. Bu suç yurt dışında işlendiğinde failin vatandaşlığına bakılmaksızın Türk kanunları uygulanır. Yabancı failin Türkiye’de ikamet etmesi bu kuralın koşulu değildir.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20187",
+      "ST:20195"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0012",
@@ -21224,45 +21230,41 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 14, 1, 11, 12",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 14/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "14"
-      },
-      {
-        "kanun": "5237",
-        "madde": "1"
-      },
-      {
-        "kanun": "5237",
-        "madde": "11"
-      },
-      {
-        "kanun": "5237",
-        "madde": "12"
+        "madde": "14",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 14 – (1) 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.\nMadde 1 – (1) Ceza Kanununun amacı; kişi hak ve özgürlüklerini, kamu düzen ve güvenliğini, hukuk devletini, kamu sağlığını ve çevreyi, toplum barışını korumak, suç işlenmesini önlemektir. Kanunda, bu amacın gerçekleştirilmesi için ceza sorumluluğunun temel esasları ile suçlar, ceza ve güvenlik tedbirlerinin türleri düzenlenmiştir.\nMadde 11 – (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.\n(2) Suç, aşağı sınırı bir yıldan az hapis cezasını gerektirdiğinde yargılama yapılması zarar görenin veya yabancı hükûmetin şikayetine bağlıdır. Bu durumda şikayet, vatandaşın Türkiye'ye girdiği tarihten itibaren altı ay içinde yapılmalıdır.\nMadde 12 – (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır.\n(2) Yukarıdaki fıkrada belirtilen suçun bir Türk vatandaşının veya Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisinin zararına işlenmesi ve failin Türkiye'de bulunması halinde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması koşulu ile suçtan zarar görenin şikayeti üzerine fail, Türk kanunlarına göre cezalandırılır.\n(4) Birinci fıkra kapsamına giren suçtan dolayı yabancı mahkemece mahkûm edilen veya herhangi bir nedenle davası veya cezası düşen veya beraat eden yahut suçu kovuşturulabilir olmaktan çıkan yabancı hakkında Adalet Bakanının istemi üzerine Türkiye'de yeniden yargılama yapılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Madde 14 — Seçimlik cezalarda soruşturma hükmünün çekirdek sonucu hangisidir?",
+    "mevzuatAlinti": "Madde 14- (1) 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.",
+    "soru": "Bir Türk vatandaşının yabancı ülkede işlediği ve 11. madde kapsamına giren suç için kanunda hapis veya adli para cezasından birinin seçilmesi öngörülmüştür.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu yaptırım düzenlemesinin soruşturma ve kovuşturmaya etkisi nedir?**",
     "dogru": [
-      "11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz."
+      "Soruşturma veya kovuşturma açılmaz."
     ],
     "yanlis": [
-      "Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.",
-      "Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.",
-      "Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır.",
-      "Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye’de verilecek cezadan mahsup edilir."
+      "Soruşturma açılır, kovuşturma şikâyete bağlanır.",
+      "Soruşturma ve kovuşturma birlikte ertelenir.",
+      "Soruşturma açılır, kovuşturma bakan istemine bırakılır.",
+      "Soruşturma açılır, adli para cezası talep edilir."
     ],
-    "aciklama": "Kaynak: Madde 14\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 1.\nHükmün özü: 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 1. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.\nSınavda ölçülen kritik ayrım: Seçimlik cezalarda soruşturma kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 14 = Seçimlik cezalarda soruşturma.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 14. maddesi belirtilen yurt dışı suçlarında hapis ile adli para cezası arasında seçim yapılabilmesini esas alır. Bu durumda soruşturma da kovuşturma da başlatılamaz. Engelin yalnız kovuşturma aşamasında ortaya çıktığını düşünmek soruşturmayı gözden kaçırır.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:115254",
+      "ST:130980"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0013",
@@ -24347,39 +24349,40 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 11, 13",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 11/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "11"
-      },
-      {
-        "kanun": "5237",
-        "madde": "13"
+        "madde": "11",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 11 – (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.\n(2) Suç, aşağı sınırı bir yıldan az hapis cezasını gerektirdiğinde yargılama yapılması zarar görenin veya yabancı hükûmetin şikayetine bağlıdır. Bu durumda şikayet, vatandaşın Türkiye'ye girdiği tarihten itibaren altı ay içinde yapılmalıdır.\nMadde 13 – (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır:\ni) Deniz, demiryolu veya havayolu ulaşım araçlarının kaçırılması veya alıkonulması (madde 223, fıkra 2, 3) ya da bu araçlara karşı işlenen zarar verme (madde 152) suçları.\n(3) Birinci fıkranın (a) ve (b) bentlerinde yazılı suçlar dolayısıyla yabancı bir ülkede mahkûmiyet veya beraat kararı verilmiş olsa bile, Adalet Bakanının talebi üzerine Türkiye'de yargılama yapılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Verilen hükmün TCK Genel Hükümler içindeki doğru hukuki kurum karşılığı hangisidir?\n“Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile...”",
+    "mevzuatAlinti": "Madde 11- (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.",
+    "soru": "Türkiye’de bulunan bir Türk vatandaşı, yabancı ülkede 13. madde kapsamı dışında kalan ve Türk kanunlarına göre en az iki yıl hapis gerektiren bir suç işlemiştir.\n\nI. Yabancı ülkede aynı suçtan hüküm verilmemiş olması\nII. Türkiye’de kovuşturulabilirliğin bulunması\nIII. Yabancı hükûmetin şikâyette bulunması\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu olayda yukarıdaki koşullardan hangileri birlikte aranır?**",
     "dogru": [
-      "Vatandaş tarafından işlenen suç"
+      "I ve II"
     ],
     "yanlis": [
-      "Yabancı tarafından işlenen suç",
-      "Görev suçları",
-      "Diğer suçlar",
-      "Yabancı ülkede hüküm verilmesi"
+      "I ve III",
+      "II ve III",
+      "I, II ve III",
+      "Yalnız II"
     ],
-    "aciklama": "Kaynak: Madde 11\nHükmün bağlamı: Genel Hükümlerde kurumun kanuni çerçevesi.\nHükmün özü: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile...\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, genel hükümlerde kurumun kanuni çerçevesi. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile.\nSınavda ölçülen kritik ayrım: Hükmü yakın görünen başka ceza hukuku kurumlarına değil doğru madde başlığına bağlamak.\nAklında kalsın: Madde 11: Vatandaş tarafından işlenen suç.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 65,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 11. maddesinin birinci fıkrası, yabancı ülkede hüküm verilmemesini ve Türkiye’de kovuşturma olanağını birlikte arar. İlk iki koşul bu nedenle gereklidir. İki yıllık alt sınır nedeniyle yabancı hükûmetin şikâyeti ayrıca aranmaz.",
     "pasif": true,
-    "pasifNeden": "guven-esigi-altinda"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20196"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0080",
@@ -24393,37 +24396,30 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 12, 13",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 12/1 ve 12/5",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "12"
-      },
-      {
-        "kanun": "5237",
-        "madde": "13"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 12 – (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır.\n(2) Yukarıdaki fıkrada belirtilen suçun bir Türk vatandaşının veya Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisinin zararına işlenmesi ve failin Türkiye'de bulunması halinde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması koşulu ile suçtan zarar görenin şikayeti üzerine fail, Türk kanunlarına göre cezalandırılır.\n(4) Birinci fıkra kapsamına giren suçtan dolayı yabancı mahkemece mahkûm edilen veya herhangi bir nedenle davası veya cezası düşen veya beraat eden yahut suçu kovuşturulabilir olmaktan çıkan yabancı hakkında Adalet Bakanının istemi üzerine Türkiye'de yeniden yargılama yapılır.\nMadde 13 – (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır:\ni) Deniz, demiryolu veya havayolu ulaşım araçlarının kaçırılması veya alıkonulması (madde 223, fıkra 2, 3) ya da bu araçlara karşı işlenen zarar verme (madde 152) suçları.\n(3) Birinci fıkranın (a) ve (b) bentlerinde yazılı suçlar dolayısıyla yabancı bir ülkede mahkûmiyet veya beraat kararı verilmiş olsa bile, Adalet Bakanının talebi üzerine Türkiye'de yargılama yapılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "“Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.” düzenlemesi aşağıdaki kurumlardan hangisine ilişkindir?",
+    "mevzuatAlinti": "Madde 12- (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır. (5) (Ek: 18/6/2014-6545/56 md.) Birinci fıkra kapsamına giren hâllerde rüşvet ve nüfuz ticareti suçlarından dolayı yargılama yapılması Adalet Bakanının istemine bağlı değildir.",
+    "soru": "Türkiye’de bulunan bir yabancı, yurt dışında Türkiye’nin zararına bir suç işlemiştir. Türk kanunlarına göre alt sınırı iki yıl hapis olan bu suç, 13. maddede sayılan suçlardan, rüşvetten ve nüfuz ticaretinden farklıdır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre Türkiye’de yargılama yapılması kimin istemine bağlıdır?**",
     "dogru": [
-      "Yabancı tarafından işlenen suç"
+      "Adalet Bakanının"
     ],
     "yanlis": [
-      "Diğer suçlar",
-      "Vatandaş tarafından işlenen suç",
-      "Seçimlik cezalarda soruşturma",
-      "Görev suçları"
+      "Dışişleri Bakanının",
+      "İçişleri Bakanının",
+      "Cumhuriyet başsavcısının",
+      "Valinin"
     ],
-    "aciklama": "Kaynak: Madde 12\nHükmün bağlamı: Genel Hükümlerde kurumun kanuni çerçevesi.\nHükmün özü: Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, genel hükümlerde kurumun kanuni çerçevesi. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.\nSınavda ölçülen kritik ayrım: Hükmü yakın görünen başka ceza hukuku kurumlarına değil doğru madde başlığına bağlamak.\nAklında kalsın: Madde 12: Yabancı tarafından işlenen suç.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 12. maddesinin birinci fıkrasına göre Türkiye’nin zararına işlenen bu suçta istem yetkisi Adalet Bakanına aittir. Beşinci fıkradaki rüşvet ve nüfuz ticareti istisnası olaya uygulanmaz. Cumhuriyet başsavcısının başvurusu kanunun aradığı bakan isteminin yerini tutmaz.",
     "kaynakSorularTxtIds": [
       "20296",
       "20334",
@@ -24432,7 +24428,21 @@
       "20509"
     ],
     "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
       "sorular.txt"
+    ],
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakSoruIds": [
+      "KS:60552",
+      "KS:40129",
+      "ST:20200",
+      "ST:20296",
+      "ST:20334",
+      "ST:20342",
+      "ST:20399",
+      "ST:20509"
     ]
   },
   {
@@ -24447,35 +24457,39 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "Madde 13",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 13/1 ve 13/2",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "13"
       }
     ],
-    "kaynak": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 13 – (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır:\ni) Deniz, demiryolu veya havayolu ulaşım araçlarının kaçırılması veya alıkonulması (madde 223, fıkra 2, 3) ya da bu araçlara karşı işlenen zarar verme (madde 152) suçları.\n(3) Birinci fıkranın (a) ve (b) bentlerinde yazılı suçlar dolayısıyla yabancı bir ülkede mahkûmiyet veya beraat kararı verilmiş olsa bile, Adalet Bakanının talebi üzerine Türkiye'de yargılama yapılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Aşağıdaki kural TCK Birinci Kitapta hangi kurumun düzenlenmesine aittir?\n“Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.”",
+    "mevzuatAlinti": "Madde 13- (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır: a) İkinci Kitap, Birinci Kısım altında yer alan suçlar. b) İkinci Kitap, Dördüncü Kısım altındaki Üçüncü, Dördüncü, Beşinci, Altıncı, Yedinci ve Sekizinci Bölümlerde yer alan suçlar. c) İşkence (madde 94, 95). d) Çevrenin kasten kirletilmesi (madde 181). e) Uyuşturucu veya uyarıcı madde imal ve ticareti (madde 188), uyuşturucu veya uyarıcı madde kullanılmasını kolaylaştırma (madde 190). f) Parada sahtecilik (madde 197), para ve kıymetli damgaları imale yarayan araçların üretimi ve ticareti (madde 200), mühürde sahtecilik (madde 202). g) Fuhuş (madde 227). h) (Mülga : 26/6/2009 – 5918/1 md.) i) Deniz, demiryolu veya havayolu ulaşım araçlarının kaçırılması veya alıkonulması (madde 223, fıkra 2, 3) ya da bu araçlara karşı işlenen zarar verme (madde 152) suçları. (2) (Ek ikinci fıkra: 29/6/2005 – 5377/3 md.) İkinci Kitap, Dördüncü Kısım altındaki Üçüncü, Dördüncü, Beşinci, Altıncı ve Yedinci Bölümlerde yer alanlar hariç; birinci fıkra kapsamına giren suçlardan dolayı Türkiye'de yargılama yapılması, Adalet Bakanının talebine bağlıdır",
+    "soru": "Yabancı bir ülkede işlenen işkence suçu hakkında Türkiye’de yargılama yapılması gündemdedir. Bu fiille ilgili yurt dışında henüz bir hüküm verilmemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre Türkiye’de yargılama yapılması hangi koşula bağlıdır?**",
     "dogru": [
-      "Diğer suçlar"
+      "Adalet Bakanının talebine"
     ],
     "yanlis": [
-      "Seçimlik cezalarda soruşturma",
-      "Yabancı tarafından işlenen suç",
-      "Soruşturma koşulu olan cezanın hesaplanması",
-      "Vatandaş tarafından işlenen suç"
+      "Mağdurun şikâyetine",
+      "Yabancı hükûmetin talebine",
+      "Failin Türkiye’ye yerleşmesine",
+      "Dışişleri Bakanının istemine"
     ],
-    "aciklama": "<b>Kaynak:</b> Madde 13<br><b>Hükmün bağlamı:</b> Genel Hükümlerde kurumun kanuni çerçevesi.<br><b>Hükmün özü:</b> Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.<br><b>Doğru cevabın gerekçesi:</b> Soruda ölçülen belirleyici unsur, genel hükümlerde kurumun kanuni çerçevesi. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.<br><b>Uygulama sonucu:</b> Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.<br><b>Sınavda ölçülen kritik ayrım:</b> Hükmü yakın görünen başka ceza hukuku kurumlarına değil doğru madde başlığına bağlamak.<br><b>Aklında kalsın:</b> Madde 13: Diğer suçlar.<br><b>Soru tekniği:</b> Doğrudan hüküm / süre-sayı-makam | <b>Zorluk:</b> Orta",
-    "guven": 95,
-    "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 13. maddesinin birinci fıkrası işkenceyi Türk kanunlarının uygulandığı suçlar arasında sayar. İkinci fıkrada bakan talebinden istisna edilen gruplar arasında işkence yer almaz. Bu yüzden mağdurun şikâyeti Adalet Bakanının talebini karşılamaz.",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20214"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0082",
@@ -24489,47 +24503,44 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 14, 11, 12",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 14/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "14"
-      },
-      {
-        "kanun": "5237",
-        "madde": "11"
-      },
-      {
-        "kanun": "5237",
-        "madde": "12"
+        "madde": "14",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 14 – (1) 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.\nMadde 11 – (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.\n(2) Suç, aşağı sınırı bir yıldan az hapis cezasını gerektirdiğinde yargılama yapılması zarar görenin veya yabancı hükûmetin şikayetine bağlıdır. Bu durumda şikayet, vatandaşın Türkiye'ye girdiği tarihten itibaren altı ay içinde yapılmalıdır.\nMadde 12 – (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır.\n(2) Yukarıdaki fıkrada belirtilen suçun bir Türk vatandaşının veya Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisinin zararına işlenmesi ve failin Türkiye'de bulunması halinde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması koşulu ile suçtan zarar görenin şikayeti üzerine fail, Türk kanunlarına göre cezalandırılır.\n(4) Birinci fıkra kapsamına giren suçtan dolayı yabancı mahkemece mahkûm edilen veya herhangi bir nedenle davası veya cezası düşen veya beraat eden yahut suçu kovuşturulabilir olmaktan çıkan yabancı hakkında Adalet Bakanının istemi üzerine Türkiye'de yeniden yargılama yapılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı TCK'da “11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.” hükmü hangi başlık altında yer alır?",
+    "mevzuatAlinti": "Madde 14- (1) 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.",
+    "soru": "Bir yabancının yurt dışında işlediği suçta 12. maddedeki yargılama koşulları sağlanmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre suçun yer aldığı kanun maddesinde hangi yaptırım düzenlemesi bulunursa seçimlik cezalara ilişkin hüküm gereği soruşturma __açılmaz__?**",
     "dogru": [
-      "Seçimlik cezalarda soruşturma"
+      "Hapis veya adli para cezası"
     ],
     "yanlis": [
-      "Soruşturma koşulu olan cezanın hesaplanması",
-      "Diğer suçlar",
-      "Cezadan mahsup",
-      "Yabancı tarafından işlenen suç"
+      "Hapis ve adli para cezası birlikte",
+      "Hapis ve güvenlik tedbiri birlikte",
+      "Adli para cezası ve müsadere birlikte",
+      "Süreli hapis cezası"
     ],
-    "aciklama": "Kaynak: Madde 14\nHükmün bağlamı: Genel Hükümlerde kurumun kanuni çerçevesi.\nHükmün özü: 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, genel hükümlerde kurumun kanuni çerçevesi. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.\nSınavda ölçülen kritik ayrım: Hükmü yakın görünen başka ceza hukuku kurumlarına değil doğru madde başlığına bağlamak.\nAklında kalsın: Madde 14: Seçimlik cezalarda soruşturma.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 14. maddesinde hapis ile adli para cezasının birbirine alternatif olması aranır. Bu yaptırımlardan birini seçmek mümkünse soruşturma açılamaz. İki cezanın birlikte verilmesini öngören düzenleme ise seçim hakkı tanımaz.",
     "kaynakSorularTxtIds": [
       "115254",
       "130980"
     ],
     "kaynakHavuzlari": [
       "sorular.txt"
+    ],
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakSoruIds": [
+      "ST:115315",
+      "ST:136901"
     ]
   },
   {
@@ -25563,42 +25574,35 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 11, 1, 6",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 11/2",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "11"
-      },
-      {
-        "kanun": "5237",
-        "madde": "1"
-      },
-      {
-        "kanun": "5237",
-        "madde": "6"
+        "madde": "11",
+        "fikra": "2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 11 – (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.\n(2) Suç, aşağı sınırı bir yıldan az hapis cezasını gerektirdiğinde yargılama yapılması zarar görenin veya yabancı hükûmetin şikayetine bağlıdır. Bu durumda şikayet, vatandaşın Türkiye'ye girdiği tarihten itibaren altı ay içinde yapılmalıdır.\nMadde 1 – (1) Ceza Kanununun amacı; kişi hak ve özgürlüklerini, kamu düzen ve güvenliğini, hukuk devletini, kamu sağlığını ve çevreyi, toplum barışını korumak, suç işlenmesini önlemektir. Kanunda, bu amacın gerçekleştirilmesi için ceza sorumluluğunun temel esasları ile suçlar, ceza ve güvenlik tedbirlerinin türleri düzenlenmiştir.\nMadde 6 – (1) Ceza kanunlarının uygulanmasında;\nh) İtiyadi suçlu deyiminden; kasıtlı bir suçun temel şeklini ya da daha ağır veya daha az cezayı gerektiren nitelikli şekillerini bir yıl içinde ve farklı zamanlarda ikiden fazla işleyen kişi,\nj) Örgüt mensubu suçlu deyiminden; bir suç örgütünü kuran, yöneten, örgüte katılan veya örgüt adına diğerleriyle birlikte veya tek başına suç işleyen kişi,",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı TCK Madde 11 ve ilgili hükümler bakımından;\nI) Madde 13 dışındaki suçlar bakımından ana eşik aşağı sınırın 1 yıldan az olmamasıdır.\nII) Failin Türkiye'de bulunması şartlardan biridir.\nIII) Alt sınır 1 yıldan azsa şikâyet vatandaşın Türkiye'ye girişinden itibaren 6 ay içinde yapılmalıdır.\nifadelerinden hangileri doğrudur?",
+    "mevzuatAlinti": "(2) Suç, aşağı sınırı bir yıldan az hapis cezasını gerektirdiğinde yargılama yapılması zarar görenin veya yabancı hükûmetin şikayetine bağlıdır. Bu durumda şikayet, vatandaşın Türkiye'ye girdiği tarihten itibaren altı ay içinde yapılmalıdır.",
+    "soru": "Bir Türk vatandaşının yabancı ülkede işlediği suçta hapis cezasının alt sınırı sekiz aydır. Vatandaş Türkiye’ye dönmüştür ve olay şikâyete bağlı yargılama kapsamındadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre şikâyette bulunma yetkisi kimlere tanınmıştır?**",
     "dogru": [
-      "I, II ve III"
+      "Zarar görene veya yabancı hükûmete"
     ],
     "yanlis": [
-      "Yalnız I",
-      "I ve II",
-      "II ve III",
-      "Yalnız III"
+      "Zarar görene veya Adalet Bakanına",
+      "Yabancı hükûmete veya Türkiye’nin dış temsilcisine",
+      "Olayı gören kişiye veya zarar görene",
+      "Adalet Bakanına veya yabancı savcıya"
     ],
-    "aciklama": "Kaynak: Madde 11\nHükmün bağlamı: Vatandaşın yurt dışı suçu.\nHükmün özü: I, II ve III.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, vatandaşın yurt dışı suçu. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme I, II ve III sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: I, II ve III.\nSınavda ölçülen kritik ayrım: m.11: 1 yıl + Türkiye'de bulunma + özel 6 ay.\nAklında kalsın: m.11: 1 yıl + Türkiye'de bulunma + özel 6 ay.\nSoru tekniği: Maddeli / I-II-III | Zorluk: Zor",
-    "guven": 94
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 11. maddesinin ikinci fıkrası şikâyet hakkını zarar görene ve yabancı hükûmete ayrı ayrı tanır. Bunlardan birinin başvurması yeterlidir. Adalet Bakanının istemi bu iki şikâyet yolundan biri değildir.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0167",
@@ -25611,42 +25615,34 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 12, 2, 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 12/1 ve 12/3",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "12"
-      },
-      {
-        "kanun": "5237",
-        "madde": "2"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 12 – (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır.\n(2) Yukarıdaki fıkrada belirtilen suçun bir Türk vatandaşının veya Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisinin zararına işlenmesi ve failin Türkiye'de bulunması halinde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması koşulu ile suçtan zarar görenin şikayeti üzerine fail, Türk kanunlarına göre cezalandırılır.\n(4) Birinci fıkra kapsamına giren suçtan dolayı yabancı mahkemece mahkûm edilen veya herhangi bir nedenle davası veya cezası düşen veya beraat eden yahut suçu kovuşturulabilir olmaktan çıkan yabancı hakkında Adalet Bakanının istemi üzerine Türkiye'de yeniden yargılama yapılır.\nMadde 2 – (1) Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz. Kanunda yazılı cezalardan ve güvenlik tedbirlerinden başka bir ceza ve güvenlik tedbirine hükmolunamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı TCK Madde 12 ve ilgili hükümler bakımından;\nI) Türkiye'nin zararına suçta temel eşik aşağı sınır en az 2 yıldır.\nII) Türk vatandaşı zararına suçta zarar görenin şikâyeti öne çıkar.\nIII) Mağdur yabancı modelinde temel eşik aşağı sınır en az 3 yıldır.\nifadelerinden hangileri doğrudur?",
+    "mevzuatAlinti": "Madde 12- (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır. (3) Mağdur yabancı ise, aşağıdaki koşulların varlığı halinde fail, Adalet Bakanının istemi ile yargılanır: a) Suçun, Türk kanunlarına göre aşağı sınırı üç yıldan az olmayan hapis cezasını gerektirmesi. b) Suçluların geri verilmesi anlaşmasının bulunmaması veya geri verilme isteminin suçun işlendiği ülkenin veya failin uyruğunda bulunduğu devletin hükûmeti tarafından kabul edilmemiş olması.",
+    "soru": "Bir yabancının yurt dışında işlediği iki ayrı suçtan ilkinde Türkiye, ikincisinde yabancı bir kişi zarar görmüştür. Fail Türkiye’dedir. Her iki olayda da yabancı tarafından işlenen suçlara ilişkin hükmün diğer koşulları gerçekleşmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre Türk kanunlarına göre hapis cezasının alt sınırı bu iki durumda __sırasıyla__ __en az__ kaç yıl olmalıdır?**",
     "dogru": [
-      "I, II ve III"
+      "1 ve 3"
     ],
     "yanlis": [
-      "Yalnız I",
-      "I ve II",
-      "II ve III",
-      "Yalnız III"
+      "2 ve 3",
+      "1 ve 2",
+      "3 ve 1",
+      "2 ve 5"
     ],
-    "aciklama": "Kaynak: Madde 12\nHükmün bağlamı: Yabancı fail.\nHükmün özü: I, II ve III.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, yabancı fail. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme I, II ve III sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: I, II ve III.\nSınavda ölçülen kritik ayrım: m.12: 2 yıl / şikâyet / 3 yıl.\nAklında kalsın: m.12: 2 yıl / şikâyet / 3 yıl.\nSoru tekniği: Maddeli / I-II-III | Zorluk: Zor",
-    "guven": 94
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 12. maddesinin birinci fıkrasında Türkiye’nin zararına işlenen suç için bir yıllık alt sınır yeterlidir. Üçüncü fıkrada mağdur yabancı olduğunda bu eşik üç yıldır. İlk olay için iki yıl aranması, alt sınırı bir yıl olan suçları hatalı biçimde dışarıda bırakır.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0168",
@@ -25885,38 +25881,45 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 11, 6",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 11/2",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "11"
-      },
-      {
-        "kanun": "5237",
-        "madde": "6"
+        "madde": "11",
+        "fikra": "2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 11 – (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.\n(2) Suç, aşağı sınırı bir yıldan az hapis cezasını gerektirdiğinde yargılama yapılması zarar görenin veya yabancı hükûmetin şikayetine bağlıdır. Bu durumda şikayet, vatandaşın Türkiye'ye girdiği tarihten itibaren altı ay içinde yapılmalıdır.\nMadde 6 – (1) Ceza kanunlarının uygulanmasında;\na) Vatandaş deyiminden; fiili işlediği sırada Türk vatandaşı olan kişi,\nd) Yargı görevi yapan deyiminden; yüksek mahkemeler, adlî ve idarî mahkemeler üye ve hakimleri ile Cumhuriyet savcısı ve avukatlar,\nh) İtiyadi suçlu deyiminden; kasıtlı bir suçun temel şeklini ya da daha ağır veya daha az cezayı gerektiren nitelikli şekillerini bir yıl içinde ve farklı zamanlarda ikiden fazla işleyen kişi,",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Türk vatandaşı yurt dışında, TCK Madde 13 dışında kalan ve Türk hukukuna göre hapis cezasının aşağı sınırı 8 ay olan bir suç işlemiştir. Kişi Türkiye'ye dönmüştür. Madde 11/2 bakımından yargılama hangi ek koşula bağlanır?",
+    "mevzuatAlinti": "(2) Suç, aşağı sınırı bir yıldan az hapis cezasını gerektirdiğinde yargılama yapılması zarar görenin veya yabancı hükûmetin şikayetine bağlıdır. Bu durumda şikayet, vatandaşın Türkiye'ye girdiği tarihten itibaren altı ay içinde yapılmalıdır.",
+    "soru": "Yabancı ülkede işlediği suç için Türk kanunlarında dokuz aydan başlayan hapis cezası öngörülen bir Türk vatandaşı Türkiye’ye dönmüştür. Suç, vatandaşın yurt dışında işlediği suçlara ilişkin şikâyet hükmü kapsamındadır. Zarar gören olayı dönüşten iki ay sonra öğrenmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre şikâyet süresi hangi tarihten itibaren ne kadardır?**",
     "dogru": [
-      "Zarar görenin veya yabancı hükûmetin, vatandaşın Türkiye'ye girişinden itibaren 6 ay içinde şikâyeti"
+      "Vatandaşın Türkiye’ye girişinden itibaren altı ay"
     ],
     "yanlis": [
-      "Adalet Bakanının istemi; süre aranmaz",
-      "Cumhuriyet savcısının re'sen kararı",
-      "Mağdurun suç tarihinden itibaren 1 yıl içinde şikâyeti",
-      "Yabancı mahkeme mahkûmiyeti"
+      "Zarar görenin olayı öğrendiği tarihten itibaren altı ay",
+      "Suçun işlendiği tarihten itibaren bir yıl",
+      "Vatandaşın Türkiye’ye girişinden itibaren üç ay",
+      "Zarar görenin failin kimliğini öğrendiği tarihten itibaren bir yıl"
     ],
-    "aciklama": "Kaynak: Madde 11\nHükmün bağlamı: Yurt dışı suç ve şikâyet.\nHükmün özü: Zarar görenin veya yabancı hükûmetin, vatandaşın Türkiye'ye girişinden itibaren 6 ay içinde şikâyeti.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, yurt dışı suç ve şikâyet. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Zarar görenin veya yabancı hükûmetin, vatandaşın Türkiye'ye girişinden itibaren 6 ay içinde şikâyeti sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Zarar görenin veya yabancı hükûmetin, vatandaşın Türkiye'ye girişinden itibaren 6 ay içinde şikâyeti.\nSınavda ölçülen kritik ayrım: Alt sınır\nAklında kalsın: Alt sınır\nSoru tekniği: Senaryo / somut olay | Zorluk: Zor",
-    "guven": 87
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 11. maddesinin ikinci fıkrasında altı aylık süre vatandaşın Türkiye’ye girdiği gün başlar. Zarar görenin olayı sonradan öğrenmesi başlangıcı ileri taşımaz. Bu nedenle öğrenme tarihinden itibaren yeni bir altı aylık süre işlemez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60551",
+      "KS:40081",
+      "ST:20209",
+      "ST:20242"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0148",
@@ -25929,34 +25932,34 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 12",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 12/1 ve 12/2",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "12"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 12 – (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır.\n(2) Yukarıdaki fıkrada belirtilen suçun bir Türk vatandaşının veya Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisinin zararına işlenmesi ve failin Türkiye'de bulunması halinde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması koşulu ile suçtan zarar görenin şikayeti üzerine fail, Türk kanunlarına göre cezalandırılır.\n(4) Birinci fıkra kapsamına giren suçtan dolayı yabancı mahkemece mahkûm edilen veya herhangi bir nedenle davası veya cezası düşen veya beraat eden yahut suçu kovuşturulabilir olmaktan çıkan yabancı hakkında Adalet Bakanının istemi üzerine Türkiye'de yeniden yargılama yapılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Yabancı fail, yurt dışında bir Türk vatandaşının zararına suç işlemiş ve Türkiye'de bulunmaktadır. Yabancı ülkede bu suçtan hüküm verilmemiştir. TCK Madde 12/2 bakımından hangi mekanizma öne çıkar?",
+    "mevzuatAlinti": "Madde 12- (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır. (2) Yukarıdaki fıkrada belirtilen suçun bir Türk vatandaşının veya Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisinin zararına işlenmesi ve failin Türkiye'de bulunması halinde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması koşulu ile suçtan zarar görenin şikayeti üzerine fail, Türk kanunlarına göre cezalandırılır.",
+    "soru": "Bir yabancı, yurt dışında bir Türk vatandaşının zararına suç işlemiştir. Suç 13. madde kapsamı dışındadır ve Türk kanunlarına göre alt sınırı iki yıl hapistir. Fail Türkiye’dedir ve yabancı ülkede bu suçtan hüküm verilmemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre failin Türk kanunlarına göre cezalandırılması için hangi başvuru aranır?**",
     "dogru": [
-      "Suçtan zarar görenin şikâyeti üzerine Türk kanunlarına göre cezalandırma"
+      "Suçtan zarar görenin şikâyeti"
     ],
     "yanlis": [
-      "Adalet Bakanının istemi zorunludur.",
-      "Aşağı sınır mutlaka 3 yıl olmalıdır.",
-      "Yabancı hükûmetin şikâyeti gerekir.",
-      "Türkiye'de yargılama hiçbir durumda mümkün değildir."
+      "Adalet Bakanının istemi",
+      "Yabancı hükûmetin şikâyeti",
+      "Suçun işlendiği ülke savcılığının talebi",
+      "Failin vatandaşı olduğu devletin istemi"
     ],
-    "aciklama": "Kaynak: Madde 12\nHükmün bağlamı: Yabancı fail ve Türk mağdur.\nHükmün özü: Suçtan zarar görenin şikâyeti üzerine Türk kanunlarına göre cezalandırma.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, yabancı fail ve türk mağdur. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Suçtan zarar görenin şikâyeti üzerine Türk kanunlarına göre cezalandırma sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Suçtan zarar görenin şikâyeti üzerine Türk kanunlarına göre cezalandırma.\nSınavda ölçülen kritik ayrım: Türk mağdur/özel hukuk tüzel kişisi: zarar görenin şikâyeti.\nAklında kalsın: Türk mağdur/özel hukuk tüzel kişisi: zarar görenin şikâyeti.\nSoru tekniği: Senaryo / somut olay | Zorluk: Zor",
-    "guven": 87
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 12. maddesinin ikinci fıkrası zarar gören Türk vatandaşının şikâyetini arar. Mağdurun Türk vatandaşı olması, suçun doğrudan Türkiye’nin zararına işlendiği anlamına gelmez. Bu yüzden birinci fıkradaki bakan istemi burada şikâyetin yerine geçmez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0149",
@@ -26273,38 +26276,41 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
+    "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-08",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 13, 22",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 13/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "13"
-      },
-      {
-        "kanun": "5237",
-        "madde": "22"
+        "madde": "13",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 13 – (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır:\ni) Deniz, demiryolu veya havayolu ulaşım araçlarının kaçırılması veya alıkonulması (madde 223, fıkra 2, 3) ya da bu araçlara karşı işlenen zarar verme (madde 152) suçları.\n(3) Birinci fıkranın (a) ve (b) bentlerinde yazılı suçlar dolayısıyla yabancı bir ülkede mahkûmiyet veya beraat kararı verilmiş olsa bile, Adalet Bakanının talebi üzerine Türkiye'de yargılama yapılır.\nMadde 22 – (1) Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.\n(4) Taksirle işlenen suçtan dolayı verilecek olan ceza failin kusuruna göre belirlenir.\n(6) Taksirli hareket sonucu neden olunan netice, münhasıran failin kişisel ve ailevi durumu bakımından, artık bir cezanın hükmedilmesini gereksiz kılacak derecede mağdur olmasına yol açmışsa ceza verilmez; bilinçli taksir halinde verilecek ceza yarıdan altıda bire kadar indirilebilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerinde Madde 13: Diğer suçlar ile Madde 22: Taksir karşılaştırıldığında aşağıdaki eşleştirmelerden hangisi doğrudur?",
+    "mevzuatAlinti": "Madde 13- (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır: a) İkinci Kitap, Birinci Kısım altında yer alan suçlar. b) İkinci Kitap, Dördüncü Kısım altındaki Üçüncü, Dördüncü, Beşinci, Altıncı, Yedinci ve Sekizinci Bölümlerde yer alan suçlar. c) İşkence (madde 94, 95). d) Çevrenin kasten kirletilmesi (madde 181). e) Uyuşturucu veya uyarıcı madde imal ve ticareti (madde 188), uyuşturucu veya uyarıcı madde kullanılmasını kolaylaştırma (madde 190). f) Parada sahtecilik (madde 197), para ve kıymetli damgaları imale yarayan araçların üretimi ve ticareti (madde 200), mühürde sahtecilik (madde 202). g) Fuhuş (madde 227). h) (Mülga : 26/6/2009 – 5918/1 md.) i) Deniz, demiryolu veya havayolu ulaşım araçlarının kaçırılması veya alıkonulması (madde 223, fıkra 2, 3) ya da bu araçlara karşı işlenen zarar verme (madde 152) suçları.",
+    "soru": "I. Deniz ulaşım aracının kaçırılması\nII. Demiryolu ulaşım aracının alıkonulması\nIII. Karayolu ulaşım aracının kaçırılması\n\n**5237 sayılı Türk Ceza Kanunu’na göre yabancı ülkede işlenen bu fiillerden hangileri ulaşım araçlarına ilişkin özel listede sayılmıştır?**",
     "dogru": [
-      "Madde 13: Diğer suçlar: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır. / Madde 22: Taksir: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır."
+      "I ve II"
     ],
     "yanlis": [
-      "Madde 13: Diğer suçlar: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile... / Madde 22: Taksir: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.",
-      "Madde 13: Diğer suçlar: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır. / Madde 22: Taksir: Ceza sorumluluğu şahsidir.",
-      "Madde 13: Diğer suçlar: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile... / Madde 22: Taksir: Ceza sorumluluğu şahsidir.",
-      "Madde 13: Diğer suçlar: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır. / Madde 22: Taksir: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır."
+      "I ve III",
+      "II ve III",
+      "I, II ve III",
+      "Yalnız I"
     ],
-    "aciklama": "Kaynak: Madde 13 + Madde 22\nHükmün bağlamı: İki yakın kurumun hüküm ve sonuçlarının karşılaştırılması\nHükmün özü: Madde 13: Diğer suçlar: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.; Madde 22: Taksir: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır..\nDoğru cevabın gerekçesi: Kaynakta Madde 13: Diğer suçlar için “Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır”, Madde 22: Taksir için ise “Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır” sonucu öngörülür. Doğru eşleştirme iki hükmün de şart ve sonucunu değiştirmeden birlikte veren seçenektir.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Madde 13: Diğer suçlar: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.; Madde 22: Taksir: Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır.\nSınavda ölçülen kritik ayrım: Madde 13: Diğer suçlar ile Madde 22: Taksir arasındaki farklı hukukî sonucu doğru eşleştirmek.\nAklında kalsın: Madde 13: Diğer suçlar → Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.; Madde 22: Taksir → Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır..\nSoru tekniği: Karşılaştırma / işlem sırası | Zorluk: Zor",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 13. maddesinin birinci fıkrasının i bendinde deniz, demiryolu ve havayolu ulaşım araçları yer alır. Kaçırma ve alıkoyma fiillerinin ikisi de kapsandığından ilk iki örnek listeye girer. Karayolu aracı ise aynı bentte sayılmamıştır.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20212"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0001",
@@ -27476,38 +27482,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 11, 13",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 10/1 ve 11/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "11"
+        "madde": "10",
+        "fikra": "1"
       },
       {
         "kanun": "5237",
-        "madde": "13"
+        "madde": "11",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 11 – (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.\n(2) Suç, aşağı sınırı bir yıldan az hapis cezasını gerektirdiğinde yargılama yapılması zarar görenin veya yabancı hükûmetin şikayetine bağlıdır. Bu durumda şikayet, vatandaşın Türkiye'ye girdiği tarihten itibaren altı ay içinde yapılmalıdır.\nMadde 13 – (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır:\n(2) (Ek ikinci fıkra: 29/6/2005 – 5377/3 md.) İkinci Kitap, Dördüncü Kısım altındaki Üçüncü, Dördüncü, Beşinci, Altıncı ve Yedinci Bölümlerde yer alanlar hariç; birinci fıkra kapsamına giren suçlardan dolayı Türkiye'de yargılama yapılması, Adalet Bakanının talebine bağlıdır\n(3) Birinci fıkranın (a) ve (b) bentlerinde yazılı suçlar dolayısıyla yabancı bir ülkede mahkûmiyet veya beraat kararı verilmiş olsa bile, Adalet Bakanının talebi üzerine Türkiye'de yargılama yapılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerine göre yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları konusunda aşağıdaki ifadelerden hangisi yanlıştır?",
+    "mevzuatAlinti": "Madde 10- (1) Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye'de yeniden yargılanır. Madde 11- (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.",
+    "soru": "Yurt dışında Türkiye adına görev yapan iki Türk vatandaşı farklı suçlardan yabancı mahkemede mahkûm olmuştur. İlki görevi nedeniyle, ikincisi görevle ilgisi olmayan kişisel bir nedenle suç işlemiştir. İkinci suç 13. madde dışında kalmakta ve en az iki yıl hapis gerektirmektedir. İki kişi de Türkiye’dedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yabancı mahkûmiyete rağmen Türkiye’de yeniden yargılama yapılmasını gerektiren özellik hangisidir?**",
     "dogru": [
-      "Madde 11: Vatandaş tarafından işlenen suç: Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye’de yeniden yargılanır."
+      "Türkiye namına üstlenilen görev nedeniyle suç işlenmesi"
     ],
     "yanlis": [
-      "Madde 9: Yabancı hüküm: Kişi Türkiye'de yeniden yargılanır.",
-      "Madde 10: Görev suçu: Türkiye'de yeniden yargılama yapılır.",
-      "Madde 11: Vatandaşın yurt dışı suçu: Türk hukukuna göre hapis cezasının aşağı sınırının 1 yıldan az olmaması.",
-      "Madde 11: Şikâyet süresi: Vatandaşın Türkiye'ye girdiği tarihten itibaren 6 ay."
+      "Failin suç tarihinde Türk vatandaşı olması",
+      "Yabancı ülkede verilen cezanın hapis olması",
+      "Suç için Türk kanunlarında iki yıllık alt sınır öngörülmesi",
+      "Failin yabancı ülkedeki mahkûmiyetin ardından Türkiye’ye dönmesi"
     ],
-    "aciklama": "Kaynak: Madde 11\nHükmün bağlamı: yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 11: Vatandaş tarafından işlenen suç: Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye’de yeniden yargılanır.” biçimindedir. Kaynak hükümde doğru kural: Madde 11: Vatandaş tarafından işlenen suç: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 11 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 11: Vatandaş tarafından işlenen suç: Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye’de yeniden yargılanır.” biçimindedir. Kaynak hükümde doğru kural: Madde 11: Vatandaş tarafından işlenen suç: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile.\nSınavda ölçülen kritik ayrım: Madde 11: Vatandaş tarafından işlenen suç hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 11 = Vatandaş tarafından işlenen suç.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 87
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 10. maddesi Türkiye adına yürütülen görevden doğan suçta yabancı mahkûmiyete rağmen yeniden yargılama öngörür. İlk kişi bu kapsamdadır. İkinci kişi bakımından ise 11. maddenin birinci fıkrasında aranan yabancı ülkede hüküm verilmemiş olması koşulu eksiktir. Aynı görevi üstlenmeleri, kişisel fiili görev suçuna dönüştürmez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0027",
@@ -27822,41 +27830,43 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 12, 13",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 12/1 ve 12/4",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "12"
-      },
-      {
-        "kanun": "5237",
-        "madde": "13"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 12 – (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır.\n(2) Yukarıdaki fıkrada belirtilen suçun bir Türk vatandaşının veya Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisinin zararına işlenmesi ve failin Türkiye'de bulunması halinde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması koşulu ile suçtan zarar görenin şikayeti üzerine fail, Türk kanunlarına göre cezalandırılır.\na) Suçun, Türk kanunlarına göre aşağı sınırı üç yıldan az olmayan hapis cezasını gerektirmesi.\nb) Suçluların geri verilmesi anlaşmasının bulunmaması veya geri verilme isteminin suçun işlendiği ülkenin veya failin uyruğunda bulunduğu devletin hükûmeti tarafından kabul edilmemiş olması.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
-    "soru": "5237 sayılı Türk Ceza Kanunu bakımından yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları konusunda aşağıdakilerden hangisi doğru değildir?",
+    "mevzuatAlinti": "Madde 12- (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır. (4) Birinci fıkra kapsamına giren suçtan dolayı yabancı mahkemece mahkûm edilen veya herhangi bir nedenle davası veya cezası düşen veya beraat eden yahut suçu kovuşturulabilir olmaktan çıkan yabancı hakkında Adalet Bakanının istemi üzerine Türkiye'de yeniden yargılama yapılır.",
+    "soru": "Türkiye’de bulunan bir yabancı, yurt dışında Türkiye’nin zararına işlediği ve 12. maddenin birinci fıkrasına giren bir suçtan yabancı mahkemede beraat etmiştir. Adalet Bakanı yeniden yargılama isteminde bulunmuştur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu istem üzerine hangi işlem yapılır?**",
     "dogru": [
-      "Madde 12: Yabancı tarafından işlenen suç: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile."
+      "Türkiye’de yeniden yargılama yapılır."
     ],
     "yanlis": [
-      "Madde 16: Cezadan mahsup: Cezadan mahsup.",
-      "Madde 19: Yabancı kanunun göz önünde bulundurulması: Yabancı kanunun göz önünde bulundurulması.",
-      "Madde 8: Türkiye'de işlenmiş sayılma: Fiilin bir kısmının Türkiye'de işlenmesi suçun Türkiye'de işlenmiş sayılması için yeterlidir.",
-      "Madde 9: Yabancı hüküm: Kişi Türkiye'de yeniden yargılanır."
+      "Yabancı mahkemenin beraat kararı kesinleşince dosya kapatılır.",
+      "Beraat kararının yabancı ülkede kaldırılması beklenir.",
+      "Yabancı hükûmetten şikâyet dilekçesi istenir.",
+      "Dosya beraat kararını veren mahkemeye gönderilir."
     ],
-    "aciklama": "Kaynak: Madde 12\nHükmün bağlamı: yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 12: Yabancı tarafından işlenen suç: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile.” biçimindedir. Kaynak hükümde doğru kural: Madde 12: Yabancı tarafından işlenen suç: Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 12 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 12: Yabancı tarafından işlenen suç: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile.” biçimindedir. Kaynak hükümde doğru kural: Madde 12: Yabancı tarafından işlenen suç: Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.\nSınavda ölçülen kritik ayrım: Madde 12: Yabancı tarafından işlenen suç hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 12 = Yabancı tarafından işlenen suç.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 87,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 12. maddesinin dördüncü fıkrası yabancı mahkemede beraat eden kişiyi de yeniden yargılama kapsamına alır. İlk fıkraya giren suçta Adalet Bakanının istemi bulunduğundan Türkiye’de yargılama yapılır. Yabancı mahkemenin önce beraat kararını kaldırması gerekmez.",
     "alintiKapsamEski": 0.909,
     "alintiKapsamYeni": 0.97,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20208"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0035",
