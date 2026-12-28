@@ -3531,5 +3531,83 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-095",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 17/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "17",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Cumhuriyet savcısı, yabancı mahkeme hükmünün Türk kanunlarındaki sonuçlarının geçerli sayılmasını istemiştir. Hüküm Türk hukuk düzenine aykırı değildir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme hak yoksunluğu bakımından ayrıca hangi koşulu araştırmalıdır?**",
+    "dogru": [
+      "Hükmün Türk kanunlarına göre hak yoksunluğu gerektirmesini"
+    ],
+    "yanlis": [
+      "Yabancı mahkemenin hak yoksunluğu süresini ayrıca belirlemesini",
+      "Hükmün yabancı ülkede bir meslek yasağına yol açmasını",
+      "Yabancı mahkemenin aynı konuda Türk makamlarından istemde bulunmasını",
+      "Hükmün yabancı ülkede para cezasına çevrilmiş olmasını"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 17. maddesi hak yoksunluğunun Türk kanunlarına göre gerekli olmasını arar. Yabancı hükmün Türk hukuk düzeniyle bağdaşması tek başına yetmez. Yabancı ülkede uygulanan bir meslek yasağı da Türk kanunları bakımından yapılacak incelemenin yerini tutmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 17- (1) Yukarıdaki maddelerde açıklanan hallerde mahkeme, yabancı mahkemelerden verilen ve Türk hukuk düzenine aykırı düşmeyen hükmün, Türk kanunlarına göre bir haktan yoksunluğu gerektirmesi halinde, Cumhuriyet savcısının istemi üzerine Türk kanunlarındaki sonuçlarının geçerli olmasına karar verir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:136773"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-096",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 16/1 ve 19",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "16",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "19"
+      }
+    ],
+    "soru": "Türkiye’de işlenen bir suç nedeniyle kişi yabancı bir ülkede tutuklu kalmıştır. Türkiye’de aynı suçtan ceza verilecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yabancı ülkedeki tutukluluk süresiyle o ülke kanunundaki ceza üst sınırı nasıl değerlendirilir?**",
+    "dogru": [
+      "Süre mahsup edilir, yabancı üst sınır uygulanmaz."
+    ],
+    "yanlis": [
+      "Süre mahsup edilir, yabancı üst sınır da uygulanır.",
+      "Süre cezaya eklenir, yabancı üst sınır uygulanmaz.",
+      "Süre dikkate alınmaz, yabancı üst sınır uygulanır.",
+      "Süre ve yabancı üst sınır birlikte göz ardı edilir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 16. maddesi aynı suç için yabancı ülkede tutuklu geçirilen süreyi suçun işlendiği yerden bağımsız olarak cezadan düşürür. Kanunun 19. maddesindeki yabancı ceza sınırı ise Türkiye’nin egemenlik alanı dışında işlenen suçlara ilişkindir. Yabancı ülkede tutuklu kalmak fiilin Türkiye’de işlendiği gerçeğini değiştirmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 16- (1) Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye'de verilecek cezadan mahsup edilir. Madde 19- (1) Türkiye'nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye'de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz. (2) Ancak suçun; a) Türkiye'nin güvenliğine karşı veya zararına olarak, b) Türk vatandaşına karşı ya da Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisi zararına olarak, İşlenmesi durumunda, yukarıdaki fıkra hükmü uygulanmaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]

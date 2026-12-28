@@ -21276,37 +21276,41 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 15, 1",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 15/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "15"
-      },
-      {
-        "kanun": "5237",
-        "madde": "1"
+        "madde": "15",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 15 – (1) Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır.\nMadde 1 – (1) Ceza Kanununun amacı; kişi hak ve özgürlüklerini, kamu düzen ve güvenliğini, hukuk devletini, kamu sağlığını ve çevreyi, toplum barışını korumak, suç işlenmesini önlemektir. Kanunda, bu amacın gerçekleştirilmesi için ceza sorumluluğunun temel esasları ile suçlar, ceza ve güvenlik tedbirlerinin türleri düzenlenmiştir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanununun 15 uncu maddesine göre aşağıdakilerden hangisi bu maddenin hükmünü doğru yansıtır?",
+    "mevzuatAlinti": "Madde 15- (1) Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır.",
+    "soru": "Bir suçta ceza miktarı soruşturma koşuludur. Soruşturma evresinde hem kanuni bir ağırlaştırıcı neden hem de kanuni bir hafifletici neden ileri sürülmüştür.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hesap yapılırken ağırlaştırıcı ve hafifletici nedenler için __sırasıyla__ hangi sınırlar esas alınır?**",
     "dogru": [
-      "Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır."
+      "Alt sınır ve üst sınır"
     ],
     "yanlis": [
-      "Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.",
-      "11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.",
-      "Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye’de verilecek cezadan mahsup edilir.",
-      "Yukarıdaki maddelerde açıklanan hallerde mahkeme, yabancı mahkemelerden verilen ve Türk hukuk düzenine aykırı düşmeyen hükmün, Türk kanunlarına göre bir haktan yoksunluğu gerektirmesi halinde, Cumhuriyet savcısının istemi üzerine Türk kanunlarındaki sonuçlarının geçerli olmasına karar verir."
+      "Üst sınır ve alt sınır",
+      "Alt sınır ve alt sınır",
+      "Üst sınır ve üst sınır",
+      "Ortalama değer ve alt sınır"
     ],
-    "aciklama": "Kaynak: Madde 15\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 1.\nHükmün özü: Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 1. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır.\nSınavda ölçülen kritik ayrım: Soruşturma koşulu olan cezanın hesaplanması kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 15 = Soruşturma koşulu olan cezanın hesaplanması.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 15. maddesi soruşturma koşulunun hesabında ağırlaştırıcı etkiyi en düşük, hafifletici etkiyi en yüksek düzeyde dikkate alır. Bu nedenle artırımın alt sınırı ile indirimin üst sınırı birlikte kullanılır. İki nedenin de alt sınırını almak hafifletici etkiyi eksik hesaplar.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60554",
+      "KS:40040"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0014",
@@ -21320,37 +21324,41 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 16, 1",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 16/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "16"
-      },
-      {
-        "kanun": "5237",
-        "madde": "1"
+        "madde": "16",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 16 – (1) Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye'de verilecek cezadan mahsup edilir.\nMadde 1 – (1) Ceza Kanununun amacı; kişi hak ve özgürlüklerini, kamu düzen ve güvenliğini, hukuk devletini, kamu sağlığını ve çevreyi, toplum barışını korumak, suç işlenmesini önlemektir. Kanunda, bu amacın gerçekleştirilmesi için ceza sorumluluğunun temel esasları ile suçlar, ceza ve güvenlik tedbirlerinin türleri düzenlenmiştir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "TCK Birinci Kitap kapsamında Madde 16 bakımından doğru ifade hangisidir?",
+    "mevzuatAlinti": "Madde 16- (1) Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye'de verilecek cezadan mahsup edilir.",
+    "soru": "Aynı suç nedeniyle yabancı bir ülkede birbirini izleyen dönemlerde 3 gün gözaltında, 7 gün gözlem altında ve 40 gün tutuklu kalan kişi hakkında Türkiye’de ceza verilecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu süreler Türkiye’de verilecek cezayı nasıl etkiler?**",
     "dogru": [
-      "Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye’de verilecek cezadan mahsup edilir."
+      "50 gün cezadan mahsup edilir."
     ],
     "yanlis": [
-      "11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.",
-      "Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır.",
-      "Yukarıdaki maddelerde açıklanan hallerde mahkeme, yabancı mahkemelerden verilen ve Türk hukuk düzenine aykırı düşmeyen hükmün, Türk kanunlarına göre bir haktan yoksunluğu gerektirmesi halinde, Cumhuriyet savcısının istemi üzerine Türk kanunlarındaki sonuçlarının geçerli olmasına karar verir.",
-      "Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz."
+      "40 gün cezadan mahsup edilir.",
+      "43 gün cezadan mahsup edilir.",
+      "47 gün cezadan mahsup edilir.",
+      "50 gün cezaya eklenir."
     ],
-    "aciklama": "Kaynak: Madde 16\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 1.\nHükmün özü: Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye’de verilecek cezadan mahsup edilir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 1. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye’de verilecek cezadan mahsup edilir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye’de verilecek cezadan mahsup edilir.\nSınavda ölçülen kritik ayrım: Cezadan mahsup kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 16 = Cezadan mahsup.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 16. maddesi gözaltı ve gözlem sürelerini de tutuklulukla birlikte hesaba katar. Dönemler çakışmadığından üç, yedi ve kırk gün toplanarak elli gün cezadan düşülür. Yalnız tutukluluğu saymak ilk on günü dışarıda bırakır.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:115258",
+      "ST:115320"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0015",
@@ -21364,37 +21372,41 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 17, 1",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 17/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "17"
-      },
-      {
-        "kanun": "5237",
-        "madde": "1"
+        "madde": "17",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 17 – (1) Yukarıdaki maddelerde açıklanan hallerde mahkeme, yabancı mahkemelerden verilen ve Türk hukuk düzenine aykırı düşmeyen hükmün, Türk kanunlarına göre bir haktan yoksunluğu gerektirmesi halinde, Cumhuriyet savcısının istemi üzerine Türk kanunlarındaki sonuçlarının geçerli olmasına karar verir.\nMadde 1 – (1) Ceza Kanununun amacı; kişi hak ve özgürlüklerini, kamu düzen ve güvenliğini, hukuk devletini, kamu sağlığını ve çevreyi, toplum barışını korumak, suç işlenmesini önlemektir. Kanunda, bu amacın gerçekleştirilmesi için ceza sorumluluğunun temel esasları ile suçlar, ceza ve güvenlik tedbirlerinin türleri düzenlenmiştir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Hak yoksunlukları düzenlemesine ilişkin aşağıdaki ifadelerden hangisi TCK Madde 17 ile uyumludur?",
+    "mevzuatAlinti": "Madde 17- (1) Yukarıdaki maddelerde açıklanan hallerde mahkeme, yabancı mahkemelerden verilen ve Türk hukuk düzenine aykırı düşmeyen hükmün, Türk kanunlarına göre bir haktan yoksunluğu gerektirmesi halinde, Cumhuriyet savcısının istemi üzerine Türk kanunlarındaki sonuçlarının geçerli olmasına karar verir.",
+    "soru": "Yabancı mahkemenin verdiği bir hüküm Türk hukuk düzenine uygundur ve Türk kanunlarına göre hak yoksunluğu gerektirmektedir. Hükmün Türkiye’deki sonuçları hakkında karar alınacaktır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre istemde bulunan ve karar veren merciler __sırasıyla__ hangileridir?**",
     "dogru": [
-      "Yukarıdaki maddelerde açıklanan hallerde mahkeme, yabancı mahkemelerden verilen ve Türk hukuk düzenine aykırı düşmeyen hükmün, Türk kanunlarına göre bir haktan yoksunluğu gerektirmesi halinde, Cumhuriyet savcısının istemi üzerine Türk kanunlarındaki sonuçlarının geçerli olmasına karar verir."
+      "Cumhuriyet savcısı ve mahkeme"
     ],
     "yanlis": [
-      "Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır.",
-      "Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye’de verilecek cezadan mahsup edilir.",
-      "Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz.",
-      "Ceza sorumluluğu şahsidir."
+      "Adalet Bakanı ve mahkeme",
+      "Mahkeme ve Cumhuriyet savcısı",
+      "Cumhuriyet savcısı ve Adalet Bakanı",
+      "Adalet Bakanı ve Cumhuriyet savcısı"
     ],
-    "aciklama": "Kaynak: Madde 17\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 1.\nHükmün özü: Yukarıdaki maddelerde açıklanan hallerde mahkeme, yabancı mahkemelerden verilen ve Türk hukuk düzenine aykırı düşmeyen hükmün, Türk kanunlarına göre bir haktan yoksunluğu gerektirmesi halinde, Cumhuriyet savcısının istemi üzerine Türk kanunlarındaki sonuçlarının geçerli olmasına karar verir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 1. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Yukarıdaki maddelerde açıklanan hallerde mahkeme, yabancı mahkemelerden verilen ve Türk hukuk düzenine aykırı düşmeyen hükmün, Türk kanunlarına göre bir haktan yoksunluğu gerektirmesi halinde, Cumhuriyet savcısının istemi üzerine Türk kanunlarındaki sonuçlarının geçerli olmasına karar verir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yukarıdaki maddelerde açıklanan hallerde mahkeme, yabancı mahkemelerden verilen ve Türk hukuk düzenine aykırı düşmeyen hükmün, Türk kanunlarına göre bir haktan yoksunluğu gerektirmesi halinde, Cumhuriyet savcısının istemi üzerine Türk kanunlarındaki sonuçlarının geçerli olmasına karar verir.\nSınavda ölçülen kritik ayrım: Hak yoksunlukları kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 17 = Hak yoksunlukları.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 17. maddesi istemde bulunma görevini Cumhuriyet savcısına verir. Hükmün Türk kanunlarındaki sonuçlarının geçerli olmasına mahkeme karar verir. Savcının istemi süreci başlatır, tek başına hak yoksunluğunu geçerli kılmaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60555",
+      "KS:40106"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0016",
@@ -21408,37 +21420,39 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 19, 1",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 19",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "19"
-      },
-      {
-        "kanun": "5237",
-        "madde": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 19 – (1) Türkiye'nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye'de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz.\na) Türkiye'nin güvenliğine karşı veya zararına olarak,\nb) Türk vatandaşına karşı ya da Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisi zararına olarak,\nMadde 1 – (1) Ceza Kanununun amacı; kişi hak ve özgürlüklerini, kamu düzen ve güvenliğini, hukuk devletini, kamu sağlığını ve çevreyi, toplum barışını korumak, suç işlenmesini önlemektir. Kanunda, bu amacın gerçekleştirilmesi için ceza sorumluluğunun temel esasları ile suçlar, ceza ve güvenlik tedbirlerinin türleri düzenlenmiştir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Türk Ceza Kanununun 19 uncu maddesinde yer alan Yabancı kanunun göz önünde bulundurulması konusunda hangi seçenek doğrudur?",
+    "mevzuatAlinti": "Madde 19- (1) Türkiye'nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye'de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz. (2) Ancak suçun; a) Türkiye'nin güvenliğine karşı veya zararına olarak, b) Türk vatandaşına karşı ya da Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisi zararına olarak, İşlenmesi durumunda, yukarıdaki fıkra hükmü uygulanmaz.",
+    "soru": "Yurt dışında işlenen bir suçun Türkiye’deki yargılamasında Türk kanununa göre 8 yıl hapis cezası hesaplanmıştır. Suçun işlendiği ülkede cezanın üst sınırı 5 yıldır. Yabancı kanundaki sınırın uygulanmasını engelleyen bir istisna yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme bu suç için __en çok__ kaç yıl hapis cezası verebilir?**",
     "dogru": [
-      "Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz."
+      "5 yıl"
     ],
     "yanlis": [
-      "Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye’de verilecek cezadan mahsup edilir.",
-      "Yukarıdaki maddelerde açıklanan hallerde mahkeme, yabancı mahkemelerden verilen ve Türk hukuk düzenine aykırı düşmeyen hükmün, Türk kanunlarına göre bir haktan yoksunluğu gerektirmesi halinde, Cumhuriyet savcısının istemi üzerine Türk kanunlarındaki sonuçlarının geçerli olmasına karar verir.",
-      "Ceza sorumluluğu şahsidir.",
-      "Suçun oluşması kastın varlığına bağlıdır."
+      "3 yıl",
+      "6 yıl",
+      "8 yıl",
+      "13 yıl"
     ],
-    "aciklama": "Kaynak: Madde 19\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 1.\nHükmün özü: Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 1. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz.\nSınavda ölçülen kritik ayrım: Yabancı kanunun göz önünde bulundurulması kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 19 = Yabancı kanunun göz önünde bulundurulması.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 19. maddesinin birinci fıkrası, Türk kanununa göre hesaplanan cezayı suçun işlendiği ülkedeki üst sınırla sınırlar. İkinci fıkradaki istisnalar bulunmadığından sekiz yıl yerine en çok beş yıl verilebilir. İki ceza arasındaki üç yıllık fark bir ceza sınırı değildir.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20341"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0017",
@@ -21452,37 +21466,45 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 20, 2",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 20/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "20"
-      },
-      {
-        "kanun": "5237",
-        "madde": "2"
+        "madde": "20",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 20 – (1) Ceza sorumluluğu şahsidir. Kimse başkasının fiilinden dolayı sorumlu tutulamaz.\n(2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır.\nMadde 2 – (1) Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz. Kanunda yazılı cezalardan ve güvenlik tedbirlerinden başka bir ceza ve güvenlik tedbirine hükmolunamaz.\n(3) Kanunların suç ve ceza içeren hükümlerinin uygulanmasında kıyas yapılamaz. Suç ve ceza içeren hükümler, kıyasa yol açacak biçimde geniş yorumlanamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "TCK Genel Hükümler içinde Madde 20'in kurduğu temel kural aşağıdakilerden hangisidir?",
+    "mevzuatAlinti": "Ceza sorumluluğunun şahsiliği Madde 20- (1) Ceza sorumluluğu şahsidir. Kimse başkasının fiilinden dolayı sorumlu tutulamaz.",
+    "soru": "Bir iş yerinde çalışan, kendi başına bir suç işlemiştir. İşverenin suça katılmadığı ve kendisine yüklenebilecek bir fiil ya da ihmal bulunmadığı belirlenmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre işverenin çalışanın fiilinden dolayı cezalandırılmasını engelleyen ilke hangisidir?**",
     "dogru": [
-      "Ceza sorumluluğu şahsidir."
+      "Ceza sorumluluğunun şahsiliği"
     ],
     "yanlis": [
-      "Yukarıdaki maddelerde açıklanan hallerde mahkeme, yabancı mahkemelerden verilen ve Türk hukuk düzenine aykırı düşmeyen hükmün, Türk kanunlarına göre bir haktan yoksunluğu gerektirmesi halinde, Cumhuriyet savcısının istemi üzerine Türk kanunlarındaki sonuçlarının geçerli olmasına karar verir.",
-      "Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz.",
-      "Suçun oluşması kastın varlığına bağlıdır.",
-      "Taksirle işlenen fiiller, kanunun açıkça belirttiği hallerde cezalandırılır."
+      "Suçta ve cezada kanunilik",
+      "Yaptırımın bireyselleştirilmesi",
+      "Kanun önünde eşitlik",
+      "Ceza ile fiil arasında orantılılık"
     ],
-    "aciklama": "Kaynak: Madde 20\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 2.\nHükmün özü: Ceza sorumluluğu şahsidir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 2. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Ceza sorumluluğu şahsidir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Ceza sorumluluğu şahsidir.\nSınavda ölçülen kritik ayrım: Ceza sorumluluğunun şahsiliği kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 20 = Ceza sorumluluğunun şahsiliği.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 20. maddesinin birinci fıkrası kişinin kendi fiilinden sorumlu olmasını esas alır. İşveren sıfatı çalışanın suçunu işverene yüklemeye yetmez. Cezanın bireyselleştirilmesi ise sorumluluk belirlendikten sonra cezanın kişiye göre tayiniyle ilgilidir.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60557",
+      "KS:40096",
+      "ST:20277",
+      "ST:20323",
+      "ST:20535"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0018",
@@ -24522,40 +24544,41 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 16",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 16/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "16"
+        "madde": "16",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 16 – (1) Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye'de verilecek cezadan mahsup edilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Verilen hükmün TCK Genel Hükümler içindeki doğru hukuki kurum karşılığı hangisidir?\n“Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye’de verilecek cezadan mahsup edilir.”",
+    "mevzuatAlinti": "Madde 16- (1) Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye'de verilecek cezadan mahsup edilir.",
+    "soru": "Bir kişi yabancı ülkede bir dolandırıcılık suçundan 60 gün hükümlü, farklı bir hırsızlık suçundan ise 20 gün tutuklu kalmıştır. Türkiye’deki yargılama aynı dolandırıcılık fiiline ilişkindir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yabancı ülkede geçen hangi süre Türkiye’de verilecek cezadan mahsup edilir?**",
     "dogru": [
-      "Cezadan mahsup"
+      "60 günlük hükümlülük süresi"
     ],
     "yanlis": [
-      "Hak yoksunlukları",
-      "Soruşturma koşulu olan cezanın hesaplanması",
-      "Yabancı kanunun göz önünde bulundurulması",
-      "Seçimlik cezalarda soruşturma"
+      "20 günlük tutukluluk süresi",
+      "İki dosyada geçen toplam 80 gün",
+      "İki süre arasındaki 40 günlük fark",
+      "Hükümlülüğün ilk 20 günü"
     ],
-    "aciklama": "Kaynak: Madde 16\nHükmün bağlamı: Genel Hükümlerde kurumun kanuni çerçevesi.\nHükmün özü: Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye’de verilecek cezadan mahsup edilir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, genel hükümlerde kurumun kanuni çerçevesi. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye’de verilecek cezadan mahsup edilir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Nerede işlenmiş olursa olsun bir suçtan dolayı, yabancı ülkede gözaltında, gözlem altında, tutuklulukta veya hükümlülükte geçen süre, aynı suçtan dolayı Türkiye’de verilecek cezadan mahsup edilir.\nSınavda ölçülen kritik ayrım: Hükmü yakın görünen başka ceza hukuku kurumlarına değil doğru madde başlığına bağlamak.\nAklında kalsın: Madde 16: Cezadan mahsup.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 16. maddesi mahsup için yabancı ülkedeki sürenin Türkiye’de yargılanan suçla aynı suça ilişkin olmasını arar. Altmış günlük hükümlülük bu koşulu karşılar. Hırsızlık dosyasındaki tutukluluk aynı kişiye ait olsa da dolandırıcılık cezasından düşülmez.",
     "kaynakSorularTxtIds": [
       "115258",
       "115320"
     ],
     "kaynakHavuzlari": [
       "sorular.txt"
-    ]
+    ],
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0084",
@@ -24570,37 +24593,41 @@
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-08",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 19",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 19",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "19"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 19 – (1) Türkiye'nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye'de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz.\na) Türkiye'nin güvenliğine karşı veya zararına olarak,\nb) Türk vatandaşına karşı ya da Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisi zararına olarak,",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "“Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz.” düzenlemesi aşağıdaki kurumlardan hangisine ilişkindir?",
+    "mevzuatAlinti": "Madde 19- (1) Türkiye'nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye'de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz. (2) Ancak suçun; a) Türkiye'nin güvenliğine karşı veya zararına olarak, b) Türk vatandaşına karşı ya da Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisi zararına olarak, İşlenmesi durumunda, yukarıdaki fıkra hükmü uygulanmaz.",
+    "soru": "I. Türkiye’nin güvenliğine karşı işlenen suç\nII. Türkiye’nin zararına işlenen suç\nIII. Türk vatandaşına karşı işlenen suç\nIV. Türkiye ile bağlantısı olmayan yabancı bir devlete karşı işlenen suç\n\n**5237 sayılı Türk Ceza Kanunu’na göre yurt dışında işlenip Türkiye’de yargılanan bu suçlardan hangilerinde suçun işlendiği ülkedeki ceza üst sınırı __uygulanmaz__?**",
     "dogru": [
-      "Yabancı kanunun göz önünde bulundurulması"
+      "I, II ve III"
     ],
     "yanlis": [
-      "Ceza sorumluluğunun şahsiliği",
-      "Hak yoksunlukları",
-      "Kast",
-      "Cezadan mahsup"
+      "I, II ve IV",
+      "I, III ve IV",
+      "II, III ve IV",
+      "I ve II"
     ],
-    "aciklama": "Kaynak: Madde 19\nHükmün bağlamı: Genel Hükümlerde kurumun kanuni çerçevesi.\nHükmün özü: Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, genel hükümlerde kurumun kanuni çerçevesi. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz.\nSınavda ölçülen kritik ayrım: Hükmü yakın görünen başka ceza hukuku kurumlarına değil doğru madde başlığına bağlamak.\nAklında kalsın: Madde 19: Yabancı kanunun göz önünde bulundurulması.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 87,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 19. maddesinin ikinci fıkrasında Türkiye’nin güvenliğine karşı veya zararına işlenen suçlarla Türk vatandaşına karşı işlenen suçlar istisna kapsamındadır. İlk üç olay bu yüzden yabancı ceza tavanına bağlı değildir. Dördüncü olayda başka bir devletin hedef alınması tek başına istisna doğurmaz.",
     "kaynakSorularTxtIds": [
       "20341"
     ],
     "kaynakHavuzlari": [
-      "sorular.txt"
+      "kamusinav_sorular.txt"
+    ],
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakSoruIds": [
+      "KS:60556",
+      "KS:40113"
     ]
   },
   {
@@ -24615,33 +24642,34 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 20",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 20/2",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "20"
+        "madde": "20",
+        "fikra": "2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 20 – (1) Ceza sorumluluğu şahsidir. Kimse başkasının fiilinden dolayı sorumlu tutulamaz.\n(2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Aşağıdaki kural TCK Birinci Kitapta hangi kurumun düzenlenmesine aittir?\n“Ceza sorumluluğu şahsidir.”",
+    "mevzuatAlinti": "(2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır.",
+    "soru": "Bir şirket yöneticisinin işlediği suç nedeniyle şirket tüzel kişiliğine doğrudan ceza verilmesi istenmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre şirket hakkında ceza yaptırımı ile güvenlik tedbiri arasındaki ayrım nasıl yapılır?**",
     "dogru": [
-      "Ceza sorumluluğunun şahsiliği"
+      "Ceza uygulanamaz, kanuni güvenlik tedbirleri saklıdır."
     ],
     "yanlis": [
-      "Kast",
-      "Yabancı kanunun göz önünde bulundurulması",
-      "Taksir",
-      "Hak yoksunlukları"
+      "Adli para cezası uygulanır, güvenlik tedbiri bunun yerine geçer.",
+      "Hapis cezası şirkete verilir, yöneticisi tarafından çekilir.",
+      "Güvenlik tedbiri uygulanması önce şirkete ceza verilmesine bağlıdır.",
+      "Şirkete verilecek ceza yöneticinin cezasından düşülür."
     ],
-    "aciklama": "Kaynak: Madde 20\nHükmün bağlamı: Genel Hükümlerde kurumun kanuni çerçevesi.\nHükmün özü: Ceza sorumluluğu şahsidir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, genel hükümlerde kurumun kanuni çerçevesi. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Ceza sorumluluğu şahsidir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Ceza sorumluluğu şahsidir.\nSınavda ölçülen kritik ayrım: Hükmü yakın görünen başka ceza hukuku kurumlarına değil doğru madde başlığına bağlamak.\nAklında kalsın: Madde 20: Ceza sorumluluğunun şahsiliği.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 87
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 20. maddesinin ikinci fıkrası tüzel kişiye ceza yaptırımı uygulanmasını engeller. Suç dolayısıyla kanunda öngörülen güvenlik tedbirleri ise bu yasağın dışında kalır. Şirkete önce adli para cezası verilmesi tedbirin ön koşulu değildir.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0086",
@@ -25631,34 +25659,34 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 2 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 20",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 20",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "20"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 20 – (1) Ceza sorumluluğu şahsidir. Kimse başkasının fiilinden dolayı sorumlu tutulamaz.\n(2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı TCK Madde 20 ve ilgili hükümler bakımından;\nI) Kimse başkasının fiilinden dolayı ceza sorumluluğu taşımaz.\nII) Tüzel kişiye ceza yaptırımı uygulanamaz.\nIII) Kanunda öngörülen güvenlik tedbirleri tüzel kişiler bakımından saklıdır.\nifadelerinden hangileri doğrudur?",
+    "mevzuatAlinti": "Madde 20- (1) Ceza sorumluluğu şahsidir. Kimse başkasının fiilinden dolayı sorumlu tutulamaz. (2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır.",
+    "soru": "Bir şirketin iki ortağından biri suç işlemiştir. Diğer ortağın fiile hiçbir katkısı yoktur. Savcı, diğer ortağın ortaklık sıfatıyla ve şirketin tüzel kişi sıfatıyla adli para cezasına mahkûm edilmesini istemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre diğer ortak ile şirkete ceza verilmesini __sırasıyla__ hangi gerekçeler engeller?**",
     "dogru": [
-      "I, II ve III"
+      "Sorumluluğun şahsiliği ve tüzel kişiye ceza yasağı"
     ],
     "yanlis": [
-      "Yalnız I",
-      "I ve II",
-      "II ve III",
-      "Yalnız III"
+      "Ortaklık payının azlığı ve şirketin sınırlı sorumluluğu",
+      "Sorumluluğun şahsiliği ve şirketin zarar görmemesi",
+      "Ortağın yönetici olmaması ve tüzel kişiye ceza yasağı",
+      "Ortağın kazanç sağlamaması ve şirketin özel hukuk kişisi olması"
     ],
-    "aciklama": "Kaynak: Madde 20\nHükmün bağlamı: Şahsilik ve tüzel kişi.\nHükmün özü: I, II ve III.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, şahsilik ve tüzel kişi. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme I, II ve III sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: I, II ve III.\nSınavda ölçülen kritik ayrım: Tüzel kişide ceza yok; güvenlik tedbiri olabilir.\nAklında kalsın: Tüzel kişide ceza yok; güvenlik tedbiri olabilir.\nSoru tekniği: Maddeli / I-II-III | Zorluk: Zor",
-    "guven": 94
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 20. maddesinin birinci fıkrasına göre diğer ortak, suça katılmadığı için başkasının fiilinden sorumlu tutulamaz. İkinci fıkra ise tüzel kişinin kendisine ceza verilmesini yasaklar. Ortaklık payının büyüklüğü bu iki gerekçeden birinin yerini tutmaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0169",
@@ -25941,39 +25969,34 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 19",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 19",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "19"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 19 – (1) Türkiye'nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye'de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz.\na) Türkiye'nin güvenliğine karşı veya zararına olarak,\nb) Türk vatandaşına karşı ya da Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisi zararına olarak,\nİşlenmesi durumunda, yukarıdaki fıkra hükmü uygulanmaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
-    "soru": "Türkiye'nin egemenlik alanı dışında işlenen ve Türkiye'nin güvenliğine karşı olmayan bir suç Türkiye'de yargılanmaktadır. Türk kanununa göre verilebilecek ceza, suçun işlendiği ülke hukukundaki üst sınırı aşmaktadır. TCK Madde 19'un temel etkisi nedir?",
+    "mevzuatAlinti": "Madde 19- (1) Türkiye'nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye'de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz. (2) Ancak suçun; a) Türkiye'nin güvenliğine karşı veya zararına olarak, b) Türk vatandaşına karşı ya da Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisi zararına olarak, İşlenmesi durumunda, yukarıdaki fıkra hükmü uygulanmaz.",
+    "soru": "Yurt dışındaki bir suçtan zarar gören özel hukuk tüzel kişisinin ortakları yabancı, yöneticileri Türk vatandaşıdır. Suçun Türkiye’ye veya bir Türk vatandaşına yönelmesi söz konusu değildir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yabancı kanundaki ceza üst sınırının __uygulanmaması__ için bu tüzel kişinin hangi özelliği belirleyicidir?**",
     "dogru": [
-      "Türk kanunu uygulanır; ancak ceza kural olarak yabancı kanundaki üst sınırı aşamaz."
+      "Türk kanunlarına göre kurulmuş olması"
     ],
     "yanlis": [
-      "Yabancı kanun bütünüyle esas ceza kanunu olur.",
-      "Yabancı kanun hiçbir şekilde dikkate alınmaz.",
-      "Yalnız alt sınır dikkate alınır.",
-      "Dava düşer."
+      "Ortaklarının çoğunun yabancı olması",
+      "Yönetim merkezinin Türkiye’de bulunması",
+      "Türkiye’de sürekli faaliyet göstermesi",
+      "Yöneticilerinin Türk vatandaşı olması"
     ],
-    "aciklama": "Kaynak: Madde 19\nHükmün bağlamı: Yabancı kanun üst sınırı.\nHükmün özü: Türk kanunu uygulanır; ancak ceza kural olarak yabancı kanundaki üst sınırı aşamaz..\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, yabancı kanun üst sınırı. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Türk kanunu uygulanır; ancak ceza kural olarak yabancı kanundaki üst sınırı aşamaz sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Türk kanunu uygulanır; ancak ceza kural olarak yabancı kanundaki üst sınırı aşamaz.\nSınavda ölçülen kritik ayrım: m.19 yabancı kanunu esas yapmaz; üst sınır etkisi verir.\nAklında kalsın: m.19 yabancı kanunu esas yapmaz; üst sınır etkisi verir.\nSoru tekniği: Senaryo / somut olay | Zorluk: Zor",
-    "guven": 81,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 19. maddesinin ikinci fıkrasının b bendi özel hukuk tüzel kişisinin hangi kanunlara göre kurulduğunu esas alır. Türk kanunlarına göre kurulan tüzel kişinin zararına işlenen suçta yabancı ceza sınırı uygulanmaz. Yöneticilerin vatandaşlığı kuruluş hukukunu göstermez.",
     "pasif": true,
-    "pasifNeden": "guven-esigi-altinda",
-    "alintiKapsamEski": 0.4,
-    "alintiKapsamYeni": 0.5,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-det-0150",
@@ -27846,34 +27869,39 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 2 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 20",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 19 ve 20/2",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "20"
+        "madde": "19"
+      },
+      {
+        "kanun": "5237",
+        "madde": "20",
+        "fikra": "2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 20 – (1) Ceza sorumluluğu şahsidir. Kimse başkasının fiilinden dolayı sorumlu tutulamaz.\n(2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerinde şahsilik, kast ve taksir düzenlenirken aşağıdaki sonuçlardan hangisine yer verilmemiştir?",
+    "mevzuatAlinti": "Madde 19- (1) Türkiye'nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye'de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz. (2) Ancak suçun; a) Türkiye'nin güvenliğine karşı veya zararına olarak, b) Türk vatandaşına karşı ya da Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisi zararına olarak, İşlenmesi durumunda, yukarıdaki fıkra hükmü uygulanmaz. (2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır.",
+    "soru": "Türk kanunlarına göre kurulmuş bir özel hukuk tüzel kişisi yurt dışında işlenen bir suçtan zarar görmüştür. Başka bir dosyada ise aynı tüzel kişi hakkında bir suç nedeniyle yaptırım uygulanması tartışılmaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ilk dosyada yabancı ceza üst sınırı, ikinci dosyada tüzel kişi hakkında ceza yaptırımı bakımından hangi sonuçlar doğar?**",
     "dogru": [
-      "Madde 20: Ceza sorumluluğunun şahsiliği: Taksir."
+      "Üst sınır uygulanmaz, ceza yaptırımı uygulanamaz."
     ],
     "yanlis": [
-      "Madde 23: Netice sebebiyle ağırlaşmış suç: Bir fiilin, kastedilenden daha ağır veya başka bir neticenin oluşumuna sebebiyet vermesi halinde, kişinin bundan dolayı sorumlu tutulabilmesi için bu netice bakımından en azından taksirle hareket etmesi gerekir.",
-      "Madde 20: Ceza sorumluluğunun şahsiliği: Ceza sorumluluğunun şahsiliği.",
-      "Madde 21: Kast: Kast.",
-      "Madde 22: Taksir: Taksir."
+      "Üst sınır uygulanır, ceza yaptırımı uygulanamaz.",
+      "Üst sınır uygulanmaz, adli para cezası verilebilir.",
+      "Üst sınır uygulanır, adli para cezası verilebilir.",
+      "Üst sınır uygulanmaz, güvenlik tedbirleri de yasaktır."
     ],
-    "aciklama": "Kaynak: Madde 20\nHükmün bağlamı: şahsilik, kast ve taksir hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 20: Ceza sorumluluğunun şahsiliği: Taksir.” biçimindedir. Kaynak hükümde doğru kural: Madde 20: Ceza sorumluluğunun şahsiliği: Ceza sorumluluğunun şahsiliği.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 20 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Ceza sorumluluğunun şahsiliği” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 20: Ceza sorumluluğunun şahsiliği: Taksir.” biçimindedir. Kaynak hükümde doğru kural: Madde 20: Ceza sorumluluğunun şahsiliği: Ceza sorumluluğunun şahsiliği.\nSınavda ölçülen kritik ayrım: Madde 20: Ceza sorumluluğunun şahsiliği hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 20: Ceza sorumluluğunun şahsiliği.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 19. maddesinin ikinci fıkrasında Türk kanunlarına göre kurulan özel hukuk tüzel kişisinin zarar görmesi yabancı ceza sınırını devre dışı bırakır. Kanunun 20. maddesinin ikinci fıkrası ise tüzel kişiye ceza verilmesini yasaklar. Bu yasak kanunda öngörülen güvenlik tedbirlerini kapsamaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0036",
