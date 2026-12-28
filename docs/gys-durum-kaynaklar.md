@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 29.12.2026 · CTE gözlem etkin sayısını değiştirmedi. Genel paket 18.065 etkin soru içeriyor.
+
 - 29.12.2026 · CTE gözlemde etkinleştirme yapılmadı. Paket 18.065 etkin soruda kaldı.
 
 - 29.12.2026 · Güvenlik tedbirleri ve mahsup turunda etkinleştirme yapılmadı. Etkin paket 18.065 soru.
@@ -118,6 +120,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 29.12.2026 · [CTE gözlem 191–196 ve yedi arşiv puanı](gys-daimi/2026-12-29-cte-gozlem-191-196.md). Üç konu aktarımı ve üç özgün soru pasif.
+
 - 29.12.2026 · CTE gözlem 182–190 pasif. [Dört arşiv puanı, on kaynak bağlantısı ve dokuz vaka](gys-daimi/2026-12-29-cte-gozlem-182-190.md).
 
 - 29.12.2026 · [TCK güvenlik tedbirleri ve mahsup](gys-daimi/2026-12-29-tck-tedbir-mahsup.md) · 17 kaynak bağlandı, 7 eski soru puanlandı. 169–176 farklı model incelemesini bekliyor.
@@ -220,6 +224,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 29.12.2026 · ST 38382, 109659 ve 90141 işlendi. Gözlem başlığında ST 38424 kesik kaldı. Yeni adaylar farklı sağlayıcının incelemesini bekliyor.
 
 - 29.12.2026 · CTE gözlem ST 38382, 90141 ve 109659 incelenecek. ST 38424 eksik. 182–190 farklı sağlayıcıdan doğrulama bekliyor.
 
@@ -330,6 +336,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 29.12.2026 · CTE gözlem 191–196 için paket, durum, 7 bağımsız kontrol ve 86 test geçti. 845 kapsam ihlali ve genel doğrulama hataları sürüyor. Merkezi API erişilemedi.
 
 - 29.12.2026 · CTE gözlem için paket, durum, 7 bağımsız kontrol ve 86 test geçti. Önceden görülen 845 kapsam ihlali ve genel doğrulama hataları sürüyor. Merkezi API erişilemedi.
 
