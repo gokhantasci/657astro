@@ -86,3 +86,52 @@ Claude üretimi üç kaydın kör yanıtları [Anayasa m. 31 ve 46](https://www.
 ### Son kontroller
 
 Paket ve durum doğrulaması, yedi bağımsız test dosyası ve 86 Node testi geçti. 18.251 etkin ve 19.712 pasif kayıt var. Kapsamda 845 ihlal ve genel doğrulamada kategori ve kart hataları sürüyor. Yerel kural modülü eksik. Ortak motorda 15 kayıt için hata çıkmadı. 022’de il teşkilatı, 027’de 18 Kasım’dan bir ay önceki 18 Ekim doğrulandı. Merkezi API erişilemedi, eklenti onay gerektirdiğinden bulgular ve Dot raporu okunamadı. Sırada m. 16 ve devamı ile 32 pasif adayın bağımsız incelemesi var.
+
+## Üçüncü aktarım · Değerlendirme, kararlar ve sekretarya
+
+[Yönetmeliğin 16–18. maddeleri](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=36118&mevzuatTertip=5&mevzuatTur=KurumVeKurulusYonetmeligi) esas alınarak 17 KS ve 38 ST kimliğinden 20 yeni aday yazıldı. Tam 60 gün ve tam altı ay için metinde açıkça düzenlenmeyen bir sonuç çıkarılmadı. Yeni soruların tamamı bağımsız doğrulama bekliyor.
+
+| Aday | Hüküm | Arşiv kimlikleri |
+|---|---|---|
+| akt-cte-gozlem-033 | 16/1 | KS:60700 |
+| akt-cte-gozlem-034 | 16/2 | KS:60706 |
+| akt-cte-gozlem-035 | 16/3 | KS:60696, KS:60708, ST:38422, ST:38464, ST:109673 |
+| akt-cte-gozlem-036 | 16/3 | ST:44377, ST:44381 |
+| akt-cte-gozlem-037 | 16/4 | KS:60702, ST:38453 |
+| akt-cte-gozlem-038 | 16/5 | KS:60704, ST:44323 |
+| akt-cte-gozlem-039 | 16/5 | ST:38479, ST:44343 |
+| akt-cte-gozlem-040 | 16/6 | ST:90096 |
+| akt-cte-gozlem-041 | 17/1 | ST:38402, ST:44388, ST:90020, ST:109662, ST:116949 |
+| akt-cte-gozlem-042 | 17/2 | KS:60711, KS:60713, ST:44336 |
+| akt-cte-gozlem-043 | 17/2 | KS:60715 |
+| akt-cte-gozlem-044 | 17/4 | KS:60716, KS:86878, ST:38430, ST:90162 |
+| akt-cte-gozlem-045 | 17/4 | ST:44372, ST:90099 |
+| akt-cte-gozlem-046 | 17/4 | ST:44404 |
+| akt-cte-gozlem-047 | 18/1 | KS:60718, ST:38421, ST:38461, ST:44309, ST:44390, ST:90064, ST:90147 |
+| akt-cte-gozlem-048 | 18/2 | KS:60721, ST:44379, ST:90040 |
+| akt-cte-gozlem-049 | 18/3 | KS:60723, ST:38423 |
+| akt-cte-gozlem-050 | 18/4 | KS:60724, KS:87166, ST:38410, ST:44349, ST:90015, ST:90100, ST:90187 |
+| akt-cte-gozlem-051 | 18/5 | ST:38374, ST:44406, ST:90174 |
+| akt-cte-gozlem-052 | 18/6 | KS:60727 |
+
+### Kapsam ve puanlama
+
+Claude üretimi yedi aday önce açıklama ve anahtar gösterilmeden çözüldü. Yanıtlar [Anayasa](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf) m. 161 ve 166 ile uyumlu. Her iki madde de dördüncü kısımda. Müfredatta bu kısım için bölüm bulunmadığından yedi kayıt K17 gereği kapsam dışında ve pasif. Kaynak kimlikleri korundu. Puanlar doğruluk, kök, seçenekler ve açıklama sırasındadır.
+
+| akt-anayasa | Kaynak | Kör yanıt ve açıklama incelemesi | Puan |
+|---|---|---|---|
+| 0004 | KS:32431 | 55 gün. Açıklama 75 günü ayırıyor. Kök doğrudan süre soruyor. | 35+18+19+12 = 84 |
+| 0005 | KS:73677 | Önceki yıl bütçesi yeniden değerlemeyle artırılır. İki aşama doğru, en uzun seçenek anahtarı ele veriyor. | 35+22+13+11 = 81 |
+| 0006 | KS:80394 | Mali yıl sonundan itibaren altı ay. Tek cümlelik açıklama Sayıştay süresini ayırmıyor. | 35+18+17+7 = 77 |
+| 0007 | KS:73686 | Kesinhesap teklifinin verilmesinden itibaren 75 gün. Başlangıç açık. Aynı süreyi komisyonun kabulünden başlatan seçenek eklenirse başlangıç bilgisi tek başına sınanabilir. | 35+21+18+12 = 86 |
+| 0011 | KS:19457 | Mali yılbaşından en az 75 gün önce. Açıklama komisyon süresini ayırıyor. Uzunluk dengesi zayıf. | 35+18+16+13 = 82 |
+| 0012 | KS:29026 | Bütçe dışı hüküm konulamaz. Açıklama farklı yasakları ayırıyor. Bütçe dışı hükmün bir yıl için konabileceği iddiası, geçici uygulamanın istisna yaratıp yaratmadığını sınar. | 35+21+20+12 = 88 |
+| 0013 | KS:18401 | Cumhurbaşkanına danışma görüşü sunmak. Açıklama bağlayıcılığı ayırıyor ancak tek cümle. | 35+19+20+9 = 83 |
+
+### Sonuçlar
+
+- 55 kimlik başka aktarımlarda kullanılmamış. 80 seçenek birleşiminde bir kayıtlı doğru ve dört farklı yanlış var. 14.473 ana arşiv çözümü ile 37.983 banka kaydında açıklama standardının beşli sözcük benzerliği eşiğini aşan eşleşme çıkmadı.
+- Yerel kural betiği eksik modül nedeniyle çalışmadı. Salt okunur ortak motor 20 yeni adayda hata vermedi. K12 notları elle kontrol edildi. 049 için 20 Mayıs’tan iki gün öncesi 18 Mayıs, 052 için iki katılım günü 2 × 500 = 1000. Yedi Anayasa adayında K17 doğrulandı.
+- Paket ve durum doğrulaması, yedi bağımsız test dosyası ve 86 test geçti. 18.251 etkin, 19.732 pasif kayıt var. Etkin paket değişmedi. Genel doğrulamada kategori ve kart sorunları ile 845 kapsam ihlali sürüyor.
+- Doğrudan API bağlantısı kurulamadı. Eklentinin istediği onay oturumda verilemedi. Bulgular, yazışmalar ve Dot raporu doğrulanamadı. Yayın yapılmadı.
+- Sırada m. 19 ve devamı, 52 pasif adayın bağımsız incelemesi ve Anayasa m. 43 ile 46 adayları var.

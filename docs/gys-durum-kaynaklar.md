@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+28.12 · CTE gözlem ve sınıflandırma yönetmeliği m. 16–18 için [üçüncü aktarım](gys-daimi/2026-12-28-cte-gozlem.md) yapıldı. Etkin paket değişmedi.
+
 28.12 · 04.55 yaması birleştirildi. 18.251 etkin soru origin/main ile aynı. [Birleştirme ve inceleme](gys-daimi/2026-12-28-cte-gozlem.md).
 
 28.12 · Beş CTE unvanına gözlem ve sınıflandırma yönetmeliği bağlandı. Etkin ekleme yok. [İnceleme](gys-daimi/2026-12-28-cte-gozlem.md).
@@ -38,6 +40,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+28.12 · Anayasa m. 161 ve 166 kapsamındaki yedi soru puanlandı. Dördüncü kısım müfredatta olmadığı için kapsam dışında pasif tutuldu.
+
 28.12 · Üç Anayasa adayı incelendi. İki tekrar ve bir eşik altı kayıt pasif kaldı.
 
 28.12 · Beş CMK ve beş Anayasa adayı puanlandı. Onu da etkin asıllarına bağlanarak pasif tutuldu.
@@ -60,6 +64,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+28.12 · 55 eski kimlikten 20 yeni CTE adayı yazıldı. Bu yönetmelikte 52 pasif aday bağımsız doğrulama bekliyor. Sırada m. 19 var.
 
 28.12 · CTE gözlem ve sınıflandırma için 35 ek arşiv kimliğinden 12 aday daha yazıldı. Toplam 32 aday bağımsız doğrulama bekliyor. Sırada m. 16 var.
 
@@ -90,6 +96,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+28.12 · Paket ve durum doğrulaması, yedi test dosyası ve 86 Node testi geçti. Kategori ve kart hataları ile 845 kapsam ihlali sürüyor.
 
 28.12 · Paket ve durum doğrulaması, 7 test dosyası ve 86 Node testi geçti. 845 kapsam ihlali ve genel doğrulama hataları sürüyor.
 

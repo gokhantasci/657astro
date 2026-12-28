@@ -1375,5 +1375,861 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-033",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "1"
+   }
+  ],
+  "soru": "İdare ve gözlem kurulu, iyi hâli belirlerken hükümlünün yeniden suç işleme olasılığını incelemiştir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre aynı hükümde düşük olup olmadığı incelenen diğer risk hangisidir?**",
+  "dogru": [
+   "Mağdura veya başkalarına zarar verme"
+  ],
+  "yanlis": [
+   "Salıverilme sonrasında iş bulamama",
+   "Mesleki eğitim programını tamamlayamama",
+   "Aile üyeleriyle iletişimini sürdürememe",
+   "Düzenli bir konut edinememe"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesinin 1. fıkrası iki riski birlikte ele alır. Kurul yeniden suç işleme ihtimalinin yanında hükümlünün kime zarar verebileceğini de değerlendirir. İş bulma güçlüğü topluma uyumla ilgili olsa da bu risk çiftinin parçası değildir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "tekrar suç işleme ve mağdura veya başkalarına zarar verme riskinin düşük olup olmadığı",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60700"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-034",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/2",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "2"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre idare ve gözlem kurulunun iyi hâl değerlendirmesinde dikkate alacağı hususlar arasında hangi alışkanlık açıkça sayılır?**",
+  "dogru": [
+   "Kitap okuma"
+  ],
+  "yanlis": [
+   "Günlük tutma",
+   "Mektup yazma",
+   "Şiir yazma",
+   "Haber izleme",
+   "Resim yapma"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesinin 2. fıkrası kitap okumayı başlı başına bir alışkanlık olarak değerlendirmeye alır. Kültür ve sanat programlarına katılım da incelenir. Bu geniş başlık, resim yapma alışkanlığının ayrıca sayıldığı anlamına gelmez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "sosyal ve sportif faaliyetler, kültür ve sanat programları, aldığı sertifikalar, kitap okuma alışkanlığı",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60706"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-035",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/3",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Bir hükümlünün bulunduğu kurumda dokuz ay kalacağı belirlenmiştir. İlk tam değerlendirme dönemi sona ermiştir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu dönem için ilgili dört servisin hazırlayacağı belge hangisidir?**",
+  "dogru": [
+   "Gelişim değerlendirme raporu"
+  ],
+  "yanlis": [
+   "Gözlem değerlendirme raporu",
+   "Risk değerlendirme raporu",
+   "Bireyselleştirilmiş iyileştirme planı",
+   "Koşullu salıverilme gerekçeli raporu"
+  ],
+  "aciklama": "Dokuz aylık kalış, Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesinin 3. fıkrasındaki altı aylık eşiği aşar. İlk tam dönemin gelişimi bu nedenle gelişim değerlendirme raporuyla izlenir. Son dönemin artık dönem olması hâlinde kullanılan gözlem raporu ilk tam döneme uygulanmaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "Bulunduğu ceza infaz kurumunda kalacağı süre, altı aydan fazla olan hükümlüler hakkında yönetim, eğitim ve öğretim, psiko-sosyal yardım ile güvenlik ve gözetim servislerince “gelişim değerlendirme raporu” düzenlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60696",
+   "KS:60708",
+   "ST:38422",
+   "ST:38464",
+   "ST:109673"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-036",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "zor",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/3",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Bir yıldır kurumda bulunan hükümlünün açık kuruma ayrılmasından önceki son dönem artık dönemdir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre kurul bu dönemi hangi rapora göre değerlendirir?**",
+  "dogru": [
+   "Gözlem değerlendirme raporuna"
+  ],
+  "yanlis": [
+   "Son tam dönemin gelişim değerlendirme raporuna",
+   "Yeni bir gelişim değerlendirme raporuna",
+   "Kurumun yıllık faaliyet raporuna",
+   "Risk değerlendirme raporuna"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesinin 3. fıkrası son dönem için özel bir kural getirir. Toplam kalış bir yılı bulsa bile artık dönemin kendisi için gözlem değerlendirme raporu hazırlanır. Önceki tam dönemin raporu bu kısa dönemin yerine kullanılamaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "Ancak açık ceza infaz kurumuna ayrılma, kalan cezasını denetimli serbestlik tedbiri altında infaz etme veya ceza infaz kurumundan doğrudan koşullu salıverilme tarihi öncesindeki son dönemin artık dönem olması durumunda, bu artık döneme ait değerlendirme ilgili servislerce düzenlenen gözlem değerlendirme raporuna göre yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:44377",
+   "ST:44381"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-037",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/4",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "4"
+   }
+  ],
+  "soru": "Hükümlünün ceza infaz kurumunda kalacağı süre 45 gündür. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre gözlem değerlendirme raporunu hazırlayacak iki servis hangisidir?**",
+  "dogru": [
+   "Yönetim ve psiko-sosyal yardım"
+  ],
+  "yanlis": [
+   "Yönetim ile güvenlik ve gözetim",
+   "Eğitim ve öğretim ile psiko-sosyal yardım",
+   "Güvenlik ve gözetim ile psiko-sosyal yardım",
+   "Eğitim ve öğretim ile güvenlik ve gözetim",
+   "Yönetim ile eğitim ve öğretim"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesinin 4. fıkrası raporu hazırlayacak servisleri kalış süresine göre ayırır. Kırk beş gün, altmış günün altında kaldığından yönetim ve psiko-sosyal yardım servisleri yeterlidir. Güvenlik ve gözetim servisi bu kısa süreli değerlendirmeye katılmaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "Ancak ceza infaz kurumunda kalma süresi 60 günden az olan hükümlü hakkında yalnızca yönetim ve psiko-sosyal yardım servisi tarafından gözlem değerlendirme raporu düzenlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60702",
+   "ST:38453"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-038",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/5",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "5"
+   }
+  ],
+  "soru": "Kurulun inceleyeceği belgeler listesine gözlem ve gelişim değerlendirme raporları ile infaz dosyasının tamamı yazılmıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre karar dayanakları arasında adı ayrıca geçen hangi rapor bu listede eksiktir?**",
+  "dogru": [
+   "Risk değerlendirme raporu"
+  ],
+  "yanlis": [
+   "Kurum güvenlik denetim raporu",
+   "Disiplin soruşturması raporu",
+   "Yıllık eğitim faaliyet raporu",
+   "Sağlık kurulu raporu"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesinin 5. fıkrası infaz dosyasındaki belgelerin yanında üç rapor türünü adıyla belirtir. Listede gözlem ve gelişim bulunduğundan eksik kalan risk değerlendirmesidir. Sağlık kurulu raporu dosyada bulunabilse de ayrıca sayılan üç rapordan biri değildir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "gözlem değerlendirme ve gelişim değerlendirme raporları, risk değerlendirme raporu ile infaz dosyalarındaki tüm bilgi ve belgelere göre karar verir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60704",
+   "ST:44323"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-039",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/5",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "5"
+   }
+  ],
+  "soru": "İdare ve gözlem kurulu, dosyadaki değerlendirmeleri açıklığa kavuşturmak için hükümlüyle görüşmek istemektedir. Hükümlü bu yönde bir başvuru yapmamıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre kurul nasıl hareket edebilir?**",
+  "dogru": [
+   "Kendi kararıyla mülakat yapabilir."
+  ],
+  "yanlis": [
+   "Hükümlünün yazılı talebini beklemelidir.",
+   "Önce infaz hâkiminin iznini almalıdır.",
+   "Başsavcılıktan görüşme emri istemelidir.",
+   "Görüşmeyi sonraki döneme bırakmalıdır."
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesinin 5. fıkrası kurula kendiliğinden görüşme yapma yetkisi tanır. Hükümlünün talebi de görüşmeye yol açabilir, ancak başvuru bulunmaması engel oluşturmaz. Kurul ihtiyaca göre karar verebilir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "Kurullar bu değerlendirme sırasında talebi üzerine veya re’sen hükümlü ile mülakat yapabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38479",
+   "ST:44343"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-040",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/6",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "6"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre koşullu salıverilme öncesinde inceleme veya araştırma yapılmasına ya da rapor hazırlanmasına karar verme yetkisi hangi toplantı için açıkça düzenlenmiştir?**",
+  "dogru": [
+   "Salıverilme öncesi değerlendirmenin yapıldığı son toplantı"
+  ],
+  "yanlis": [
+   "Salıverilme öncesi değerlendirmenin yapıldığı ilk toplantı",
+   "İlk gözlem kararının alındığı kurul toplantısı",
+   "Yerleştirmeden sonra yapılan ilk ara değerlendirme toplantısı",
+   "İyileştirme planının ilk kez görüşüldüğü toplantı"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesinin 6. fıkrası ek bilgi toplama yetkisini salıverilme öncesi son değerlendirme toplantısı için açıkça tanır. Kurul son aşamada da rapor isteyebilir. İlk toplantı geçince artık araştırma yapılamayacağı düşüncesi bu yüzden hatalıdır.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "koşullu salıverilme öncesindeki değerlendirmenin yapıldığı son toplantıda hükümlü hakkında inceleme ya da araştırma yapılmasına veya rapor tanzim edilmesine karar verebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:90096"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-041",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 17/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "17",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Kurulun gerekçeli kararında başvuru yolu, başvurulacak merci ve süre gösterilmiştir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre başvuruya ilişkin hangi bilgi de açıkça yazılmalıdır?**",
+  "dogru": [
+   "Başvurunun şekli"
+  ],
+  "yanlis": [
+   "Başvuru bedeli",
+   "İnceleme süresi",
+   "İnceleme tarihi",
+   "Dosya numarası",
+   "Başvurunun maliyeti",
+   "Başvurunun kayıt tarihi"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 17. maddesinin 1. fıkrası başvurunun nereye ve ne zamana kadar yapılacağının yanında nasıl yapılacağının da açıklanmasını ister. Merci ve süre kararda zaten vardır. Eksik olan başvuru şeklidir, kararın ne zaman çıkacağı bu dört unsur arasında yer almaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "Kurul kararları gerekçeli olarak yazılır; karara karşı başvuru yolu, mercii, süresi ve şekli kararda açıkça belirtilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38402",
+   "ST:44388",
+   "ST:90020",
+   "ST:109662",
+   "ST:116949"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-042",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 17/2",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "17",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Açık kuruma ayrılma talebini değerlendiren kurul, hükümlünün iyi hâlli olmadığına karar vermiştir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre yeniden değerlendirme için öngörülen alt ve üst süre sınırları __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "3 ay ve 12 ay"
+  ],
+  "yanlis": [
+   "2 ay ve 12 ay",
+   "3 ay ve 9 ay",
+   "6 ay ve 12 ay",
+   "3 ay ve 18 ay",
+   "2 ay ve 6 ay",
+   "6 ay ve 18 ay"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 17. maddesinin 2. fıkrası en erken üç ay sonra yeniden değerlendirmeye izin verir. Bir yıllık üst sınır on iki aya karşılık gelir. Altıncı ayda değerlendirme yapılabilir, ancak altı ay bekleme zorunluluğu yoktur.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "Yeniden değerlendirme süresi (Değişik ibare:RG-10/11/2021-31655) üç aydan az, bir yıldan fazla olamaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60711",
+   "KS:60713",
+   "ST:44336"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-043",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 17/2",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "17",
+    "fikra": "2"
+   }
+  ],
+  "soru": "İyi hâl değerlendirmesi olumsuz sonuçlanan hükümlünün iyileştirme planı güncellenerek kendisine tebliğ edilecektir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu planı hazırlayan iki servis hangileridir?**",
+  "dogru": [
+   "Eğitim ve öğretim ile psiko-sosyal yardım"
+  ],
+  "yanlis": [
+   "Güvenlik ve gözetim ile psiko-sosyal yardım",
+   "Güvenlik ve gözetim ile eğitim ve öğretim",
+   "Yönetim ile psiko-sosyal yardım",
+   "Yönetim ile eğitim ve öğretim",
+   "Sağlık ile güvenlik ve gözetim"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 17. maddesinin 2. fıkrası güncellenecek planı hazırlayan iki servisi belirtir. Psiko-sosyal yardıma eğitim ve öğretim servisi eşlik eder. Güvenlik ve gözetim servisinin değerlendirme raporlarında görev alması, onu bu planın hazırlayıcısı yapmaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "Hakkında olumsuz karar verilen hükümlü hakkında psiko-sosyal yardım servisi ile eğitim ve öğretim servisince hazırlanan iyileştirme planı revize edilerek hükümlüye tebliğ edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60715"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-044",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 17/4",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "17",
+    "fikra": "4"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre kurul kararının hükümlüye tebliğ edilen kâğıt nüshasında aşağıdakilerden hangisi __yer almaz__?**",
+  "dogru": [
+   "Üyenin sicil numarası"
+  ],
+  "yanlis": [
+   "Kararın verildiği tarih",
+   "Kurul kararının numarası",
+   "Kurum mührü",
+   "Aslı gibidir kaşesi",
+   "Sekretarya görevlisinin ıslak imzası"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 17. maddesinin 4. fıkrası kararın tanınmasını sağlayan bilgileri korurken görevlilerin kimlik bilgilerini gizler. Bu yüzden karar numarası yazılırken kurul üyesinin sicil numarası yazılmaz. İki numaranın hangi kişiye veya belgeye ait olduğuna dikkat edilmelidir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "İdare ve gözlem kurulu kararının hükümlüye tebliğ edilen nüshasında karar tarihi, numarası, “ASLI GİBİDİR” kaşesi ve kurum mührü ile ismi yazılmaksızın sekretaryada görevli bir personelin ıslak imzası yer alır; kurul başkanı, kurul üyeleri, sekretarya personeli ile raporları hazırlayan görevlilerin adı, soyadı, sicil ve unvan bilgileri yer almaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60716",
+   "KS:86878",
+   "ST:38430",
+   "ST:90162"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-045",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 17/4",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "17",
+    "fikra": "4"
+   }
+  ],
+  "soru": "Kurul kararının hükümlüye verilecek nüshası kâğıt üzerinde hazırlanmıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu nüshaya adı yazılmadan kim ıslak imza atar?**",
+  "dogru": [
+   "Sekretaryada görevli bir personel"
+  ],
+  "yanlis": [
+   "Toplantıya başkanlık eden görevli",
+   "Raporu düzenleyen servis sorumlusu",
+   "En kıdemli kurul üyesi",
+   "Kurumun birinci müdürü"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 17. maddesinin 4. fıkrası tebliğ nüshasının imzasını sekretaryada görevli bir personele bırakır. Başkanın toplantıyı yönetmesi, tebliğ nüshasının imzasını ona yüklemez. İmza bulunur ama imzalayanın adı yazılmaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "ismi yazılmaksızın sekretaryada görevli bir personelin ıslak imzası yer alır",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:44372",
+   "ST:90099"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-046",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 17/4",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "17",
+    "fikra": "4"
+   }
+  ],
+  "soru": "Kurul kararının hükümlüye elektronik ortamda tebliği planlanmaktadır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu yöntem için kurum yönünden açıkça aranan koşul hangisidir?**",
+  "dogru": [
+   "Teknik altyapının kurulmuş olması"
+  ],
+  "yanlis": [
+   "Açık kurum statüsünde bulunması",
+   "Bünyesinde gözlem merkezi kurulmuş olması",
+   "Başsavcılıktan genel izin alınmış olması",
+   "Elektronik arşive geçişin tamamlanması"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 17. maddesinin 4. fıkrası elektronik tebliği kurumun gerekli teknik altyapıya sahip olmasına bağlar. Belgelerin elektronik arşivde tutulması tek başına tebliğ altyapısının hazır olduğunu göstermez. Altyapı kurulduğunda da yönetmelik bu yöntemi zorunlu kılmaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "Bu tebliğ işlemi, teknik altyapının kurulu olduğu kurumlarda elektronik ortamda yapılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:44404"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-047",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 18/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "18",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre idare ve gözlem kurulunun sekretarya birimi hangi görevlinin sorumluluğunda kurulur?**",
+  "dogru": [
+   "İyileştirmeden sorumlu ikinci müdürün"
+  ],
+  "yanlis": [
+   "Eğitim hizmetlerinden sorumlu ikinci müdürün",
+   "Güvenlik ve gözetimden sorumlu ikinci müdürün",
+   "Personel işlemlerinden sorumlu ikinci müdürün",
+   "İnfaz işlemlerinden sorumlu ikinci müdürün"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 18. maddesinin 1. fıkrası sorumluyu belirlerken ikinci müdürün görev alanını esas alır. Sekretarya iyileştirme işlerini yürüten ikinci müdüre bağlıdır. Eğitim hizmetlerinden sorumlu olmak tek başına bu yetkiyi sağlamaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "iyileştirmeden sorumlu ikinci müdürün sorumluluğunda müstakil bir sekretarya birimi oluşturularak bu birimde yeterince personel görevlendirilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60718",
+   "ST:38421",
+   "ST:38461",
+   "ST:44309",
+   "ST:44390",
+   "ST:90064",
+   "ST:90147"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-048",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 18/2",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "18",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Servisler kendi puanlarını idare ve gözlem kurulu sekretaryasına iletmiştir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre sekretarya bunları birleştirerek hangi iki puanı hesaplar?**",
+  "dogru": [
+   "Dönem ve gelişim puanlarını"
+  ],
+  "yanlis": [
+   "Servis ve gelişim puanlarını",
+   "Dönem ve risk puanlarını",
+   "Gelişim ve disiplin puanlarını",
+   "Risk ve güvenlik puanlarını",
+   "Servis ve dönem puanlarını"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 18. maddesinin 2. fıkrası hesaplamanın girdisiyle sonucunu ayırır. Servis puanları sekretaryaya hazır gelir. Sekretarya bu puanlardan dönem ve gelişim puanlarını elde eder, servis puanını yeniden belirlemez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "ilgili servislerden gelen servis puanlarını birleştirerek dönem puanı ve gelişim puanı hesaplamasını yapar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60721",
+   "ST:44379",
+   "ST:90040"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-049",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 18/3",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "18",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Kurul toplantısı 20 Mayıs’ta yapılacaktır. Son bir ay içinde hükümlü için yeni bir gözlem veya gelişim değerlendirme raporu hazırlanmamıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre ilgili servislerin değerlendirmeyi tamamlaması gereken __en geç__ tarih hangisidir?**",
+  "dogru": [
+   "18 Mayıs"
+  ],
+  "yanlis": [
+   "15 Mayıs",
+   "16 Mayıs",
+   "17 Mayıs",
+   "19 Mayıs",
+   "20 Mayıs"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 18. maddesinin 3. fıkrası dosyanın tamamlanması için değerlendirmeyi toplantıdan en az iki gün önce yaptırmayı gerektirir. 20 Mayıs’tan iki gün geri gidilince 18 Mayıs bulunur. 19 Mayıs’a bırakılırsa toplantıya bir gün kalır.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "Dosyası idare ve gözlem kurulunda görüşülecek hükümlü hakkında son bir ay içerisinde hazırlanmış yeni tarihli gözlem değerlendirme raporları veya gelişim değerlendirme raporları yoksa kurul toplantısından en az 2 gün önce ilgili servislerin bu değerlendirmeyi yapmaları sağlanarak dosya ikmal edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60723",
+   "ST:38423"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-050",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 18/4",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "18",
+    "fikra": "4"
+   }
+  ],
+  "soru": "5275 sayılı Kanunun 89. maddesinin üçüncü fıkrası kapsamındaki kurul perşembe günü saat 14.00’te toplanacaktır. Acil bir durum yoktur. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre sekretarya toplantının gününü, saatini ve gündemini üyelere __en geç__ ne zaman bildirmelidir?**",
+  "dogru": [
+   "Salı saat 14.00’te"
+  ],
+  "yanlis": [
+   "Salı saat 16.00’da",
+   "Çarşamba saat 10.00’da",
+   "Çarşamba saat 14.00’te",
+   "Pazartesi saat 14.00’te",
+   "Salı saat 12.00’de"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 18. maddesinin 4. fıkrası olağan toplantılarda bildirim ile toplantı arasında en az 48 saat bırakır. Perşembe saat 14.00’ten iki tam gün geri sayıldığında salı saat 14.00’e ulaşılır. Çarşamba aynı saatte yapılacak bildirim yalnız 24 saat sağlar.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "kurul sekretaryası tarafından acil durumlar hariç en az 48 saat önce kurul üyelerine bildirilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60724",
+   "KS:87166",
+   "ST:38410",
+   "ST:44349",
+   "ST:90015",
+   "ST:90100",
+   "ST:90187"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-051",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 18/5",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "18",
+    "fikra": "5"
+   }
+  ],
+  "soru": "İdare ve gözlem kurulu toplantısı sona ermiş, sekretarya tutanağı hazırlamıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre sekretarya bu tutanağı kimlere imzalatır?**",
+  "dogru": [
+   "Kurul üyelerine"
+  ],
+  "yanlis": [
+   "Sekretarya personeline",
+   "Rapor hazırlayan görevlilere",
+   "Servis sorumlularına",
+   "Kurumda görevli idare memurlarına"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 18. maddesinin 5. fıkrası tutanağın yazılmasını sekretaryaya, imzalanmasını kurul üyelerine bırakır. Belgeyi hazırlayan personelin imzası üyelerin imzasının yerini tutmaz. Hükümlüye verilecek karar nüshası ise farklı bir belgedir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "toplantı tutanaklarını yazar, kurul üyelerine imzalatır",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38374",
+   "ST:44406",
+   "ST:90174"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-052",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "zor",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 18/6",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "18",
+    "fikra": "6"
+   }
+  ],
+  "soru": "İzleme kurulu üyesi, 5275 sayılı Kanunun 89. maddesinin üçüncü fıkrasına göre oluşturulan kurulun pazartesi günü iki, salı günü bir toplantısına katılmıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu katılımın toplam huzur hakkını bulmak için memur maaş katsayısı hangi sayıyla çarpılmalıdır?**",
+  "dogru": [
+   "1000"
+  ],
+  "yanlis": [
+   "500",
+   "750",
+   "1250",
+   "1500",
+   "2000"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 18. maddesinin 6. fıkrası ödemede katılım gününü esas alır. Pazartesinin iki oturumu bir gün sayılır. Salı da eklenince iki gün için 2 × 500 = 1000 elde edilir. 1500 sonucu aynı günü iki kez sayar.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTertip=5",
+  "mevzuatAlinti": "izleme kurulundan katılan üyelere, katıldıkları her bir toplantı günü için memur maaş katsayısının (500) rakamı ile çarpımı sonucu bulunacak miktarda huzur hakkı",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60727"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

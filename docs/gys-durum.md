@@ -6,10 +6,10 @@ Son üretim: 2026-12-28
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **37963**
+- Toplam kayıt (dosyalar arası kopya dahil): **37983**
 - Benzersiz etkin soru kimliği: **18251**
 - Aktif (`pasif` değil): **18251**
-- Pasif (karantina/bekleyen dâhil): **19712**
+- Pasif (karantina/bekleyen dâhil): **19732**
 - `durum: ajan_kuyruk` olan: **0**
 - Yerel yayın paketindeki 18251 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
@@ -20,12 +20,12 @@ Son üretim: 2026-12-28
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14276 |
 | `(belirtilmemiş)` | 1595 |
 | `guven-esigi-altinda` | 1133 |
-| `puanlama-bekliyor` | 447 |
+| `puanlama-bekliyor` | 460 |
 | `sistemde-tekrar` | 388 |
 | `yeniden-inceleme-bekliyor` | 361 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
-| `kapsam-disi` | 160 |
+| `kapsam-disi` | 167 |
 | `sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 149 |
 | `tebligat-yonetmeligi-kaynak-incelemede` | 141 |
 | `sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut` | 67 |
@@ -130,7 +130,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-aktarim-adalet-matematik.json` | 12 | 0 | 12 | 0 |
 | `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-cte-4675.json` | 19 | 0 | 19 | 0 |
-| `gys-sorular-aktarim-cte-gozlem.json` | 32 | 0 | 32 | 0 |
+| `gys-sorular-aktarim-cte-gozlem.json` | 52 | 0 | 52 | 0 |
 | `gys-sorular-aktarim-cte-odul.json` | 20 | 0 | 20 | 0 |
 | `gys-sorular-aktarim-hat-2577.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-hat-2709.json` | 13 | 0 | 13 | 0 |
