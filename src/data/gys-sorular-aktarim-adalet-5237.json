@@ -448,7 +448,8 @@
       "kamusinav_sorular.txt"
     ],
     "kaynakSoruIds": [
-      "KS:60640"
+      "KS:60640",
+      "KS:40164"
     ]
   },
   {
@@ -2387,7 +2388,8 @@
       "kamusinav_sorular.txt"
     ],
     "kaynakSoruIds": [
-      "KS:60608"
+      "KS:60608",
+      "KS:40099"
     ]
   },
   {
@@ -6295,6 +6297,328 @@
     "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 68- (1) Bu maddede yazılı cezalar aşağıdaki sürelerin geçmesiyle infaz edilmez: a) Ağırlaştırılmış müebbet hapis cezalarında kırk yıl. b) Müebbet hapis cezalarında otuz yıl. c) Yirmi yıl ve daha fazla süreli hapis cezalarında yirmidört yıl. d) Beş yıldan fazla hapis cezalarında yirmi yıl. e) Beş yıla kadar hapis ve adlî para cezalarında on yıl. (2) Fiili işlediği sırada oniki yaşını doldurmuş olup da onbeş yaşını doldurmamış olanlar hakkında, bu sürelerin yarısının; onbeş yaşını doldurmuş olup da onsekiz yaşını doldurmamış olan kişiler hakkında ise, üçte ikisinin geçmesiyle ceza infaz edilmez. (5) Ceza zamanaşımı, hükmün kesinleştiği veya infazın herhangi bir suretle kesintiye uğradığı günden itibaren işlemeye başlar ve kalan ceza miktarı esas alınarak süre hesaplanır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-161",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/1, 50/2, 50/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Daha önce hapis cezasına mahkûm edilmemiş otuz yaşındaki bir kişi için kanunda hapis veya adli para cezası öngörülmüştür. Mahkeme hapsi seçmiş ve yirmi beş gün hapse hükmetmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme bu cezayı seçenek yaptırıma çevirirken nasıl hareket etmelidir?**",
+    "dogru": [
+      "Adli para cezası dışında bir seçenek yaptırıma çevirmelidir."
+    ],
+    "yanlis": [
+      "Adli para cezası ile diğer seçenek yaptırımlar arasında serbestçe seçim yapmalıdır.",
+      "Hapis cezası otuz günü aşmadığından adli para cezasına çevirmelidir.",
+      "Hapsi başlangıçta seçtiği için seçenek yaptırım uygulamadan cezayı infaza bırakmalıdır.",
+      "Hükümlü talep ederse hapis cezasını adli para cezasına çevirmelidir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin üçüncü fıkrası, önceki hapis mahkûmiyeti bulunmayan kişiye verilen yirmi beş günlük hapsin çevrilmesini zorunlu tutar. İkinci fıkra ise başlangıçta seçilmeyen adli para cezasına sonradan dönülmesini engeller. Mahkeme bu yüzden başka bir seçenek yaptırım belirler.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 50- (1) Kısa süreli hapis cezası, suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; a) Adlî para cezasına, b) Mağdurun veya kamunun uğradığı zararın aynen iade, suçtan önceki hale getirme veya tazmin suretiyle, tamamen giderilmesine, c) En az iki yıl süreyle, bir meslek veya sanat edinmeyi sağlamak amacıyla, gerektiğinde barınma imkanı da bulunan bir eğitim kurumuna devam etmeye, d) Mahkûm olunan cezanın yarısından bir katına kadar süreyle, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, e) Sağladığı hak ve yetkiler kötüye kullanılmak suretiyle veya gerektirdiği dikkat ve özen yükümlülüğüne aykırı davranılarak suç işlenmiş olması durumunda; mahkûm olunan cezanın yarısından bir katına kadar süreyle, ilgili ehliyet ve ruhsat belgelerinin geri alınmasına, belli bir meslek ve sanatı yapmaktan yasaklanmaya, f) Mahkûm olunan cezanın yarısından bir katına kadar süreyle ve gönüllü olmak koşuluyla kamuya yararlı bir işte çalıştırılmaya, çevrilebilir. (2) Suç tanımında hapis cezası ile adlî para cezasının seçenek olarak öngörüldüğü hallerde, hapis cezasına hükmedilmişse; bu ceza artık adlî para cezasına çevrilmez. (3) Daha önce hapis cezasına mahkûm edilmemiş olmak koşuluyla, mahkûm olunan otuz gün ve daha az süreli hapis cezası ile fiili işlediği tarihte onsekiz yaşını doldurmamış veya altmışbeş yaşını bitirmiş bulunanların mahkûm edildiği bir yıl veya daha az süreli hapis cezası, birinci fıkrada yazılı seçenek yaptırımlardan birine çevrilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:128008"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-162",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/5, 50/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "5"
+      },
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "6"
+      }
+    ],
+    "soru": "Kısa süreli hapis cezası seçenek tedbire çevrilen hükümlü, usulüne uygun tebligat üzerine tedbire başlamış ancak geçerli bir engeli olmaksızın devam etmeyi bırakmıştır. İnfaz hâkimliği hapsin kısmen infazına karar vermiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu kararın infazı ve tedbirin asıl mahkûmiyet sayılması hakkında hangi değerlendirme doğrudur?**",
+    "dogru": [
+      "Karar derhal infaz edilir, tedbir asıl mahkûmiyet sayılmaz."
+    ],
+    "yanlis": [
+      "Karar derhal infaz edilir, tedbir asıl mahkûmiyet sayılmaya devam eder.",
+      "Yeni bir otuz günlük süre verilir, tedbir asıl mahkûmiyet sayılır.",
+      "İnfaz tedbir süresinin sonuna bırakılır, tedbir asıl mahkûmiyet sayılmaz.",
+      "Yeni bir otuz günlük süre verilir, tedbir asıl mahkûmiyet sayılmaz."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinin altıncı fıkrası, tedbire başlayıp devam etmeyen hükümlü için de infaz kararının derhal uygulanmasını öngörür. Aynı fıkra, çevrilen tedbiri asıl mahkûmiyet kabul eden beşinci fıkrayı bu durumda devre dışı bırakır. Başlangıçta tanınan otuz gün yeniden verilmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(5) Uygulamada asıl mahkûmiyet, bu madde hükümlerine göre çevrilen adlî para cezası veya tedbirdir. (6) Hüküm kesinleştikten sonra Cumhuriyet savcılığınca yapılan tebligata rağmen otuz gün içinde seçenek tedbirin gereklerinin yerine getirilmesine başlanmaması veya başlanıp da devam edilmemesi halinde, infaz hâkimliği kısa süreli hapis cezasının tamamen veya kısmen infazına karar verir ve bu karar derhal infaz edilir. Bu durumda, beşinci fıkra hükmü uygulanmaz.【8†[9]】【9†[10]】",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:136713"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-163",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Fiili işlediğinde otuz yaşında olan sanık iki yıl hapse mahkûm edilmiştir. Önceki tek mahkûmiyeti kasıtlı bir suçtan tam üç ay hapistir. Mahkeme sanığın yargılama sürecindeki pişmanlığı nedeniyle yeniden suç işlemeyeceği kanaatindedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre erteleme bakımından hangi sonuç doğar?**",
+    "dogru": [
+      "Mahkeme iki yıllık hapis cezasını erteleyebilir."
+    ],
+    "yanlis": [
+      "Mahkeme iki yıllık hapis cezasını ertelemek zorundadır.",
+      "Önceki üç aylık mahkûmiyet ertelemeye engeldir.",
+      "Yeni cezanın tam iki yıl olması ertelemeye engeldir.",
+      "Erteleme için önceki mahkûmiyetin taksirli suçtan olması gerekir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin birinci fıkrası iki yıllık cezayı erteleme kapsamına alır. Önceki kasıtlı suçtan verilen hapsin üç ayı aşması engel oluşturur, tam üç ay bu sınırı aşmaz. Koşullar gerçekleşse de erteleme mahkemenin takdirindedir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 51- (1) İşlediği suçtan dolayı iki yıl veya daha az süreyle hapis cezasına mahkûm edilen kişinin cezası ertelenebilir. Bu sürenin üst sınırı, fiili işlediği sırada onsekiz yaşını doldurmamış veya altmışbeş yaşını bitirmiş olan kişiler bakımından üç yıldır. Ancak, erteleme kararının verilebilmesi için kişinin; a) Daha önce kasıtlı bir suçtan dolayı üç aydan fazla hapis cezasına mahkûm edilmemiş olması, b) Suçu işledikten sonra yargılama sürecinde gösterdiği pişmanlık dolayısıyla tekrar suç işlemeyeceği konusunda mahkemede bir kanaatin oluşması, gerekir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:136782"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-164",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Mahkeme, fiil tarihinde otuz yaşında olan bir kişinin sekiz aylık hapis cezasını ertelemiştir. Başka bir dosyada ise fiil tarihinde altmış altı yaşında olan bir kişinin iki yıl altı aylık hapis cezası ertelenmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu dosyalarda belirlenebilecek __en kısa__ denetim süreleri __sırasıyla__ kaç aydır?**",
+    "dogru": [
+      "12 ve 30"
+    ],
+    "yanlis": [
+      "8 ve 30",
+      "12 ve 12",
+      "12 ve 36",
+      "30 ve 36"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin üçüncü fıkrası denetim süresini bir yıldan başlatır ve hükmedilen hapis süresinin altına inilmesine izin vermez. İlk dosyada sekiz ay yerine on iki ay esas alınır. İkinci dosyada ise otuz aylık hapis daha yüksek bir alt sınır getirir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Cezası ertelenen hükümlü hakkında, bir yıldan az, üç yıldan fazla olmamak üzere, bir denetim süresi belirlenir. Bu sürenin alt sınırı, mahkûm olunan ceza süresinden az olamaz.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:137007"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-165",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/7",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "7"
+      }
+    ],
+    "soru": "Cezası ertelenen iki hükümlüden ilki denetim süresinde kasıtlı bir suç işlemiştir. İkincisi ise kendisine yüklenen yükümlülüklere uymamakta ısrar etmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ertelenen cezanın infaz kurumunda çektirilmesine karar verilebilmesi için infaz hâkiminin uyarısı hangi durumda kanuni koşuldur?**",
+    "dogru": [
+      "Yükümlülüklere uymamakta ısrar edilmesi hâlinde"
+    ],
+    "yanlis": [
+      "Denetim süresinde kasıtlı bir suç işlenmesi hâlinde",
+      "Her iki durumda da cezanın tamamı çektirilecekse",
+      "Her iki durumda da cezanın bir kısmı çektirilecekse",
+      "Kasıtlı suç nedeniyle ayrıca hapis cezasına hükmedilmesi hâlinde"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin yedinci fıkrası, yükümlülüğe aykırılığın infaz hâkiminin uyarısına rağmen sürmesini arar. Denetim süresinde kasıtlı suç işlenmesi ise ayrı bir nedendir. Uyarı koşulu, cezanın ne kadarının kurumda çektirileceğine göre değişmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(7) Hükümlünün denetim süresi içinde kasıtlı bir suç işlemesi veya kendisine yüklenen yükümlülüklere, infaz hâkiminin uyarısına rağmen, uymamakta ısrar etmesi halinde; ertelenen cezanın kısmen veya tamamen infaz kurumunda çektirilmesine infaz hâkimliğince karar verilir.【11†[12]】",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "ST:128027"
+    ],
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-166",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Cezaları ertelenen iki yetişkinden birinin mesleği yoktur. Diğeri ise terzidir. Mahkeme ilkine bir meslek kazandırmak, ikinciye de aynı mesleği yapan birinin gözetiminde çalışarak denetim süresini geçirme olanağı sağlamak istemektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu hükümlüler için __sırasıyla__ hangi yükümlülükler belirlenebilir?**",
+    "dogru": [
+      "Eğitim programına devam ve ücret karşılığında çalışma"
+    ],
+    "yanlis": [
+      "Eğitim programına devam ve ücret almadan çalışma",
+      "Ücret karşılığında çalışma ve eğitim programına devam",
+      "Kamuya yararlı bir işte ücretsiz çalışma ve eğitim programına devam",
+      "Gözetim altında ücretli çalışma ve bağımsız olarak meslek icrası"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin dördüncü fıkrası mesleği bulunmayan yetişkinin eğitim programına devamına imkân verir. Meslek sahibi terzi ise aynı işi yapan kişinin gözetiminde ücret karşılığında çalıştırılabilir. Gözetim altında çalışılması ücret koşulunu kaldırmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Denetim süresi içinde; a) Bir meslek veya sanat sahibi olmayan hükümlünün, bu amaçla bir eğitim programına devam etmesine, b) Bir meslek veya sanat sahibi hükümlünün, bir kamu kurumunda veya özel olarak aynı meslek veya sanatı icra eden bir başkasının gözetimi altında ücret karşılığında çalıştırılmasına, c) Onsekiz yaşından küçük olan hükümlülerin, bir meslek veya sanat edinmelerini sağlamak amacıyla, gerektiğinde barınma imkanı da bulunan bir eğitim kurumuna devam etmesine, mahkemece karar verilebilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-167",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 50/1, 51/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "50",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "2"
+      }
+    ],
+    "soru": "İlk dosyada mahkeme kısa süreli hapsi mağdurun zararının tamamen giderilmesine çevirmiştir. İkinci dosyada hapis cezasının ertelenmesi mağdurun zararının tamamen giderilmesi koşuluna bağlanmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre zararın giderilmesi bu iki kararda __sırasıyla__ hangi işlevi görür?**",
+    "dogru": [
+      "Seçenek yaptırım ve erteleme koşulu"
+    ],
+    "yanlis": [
+      "Erteleme koşulu ve seçenek yaptırım",
+      "Denetim yükümlülüğü ve seçenek yaptırım",
+      "Seçenek yaptırım ve takdiri indirim nedeni",
+      "Takdiri indirim nedeni ve erteleme koşulu"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 50. maddesinde zarar giderimi kısa süreli hapsin yerine geçebilir. İkinci dosyada ise 51. madde uyarınca hapis cezası korunur ve erteleme zarar giderimine bağlanır. İki kararı ayıran, tazminatın hapsin yerini alıp almamasıdır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 50- (1) Kısa süreli hapis cezası, suçlunun kişiliğine, sosyal ve ekonomik durumuna, yargılama sürecinde duyduğu pişmanlığa ve suçun işlenmesindeki özelliklere göre; a) Adlî para cezasına, b) Mağdurun veya kamunun uğradığı zararın aynen iade, suçtan önceki hale getirme veya tazmin suretiyle, tamamen giderilmesine, c) En az iki yıl süreyle, bir meslek veya sanat edinmeyi sağlamak amacıyla, gerektiğinde barınma imkanı da bulunan bir eğitim kurumuna devam etmeye, d) Mahkûm olunan cezanın yarısından bir katına kadar süreyle, belirli yerlere gitmekten veya belirli etkinlikleri yapmaktan yasaklanmaya, e) Sağladığı hak ve yetkiler kötüye kullanılmak suretiyle veya gerektirdiği dikkat ve özen yükümlülüğüne aykırı davranılarak suç işlenmiş olması durumunda; mahkûm olunan cezanın yarısından bir katına kadar süreyle, ilgili ehliyet ve ruhsat belgelerinin geri alınmasına, belli bir meslek ve sanatı yapmaktan yasaklanmaya, f) Mahkûm olunan cezanın yarısından bir katına kadar süreyle ve gönüllü olmak koşuluyla kamuya yararlı bir işte çalıştırılmaya, çevrilebilir. (2) Cezanın ertelenmesi, mağdurun veya kamunun uğradığı zararın aynen iade, suçtan önceki hale getirme veya tazmin suretiyle tamamen giderilmesi koşuluna bağlı tutulabilir. Bu durumda, koşul gerçekleşinceye kadar cezanın infaz kurumunda çektirilmesine devam edilir. Koşulun yerine getirilmesi halinde, infaz hâkimi kararıyla hükümlü infaz kurumundan derhal salıverilir.【10†[11]】",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-168",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 51/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "51",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Denetim süresinde bir hükümlü eğitim kurumuna devam etmekte, diğeri ise bir ustanın yanında çalışmaktadır. İkisine de rehberlik etmesi için bir uzman görevlendirilmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre uzmanın hükümlülerin eğitim ve çalışma hayatıyla ilgili olarak görüşüp danışacağı kişiler __sırasıyla__ kimlerdir?**",
+    "dogru": [
+      "Eğitim kurumu yetkilileri ve yanında çalıştığı kişi"
+    ],
+    "yanlis": [
+      "Eğitim kurumu yetkilileri ve meslek odası başkanı",
+      "İnfaz kurumu müdürü ve yanında çalıştığı kişi",
+      "Hükümlünün aile bireyleri ve işyerinin bağlı olduğu meslek odası başkanı",
+      "Eğitim kurumunun bağlı olduğu il müdürü ve iş müfettişi"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 51. maddesinin beşinci fıkrası uzmanı hükümlünün eğitim gördüğü kurumun yetkililerine ve yanında çalıştığı kişilere yönlendirir. Bu nedenle ikinci hükümlü için görüşülecek kişi ustasıdır. Meslek odası başkanı, ustanın yerine geçmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(5) Mahkeme, denetim süresi içinde hükümlüye rehberlik edecek bir uzman kişiyi görevlendirebilir. Bu kişi, kötü alışkanlıklardan kurtulmasını ve sorumluluk bilinciyle iyi bir hayat sürmesini temin hususunda hükümlüye öğütte bulunur; eğitim gördüğü kurum yetkilileri veya nezdinde çalıştığı kişilerle görüşerek, istişarelerde bulunur; hükümlünün davranışları, sosyal uyumu ve sorumluluk bilincindeki gelişme hakkında üçer aylık sürelerle rapor düzenleyerek infaz hâkimine verir.",
     "kaynakTuru": "ozgun",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
