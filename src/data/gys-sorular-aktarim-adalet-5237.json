@@ -2843,5 +2843,189 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-077",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 38/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "38",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Ağırlaştırılmış müebbet hapis cezası gerektiren bir suçta azmettirenin kimliği bilinmemektedir. Fail, azmettirenin kim olduğunun ortaya çıkmasını sağlamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme bu nedenle cezada indirim uygulamayı seçerse fail hakkında hangi aralıkta hapis cezasına hükmedebilir?**",
+    "dogru": [
+      "20–25 yıl"
+    ],
+    "yanlis": [
+      "14–21 yıl",
+      "15–20 yıl",
+      "18–24 yıl",
+      "20–30 yıl"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 38. maddesinin üçüncü fıkrası, azmettirenin ortaya çıkarılmasını sağlayan faile yirmi yıldan yirmi beş yıla kadar hapis cezası verilmesine imkân tanır. On beş ila yirmi yıllık aralık müebbet hapis için düzenlenmiştir. Olayda ağırlaştırılmış müebbet söz konusudur.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Azmettirenin belli olmaması halinde, kim olduğunun ortaya çıkmasını sağlayan fail veya diğer suç ortağı hakkında ağırlaştırılmış müebbet hapis cezası yerine yirmi yıldan yirmibeş yıla kadar, müebbet hapis cezası yerine onbeş yıldan yirmi yıla kadar hapis cezasına hükmolunabilir. Diğer hallerde verilecek cezada, üçte bir oranında indirim yapılabilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:130845"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-078",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 38/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "38",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Süreli hapis cezası gerektiren bir suçta azmettirenin kimliğini ortaya çıkaran suç ortağı hakkında indirim yapılması değerlendirilmektedir. Azmettiren daha önce bilinmemektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu durumda mahkemenin indirim yetkisi nasıl düzenlenmiştir?**",
+    "dogru": [
+      "Cezada üçte bir oranında indirim yapılabilir."
+    ],
+    "yanlis": [
+      "Cezada yarı oranında indirim yapılması zorunludur.",
+      "Cezanın dörtte birinden dörtte üçüne kadarı indirilir.",
+      "Cezada üçte bir oranında indirim yapılması zorunludur.",
+      "Cezada altıda bir oranında indirim yapılabilir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 38. maddesinin üçüncü fıkrası süreli hapis bakımından üçte bir oranında indirim yapma yetkisi verir. Kimliğin ortaya çıkarılması indirimi zorunlu hâle getirmez. Dörtte birden dörtte üçe uzanan aralık ise bu hükümde yer almaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Azmettirenin belli olmaması halinde, kim olduğunun ortaya çıkmasını sağlayan fail veya diğer suç ortağı hakkında ağırlaştırılmış müebbet hapis cezası yerine yirmi yıldan yirmibeş yıla kadar, müebbet hapis cezası yerine onbeş yıldan yirmi yıla kadar hapis cezasına hükmolunabilir. Diğer hallerde verilecek cezada, üçte bir oranında indirim yapılabilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40125",
+      "KS:60590"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-079",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 39/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "39",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Suç işleme kararını vermiş bir kişiye fiilin nasıl gerçekleştirileceğini anlatan ve icrada kullanılan araçları temin eden kişi, suçun kanuni tanımındaki fiili birlikte gerçekleştirmemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yol gösterme ve araç sağlama __sırasıyla__ hangi iştirak biçimleri kapsamında değerlendirilir?**",
+    "dogru": [
+      "Yardım etme ve yardım etme"
+    ],
+    "yanlis": [
+      "Azmettirme ve yardım etme",
+      "Yardım etme ve müşterek faillik",
+      "Azmettirme ve müşterek faillik",
+      "Dolaylı faillik ve yardım etme"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 39. maddesinin ikinci fıkrasının (b) bendi hem yol göstermeyi hem kullanılan araçları sağlamayı yardım etme olarak düzenler. Bu nedenle yardım sorumluluğu yalnız maddi araç teminine indirgenemez. Suç işleme kararının daha önce verilmiş olması da yol göstermeyi azmettirmeden ayırır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Aşağıdaki hallerde kişi işlenen suçtan dolayı yardım eden sıfatıyla sorumlu olur: a) Suç işlemeye teşvik etmek veya suç işleme kararını kuvvetlendirmek veya fiilin işlenmesinden sonra yardımda bulunacağını vaat etmek. b) Suçun nasıl işleneceği hususunda yol göstermek veya fiilin işlenmesinde kullanılan araçları sağlamak. c) Suçun işlenmesinden önce veya işlenmesi sırasında yardımda bulunarak icrasını kolaylaştırmak.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-080",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 39/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "39",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Bir dosyada suça yardımın, icrayı kolaylaştıran bir davranışla gerçekleştiği ileri sürülmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre icrayı kolaylaştırma biçimindeki yardımın zamanı bakımından kanunda hangi iki dönem belirtilmiştir?**",
+    "dogru": [
+      "Suçun işlenmesinden önce veya işlenmesi sırasında"
+    ],
+    "yanlis": [
+      "Suçun işlenmesi sırasında veya tamamlanmasından sonra",
+      "Suçun tamamlanmasından sonra veya soruşturma sırasında",
+      "Suçun işlenmesinden önce veya hükmün kesinleşmesinden sonra",
+      "Soruşturma sırasında veya kovuşturma tamamlanmadan önce"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 39. maddesinin ikinci fıkrasının (c) bendi, suçun icrasını kolaylaştıran katkının suçtan önce ya da suç sırasında yapılmasını kapsar. Suç tamamlandıktan sonra ilk kez sunulan yardım bu bentteki zaman koşulunu karşılamaz. Sonradan yardım edileceğinin önceden vaat edilmesi ise aynı fıkranın (a) bendinde ayrıca düzenlenir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Aşağıdaki hallerde kişi işlenen suçtan dolayı yardım eden sıfatıyla sorumlu olur: a) Suç işlemeye teşvik etmek veya suç işleme kararını kuvvetlendirmek veya fiilin işlenmesinden sonra yardımda bulunacağını vaat etmek. b) Suçun nasıl işleneceği hususunda yol göstermek veya fiilin işlenmesinde kullanılan araçları sağlamak. c) Suçun işlenmesinden önce veya işlenmesi sırasında yardımda bulunarak icrasını kolaylaştırmak.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-081",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 35/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "35",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Mahkeme teşebbüs aşamasında kalan bir suçta uygulanacak cezanın kanuni aralık içindeki yerini belirleyecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre teşebbüse ilişkin hüküm bu değerlendirmede hangi ölçütü esas alır?**",
+    "dogru": [
+      "Meydana gelen zarar veya tehlikenin ağırlığını"
+    ],
+    "yanlis": [
+      "Failin suç işleme kararını verdiği tarihten geçen süreyi",
+      "Soruşturmanın tamamlanmasına kadar geçen zamanı",
+      "Failin yargılama sırasındaki ekonomik durumunu",
+      "Mağdurun şikâyet için beklediği sürenin uzunluğunu"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 35. maddesinin ikinci fıkrasında ölçüt, fiilin yol açtığı zararın veya tehlikenin ağırlığıdır. Zarar doğmamış olsa da meydana gelen tehlike değerlendirilebilir. Soruşturmanın uzun sürmesi bu tehlikenin ağırlığını göstermez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Suça teşebbüs halinde fail, meydana gelen zarar veya tehlikenin ağırlığına göre, ağırlaştırılmış müebbet hapis cezası yerine ondört yıldan yirmibir yıla kadar, müebbet hapis cezası yerine on yıldan onsekiz yıla kadar hapis cezası ile cezalandırılır. Diğer hallerde verilecek cezanın dörtte birinden dörtte üçüne kadarı indirilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "mevzuatDegisiklikTarihi": "2025-06-04"
   }
 ]
