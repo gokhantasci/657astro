@@ -295,3 +295,62 @@ Olağan üyeler ve kanunda onların yerine öngörülen kişiler bulunmamaktadı
 57 kimlik başka aktarımda bulunmadı. 82 seçenek birleşiminde bir kayıtlı doğru ve dört ayrı yanlış var. 14.473 arşiv çözümü ve 38.038 banka kaydında yeni açıklamalar için benzerlik eşiği aşılmadı. Yerel modül bulunamadığından biçim motoru ortak konumdan salt okunur çalıştırıldı. 26 kayıtta hata yok. 105 ve 106 için yaş istisnası ve ceza puanının tek sefer hesaplanması kontrol edildi. İYUK 0014 için K15 ortak başlangıç uyarısı var. Sürenin başlangıcı kökte zaten yer aldığından seçenekler sürelere indirilebilir.
 
 Paket ve durum doğrulaması, yedi bağımsız test dosyası ve 86 test geçti. Kapsam denetimi ve genel doğrulama çıktılarının özetleri öncekiyle aynı. 845 ihlal ve mevcut kategori ile kart hataları sürüyor. Merkezi API başlangıç ve kapanışta yanıt vermedi. Bulgular, yazışmalar ve Dot raporu doğrulanamadı. Etkin paket değişmedi. Sırada m. 33 kapsamındaki eşik puan istisnaları, tutukluların durumu, kurumlar arası birleştirme ve m. 34 raporları var.
+
+## Yedinci aktarım · Puanlama istisnaları, raporlar ve karar sonrası işlemler
+
+[Yönetmeliğin 33–38. maddeleri](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=36118&mevzuatTertip=5&mevzuatTur=KurumVeKurulusYonetmeligi) için 5 KS ve 56 ST kaydından 20 aday üretildi. 108–127 puansız ve pasif. 109 ve 110 için makul neden bulunmasının sonucu değiştirip değiştirmediği, 124 ve 125 için kararın kaldırılması ile yeniden değerlendirme zamanları ayrı ayrı sınanıyor.
+
+| Aday | Hüküm | Arşiv kimlikleri |
+|---|---|---|
+| akt-cte-gozlem-108 | 33/1 | ST:38411, ST:38465, ST:44319, ST:44389, ST:90013 |
+| akt-cte-gozlem-109 | 33/3, 33/4 | ST:44306, ST:90048 |
+| akt-cte-gozlem-110 | 33/4 | ST:44283, ST:110548 |
+| akt-cte-gozlem-111 | 33/7 | ST:38362, ST:90054, ST:90086, ST:90175 |
+| akt-cte-gozlem-112 | 33/7 | ST:90140, ST:116956 |
+| akt-cte-gozlem-113 | 33/7, 34/1 | ST:38435, ST:38454, ST:116959 |
+| akt-cte-gozlem-114 | 33/8 | ST:38407, ST:90160, ST:116965 |
+| akt-cte-gozlem-115 | 34/1 | KS:60829, ST:90180 |
+| akt-cte-gozlem-116 | 34/2 | KS:60831, ST:44340, ST:90033 |
+| akt-cte-gozlem-117 | 34/2 | KS:60834, ST:38363, ST:44384, ST:89992 |
+| akt-cte-gozlem-118 | 34/2 | KS:60836, ST:44318, ST:38401 |
+| akt-cte-gozlem-119 | 34/2 | KS:60838, ST:90126, ST:116932 |
+| akt-cte-gozlem-120 | 35/1 | ST:38389, ST:44382, ST:90153 |
+| akt-cte-gozlem-121 | 35/2 | ST:38396, ST:44332, ST:109667 |
+| akt-cte-gozlem-122 | 36/1 | ST:44278, ST:44345, ST:90066 |
+| akt-cte-gozlem-123 | 36/2 | ST:90094 |
+| akt-cte-gozlem-124 | 37/1 | ST:44288, ST:44347, ST:90082, ST:90128 |
+| akt-cte-gozlem-125 | 37/1 | ST:90035, ST:90045, ST:90053, ST:90108 |
+| akt-cte-gozlem-126 | 38/1 | ST:44293, ST:90031, ST:90107, ST:90170 |
+| akt-cte-gozlem-127 | 38/1 | ST:44353, ST:90102, ST:90181 |
+
+### Devlet Memurları Kanunu
+
+DeepSeek üretimi iki aday anahtar ve açıklama gösterilmeden çözüldü. [657 sayılı Kanun](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.657.pdf) ile karşılaştırılan iki yanıt da anahtarla uyumlu. Her ikisi de etkin bir kazanımı tekrarladığından pasif kaldı. Puan sırası doğruluk, kök, seçenekler ve açıklamadır.
+
+- **akt-657-0001 · KS:3934** · m. 14, velayeti altındaki çocuk. Açıklama velayet şartını koruyor. Komşular ve iş arkadaşları gibi uzak seçenekler ile çoğul akraba grupları yanıtı kolaylaştırıyor. 35+19+13+12 = 79. Asıl kayıt eh-adl-05163.
+- **akt-657-0002 · KS:3936** · m. 12, rayiç bedel. Brüt aylık, belirli zararların ödeme usulündeki sınırın hesabına girer. Açıklama bu ayrımı doğru kuruyor. Ortak ödeme ifadesi köke alınabilir. Defter değeri ile rayiç bedel farklı tutarlarda verilerek hangisinin kullanılacağı sorulabilir. 35+22+18+13 = 88. Asıl kayıt eh-adl-05201.
+
+### Komisyon açıklamaları · Bağımsız kabul bekleyen taslaklar
+
+[2802 sayılı Kanun m. 113–114](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2802.pdf) esas alındı. Kimlikler eh-adl-2802-onuncu-ckkstd40- ile başlar. Yedi etkin kaydın metinleri korunmuştur. Kaynakta üreten model bilgisi bulunmadığından bağımsız onay verilmedi.
+
+- **0028** · 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/a uyarınca başkanın yerine geçen asıl üye toplantıyı yönetir. Asıl üyenin kendi yerini ise yedek üye doldurur. Bu değişiklik savcının komisyondaki görevini etkilemez.
+- **0029** · Başsavcının yokluğunda savcılık görevini kimin yürüttüğüne bakılır. 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/a uyarınca vekâlet eden Cumhuriyet savcısı toplantıya katılır. Yedek hâkim ancak hâkim üyeliğinde doğan boşluğu doldurabilir.
+- **0030** · Bölge idare mahkemesi başkanının toplantıya gelememesi durumunda hazır bulunan iki asıl üyenin kıdemi karşılaştırılır. 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/b başkanlığı kıdemli asıl üyeye verir. Yedek üye başkanlığa geçen kişinin üyelik görevini üstlenir.
+- **0031** · 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113/2 uyarınca vekâlet ve yedek üyelik yolları da sonuçsuz kaldığında hâkimlerin kıdem sırasına başvurulur. Birinci sınıfa ayrılma incelemesine girip ayrılamayanlar hesaba katılmaz. Komisyon kalan hâkimlerin en kıdemlisinden başlanarak kurulur ve kıdemli olan başkanlık eder.
+- **0032** · 2802 sayılı Hâkimler ve Savcılar Kanunu m. 113, komisyon bürosu için bir yazı işleri müdürü öngörür. Müdür sayısı bellidir, memur sayısı ise ihtiyaca göre belirlenir. Hâkimler ve savcılar komisyon üyesi olarak görev yaptıklarından büro kadrosu hesabına girmez.
+- **0033** · 2802 sayılı Hâkimler ve Savcılar Kanunu m. 114/a uyarınca önce personelin atamasını kimin yaptığına bakılır. Örnekte atamayı Bakanlık doğrudan yaptığı için komisyonun kendi çevresindeki nakil yetkisi bu kişi için kullanılamaz. Adli yargıda çalışıyor olması tek başına komisyonu yetkili kılmaz.
+- **0035** · Sınavı kazanan adayın atanmasını komisyon teklif eder. 2802 sayılı Hâkimler ve Savcılar Kanunu m. 114 uyarınca ilk atama Bakanlığın onayıyla tamamlanır. Komisyonun kararında işlemi kesinleştirdiğini yazması eksik onayın yerine geçmez.
+
+**Seçenek incelemesi** · 0031, 0011 ile aynı eksikliği taşıyor. Kıdem sırası uygulanmadan önce birinci sınıfa ayrılma incelemesine tabi tutulup ayrılamayanlar dışarıda bırakılmalı. İki kimlik birlikte incelenmeli. 0033’te dört çeldirici personel grubu, tek yüklemli cevap ise anahtar. Aşağıdaki seçenek taslağı aynı kökle yeniden kör çözülecek.
+
+- Doğru aday — Doğrudan Bakanlıkça atandığı için komisyonun nakil yetkisi dışında kalır.
+- Yanlış adaylar — Adli yargıda çalıştığı için komisyon aynı çevrede naklini yapabilir. / Mahkeme başkanının görüşü alınırsa komisyon naklini yapabilir. / Personelin yazılı talebi üzerine komisyon aynı çevrede naklini yapabilir. / Hizmet gereği bulunduğunda komisyon doğrudan nakil kararı verebilir.
+
+### Kontroller ve sıradaki işler
+
+61 arşiv kimliği başka aktarımlarda kullanılmamış. 40 seçenek birleşiminde bir kayıtlı doğru ve dört farklı yanlış var. 14.473 ana arşiv çözümü ve 38.058 banka kaydı karşısında 20 yeni açıklama benzerlik eşiğini aşmadı. Yerel kural modülü eksik olduğundan ortak motor salt okunur çalıştırıldı. 115’te süre birimi köke taşındı. 22 kayıtta hata veya uyarı kalmadı. 110, 111 ve 126 için K12 bilgi notları elle incelendi. Makul nedenin etkisi, gönüllü katılım ve önceki eğitim değerlendirmesinin korunması ilgili fıkralarla uyumlu.
+
+Paket ve durum doğrulaması, yedi bağımsız test dosyası ve 86 test geçti. Etkin paket değişmedi. 845 kapsam ihlali ve genel doğrulama hatalarının çıktıları tur öncesiyle aynı. Merkezi API başlangıçta ve kapanışta yanıt vermedi. Bulgular, yazışmalar ve Dot raporu doğrulanamadı. Yayın yapılmadı.
+
+Sırada m. 39’daki başvuru yollarını 4675 havuzuyla karşılaştırmak, kalan eski kayıtları kazanımlara göre ayırmak ve komisyon taslaklarını bağımsız incelemek var.
