@@ -22913,40 +22913,42 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 53, 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 53/1,2",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "53"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 53 – (1) Kişi, kasten işlemiş olduğu suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak;\ne) Bir kamu kurumunun veya kamu kurumu niteliğindeki meslek kuruluşunun iznine tabi bir meslek veya sanatı, kendi sorumluluğu altında serbest meslek erbabı veya tacir olarak icra etmekten,\n(3) Mahkûm olduğu hapis cezası ertelenen veya denetimli serbestlik tedbiri uygulanarak cezası infaz edilen ya da koşullu salıverilen hükümlünün kendi altsoyu üzerindeki velayet, vesayet ve kayyımlık yetkileri açısından yukarıdaki fıkralar hükümleri uygulanmaz. Mahkûm olduğu hapis cezası ertelenen veya denetimli serbestlik tedbiri uygulanarak cezası infaz edilen ya da koşullu salıverilen hükümlü hakkında birinci fıkranın (e) bendinde söz konusu edilen hak yoksunluğunun uygulanmamasına karar verilebilir.\n(6) Belli bir meslek veya sanatın ya da trafik düzeninin gerektirdiği dikkat ve özen yükümlülüğüne aykırılık dolayısıyla işlenen taksirli suçtan mahkûmiyet halinde, üç aydan az ve üç yıldan fazla olmamak üzere, bu meslek veya sanatın icrasının yasaklanmasına ya da sürücü belgesinin geri alınmasına karar verilebilir. Yasaklama ve geri alma hükmün kesinleşmesiyle yürürlüğe girer ve süre, cezanın tümüyle infazından itibaren işlemeye başlar.\nMadde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
-    "soru": "TCK Birinci Kitap kapsamında Madde 53 bakımından doğru ifade hangisidir?",
+    "mevzuatAlinti": "Madde 53- (1) Kişi, kasten işlemiş olduğu suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak;\nd) Vakıf, dernek, sendika, şirket, kooperatif ve siyasi parti tüzel kişiliklerinin yöneticisi veya denetçisi olmaktan,\nyoksun bırakılır. (2) Kişi, işlemiş bulunduğu suç dolayısıyla mahkûm olduğu hapis cezasının infazı tamamlanıncaya kadar bu hakları kullanamaz.",
+    "soru": "Yetişkin bir dernek yöneticisi kasıtlı suçtan hapis cezasına mahkûm edilmiştir. Yöneticilik yetkisini kötüye kullanmamıştır. Hakkında istisna uygulanmamaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkûmiyetin kanuni sonucu olan dernek yöneticiliğinden yoksunluk hangi anda sona erer?**",
     "dogru": [
-      "Kişi, kasten işlediği suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; kamu görevi üstlenmekten, seçme ve seçilme ehliyetinden, velayet/vesayet/kayyımlık hizmetlerinden, vakıf-dernek-sendika-şirket-kooperatif-siyasi parti yöneticiliği veya denetçiliğinden ve izne tabi meslek veya sanatı kendi sorumluluğu altında icra etmekten yoksun bırakılır."
+      "Hapis cezasının infazı tamamlandığında"
     ],
     "yanlis": [
-      "İki yıl veya daha az süreli hapis cezası ertelenebilir.",
-      "Adlî para cezası, beş günden az ve kanunda aksine hüküm bulunmayan hallerde yediyüzotuz günden fazla olmamak üzere belirlenen tam gün sayısının, bir gün karşılığı miktarla çarpılması suretiyle hesaplanır.",
-      "İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir.",
-      "Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir."
+      "Mahkûmiyet hükmü kesinleştiğinde",
+      "Hükümlü ceza infaz kurumuna alındığında",
+      "Derneğin ilk olağan genel kurulu yapıldığında",
+      "Hapis cezasının yarısı infaz edildiğinde"
     ],
-    "aciklama": "Kaynak: Madde 53\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 3.\nHükmün özü: Kişi, kasten işlediği suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; kamu görevi üstlenmekten, seçme ve seçilme ehliyetinden, velayet/vesayet/kayyımlık hizmetlerinden, vakıf-dernek-sendika-şirket-kooperatif-siyasi parti yöneticiliği veya denetçiliğinden ve izne tabi meslek veya sanatı kendi sorumluluğu altında icra etmekten yoksun bırakılır.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 3. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Kişi, kasten işlediği suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; kamu görevi üstlenmekten, seçme ve seçilme ehliyetinden, velayet/vesayet/kayyımlık hizmetlerinden, vakıf-dernek-sendika-şirket-kooperatif-siyasi parti yöneticiliği veya denetçiliğinden ve izne tabi meslek veya sanatı kendi sorumluluğu altında icra etmekten yoksun bırakılır sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Kişi, kasten işlediği suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; kamu görevi üstlenmekten, seçme ve seçilme ehliyetinden, velayet/vesayet/kayyımlık hizmetlerinden, vakıf-dernek-sendika-şirket-kooperatif-siyasi parti yöneticiliği veya denetçiliğinden ve izne tabi meslek veya sanatı kendi sorumluluğu altında icra etmekten yoksun bırakılır.\nSınavda ölçülen kritik ayrım: Belli hakları kullanmaktan yoksun bırakılma kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 53 = Belli hakları kullanmaktan yoksun bırakılma.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 87,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 53. maddesinin ikinci fıkrası, kanuni hak yoksunluğunu hapis cezasının infazı tamamlanana kadar sürdürür. Derneğin genel kurul takvimi bu süreyi değiştirmez. Yetkinin kötüye kullanılması söz konusu olmadığından infaz sonrasında işleyen ek yasak burada gündeme gelmez.",
     "alintiKapsamEski": 0.385,
     "alintiKapsamYeni": 0.615,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:130906"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0051",
@@ -22960,37 +22962,40 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 54, 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 54/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "54"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
+        "madde": "54",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 54 – (1) İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı bir suçun işlenmesinde kullanılan veya suçun işlenmesine tahsis edilen ya da suçtan meydana gelen eşyanın müsaderesine hükmolunur. Suçun işlenmesinde kullanılmak üzere hazırlanan eşya, kamu güvenliği, kamu sağlığı veya genel ahlak açısından tehlikeli olması durumunda müsadere edilir. (Ek cümle: 24/11/2016-6763/11 md.) Eşyanın üzerinde iyiniyetli üçüncü kişiler lehine tesis edilmiş sınırlı ayni hakkın bulunması hâlinde müsadere kararı, bu hak saklı kalmak şartıyla verilir.\n(2) Birinci fıkra kapsamına giren eşyanın, ortadan kaldırılması, elden çıkarılması, tüketilmesi veya müsaderesinin başka bir surette imkansız kılınması halinde; bu eşyanın değeri kadar para tutarının müsaderesine karar verilir.\n(4) Üretimi, bulundurulması, kullanılması, taşınması, alım ve satımı suç oluşturan eşya, müsadere edilir.\nMadde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Eşya müsaderesi düzenlemesine ilişkin aşağıdaki ifadelerden hangisi TCK Madde 54 ile uyumludur?",
+    "mevzuatAlinti": "Madde 54- (1) İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı bir suçun işlenmesinde kullanılan veya suçun işlenmesine tahsis edilen ya da suçtan meydana gelen eşyanın müsaderesine hükmolunur. Suçun işlenmesinde kullanılmak üzere hazırlanan eşya, kamu güvenliği, kamu sağlığı veya genel ahlak açısından tehlikeli olması durumunda müsadere edilir. (Ek cümle: 24/11/2016-6763/11 md.) Eşyanın üzerinde iyiniyetli üçüncü kişiler lehine tesis edilmiş sınırlı ayni hakkın bulunması hâlinde müsadere kararı, bu hak saklı kalmak şartıyla verilir.",
+    "soru": "Bir kişi, arkadaşından ödünç aldığı fotoğraf makinesini kasıtlı bir suçta kullanmıştır. Makinenin sahibi iyiniyetli bir üçüncü kişidir. Makinenin bulundurulması hukuka uygundur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu makinenin eşya müsaderesi bakımından durumu nedir?**",
     "dogru": [
-      "İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir."
+      "İyiniyetli üçüncü kişiye ait olduğu için müsadere edilemez."
     ],
     "yanlis": [
-      "Adlî para cezası, beş günden az ve kanunda aksine hüküm bulunmayan hallerde yediyüzotuz günden fazla olmamak üzere belirlenen tam gün sayısının, bir gün karşılığı miktarla çarpılması suretiyle hesaplanır.",
-      "Kişi, kasten işlediği suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; kamu görevi üstlenmekten, seçme ve seçilme ehliyetinden, velayet/vesayet/kayyımlık hizmetlerinden, vakıf-dernek-sendika-şirket-kooperatif-siyasi parti yöneticiliği veya denetçiliğinden ve izne tabi meslek veya sanatı kendi sorumluluğu altında icra etmekten yoksun bırakılır.",
-      "Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir.",
-      "Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir."
+      "Suçta fiilen kullanıldığı için mülkiyeti devlete geçirilir.",
+      "Ödünç verildiği süreyle sınırlı olarak müsadere edilir.",
+      "Sahibinin rızasıyla teslim edildiği için tamamı müsadere edilir.",
+      "Kullanım karşılığı bedel makinenin sahibinden müsadere edilir."
     ],
-    "aciklama": "Kaynak: Madde 54\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 3.\nHükmün özü: İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 3. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir.\nSınavda ölçülen kritik ayrım: Eşya müsaderesi kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 54 = Eşya müsaderesi.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 54. maddesinin ilk fıkrası, kasıtlı suçta kullanılan eşyanın iyiniyetli üçüncü kişiye ait olması hâlinde maliki korur. Makineyi ödünç vermek mülkiyeti faile geçirmez. Bu yüzden suçta fiilen kullanılması tek başına müsadereye yetmez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20268"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0052",
@@ -23004,37 +23009,40 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 55, 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 55/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "55"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
+        "madde": "55",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 55 – (1) Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suçun işlenmesi için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançların müsaderesine karar verilir. Bu fıkra hükmüne göre müsadere kararı verilebilmesi için maddi menfaatin suçun mağduruna iade edilememesi gerekir.\n(2) Müsadere konusu eşya veya maddi menfaatlere elkonulamadığı veya bunların merciine teslim edilmediği hallerde, bunların karşılığını oluşturan değerlerin müsaderesine hükmedilir.\n(3) (Ek: 26/6/2009 – 5918/2 md.) Bu madde kapsamına giren eşyanın müsadere edilebilmesi için, eşyayı sonradan iktisap eden kişinin 22/11/2001 tarihli ve 4721 sayılı Türk Medenî Kanununun iyiniyetin korunmasına ilişkin hükümlerinden yararlanamıyor olması gerekir.\nMadde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "Türk Ceza Kanununun 55 uncu maddesinde yer alan Kazanç müsaderesi konusunda hangi seçenek doğrudur?",
+    "mevzuatAlinti": "Madde 55- (1) Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suçun işlenmesi için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançların müsaderesine karar verilir. Bu fıkra hükmüne göre müsadere kararı verilebilmesi için maddi menfaatin suçun mağduruna iade edilememesi gerekir.",
+    "soru": "Dolandırıcılıkla elde edilen para ele geçirilmiş, mağdur belirlenmiş ve paranın kendisine iadesinin mümkün olduğu anlaşılmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kazanç müsaderesi talebi nasıl değerlendirilmelidir?**",
     "dogru": [
-      "Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir."
+      "Mağdura iade mümkünse müsadere kararı verilemez."
     ],
     "yanlis": [
-      "Kişi, kasten işlediği suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; kamu görevi üstlenmekten, seçme ve seçilme ehliyetinden, velayet/vesayet/kayyımlık hizmetlerinden, vakıf-dernek-sendika-şirket-kooperatif-siyasi parti yöneticiliği veya denetçiliğinden ve izne tabi meslek veya sanatı kendi sorumluluğu altında icra etmekten yoksun bırakılır.",
-      "İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir.",
-      "Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.",
-      "Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır."
+      "Para suçtan elde edildiği için tamamı müsadere edilir.",
+      "Paranın yarısı mağdura ayrılıp kalanı müsadere edilir.",
+      "Önce müsadere kararı verilip iade talebi hukuk davasına bırakılır.",
+      "Mağdur ayrıca dava açana kadar para Hazineye gelir kaydedilir."
     ],
-    "aciklama": "Kaynak: Madde 55\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 3.\nHükmün özü: Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 3. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir.\nSınavda ölçülen kritik ayrım: Kazanç müsaderesi kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 55 = Kazanç müsaderesi.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 55. maddesinin ilk fıkrası, maddi menfaatin mağdura iade edilememesini kazanç müsaderesinin koşulu sayar. Olayda paranın sahibi bellidir ve iade mümkündür. Paranın suçtan elde edildiğinin saptanması bu koşulun yerini tutmaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:115338"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-det-0053",
@@ -23048,37 +23056,34 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 56, 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 56/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "56"
-      },
-      {
-        "kanun": "5237",
-        "madde": "3"
+        "madde": "56",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 56 – (1) Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.\nMadde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "TCK Genel Hükümler içinde Madde 56'in kurduğu temel kural aşağıdakilerden hangisidir?",
+    "mevzuatAlinti": "Madde 56- (1) Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.",
+    "soru": "Bir hâkim çocuklara özgü güvenlik tedbirlerinin türlerini ve nasıl uygulanacaklarını araştırmaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu iki konu hangi düzenlemede gösterilir?**",
     "dogru": [
-      "Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir."
+      "Her ikisi de ilgili kanunda"
     ],
     "yanlis": [
-      "İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir.",
-      "Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir.",
-      "Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır.",
-      "Önceden işlenen suçtan verilen hüküm kesinleştikten sonra yeni suç işlenirse tekerrür uygulanır; önceki cezanın infaz edilmiş olması gerekmez."
+      "Türler kanunda, uygulama usulü yönetmelikte",
+      "Türler yönetmelikte, uygulama usulü kanunda",
+      "Her ikisi de Bakanlık yönetmeliğinde",
+      "Türler kanunda, uygulama usulü genelgede"
     ],
-    "aciklama": "Kaynak: Madde 56\nHükmün bağlamı: TCK Birinci Kitap, Genel Hükümler, Ders 3.\nHükmün özü: Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.\nDoğru cevabın gerekçesi: Soruda ölçülen belirleyici unsur, tck birinci kitap, genel hükümler, ders 3. bakımından Kanunda kurulan şart, ölçü ve hukukî sonuçtur. Kaynak düzenleme Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir sonucunu öngörür. Bu nedenle işaretlenen cevap hükmün maddî unsurunu ve hukukî sonucunu birlikte doğru yansıtır.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.\nSınavda ölçülen kritik ayrım: Çocuklara özgü güvenlik tedbirleri kurumunu yakın maddelerdeki düzenlemelerden ayırmak.\nAklında kalsın: Madde 56 = Çocuklara özgü güvenlik tedbirleri.\nSoru tekniği: Doğrudan hüküm / süre-sayı-makam | Zorluk: Orta",
-    "guven": 90
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 56. maddesi, tedbirlerin hem kapsamını hem uygulama biçimini ilgili kanuna bırakır. Atıf yalnız tedbirlerin adlarıyla sınırlı değildir. Bu yüzden uygulama usulünü ayrı bir yönetmeliğe bırakan seçenek hükmü karşılamaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-det-0054",
@@ -26297,37 +26302,41 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
+    "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-08",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 53",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 53/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "53"
+        "madde": "53",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 53 – (1) Kişi, kasten işlemiş olduğu suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak;\n(3) Mahkûm olduğu hapis cezası ertelenen veya denetimli serbestlik tedbiri uygulanarak cezası infaz edilen ya da koşullu salıverilen hükümlünün kendi altsoyu üzerindeki velayet, vesayet ve kayyımlık yetkileri açısından yukarıdaki fıkralar hükümleri uygulanmaz. Mahkûm olduğu hapis cezası ertelenen veya denetimli serbestlik tedbiri uygulanarak cezası infaz edilen ya da koşullu salıverilen hükümlü hakkında birinci fıkranın (e) bendinde söz konusu edilen hak yoksunluğunun uygulanmamasına karar verilebilir.\n(5) Birinci fıkrada sayılan hak ve yetkilerden birinin kötüye kullanılması suretiyle işlenen suçlar dolayısıyla hapis cezasına mahkûmiyet halinde, ayrıca, cezanın infazından sonra işlemek üzere, hükmolunan cezanın yarısından bir katına kadar bu hak ve yetkinin kullanılmasının yasaklanmasına karar verilir. Bu hak ve yetkilerden birinin kötüye kullanılması suretiyle işlenen suçlar dolayısıyla sadece adlî para cezasına mahkûmiyet halinde, hükümde belirtilen gün sayısının yarısından bir katına kadar bu hak ve yetkinin kullanılmasının yasaklanmasına karar verilir. Hükmün kesinleşmesiyle icraya konan yasaklama ile ilgili süre, adlî para cezasının tamamen infazından itibaren işlemeye başlar.\n(6) Belli bir meslek veya sanatın ya da trafik düzeninin gerektirdiği dikkat ve özen yükümlülüğüne aykırılık dolayısıyla işlenen taksirli suçtan mahkûmiyet halinde, üç aydan az ve üç yıldan fazla olmamak üzere, bu meslek veya sanatın icrasının yasaklanmasına ya da sürücü belgesinin geri alınmasına karar verilebilir. Yasaklama ve geri alma hükmün kesinleşmesiyle yürürlüğe girer ve süre, cezanın tümüyle infazından itibaren işlemeye başlar.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu kapsamında güvenlik tedbirleri ve tekerrür bakımından aşağıdaki değerlendirmelerden hangisi kaynak düzenlemeye aykırıdır?",
+    "mevzuatAlinti": "Madde 53- (1) Kişi, kasten işlemiş olduğu suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak;\nd) Vakıf, dernek, sendika, şirket, kooperatif ve siyasi parti tüzel kişiliklerinin yöneticisi veya denetçisi olmaktan,\nyoksun bırakılır.",
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre kasten işlenen bir suçtan hapis cezasına mahkûmiyetin kanuni sonucu olarak sayılan hak yoksunlukları arasında hangisi __yer almaz__?**",
     "dogru": [
-      "Madde 53: Belli hakları kullanmaktan yoksun bırakılma: İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir."
+      "Dernek üyesi olmak"
     ],
     "yanlis": [
-      "Madde 59: Sınır dışı edilme: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.",
-      "Madde 60: Tüzel kişiler hakkında güvenlik tedbirleri: Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir.",
-      "Madde 54: Eşya müsaderesi: Eşya müsaderesi.",
-      "Madde 58: Suçta tekerrür ve özel tehlikeli suçlular: Suçta tekerrür ve özel tehlikeli suçlular."
+      "Dernek yöneticisi olmak",
+      "Vakıf denetçisi olmak",
+      "Kooperatif yöneticisi olmak",
+      "Sendika denetçisi olmak"
     ],
-    "aciklama": "Kaynak: Madde 53\nHükmün bağlamı: güvenlik tedbirleri ve tekerrür hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 53: Belli hakları kullanmaktan yoksun bırakılma: İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir.” biçimindedir. Kaynak hükümde doğru kural: Madde 53: Belli hakları kullanmaktan yoksun bırakılma: Kişi, kasten işlediği suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; kamu görevi üstlenmekten, seçme ve seçilme ehliyetinden, velayet/vesayet/kayyımlık hizmetlerinden, vakıf-dernek-sendika-şirket-kooperatif-siyasi parti yöneticiliği veya denetçiliğinden ve izne tabi meslek veya sanatı kendi sorumluluğu altında icra etmekten yoksun bırakılır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 53 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Kişi, kasten işlediği suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; kamu görevi üstlenmekten, seçme ve seçilme ehliyetinden, velayet/vesayet/kayyımlık hizmetlerinden, vakıf-dernek-sendika-şirket-kooperatif-siyasi parti yöneticiliği veya denetçiliğinden ve izne tabi meslek veya sanatı kendi sorumluluğu altında icra etmekten yoksun bırakılır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 53: Belli hakları kullanmaktan yoksun bırakılma: İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir.” biçimindedir. Kaynak hükümde doğru kural: Madde 53: Belli hakları kullanmaktan yoksun bırakılma: Kişi, kasten işlediği suçtan dolayı hapis cezasına mahkûmiyetin kanuni sonucu olarak; kamu görevi üstlenmekten, seçme ve seçilme ehliyetinden, velayet/vesayet/kayyımlık hizmetlerinden, vakıf-dernek-sendika-şirket-kooperatif-siyasi parti yöneticiliği veya denetçiliğinden ve izne tabi meslek veya sanatı kendi sorumluluğu altında icra etmekten yoksun bırakılır.\nSınavda ölçülen kritik ayrım: Madde 53: Belli hakları kullanmaktan yoksun bırakılma hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 53 = Belli hakları kullanmaktan yoksun bırakılma.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 53. maddesinin birinci fıkrasının (d) bendi, sayılan tüzel kişilerde yönetim ve denetim görevlerini kapsar. Derneğin yönetiminde görev almakla derneğe üye olmak farklıdır. Üyelik sıfatı bu bentte sayılmamıştır.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-1004-e4adf21c"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60627"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0008",
@@ -26651,37 +26660,42 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 54",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 54/3",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "54"
+        "madde": "54",
+        "fikra": "3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 54 – (1) İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı bir suçun işlenmesinde kullanılan veya suçun işlenmesine tahsis edilen ya da suçtan meydana gelen eşyanın müsaderesine hükmolunur. Suçun işlenmesinde kullanılmak üzere hazırlanan eşya, kamu güvenliği, kamu sağlığı veya genel ahlak açısından tehlikeli olması durumunda müsadere edilir. (Ek cümle: 24/11/2016-6763/11 md.) Eşyanın üzerinde iyiniyetli üçüncü kişiler lehine tesis edilmiş sınırlı ayni hakkın bulunması hâlinde müsadere kararı, bu hak saklı kalmak şartıyla verilir.\n(2) Birinci fıkra kapsamına giren eşyanın, ortadan kaldırılması, elden çıkarılması, tüketilmesi veya müsaderesinin başka bir surette imkansız kılınması halinde; bu eşyanın değeri kadar para tutarının müsaderesine karar verilir.\n(4) Üretimi, bulundurulması, kullanılması, taşınması, alım ve satımı suç oluşturan eşya, müsadere edilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerinde güvenlik tedbirleri ve tekerrür düzenlenirken aşağıdaki sonuçlardan hangisine yer verilmemiştir?",
+    "mevzuatAlinti": "(3) Suçta kullanılan eşyanın müsadere edilmesinin işlenen suça nazaran daha ağır sonuçlar doğuracağı ve bu nedenle hakkaniyete aykırı olacağı anlaşıldığında, müsaderesine hükmedilmeyebilir.",
+    "soru": "Mahkeme, suçta kullanılan bir eşyanın müsaderesinin işlenen suça göre daha ağır sonuçlar doğuracağını ve bu nedenle hakkaniyete aykırı olacağını tespit etmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu tespit mahkemeye hangi yetkiyi verir?**",
     "dogru": [
-      "Madde 54: Eşya müsaderesi: Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir."
+      "Eşyanın müsaderesine hükmetmeme"
     ],
     "yanlis": [
-      "Madde 59: Sınır dışı edilme: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.",
-      "Madde 60: Tüzel kişiler hakkında güvenlik tedbirleri: Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir.",
-      "Madde 54: Eşya müsaderesi: Eşya müsaderesi.",
-      "Madde 58: Suçta tekerrür ve özel tehlikeli suçlular: Suçta tekerrür ve özel tehlikeli suçlular."
+      "Eşyanın bedelini taksitler hâlinde tahsil etme",
+      "Müsadereyi adli para cezasına çevirme",
+      "Eşyanın değerinin yarısını müsadere etme",
+      "Müsadere kararını infaz hâkimliğine bırakma"
     ],
-    "aciklama": "Kaynak: Madde 54\nHükmün bağlamı: güvenlik tedbirleri ve tekerrür hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 54: Eşya müsaderesi: Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir.” biçimindedir. Kaynak hükümde doğru kural: Madde 54: Eşya müsaderesi: İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 54 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 54: Eşya müsaderesi: Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir.” biçimindedir. Kaynak hükümde doğru kural: Madde 54: Eşya müsaderesi: İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı suçun işlenmesinde kullanılan, suçun işlenmesine tahsis edilen veya suçtan meydana gelen eşya müsadere edilir.\nSınavda ölçülen kritik ayrım: Madde 54: Eşya müsaderesi hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 54 = Eşya müsaderesi.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 54. maddesinin üçüncü fıkrası, ağır sonuçların hakkaniyete aykırılık doğurması hâlinde mahkemeye müsadereden vazgeçme imkânı tanır. Mahkeme bu değerlendirmede takdir yetkisine sahiptir. Eşyanın bedelini sabit bir oranda azaltmak bu fıkrada öngörülen çözüm değildir.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-1012-6a7dbb20"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40079",
+      "KS:60629"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0016",
@@ -26997,34 +27011,44 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 55",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 55/3",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "55"
+        "madde": "55",
+        "fikra": "3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 55 – (1) Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suçun işlenmesi için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançların müsaderesine karar verilir. Bu fıkra hükmüne göre müsadere kararı verilebilmesi için maddi menfaatin suçun mağduruna iade edilememesi gerekir.\n(2) Müsadere konusu eşya veya maddi menfaatlere elkonulamadığı veya bunların merciine teslim edilmediği hallerde, bunların karşılığını oluşturan değerlerin müsaderesine hükmedilir.\n(3) (Ek: 26/6/2009 – 5918/2 md.) Bu madde kapsamına giren eşyanın müsadere edilebilmesi için, eşyayı sonradan iktisap eden kişinin 22/11/2001 tarihli ve 4721 sayılı Türk Medenî Kanununun iyiniyetin korunmasına ilişkin hükümlerinden yararlanamıyor olması gerekir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu uyarınca güvenlik tedbirleri ve tekerrür hakkında aşağıdaki ifadelerden hangisi mevzuat hükmünü yanlış yansıtır?",
+    "mevzuatAlinti": "(3) (Ek: 26/6/2009 – 5918/2 md.) Bu madde kapsamına giren eşyanın müsadere edilebilmesi için, eşyayı sonradan iktisap eden kişinin 22/11/2001 tarihli ve 4721 sayılı Türk Medenî Kanununun iyiniyetin korunmasına ilişkin hükümlerinden yararlanamıyor olması gerekir.",
+    "soru": "Kazanç müsaderesine konu olabilecek bir eşya sonradan başka bir kişi tarafından edinilmiştir. Mahkeme, edineni koruyan iyiniyet hükümlerini incelemektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre eşyanın müsadere edilebilmesi için sonradan edinen kişinin hangi durumda olması gerekir?**",
     "dogru": [
-      "Madde 55: Kazanç müsaderesi: Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir."
+      "Türk Medenî Kanunu’nun iyiniyet korumasından yararlanamaması"
     ],
     "yanlis": [
-      "Madde 59: Sınır dışı edilme: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.",
-      "Madde 60: Tüzel kişiler hakkında güvenlik tedbirleri: Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir.",
-      "Madde 54: Eşya müsaderesi: Eşya müsaderesi.",
-      "Madde 58: Suçta tekerrür ve özel tehlikeli suçlular: Suçta tekerrür ve özel tehlikeli suçlular."
+      "Türk Medenî Kanunu uyarınca iyiniyetinin korunması",
+      "Eşyayı edinirken satış bedelinin tamamını satıcıya ödemiş olması",
+      "Eşyayı ilk malikten yazılı bir sözleşmeyle devralmış olması",
+      "Eşyayı devraldığı tarihten sonra ekonomik bir kazanç sağlaması"
     ],
-    "aciklama": "Kaynak: Madde 55\nHükmün bağlamı: güvenlik tedbirleri ve tekerrür hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 55: Kazanç müsaderesi: Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.” biçimindedir. Kaynak hükümde doğru kural: Madde 55: Kazanç müsaderesi: Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 55 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 55: Kazanç müsaderesi: Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.” biçimindedir. Kaynak hükümde doğru kural: Madde 55: Kazanç müsaderesi: Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suç için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançlar müsadere edilir.\nSınavda ölçülen kritik ayrım: Madde 55: Kazanç müsaderesi hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 55 = Kazanç müsaderesi.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 87
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 55. maddesinin üçüncü fıkrası, sonradan edinen kişinin 4721 sayılı Türk Medenî Kanunu kapsamında iyiniyet koruması dışında kalmasını arar. Kişi bu korumadan yararlanıyorsa müsadere için gereken koşul eksiktir. Satış bedelinin ödenmiş olması tek başına bu incelemenin sonucunu belirlemez.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40126",
+      "KS:60631",
+      "ST:110430"
+    ]
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0024",
@@ -27342,34 +27366,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 56",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 53/4 ve 56/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "56"
+        "madde": "53",
+        "fikra": "4"
+      },
+      {
+        "kanun": "5237",
+        "madde": "56",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 56 – (1) Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerine göre güvenlik tedbirleri ve tekerrür konusunda aşağıdaki ifadelerden hangisi yanlıştır?",
+    "mevzuatAlinti": "(4) Kısa süreli hapis cezası ertelenmiş veya fiili işlediği sırada onsekiz yaşını doldurmamış olan kişiler hakkında birinci fıkra hükmü uygulanmaz.\nMadde 56- (1) Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.",
+    "soru": "Bir kişi kasıtlı suçu on yedi yaşındayken işlemiş, hapis cezasına mahkûm edildiğinde on dokuz yaşını doldurmuştur. Çocuklara özgü güvenlik tedbirleri ile mahkûmiyetin kanuni sonucu olan hak yoksunlukları ayrı ayrı incelenmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu kişi hakkında mahkûmiyete bağlı hak yoksunlukları bakımından hangi sonuç doğar?**",
     "dogru": [
-      "Madde 56: Çocuklara özgü güvenlik tedbirleri: Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır."
+      "Fiili işlediğinde on sekiz yaşını doldurmadığı için uygulanmaz."
     ],
     "yanlis": [
-      "Madde 59: Sınır dışı edilme: İşlediği suç nedeniyle hapis cezasına mahkûm edilen yabancı, denetimli serbestlik tedbiri uygulanarak cezasının infazına veya koşullu salıverilmesine karar verildikten ve her halde cezanın infazı tamamlandıktan sonra, sınır dışı işlemleri bakımından değerlendirilmek üzere derhal İçişleri Bakanlığına bildirilir.",
-      "Madde 60: Tüzel kişiler hakkında güvenlik tedbirleri: Kamu kurumunun verdiği izne dayalı faaliyette bulunan özel hukuk tüzel kişisinin organ veya temsilcilerinin iştirakiyle, iznin verdiği yetkinin kötüye kullanılması suretiyle tüzel kişi yararına işlenen kasıtlı suçtan mahkûmiyet halinde iznin iptaline karar verilir.",
-      "Madde 54: Eşya müsaderesi: Eşya müsaderesi.",
-      "Madde 58: Suçta tekerrür ve özel tehlikeli suçlular: Suçta tekerrür ve özel tehlikeli suçlular."
+      "Hüküm tarihinde on sekiz yaşını doldurduğu için uygulanır.",
+      "Hapis cezasının infazına yetişkin olarak başlarsa uygulanır.",
+      "Çocuklara özgü bir tedbir kararı verilirse infazdan sonra uygulanır.",
+      "Çocuklara özgü bir tedbir kararı verilmezse infaz süresince uygulanır."
     ],
-    "aciklama": "Kaynak: Madde 56\nHükmün bağlamı: güvenlik tedbirleri ve tekerrür hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 56: Çocuklara özgü güvenlik tedbirleri: Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır.” biçimindedir. Kaynak hükümde doğru kural: Madde 56: Çocuklara özgü güvenlik tedbirleri: Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 56 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 56: Çocuklara özgü güvenlik tedbirleri: Fiili işlediği sırada akıl hastası olan kişi hakkında koruma ve tedavi amaçlı güvenlik tedbirine hükmedilir; yüksek güvenlikli sağlık kurumunda koruma ve tedavi altına alınır.” biçimindedir. Kaynak hükümde doğru kural: Madde 56: Çocuklara özgü güvenlik tedbirleri: Çocuklara özgü güvenlik tedbirlerinin neler olduğu ve ne suretle uygulanacakları ilgili kanunda gösterilir.\nSınavda ölçülen kritik ayrım: Madde 56: Çocuklara özgü güvenlik tedbirleri hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 56 = Çocuklara özgü güvenlik tedbirleri.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 87
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 53. maddesinin dördüncü fıkrası, kişinin fiili işlediği andaki yaşını esas alır. Hüküm tarihinde yetişkin olması sonucu değiştirmez. Aynı Kanunun 56. maddesindeki çocuklara özgü tedbirler, bu yaş istisnasının uygulanması için ön koşul değildir.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0032",

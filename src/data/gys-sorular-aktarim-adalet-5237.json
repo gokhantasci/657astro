@@ -1238,5 +1238,370 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-034",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 53/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "53",
+        "fikra": "6"
+      }
+    ],
+    "soru": "Trafik düzeninin gerektirdiği dikkat ve özen yükümlülüğünü ihlal eden bir sürücü taksirli suçtan mahkûm edilmiştir. Mahkeme sürücü belgesinin geri alınmasına karar verecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre geri alma süresinin alt ve üst sınırları __sırasıyla__ hangileridir?**",
+    "dogru": [
+      "Üç ay ve üç yıl"
+    ],
+    "yanlis": [
+      "Üç ay ve iki yıl",
+      "Altı ay ve üç yıl",
+      "Altı ay ve beş yıl",
+      "Bir yıl ve beş yıl"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 53. maddesinin altıncı fıkrası, sürücü belgesinin geri alınması için üç aydan üç yıla kadar süre belirlenmesine imkân verir. Üç yıl üst sınırdır. Başlangıç sınırını altı ay kabul etmek hâkimin seçebileceği süreleri gereksiz yere daraltır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(6) Belli bir meslek veya sanatın ya da trafik düzeninin gerektirdiği dikkat ve özen yükümlülüğüne aykırılık dolayısıyla işlenen taksirli suçtan mahkûmiyet halinde, üç aydan az ve üç yıldan fazla olmamak üzere, bu meslek veya sanatın icrasının yasaklanmasına ya da sürücü belgesinin geri alınmasına karar verilebilir. Yasaklama ve geri alma hükmün kesinleşmesiyle yürürlüğe girer ve süre, cezanın tümüyle infazından itibaren işlemeye başlar.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40123",
+      "KS:60628"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-035",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 54/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "54",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Fail, kasıtlı suçta kullandığı ve müsadere koşullarını taşıyan kendisine ait bir aleti yok ederek müsaderesini imkânsız kılmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme bu durumda neyin müsaderesine karar verir?**",
+    "dogru": [
+      "Aletin değeri kadar paranın"
+    ],
+    "yanlis": [
+      "Aletin değerinin yarısı kadar paranın",
+      "Suç nedeniyle doğan zararın iki katının",
+      "Failin aynı amaçla kullandığı diğer araçların",
+      "Aletin yok edildiği tarihe kadar olan kullanım bedelinin"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 54. maddesinin ikinci fıkrası, eşyanın müsaderesi imkânsız hâle getirildiğinde onun değerine eşit para tutarının müsaderesini öngörür. Alet yok edildiği için esas alınacak ölçü aletin değeridir. Mağdurun zarar miktarı bu değerden farklı olabilir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Birinci fıkra kapsamına giren eşyanın, ortadan kaldırılması, elden çıkarılması, tüketilmesi veya müsaderesinin başka bir surette imkansız kılınması halinde; bu eşyanın değeri kadar para tutarının müsaderesine karar verilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:136935"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-036",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 55/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "55",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Kazanç müsaderesinin koşulları gerçekleşmiş ancak müsadere konusu maddi menfaatler ilgili mercie teslim edilmemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu durumda hangi değerlere yönelik müsadere kararı verilir?**",
+    "dogru": [
+      "Maddi menfaatlerin karşılığını oluşturan değerlere"
+    ],
+    "yanlis": [
+      "Mağdurun talep ettiği manevi tazminat tutarına",
+      "Mahkûmiyet hükmündeki adli para cezasının iki katına",
+      "Suçun soruşturulması için yapılan giderlerin tamamına",
+      "Failin suçtan önceki son yıllık gelirinin toplamına"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 55. maddesinin ikinci fıkrasında teslim edilmeyen maddi menfaatlerin karşılığı esas alınır. Bu nedenle teslimin gerçekleşmemesi müsadereyi sonuçsuz bırakmaz. Tazminat talebi veya yargılama giderleri bu karşılığın ölçüsü değildir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Müsadere konusu eşya veya maddi menfaatlere elkonulamadığı veya bunların merciine teslim edilmediği hallerde, bunların karşılığını oluşturan değerlerin müsaderesine hükmedilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:130968"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-037",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 54/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "54",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Kasıtlı suçta kullanılan araç faile aittir. Araç üzerinde iyiniyetli bir üçüncü kişi lehine kurulmuş sınırlı ayni hak vardır. Mahkeme aracın müsaderesine karar verecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kararda üçüncü kişinin hakkı nasıl ele alınmalıdır?**",
+    "dogru": [
+      "Sınırlı ayni hak saklı tutulur."
+    ],
+    "yanlis": [
+      "Hak, müsadere kararıyla sona erdirilir.",
+      "Hak, failin başka bir aracına aktarılır.",
+      "Hak sahibine aracın mülkiyeti devredilir.",
+      "Hakkın kullanılması infaz sonuna kadar durdurulur."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 54. maddesinin ilk fıkrası, iyiniyetli üçüncü kişi lehine kurulmuş sınırlı ayni hakkı korur. Araç faile ait olduğundan üçüncü kişinin hakkı aracın müsaderesine engel olmaz. Mahkeme bu hakkı koruyarak karar verir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 54- (1) İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı bir suçun işlenmesinde kullanılan veya suçun işlenmesine tahsis edilen ya da suçtan meydana gelen eşyanın müsaderesine hükmolunur. Suçun işlenmesinde kullanılmak üzere hazırlanan eşya, kamu güvenliği, kamu sağlığı veya genel ahlak açısından tehlikeli olması durumunda müsadere edilir. (Ek cümle: 24/11/2016-6763/11 md.) Eşyanın üzerinde iyiniyetli üçüncü kişiler lehine tesis edilmiş sınırlı ayni hakkın bulunması hâlinde müsadere kararı, bu hak saklı kalmak şartıyla verilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-038",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 54/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "54",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Henüz kullanılmamış bir eşya suçta kullanılmak üzere hazırlanmıştır. Eşyanın bulundurulması başlı başına suç oluşturmamaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu hazırlık nedeniyle müsadere için hangi tehlike ölçütü aranır?**",
+    "dogru": [
+      "Kamu güvenliği, kamu sağlığı veya genel ahlak"
+    ],
+    "yanlis": [
+      "Kamu düzeni, ekonomik istikrar veya ticari güven",
+      "Kişisel itibar, özel hayat veya haberleşme özgürlüğü",
+      "Kamu hizmetinin sürekliliği, verimliliği veya tarafsızlığı",
+      "Mülkiyet hakkı, sözleşme özgürlüğü veya rekabet düzeni"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 54. maddesinin ilk fıkrasında hazırlanan eşyanın kamu güvenliği, kamu sağlığı veya genel ahlak bakımından tehlike yaratması aranır. Bu alanlardan birindeki tehlike yeterlidir. Ticari güvenin sarsılması tek başına sayılan ölçütlerden biri değildir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 54- (1) İyiniyetli üçüncü kişilere ait olmamak koşuluyla, kasıtlı bir suçun işlenmesinde kullanılan veya suçun işlenmesine tahsis edilen ya da suçtan meydana gelen eşyanın müsaderesine hükmolunur. Suçun işlenmesinde kullanılmak üzere hazırlanan eşya, kamu güvenliği, kamu sağlığı veya genel ahlak açısından tehlikeli olması durumunda müsadere edilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-039",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 54/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "54",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Bir makinenin yalnızca ek modülünün müsaderesi gerekmektedir. Bilirkişi, modülün makinenin geri kalanına zarar vermeden sökülebileceğini bildirmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme hangi kararı vermelidir?**",
+    "dogru": [
+      "Sadece ek modülün müsaderesine"
+    ],
+    "yanlis": [
+      "Makinenin tamamının müsaderesine",
+      "Makinenin satış bedelinin müsaderesine",
+      "Ek modül yerine para tutarının müsaderesine",
+      "Makine ile tüm yedek parçaların müsaderesine"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 54. maddesinin beşinci fıkrasında, bütüne zarar vermeden ayrılabilen parçanın tek başına müsaderesi öngörülür. Bilirkişi raporu modülün ayrılabileceğini ortaya koymuştur. Bu nedenle makinenin geri kalanı kararın kapsamına girmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(5) Bir şeyin sadece bazı kısımlarının müsaderesi gerektiğinde, tümüne zarar verilmeksizin bu kısmı ayırmak olanaklı ise, sadece bu kısmın müsaderesine karar verilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:86850"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-040",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 53/3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "53",
+        "fikra": "3"
+      }
+    ],
+    "soru": "Kasten işlediği suçtan dolayı hapis cezası infaz edilen bir hükümlü koşullu salıverilmiştir. Kendi çocuğu üzerindeki velayet hakkı açısından mahkûmiyetin kanuni sonucu incelenmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu hak hakkında hangi kural uygulanır?**",
+    "dogru": [
+      "Kendi altsoyu yönünden hak yoksunluğu uygulanmaz."
+    ],
+    "yanlis": [
+      "Velayet yetkileri infaz tamamlanana kadar askıda kalır.",
+      "Velayet hakkı ancak ayrıca bir ceza mahkemesi kararıyla korunur.",
+      "Koşullu salıverilme süresinin yarısı dolunca velayet geri gelir.",
+      "Velayet istisnası sadece cezası ertelenen hükümlüleri kapsar."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 53. maddesinin üçüncü fıkrası, koşullu salıverilen hükümlünün kendi altsoyu üzerindeki velayet yetkisini hak yoksunluğunun dışında tutar. Bu istisna için cezanın ertelenmiş olması gerekmez. Kural kişinin kendi altsoyu ile sınırlıdır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Mahkûm olduğu hapis cezası ertelenen veya denetimli serbestlik tedbiri uygulanarak cezası infaz edilen ya da koşullu salıverilen hükümlünün kendi altsoyu üzerindeki velayet, vesayet ve kayyımlık yetkileri açısından yukarıdaki fıkralar hükümleri uygulanmaz. Mahkûm olduğu hapis cezası ertelenen veya denetimli serbestlik tedbiri uygulanarak cezası infaz edilen ya da koşullu salıverilen hükümlü hakkında birinci fıkranın (e) bendinde söz konusu edilen hak yoksunluğunun uygulanmamasına karar verilebilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-041",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 53/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "53",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Bir kişi kanunda sayılan yetkilerden birini kötüye kullanarak suç işlemiş ve yalnız adli para cezasına mahkûm edilmiştir. Mahkeme ilgili yetkinin kullanılmasını da yasaklamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yasaklama süresi hangi andan itibaren işlemeye başlar?**",
+    "dogru": [
+      "Adli para cezasının tamamen infazından"
+    ],
+    "yanlis": [
+      "Mahkûmiyet hükmünün kesinleşmesinden",
+      "Adli para cezasının ilk taksitinin ödenmesinden",
+      "Ödeme emrinin hükümlüye tebliğ edilmesinden",
+      "Yetkinin kötüye kullanıldığı tarihten"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 53. maddesinin beşinci fıkrası, yasaklamanın icraya konulması ile sürenin başlamasını ayırır. Hüküm kesinleşince yasaklama icraya konur. Süre ise para cezasının tamamı infaz edilince işlemeye başlar, ilk taksitin ödenmesi yetmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(5) Birinci fıkrada sayılan hak ve yetkilerden birinin kötüye kullanılması suretiyle işlenen suçlar dolayısıyla hapis cezasına mahkûmiyet halinde, ayrıca, cezanın infazından sonra işlemek üzere, hükmolunan cezanın yarısından bir katına kadar bu hak ve yetkinin kullanılmasının yasaklanmasına karar verilir. Bu hak ve yetkilerden birinin kötüye kullanılması suretiyle işlenen suçlar dolayısıyla sadece adlî para cezasına mahkûmiyet halinde, hükümde belirtilen gün sayısının yarısından bir katına kadar bu hak ve yetkinin kullanılmasının yasaklanmasına karar verilir. Hükmün kesinleşmesiyle icraya konan yasaklama ile ilgili süre, adlî para cezasının tamamen infazından itibaren işlemeye başlar.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-042",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 53/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "53",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Kanunda sayılan bir hak kötüye kullanılarak işlenen suç nedeniyle hapis cezasına hükmedilmiştir. İnfaz sonrasında uygulanacak ek yasaklamanın süresi belirlenecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ek yasaklamanın alt ve üst sınırları hükmolunan cezaya göre __sırasıyla__ hangi oranlardadır?**",
+    "dogru": [
+      "Yarısı ve bir katı"
+    ],
+    "yanlis": [
+      "Üçte biri ve bir katı",
+      "Yarısı ve iki katı",
+      "Dörtte biri ve yarısı",
+      "Üçte ikisi ve iki katı"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 53. maddesinin beşinci fıkrasında ek yasaklamanın alt sınırı hapis cezasının yarısıdır. Üst sınır hükmedilen cezanın süresine eşittir. Bir katı ifadesi mevcut süreye bir o kadar daha eklenmesi anlamına gelmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(5) Birinci fıkrada sayılan hak ve yetkilerden birinin kötüye kullanılması suretiyle işlenen suçlar dolayısıyla hapis cezasına mahkûmiyet halinde, ayrıca, cezanın infazından sonra işlemek üzere, hükmolunan cezanın yarısından bir katına kadar bu hak ve yetkinin kullanılmasının yasaklanmasına karar verilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-043",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 55/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "55",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Suçtan elde edilen ve mağdura iadesi mümkün olmayan para bir yatırım aracına dönüştürülmüş, bu yatırımdan ayrıca gelir sağlanmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kazanç müsaderesi yatırım gelirini nasıl etkiler?**",
+    "dogru": [
+      "Dönüştürme sonucu elde edilen kazancı da kapsar."
+    ],
+    "yanlis": [
+      "Müsadere başlangıçtaki para tutarıyla sınırlı kalır.",
+      "Yatırım gelirinin yarısı müsadere kapsamına girer.",
+      "Yatırım geliri ancak yeni bir suç işlenirse müsadere edilir.",
+      "Kazançtan sadece soruşturma giderleri kadar kesinti yapılır."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 55. maddesinin ilk fıkrası, suçtan sağlanan maddi menfaatlerin değerlendirilmesi veya dönüştürülmesiyle elde edilen ekonomik kazançları da kapsar. Paranın yatırıma aktarılması suçtan elde edilen menfaatle bağlantıyı kesmez. Bu nedenle başlangıç tutarı müsaderenin üst sınırı değildir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 55- (1) Suçun işlenmesi ile elde edilen veya suçun konusunu oluşturan ya da suçun işlenmesi için sağlanan maddi menfaatler ile bunların değerlendirilmesi veya dönüştürülmesi sonucu ortaya çıkan ekonomik kazançların müsaderesine karar verilir. Bu fıkra hükmüne göre müsadere kararı verilebilmesi için maddi menfaatin suçun mağduruna iade edilememesi gerekir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]
