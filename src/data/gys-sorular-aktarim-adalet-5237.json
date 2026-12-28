@@ -33,10 +33,14 @@
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor",
     "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
       "sorular.txt"
     ],
     "kaynakSoruIds": [
-      "ST:130891"
+      "ST:130891",
+      "KS:41330",
+      "ST:131030",
+      "ST:136936"
     ]
   },
   {
@@ -244,10 +248,13 @@
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor",
     "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
       "sorular.txt"
     ],
     "kaynakSoruIds": [
-      "ST:137018"
+      "ST:137018",
+      "KS:40043",
+      "KS:60705"
     ]
   },
   {
@@ -4613,7 +4620,9 @@
       "KS:40031",
       "KS:60683",
       "KS:40078",
-      "KS:60689"
+      "KS:60689",
+      "KS:40145",
+      "KS:60694"
     ]
   },
   {
@@ -4659,7 +4668,9 @@
     ],
     "kaynakSoruIds": [
       "KS:40045",
-      "KS:60681"
+      "KS:60681",
+      "KS:60690",
+      "KS:40128"
     ]
   },
   {
@@ -4751,7 +4762,8 @@
     "kaynakSoruIds": [
       "KS:40041",
       "KS:60703",
-      "KS:87123"
+      "KS:87123",
+      "KS:40103"
     ]
   },
   {
@@ -4796,7 +4808,13 @@
     "kaynakTuru": "ozgun",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
-    "pasifNeden": "puanlama-bekliyor"
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "KS:40089"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "akt-adalet-5237-125",
@@ -5622,6 +5640,309 @@
     "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatAlinti": "Madde 75- (1) Uzlaşma kapsamındaki suçlar hariç olmak üzere, yalnız adlî para cezasını gerektiren veya kanun maddesinde öngörülen hapis cezasının yukarı sınırı altı ayı aşmayan suçların faili; a) Adlî para cezası maktu ise bu miktarı, değilse aşağı sınırını, b) Hapis cezasının aşağı sınırının karşılığı olarak her gün için yüz Türk Lirası üzerinden bulunacak miktarı, c) Hapis cezası ile birlikte adlî para cezası da öngörülmüş ise, hapis cezası için bu fıkranın (b) bendine göre belirlenecek miktar ile adlî para cezasının aşağı sınırını, Soruşturma giderleri ile birlikte, Cumhuriyet savcılığınca yapılacak tebliğ üzerine on gün içinde ödediği takdirde hakkında kamu davası açılmaz. (Ek cümleler:17/10/2019- 7188/16 md.) Failin on gün içinde talep etmesi koşuluyla bu miktarın birer ay ara ile üç eşit taksit hâlinde ödenmesine Cumhuriyet savcısı tarafından karar verilir. Taksitlerin süresinde ödenmemesi hâlinde önödeme hükümsüz kalır ve soruşturmaya devam edilir. (Ek cümle: 24/11/2016-6763/12 md.) Taksirli suçlar hariç olmak üzere, önödemeye bağlı olarak kovuşturmaya yer olmadığına veya kamu davasının düşmesine karar verildiği tarihten itibaren beş yıl içinde önödemeye tabi bir suçu işleyen faile bu fıkra uyarınca teklif edilecek önödeme miktarı yarı oranında artırılır. (2) Özel kanun hükümleri gereğince işin doğrudan mahkemeye intikal etmesi halinde de fail, hakim tarafından yapılacak bildirim üzerine birinci fıkra hükümlerine göre saptanacak miktardaki parayı yargılama giderleriyle birlikte ödediğinde kamu davası düşer.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-145",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 61/1, 62/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "61",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "62",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Hâkim bir dosyada suçun işlendiği yer ile failin sosyal ilişkilerini değerlendirmektedir. Suçun işlendiği yer, bu suçun kanuni tanımında unsur olarak yer almamaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu iki husus __sırasıyla__ hangi aşamalarda dikkate alınabilir?**",
+    "dogru": [
+      "Temel cezanın belirlenmesi ve takdiri indirim"
+    ],
+    "yanlis": [
+      "Takdiri indirim ve temel cezanın belirlenmesi",
+      "Temel cezanın belirlenmesi ve şahsi indirim nedenlerinin uygulanması",
+      "Takdiri indirim ve şahsi indirim nedenlerinin uygulanması",
+      "Nitelikli hâlin uygulanması ve temel cezanın belirlenmesi"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 61. maddesinde suçun işlendiği yer temel cezanın belirlenmesinde kullanılan ölçütlerdendir. Failin sosyal ilişkileri ise 62. maddeye göre takdiri indirim değerlendirmesine girebilir. Sosyal ilişkileri suçun işlendiği koşullarla birlikte temel cezaya yansıtmak bu iki aşamayı karıştırır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "MADDE 61. - (1) Hakim, somut olayda; a) Suçun işleniş biçimini, b) Suçun işlenmesinde kullanılan araçları, c) Suçun işlendiği zaman ve yeri, d) Suçun konusunun önem ve değerini, e) Meydana gelen zarar veya tehlikenin ağırlığını, f) Failin kast veya taksire dayalı kusurunun ağırlığını, g) Failin güttüğü amaç ve saiki, Göz önünde bulundurarak, işlenen suçun kanuni tanımında öngörülen cezanın alt ve üst sınırı arasında temel cezayı belirler. (2) Takdiri indirim nedeni olarak, failin geçmişi, sosyal ilişkileri, fiilden sonraki ve yargılama sürecindeki pişmanlığını gösteren davranışları veya cezanın failin geleceği üzerindeki olası etkileri (…) göz önünde bulundurulabilir. (Ek cümle:12/5/2022-7406/1 md.) Ancak failin duruşmadaki mahkemeyi etkilemeye yönelik şeklî tutum ve davranışları, takdiri indirim nedeni olarak dikkate alınmaz. Takdiri indirim nedenleri kararda gerekçeleriyle gösterilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "KS:40072"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-146",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 62/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "62",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Mahkeme, sanığın fiilden sonra pişmanlığını gösteren davranışları nedeniyle takdiri indirim uygulamıştır. Kararda sadece indirim oranı yazılmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre karardaki eksikliği hangi işlem giderir?**",
+    "dogru": [
+      "İndirim nedenlerini kararda gerekçeleriyle göstermek"
+    ],
+    "yanlis": [
+      "Sanığın duruşmadaki şeklî tutumunu tutanağa geçirmek",
+      "İndirim oranını hükümde kesir ve yüzde olarak göstermek",
+      "Sanığın sosyal ilişkilerini incelemeyi infaz aşamasına bırakmak",
+      "İndirim talebine ilişkin savcı görüşünü karara eklemek"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 62. maddesinin ikinci fıkrası mahkemenin takdiri indirim nedenlerini kararda gerekçelendirmesini ister. Mahkeme hangi davranışları neden pişmanlık göstergesi saydığını açıklamalıdır. Oranı iki farklı biçimde yazmak bu gerekçenin yerini tutmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Takdiri indirim nedeni olarak, failin geçmişi, sosyal ilişkileri, fiilden sonraki ve yargılama sürecindeki pişmanlığını gösteren davranışları veya cezanın failin geleceği üzerindeki olası etkileri (…) göz önünde bulundurulabilir. (Ek cümle:12/5/2022-7406/1 md.) Ancak failin duruşmadaki mahkemeyi etkilemeye yönelik şeklî tutum ve davranışları, takdiri indirim nedeni olarak dikkate alınmaz. Takdiri indirim nedenleri kararda gerekçeleriyle gösterilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "KS:40093",
+      "ST:130911",
+      "ST:136742"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-147",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 64/1, 64/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "64",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "64",
+        "fikra": "2"
+      }
+    ],
+    "soru": "İlk dosyada sanık yargılama sürerken ölmüştür. İkinci dosyada ise hükümlü, kesinleşmiş adli para cezası henüz infaz edilmeden ölmüştür. Dosyalarda müsadere konusu bulunmamaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ilk dosyadaki kamu davası ile ikinci dosyadaki adli para cezasının akıbeti nedir?**",
+    "dogru": [
+      "Kamu davası düşer, para cezası ortadan kalkar."
+    ],
+    "yanlis": [
+      "Kamu davası durur, para cezası ortadan kalkar.",
+      "Kamu davası düşer, para cezası mirasçılara geçer.",
+      "Kamu davası durur, para cezası terekeden tahsil edilir.",
+      "Kamu davası sürer, para cezası terekeden tahsil edilir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 64. maddesinin ilk fıkrası sanığın ölümü hâlinde kamu davasının düşmesini öngörür. İkinci dosyada hüküm kesinleştiğinden ikinci fıkra uygulanır ve infaz edilmemiş para cezası kalkar. Kesinleşme, bu cezayı mirasçılara aktarılacak bir borca dönüştürmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 64- (1) Sanığın ölümü halinde kamu davasının düşürülmesine karar verilir. Ancak, niteliği itibarıyla müsadereye tabi eşya ve maddi menfaatler hakkında davaya devam olunarak bunların müsaderesine hükmolunabilir. (2) Hükümlünün ölümü, hapis ve henüz infaz edilmemiş adlî para cezalarını ortadan kaldırır. Ancak, müsadereye ve yargılama giderlerine ilişkin olup ölümden önce kesinleşmiş bulunan hüküm, infaz olunur.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "KS:86701"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-148",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 61/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "61",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Mahkeme, bir suç için teşebbüs, haksız tahrik ve takdiri indirim hükümlerinin uygulanma koşullarının oluştuğunu belirlemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre sonuç cezaya ulaşmak için bu hükümler hangi sırayla uygulanır?**",
+    "dogru": [
+      "Teşebbüs, haksız tahrik, takdiri indirim"
+    ],
+    "yanlis": [
+      "Haksız tahrik, teşebbüs, takdiri indirim",
+      "Teşebbüs, takdiri indirim, haksız tahrik",
+      "Takdiri indirim, teşebbüs, haksız tahrik",
+      "Haksız tahrik, takdiri indirim, teşebbüs"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 61. maddesinin beşinci fıkrasında teşebbüs, haksız tahrikten önce gelir. Takdiri indirim ise bu iki işlemden sonra uygulanır. Tahrikin fiilden önce gerçekleşmiş olması hesaplamaya tahrikle başlanmasını gerektirmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(5) Yukarıdaki fıkralara göre belirlenen ceza üzerinden sırasıyla teşebbüs, iştirak, zincirleme suç, haksız tahrik, yaş küçüklüğü, akıl hastalığı ve cezada indirim yapılmasını gerektiren şahsi sebeplere ilişkin hükümler ile takdiri indirim nedenleri uygulanarak sonuç ceza belirlenir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-149",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 61/7",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "61",
+        "fikra": "7"
+      }
+    ],
+    "soru": "Tek bir suç için süreli hapis cezası belirlenirken kanuni artırımlar sonunda otuz iki yıl hesaplanmıştır. Uygulanacak başka artırım veya indirim yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu suç için hükmedilebilecek sonuç ceza __en çok__ kaç yıldır?**",
+    "dogru": [
+      "30 yıl"
+    ],
+    "yanlis": [
+      "20 yıl",
+      "24 yıl",
+      "25 yıl",
+      "32 yıl"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 61. maddesinin yedinci fıkrası tek suç için hesaplanan süreli hapis cezasını otuz yılla sınırlar. Artırımlar sonunda bulunan otuz iki yıl bu sınırı aşar. Bu nedenle hesap sonucu doğrudan hükme yazılamaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(7) (Ek: 29/6/2005 – 5377/7 md.)Süreli hapis cezasını gerektiren bir suçtan dolayı bu madde hükümlerine göre belirlenen sonuç ceza, otuz yıldan fazla olamaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-150",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 61/8",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "61",
+        "fikra": "8"
+      }
+    ],
+    "soru": "Bir adli para cezası için başlangıçta 120 gün belirlenmiştir. Kanuni artırım ve indirimlerden sonra sonuç gün sayısı 90, bir günün karşılığı 200 liradır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hükmedilecek adli para cezası kaç liradır?**",
+    "dogru": [
+      "18.000"
+    ],
+    "yanlis": [
+      "6.000",
+      "12.000",
+      "21.000",
+      "24.000"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 61. maddesinin sekizinci fıkrası artırım ve indirimlerin gün sayısı üzerinde yapılmasını öngörür. Sonuçta kalan 90 günün 200 lirayla çarpımı 18.000 liradır. Başlangıçtaki 120 günü kullanmak indirimlerin etkisini yok sayar.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(8) (Ek: 29/6/2005 – 5377/7 md.) Adlî para cezası hesaplanırken, bu madde hükmüne göre cezanın belirlenmesi ve bireyselleştirilmesine yönelik artırma ve indirimler, gün üzerinden yapılır. Adlî para cezası, belirlenen sonuç gün ile kişinin bir gün karşılığı ödeyebileceği miktarın çarpılması suretiyle bulunur.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-151",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 61/9",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "61",
+        "fikra": "9"
+      }
+    ],
+    "soru": "Bir suç için kanunda 30 günden 180 güne kadar hapis veya seçimlik adli para cezası öngörülmüştür. Mahkeme adli para cezasına hükmedecektir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre gün biriminin alt ve üst sınırları için hangi aralık kanundaki iki sınıra da uygundur?**",
+    "dogru": [
+      "30 gün ile 180 gün"
+    ],
+    "yanlis": [
+      "20 gün ile 180 gün",
+      "30 gün ile 200 gün",
+      "15 gün ile 150 gün",
+      "60 gün ile 240 gün"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 61. maddesinin dokuzuncu fıkrası seçimlik adli para cezasının gün sınırlarını hapis cezasına bağlar. Alt sınır 30 günün altına inemez, üst sınır 180 günü aşamaz. Üst sınırı koruyup alt sınırı 20 güne indirmek de kurala aykırıdır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(9) (Ek: 6/12/2006 – 5560/1 md.) Adlî para cezasının seçimlik ceza olarak öngörüldüğü suçlarda bu cezaya ilişkin gün biriminin alt sınırı, o suç tanımındaki hapis cezasının alt sınırından az; üst sınırı da, hapis cezasının üst sınırından fazla olamaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-152",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-29",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 61/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "61",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Bilinçli taksirle işlenen bir suçun kanuni cezası iki yıldan altı yıla kadar hapistir. Hâkim suçun işleniş biçimi ve meydana gelen zararın ağırlığını değerlendirerek temel cezayı üç yıl olarak belirlemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bilinçli taksir nedeniyle yapılacak artırım hangi süre üzerinden hesaplanır?**",
+    "dogru": [
+      "3 yıl"
+    ],
+    "yanlis": [
+      "2 yıl",
+      "4 yıl",
+      "5 yıl",
+      "6 yıl"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 61. maddesinin ikinci fıkrası bilinçli taksir artırımını somut olayda belirlenen temel cezaya bağlar. Hâkim bu cezayı üç yıl olarak saptamıştır. Kanuni alt sınır olan iki yıl veya aralığın ortalaması olan dört yıl artırımın dayanağı olmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Suçun olası kastla ya da bilinçli taksirle işlenmesi nedeniyle indirim veya artırım, birinci fıkra hükmüne göre belirlenen ceza üzerinden yapılır.",
     "kaynakTuru": "ozgun",
     "uretenModel": "gpt-6-codex",
     "pasif": true,
