@@ -47,6 +47,14 @@ for (const [unvan, v] of Object.entries(cfg.unvanlar)) {
   const atama = new Map(v.konular.map((k, i) => [i, []]));
   const bosta = [];
   for (const q of havuz) {
+    // İlanın sıra numarası, 0 ise konu kotasına girmeden alan arşivinde kalır.
+    const sira = v.konuAtamalari?.[q.id];
+    if (sira !== undefined) {
+      if (sira === 0) bosta.push(q.id);
+      else if (Number.isInteger(sira) && v.konular[sira - 1]?.anahtar) atama.get(sira - 1).push(q.id);
+      else throw new Error(`${unvan}: geçersiz konu sırası ${sira} (${q.id})`);
+      continue;
+    }
     const govde = tr(`${q.soru} ${(q.yanlis ?? []).join(' ')} ${q.aciklama ?? ''}`);
     const baslik = tr(q.madde);
     let en = -1, enSkor = 0;

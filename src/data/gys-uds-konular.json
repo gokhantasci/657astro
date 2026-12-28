@@ -145,7 +145,7 @@
       { "ad": "İş sağlığı ve güvenliği", "kota": 4, "bolum": ["uds:isg"] },
       { "ad": "Matematik", "kota": 5, "bolum": ["uds:matematik"] }
     ]},
-    "uds-tekniker-bilgisayar": { "havuz": ["uds:tek-bilgisayar"], "konular": [
+    "uds-tekniker-bilgisayar": { "konuAtamalari": {"uds-ozgun-akt-pc-005": 2, "uds-ozgun-bt-010": 2, "uds-ozgun-bt-013": 2, "uds-ozgun-bt-039": 2, "uds-ozgun-bt-041": 8}, "havuz": ["uds:tek-bilgisayar"], "konular": [
       { "ad": "Donanım", "kota": 7, "anahtar": ["donanım", "işlemci", "ram", "bellek", "anakart", "ekran kartı", "disk", "ssd", "güç kaynağı", "bios", "port"] },
       { "ad": "Ofis yazılımları", "kota": 6, "anahtar": ["word", "excel", "powerpoint", "ofis", "hesap tablosu", "sunum", "belge", "formül", "makro"] },
       { "ad": "Programlama (C, C++)", "kota": 9, "anahtar": ["c++", "programlama", "döngü", "değişken", "fonksiyon", "dizi", "işaretçi", "pointer", "sınıf", "printf", "int "] },

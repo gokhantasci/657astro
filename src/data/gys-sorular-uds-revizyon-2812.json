@@ -1,0 +1,170 @@
+[
+ {
+  "id": "uds-ozgun-akt-pc-005",
+  "kanun": "uds",
+  "bolum": "uds:tek-bilgisayar",
+  "tur": "vaka",
+  "seviye": "orta",
+  "surum": "2026-12-28",
+  "soru": "Windows için Word’de son üç işlem sırasıyla tablo ekleme, başlığı ortalama ve resim yapıştırmadır. Geri Al listesinde her biri ayrı bir adımdır.\n**Tabloyu koruyup yalnızca son iki işlemi geri almak için hangi tuş dizisi kullanılmalıdır?**",
+  "dogru": [
+   "Ctrl+Z, Ctrl+Z"
+  ],
+  "yanlis": [
+   "Ctrl+Z, Ctrl+Y",
+   "Ctrl+Y, Ctrl+Z",
+   "Ctrl+Z, Ctrl+X",
+   "Ctrl+X, Ctrl+Z",
+   "Ctrl+Z, Ctrl+Z, Ctrl+Z",
+   "Ctrl+Z, Ctrl+Z, Ctrl+Y"
+  ],
+  "aciklama": "Word’de Ctrl+Z en son işlemi geri alır. İlk basış resmi kaldırır, ikincisi başlığı önceki hizasına döndürür. Üçüncü kez basılırsa tablo da kaldırılır.",
+  "kaynak": "Microsoft Support · Undo, redo, or repeat an action · https://support.microsoft.com/en-us/office/undo-redo-or-repeat-an-action-84bdb9bc-4e23-4f06-ba78-f7b893eb2d28",
+  "uretenModel": "OpenAI Codex GPT-6",
+  "pasif": false,
+  "kaynakTuru": "eski-havuz-aktarim",
+  "dogrulama": "mevzuat-disi",
+  "kaynakSoruIds": [
+   "KS:50095"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "guven": 88
+ },
+ {
+  "id": "uds-ozgun-bt-010",
+  "kanun": "uds",
+  "bolum": "uds:tek-bilgisayar",
+  "tur": "vaka",
+  "seviye": "orta",
+  "surum": "2026-12-28",
+  "soru": "Windows’ta LibreOffice Writer ile iki sütunlu sayfa stili kullanılan bir belge hazırlanıyor. Metin bir bölüm veya tablo içinde değildir. İki başlık da düzenleme sırasında ilk sütundadır.\n**İlk başlığı ikinci sütuna, sonraki başlığı ise yeni sayfaya geçirmek için başlıkların önünde sırasıyla hangi varsayılan kısayollar kullanılır?**",
+  "dogru": [
+   "Ctrl+Shift+Enter, Ctrl+Enter"
+  ],
+  "yanlis": [
+   "Ctrl+Enter, Ctrl+Shift+Enter",
+   "Ctrl+Shift+Enter, Shift+Enter",
+   "Shift+Enter, Ctrl+Shift+Enter",
+   "Ctrl+Enter, Shift+Enter",
+   "Shift+Enter, Ctrl+Enter",
+   "Ctrl+Enter, Ctrl+Enter"
+  ],
+  "aciklama": "Ctrl+Shift+Enter metni izleyen sütuna geçirir. Ctrl+Enter elle sayfa sonu ekler. Shift+Enter yalnızca satırı sonlandırır.",
+  "kaynak": "LibreOffice Writer Help · Shortcut Keys, Shortcut for breaks · https://help.libreoffice.org/latest/en-GB/text/swriter/04/01020000.html",
+  "uretenModel": "OpenAI Codex GPT-6",
+  "pasif": false,
+  "kaynakTuru": "ozgun",
+  "dogrulama": "mevzuat-disi",
+  "guven": 91
+ },
+ {
+  "id": "uds-ozgun-bt-013",
+  "kanun": "uds",
+  "bolum": "uds:tek-bilgisayar",
+  "tur": "vaka",
+  "seviye": "orta",
+  "surum": "2026-12-28",
+  "soru": "LibreOffice Impress’te gösteri 18. slayttadır. Konuşmacı doğrudan 6. slayda gidecek ve bu slaytta tıklamayla başlayan ilk efekti klavyeden oynatacaktır.\n**Gösteriyi kesmeden bu iki işlemi sırasıyla hangi tuşlarla yapar?**",
+  "dogru": [
+   "6, Enter, Boşluk"
+  ],
+  "yanlis": [
+   "6, Boşluk, Enter",
+   "6, Enter, Page Up",
+   "6, Enter, Home",
+   "6, Enter, End",
+   "6, Page Down, Boşluk",
+   "6, Enter, Backspace"
+  ],
+  "aciklama": "Slayt numarasından sonra Enter’a basmak belirtilen slaydı açar. Bekleyen efekt varken Boşluk o efekti oynatır. Page Up ise önceki adıma döner.",
+  "kaynak": "LibreOffice Impress Help · Shortcut Keys, Slide Show · https://help.libreoffice.org/latest/en-GB/text/simpress/04/01020000.html",
+  "uretenModel": "OpenAI Codex GPT-6",
+  "pasif": false,
+  "kaynakTuru": "ozgun",
+  "dogrulama": "mevzuat-disi",
+  "guven": 89
+ },
+ {
+  "id": "uds-ozgun-bt-039",
+  "kanun": "uds",
+  "bolum": "uds:tek-bilgisayar",
+  "tur": "vaka",
+  "seviye": "orta",
+  "surum": "2026-12-28",
+  "soru": "Windows için Word’de kullanıcı sırayla başlığı kalınlaştırıyor, ilk paragrafı ortalıyor ve bir dipnot ekliyor. Bunlar üç ayrı işlem olarak kaydediliyor. Ardından iki kez Ctrl+Z ve bir kez Ctrl+Y tuşlarına basıyor.\n**Son durumda bu işlemlerden hangilerinin etkisi belgede kalır?**",
+  "dogru": [
+   "Kalınlaştırma ve ortalama"
+  ],
+  "yanlis": [
+   "Kalınlaştırma ve dipnot ekleme",
+   "Ortalama ve dipnot ekleme",
+   "Yalnızca kalınlaştırma",
+   "Yalnızca ortalama",
+   "Yalnızca dipnot ekleme",
+   "Kalınlaştırma, ortalama ve dipnot ekleme"
+  ],
+  "aciklama": "İki geri alma işlemi önce dipnotu, sonra ortalamayı kaldırır. Ctrl+Y en son geri alınan işlemi, yani ortalamayı yeniden uygular. Dipnotun da dönmesi için bir kez daha yinelemek gerekir.",
+  "kaynak": "Microsoft Support · Undo, redo, or repeat an action · https://support.microsoft.com/en-us/office/undo-redo-or-repeat-an-action-84bdb9bc-4e23-4f06-ba78-f7b893eb2d28",
+  "uretenModel": "OpenAI Codex GPT-6",
+  "pasif": false,
+  "kaynakTuru": "ozgun",
+  "dogrulama": "mevzuat-disi",
+  "guven": 88
+ },
+ {
+  "id": "uds-ozgun-bt-041",
+  "kanun": "uds",
+  "bolum": "uds:tek-bilgisayar",
+  "tur": "vaka",
+  "seviye": "orta",
+  "surum": "2026-12-28",
+  "soru": "Windows 11 Dosya Gezgini’nde açılan bir ZIP arşivinde yalnızca 4 PDF dosyası vardır. Kullanıcı bu dosyalardan 2 tanesini seçip boş bir klasöre sürüklüyor. Ardından aynı arşivin üzerinde Tümünü Ayıkla komutunu çalıştırıp başka bir boş klasörü hedef gösteriyor. İşlemler hatasız tamamlanıyor.\n**İlk klasörde, ikinci klasörde ve ZIP arşivinin içinde sırasıyla kaç PDF dosyası bulunur?**",
+  "dogru": [
+   "2, 4, 4"
+  ],
+  "yanlis": [
+   "2, 2, 2",
+   "2, 4, 0",
+   "2, 2, 4",
+   "2, 2, 0",
+   "4, 4, 4",
+   "4, 4, 0"
+  ],
+  "aciklama": "Arşivden dışarı sürükleme yalnız seçilen iki belgenin kopyasını çıkarır. Tümünü Ayıkla daha önce çıkarılanlar dâhil dört belgeyi ikinci klasöre kopyalar. İki işlem de arşivdeki belgeleri silmez.",
+  "kaynak": "Microsoft Support · Zip and unzip files, To unzip (extract) · https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files",
+  "uretenModel": "OpenAI Codex GPT-6",
+  "pasif": false,
+  "kaynakTuru": "ozgun",
+  "dogrulama": "mevzuat-disi",
+  "guven": 90
+ },
+ {
+  "id": "uds-ozgun-psi-yontem-03",
+  "kanun": "uds",
+  "bolum": "uds:psikolog",
+  "tur": "vaka",
+  "seviye": "orta",
+  "surum": "2026-12-28",
+  "soru": "Bir üniversitenin tüm öğrencilerine araştırma duyurusu gönderiliyor. Bağlantıya yanıt veren 80 öğrencinin tamamı çalışmaya alınıyor. Bilgisayar bu öğrenciler arasından eşit olasılıkla 40 kişiyi deney grubuna seçiyor, kalanları kontrol grubuna ayırıyor.\n**Araştırmada hangi aşamalarda rastgelelik kullanılmıştır?**",
+  "dogru": [
+   "Yalnızca gruplara atamada"
+  ],
+  "yanlis": [
+   "Yalnızca evrenden örneklem seçiminde",
+   "Hem örneklem seçiminde hem gruplara atamada",
+   "Ne örneklem seçiminde ne de gruplara atamada",
+   "Yalnızca duyuruyu alacak öğrencilerin seçiminde",
+   "Hem duyuru alıcılarının seçiminde hem gruplara atamada",
+   "Hem duyuru alıcılarının hem örneklemin seçiminde"
+  ],
+  "aciklama": "Duyuru herkese gönderilmiş, örneklemi yanıt verenler oluşturmuştur. Kura yalnızca bu kişilerin hangi gruba gireceğini belirler. Rastgele atama örneklemin evrenden rastgele seçildiği anlamına gelmez.",
+  "kaynak": "OpenStax · Psychology 2e, 2.3 Analyzing Findings · https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings",
+  "uretenModel": "OpenAI Codex GPT-6",
+  "pasif": false,
+  "kaynakTuru": "ozgun",
+  "dogrulama": "mevzuat-disi",
+  "guven": 91
+ }
+]

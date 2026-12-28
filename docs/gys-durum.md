@@ -3,15 +3,16 @@
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
 Son üretim: 2026-12-28
+Son test koşusu: Giriş paneli, 19 revizyon, altı ÜDS eklemesi.
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **37878**
-- Benzersiz etkin soru kimliği: **18245**
-- Aktif (`pasif` değil): **18245**
+- Toplam kayıt (dosyalar arası kopya dahil): **37884**
+- Benzersiz etkin soru kimliği: **18251**
+- Aktif (`pasif` değil): **18251**
 - Pasif (karantina/bekleyen dâhil): **19633**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18245 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18251 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -229,6 +230,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-uds-gida-mimar-ozgun.json` | 96 | 96 | 0 | 0 |
 | `gys-sorular-uds-insan-hizmetleri-ozgun.json` | 98 | 98 | 0 | 0 |
 | `gys-sorular-uds-konu.json` | 45 | 22 | 23 | 0 |
+| `gys-sorular-uds-revizyon-2812.json` | 6 | 6 | 0 | 0 |
 | `gys-sorular-uds.json` | 20 | 12 | 8 | 0 |
 | `gys-sorular-yargi-derin.json` | 110 | 5 | 105 | 0 |
 | `gys-sorular.json` | 57 | 30 | 27 | 0 |

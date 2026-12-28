@@ -1,17 +1,17 @@
 {
   "tarih": "2026-12-28",
-  "testNotu": null,
+  "testNotu": "Giriş paneli, 19 revizyon, altı ÜDS eklemesi.",
   "toplam": {
-    "toplam": 37878,
-    "aktif": 18245,
+    "toplam": 37884,
+    "aktif": 18251,
     "pasif": 19633,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18245
+    "benzersizAktif": 18251
   },
   "paketDogrulama": {
-    "aktif": 18245,
-    "kaynakSha256": "9feed515498bf6a7fb64c046249a779c7f87a0ccdb9119fd4ed119f091687679",
-    "paketSha256": "9feed515498bf6a7fb64c046249a779c7f87a0ccdb9119fd4ed119f091687679"
+    "aktif": 18251,
+    "kaynakSha256": "462fef64e2f8b0aea99887b21ffce3cd4d0c5511f963355a2960b1da85541fbe",
+    "paketSha256": "462fef64e2f8b0aea99887b21ffce3cd4d0c5511f963355a2960b1da85541fbe"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1135,
@@ -1271,6 +1271,14 @@
         "dusuk-guven-incelemede": 13,
         "(belirtilmemiş)": 10
       }
+    },
+    {
+      "dosya": "gys-sorular-uds-revizyon-2812.json",
+      "toplam": 6,
+      "aktif": 6,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
     },
     {
       "dosya": "gys-sorular-uds.json",

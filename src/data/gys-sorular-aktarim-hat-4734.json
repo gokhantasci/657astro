@@ -46,7 +46,7 @@
   "bolum": "4734:kamu-ihale",
   "seviye": "kolay",
   "tur": "madde",
-  "surum": "2026-12-25",
+  "surum": "2026-12-28",
   "madde": "4734 m. 21",
   "maddeler": [
    {
@@ -54,7 +54,7 @@
     "madde": "21"
    }
   ],
-  "soru": "4734 sayılı Kamu İhale Kanunu'na göre, pazarlık usulüyle gerçekleştirilen ihalelerde ilan zorunluluğu bulunmayan hâllerde, yeterlik belgeleri ile fiyat tekliflerini birlikte vermeleri için davet edilecek istekli sayısı en az kaçtır?",
+  "soru": "Bir idare 4734 sayılı Kamu İhale Kanunu’nun 21. maddesinin (b) bendi kapsamında pazarlık usulüyle ihale yapmaya karar vermiş ve ilan yayımlamamıştır. Yeterlik belgeleri ile fiyat tekliflerini birlikte sunmaları için davet etmesi gereken asgari istekli sayısı kaçtır?",
   "dogru": [
    "Üç istekli"
   ],
@@ -65,7 +65,7 @@
    "Altı istekli",
    "Yedi istekli"
   ],
-  "aciklama": "4734 sayılı Kamu İhale Kanunu'nun 21. maddesinde (b), (c) ve (f) bentlerinde belirtilen hâllerde ilan yapılmasının zorunlu olmadığı, ilan yapılmayan hâllerde en az üç isteklinin davet edilerek yeterlik belgelerini ve fiyat tekliflerini birlikte vermelerinin istendiği düzenlenmiştir. Bu hükümde aranan asgari sayı üçtür. En güçlü çeldirici olan beş istekli, daha kalabalık bir davet zorunluluğu izlenimi verse de madde metninde ilan yapılmayan pazarlık usulü için öngörülen sayı değildir.",
+  "aciklama": "4734 sayılı Kanun’un 21. maddesinde davet edilmesi gerekenlerin alt sınırı üçtür. Bu sayı, teklif vermesi zorunlu olanların sayısı değildir. İlanın isteğe bağlı olduğu bu durumda idare ilan yayımlamamıştır. [Kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4734.pdf)",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "İlan yapılmayan hallerde en az üç istekli davet edilerek, yeterlik belgelerini ve fiyat tekliflerini birlikte vermeleri istenir.",
@@ -79,7 +79,7 @@
   ],
   "uretenModel": "opencode/deepseek-v4.1-flash-free",
   "pasif": false,
-  "guven": 91
+  "guven": 93
  },
  {
   "id": "akt-hat-4734-0003",
@@ -87,7 +87,7 @@
   "bolum": "4734:kamu-ihale",
   "seviye": "orta",
   "tur": "madde",
-  "surum": "2026-12-25",
+  "surum": "2026-12-28",
   "madde": "4734 m. 4",
   "maddeler": [
    {
@@ -95,18 +95,18 @@
     "madde": "4"
    }
   ],
-  "soru": "4734 sayılı Kamu İhale Kanununun 4 üncü maddesinde tanımlanan ihale yetkilisi aşağıdakilerden hangisidir?",
+  "soru": "4734 sayılı Kamu İhale Kanunu’nda ihale yetkilisi tanımlanırken, idarenin ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurullarının yanında kimler açıkça bu tanıma dâhil edilmiştir?",
   "dogru": [
-   "İdarenin ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlileridir."
+   "Usulüne uygun yetki devri yapılan görevliler"
   ],
   "yanlis": [
-   "İdarenin ihale ve harcama yapma yetkisine sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlileridir.",
-   "İdarenin ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlileri ve yüklenicileridir.",
-   "Kurumun ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlileridir.",
-   "İdarenin ihale ve harcama yapma yetki ve sorumluluğuna sahip kişileri ile usulüne uygun olarak yetki devri yapılmış görevlileridir.",
-   "İdarenin ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlileri ve ihale komisyonu üyeleridir."
+   "Komisyona başkan olarak seçilen tüm görevliler",
+   "Yaklaşık maliyet hesabını imzalayan görevliler",
+   "İhale dokümanını hazırlamakla görevlendirilenler",
+   "Ödenek kaydını yapan tüm muhasebe görevlileri",
+   "İhale konusu işin uzmanı olan komisyon üyeleri"
   ],
-  "aciklama": "4734 sayılı Kamu İhale Kanununun 4 üncü maddesinde ihale yetkilisi; idarenin ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlileri olarak tanımlanmıştır. Tanımda ihale ve harcama yetkisi sorumlulukla birlikte aranır, yetki sahibi kişi veya kurul olabilir ve yetki devrinin usulüne uygun olması şarttır. En güçlü çeldirici, tanıma yüklenicileri katan genişletilmiş ifadedir; yüklenici üzerine ihale yapılan ve sözleşme imzalanan istekli olup yetki devri yapılmış görevli değildir ve maddenin birebir hükmüyle elenir. İhale komisyonu üyelerini kapsayan seçenek de genişletilmiş tanımdır; komisyon ihale ve harcama yetki ve sorumluluğu taşıyan merci değildir. Sorumluluğun, kurulların veya usul kaydının atlanması maddenin unsurlarına aykırıdır.",
+  "aciklama": "4734 sayılı Kanun’un 4. maddesi, yetkinin usulüne uygun biçimde devredildiği görevlileri de kapsar. Komisyona başkanlık etmek tek başına böyle bir yetki devri sağlamaz. [Kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4734.pdf)",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "İhale yetkilisi: (Değişik: 30/7/2003-4964/3 md.) İdarenin, ihale ve harcama yapma yetki ve sorumluluğuna sahip kişi veya kurulları ile usulüne uygun olarak yetki devri yapılmış görevlilerini",
@@ -120,7 +120,7 @@
   ],
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": false,
-  "guven": 92
+  "guven": 88
  },
  {
   "id": "akt-hat-4734-0004",
@@ -128,7 +128,7 @@
   "bolum": "4734:kamu-ihale",
   "seviye": "orta",
   "tur": "madde",
-  "surum": "2026-12-25",
+  "surum": "2026-12-28",
   "madde": "4734 m. 6",
   "maddeler": [
    {
@@ -136,18 +136,18 @@
     "madde": "6"
    }
   ],
-  "soru": "Bir idare, 4734 sayılı Kamu İhale Kanunu kapsamında ihale komisyonu oluşturacaktır. Muhasebe veya malî işlerden sorumlu personelin yanında yer alacak ve ikisi işin uzmanı olacak ilgili idare personeli grubunun sayısal alt sınırı nedir?",
+  "soru": "4734 sayılı Kamu İhale Kanunu’na göre, yeterli personeli bulunan bir idarede ihale komisyonu kurulacaktır. Muhasebe veya malî işlerden sorumlu üye dışında ilgili idareden alınacak personelin asgari sayısı ve bu grupta aranacak işin uzmanı sayısı sırasıyla kaçtır?",
   "dogru": [
-   "Bu grupta en az dört personel bulunmalıdır."
+   "4 ve 2"
   ],
   "yanlis": [
-   "Bu grupta en az üç personel bulunmalıdır.",
-   "İlgili idare personelinden oluşan bu grupta en az beş personel bulunmalıdır.",
-   "Bu grupta en az altı personel bulunmalıdır.",
-   "İlgili idare personelinden oluşan bu grupta en az yedi personel bulunmalıdır.",
-   "Bu grupta en az sekiz personel bulunmalıdır."
+   "4 ve 1",
+   "5 ve 2",
+   "3 ve 2",
+   "5 ve 3",
+   "3 ve 1"
   ],
-  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 6. maddesine göre, ikisi ihale konusu işin uzmanı olmak üzere ilgili idare personelinden en az dört kişi komisyona katılır. En az beş personel öngören seçenek güçlü çeldiricidir: Beş, sorulan personel grubunun değil, muhasebe veya malî işler personeliyle birlikte komisyonun toplam üye sayısının alt sınırıdır.",
+  "aciklama": "4734 sayılı Kanun’un 6. maddesine göre ilgili idareden en az dört kişi alınır ve bunların ikisi işin uzmanıdır. Muhasebe veya malî işlerden sorumlu üye de katılınca komisyonun asgari toplamı beşe çıkar. [Kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4734.pdf)",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "ikisinin ihale konusu işin uzmanı olması şartıyla, ilgili idare personelinden en az dört kişinin",
@@ -161,7 +161,7 @@
   ],
   "uretenModel": "gpt-6.1-sol-medium",
   "pasif": false,
-  "guven": 93
+  "guven": 95
  },
  {
   "id": "akt-hat-4734-0005",
@@ -169,7 +169,7 @@
   "bolum": "4734:kamu-ihale",
   "seviye": "orta",
   "tur": "madde",
-  "surum": "2026-12-25",
+  "surum": "2026-12-28",
   "madde": "4734 m. 11",
   "maddeler": [
    {
@@ -188,7 +188,7 @@
    "Beşinci derece de kapsam içinde olmak üzere bu dereceye kadar uzanır.",
    "Altıncı derece dâhil bu dereceye kadar uzanır."
   ],
-  "aciklama": "4734 sayılı Kamu İhale Kanunu'nun 11. maddesi, ihale yetkilisinin üçüncü dereceye kadar kan hısımlarını katılım yasağına alır. En güçlü çeldirici olan ikinci derece sınırı ise aynı hükümde kayın hısımları için öngörülmüştür. Hısımlığın türü değiştiğinde uygulanacak derece sınırı da değişir. [Resmî kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4734.htm).",
+  "aciklama": "4734 sayılı Kanun’un 11. maddesinde kan hısımları için üçüncü derece de yasağa dâhildir. İkinci derece sınırı ise kayın hısımları için düzenlenmiştir. [Kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4734.pdf)",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "üçüncü dereceye kadar kan ve ikinci dereceye kadar kayın hısımları",
@@ -202,7 +202,7 @@
   ],
   "uretenModel": "gpt-6.1-sol-medium",
   "pasif": false,
-  "guven": 93
+  "guven": 87
  },
  {
   "id": "akt-hat-4734-0006",
@@ -210,7 +210,7 @@
   "bolum": "4734:kamu-ihale",
   "seviye": "orta",
   "tur": "madde",
-  "surum": "2026-12-25",
+  "surum": "2026-12-28",
   "madde": "4734 m. 10",
   "maddeler": [
    {
@@ -220,7 +220,7 @@
   ],
   "soru": "4734 sayılı Kamu İhale Kanununa göre mesleki ve teknik yeterliğin belirlenmesi için isteklilerden deneyim belgesi istenmesinde, geçici kabulü yapılan yapım işleri ile kabul işlemleri tamamlanan yapımla ilgili hizmet işlerine ilişkin deneyim en fazla kaç yıl geriye gidilerek belgelendirilebilir?",
   "dogru": [
-   "Onbeş yıl"
+   "On beş yıl"
   ],
   "yanlis": [
    "Beş yıl",
@@ -229,7 +229,7 @@
    "Yirmibeş yıl",
    "Otuz yıl"
   ],
-  "aciklama": "4734 sayılı Kamu İhale Kanununun 10 uncu maddesinin (b) bendinin (2) numaralı alt bendinin (a) alt bendi gereğince mesleki ve teknik yeterliğin belirlenmesi için istekliden son onbeş yıl içinde geçici kabulü yapılan yapım işleri ile kabul işlemleri tamamlanan yapımla ilgili hizmet işleriyle ilgili deneyimi gösteren belgeler istenebilir; bu nedenle geriye dönük süre onbeş yıldır. En güçlü çeldirici yirmi yıldır, çünkü aynı maddenin deneyim belgelerinde yapım işleri için onbeş yıl, mal ve hizmet alımları için beş yıl esas alındığından yirmi yıl hiçbir bentte öngörülmemiştir ve ancak madde metni bilinerek elenebilir. Doğru cevap maddenin birebir metniyle kanıtlanmaktadır.",
+  "aciklama": "4734 sayılı Kanun’un 10. maddesine göre bu işlerde geriye doğru 15 yıllık dönem dikkate alınır. Yapım işinde geçici kabul, yapımla ilgili hizmet işinde ise kabul işlemlerinin tamamlanması aranır. [Kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4734.pdf)",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "Son onbeş yıl içinde geçici kabulü yapılan yapım işleri ile kabul işlemleri tamamlanan yapımla ilgili hizmet işleriyle ilgili deneyimi gösteren belgeler",
@@ -243,7 +243,7 @@
   ],
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": false,
-  "guven": 92
+  "guven": 90
  },
  {
   "id": "akt-hat-4734-0007",
@@ -251,7 +251,7 @@
   "bolum": "4734:kamu-ihale",
   "seviye": "kolay",
   "tur": "madde",
-  "surum": "2026-12-25",
+  "surum": "2026-12-28",
   "madde": "4734 m. 13",
   "maddeler": [
    {
@@ -259,18 +259,18 @@
     "madde": "13"
    }
   ],
-  "soru": "4734 sayılı Kamu İhale Kanununa göre ilânlar elektronik araçlar ile hazırlandığı ve gönderildiği takdirde açık ihale usulü ile yapılacak ihalelerin ilân süresi kaç gün kısaltılabilir?",
+  "soru": "Yaklaşık maliyeti eşik değere eşit bir açık ihalede ilan elektronik araçlarla hazırlanıp gönderilmiştir. 4734 sayılı Kamu İhale Kanunu’na göre yalnızca bu işlem, kırk günlük ilan süresinde kaç günlük indirim yapılmasına imkân verir?",
   "dogru": [
-   "yedi gün"
+   "7 gün"
   ],
   "yanlis": [
-   "beş gün",
-   "ondört gün",
-   "yirmibeş gün",
-   "yirmibir gün",
-   "otuz gün"
+   "5 gün",
+   "10 gün",
+   "14 gün",
+   "15 gün",
+   "3 gün"
   ],
-  "aciklama": "4734 sayılı Kamu İhale Kanununun 13 üncü maddesine 5812 sayılı Kanunla eklenen fıkrada, ilânların elektronik araçlar ile hazırlanması ve gönderilmesi halinde birinci fıkranın (a) bendinin (1) numaralı alt bendindeki ilân süresinin yedi gün kısaltılabileceği öngörülmüştür; açık ihale usulü ile yapılacak ihalelerin ilânları bu alt bent kapsamındadır. En güçlü çeldirici beş gündür; beş günlük kısaltma, ilân ile ihale ve ön yeterlik dokümanına Elektronik Kamu Alımları Platformu üzerinden doğrudan erişimin temin edilmesi halinde ilân ve davet süreleri için tanınmıştır, elektronik araçlarla hazırlama ve gönderme halinde değildir. Diğer süreler ilân süreleridir, kısaltma miktarı değildir.",
+  "aciklama": "4734 sayılı Kanun’un 13. maddesinde elektronik hazırlama ve gönderme için yedi günlük indirim öngörülür. İhale dokümanına elektronik ortamda doğrudan erişimin sağlanması ayrı bir indirim koşuludur. [Kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4734.pdf)",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "İlanların, elektronik araçlar ile hazırlanması ve gönderilmesi halinde, birinci fıkranın (a) bendinin (1) numaralı alt bendindeki ilan süresi yedi gün kısaltılabilir.",
@@ -284,6 +284,6 @@
   ],
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": false,
-  "guven": 92
+  "guven": 94
  }
 ]

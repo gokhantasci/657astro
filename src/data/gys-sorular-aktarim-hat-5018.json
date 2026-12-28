@@ -128,7 +128,7 @@
   "bolum": "5018:mali",
   "seviye": "orta",
   "tur": "madde",
-  "surum": "2026-12-25",
+  "surum": "2026-12-28",
   "madde": "5018 m. 18",
   "maddeler": [
    {
@@ -136,18 +136,18 @@
     "madde": "18"
    }
   ],
-  "soru": "Cumhurbaşkanlığı, merkezî yönetim bütçe kanun teklifinin Türkiye Büyük Millet Meclisine sunulacağı tarihi belirlemektedir. 5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanununa göre sunuş tarihi ile başlayacak malî yıl arasında bulunması gereken asgari süre hangisidir?",
+  "soru": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu’na göre Cumhurbaşkanının merkezî yönetim bütçe kanun teklifini TBMM’ye sunması için belirlenen son gün, malî yılbaşından kaç gün öncesidir?",
   "dogru": [
-   "Sunuş tarihi ile malî yılbaşı arasında en az yetmiş beş gün bulunmalıdır."
+   "75 gün"
   ],
   "yanlis": [
-   "Sunuş tarihi ile malî yılbaşı arasında en az kırk beş gün bulunmalıdır.",
-   "Sunuş tarihi ile malî yılbaşı arasında en az altmış gün bulunmalıdır.",
-   "Sunuş tarihi ile malî yılbaşı arasında en az doksan gün bulunmalıdır.",
-   "Sunuş tarihi ile malî yılbaşı arasında en az yüz gün bulunmalıdır.",
-   "Sunuş tarihi ile malî yılbaşı arasında en az yüz yirmi gün bulunmalıdır."
+   "60 gün",
+   "45 gün",
+   "90 gün",
+   "65 gün",
+   "80 gün"
   ],
-  "aciklama": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanununun 18. maddesine göre merkezî yönetim bütçe kanun teklifi, Cumhurbaşkanı tarafından malî yılbaşından en az yetmiş beş gün önce Türkiye Büyük Millet Meclisine sunulur. Altmış günlük aralık bu alt sınırı karşılamaz; teklifin daha erken sunulabilmesi ise asgari sürenin doksan gün olduğu anlamına gelmez.",
+  "aciklama": "5018 sayılı Kanun’un 18. maddesi teklifin en az 75 gün önce sunulmasını gerektirir. Örneğin 90 gün önce sunmak mümkündür ancak bu, sürenin alt sınırı değildir. [Kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5018.pdf)",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "Merkezî yönetim bütçe kanun teklifi malî yılbaşından en az yetmiş beş gün önce Cumhurbaşkanı tarafından Türkiye Büyük Millet Meclisine sunulur.",
@@ -161,7 +161,7 @@
   ],
   "uretenModel": "gpt-6.1-sol-medium",
   "pasif": false,
-  "guven": 92
+  "guven": 94
  },
  {
   "id": "akt-hat-5018-0005",
@@ -169,7 +169,7 @@
   "bolum": "5018:mali",
   "seviye": "orta",
   "tur": "madde",
-  "surum": "2026-12-25",
+  "surum": "2026-12-28",
   "madde": "5018 m. 12",
   "maddeler": [
    {
@@ -188,7 +188,7 @@
    "Merkezî yönetim bütçesidir.",
    "Mahallî idare bütçesidir."
   ],
-  "aciklama": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanununun 12 nci maddesinde sosyal güvenlik kurumu bütçesi, sosyal güvenlik hizmeti sunmak üzere kanunla veya Cumhurbaşkanlığı kararnamesiyle kurulan ve bu Kanuna ekli (IV) sayılı cetvelde yer alan her bir kamu idaresinin bütçesi olarak tanımlanmıştır; doğru seçenek maddenin birebir ifadesidir. En güçlü çeldirici düzenleyici ve denetleyici kurum bütçesidir; maddeye göre bu bütçe kanunla veya Cumhurbaşkanlığı kararnamesiyle kurul, kurum veya üst kurul şeklinde teşkilatlanan ve (III) sayılı cetvelde yer alan idarelere aittir, cetvel numarası ve kuruluş biçimi farklıdır. Özel bütçe (II) sayılı cetveldeki bakanlığa bağlı idarelere, genel bütçe Devlet tüzel kişiliğine dahil (I) sayılı cetvel idarelerine aittir; merkezî yönetim bütçesi (I), (II) ve (III) sayılı cetvellerdeki idarelerin bütçelerinden oluştuğundan (IV) sayılı cetveli kapsamaz; mahallî idare bütçesi ise mahallî idare kapsamındaki idarelerin bütçesidir.",
+  "aciklama": "5018 sayılı Kanun’un 12. maddesi, IV sayılı cetvelde yer alan idarelerin bütçesini sosyal güvenlik kurumu bütçesi olarak tanımlar. Özel bütçeli idareler ise II sayılı cetvelde yer alır. [Kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5018.pdf)",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "Sosyal güvenlik kurumu bütçesi, sosyal güvenlik hizmeti sunmak üzere, kanunla veya Cumhurbaşkanlığı kararnamesiyle kurulan ve bu Kanuna ekli (IV) sayılı cetvelde yer alan her bir kamu idaresinin bütçesidir.",
@@ -202,7 +202,7 @@
   ],
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": false,
-  "guven": 91
+  "guven": 93
  },
  {
   "id": "akt-hat-5018-0006",
@@ -210,7 +210,7 @@
   "bolum": "5018:mali",
   "seviye": "orta",
   "tur": "madde",
-  "surum": "2026-12-25",
+  "surum": "2026-12-28",
   "madde": "5018 m. 32",
   "maddeler": [
    {
@@ -218,18 +218,18 @@
     "madde": "32"
    }
   ],
-  "soru": "Bir kamu idaresi, harcama talimatı formundaki usule ilişkin bilgi alanını düzenlemektedir. 5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu'nda harcama talimatının içeriği için açıkça sayılan bilgi hangisidir?",
+  "soru": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu’na göre bir harcama talimatı düzenlenmektedir. Aşağıdaki bilgi çiftlerinden hangisinin her iki unsuru da Kanun’da talimatın içeriği arasında açıkça sayılmıştır?",
   "dogru": [
-   "Giderin gerçekleştirilme usulü."
+   "Hizmet gerekçesi ve kullanılabilir ödenek"
   ],
   "yanlis": [
-   "Giderin muhasebeleştirilme usulü.",
-   "Giderin raporlanma usulü.",
-   "Giderin ön malî kontrolden geçirilme usulü.",
-   "Giderin iç denetime tabi tutulma usulü.",
-   "Giderin bütçe uygulama sonuçlarına yansıtılma usulü."
+   "Hizmet gerekçesi ve kesin teminat tutarı",
+   "İşin süresi ve yaklaşık maliyet cetveli",
+   "İşin konusu ve muayene komisyonu kararı",
+   "Gerçekleştirme usulü ve banka hesap numarası",
+   "İşin tutarı ve yüklenicinin vergi numarası"
   ],
-  "aciklama": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu'nun 32. maddesinde, harcama talimatında bulunacak bilgiler arasında gerçekleştirme usulü açıkça sayılmıştır. Ön malî kontrolden geçirilme usulü de harcama süreciyle ilişkili olmakla birlikte, maddede talimatın içeriği için belirtilen gerçekleştirme usulünün yerine geçmez.",
+  "aciklama": "5018 sayılı Kanun’un 32. maddesi hem hizmet gerekçesini hem kullanılabilir ödeneği sayar. İşin süresi de bu bilgiler arasındadır ancak yaklaşık maliyet cetveli maddede talimat unsuru olarak sayılmaz. [Kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5018.pdf)",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "Harcama talimatlarında hizmet gerekçesi, yapılacak işin konusu ve tutarı, süresi, kullanılabilir ödeneği, gerçekleştirme usulü ile gerçekleştirmeyle görevli olanlara ilişkin bilgiler yer alır.",
@@ -243,15 +243,15 @@
   ],
   "uretenModel": "gpt-6.1-sol-medium",
   "pasif": false,
-  "guven": 91
+  "guven": 86
  },
  {
   "id": "akt-hat-5018-0007",
   "kanun": "5018",
   "bolum": "5018:mali",
   "seviye": "orta",
-  "tur": "madde",
-  "surum": "2026-12-25",
+  "tur": "vaka",
+  "surum": "2026-12-28",
   "madde": "5018 m. 74",
   "maddeler": [
    {
@@ -259,18 +259,18 @@
     "madde": "74"
    }
   ],
-  "soru": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanununa göre kamu zararının meydana geldiği ve para cezalarının verilmesini gerektiren fiilin işlendiği yılı izleyen malî yılın başından başlamak üzere zamanaşımını kesen ve durduran genel hükümler saklı kalmak kaydıyla tespit ve tahsili yapılamayan kamu zararları ve para cezaları en geç hangi yılın sonunda zamanaşımına uğrar?",
+  "soru": "2024 yılında oluşan bir kamu zararı tespit ve tahsil edilememiştir. Zamanaşımını kesen veya durduran bir neden yoktur. 5018 sayılı Kanun’un 74. maddesine göre zamanaşımı hangi yılın sonunda gerçekleşir?",
   "dogru": [
-   "Onuncu yılın sonunda"
+   "2034"
   ],
   "yanlis": [
-   "Beşinci yılın sonunda",
-   "Yedinci yılın sonunda",
-   "On ikinci yılın sonunda",
-   "On beşinci yılın sonunda",
-   "Yirminci yılın sonunda"
+   "2033",
+   "2035",
+   "2032",
+   "2029",
+   "2030"
   ],
-  "aciklama": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu'nun 74 üncü maddesinde kamu zararının meydana geldiği ve para cezalarının verilmesini gerektiren fiilin işlendiği yılı izleyen malî yılın başından başlamak üzere zamanaşımını kesen ve durduran genel hükümler saklı kalmak kaydıyla onuncu yılın sonuna kadar tespit ve tahsil edilemeyen kamu zararları ile para cezalarının zamanaşımına uğrayacağı kurala bağlanmıştır. Doğru seçenek onuncu yılın sonudur; sürenin başlangıcı fiilin işlendiği yılı izleyen malî yılın başıdır ve kesen durduran hükümler saklı tutulmuştur. En güçlü çeldirici on ikinci yılın sonunda ifadesidir; madde açıkça onuncu yılın sonuna kadar demektedir, diğer yıl sayıları madde metninde yer almadığından elenir.",
+  "aciklama": "5018 sayılı Kanun’un 74. maddesine göre ilk yıl, zararın doğduğu yılı izleyen malî yıldır. Sayım 2025 başında başlar. Onuncu yıl olan 2034 sonunda süre dolar, 2024 hesaba katılmaz.",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "onuncu yılın sonuna kadar tespit ve tahsil edilemeyen kamu zararları ile para cezaları zamanaşımına uğrar",
@@ -284,7 +284,7 @@
   ],
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": false,
-  "guven": 92
+  "guven": 93
  },
  {
   "id": "akt-hat-5018-0008",
@@ -292,7 +292,7 @@
   "bolum": "5018:mali",
   "seviye": "kolay",
   "tur": "madde",
-  "surum": "2026-12-25",
+  "surum": "2026-12-28",
   "madde": "5018 m. 23",
   "maddeler": [
    {
@@ -311,7 +311,7 @@
    "yüzde onuna kadar",
    "yüzde yirmisine kadar"
   ],
-  "aciklama": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu'nun 23 üncü maddesinde merkezî yönetim bütçe kanununda belirtilen hizmet ve amaçları gerçekleştirmek, ödenek yetersizliğini gidermek veya bütçelerde öngörülmeyen hizmetler için genel bütçe ödeneklerinin yüzde ikisine kadar yedek ödenek konulabileceği hükme bağlanmıştır. Doğru seçenek yüzde ikisine kadardır çünkü madde metni birebir bu oranı vermektedir. En güçlü çeldirici yüzde beşine kadardır; madde ikisi dediğinden ve cetveldeki idarelere aktarma usulü oranı değiştirmediğinden bu seçenek elenir; bir, üç, on ve yirmi gibi oranlar madde metninde geçmez.",
+  "aciklama": "5018 sayılı Kanun’un 23. maddesinde üst sınır genel bütçe ödeneklerinin yüzde ikisidir. Bu oran zorunlu bir pay değildir. Daha az yedek ödenek konulabilir. [Kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5018.pdf)",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "genel bütçe ödeneklerinin yüzde ikisine kadar",
@@ -325,15 +325,15 @@
   ],
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": false,
-  "guven": 92
+  "guven": 87
  },
  {
   "id": "akt-hat-5018-0009",
   "kanun": "5018",
   "bolum": "5018:mali",
   "seviye": "orta",
-  "tur": "madde",
-  "surum": "2026-12-25",
+  "tur": "vaka",
+  "surum": "2026-12-28",
   "madde": "5018 m. 60",
   "maddeler": [
    {
@@ -341,18 +341,18 @@
     "madde": "60"
    }
   ],
-  "soru": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanununa göre alım, satım, yapım, kiralama, kiraya verme, bakım-onarım ve benzeri malî işlemlerden idarenin tamamını ilgilendirenler hangi birim tarafından gerçekleştirilir?",
+  "soru": "Bir idarede ilk bakım işi bütün teşkilatı, ikinci bakım işi ise tek bir harcama birimini ilgilendirmektedir. Harcama biriminin ayrıca bir talebi yoktur. 5018 sayılı Kanun’un 60. maddesine göre bu işleri sırasıyla hangi birimler gerçekleştirir?",
   "dogru": [
-   "destek hizmetlerini yürüten birim"
+   "Destek hizmetleri birimi ve ilgili harcama birimi"
   ],
   "yanlis": [
-   "harcama birimleri",
-   "malî hizmetler birimi",
-   "strateji geliştirme ve malî hizmetler birimi",
-   "strateji geliştirme ve bütçe başkanlığı",
-   "iç denetim birimi"
+   "İlgili harcama birimi ve destek hizmetleri birimi",
+   "Destek hizmetleri birimi ve malî hizmetler birimi",
+   "Malî hizmetler birimi ve ilgili harcama birimi",
+   "Her iki işi de destek hizmetlerini yürüten birim",
+   "Her iki işi de ilgili harcama birimi"
   ],
-  "aciklama": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanununun 60 ıncı maddesinde alım, satım, yapım, kiralama, kiraya verme, bakım-onarım ve benzeri malî işlemlerden idarenin tamamını ilgilendirenlerin destek hizmetlerini yürüten birim tarafından gerçekleştirileceği hükme bağlanmıştır; bu nedenle doğru birim destek hizmetlerini yürüten birimdir. En güçlü çeldirici harcama birimleridir çünkü aynı fıkrada sadece harcama birimlerini ilgilendirenlerin harcama birimleri tarafından gerçekleştirileceği ve harcama birimlerinin talebi ile üst yöneticinin onayıyla bu işlemlerin destek hizmetlerini yürüten birim tarafından yapılabileceği belirtilmiştir; fark idarenin tamamını ilgilendirme koşuludur. Malî hizmetler birimi maddede sayılan diğer görevleri yürütür, strateji geliştirme ve malî hizmetler birimi planlama ve bütçe görevleriyle ilgilidir, iç denetim birimi denetim yapar.",
+  "aciklama": "5018 sayılı Kanun’un 60. maddesinde idarenin tamamını ilgilendiren işler destek hizmetlerini yürüten birime, diğer iş ilgili harcama birimine verilmiştir. İkinci işin destek hizmetlerine bırakılmasında harcama biriminin talebi ve üst yönetici onayı aranır, harcama yetkisi devredilmez.",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "Alım, satım, yapım, kiralama, kiraya verme, bakım-onarım ve benzeri malî işlemlerden; idarenin tamamını ilgilendirenler destek hizmetlerini yürüten birim, sadece harcama birimlerini ilgilendirenler ise harcama birimleri tarafından gerçekleştirilir.",
@@ -464,18 +464,18 @@
     "madde": "61"
    }
   ],
-  "soru": "Ceza İnfaz Kurumları İle Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği ve 5018 sayılı Kanun hükümlerine göre; muhasebe yetkilisinin ödeme aşamasındaki kontrolünde eksik veya hatalı bulunan ödeme emri belgeleri için izlenecek yol aşağıdakilerden hangisidir?",
+  "soru": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu’na göre muhasebe yetkilisi, belgesi eksik bir ödeme emri belgesini tamamlanması için gerekçeleriyle birlikte yazılı olarak gönderecektir. Kanuni azami süre ve muhatap hangi seçenekte birlikte verilmiştir?",
   "dogru": [
-   "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç bir iş günü içinde gerekçeleriyle birlikte harcama yetkilisine yazılı olarak gönderilir."
+   "1 iş günü, harcama yetkilisi"
   ],
   "yanlis": [
-   "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç üç iş günü içinde gerekçeleriyle birlikte harcama yetkilisine yazılı olarak gönderilir.",
-   "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç beş iş günü içinde gerekçeleriyle birlikte harcama yetkilisine yazılı olarak gönderilir.",
-   "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç bir iş günü içinde gerekçeleriyle birlikte üst yöneticiye yazılı olarak gönderilir.",
-   "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç bir iş günü içinde gerekçeleri belirtilmeksizin harcama yetkilisine yazılı olarak gönderilir.",
-   "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç bir iş günü içinde gerekçeleriyle birlikte harcama yetkilisine gönderilir."
+   "3 iş günü, harcama yetkilisi",
+   "1 iş günü, gerçekleştirme görevlisi",
+   "2 iş günü, harcama yetkilisi",
+   "1 iş günü, üst yönetici",
+   "3 iş günü, gerçekleştirme görevlisi"
   ],
-  "aciklama": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu'nun 61 inci maddesinde muhasebe yetkilileri ödeme aşamasında ödeme emri belgesi ve eki belgeler üzerinde yetkililerin imzasını, belgelerin tamam olmasını, maddi hatayı ve hak sahibinin kimliğine ilişkin bilgileri kontrolle yükümlü kılınmış; bu konularda hata veya eksiklik bulunması halinde ödeme yapamayacakları ve belgesi eksik veya hatalı olan ödeme emri belgelerinin düzeltilmek veya tamamlanmak üzere en geç bir iş günü içinde gerekçeleriyle birlikte harcama yetkilisine yazılı olarak gönderileceği hükme bağlanmıştır. En güçlü çeldiriciler süreyi üç veya beş iş gününe çeken seçeneklerdir; madde açıkça bir iş günü öngördüğünden bu süreler kurala aykırıdır. Belgeyi üst yöneticiye gönderen seçenek maddenin harcama yetkilisi merciini, gerekçeleri belirtmeksizin gönderen seçenek gerekçe şartını, yazılı bildirimi düşüren seçenek ise yazılı olma koşulunu karşılamamaktadır.",
+  "aciklama": "5018 sayılı Kanun’un 61. maddesine göre belge en geç bir iş günü içinde harcama yetkilisine gönderilir. Tamamlama için öngörülen bu bildirimde muhatap gerçekleştirme görevlisi değildir. [Kanun metni](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5018.pdf)",
   "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "Belgesi eksik veya hatalı olan ödeme emri belgeleri, düzeltilmek veya tamamlanmak üzere en geç bir iş günü içinde gerekçeleriyle birlikte harcama yetkilisine yazılı olarak gönderilir.",
@@ -489,6 +489,6 @@
   ],
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": false,
-  "guven": 90
+  "guven": 93
  }
 ]
