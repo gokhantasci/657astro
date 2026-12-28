@@ -342,7 +342,9 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "sistemde-tekrar",
+  "guven": 81,
+  "tekrarAsliId": "sorutxt-resmi-2709-43"
  },
  {
   "id": "akt-anayasa-0009",
@@ -384,7 +386,9 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "sistemde-tekrar",
+  "guven": 80,
+  "tekrarAsliId": "sorutxt-resmi-2709-43"
  },
  {
   "id": "akt-anayasa-0010",
@@ -426,7 +430,9 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "sistemde-tekrar",
+  "guven": 87,
+  "tekrarAsliId": "sorutxt-resmi-2709-46"
  },
  {
   "id": "akt-anayasa-0011",
@@ -597,6 +603,8 @@
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "sistemde-tekrar",
+  "guven": 84,
+  "tekrarAsliId": "sorutxt-resmi-2709-46"
  }
 ]

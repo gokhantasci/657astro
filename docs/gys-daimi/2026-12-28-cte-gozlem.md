@@ -135,3 +135,46 @@ Claude üretimi yedi aday önce açıklama ve anahtar gösterilmeden çözüldü
 - Paket ve durum doğrulaması, yedi bağımsız test dosyası ve 86 test geçti. 18.251 etkin, 19.732 pasif kayıt var. Etkin paket değişmedi. Genel doğrulamada kategori ve kart sorunları ile 845 kapsam ihlali sürüyor.
 - Doğrudan API bağlantısı kurulamadı. Eklentinin istediği onay oturumda verilemedi. Bulgular, yazışmalar ve Dot raporu doğrulanamadı. Yayın yapılmadı.
 - Sırada m. 19 ve devamı, 52 pasif adayın bağımsız incelemesi ve Anayasa m. 43 ile 46 adayları var.
+
+## Dördüncü aktarım · Gruplandırma ve iyileştirme
+
+[Yönetmeliğin 19–25. maddeleri](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=36118&mevzuatTertip=5&mevzuatTur=KurumVeKurulusYonetmeligi) üzerinden 11 KS ve 47 ST kaydının kazanımları 17 soruda birleştirildi. 053–069 pasif ve puansızdır. 068 planı güncellemede kullanılan veriyi, 069 program değerlendirmesi ile risk ölçümünün farklı aralıklarını sınar.
+
+| Aday | Hüküm | Arşiv kimlikleri |
+|---|---|---|
+| akt-cte-gozlem-053 | 19/1 | ST:44356 |
+| akt-cte-gozlem-054 | 20/1 | KS:60746, ST:38361, ST:89990, ST:90070, ST:90122 |
+| akt-cte-gozlem-055 | 21/1 | ST:38427, ST:44373, ST:90009 |
+| akt-cte-gozlem-056 | 21/1 | KS:60748, KS:87167, ST:116953, ST:116963 |
+| akt-cte-gozlem-057 | 21/1 | KS:60751, KS:87375, ST:38386, ST:90032, ST:109684 |
+| akt-cte-gozlem-058 | 22/1 | KS:60754, ST:38385, ST:44354, ST:90029, ST:90093, ST:109676 |
+| akt-cte-gozlem-059 | 22/1 | ST:89991 |
+| akt-cte-gozlem-060 | 22/1, 23/1 | ST:38412 |
+| akt-cte-gozlem-061 | 23/1 | ST:38376, ST:90028, ST:90132 |
+| akt-cte-gozlem-062 | 23/1 | ST:44370, ST:90041 |
+| akt-cte-gozlem-063 | 24/1 | KS:86966, ST:38359, ST:90007, ST:90065, ST:90088 |
+| akt-cte-gozlem-064 | 25/1 | KS:60761, ST:38413, ST:38434, ST:44369, ST:90120, ST:116961 |
+| akt-cte-gozlem-065 | 25/2 | KS:60764, ST:90004 |
+| akt-cte-gozlem-066 | 25/2 | ST:38394, ST:90117 |
+| akt-cte-gozlem-067 | 25/3 | KS:60766, ST:90106 |
+| akt-cte-gozlem-068 | 25/4 | ST:38455 |
+| akt-cte-gozlem-069 | 25/4 ve 25/5 | KS:60767, ST:38436, ST:44274, ST:44292, ST:44329, ST:90056, ST:90061, ST:38442, ST:90079 |
+
+### Anayasa aktarımında kalan dört aday
+
+Claude üretimi dört soru anahtar ve açıklama görülmeden çözüldü. Yanıtlar [Anayasa m. 43 ve 46](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf) ve anahtarla uyumlu. Etkin soruların doğru seçenek havuzlarında aynı bilgiler bulunduğu için dört aday da pasif. Puan sırası doğruluk, kök, seçenekler ve açıklamadır.
+
+| Aday | Kör çözüm ve inceleme | Puan | Etkin karşılık |
+|---|---|---|---|
+| 0008 · KS:4581 | Kamu yararı. Açıklama komşu malik ayrımını kuruyor. Turizmle ilgili iki seçenek birbirine yakın. | 35+18+16+12 = 81 | sorutxt-resmi-2709-43 |
+| 0009 · KS:4572 | Kanun. Açıklama idari düzenlemeleri ayırıyor. Tüzük zayıf bir seçenek, yanıt çok kısa. | 35+18+15+12 = 80 | sorutxt-resmi-2709-43 |
+| 0010 · KS:4854 | Peşin ödeme. Doğrudan işleten küçük çiftçi istisnası doğru. Beş eşit yıllık taksit seçeneği genel üst sınırın istisnaya uygulanması yanılgısını sınayabilir. | 35+23+17+12 = 87 | sorutxt-resmi-2709-46 |
+| 0014 · KS:35091 | Kamu alacakları için öngörülen en yüksek faiz. Açıklama mevduat faizini ayırıyor. Yeniden değerleme oranı faiz türü olmadığı için kolay eleniyor. | 35+19+18+12 = 84 | sorutxt-resmi-2709-46 |
+
+### Kontroller ve devir
+
+- 58 kaynak kimliği başka aktarımlarda kullanılmamış. 65 seçenek birleşiminde bir kayıtlı doğru ve dört farklı yanlış var. 14.473 ana arşiv çözümü ve 38.000 banka kaydında açıklama benzerliği eşiğini aşan eşleşme çıkmadı.
+- Yerel kural betiğinin modülü eksik. Salt okunur ortak motor 21 kayıtta hata vermedi. K12 bilgi notları elle kontrol edildi. 060 için m. 23, yaş gruplarını düzenleyen m. 22’ye atıf yapıyor. 0010 için m. 46/3 doğrudan işleten küçük çiftçinin peşin ödeme hakkını koruyor.
+- Paket, durum doğrulaması, yedi bağımsız dosya ve 86 test geçti. Genel doğrulama ve kapsam denetimi çıktılarının SHA-256 değerleri işlem öncesiyle aynı. 845 kapsam ihlali ile kategori ve kart hataları sürüyor. Etkin paket değişmedi.
+- Merkezi API yanıt vermedi. Eklenti okuma çağrıları onay gerektirdiği için bulgular, yazışmalar ve Dot raporu doğrulanamadı. Yayın yapılmadı.
+- Sırada 26. maddeyle başlayan eğitim ve öğretim programları ve 69 pasif adayın bağımsız incelemesi var.

@@ -2231,5 +2231,757 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-053",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 19/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "19",
+    "fikra": "1"
+   }
+  ],
+  "soru": "İlk defa suç işleyenler, mükerrirler ve itiyadî suçlular aynı bentte sayılmıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu bentteki gruplardan hangisi listede eksiktir?**",
+  "dogru": [
+   "Suç işlemeyi meslek edinenler"
+  ],
+  "yanlis": [
+   "Gözlem sürecinin devamına karar verilenler",
+   "Suç örgütlerine mensup olanlar",
+   "Tehlike hâli taşıyanlar",
+   "Terör suçluları"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 19. maddesinin ilk fıkrasının (a) bendi suç işleme geçmişine göre dört grup sayar. Suç işlemeyi meslek edinenler bu grupları tamamlar. Tehlike hâli taşıyanlar da aynı maddede yer alır, ancak ayrı bir bentte düzenlenir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "a) İlk defa suç işleyenler, mükerrirler, itiyadî suçlular veya suç işlemeyi meslek edinenler,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:44356"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-054",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 20/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "20",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre mükerrirlerin ayrıca gruplandırılmasında taksirli suçtan hükümlülük bakımından hangi sayı ölçütü kullanılır?**",
+  "dogru": [
+   "Birden fazla suç"
+  ],
+  "yanlis": [
+   "Tek bir suç",
+   "En az üç suç",
+   "Dörtten fazla suç",
+   "En az beş ayrı suç",
+   "Üçten fazla suç"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 20. maddesi taksirli suçlar bakımından birden fazla suçtan hükümlülük arar. İki suç bu eşiğe ulaşır. Üç suç aramak, iki taksirli suçtan hükümlü olanları dışarıda bırakır. Bu ayrım kurum içindeki gruplandırmaya ilişkindir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) 19 uncu maddenin birinci fıkrasının (a) bendinde belirtilen mükerrirler, aynı maddede belirtilen ve ayrıca; a) Kasıtlı bir suçtan dolayı mükerrir olanlar, b) Birden fazla taksirli suçtan hükümlü olanlar, olarak gruplandırmaya tabi tutulur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60746",
+   "ST:38361",
+   "ST:89990",
+   "ST:90070",
+   "ST:90122"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-055",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 21/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "21",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre hükümlülük süresi ve suç çeşidine göre yapılan üçlü ayrımda müebbet ve ağırlaştırılmış müebbet hapis cezalarının yanında hangi ceza türü yer alır?**",
+  "dogru": [
+   "Süreli hapis cezası"
+  ],
+  "yanlis": [
+   "Kısa süreli hapis cezası",
+   "Disiplin hapsi",
+   "Tazyik hapsi",
+   "Ertelenmiş hapis cezası",
+   "Adli para cezası"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 21. maddesinin ilk fıkrasının (a) bendinde üçüncü grup süreli hapis cezasıdır. Bu grup belirli bir süreyle sınırlı bütün hapis cezalarını kapsar. Kısa süreli hapis ifadesi ise grubun kapsamını daraltır.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "a) Hükümlülük süreleri ve suç çeşitlerine göre; 1) Ağırlaştırılmış müebbet hapis cezası, 2) Müebbet hapis cezası, 3) Süreli hapis cezası,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38427",
+   "ST:44373",
+   "ST:90009"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-056",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 21/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "21",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Aynı kurumda kalan üç hükümlünün süreli hapis cezaları 18 ay, 5 yıl ve 6 yıl 1 aydır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu cezaların gruplandırılmasında kullanılan iki süre sınırı __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "2 yıl ve 6 yıl"
+  ],
+  "yanlis": [
+   "1 yıl ve 6 yıl",
+   "2 yıl ve 4 yıl",
+   "3 yıl ve 7 yıl",
+   "4 yıl ve 7 yıl",
+   "2 yıl ve 8 yıl"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 21. maddesinin ilk fıkrasının (b) bendinde süreli hapis cezaları iki ve altı yıllık sınırlara göre ayrılır. On sekiz ay ilk gruba, beş yıl orta gruba girer. Altı yılı bir ay aşan ceza son gruptadır. Dört yıllık bir üst sınır beş yıllık cezayı da son gruba taşır.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "b) Süreli hapis cezaları, süreleri itibarıyla; 1) İki yıla kadar, 2) İki yıldan altı yıla kadar, 3) Altı yıldan fazla,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60748",
+   "KS:87167",
+   "ST:116953",
+   "ST:116963"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-057",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 21/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "21",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Kişilere, topluma, millete ve devlete karşı suçlar ile uluslararası suçlar bir listeye yazılmıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre suç çeşitlerine göre gruplandırmada açıkça sayılan hangi başlık bu listede eksiktir?**",
+  "dogru": [
+   "Cinsel dokunulmazlığa karşı suçlar"
+  ],
+  "yanlis": [
+   "Mal varlığına karşı suçlar",
+   "Kamu güvenine karşı suçlar",
+   "Özel hayata ve hayatın gizli alanına karşı suçlar",
+   "Kamu barışına karşı suçlar",
+   "Kamu idaresinin güvenilirliğine ve işleyişine karşı suçlar"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 21. maddesinin ilk fıkrasının (c) bendi cinsel dokunulmazlığa karşı suçlara ayrı bir sıra verir. Kişilere karşı suçların listede bulunması bu başlığı karşılamaz. Mal varlığına karşı suçlar ise bu beşli ayrımda bağımsız başlık olarak gösterilmez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "c) Suçların çeşitleri itibarıyla; 1) Uluslararası suçlar, 2) Kişilere karşı suçlar, 3) Cinsel dokunulmazlığa karşı suçlar, 4) Topluma karşı suçlar, 5) Millete ve devlete karşı suçlar, olarak gruplandırmaya tabi tutulur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60751",
+   "KS:87375",
+   "ST:38386",
+   "ST:90032",
+   "ST:109684"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-058",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 22/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "22",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre yaşa göre yapılan ek gruplandırmada 12–15 ve 15–18 yaş gruplarını hangi yaş aralığı izler?**",
+  "dogru": [
+   "18–21 yaş"
+  ],
+  "yanlis": [
+   "18–20 yaş",
+   "18–22 yaş",
+   "18–24 yaş",
+   "19–21 yaş",
+   "21–24 yaş"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 22. maddesi yaş aralıklarını art arda sıralar. On beş ile on sekiz yaş arasındaki grubu 18–21 yaş grubu izler. Üçer yıllık aralıkları sürdürerek 21–24 yaş grubunu eklemek hatalıdır, çünkü düzenlemede böyle bir grup yoktur.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) 19 uncu maddenin birinci fıkrasının (b) bendinde belirtilen gruplara ayrılan hükümlüler ayrıca; a) 12-15 yaş grubunda olanlar, b) 15-18 yaş grubunda olanlar, c) 18-21 yaş grubunda olanlar, ç) 65 yaşını bitirmiş olanlar, şeklinde gruplandırmaya tabi tutulurlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60754",
+   "ST:38385",
+   "ST:44354",
+   "ST:90029",
+   "ST:90093",
+   "ST:109676"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-059",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 22/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "22",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre ileri yaştaki hükümlüler için ayrı bir grup tanımlanırken hangi yaşın bitirilmesi esas alınır?**",
+  "dogru": [
+   "65 yaş"
+  ],
+  "yanlis": [
+   "60 yaş",
+   "62 yaş",
+   "67 yaş",
+   "70 yaş",
+   "75 yaş"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 22. maddesi ileri yaş grubunu 65 yaşın tamamlanmasıyla başlatır. Bu nedenle 65 yaşını bitiren hükümlü için 70 yaşına ulaşma şartı aranmaz. Ölçüt yaşın bitirilmesidir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) 19 uncu maddenin birinci fıkrasının (b) bendinde belirtilen gruplara ayrılan hükümlüler ayrıca; a) 12-15 yaş grubunda olanlar, b) 15-18 yaş grubunda olanlar, c) 18-21 yaş grubunda olanlar, ç) 65 yaşını bitirmiş olanlar, şeklinde gruplandırmaya tabi tutulurlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:89991"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-060",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 22/1, 23/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "22",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-gozlem",
+    "madde": "23",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre zihinsel ve bedensel duruma göre yapılan gruplandırma, açık bir madde atfıyla hangi gruplandırmayla birlikte uygulanır?**",
+  "dogru": [
+   "Yaşa göre gruplandırma"
+  ],
+  "yanlis": [
+   "Örgütsel duruma göre gruplandırma",
+   "Suç çeşidine göre gruplandırma",
+   "Ceza süresine göre gruplandırma",
+   "Tekerrüre göre gruplandırma"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 23. maddesi hükümlülerin yaş bakımından ayrımını düzenleyen 22. maddeye gönderme yapar. Sağlık durumuyla ilgili gruplar yaş ayrımına eklenir. Ceza süresine ilişkin gruplar ise 21. maddede düzenlenir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Yaşları nedeniyle gruplandırma MADDE 22 – (1) 19 uncu maddenin birinci fıkrasının (b) bendinde belirtilen gruplara ayrılan hükümlüler ayrıca; a) 12-15 yaş grubunda olanlar, b) 15-18 yaş grubunda olanlar, c) 18-21 yaş grubunda olanlar, ç) 65 yaşını bitirmiş olanlar, şeklinde gruplandırmaya tabi tutulurlar. Zihinsel ve bedensel durumları nedeniyle gruplandırma MADDE 23 – (1) 19 uncu maddenin birinci fıkrasının (b) bendinde belirtilen suçlular 22 nci maddede belirtilen şekilde ve ayrıca;",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38412"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-061",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 23/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "23",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre zihinsel ve bedensel durum yönünden yapılan gruplandırmada akıl hastalığı bulunanların yanında hangi grup ayrıca belirtilir?**",
+  "dogru": [
+   "Akıl hastalığı dışında psikolojik rahatsızlığı olanlar"
+  ],
+  "yanlis": [
+   "Psikolojik destek programına ilk defa katılacak olanlar",
+   "Psikiyatrik muayene için hastaneye sevk işlemleri başlatılanlar",
+   "Psiko-sosyal yardım servisiyle görüşme talep edenler",
+   "Psikolojik değerlendirme ölçeği ilk kez uygulananlar",
+   "Psikolojik danışmanlık programını tamamlamış olanlar"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 23. maddesi akıl hastalığı ile bunun dışında kalan psikolojik rahatsızlıkları ayrı bentlerde ele alır. Psikolojik destek istemek tek başına bir rahatsızlığın varlığını göstermez. Ayrımın ölçütü kişinin sağlık durumudur.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "a) Fiziksel engelliler, b) Akıl hastalığı olanlar, c) Akıl hastalığı dışında psikolojik rahatsızlığı olanlar, ç) Uyuşturucu ve alkol bağımlılığı olanlar, d) Cinsel yönelimi farklı olanlar, şeklinde gruplandırmaya tâbi tutulurlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38376",
+   "ST:90028",
+   "ST:90132"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-062",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 23/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "23",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre zihinsel ve bedensel durum bakımından yapılan gruplandırmada aynı bentte açıkça belirtilen iki bağımlılık hangileridir?**",
+  "dogru": [
+   "Uyuşturucu ve alkol bağımlılığı"
+  ],
+  "yanlis": [
+   "Alkol ve tütün bağımlılığı",
+   "Uyuşturucu ve kumar bağımlılığı",
+   "Tütün ve kumar bağımlılığı",
+   "Alkol ve teknoloji bağımlılığı",
+   "Uyuşturucu ve teknoloji bağımlılığı"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 23. maddesinin ilk fıkrasının (ç) bendi uyuşturucu ve alkol bağımlılığını birlikte ele alır. Tütün bağımlılığının da bir sağlık sorunu olması onu bu bentteki iki terimden biri yapmaz. Soruda aranan, bentte adı geçen çifttir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "a) Fiziksel engelliler, b) Akıl hastalığı olanlar, c) Akıl hastalığı dışında psikolojik rahatsızlığı olanlar, ç) Uyuşturucu ve alkol bağımlılığı olanlar, d) Cinsel yönelimi farklı olanlar, şeklinde gruplandırmaya tâbi tutulurlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:44370",
+   "ST:90041"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-063",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 24/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "24",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir görevli örgütsel duruma göre gruplandırma çizelgesine örgüt liderlerini, aktif örgüt üyelerini ve örgütten ayrılanları yazmıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre çizelgeyi tamamlamak için hangi grubu eklemelidir?**",
+  "dogru": [
+   "Tarafsız olanları"
+  ],
+  "yanlis": [
+   "Pasif örgüt üyelerini",
+   "Örgüte yardım edenleri",
+   "Örgüt propagandası yapanları",
+   "Örgüt yöneticilerini"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 24. maddesi örgütten ayrılanlarla tarafsız olanlara ayrı bentler ayırır. Çizelgede ayrılanlar zaten yer aldığından eksik grup tarafsızlardır. Aktif üyeliğin sayılmış olması pasif üyelik adıyla bir grup oluşturmaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) 19 uncu maddenin birinci fıkrasının (ç) ve (d) bentlerinde belirtilen suçlular ayrıca; a) Örgüt lideri olanlar, b) Aktif örgüt üyesi olanlar, c) Örgütten ayrılanlar, ç) Tarafsız olanlar, şeklinde gruplandırmaya tâbi tutulurlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:86966",
+   "ST:38359",
+   "ST:90007",
+   "ST:90065",
+   "ST:90088"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-064",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 25/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "25",
+    "fikra": "1"
+   }
+  ],
+  "soru": "İyileştirme ve bireyselleştirme çalışmalarında yönetim servisiyle güvenlik ve gözetim servisi destek görevini üstlenmiştir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre çalışmaları doğrudan yürüten servisler hangileridir?**",
+  "dogru": [
+   "Eğitim ve öğretim ile psiko-sosyal yardım"
+  ],
+  "yanlis": [
+   "Eğitim ve öğretim ile güvenlik ve gözetim",
+   "Psiko-sosyal yardım ile güvenlik ve gözetim",
+   "Yönetim ile psiko-sosyal yardım",
+   "Yönetim ile eğitim ve öğretim",
+   "Sağlık ile psiko-sosyal yardım"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 25. maddesinin 1. fıkrası yürütme görevini eğitim ve öğretim ile psiko-sosyal yardım servislerine verir. Güvenlik ve gözetim servisi çalışmalara destek verir. Bu destek yükümlülüğü programı yürütme sorumluluğunu ona aktarmaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) İyileştirme ve bireyselleştirme, Ceza İnfaz Kurumlarının Yönetimi ile Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Yönetmeliğin onikinci bölümü ile ilgili diğer mevzuat ve protokollerde yer alan amaç, usul ve esaslar çerçevesinde eğitim ve öğretim servisi ile psiko-sosyal yardım servislerince yürütülür. Yönetim servisi ile güvenlik ve gözetim servisi başta olmak üzere diğer tüm servis ve birimler bu çalışmalara destek vermekle yükümlüdür.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60761",
+   "ST:38413",
+   "ST:38434",
+   "ST:44369",
+   "ST:90120",
+   "ST:116961"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-065",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 25/2",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "25",
+    "fikra": "2"
+   }
+  ],
+  "soru": "İlk gözlemden sonra yeni kurumuna gönderilen hükümlüye psiko-sosyal değerlendirme ölçekleri uygulanmıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre iyileştirme planı için bu aşamada hangi iki unsur belirlenir?**",
+  "dogru": [
+   "Risk düzeyi ve bireysel ihtiyaçları"
+  ],
+  "yanlis": [
+   "Dönem puanı ve gelişim puanı",
+   "Risk düzeyi ve koşullu salıverilme tarihi",
+   "Bireysel ihtiyaçları ve dönem puanı",
+   "Gelişim puanı ve risk düzeyi",
+   "Servis puanları ve disiplin durumu"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 25. maddesinin 2. fıkrası planı hükümlünün taşıdığı risklere ve kişisel ihtiyaçlarına dayandırır. Dönem ve gelişim puanları ise uygulama sırasındaki ilerlemeyi izlemeye yarar. İlk planı hazırlarken ileride oluşacak puanlar beklenmez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Hükümlünün ilk gözlem süresi sonunda gönderildiği ceza infaz kurumunda, psiko-sosyal değerlendirme ölçekleri de uygulanarak risk düzeyi ve bireysel ihtiyaçları belirlenir. 5275 sayılı Kanunun 73 üncü maddesi gereğince, eğitim ve öğretim ile psiko-sosyal yardım servisleri tarafından hükümlünün risk düzeyi ve bireysel ihtiyaçlarına göre bir iyileştirme planı hazırlanarak hükümlüye tebliğ edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60764",
+   "ST:90004"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-066",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 25/2",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "25",
+    "fikra": "2"
+   }
+  ],
+  "soru": "İlk gözlemden sonra hükümlünün ihtiyaçları belirlenmiş ve ilgili servisler iyileştirme planını hazırlamıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu aşamada planın tebliğ edileceği kişi kimdir?**",
+  "dogru": [
+   "Hakkında plan hazırlanan hükümlü"
+  ],
+  "yanlis": [
+   "Hükümlünün bildirdiği aile yakını",
+   "Kurul sekretaryasında görevli personel",
+   "Hükümlünün görev aldığı atölyenin sorumlusu",
+   "Kurumun güvenlik ve gözetim sorumlusu"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 25. maddesinin 2. fıkrası hazırlanan planın hükümlüye bildirilmesini öngörür. Planı uygulayacak görevlilerin belgeyi bilmesi bu tebliğin yerine geçmez. Muhatap, gelişimi izlenecek kişidir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Hükümlünün ilk gözlem süresi sonunda gönderildiği ceza infaz kurumunda, psiko-sosyal değerlendirme ölçekleri de uygulanarak risk düzeyi ve bireysel ihtiyaçları belirlenir. 5275 sayılı Kanunun 73 üncü maddesi gereğince, eğitim ve öğretim ile psiko-sosyal yardım servisleri tarafından hükümlünün risk düzeyi ve bireysel ihtiyaçlarına göre bir iyileştirme planı hazırlanarak hükümlüye tebliğ edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38394",
+   "ST:90117"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-067",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 25/3",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "25",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Bir hükümlünün sosyal iletişime tamamen kapalı olduğu psikiyatri raporuyla tespit edilmiştir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre gözlem ve risk değerlendirmesi sonuçlarını da inceleyerek hükümlünün gelişim değerlendirmesi dışında tutulmasına hangi kurul karar verebilir?**",
+  "dogru": [
+   "İdare ve gözlem kurulu"
+  ],
+  "yanlis": [
+   "Kurum disiplin kurulu",
+   "Ceza infaz kurumu izleme kurulu",
+   "İşyurdu yönetim kurulu",
+   "Kurum eğitim kurulu"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 25. maddesinin 3. fıkrası karar yetkisini idare ve gözlem kuruluna tanır. Psikiyatri raporu kişinin durumunu ortaya koyar, kendiliğinden muafiyet yaratmaz. Bu işlem disiplin yaptırımı olmadığından disiplin kurulu karar vermez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Yapılan gözlem, görüşme ve uygulanan risk değerlendirme ölçeği sonuçlarına göre, idare ve gözlem kurulunca; a) Görme, konuşma ve işitme engelliler ile özbakımını yapamayacak şekilde yatağa bağımlı hasta ya da ağır kocama hali bulunanlardan durumu hekim raporu ile tespit edilenler, b) İyileşme ihtimali olmadığı tıbbi olarak tespit edilen ağır psikiyatrik hastalar, c) Sosyal olarak iletişime tamamen kapalı olduğu psikiyatri raporu ile tespit edilenler, ç) Şahsi ve sosyal durumu ya da suç geçmişi nedeniyle özel gözetim ve denetim altında bulundurulmasının gerekli olduğu saptananlar ve benzeri durumda olanlar, hakkında gelişim değerlendirmesine tabi tutulmaması kararı verilebilir. İdare ve gözlem kurulu tarafından gelişim değerlendirmesine tabi tutulmaması kararı verilen hükümlüler için iyileştirme planı hazırlanmaz ve değerlendirmeler, yalnızca yönetim ve psiko-sosyal yardım servisi tarafından düzenlenen gözlem değerlendirme raporuna göre yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60766",
+   "ST:90106"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-068",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 25/4",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "25",
+    "fikra": "4"
+   }
+  ],
+  "soru": "İlgili servisler risk değerlendirme ölçeklerini yeniden uygulamıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu aşamada iyileştirme planı hangi veriye göre güncellenir?**",
+  "dogru": [
+   "Yeni risk değerlendirmesinin sonucuna"
+  ],
+  "yanlis": [
+   "Son iki dönemin ortalama gelişim puanına",
+   "İlk gözlemde kaydedilen risk düzeyine",
+   "Son dönemde alınan sertifikaların sayısına",
+   "Kurumdaki toplam çalışma süresine",
+   "Son disiplin kararının tarihine"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 25. maddesinin dördüncü fıkrası güncellemeyi tekrarlanan risk ölçümüne bağlar. İlk gözlemde belirlenen düzey zamanla değişebilir. Bu yüzden planı yenilerken başlangıç kaydı yerine son ölçüm kullanılır.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(4) İlgili servisler tarafından uygulanan risk değerlendirme ölçekleri her iki değerlendirme döneminde bir tekrarlanarak, eğitim ve öğretim ile psiko-sosyal yardım servisleri tarafından hazırlanan iyileştirme planları bu risk değerlendirmesi sonucuna göre güncellenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38455"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-069",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 25/4 ve 25/5",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "25",
+    "fikra": "4"
+   },
+   {
+    "kanun": "cte-gozlem",
+    "madde": "25",
+    "fikra": "5"
+   }
+  ],
+  "soru": "Bir kurum iyileştirme programına katılımı ve gelişimi, risk ölçeklerinin yenilendiği tarihlerde değerlendirmeyi planlamaktadır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre program değerlendirmesi ile risk ölçeklerinin tekrarı için hangi aralıklar __sırasıyla__ uygulanır?**",
+  "dogru": [
+   "Altı ay ve iki değerlendirme dönemi"
+  ],
+  "yanlis": [
+   "Üç ay ve iki değerlendirme dönemi",
+   "Altı ay ve üç değerlendirme dönemi",
+   "Bir yıl ve iki değerlendirme dönemi",
+   "Üç ay ve üç değerlendirme dönemi",
+   "Altı ay ve dört değerlendirme dönemi"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 25. maddesinin beşinci fıkrası katılım ve gelişimin altı ayda bir değerlendirilmesini ister. Dördüncü fıkra ise risk ölçekleri için iki değerlendirme dönemi öngörür. Ölçeklerin tekrarını beklemek, programın ara değerlendirmesini geciktirir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(4) İlgili servisler tarafından uygulanan risk değerlendirme ölçekleri her iki değerlendirme döneminde bir tekrarlanarak, eğitim ve öğretim ile psiko-sosyal yardım servisleri tarafından hazırlanan iyileştirme planları bu risk değerlendirmesi sonucuna göre güncellenir. (5) Hükümlü, Ceza İnfaz Kurumlarının Yönetimi ile Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Yönetmeliğin 67 nci maddesi uyarınca iyileştirme programlarına tam bir uyum göstermekle yükümlüdür. Hükümlünün belirlenen programlara katılımı ve gelişimi takip edilerek altı ayda bir değerlendirilir. İlgili servislerce hazırlanan gözlem değerlendirme veya gelişim değerlendirme raporları, idare ve gözlem kurulu tarafından yapılan değerlendirmelere esas teşkil eder.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:60767",
+   "ST:38436",
+   "ST:44274",
+   "ST:44292",
+   "ST:44329",
+   "ST:90056",
+   "ST:90061",
+   "ST:38442",
+   "ST:90079"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
