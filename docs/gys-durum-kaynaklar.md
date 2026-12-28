@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 28.12.2026 · [İşyurtları ücret, süre ve prim](gys-daimi/2026-12-28-isyurtlari-ucret.md) incelendi. Etkin paket değişmedi. Önceki dal ayrışması yerel kayıtlarda giderilmiş.
+
 - 28.12.2026 · [İşyurtları çalışma esasları ve yayın engeli](gys-daimi/2026-12-28-isyurtlari-calisma.md) incelendi. Önceki 58b9343b kaydı ile bu turun farkı birlikte korunmalı. Etkin paket değişmedi.
 
 - 28.12.2026 · [İşyurtları personeli ve mali görevler](gys-daimi/2026-12-28-isyurtlari-personel.md) incelendi. Etkin soru paketi değişmedi.
@@ -64,6 +66,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 28.12.2026 · 073–102 pasif eklendi. 104 arşiv kaydından 28 uyarlama ve iki özgün soru hazırlandı. 25 KS kaydı puanlandı. 061 özel sektörle sınırlandı.
+
 - 28.12.2026 · 050–072 için 15 KS ve 45 ST kaydından 23 pasif soru eklendi. 16 eski KS sorusu puanlandı. 61313 beklemede.
 
 - 28.12.2026 · 034–049 için 12 KS ve 31 ST kaydından 16 pasif soru eklendi. 13 eski KS sorusu puanlandı. 61297 tekrar eklenmedi.
@@ -112,6 +116,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 28.12.2026 · İşyurtları 001–102 bağımsız inceleme bekliyor. Sırada KS 61349 ve devamı ile 61326 için prim mevzuatı karşılaştırması var.
 
 - 28.12.2026 · İşyurtları 001–072 bağımsız inceleme bekliyor. Sırada KS 61324 ile başlayan ücret ve süre soruları var.
 
@@ -168,6 +174,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 28.12.2026 · 38.221 toplam, 18.204 etkin, 20.017 pasif. 75 seçenek birleşimi, paket doğrulaması, 86 test ve 7 ek kontrol geçti. Kapsam ve genel doğrulama hataları değişmedi.
 
 - 28.12.2026 · 38.191 toplam, 18.204 etkin, 19.987 pasif. 111 seçenek birleşimi, paket doğrulaması, 86 test ve 7 ek kontrol geçti. Kapsam ve genel doğrulama hataları değişmedi.
 

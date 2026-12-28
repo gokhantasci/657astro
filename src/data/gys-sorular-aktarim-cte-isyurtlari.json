@@ -2629,7 +2629,7 @@
     "fikra": "3"
    }
   ],
-  "soru": "Bir hükümlünün çalıştığı işyeri kendi kurumunun bulunduğu mahal dışındadır. Çalıştığı yerde açık ceza infaz kurumu bulunmamaktadır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre gece barındırma için hangi düzenleme yapılır?**",
+  "soru": "Bir hükümlü kendi kurumunun bulunduğu mahal dışında, özel sektöre ait bir işyerinde çalışmaktadır. Çalıştığı yerde açık ceza infaz kurumu bulunmamaktadır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre gece barındırma için hangi düzenleme yapılır?**",
   "dogru": [
    "Kapalı kurumda diğer hükümlü ve tutuklulardan ayrı bir bölüm ayrılır."
   ],
@@ -2639,7 +2639,7 @@
    "İşverenin sağlayacağı konutta kurum personelinin nöbet tutması sağlanır.",
    "İşyurduna ait bir misafirhanede geceleme düzeni kurulur."
   ],
-  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 21. maddesi işyerinde gecelemeye izin vermez. Çalışılan mahalde açık kurum yoksa kapalı kurumda diğer hükümlü ve tutuklularla temas kurulmayacak bir bölüm kullanılır. Aynı işkolundaki hükümlülerle ortak koğuş bu ayrımı sağlamaz.",
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 21. maddesi bu özel bu özel işyerinde gecelemeye izin vermez. Çalışılan mahalde açık kurum yoksa kapalı kurumda diğer hükümlü ve tutuklularla temas kurulmayacak bir bölüm kullanılır. Aynı işkolundaki hükümlülerle ortak koğuş bu ayrımı sağlamaz.",
   "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
   "mevzuatAlinti": "Ceza infaz kurumu dışında çalıştırılan hükümlülerin çalıştıkları işyerinde yatmalarına izin verilmez. Çalışılan yer kendi ceza infaz kurumlarına yakınsa geceleri kurumlarına dönmeleri zorunludur. Kendi kurumlarının bulunduğu mahallin dışında bir iş yerinde çalıştırılan hükümlülerin geceleri, çalıştıkları mahalle en yakın açık ceza infaz kurumunda, açık ceza infaz kurumu bulunmadığı takdirde kapalı ceza infaz kurumunun hükümlü ve tutuklularla irtibatı olmayacak bir bölümünde barındırılır.",
@@ -2652,7 +2652,7 @@
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "yeniden-inceleme-bekliyor"
  },
  {
   "id": "akt-cte-isyurtlari-062",
@@ -3110,6 +3110,1280 @@
   ],
   "kaynakSoruIds": [
    "KS:61317"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-073",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 22",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "22"
+   }
+  ],
+  "soru": "Bir özel işletme, kurum dışında çalıştırılacak hükümlüler için protokole ücret hükmü ekleyecektir.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre protokoldeki ücretin alt sınırı belirlenirken hangi tutar esas alınır?**",
+  "dogru": [
+   "Yürürlükteki asgari ücret"
+  ],
+  "yanlis": [
+   "İşyurdunun usta gündeliği",
+   "İşletmenin ortalama işçi ücreti",
+   "Kalfa gündeliği",
+   "İşkolundaki ortalama başlangıç ücreti"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 22. maddesi özel işyerindeki çalışma protokolünde ücretin asgari ücretin altına inmesine izin vermez. İşletmenin ortalama ücreti bu sınırı belirlemez. Protokol tutarı ile hükümlüye ödenecek tutarın belirlenmesi ayrı işlemlerdir.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Protokolde; çalıştırılacak hükümlülere verilecek ücret, çalışma saatleri, ulaşım, iaşe, güvenlik, protokolün süresi ve diğer hususlar düzenlenir. Ücret, yürürlükte bulunan onaltı yaştan büyükler için uygulanan asgari ücretten aşağı olamaz. İşverence, her ay sonunda tahakkuk ettirilecek ücret tutarı, en geç ertesi ayın ilk haftası içerisinde işyurdu müdürlüğünce bildirilecek banka hesabına yatırılır ve işyurdu bütçesine gelir kaydedilir. Bu şekilde çalışan hükümlülere Yüksek Kurulca belirlenen ücret ödenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61324",
+   "ST:45229"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-074",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 22",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "22"
+   }
+  ],
+  "soru": "Bir işveren, kurum dışında çalışan hükümlüler için nisan ayı sonunda ücret tahakkuk ettirmiştir.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre bu tutarı işyurdu müdürlüğünün bildirdiği banka hesabına __en geç__ ne zaman yatırmalıdır?**",
+  "dogru": [
+   "Mayıs ayının ilk haftasında"
+  ],
+  "yanlis": [
+   "Nisan ayının son gününde",
+   "Mayıs ayının ikinci haftasında",
+   "Mayıs ayının son iş gününde",
+   "Haziran ayının ilk haftasında"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 22. maddesi ödeme için tahakkuk ayını izleyen ayın ilk haftasını son dönem olarak belirler. Nisan sonunda tutar hesaplanır, yatırma süresi mayısın ilk haftasına uzanır. Tahakkuk tarihi ödeme süresinin son günü değildir.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Protokolde; çalıştırılacak hükümlülere verilecek ücret, çalışma saatleri, ulaşım, iaşe, güvenlik, protokolün süresi ve diğer hususlar düzenlenir. Ücret, yürürlükte bulunan onaltı yaştan büyükler için uygulanan asgari ücretten aşağı olamaz. İşverence, her ay sonunda tahakkuk ettirilecek ücret tutarı, en geç ertesi ayın ilk haftası içerisinde işyurdu müdürlüğünce bildirilecek banka hesabına yatırılır ve işyurdu bütçesine gelir kaydedilir. Bu şekilde çalışan hükümlülere Yüksek Kurulca belirlenen ücret ödenir.\nHükümlülere ücret tahakkuku her ayın sonunda yapılır ve Hükümlü Emanet Para Hesabına aktarılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:39137",
+   "ST:108493",
+   "ST:123665"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-075",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 23/1, 33/1",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "23",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "33",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir işyurdu atölyesinde çalışan çırak, kalfa ve ustalar için ayrı gündelikler belirlenecektir.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre gündelikleri işin niteliği ve işkoluna göre hangi organ belirler?**",
+  "dogru": [
+   "Yüksek Kurul"
+  ],
+  "yanlis": [
+   "İşyurdu yönetim kurulu",
+   "Daire Başkanlığı",
+   "Genel Müdür",
+   "Kurum müdürlüğü"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 23. maddesi işyurduna ait atölyelerde gündelik belirleme yetkisini Yüksek Kurula verir. 33. madde uyarınca sınıf, işin niteliği ve işkolu tutarın belirlenmesinde etkilidir. Atölyenin kurum içinde bulunması bu yetkiyi kurum müdürlüğüne geçirmez.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 23 — Hükümlülerin veya tutukluların işyurduna ait atölye, tesis ve benzeri ünitelerde çalıştırılması hâlinde, bunlara Yüksek Kurulca belirlenen gündelik ödenir.\nMadde 33 — Çalışan hükümlü ve tutuklulara verilecek gündelikler, çırak, kalfa ve ustalar için ayrı ayrı olmak üzere, yapılan işin niteliğine ve işkollarına göre Yüksek Kurulca belirlenir. Çalışılmayan günler için gündelik tahakkuk ettirilmez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61325",
+   "ST:45192",
+   "ST:39172",
+   "ST:91895",
+   "ST:45147"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-076",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 23",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "23"
+   }
+  ],
+  "soru": "**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre hükümlülerin sosyal hak ve yardımlardan yararlanması belirlenirken işverene ilişkin hangi husus da dikkate alınır?**",
+  "dogru": [
+   "İşverenin yasal durumu"
+  ],
+  "yanlis": [
+   "İşverenin yıllık cirosu",
+   "İşverenin kıdemi",
+   "İşverenin kayıtlı sermayesi",
+   "İşverenin üretim kapasitesi"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 23. maddesinin sosyal sigorta primine ilişkin bölümünde kamu veya özel sektördeki işverenin hukuki durumu da dikkate alınır. İşletmenin cirosu ya da üretim kapasitesi bu ölçütün yerine geçmez.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "b) Sosyal sigorta primi yönünden:\n2) Hükümlülerin sosyal hak ve yardımlardan yararlandırılması, kamu veya özel sektöre ait işverenin yasal durumu da göz önünde bulundurularak tespit edilir.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-077",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 24",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "24"
+   }
+  ],
+  "soru": "Bir tutuklunun çalışamayacağı tabip raporuyla saptanmıştır. Tutuklu buna rağmen atölyeye devam etmek istemektedir.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre rapor geçerliyken hangi işlem yapılmalıdır?**",
+  "dogru": [
+   "Tutuklu çalıştırılmamalıdır."
+  ],
+  "yanlis": [
+   "Süre yarıya indirilmelidir.",
+   "Yazılı isteği üzerine çalıştırılmalıdır.",
+   "Görevi hafif bir işle değiştirilmelidir.",
+   "Atölye şefinden uygunluk alınmalıdır."
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 24. maddesi çalışamayacağı tabip raporuyla belirlenen tutuklunun çalıştırılmasına engel olur. Çalışma isteği sağlık koşulunu ortadan kaldırmaz. Sürenin kısaltılması da raporun sonucunu değiştirmez.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 24 — Çalışamayacağı tabip raporu ile anlaşılan hükümlü ve tutuklular çalıştırılamazlar.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-078",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 25/1",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "25",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre ceza infaz kurumu iç yönetmeliğinde günlük olağan çalışma süresi için öngörülebilecek alt ve üst sınırlar __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "1 saat ve 7,5 saat"
+  ],
+  "yanlis": [
+   "1 saat ve 8 saat",
+   "1,5 saat ve 7,5 saat",
+   "2 saat ve 7,5 saat",
+   "2 saat ve 8 saat"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 25. maddesi olağan çalışma için günlük süreyi bir saat ile yedi buçuk saat arasında tutar. İç yönetmelik hazırlanırken eğitim ve iyileştirme faaliyetlerine de zaman ayrılır. Sekiz saatlik olağan çalışma bu sınırı aşar.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 25 — Çalışma süresi, 4857 sayılı İş Kanunu ve hükümlülerin iyileştirilmesi ve eğitim çalışmaları için ayrılan süre göz önünde tutularak, günde bir saatten az ve yedi buçuk saatten çok olmamak üzere, ceza infaz kurumu (Değişik ibare:RG-15/6/2012-28324) iç yönetmeliğinde belirtilir. Bu süre haftada en çok kırk beş saattir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61330",
+   "KS:61332",
+   "ST:39162",
+   "ST:91746",
+   "ST:91865"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-079",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 25/1",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "25",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir atölyenin olağan çalışma planında haftanın altı günü için günde yedi buçuk saat ayrılmıştır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre bu plan haftalık süre sınırı bakımından nasıl değerlendirilir?**",
+  "dogru": [
+   "Haftalık üst sınıra tam ulaşılır."
+  ],
+  "yanlis": [
+   "Haftalık sınır beş saat aşılır.",
+   "Haftalık sınır üç saat aşılır.",
+   "Haftalık sınırın üç saat altında kalınır.",
+   "Haftalık sınırın beş saat altında kalınır."
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 25. maddesi olağan çalışmayı haftada kırk beş saatle sınırlar. Altı günün her birinde yedi buçuk saat çalışılması toplam kırk beş saat eder. Bu plan ek bir olağan çalışma süresi bırakmaz.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 25 — Çalışma süresi, 4857 sayılı İş Kanunu ve hükümlülerin iyileştirilmesi ve eğitim çalışmaları için ayrılan süre göz önünde tutularak, günde bir saatten az ve yedi buçuk saatten çok olmamak üzere, ceza infaz kurumu (Değişik ibare:RG-15/6/2012-28324) iç yönetmeliğinde belirtilir. Bu süre haftada en çok kırk beş saattir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61331",
+   "ST:39124",
+   "ST:45151",
+   "ST:108467"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-080",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "zor",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 25/2",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "25",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Bir işyurdunda yıl içinde doksan ayrı iş gününde toplam yüz seksen saat fazla çalışma yapılmıştır. Aynı yıl içinde bir sonraki iş günü iki saat daha fazla çalışma planlanmaktadır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre yıllık sınırlar bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "İş günü sınırı aşılır, saat sınırı aşılmaz."
+  ],
+  "yanlis": [
+   "Saat sınırı aşılır, iş günü sınırı aşılmaz.",
+   "Her iki sınır da aynı gün aşılır.",
+   "Her iki sınırın altında kalınır.",
+   "İş günü sınırına ulaşılır, saat sınırı aşılır."
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 25. maddesi yıllık fazla çalışmayı doksan iş günü ve iki yüz yetmiş saatle sınırlar. Yeni çalışma toplamı yüz seksen iki saate çıkarırken gün sayısını doksan bire yükseltir. Saat sınırında yer kalması ek bir iş gününe izin vermez.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Fazla çalışma süresi, günde üç saati geçemeyeceği gibi fazla çalışma yapılacak günlerin toplamı da bir yılda doksan iş gününden veya iki yüz yetmiş saatten fazla olamaz. Ancak, kamu yararı, işin niteliği veya üretimin artırılması gibi sebeplerle fazla çalışma yaptırılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61327",
+   "KS:61329",
+   "ST:45161",
+   "ST:45224"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-081",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 25/2",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "25",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Üretimi artırmak için bir iş gününde iki saat fazla çalışma yapılmıştır. Yıllık süre ve gün sınırlarına henüz ulaşılmamıştır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre aynı gün __en çok__ kaç saat daha fazla çalışma yapılabilir?**",
+  "dogru": [
+   "1 saat"
+  ],
+  "yanlis": [
+   "0,5 saat",
+   "2 saat",
+   "3 saat",
+   "4 saat"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 25. maddesine göre günlük fazla çalışma üç saatle sınırlıdır. İki saati kullanıldığından bir saat kalır. Yıllık sınırların dolmamış olması günlük süreyi artırmaz.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Fazla çalışma süresi, günde üç saati geçemeyeceği gibi fazla çalışma yapılacak günlerin toplamı da bir yılda doksan iş gününden veya iki yüz yetmiş saatten fazla olamaz. Ancak, kamu yararı, işin niteliği veya üretimin artırılması gibi sebeplerle fazla çalışma yaptırılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61328",
+   "ST:91684",
+   "ST:91805",
+   "ST:91903"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-082",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 26",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "26"
+   }
+  ],
+  "soru": "Bir işyurdu mevcut işkolunu kaldırıp yeni bir işkolu açmayı planlamaktadır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre her iki işlemde öneriyi sunacak ve onayı verecek organlar __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "İşyurdu yönetim kurulu ve Yüksek Kurul"
+  ],
+  "yanlis": [
+   "Yüksek Kurul ve işyurdu yönetim kurulu",
+   "İşyurdu yönetim kurulu ve Daire Başkanlığı",
+   "Daire Başkanlığı ve Yüksek Kurul",
+   "İşyurdu müdürlüğü ve işyurdu yönetim kurulu"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 26. maddesi işkolu açılması ve kaldırılması için aynı yolu öngörür. İşyurdu yönetim kurulu önerir, Yüksek Kurul onaylar. İşkolunun kaldırılması bu görev sırasını tersine çevirmez.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 26 — İşyurdunda yeni bir işkolu kurulması veya kaldırılması işyurdu yönetim kurulunun önerisi ve Yüksek Kurulun onayına bağlıdır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61333",
+   "ST:39139",
+   "ST:45180"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-083",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 27",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "27"
+   }
+  ],
+  "soru": "**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre hükümlülere iş sağlamak üzere işyurdu kapasitesini artırmaya yönelik tedbirlerden biri hangisidir?**",
+  "dogru": [
+   "Çevredeki işletmelerin bazı işlerini üstlenmek",
+   "İmkân varsa fason iş ve montaj işi temin etmek",
+   "Daha çok hükümlüye iş sağlayacak çalışma birimleri kurmak"
+  ],
+  "yanlis": [
+   "Boş kalan atölyeleri üretim dışı kullanım için kiraya vermek",
+   "Araçları üretimden çekip depolamak",
+   "Montaj işlerini işyurdu dışındaki işletmelere bırakmak",
+   "Üretimi mevcut kadronun fazla çalışmasıyla sınırlamak",
+   "Atıl makineleri satarak yeni iş alımını durdurmak",
+   "İşgücü ihtiyacını kurum dışından personel alarak karşılamak"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 27. maddesi boş kalan araçları ve insan gücünü üretime katmayı amaçlar. Çevreden iş almak, montaj işi bulmak ve yeni çalışma birimleri kurmak hükümlülere iş sağlar. Montajı başka bir işletmeye vermek ise işin işyurdunda yapılmasını sağlamaz.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 27 — Bakanlık, Yüksek Kurul, Daire Başkanlığı veya işyurdu yönetim kurulları, hükümlülerin işsiz kalmaması için her türlü tedbiri alır.\nBu amaçla;\na) İşyurdunun araç-gereç ve insan kaynaklarının atıl durumda bırakılmaması için çevredeki işyerlerinin bir kısım işlerini almak,\nb) Mümkün olduğu takdirde fason iş ve montaj işi temin etmek,\nc) Bakanlığa ve İşyurtları Kurumuna ait bina ve tesislerde işletmeler kurarak, hükümlü istihdamı yaratmak,\nd) Emek yoğun işlere yönelik iş kollarının açılmasıyla bağ-bahçe işleri, ağaç dikimi, inşaat, onarım ve çevre düzenlemesi gibi işlerin alınmasını sağlamak,\ne) Kurum içinde veya dışında daha çok hükümlünün çalıştırılmasına imkân sağlayacak çalışma üniteleri oluşturmak,\nsuretiyle işyurdu kapasitesini artırıcı çaba gösterir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61334",
+   "ST:39149",
+   "ST:45211",
+   "ST:91904",
+   "ST:124030"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-084",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 27, 3",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "27"
+   },
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "3"
+   }
+  ],
+  "soru": "Hükümlülere iş sağlamak için kamuya ait bina ve tesislerde işletme kurulması düşünülmektedir.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre bu tedbir kapsamında hangi iki kuruma ait yerler açıkça sayılmıştır?**",
+  "dogru": [
+   "Adalet Bakanlığı ve İşyurtları Kurumu"
+  ],
+  "yanlis": [
+   "Adalet Bakanlığı ve il özel idareleri",
+   "İşyurtları Kurumu ve belediyeler",
+   "Adalet Bakanlığı ve devlet üniversiteleri",
+   "İşyurtları Kurumu ve kamu iktisadi teşebbüsleri"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 27. maddesinin (c) bendi Bakanlığa ve İşyurtları Kurumuna ait yerlerde işletme kurulmasını öngörür. Bir binanın kamuya ait olması tek başına yeterli değildir. Belediye tesisleri bu bentte sayılmamıştır.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 27 — Bakanlık, Yüksek Kurul, Daire Başkanlığı veya işyurdu yönetim kurulları, hükümlülerin işsiz kalmaması için her türlü tedbiri alır.\nc) Bakanlığa ve İşyurtları Kurumuna ait bina ve tesislerde işletmeler kurarak, hükümlü istihdamı yaratmak,\nMadde 3 — Bu Yönetmelikte geçen;\nBakanlık: Adalet Bakanlığını,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:108494"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-085",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 28",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "28"
+   }
+  ],
+  "soru": "**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre çalışan hükümlülerin mesleki sınıflarının tamamı hangi seçenekte verilmiştir?**",
+  "dogru": [
+   "Çırak, kalfa ve usta"
+  ],
+  "yanlis": [
+   "Çırak, kalfa ve ustabaşı",
+   "Çırak, usta ve şef",
+   "Kalfa, usta ve atölye şefi",
+   "Çırak, usta ve iş gözetmeni"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 28. maddesi üç mesleki sınıf belirler. Sıralamada çırak ve kalfanın ardından usta gelir. Ustabaşı bir personel unvanıdır ve bu sınıflandırmada ustanın yerini alamaz.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 28 — Çalışan hükümlüler; çırak, kalfa ve usta olmak üzere üçe ayrılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61335",
+   "KS:61336"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-086",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 29",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "29"
+   }
+  ],
+  "soru": "Açık ceza infaz kurumuna yeni gelen bir hükümlü kurumda yürütülen sanatları bilmemektedir.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre bu hükümlü için uygulanabilecek staj süresi __en çok__ ne kadardır?**",
+  "dogru": [
+   "6 ay"
+  ],
+  "yanlis": [
+   "3 ay",
+   "9 ay",
+   "12 ay",
+   "18 ay"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 29. maddesi kurumda icra edilen sanatları bilmeyen yeni gelenler için altı aya kadar staj öngörür. Bu süre açık ve kapalı kurumlarda aynıdır. Altı ay üst sınır olduğundan staj daha kısa sürebilir.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 29 — (Değişik:RG-15/6/2012-28324)\nCeza infaz kurumuna yeni gelen hükümlü ve tutuklulardan, kurumda icra edilen sanatları bilmeyenler, kapalı ve açık ayırımı yapılmaksızın 6 aya kadar staja tâbi tutulurlar. Staja tâbi tutulanlara, Yüksek Kurulca belirlenen ücret ödenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61337",
+   "ST:39113",
+   "ST:45191",
+   "ST:91637",
+   "ST:91758",
+   "ST:91791"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-087",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 29",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "29"
+   }
+  ],
+  "soru": "**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre kurumda yürütülen sanatları bilmediği için staja alınan tutukluya ödenecek ücreti kim belirler?**",
+  "dogru": [
+   "Yüksek Kurul"
+  ],
+  "yanlis": [
+   "Atölye şefi",
+   "Kurum müdürü",
+   "İşyurdu yönetim kurulu",
+   "Daire Başkanı"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 29. maddesi staj ücretini belirleme görevini Yüksek Kurula verir. Stajın kurumda yürütülmesi ücretin kurum müdürünce belirleneceği anlamına gelmez.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 29 — (Değişik:RG-15/6/2012-28324)\nCeza infaz kurumuna yeni gelen hükümlü ve tutuklulardan, kurumda icra edilen sanatları bilmeyenler, kapalı ve açık ayırımı yapılmaksızın 6 aya kadar staja tâbi tutulurlar. Staja tâbi tutulanlara, Yüksek Kurulca belirlenen ücret ödenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:91718",
+   "ST:91766",
+   "ST:91905",
+   "ST:108468"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-088",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 30",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "30"
+   }
+  ],
+  "soru": "Gösterdiği yeterlik nedeniyle bir çırağın kalfalığa geçirilmesi değerlendirilecektir.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre görüşü alınacak kişi ve sınıf değişikliğini yapacak organ __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Atölye şefi ve işyurdu yönetim kurulu"
+  ],
+  "yanlis": [
+   "İş gözetmeni ve işyurdu yönetim kurulu",
+   "Atölye şefi ve Yüksek Kurul",
+   "İşyurdu müdürü ve idare ve gözlem kurulu",
+   "İkinci müdür ve işyurdu yönetim kurulu"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 30. maddesine göre atölye şefi yeterlik konusunda görüş bildirir. Sınıflandırmayı ve sınıflar arasındaki geçişi işyurdu yönetim kurulu yapar. Atölye şefinin görüşü tek başına sınıf değişikliği sağlamaz.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 30 — Gösterilen yeterliğe göre sınıflara ayrılma ve bir sınıftan diğerine nakil, atölye şefinin düşüncesi alındıktan sonra, işyurdu yönetim kurulu tarafından yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61338",
+   "ST:39140",
+   "ST:45179",
+   "ST:91629",
+   "ST:91674",
+   "ST:91840",
+   "ST:124034"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-089",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 31",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "31"
+   }
+  ],
+  "soru": "**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre her mesleki sınıfta hükümlü ve tutukluların yapacağı günlük iş miktarını kim belirler?**",
+  "dogru": [
+   "İşyurdu yönetim kurulu"
+  ],
+  "yanlis": [
+   "İşyurdu müdürü",
+   "İlgili atölye şefi",
+   "Ceza infaz kurumu eğitim kurulu",
+   "İşyurtları Daire Başkanlığı"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 31. maddesi sınıf başına günlük iş miktarını belirlemeyi işyurdu yönetim kuruluna bırakır. Atölyedeki çalışmayı yöneten şef bu miktarı kendi başına belirleyemez.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 31 — (Değişik:RG-15/6/2012-28324)\nHer sınıfta hükümlü ve tutukluların yapacağı işin günlük miktarı, işyurdu yönetim kurulu tarafından belirlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61339"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-090",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 32/1",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "32",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Mevcudu 240 kişi olan bir kurumda berberlik, temizlik ve yemek işleri için yeterli sayıda uygun aday bulunmaktadır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre bu iç hizmetler için toplam __en çok__ kaç kişi görevlendirilebilir?**",
+  "dogru": [
+   "24 kişi"
+  ],
+  "yanlis": [
+   "12 kişi",
+   "20 kişi",
+   "30 kişi",
+   "48 kişi"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 32. maddesi iç hizmetlerde görev alacakların toplamını kurum mevcudunun yüzde onu ile sınırlar. 240 kişinin onda biri 24 kişidir. Her hizmet için ayrı kontenjan hesaplanması toplam sınırın aşılmasına yol açar.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 32 — Ceza infaz kurum mevcudunun %10'unu geçmemek üzere, bazı hükümlü ve tutuklular, liyakat durumları da gözönüne alınarak, berberlik, temizlik, yemek işleri ile bunlara benzer işlerde görevlendirilebilirler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61340",
+   "ST:39184",
+   "ST:91720",
+   "ST:91749",
+   "ST:91866",
+   "ST:108482"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-091",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 32/2",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "32",
+    "fikra": "2"
+   }
+  ],
+  "soru": "İç hizmetlerde görevlendirilen hükümlülerin gündelikleri için genel bütçede ödenek bulunmamaktadır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre genel bütçenin belirlediği gündelik hangi kaynaktan ödenebilir?**",
+  "dogru": [
+   "İşyurdu bütçesinden"
+  ],
+  "yanlis": [
+   "Hükümlü emanet hesabından",
+   "Kurum kasasından",
+   "İl özel idaresi bütçesinden",
+   "Personel yardım fonundan"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 32. maddesi genel bütçede ödenek bulunmaması hâlinde işyurdu bütçesinden ödeme yapılmasına imkân tanır. Gündeliğin tutarını genel bütçe belirlemeye devam eder. Ödeme kaynağının değişmesi tutarın yeniden belirlenmesini gerektirmez.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik fıkra:RG-15/6/2012-28324) Bu şekilde çalıştırılan hükümlülere, genel bütçede ödenek olmaması durumunda genel bütçe tarafından belirlenen gündelik ücret, işyurdu bütçesinden ödenebilir. Bu hükümlü ve tutuklular işyurdunda çalışan hükümlü ve tutuklu kapsamında değerlendirilmezler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:45157",
+   "ST:91760",
+   "ST:91831",
+   "ST:91884",
+   "ST:91921"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-092",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 32",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "32"
+   }
+  ],
+  "soru": "Bir hükümlü liyakati gözetilerek kurumun yemek hizmetinde görevlendirilmiş ve gündeliği ödenek yokluğu nedeniyle işyurdu bütçesinden ödenmiştir.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre bu ödemenin hükümlünün çalışma statüsüne etkisi nedir?**",
+  "dogru": [
+   "İç hizmet görevi işyurdu çalışması sayılmaz."
+  ],
+  "yanlis": [
+   "Ödeme gününden itibaren işyurdu çalışanı sayılır.",
+   "Gündelik aldığı günlerde işyurdu çalışanı sayılır.",
+   "Çırak statüsü kendiliğinden kazanılır.",
+   "İşyurdunda staja başlamış kabul edilir."
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 32. maddesi yemek hizmetinde görevlendirilenleri işyurdunda çalışanlar kapsamı dışında tutar. Gündeliğin işyurdu bütçesinden karşılanması mali bir işlemdir. Çalışma statüsünü görevin niteliği belirler.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 32 — Ceza infaz kurum mevcudunun %10'unu geçmemek üzere, bazı hükümlü ve tutuklular, liyakat durumları da gözönüne alınarak, berberlik, temizlik, yemek işleri ile bunlara benzer işlerde görevlendirilebilirler.\n(Değişik fıkra:RG-15/6/2012-28324) Bu şekilde çalıştırılan hükümlülere, genel bütçede ödenek olmaması durumunda genel bütçe tarafından belirlenen gündelik ücret, işyurdu bütçesinden ödenebilir. Bu hükümlü ve tutuklular işyurdunda çalışan hükümlü ve tutuklu kapsamında değerlendirilmezler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:39116",
+   "ST:45204",
+   "ST:91798",
+   "ST:91899",
+   "ST:108495"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-093",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 33",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "33"
+   }
+  ],
+  "soru": "**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre işyurdu atölyesinde çalışan hükümlüler için aylık dönem sonunda düzenlenen gündelik bordrosu hangi kayda dayanır?**",
+  "dogru": [
+   "İş gözetmeninin puantaj cetveline"
+  ],
+  "yanlis": [
+   "Atölye şefinin üretim raporuna",
+   "İşyurdu müdürünün puantaj cetveline",
+   "Muhasebe yetkilisinin ödeme çizelgesine",
+   "Ustabaşının iş dağıtım listesine"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 33. maddesi aylık tahakkukta iş gözetmeninin tuttuğu puantaj cetvelini esas alır. Üretim düzeyini belgeleyen atölye şefi raporu farklı bir amaca hizmet eder. Bordronun aylık hazırlanması puantajı düzenleyen kişiyi değiştirmez.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Hükümlülere ve tutuklulara ödenecek gündelikler, (Değişik ibare:RG-15/6/2012-28324) aylık dönem sonunda bordro düzenlenmek suretiyle tahakkuk ettirilir. Bu tahakkukta, iş gözetmeninin düzenlediği puantaj cetveli esas alınır. Bordrolarda iaşe bedeli kesilmez, diğer yasal kesintiler düşüldükten sonra kalan tutar kendilerine ödenmek üzere Hükümlü Emanet Para Hesabına aktarılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:45190",
+   "ST:91686",
+   "ST:91769",
+   "ST:91849"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-094",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 33",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "33"
+   }
+  ],
+  "soru": "İşyurdunda çalışan bir hükümlünün aylık gündelik bordrosu hazırlanıyor.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre iaşe bedelinin kesilip kesilmeyeceği ve bakiyenin aktarımı bakımından hangi işlem doğrudur?**",
+  "dogru": [
+   "İaşe kesilmez, bakiye Hükümlü Emanet Para Hesabına aktarılır."
+  ],
+  "yanlis": [
+   "İaşe kesilir, bakiye Hükümlü Emanet Para Hesabına aktarılır.",
+   "İaşe kesilmez, bakiye işyurdu bütçesine gelir olarak kaydedilir.",
+   "İaşe kesilir, bakiye doğrudan kurumun iaşe hesabına yatırılır.",
+   "İaşe kesilmez, bakiye işyurdu veznesinde tutulur."
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 33. maddesi iaşe bedelini bordro kesintilerinin dışında tutar. Diğer yasal kesintilerden sonra kalan para hükümlüye ödenmek üzere Hükümlü Emanet Para Hesabına geçirilir. Bakiye işyurdunun geliri sayılmaz.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Hükümlülere ve tutuklulara ödenecek gündelikler, (Değişik ibare:RG-15/6/2012-28324) aylık dönem sonunda bordro düzenlenmek suretiyle tahakkuk ettirilir. Bu tahakkukta, iş gözetmeninin düzenlediği puantaj cetveli esas alınır. Bordrolarda iaşe bedeli kesilmez, diğer yasal kesintiler düşüldükten sonra kalan tutar kendilerine ödenmek üzere Hükümlü Emanet Para Hesabına aktarılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:39125",
+   "ST:91691",
+   "ST:91881"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-095",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 33",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "33"
+   }
+  ],
+  "soru": "Açık ceza infaz kurumunda hükümlü sayısı iş kapasitesini aşmıştır. Bir hükümlüye bu nedenle iş sağlanamamıştır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre çalışılamayan günler için hangi işlem yapılır?**",
+  "dogru": [
+   "Gündelik tahakkuk ettirilmez."
+  ],
+  "yanlis": [
+   "Yarım gündelik tahakkuk ettirilir.",
+   "Gündeliğin üçte biri ödenir.",
+   "Çırak gündeliği esas alınır.",
+   "Son gündelik üzerinden ödeme yapılır."
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 33. maddesi kapasite aşıldığı için açık kurumda iş verilemeyen hükümlüye çalışmadığı günler için gündelik öngörmez. İşin kurum tarafından sağlanamaması da bu sonucu değiştirmez. Gündeliğin belirli bir oranının ödenmesi için bu hükümde dayanak yoktur.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 33 — Çalışan hükümlü ve tutuklulara verilecek gündelikler, çırak, kalfa ve ustalar için ayrı ayrı olmak üzere, yapılan işin niteliğine ve işkollarına göre Yüksek Kurulca belirlenir. Çalışılmayan günler için gündelik tahakkuk ettirilmez.\nİş kapasitesinin üzerinde hükümlü bulunduran açık ceza infaz kurumlarında iş temin edilememesi nedeniyle çalıştırılamayan hükümlülere gündelik tahakkuk ettirilmez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61341",
+   "ST:91719",
+   "ST:91781"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-096",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "zor",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 34, 35",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "34"
+   },
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "35"
+   }
+  ],
+  "soru": "İşyurdunda çalışan bir hükümlü ortalama üretim düzeyini aşmıştır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre verimliliği desteklemek amacıyla bu ek üretim karşılığında yevmiye dışında hangi ödeme yapılabilir?**",
+  "dogru": [
+   "Prim"
+  ],
+  "yanlis": [
+   "Avans",
+   "İkramiye",
+   "Harcırah",
+   "Zam"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 34. maddesi verimli çalışmayı teşvik etmek ve çalışana ekonomik katkı sağlamak için prim verilmesine izin verir. 35. madde bu ödemeyi ortalama üretimin üzerindeki çalışmaya bağlar. Prim gündeliğe eklenebilir, avans gibi gelecek bir ödemenin öne alınması anlamına gelmez.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 34 — Hükümlü ve tutuklulara daha verimli çalışmalarını sağlamak ve ekonomik yönden katkıda bulunmak amacıyla prim verilebilir.\nMadde 35 — İşyurdunda çalışan hükümlü ve tutuklulara, ortalama üretimin üzerinde yaptıkları fazla çalışmanın karşılığı olarak yevmiye haricinde prim ödenebilir. Prim verilecekler ile prim miktarı işyurdu yönetim kurulunun teklifi üzerine Yüksek Kurulun onayı ile belirlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61342",
+   "ST:39129",
+   "ST:91750"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-097",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "kolay",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 35",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "35"
+   }
+  ],
+  "soru": "**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre işyurdunda prim alacak kişilerin ve prim tutarlarının belirlenmesinde teklifi yapan ve onayı veren organlar __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "İşyurdu yönetim kurulu ve Yüksek Kurul"
+  ],
+  "yanlis": [
+   "Yüksek Kurul ve işyurdu yönetim kurulu",
+   "İşyurdu yönetim kurulu ve Genel Müdürlük",
+   "Daire Başkanlığı ve Yüksek Kurul",
+   "İşyurdu müdürlüğü ve işyurdu yönetim kurulu"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 35. maddesi kişi seçimi ile prim tutarını aynı karar sürecine bağlar. İşyurdu yönetim kurulu teklifi hazırlar, Yüksek Kurul onaylar. Genel Müdürün onayı bu işlem için öngörülmemiştir.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 35 — İşyurdunda çalışan hükümlü ve tutuklulara, ortalama üretimin üzerinde yaptıkları fazla çalışmanın karşılığı olarak yevmiye haricinde prim ödenebilir. Prim verilecekler ile prim miktarı işyurdu yönetim kurulunun teklifi üzerine Yüksek Kurulun onayı ile belirlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61343",
+   "KS:61344",
+   "ST:45172",
+   "ST:91800"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-098",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 36",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "36"
+   }
+  ],
+  "soru": "Bir hükümlünün işi benimsememesi nedeniyle asgari üretimin altında kaldığı ve işyurdunu kasten zarara uğrattığı belirlenmiştir.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre gündeliğinden yapılacak indirime kim, hangi ölçüte göre karar verir?**",
+  "dogru": [
+   "İşyurdu yönetim kurulu, eksik üretim oranına göre"
+  ],
+  "yanlis": [
+   "İşyurdu müdürü, eksik üretim oranına göre",
+   "Atölye şefi, çalışanın mesleki kıdemine göre",
+   "İşyurdu yönetim kurulu, çalışanın toplam hizmet süresine göre",
+   "Kurum disiplin kurulu, bir önceki ayın üretim ortalamasına göre"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 36. maddesi kasıtlı zararla sonuçlanan üretim eksikliğinde indirimi işyurdu yönetim kuruluna bırakır. Kurul indirimi eksik üretilen işin oranına göre belirler. İşin miktarını izleyen atölye şefi indirim kararı veremez.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 36 — (Değişik:RG-15/6/2012-28324)\nÇalışma saatleri içinde hastalık ve acemilik gibi sebepler dışında; temaruz, kayıtsızlık ve işi benimsememek gibi hâllerde asgari üretim düzeyinin altında iş üreten ve bu hareketi ile işyurdunu kasten zarara uğratan hükümlü ve tutukluların gündeliğinden eksik ürettikleri iş oranında indirimler yapılması işyurdu yönetim kurulunca karar altına alınır ve uygulanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61345",
+   "ST:39178",
+   "ST:91763",
+   "ST:91783",
+   "ST:91801",
+   "ST:91885"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-099",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 36",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "36"
+   }
+  ],
+  "soru": "İşe yeni başlayan bir hükümlü acemiliği nedeniyle asgari üretim düzeyine ulaşamamıştır. Kasıtlı zarar saptanmamıştır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre gündelikten indirim bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Acemilik bu indirimin dışında tutulur."
+  ],
+  "yanlis": [
+   "İlk ay yarım gündelik üzerinden indirim yapılır.",
+   "Asgari düzeyin altında kalınması indirim için yeterlidir.",
+   "İndirim çırak gündeliği üzerinden hesaplanır.",
+   "İndirim ilk sayım gününe ertelenir."
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 36. maddesi hastalık ve acemiliği indirim nedenlerinin dışında bırakır. Asgari üretimin altında kalmak tek başına yeterli olmaz. Olayda işyurduna kasten zarar verme koşulu da gerçekleşmemiştir.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 36 — (Değişik:RG-15/6/2012-28324)\nÇalışma saatleri içinde hastalık ve acemilik gibi sebepler dışında; temaruz, kayıtsızlık ve işi benimsememek gibi hâllerde asgari üretim düzeyinin altında iş üreten ve bu hareketi ile işyurdunu kasten zarara uğratan hükümlü ve tutukluların gündeliğinden eksik ürettikleri iş oranında indirimler yapılması işyurdu yönetim kurulunca karar altına alınır ve uygulanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:91855"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-100",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 37",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "37"
+   }
+  ],
+  "soru": "Bir atölyede ortalama üretim düzeyinin üzerinde çalışan hükümlünün adı ve üretim miktarı kayda alınacaktır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre tespite esas raporu kim düzenler ve sonuç hangi belgeye işlenir?**",
+  "dogru": [
+   "Atölye şefi, puantaj cetveline"
+  ],
+  "yanlis": [
+   "İşyurdu müdürü, puantaj cetveline",
+   "İş gözetmeni, gündelik bordrosuna",
+   "Atölye şefi, ambar defterine",
+   "Muhasebe yetkilisi, kasa defterine"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 37. maddesi üretim düzeyinin altında veya üstünde kalan çalışmayı atölye şefinin raporuna bağlar. Tespit puantaj cetveline işlenir. Cetveli tutan iş gözetmeni ile üretim raporunu hazırlayan görevli farklıdır.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 37 — Hükümlü ve tutukluların çalıştığı atölye veya işyerinde, (Mülga ibare:RG-15/6/2012-28324) (…), usta, (Ek ibare:RG-15/6/2012-28324) kalfa (Mülga ibare:RG-15/6/2012-28324) (…) ve çırak durumunda olanların derecelerine göre günde asgari ve ortalama üretim düzeyinin miktarı işyurdu yönetim kurulunca, yetkili atölye şeflerinin kanaatleri sorulmak suretiyle tespit edilir. Tespit edilen değerler atölyede herkes tarafından görülecek bir yere asılmak suretiyle hükümlü ve tutuklulara duyurulur.\nAsgari veya ortalama üretim düzeyinin altında veya üstünde iş yapan hükümlülerin ismi ve miktarı ilgili atölye şefinin raporuyla tespit edilir ve puantaj cetveline işlenir. İlgili hakkında karar işyurdu yönetim kurulunca verilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61346",
+   "ST:45208",
+   "ST:91640",
+   "ST:91688"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-101",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 37",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "37"
+   }
+  ],
+  "soru": "Üretim eksikliği nedeniyle bir tutuklunun gündeliğinden indirim yapılması gündemdedir.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre tutukluyu kim dinler ve karar nasıl bildirilir?**",
+  "dogru": [
+   "İşyurdu yönetim kurulu dinler, tutukluya tebliğ yapılır."
+  ],
+  "yanlis": [
+   "Atölye şefi dinler, karar kendisine tebliğ edilir.",
+   "İşyurdu yönetim kurulu dinler, karar atölye panosunda ilan edilir.",
+   "İşyurdu müdürü dinler, karar puantaj cetvelinde duyurulur.",
+   "Kurum disiplin kurulu dinler, karar ilgili tutukluya tebliğ edilir."
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 37. maddesi indirim söz konusu olduğunda ilgili kişinin işyurdu yönetim kurulunca dinlenmesini ve kararın kendisine tebliğini gerektirir. Atölye şefinin rapor vermesi dinleme görevini ona geçirmez. Üretim düzeylerini panoda duyurmak bireysel tebliğin yerini tutmaz.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 37 — Hükümlü ve tutukluların çalıştığı atölye veya işyerinde, (Mülga ibare:RG-15/6/2012-28324) (…), usta, (Ek ibare:RG-15/6/2012-28324) kalfa (Mülga ibare:RG-15/6/2012-28324) (…) ve çırak durumunda olanların derecelerine göre günde asgari ve ortalama üretim düzeyinin miktarı işyurdu yönetim kurulunca, yetkili atölye şeflerinin kanaatleri sorulmak suretiyle tespit edilir. Tespit edilen değerler atölyede herkes tarafından görülecek bir yere asılmak suretiyle hükümlü ve tutuklulara duyurulur.\nAsgari veya ortalama üretim düzeyinin altında veya üstünde iş yapan hükümlülerin ismi ve miktarı ilgili atölye şefinin raporuyla tespit edilir ve puantaj cetveline işlenir. İlgili hakkında karar işyurdu yönetim kurulunca verilir.\nGündelikten indirim söz konusu ise ilgili hükümlü veya tutuklu işyurdu yönetim kurulunca dinlenir ve verilecek karar kendisine tebliğ edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:45194",
+   "ST:91733"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-isyurtlari-102",
+  "kanun": "cte-isyurtlari",
+  "bolum": "cte-isyurtlari:idare-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği m. 38",
+  "maddeler": [
+   {
+    "kanun": "cte-isyurtlari",
+    "madde": "38"
+   }
+  ],
+  "soru": "Gündeliği 400 TL olan bir hükümlü için farklı günlerde prim ve eksik üretim indirimi hesaplanmaktadır.\n\n**Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’ne göre günlük primin ve gündelikten indirimin üst sınırları __sırasıyla__ kaç liradır?**",
+  "dogru": [
+   "400 ve 200"
+  ],
+  "yanlis": [
+   "200 ve 400",
+   "400 ve 100",
+   "200 ve 100",
+   "800 ve 200"
+  ],
+  "aciklama": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği’nin 38. maddesi günlük primi bir gündelikle, eksik iş indirimini yarım gündelikle sınırlar. Bu nedenle prim 400 TL’ye, indirim 200 TL’ye kadar çıkabilir. Prim hesabına gündeliğin kendisini de eklemek ödenebilecek prim ile toplam ödemeyi karıştırır.",
+  "kaynak": "Ceza İnfaz Kurumları ile Tutukevleri İşyurtları Kurumu ve İşyurtlarının İdare ve İhale Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=9735&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 38 — Prim olarak ödenecek günlük miktar, gündeliğin bir katını, noksan iş çıkarmak sebebiyle yapılacak indirim ise gündeliğin yarısını geçemez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:61347",
+   "KS:61348"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,

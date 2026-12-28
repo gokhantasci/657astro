@@ -2,9 +2,9 @@
   "tarih": "2026-12-28",
   "testNotu": null,
   "toplam": {
-    "toplam": 38191,
+    "toplam": 38221,
     "aktif": 18204,
-    "pasif": 19987,
+    "pasif": 20017,
     "ajanKuyruk": 0,
     "benzersizAktif": 18204
   },
@@ -18,8 +18,9 @@
     "(belirtilmemiş)": 1594,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
     "sistemde-tekrar": 428,
-    "puanlama-bekliyor": 651,
+    "puanlama-bekliyor": 680,
     "kapsam-disi": 167,
+    "yeniden-inceleme-bekliyor": 395,
     "tekrar": 2,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14273,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
@@ -59,7 +60,6 @@
     "tebligat-yonetmeligi-kaynak-incelemede": 141,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
     "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
-    "yeniden-inceleme-bekliyor": 394,
     "guncel-mevzuatla-celisiyor": 3,
     "kapsam-disi-2828-dogrulama-bekliyor": 23,
     "kaynak-yeniden-kullanim-izni-bekliyor": 179,
@@ -271,12 +271,13 @@
     },
     {
       "dosya": "gys-sorular-aktarim-cte-isyurtlari.json",
-      "toplam": 72,
+      "toplam": 102,
       "aktif": 0,
-      "pasif": 72,
+      "pasif": 102,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 72
+        "puanlama-bekliyor": 101,
+        "yeniden-inceleme-bekliyor": 1
       }
     },
     {
