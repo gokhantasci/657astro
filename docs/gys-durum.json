@@ -2,26 +2,26 @@
   "tarih": "2026-12-28",
   "testNotu": null,
   "toplam": {
-    "toplam": 38092,
-    "aktif": 18245,
-    "pasif": 19847,
+    "toplam": 38168,
+    "aktif": 18204,
+    "pasif": 19964,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18245
+    "benzersizAktif": 18204
   },
   "paketDogrulama": {
-    "aktif": 18245,
-    "kaynakSha256": "6250eb9ce8dd950566d17c96bc8ec0194b516e263fbbbe65cb8d22d0377f50f7",
-    "paketSha256": "6250eb9ce8dd950566d17c96bc8ec0194b516e263fbbbe65cb8d22d0377f50f7"
+    "aktif": 18204,
+    "kaynakSha256": "507d371040c1d83ef8741f0e420bdc07e51706ba04d6b45fae2a8501fd3aff55",
+    "paketSha256": "507d371040c1d83ef8741f0e420bdc07e51706ba04d6b45fae2a8501fd3aff55"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1133,
-    "(belirtilmemiş)": 1595,
+    "guven-esigi-altinda": 1125,
+    "(belirtilmemiş)": 1594,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "sistemde-tekrar": 408,
-    "puanlama-bekliyor": 552,
+    "sistemde-tekrar": 428,
+    "puanlama-bekliyor": 628,
     "kapsam-disi": 167,
     "tekrar": 2,
-    "ham-kaynak-resmi-dogrulama-bekliyor": 14276,
+    "ham-kaynak-resmi-dogrulama-bekliyor": 14273,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
@@ -59,7 +59,8 @@
     "tebligat-yonetmeligi-kaynak-incelemede": 141,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
     "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
-    "yeniden-inceleme-bekliyor": 364,
+    "yeniden-inceleme-bekliyor": 394,
+    "guncel-mevzuatla-celisiyor": 3,
     "kapsam-disi-2828-dogrulama-bekliyor": 23,
     "kaynak-yeniden-kullanim-izni-bekliyor": 179,
     "pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz": 1,
@@ -249,13 +250,33 @@
       }
     },
     {
-      "dosya": "gys-sorular-aktarim-cte-gozlem.json",
-      "toplam": 161,
+      "dosya": "gys-sorular-aktarim-cte-5275.json",
+      "toplam": 7,
       "aktif": 0,
-      "pasif": 161,
+      "pasif": 7,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 161
+        "puanlama-bekliyor": 7
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-cte-gozlem.json",
+      "toplam": 181,
+      "aktif": 0,
+      "pasif": 181,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 181
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-cte-isyurtlari.json",
+      "toplam": 49,
+      "aktif": 0,
+      "pasif": 49,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 49
       }
     },
     {
@@ -568,22 +589,22 @@
     {
       "dosya": "gys-sorular-eh-yargi.json",
       "toplam": 2531,
-      "aktif": 2221,
-      "pasif": 310,
+      "aktif": 2184,
+      "pasif": 347,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "kaynak-cevap-anlam-denetimi-bekliyor": 4,
-        "sistemde-tekrar": 49,
+        "sistemde-tekrar": 69,
         "denetim: mülga madde üzerinden soru (D2)": 3,
         "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 12,
         "denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda": 1,
-        "guven-esigi-altinda": 230,
+        "guven-esigi-altinda": 221,
         "aciklama-yer-tutucu-incelemede": 2,
         "tekrar-eden-soru-k1114": 2,
         "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
         "puanlama-bekliyor: PUAN (Claude) 25.12 düzeltmesi, farklı modelle doğrulanacak": 2,
         "denetim-bulgusu": 1,
-        "yeniden-inceleme-bekliyor": 3
+        "yeniden-inceleme-bekliyor": 29
       }
     },
     {
@@ -621,7 +642,8 @@
       "pasif": 14199,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "ham-kaynak-resmi-dogrulama-bekliyor": 14176,
+        "ham-kaynak-resmi-dogrulama-bekliyor": 14173,
+        "guncel-mevzuatla-celisiyor": 3,
         "kapsam-disi-2828-dogrulama-bekliyor": 23
       }
     },
@@ -873,7 +895,8 @@
       "pasif": 66,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 66
+        "(belirtilmemiş)": 65,
+        "guven-esigi-altinda": 1
       }
     },
     {
@@ -1175,11 +1198,12 @@
     {
       "dosya": "gys-sorular-parti8.json",
       "toplam": 25,
-      "aktif": 24,
-      "pasif": 1,
+      "aktif": 23,
+      "pasif": 2,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 1
+        "(belirtilmemiş)": 1,
+        "yeniden-inceleme-bekliyor": 1
       }
     },
     {
@@ -1258,10 +1282,12 @@
     {
       "dosya": "gys-sorular-sorutxt-parti2.json",
       "toplam": 40,
-      "aktif": 40,
-      "pasif": 0,
+      "aktif": 39,
+      "pasif": 1,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "yeniden-inceleme-bekliyor": 1
+      }
     },
     {
       "dosya": "gys-sorular-sorutxt-parti3.json",
@@ -1274,14 +1300,15 @@
     {
       "dosya": "gys-sorular-sorutxt-resmi-uretim.json",
       "toplam": 988,
-      "aktif": 938,
-      "pasif": 50,
+      "aktif": 936,
+      "pasif": 52,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "kural-denetimi-bekliyor": 6,
         "Denetim kaydı fnd_87e7d28d0f4954207e321d2b: cevap veya dayanak hatalı; düzeltilip bağımsız incelemeden geçene kadar pasif (25.12.2026)": 1,
         "tebligat-yonetmeligi-kaynak-incelemede": 42,
-        "Doğru şık madde hükmü değil, bölüm başlığı veya ek metni (25.12.2026 taraması).": 1
+        "Doğru şık madde hükmü değil, bölüm başlığı veya ek metni (25.12.2026 taraması).": 1,
+        "yeniden-inceleme-bekliyor": 2
       }
     },
     {

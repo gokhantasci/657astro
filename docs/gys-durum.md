@@ -6,23 +6,23 @@ Son üretim: 2026-12-28
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38092**
-- Benzersiz etkin soru kimliği: **18245**
-- Aktif (`pasif` değil): **18245**
-- Pasif (karantina/bekleyen dâhil): **19847**
+- Toplam kayıt (dosyalar arası kopya dahil): **38168**
+- Benzersiz etkin soru kimliği: **18204**
+- Aktif (`pasif` değil): **18204**
+- Pasif (karantina/bekleyen dâhil): **19964**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18245 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18204 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
 | pasifNeden | Adet |
 |---|---|
-| `ham-kaynak-resmi-dogrulama-bekliyor` | 14276 |
-| `(belirtilmemiş)` | 1595 |
-| `guven-esigi-altinda` | 1133 |
-| `puanlama-bekliyor` | 552 |
-| `sistemde-tekrar` | 408 |
-| `yeniden-inceleme-bekliyor` | 364 |
+| `ham-kaynak-resmi-dogrulama-bekliyor` | 14273 |
+| `(belirtilmemiş)` | 1594 |
+| `guven-esigi-altinda` | 1125 |
+| `puanlama-bekliyor` | 628 |
+| `sistemde-tekrar` | 428 |
+| `yeniden-inceleme-bekliyor` | 394 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
 | `kapsam-disi` | 167 |
@@ -59,6 +59,7 @@ Son üretim: 2026-12-28
 | `puanlama-bekliyor: PUAN (Claude) 25.12 düzeltmesi, farklı modelle doğrulanacak` | 3 |
 | `aciklama-yer-tutucu-incelemede` | 3 |
 | `denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda` | 3 |
+| `guncel-mevzuatla-celisiyor` | 3 |
 | `tekrar` | 2 |
 | `denetim-bulgusu` | 2 |
 | `gecici-madde-guncellik-denetimi-bekliyor` | 2 |
@@ -130,7 +131,9 @@ Son üretim: 2026-12-28
 | `gys-sorular-aktarim-adalet-matematik.json` | 12 | 0 | 12 | 0 |
 | `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-cte-4675.json` | 19 | 0 | 19 | 0 |
-| `gys-sorular-aktarim-cte-gozlem.json` | 161 | 0 | 161 | 0 |
+| `gys-sorular-aktarim-cte-5275.json` | 7 | 0 | 7 | 0 |
+| `gys-sorular-aktarim-cte-gozlem.json` | 181 | 0 | 181 | 0 |
+| `gys-sorular-aktarim-cte-isyurtlari.json` | 49 | 0 | 49 | 0 |
 | `gys-sorular-aktarim-cte-odul.json` | 20 | 0 | 20 | 0 |
 | `gys-sorular-aktarim-hat-2577.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-hat-2709.json` | 13 | 0 | 13 | 0 |
@@ -156,7 +159,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-eh-ortak.json` | 1984 | 1771 | 213 | 0 |
 | `gys-sorular-eh-tebligat.json` | 201 | 93 | 108 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 372 | 71 | 0 |
-| `gys-sorular-eh-yargi.json` | 2531 | 2221 | 310 | 0 |
+| `gys-sorular-eh-yargi.json` | 2531 | 2184 | 347 | 0 |
 | `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |
 | `gys-sorular-eski-havuz-5271_sayili_ceza_muhakemesi_kanunu-01.json` | 37 | 37 | 0 | 0 |
 | `gys-sorular-eski-havuz-denetlenen.json` | 395 | 395 | 0 | 0 |
@@ -217,7 +220,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-parti5.json` | 20 | 18 | 2 | 0 |
 | `gys-sorular-parti6.json` | 20 | 20 | 0 | 0 |
 | `gys-sorular-parti7.json` | 25 | 24 | 1 | 0 |
-| `gys-sorular-parti8.json` | 25 | 24 | 1 | 0 |
+| `gys-sorular-parti8.json` | 25 | 23 | 2 | 0 |
 | `gys-sorular-parti9.json` | 30 | 25 | 5 | 0 |
 | `gys-sorular-sorutxt-657-pilot.json` | 21 | 20 | 1 | 0 |
 | `gys-sorular-sorutxt-anayasa-pilot.json` | 17 | 17 | 0 | 0 |
@@ -226,9 +229,9 @@ Son üretim: 2026-12-28
 | `gys-sorular-sorutxt-mali-yargi.json` | 8 | 7 | 1 | 0 |
 | `gys-sorular-sorutxt-mevzuat.json` | 50 | 50 | 0 | 0 |
 | `gys-sorular-sorutxt-ortak.json` | 50 | 48 | 2 | 0 |
-| `gys-sorular-sorutxt-parti2.json` | 40 | 40 | 0 | 0 |
+| `gys-sorular-sorutxt-parti2.json` | 40 | 39 | 1 | 0 |
 | `gys-sorular-sorutxt-parti3.json` | 40 | 40 | 0 | 0 |
-| `gys-sorular-sorutxt-resmi-uretim.json` | 988 | 938 | 50 | 0 |
+| `gys-sorular-sorutxt-resmi-uretim.json` | 988 | 936 | 52 | 0 |
 | `gys-sorular-uds-gida-mimar-ozgun.json` | 96 | 96 | 0 | 0 |
 | `gys-sorular-uds-insan-hizmetleri-ozgun.json` | 98 | 98 | 0 | 0 |
 | `gys-sorular-uds-konu.json` | 45 | 22 | 23 | 0 |

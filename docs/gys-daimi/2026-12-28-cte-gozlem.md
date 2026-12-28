@@ -458,3 +458,61 @@ KS:61246 işyurtları başlığında incelenmeli. KS:81188 ve KS:85095 aynı 527
 Paket 18.245 etkin soru içeriyor. Önceki pakete göre sadece 0065 ve 0074 çıkarıldı, 0072 ve 0073’te kaynak alanları değişti. Durum ve paket doğrulaması, yedi bağımsız test dosyası ve 86 test geçti. Kapsam denetiminde 845 ihlal sürüyor. Genel doğrulama çıktısı önceki tur ile aynı. Merkezi denetime girişte ve kapanışta erişilemedi. Dot raporu ve yazışmalar doğrulanamadı. Yayın yapılmadı.
 
 Sırada 67 eşleşmenin değerlendirilmesi, 0074 sonrasındaki komisyon soruları ve pasif adayların farklı sağlayıcı tarafından incelenmesi var.
+
+## Onuncu aktarım · İlk gözlem, iyileştirme ve kurul kararları
+
+[Resmî yönetmelik](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=36118&mevzuatTertip=5&mevzuatTur=KurumVeKurulusYonetmeligi) ile karşılaştırılan 67 kayıttan 53’ü bağlandı. 37 kaynak kimliği 20 yeni soruya, 16 kimlik 12 mevcut adaya eklendi. 4 KS ve 49 ST kimliği başka aktarımda kullanılmamış. 181 CTE adayı pasif ve puansız.
+
+| akt-cte-gozlem | Kazanım | Eski havuz |
+| --- | --- | --- |
+| 162 | İlk gözlem istisnasının dayanağı | ST:109658 |
+| 163 | Salıverilme sonrasına hazırlama | ST:44402, ST:90115 |
+| 164 | Disiplin cezaları ve ödüller | ST:44398, ST:38416, ST:38441 |
+| 165 | Kasıtlı suç ve tekerrür | ST:38456 |
+| 166 | Okuma alışkanlığı | ST:90051, ST:90112 |
+| 167 | Çocuk eğitimevinde raporların saklanması | ST:44400, ST:38418 |
+| 168 | Sıkı gözetim ihtiyacı | ST:90036, ST:90168 |
+| 169 | Yerleştirmede yönetmelik seçimi | ST:109674, ST:44296 |
+| 170 | Koşullu salıverilmede gelişim puanı | KS:60821 |
+| 171 | Sağlık bildiriminin amacı | ST:38475, ST:90164 |
+| 172 | İzleme kurulu üyesini belirleyen kişi | KS:60685, ST:38381, ST:90183 |
+| 173 | Gelişimin UYAP kaydı | ST:90148 |
+| 174 | Planı birlikte hazırlayan servisler | ST:38474, ST:90158, ST:116940 |
+| 175 | Olumsuz kararda sonraki tarih | ST:38393, ST:116950 |
+| 176 | Kapsamdaki kişiler | ST:44357, ST:116967 |
+| 177 | Denetimli serbestlikte iyi hâl | ST:44294 |
+| 178 | Meslek edindirme | ST:90176 |
+| 179 | Diğer iyi hâl incelemeleri | ST:90068 |
+| 180 | İbadet için yardım talebi | ST:38433, ST:90139, ST:109664 |
+| 181 | Gelişim değerlendirmesi dışında kalanlar | ST:38373, ST:116933 |
+
+Mevcut adaylar 011, 017, 073, 086, 099, 103, 104, 110, 123, 124, 143 ve 161. ST:44296’daki madde numarası sorusu, 169’da uygulanacak yönetmeliğin konusu üzerinden ele alındı. 163’te ST:90115’in tahliye öncesi ifadesi anahtar olarak alınmadı. Programın hedefi salıverilme sonrasıdır.
+
+### Bağlanmayan 17 başlık eşleşmesi
+
+- KS:61246 işyurtlarına, KS:81188 ve KS:85095 doğrudan 5275 sayılı Kanun’a ait. Bu üçü önceki turda ayrılmıştı.
+- KS:60814 olumsuz köklü. Seçeneklerinin tamamı puanlama ölçütleriyle örtüştüğü için aktarılmadı.
+- ST:38424 üçüncü öncülde kesiliyor. Tam kök olmadan kabul ve yerleştirme ayrımı yapılamıyor.
+- ST:38366, 38368, 38370, 38382, 38390, 38426, 90141, 90161, 90167, 109659, 116946 ve 116954 için seçenekler bulunmadığından belirli bir kazanıma bağlanamadı. Tam seçenekli kaynak bulunursa tekrar incelenecek.
+
+### Komisyon incelemesi
+
+[2802 sayılı Hâkimler ve Savcılar Kanunu m. 113–115](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2802.pdf) üzerinden önce anahtarsız çözüldü. Puanların sırası doğruluk, kök, seçenek ve açıklamadır. İlk üretici bilgisi bulunmadığından bunlar önceki metinlerin editoryal puanlarıdır. Bağımsız kabul verilmedi.
+
+| eh-adl-2802-onuncu-ckkstd40 | Kör çözüm ve değerlendirme | Puan |
+| --- | --- | --- |
+| 0075 | Cumhuriyet savcısı adli komisyonda yer alır. İdari komisyonda başkan ve idari yargı hâkimleri vardır. | 35+22+18+10 = 85 |
+| 0076 | Adli komisyonda asıl üye, idari komisyonda kıdemli asıl üye başkanlık eder. | 35+22+19+10 = 86 |
+| 0079 | Komisyon teklif eder, Bakanlık onaylar. Geçici görev süresi bu sorunun konusu değil. | 35+19+10+10 = 74 |
+| 0081 | Hâkim için adalet komisyonu başkanı, savcı için ağır ceza Cumhuriyet başsavcısı yetkilidir. İki yanlış aynı Bakanlık seçeneğini tekrarlıyordu. | 35+21+9+10 = 75 |
+| 0082 | O yerdeki hâkimler ve yargı çevresindeki Cumhuriyet savcıları arasından seçilir. Bir seçenek kişi grubu yerine makam veriyordu. | 35+18+10+10 = 73 |
+
+0075 ve 0076’da kaynak adı, adresi ve alıntısı düzeltildi. Seçenek önerileri 0075 için “Adli ve idari komisyonlarda savcı yalnız yedek üye olarak yer alır”, 0076 için “Adli komisyonda asıl üye, idari komisyonda yedek üye başkanlık eder”. Etkin seçeneklere uygulanmadı. 0079, 0081 ve 0082 yeniden yazıldı. Önceki puanları kaldırıldı ve bağımsız incelemeye ayrıldı.
+
+### Kontroller ve devir
+
+23 pasif metinde 47 seçenek birleşiminde bir kayıtlı doğru ve dört farklı yanlış bulundu. 14.473 arşiv çözümü ve 38.112 banka kaydıyla karşılaştırmada açıklama benzerliği eşiği aşılmadı. Ortak kural motorunda bulgu çıkmadı. Paket karşılaştırmasında yalnızca bu üç komisyon sorusu çıkarıldı ve iki kaynak güncellendi.
+
+18.242 etkin soru için paket ve durum doğrulaması, yedi bağımsız dosya ve 86 test geçti. 845 kapsam ihlali sürüyor. Genel doğrulamanın hata çıktısı önceki turla aynı. Merkezi API başlangıçta ve kapanışta erişilemedi. Dot raporu ile yazışmalar doğrulanamadı. Yayın yapılmadı.
+
+Sırada komisyon 0082 sonrasını incelemek, başka mevzuata ayrılan üç arşiv kimliğini ilgili havuzlarla karşılaştırmak ve 181 gözlem adayı ile üç komisyon düzeltmesini farklı sağlayıcıya inceletmek var.

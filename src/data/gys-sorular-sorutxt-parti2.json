@@ -873,41 +873,46 @@
     "bolum": "5275:infaz",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5275 s.K. m. 10, 11, 15",
+    "madde": "5275 sayılı Kanun m. 10/1, 11/1, 15/1",
     "maddeler": [
       {
         "kanun": "5275",
-        "madde": "10"
+        "madde": "10",
+        "fikra": "1"
       },
       {
         "kanun": "5275",
-        "madde": "11"
+        "madde": "11",
+        "fikra": "1"
       },
       {
         "kanun": "5275",
-        "madde": "15"
+        "madde": "15",
+        "fikra": "1"
       }
     ],
     "kaynak": "sorutxt-5275 adaylarından (indeks 56-58, 66-67) 5275 sayılı Kanun m. 10, 11, 15 ile doğrulanarak özgünleştirilmiştir.",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 10 – (1) ... Bu kurumlarda iç güvenlik görevlileri kadınlardan oluşturulur. Madde 11 – (2) Oniki-onsekiz yaş grubu çocuklar, suç türleri, cinsiyetleri ve fizikî gelişim durumları göz önüne alınarak bu kurumların ayrı ayrı bölümlerinde barındırılırlar. Madde 15 – (1) Çocuk eğitimevleri; çocuk hükümlüler hakkında verilen cezaların, hükümlülerin eğitilmeleri, meslek edinmeleri ve yeniden toplumla bütünleştirilmeleri amaçları güdülerek yerine getirildiği tesislerdir. Bu kurumlarda firara karşı engel bulundurulmaz; kurum güvenliği iç güvenlik görevlilerinin gözetim ve sorumluluğunda sağlanır.",
-    "soru": "5275 sayılı Kanun’a göre **kadın kapalı ceza infaz kurumları, çocuk kapalı ceza infaz kurumları ve çocuk eğitimevleri** hakkında aşağıdaki ifadelerden hangileri doğrudur?",
+    "mevzuatAlinti": "Madde 10 – (1) Kadın kapalı ceza infaz kurumları, kadın hükümlülerin hapis cezalarının infaz edildiği Kanunun 8 ve 9 uncu maddelerine göre kurulmuş kurumlardır. Bu kurumlarda iç güvenlik görevlileri kadınlardan oluşturulur.\nMadde 11 – (1) Çocuk hükümlülerin veya tutukluların ya da çocuk eğitimevlerinden disiplin veya diğer nedenlerle kapalı ceza infaz kurumlarına nakillerine karar verilen çocukların barındırıldıkları ve firara karşı engelleri olan iç ve dış güvenlik görevlileri bulunan, eğitim ve öğretime dayalı kurumlardır.\nMadde 15 – (1) Çocuk eğitimevleri; çocuk hükümlüler hakkında verilen cezaların, hükümlülerin eğitilmeleri, meslek edinmeleri ve yeniden toplumla bütünleştirilmeleri amaçları güdülerek yerine getirildiği tesislerdir. Bu kurumlarda firara karşı engel bulundurulmaz; kurum güvenliği iç güvenlik görevlilerinin gözetim ve sorumluluğunda sağlanır.",
+    "soru": "**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre ceza infaz kurumlarının güvenlik düzeniyle ilgili hangi eşleştirme doğrudur?**",
     "dogru": [
-      "Kadın kapalı ceza infaz kurumlarında iç güvenlik görevlileri kadınlardan oluşturulur.",
-      "Çocuk kapalı ceza infaz kurumlarında on iki-on sekiz yaş grubu çocuklar; suç türleri, cinsiyetleri ve fizikî gelişim durumları göz önüne alınarak ayrı bölümlerde barındırılır.",
-      "Çocuk eğitimevlerinde firara karşı engel bulundurulmaz; kurum güvenliği iç güvenlik görevlilerinin gözetim ve sorumluluğunda sağlanır."
+      "Kadın kapalı kurumu — Kadın iç güvenlik personeli"
     ],
     "yanlis": [
-      "Çocuk eğitimevlerinde firara karşı yüksek duvarlar ve dış güvenlik görevlileri bulundurulması zorunludur.",
-      "Eğitim ve öğretim programına devam eden çocuklar on sekiz yaşını doldurdukları gün çocuk eğitimevinden derhâl çıkarılır.",
-      "Kadın kapalı ceza infaz kurumlarında iç güvenlik görevlileri erkek personelden seçilir.",
-      "On iki-on sekiz yaş grubu çocuklar yaşlarına göre ayrılır; suç türleri ve fizikî gelişimleri dikkate alınmaz.",
-      "Kasıtlı suçlardan beş yıl hapis cezasına mahkûm olan çocukların cezaları doğrudan çocuk eğitimevlerinde yerine getirilir."
+      "Çocuk eğitimevi — Firara karşı zorunlu fiziki engel",
+      "Çocuk kapalı kurumu — Dış güvenlikten muafiyet",
+      "Kadın kapalı kurumu — Karma iç güvenlik kadrosu",
+      "Çocuk eğitimevi — Dış güvenlik görevlilerinin gözetimi",
+      "Çocuk kapalı kurumu — İç güvenlik personeli bulunmaması",
+      "Çocuk kapalı kurumu — Firara karşı engel bulunmaması"
     ],
-    "aciklama": "5275 sayılı Kanun m. 10, 11 ve 15 uyarınca kadın kapalı kurumlarda iç güvenlik kadınlardan oluşur; çocuk kapalı kurumlarda 12-18 yaş grubu çocuklar suç türü, cinsiyet ve fizikî gelişime göre ayrılır; çocuk eğitimevlerinde firara karşı engel bulunmaz ve eğitim devam ediyorsa 21 yaşını bitirinceye kadar kalabilirler.",
-    "guven": 92
+    "aciklama": "5275 sayılı Kanun’un 10. maddesi kadın kapalı kurumlarında iç güvenlik personelinin kadınlardan oluşmasını öngörür. Aynı Kanun’un 11. maddesine göre çocuk kapalı kurumunda iç ve dış güvenlik görevlileri birlikte bulunur. 15. madde ise çocuk eğitimevinde güvenliği iç güvenlik görevlilerine bırakır.",
+    "mevzuatDegisiklikTarihi": "2026-08-18",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "st-p2-024",

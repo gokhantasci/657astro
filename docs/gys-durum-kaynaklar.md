@@ -8,6 +8,16 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 28.12.2026 · [İşyurtları personeli ve mali görevler](gys-daimi/2026-12-28-isyurtlari-personel.md) incelendi. Etkin soru paketi değişmedi.
+
+- 28.12.2026 · [İşyurtları kurul incelemesi](gys-daimi/2026-12-28-isyurtlari-kurul.md) tamamlandı. Etkin paket değişmedi.
+
+- 28.12.2026 · [CTE İşyurtları ve 5275 incelemesi](gys-daimi/2026-12-28-isyurtlari-5275.md) kapsamında dört üniteye bölüm bağlandı. Etkinleştirme yapılmadı.
+
+28.12 · Etkinleştirme yapılmadı. 18.216 etkin soru kaldı. [Komisyon ve 5275 incelemesi](gys-daimi/2026-12-28-komisyon-0083-0120.md).
+
+28.12 · Etkinleştirme yok. Komisyon 0075 ve 0076 kaynakları düzeltildi. [İnceleme ve kaynak listesi](gys-daimi/2026-12-28-cte-gozlem.md#onuncu-aktarım--ilk-gözlem-iyileştirme-ve-kurul-kararları).
+
 28.12 · Yeni etkinleştirme yok. Komisyon 0072 ve 0073 kaynakları tamamlandı. [Dokuzuncu aktarım ve komisyon incelemesi](gys-daimi/2026-12-28-cte-gozlem.md#dokuzuncu-aktarım--kalan-208-arşiv-eşleşmesi).
 
 28.12 · Etkinleştirme yapılmadı. Üç tekrar ve bir yeniden yazım çıkarılınca pakette 18.247 soru kaldı. [İnceleme ve kimlikler](gys-daimi/2026-12-28-cte-gozlem.md#sekizinci-aktarım--başvuru-yolları-kapsam-ve-tanımlar).
@@ -52,6 +62,16 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 28.12.2026 · 034–049 için 12 KS ve 31 ST kaydından 16 pasif soru eklendi. 13 eski KS sorusu puanlandı. 61297 tekrar eklenmedi.
+
+- 28.12.2026 · İşyurtları 015–033 için 14 KS ve 47 ST kaydından 19 pasif soru hazırlandı. 14 KS kaydının eski metinleri puanlandı.
+
+- 28.12.2026 · İşyurtlarından 35 kaynak kimliğiyle 14 yeni soru, 5275’ten 14 yeniden yazım pasif. Ham 0028, 0029 ve 0044 eski hüküm nedeniyle ayrıldı.
+
+28.12 · 0082 sonrasında 32 komisyon kaydı yeniden yazıldı. 20 tekrar etkin asıllarına bağlandı. 12 komisyon düzeltmesi, eh-adl-04357 ve yedi yeni 5275 adayı pasif.
+
+28.12 · CTE gözlem 162–181 ve yeniden yazılan komisyon 0079, 0081, 0082 pasif. Pakette 18.242 etkin soru var.
+
 28.12 · CTE gözlem 142–161 ile yeniden yazılan komisyon 0065 ve 0074 pasif. Etkin paket 18.245 soru içeriyor.
 
 28.12 · Komisyon serisinde 0037, 0039 ve 0047 etkin asıllarına bağlandı. 0058 yeniden yazıldı. Dört kayıt da pasif.
@@ -88,6 +108,16 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 28.12.2026 · İşyurtları 001–049 bağımsız inceleme bekliyor. Sırada 19–20. maddeler ve KS 61308 ve devamı var.
+
+- 28.12.2026 · İşyurtları 001–033 farklı sağlayıcı incelemesini bekliyor. Sırada m. 17–18 ve KS 61294–61306 var. 61297 daha önce işlendi.
+
+- 28.12.2026 · 28 soru için farklı sağlayıcıyla kör inceleme, ardından İşyurtları m. 14 ve kurul kararları.
+
+28.12 · 14 sorunlu kayıt incelendi. KS:60814 elendi, 13 ST için tam metin veya seçenekler eksik. Başka başlıklardan dört KS kimliği 5275 havuzuna bağlandı.
+
+28.12 · 53 arşiv kimliği bağlandı. Gözlem yönetmeliğinde 14 kayıt eksik veya sorunlu. 181 aday farklı sağlayıcı incelemesi bekliyor.
 
 28.12 · 138 eski kimlik bağlandı. 70 eşleşmenin üçü başka mevzuata ait. Gözlem yönetmeliğinde 67 eşleşme ve 161 pasif aday incelenecek.
 
@@ -132,6 +162,16 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 28.12.2026 · 38.168 toplam, 18.204 etkin, 19.964 pasif. 74 seçenek birleşimi, paket doğrulaması, 86 test ve 7 ek kontrol geçti. Kapsam ve genel doğrulama hataları değişmedi.
+
+- 28.12.2026 · 38.152 toplam, 18.204 etkin, 19.948 pasif. 63 seçenek birleşimi, paket doğrulaması, 86 test ve 7 ek kontrol geçti. Kapsam ve genel doğrulama hataları aynı kaldı.
+
+- 28.12.2026 · 38.133 toplam, 18.204 etkin, 19.929 pasif. Paket, 86 test ve 7 ek kontrol geçti. Genel kapsamda 845 ihlal sürüyor. Genel doğrulama başarısız.
+
+28.12 · Paket ve durum doğrulaması, yedi bağımsız dosya ve 86 test geçti. Ortak motorda değişen 40 kayıtta hata veya uyarı yok. Genel doğrulama ve 845 kapsam ihlali sürüyor.
+
+28.12 · Paket ve durum doğrulaması, yedi bağımsız dosya ve 86 test geçti. 845 kapsam ihlali ve genel doğrulama hataları sürüyor.
 
 28.12 · Paket ve durum doğrulaması, yedi bağımsız test dosyası ve 86 test geçti. 845 kapsam ihlali ve genel doğrulama hataları sürüyor.
 

@@ -720,33 +720,35 @@
     "kanun": "5275",
     "bolum": "5275:infaz",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-07",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "ozgun",
-    "madde": "5275 sayılı Kanun m. 11/1–2",
+    "madde": "5275 sayılı Kanun m. 11/2",
     "maddeler": [
       {
         "kanun": "5275",
-        "madde": "11"
+        "madde": "11",
+        "fikra": "2"
       }
     ],
     "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Çocuk hükümlülerin veya tutukluların ya da çocuk eğitimevlerinden disiplin veya diğer nedenlerle kapalı ceza infaz kurumlarına nakillerine karar verilen çocukların barındırıldıkları ve firara karşı engelleri olan iç ve dış güvenlik görevlileri bulunan, eğitim ve öğretime dayalı kurumlardır. (2) Oniki-onsekiz yaş grubu çocuklar, suç türleri, cinsiyetleri ve fizikî gelişimleri gözetilerek ayrı binalarda veya bölümlerde barındırılırlar.",
-    "soru": "5275 sayılı Kanun m. 11’e göre, **çocuk kapalı ceza infaz kurumlarına** ilişkin aşağıdakilerden hangisi doğrudur?",
+    "mevzuatAlinti": "(2) Oniki-onsekiz yaş grubu çocuklar, suç türleri, cinsiyetleri ve fizikî gelişim durumları göz önüne alınarak bu kurumların ayrı ayrı bölümlerinde barındırılırlar.",
+    "soru": "Çocuk kapalı ceza infaz kurumunda on iki ile on sekiz yaş grubundaki çocukların bölümleri belirlenirken cinsiyetleri ve fizikî gelişimleri kayda alınmıştır.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre bölümlere ayırmada bu iki ölçütün yanında hangi unsur da dikkate alınır?**",
     "dogru": [
-      "Eğitim ve öğretime dayalı kurumlardır ve firara karşı engelleri ile iç ve dış güvenlik görevlileri bulunur.",
-      "On iki–on sekiz yaş grubu çocuklar; suç türleri, cinsiyetleri ve fizikî gelişimleri gözetilerek ayrı binalarda veya bölümlerde barındırılırlar."
+      "Suç türleri"
     ],
     "yanlis": [
-      "Yalnızca dış güvenlik görevlileri bulunur, iç güvenlik görevlisi yoktur.",
-      "On iki–on sekiz yaş grubu çocuklar yetişkin hükümlülerle aynı koğuşlarda barındırılır.",
-      "Eğitim ve öğretim faaliyetleri yalnız çocuk eğitimevlerinde yapılır, çocuk kapalı kurumlarında yapılmaz.",
-      "Firara karşı hiçbir fizikî veya teknik engel bulunmaz.",
-      "Yalnızca tutuklu çocuklar barındırılır, hükümlü çocuklar bu kurumlara alınmaz."
+      "Ceza süreleri",
+      "Öğrenim düzeyleri",
+      "Tahliye tarihleri",
+      "Ailelerin ikamet yerleri"
     ],
-    "aciklama": "5275 sayılı Kanun m. 11 uyarınca çocuk kapalı ceza infaz kurumları eğitim ve öğretime dayalı, iç ve dış güvenlik görevlileri ile firara karşı engelleri bulunan kurumlardır; 12–18 yaş grubu çocuklar suç türü, cinsiyet ve fizikî gelişimlerine göre ayrı bina veya bölümlerde barındırılır.",
-    "guven": 88
+    "aciklama": "5275 sayılı Kanun’un 11. maddesi ayrı bölümlerde barındırma için üç ölçüt getirir. Cinsiyet ve fizikî gelişime suç türü eklenir. Cezanın uzunluğu suç türünün yerine kullanılamaz.",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "mevzuatDegisiklikTarihi": "2026-08-18"
   },
   {
     "id": "p8-5275-008",
