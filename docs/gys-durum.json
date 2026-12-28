@@ -2,25 +2,25 @@
   "tarih": "2026-12-28",
   "testNotu": null,
   "toplam": {
-    "toplam": 38347,
-    "aktif": 18080,
-    "pasif": 20267,
+    "toplam": 38359,
+    "aktif": 18068,
+    "pasif": 20291,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18080
+    "benzersizAktif": 18068
   },
   "paketDogrulama": {
-    "aktif": 18080,
-    "kaynakSha256": "368758e3180f2f03c9f188d21cce54e6f4ada699305b7fd66f92b7e2bd1964c9",
-    "paketSha256": "368758e3180f2f03c9f188d21cce54e6f4ada699305b7fd66f92b7e2bd1964c9"
+    "aktif": 18068,
+    "kaynakSha256": "a1d07cf8353957dfd75ba9849337ad35baf35bfaf8ebc3e46a0af6b3fe61b1ec",
+    "paketSha256": "a1d07cf8353957dfd75ba9849337ad35baf35bfaf8ebc3e46a0af6b3fe61b1ec"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1112,
+    "guven-esigi-altinda": 1111,
     "(belirtilmemiş)": 1594,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "sistemde-tekrar": 419,
-    "puanlama-bekliyor": 806,
+    "sistemde-tekrar": 423,
+    "puanlama-bekliyor": 818,
     "kapsam-disi": 167,
-    "yeniden-inceleme-bekliyor": 546,
+    "yeniden-inceleme-bekliyor": 559,
     "tekrar": 2,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14273,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
@@ -76,10 +76,6 @@
     "guven-esigi-altinda: İdari para cezası üst sınırı yıllık yeniden değerleme/güncel tutarlara tabi olabilir; eski nominal tutar güncel sayılamaz.": 1,
     "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; bildirim merciinin güncelliği kanıtlanamadı.": 1,
     "guven-esigi-altinda: #6 ile yinelenen; stem bozuk (\"aşağıdakilerden hangisi\" iki kez).": 1,
-    "guven-esigi-altinda: #40 ile yinelenen.": 1,
-    "guven-esigi-altinda: #41 ile yinelenen; stemde \"askerî\" ifadesi m.6/d metninde yok.": 1,
-    "guven-esigi-altinda: #42 ile yinelenen.": 1,
-    "guven-esigi-altinda: #35 ile yinelenen.": 1,
     "guven-esigi-altinda: #34 ile yinelenen.": 1,
     "guven-esigi-altinda: #58 ile yinelenen; çeldiriciler (\"İhale teklif usulü\" vb.) uydurma terimler.": 1,
     "guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncellik kanıtlanamadı, stemde madde metni olduğu gibi kopya.": 1,
@@ -209,12 +205,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-adalet-5237.json",
-      "toplam": 102,
+      "toplam": 114,
       "aktif": 0,
-      "pasif": 102,
+      "pasif": 114,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 102
+        "puanlama-bekliyor": 114
       }
     },
     {
@@ -495,17 +491,17 @@
     {
       "dosya": "gys-sorular-eh-eksik-dersler.json",
       "toplam": 756,
-      "aktif": 503,
-      "pasif": 253,
+      "aktif": 495,
+      "pasif": 261,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 53,
+        "guven-esigi-altinda": 52,
         "resmi-madde-eslesmesi-bekliyor": 21,
         "gecici-madde-guncellik-denetimi-bekliyor": 2,
         "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 4,
         "sistemde-tekrar": 17,
         "mukerrer-soru": 6,
-        "yeniden-inceleme-bekliyor": 149,
+        "yeniden-inceleme-bekliyor": 158,
         "guncel-mevzuatla-celisiyor": 1
       }
     },
@@ -753,8 +749,8 @@
     {
       "dosya": "gys-sorular-kamusinav-resmi-eslesme.json",
       "toplam": 292,
-      "aktif": 217,
-      "pasif": 75,
+      "aktif": 213,
+      "pasif": 79,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda: 657 m.53 metni Devlet Personel Başkanlığı der; kurum 2018 CBK ile kaldırıldı, görev devri nedeniyle güncellik kanıtlanamadı.": 1,
@@ -767,13 +763,10 @@
         "guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncel merci doğrulanamadı.": 2,
         "guven-esigi-altinda: Çevre ve Şehircilik Bakanı adı değişti; güncellik kanıtlanamadı.": 1,
         "guven-esigi-altinda: İdari para cezası üst sınırı yıllık yeniden değerleme/güncel tutarlara tabi olabilir; eski nominal tutar güncel sayılamaz.": 1,
-        "yeniden-inceleme-bekliyor": 2,
+        "yeniden-inceleme-bekliyor": 6,
         "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; bildirim merciinin güncelliği kanıtlanamadı.": 1,
         "guven-esigi-altinda: #6 ile yinelenen; stem bozuk (\"aşağıdakilerden hangisi\" iki kez).": 1,
-        "guven-esigi-altinda: #40 ile yinelenen.": 1,
-        "guven-esigi-altinda: #41 ile yinelenen; stemde \"askerî\" ifadesi m.6/d metninde yok.": 1,
-        "guven-esigi-altinda: #42 ile yinelenen.": 1,
-        "guven-esigi-altinda: #35 ile yinelenen.": 1,
+        "sistemde-tekrar": 4,
         "guven-esigi-altinda: #34 ile yinelenen.": 1,
         "guven-esigi-altinda: #58 ile yinelenen; çeldiriciler (\"İhale teklif usulü\" vb.) uydurma terimler.": 1,
         "guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncellik kanıtlanamadı, stemde madde metni olduğu gibi kopya.": 1,

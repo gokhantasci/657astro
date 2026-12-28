@@ -3831,5 +3831,520 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-103",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-a",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "6",
+        "fikra": "1",
+        "bent": "a"
+      }
+    ],
+    "soru": "Selin fiili işlediğinde Türk vatandaşıdır. Soruşturma başlamadan önce Türk vatandaşlığını kaybetmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre Selin’in vatandaş sayılıp sayılmayacağını belirlemek için hangi tarihteki durumu esas alınır?**",
+    "dogru": [
+      "Fiili işlediği tarih"
+    ],
+    "yanlis": [
+      "İhbar tarihi",
+      "Soruşturmanın başladığı tarih",
+      "İddianamenin kabul edildiği tarih",
+      "Hükmün kesinleştiği tarih"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının a bendinde vatandaşlık fiilin işlendiği ana göre belirlenir. Selin o tarihte Türk vatandaşı olduğundan tanıma girer. Vatandaşlığını soruşturmadan önce kaybetmiş olması geçmişteki durumunu değiştirmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "a) Vatandaş deyiminden; fiili işlediği sırada Türk vatandaşı olan kişi,",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60541",
+      "KS:40069",
+      "ST:20256",
+      "ST:20435",
+      "ST:20529"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-104",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-b",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "6",
+        "fikra": "1",
+        "bent": "b"
+      }
+    ],
+    "soru": "I. On yedi yaşındaki Ece\nII. Bugün on sekiz yaşını dolduran Mert\nIII. On altı yaşındaki Oya\nIV. On dokuz yaşındaki Cem\n\n**5237 sayılı Türk Ceza Kanunu’na göre bugün itibarıyla yukarıdakilerden hangileri çocuk sayılır?**",
+    "dogru": [
+      "I ve III"
+    ],
+    "yanlis": [
+      "I ve II",
+      "II ve III",
+      "III ve IV",
+      "I, II ve III"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının b bendinde çocukluk on sekiz yaşın doldurulmasıyla sona erer. Ece ve Oya henüz bu yaşa ulaşmamıştır. Mert bugün on sekiz yaşını tamamladığından Cem gibi tanımın dışında kalır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "b) Çocuk deyiminden; henüz onsekiz yaşını doldurmamış kişi,",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60537",
+      "KS:40047"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-105",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-c",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "6",
+        "fikra": "1",
+        "bent": "c"
+      }
+    ],
+    "soru": "Bir kişi seçim yoluyla görevlendirilmiş ve kamusal bir faaliyetin yürütülmesine yalnız iki gün katılmıştır. Sürekli bir kadrosu yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu kişinin kamu görevlisi sayılmasına hangi özellik dayanak oluşturur?**",
+    "dogru": [
+      "Kamusal faaliyete geçici olarak katılması"
+    ],
+    "yanlis": [
+      "Görevin süresiz bir atamaya dayanması",
+      "Faaliyetten düzenli ücret elde etmesi",
+      "Seçimden sonra ayrıca bir kadroya atanması",
+      "Kamusal faaliyeti tek başına yönetme yetkisi alması"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının c bendi seçimle göreve gelmeyi ve geçici katılımı kapsar. İki gün süren görevde kişi kamusal faaliyetin yürütülmesine fiilen katılmıştır. Seçimden sonra sürekli kadroya atanması gerekmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "c) Kamu görevlisi deyiminden; kamusal faaliyetin yürütülmesine atama veya seçilme yoluyla ya da herhangi bir surette sürekli, süreli veya geçici olarak katılan kişi,",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60542",
+      "KS:40111",
+      "ST:20210",
+      "ST:20253",
+      "ST:20402",
+      "ST:20438",
+      "ST:20452"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-106",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-e",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "6",
+        "fikra": "1",
+        "bent": "e"
+      }
+    ],
+    "soru": "Bir yerde güneş akşam 18.40’ta batmakta, ertesi sabah 06.20’de doğmaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu tarihte gece vakti hangi saatler arasındadır?**",
+    "dogru": [
+      "19.40 ile 05.20"
+    ],
+    "yanlis": [
+      "18.40 ile 06.20",
+      "17.40 ile 07.20",
+      "19.40 ile 06.20",
+      "18.40 ile 05.20"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının e bendine göre başlangıç için gün batımına bir saat eklenir, bitiş için gün doğumundan bir saat çıkarılır. Böylece gece 19.40’ta başlayıp 05.20’de sona erer. Doğrudan gün batımı ve doğumu arasını almak her iki uçta da süreyi uzatır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "e) Gece vakti deyiminden; güneşin batmasından bir saat sonra başlayan ve doğmasından bir saat evvele kadar devam eden zaman süresi,",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60535",
+      "KS:40140",
+      "ST:20226",
+      "ST:20411",
+      "ST:20485",
+      "ST:20512",
+      "ST:20544",
+      "ST:77296"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-107",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-h",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "6",
+        "fikra": "1",
+        "bent": "h"
+      }
+    ],
+    "soru": "Bir kişi aynı kasıtlı suçun temel şeklini ocak ayında, daha ağır ceza gerektiren nitelikli şeklini nisanda, daha az ceza gerektiren nitelikli şeklini ise eylülde işlemiştir. Üç fiil de aynı yıl içinde farklı tarihlerde gerçekleşmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre itiyadi suçlu tanımı bakımından bu fiiller nasıl değerlendirilir?**",
+    "dogru": [
+      "Temel ve nitelikli şekiller birlikte sayılır."
+    ],
+    "yanlis": [
+      "Temel şekil ile daha ağır cezayı gerektiren şekil sayılır.",
+      "Temel şekil ile daha az cezayı gerektiren şekil sayılır.",
+      "İki nitelikli şekil hesaba katılır, temel şekil dışlanır.",
+      "Temel şekil tek başına sayılır."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının h bendi aynı kasıtlı suçun temel biçimiyle her iki nitelikli biçimini de kapsar. Bir yıl içinde farklı zamanlarda gerçekleşen üç fiil, ikiden fazla işleme koşulunu karşılar. Daha az ceza gerektiren biçimi dışlamak sayıyı yanlışlıkla ikiye indirir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "h) İtiyadi suçlu deyiminden; kasıtlı bir suçun temel şeklini ya da daha ağır veya daha az cezayı gerektiren nitelikli şekillerini bir yıl içinde ve farklı zamanlarda ikiden fazla işleyen kişi,",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60543",
+      "KS:40122"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-108",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-f",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "6",
+        "fikra": "1",
+        "bent": "f"
+      }
+    ],
+    "soru": "Bir iş aleti saldırı veya savunma amacıyla üretilmemiştir. İncelemede aletin fiziksel özellikleri nedeniyle saldırı ve savunmada fiilen kullanılmaya elverişli olduğu belirlenmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu aletin silah sayılmasında hangi ölçüt esas alınır?**",
+    "dogru": [
+      "Saldırı ve savunmaya fiilen elverişli olması"
+    ],
+    "yanlis": [
+      "Üreticisinin aleti silah olarak satışa sunması",
+      "Taşınmasının özel bir izne bağlanmış olması",
+      "Daha önce benzer bir olayda kullanılmış olması",
+      "Kullanımının mesleki eğitim gerektirmesi"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının f bendinin dördüncü alt bendinde eşyanın fiilî elverişliliği esas alınır. Aletin bu amaç için tasarlanmamış olması silah sayılmasına engel oluşturmaz. Daha önce bir saldırıda kullanıldığının gösterilmesi de gerekmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "f) Silah deyiminden; 1. Ateşli silahlar, 2. Patlayıcı maddeler, 3. Saldırı ve savunmada kullanılmak üzere yapılmış her türlü kesici, delici veya bereleyici alet, 4. Saldırı ve savunma amacıyla yapılmış olmasa bile fiilen saldırı ve savunmada kullanılmaya elverişli diğer şeyler, 5. Yakıcı, aşındırıcı, yaralayıcı, boğucu, zehirleyici, sürekli hastalığa yol açıcı nükleer, radyoaktif, kimyasal, biyolojik maddeler,",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20383",
+      "ST:20481"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-109",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-f",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "6",
+        "fikra": "1",
+        "bent": "f"
+      }
+    ],
+    "soru": "I. Ruhsatlı bir tabanca\nII. Saldırı ve savunmaya elverişsiz, zararsız bir kâğıt maket\nIII. Patlayıcı bir madde\nIV. Savunmada kullanılmak üzere yapılmış delici bir alet\n\n**5237 sayılı Türk Ceza Kanunu’na göre yukarıdakilerden hangileri silah tanımı kapsamındadır?**",
+    "dogru": [
+      "I, III ve IV"
+    ],
+    "yanlis": [
+      "I, II ve III",
+      "I, II ve IV",
+      "II, III ve IV",
+      "I ve III"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının f bendinde ateşli silahlar, patlayıcı maddeler ve savunma için yapılan delici aletler ayrı ayrı sayılır. Tabancanın ruhsatlı olması ateşli silah niteliğini değiştirmez. Kâğıt maket ise saldırı ve savunmaya elverişli olmadığından bu gruba girmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "f) Silah deyiminden; 1. Ateşli silahlar, 2. Patlayıcı maddeler, 3. Saldırı ve savunmada kullanılmak üzere yapılmış her türlü kesici, delici veya bereleyici alet, 4. Saldırı ve savunma amacıyla yapılmış olmasa bile fiilen saldırı ve savunmada kullanılmaya elverişli diğer şeyler, 5. Yakıcı, aşındırıcı, yaralayıcı, boğucu, zehirleyici, sürekli hastalığa yol açıcı nükleer, radyoaktif, kimyasal, biyolojik maddeler,",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20222",
+      "ST:20230",
+      "ST:20273",
+      "ST:20393",
+      "ST:20416",
+      "ST:20440",
+      "ST:20449",
+      "ST:20501",
+      "ST:20546"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-110",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-f",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "6",
+        "fikra": "1",
+        "bent": "f"
+      }
+    ],
+    "soru": "I. Aşındırıcı kimyasal madde\nII. Boğucu kimyasal madde\nIII. Sürekli hastalığa yol açıcı biyolojik madde\nIV. Saldırı ve savunmaya elverişli olmayan, zararsız bir gıda boyası\n\n**5237 sayılı Türk Ceza Kanunu’na göre hangileri silah tanımında sayılan maddeler arasındadır?**",
+    "dogru": [
+      "I, II ve III"
+    ],
+    "yanlis": [
+      "I ve II",
+      "II, III ve IV",
+      "I, II ve IV",
+      "I, III ve IV"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının f bendinin beşinci alt bendi aşındırıcı ve boğucu kimyasallarla sürekli hastalığa yol açıcı biyolojik maddeleri kapsar. İlk üç madde bu özellikleri taşır. Son örnekteki boyanın renklendirici olması tek başına onu silah saymaya yetmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "f) Silah deyiminden; 1. Ateşli silahlar, 2. Patlayıcı maddeler, 3. Saldırı ve savunmada kullanılmak üzere yapılmış her türlü kesici, delici veya bereleyici alet, 4. Saldırı ve savunma amacıyla yapılmış olmasa bile fiilen saldırı ve savunmada kullanılmaya elverişli diğer şeyler, 5. Yakıcı, aşındırıcı, yaralayıcı, boğucu, zehirleyici, sürekli hastalığa yol açıcı nükleer, radyoaktif, kimyasal, biyolojik maddeler,",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:20444",
+      "ST:20513"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-111",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-h",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "6",
+        "fikra": "1",
+        "bent": "h"
+      }
+    ],
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre itiyadi suçlu tanımındaki koşulları aşağıdaki kişilerden hangisi karşılar?**",
+    "dogru": [
+      "Aynı kasıtlı suçu on ay içinde üç ayrı tarihte işleyen"
+    ],
+    "yanlis": [
+      "Aynı kasıtlı suçu altı ay içinde iki ayrı tarihte işleyen",
+      "Aynı taksirli suçu dört ay içinde üç ayrı tarihte işleyen",
+      "Aynı kasıtlı suçu sekizer ay arayla üç kez işleyen",
+      "Aynı kasıtlı suçu birer yıl arayla dört kez işleyen"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının h bendinde kasıtlı suçun bir yıl içinde farklı zamanlarda ikiden fazla işlenmesi aranır. On aya yayılan üç ayrı fiil bu ölçütü karşılar. Sekizer ay arayla üç fiil işlendiğinde ilk ve son fiil arasında on altı ay bulunduğundan üçü bir yıllık döneme sığmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "h) İtiyadi suçlu deyiminden; kasıtlı bir suçun temel şeklini ya da daha ağır veya daha az cezayı gerektiren nitelikli şekillerini bir yıl içinde ve farklı zamanlarda ikiden fazla işleyen kişi,",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-112",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 1/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "1",
+        "fikra": "1"
+      }
+    ],
+    "soru": "I. Hukuk devletini korumak\nII. Suç işlenmesini önlemek\nIII. Kamu sağlığını ve çevreyi korumak\nIV. Ceza mahkemelerinin görev çevrelerini belirlemek\n\n**5237 sayılı Türk Ceza Kanunu’nun amaçları arasında yukarıdakilerden hangileri sayılmıştır?**",
+    "dogru": [
+      "I, II ve III"
+    ],
+    "yanlis": [
+      "I, II ve IV",
+      "I, III ve IV",
+      "II, III ve IV",
+      "II ve III"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 1. maddesi hukuk devletinin, kamu sağlığının ve çevrenin korunmasını amaçlar arasında sayar. Suç işlenmesini önleme de bu amaçlardan biridir. Ceza mahkemelerinin görev çevrelerini belirlemek ise maddede yer almaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1- (1) Ceza Kanununun amacı; kişi hak ve özgürlüklerini, kamu düzen ve güvenliğini, hukuk devletini, kamu sağlığını ve çevreyi, toplum barışını korumak, suç işlenmesini önlemektir. Kanunda, bu amacın gerçekleştirilmesi için ceza sorumluluğunun temel esasları ile suçlar, ceza ve güvenlik tedbirlerinin türleri düzenlenmiştir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60530",
+      "KS:40027",
+      "ST:20262",
+      "ST:20472"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-113",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 2/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "2",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Kanunda suç olarak düzenlenen bir fiil için mahkeme, kanunda yazılı güvenlik tedbirlerinden farklı bir tedbirin daha yararlı olacağı görüşündedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme bu durumda nasıl hareket etmelidir?**",
+    "dogru": [
+      "Kanunda yazılı güvenlik tedbirleriyle sınırlı kalmalıdır."
+    ],
+    "yanlis": [
+      "Yeni tedbiri hükümlünün kabulüyle uygulamalıdır.",
+      "Yeni tedbiri kanunda yer alan tedbirlerden biriyle birlikte vermelidir.",
+      "Yeni tedbiri sadece cezanın yerine geçmek üzere belirlemelidir.",
+      "Tedbirin yararını kararında açıklamakla yetinmelidir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 2. maddesinin birinci fıkrası güvenlik tedbirinin türünün de kanunda yer almasını zorunlu kılar. Fiilin suç olarak tanımlanması mahkemeye yeni bir tedbir üretme yetkisi vermez. Tedbiri yararlı bulmak kanuni dayanağın yerini tutmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 2- (1) Kanunun açıkça suç saymadığı bir fiil için kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz. Kanunda yazılı cezalardan ve güvenlik tedbirlerinden başka bir ceza ve güvenlik tedbirine hükmolunamaz.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60532",
+      "ST:20234"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-114",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 1/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "1",
+        "fikra": "1"
+      }
+    ],
+    "soru": "**5237 sayılı Türk Ceza Kanunu’nun amaçlarını gerçekleştirmek için düzenlediği konulardan biri hangisidir?**",
+    "dogru": [
+      "Ceza sorumluluğunun temel esasları"
+    ],
+    "yanlis": [
+      "Ceza mahkemelerinin kuruluş usulleri",
+      "Savcılıkların görev dağılımı",
+      "Duruşma tutanaklarının yazım usulü",
+      "Ceza infaz kurumlarının idari teşkilatı"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 1. maddesi korunan değerleri açıkladıktan sonra bu amaçlara ulaşmak için düzenlenen konuları belirtir. Ceza sorumluluğunun temel esasları bu konulardandır. Mahkemelerin kuruluş usulleri ise maddede sayılan düzenleme konuları arasında bulunmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 1- (1) Ceza Kanununun amacı; kişi hak ve özgürlüklerini, kamu düzen ve güvenliğini, hukuk devletini, kamu sağlığını ve çevreyi, toplum barışını korumak, suç işlenmesini önlemektir. Kanunda, bu amacın gerçekleştirilmesi için ceza sorumluluğunun temel esasları ile suçlar, ceza ve güvenlik tedbirlerinin türleri düzenlenmiştir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]

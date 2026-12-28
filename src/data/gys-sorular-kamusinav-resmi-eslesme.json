@@ -1611,7 +1611,8 @@
     "id": "ks-resmi-40064",
     "kaynakSoruId": "40064",
     "kaynakSoruIds": [
-      "40064"
+      "40064",
+      "60540"
     ],
     "kaynakHavuzlari": [
       "kamusinav_sorular.txt",
@@ -1620,39 +1621,39 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "cikmis-benzeri",
-    "surum": "2026-12-08",
-    "kaynakTuru": "kamusinav-resmi-metin-eslesmesi",
-    "madde": "5237 m. 6",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-j",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "6"
+        "madde": "6",
+        "fikra": "1",
+        "bent": "j"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 6 – (1) Ceza kanunlarının uygulanmasında;\nj) Örgüt mensubu suçlu deyiminden; bir suç örgütünü kuran, yöneten, örgüte katılan veya örgüt adına diğerleriyle birlikte veya tek başına suç işleyen kişi,",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanununun uygulamasında; \"Bir suç örgütünü kuran, yöneten, örgüte katılan veya örgüt adına diğerleriyle birlikte veya tek başına suç işleyen kişi\" tanımı aşağıdakilerden hangisinin açıklamasıdır?",
+    "mevzuatAlinti": "j) Örgüt mensubu suçlu deyiminden; bir suç örgütünü kuran, yöneten, örgüte katılan veya örgüt adına diğerleriyle birlikte veya tek başına suç işleyen kişi, anlaşılır.",
+    "soru": "Bir kişi, kurucusu veya yöneticisi olmadığı bir suç örgütü adına tek başına suç işlemiştir. Kişinin örgüte katıldığına ilişkin ayrıca bir tespit yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu kişiyi örgüt mensubu suçlu tanımına sokan olgu hangisidir?**",
     "dogru": [
-      "Örgüt mensubu suçlu"
+      "Örgüt adına tek başına suç işlemesi"
     ],
     "yanlis": [
-      "Örgüt kasası suçlu",
-      "Örgüt lideri suçlu",
-      "Örgüt grupları suçlu",
-      "Örgüt faaliyeti suçlu"
+      "Örgütün varlığından haberdar olması",
+      "Örgüt yöneticisiyle aynı yerde yaşaması",
+      "Örgüt üyeleriyle tanışıklığının bulunması",
+      "Örgütün amacını benimsemesi"
     ],
-    "aciklama": "İlgili madde: 5237 m. 6.\nHükmün özü: j) Örgüt mensubu suçlu deyiminden; bir suç örgütünü kuran, yöneten, örgüte katılan veya örgüt adına diğerleriyle birlikte veya tek başına suç işleyen kişi,\nNeden doğru: Doğru seçenek, yürürlükteki resmî madde metnindeki hükümle örtüşmektedir.\nNerede karışır: Diğer seçenekler aynı alandaki yakın kavram, merci veya süreleri değiştirerek kurulmuştur.\nAklında kalsın: Sorudaki işlem ile resmî hükmün özne, koşul ve sonucunu birlikte eşleştir.",
-    "guven": 88,
-    "pasif": false,
-    "cevapEslemeSkoru": 0.694,
-    "cevapEslemeFarki": 0.694,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının j bendi, örgüt adına suç işleyen kişiyi de tanıma alır. Fiili başka üyelerle birlikte gerçekleştirme şartı bulunmadığından tek başına hareket etmek sonucu değiştirmez. Örgütün amacını bilmek ise örgüt adına suç işlemekle aynı değildir.",
+    "pasif": true,
     "kaynakSorularTxtIds": [
-      "20239"
-    ]
+      "20239",
+      "20406"
+    ],
+    "uretenModel": "gpt-6-codex",
+    "pasifNeden": "yeniden-inceleme-bekliyor"
   },
   {
     "id": "ks-resmi-40083",
@@ -1850,130 +1851,149 @@
     "id": "ks-resmi-40100",
     "kaynakSoruId": "40100",
     "kaynakSoruIds": [
-      "40100"
+      "40100",
+      "60536"
     ],
     "kaynakHavuzlari": [
-      "kamusinav_sorular.txt"
+      "kamusinav_sorular.txt",
+      "sorular.txt"
     ],
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "cikmis-benzeri",
-    "surum": "2026-12-08",
-    "kaynakTuru": "kamusinav-resmi-metin-eslesmesi",
-    "madde": "5237 m. 6",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-i",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "6"
+        "madde": "6",
+        "fikra": "1",
+        "bent": "i"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 6 – (1) Ceza kanunlarının uygulanmasında;\ni) Suçu meslek edinen kişi deyiminden; kısmen de olsa geçimini suçtan elde ettiği kazançla sağlamaya alışmış kişi,",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanununun uygulamasında, kısmen de olsa geçimini suçtan elde ettiği kazançla sağlamaya alışmış kişi tanımı aşağıdakilerden hangisiyle ilgilidir?",
+    "mevzuatAlinti": "i) Suçu meslek edinen kişi deyiminden; kısmen de olsa geçimini suçtan elde ettiği kazançla sağlamaya alışmış kişi,",
+    "soru": "Düzenli bir işte çalışan kişi, geçim giderlerinin bir bölümünü suçtan elde ettiği kazançla karşılamayı alışkanlık hâline getirmiştir. Geri kalan giderlerini maaşından ödemektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre kişinin suçu meslek edinmesi bakımından hangi değerlendirme doğrudur?**",
     "dogru": [
-      "Suçu meslek edinen kişi"
+      "Geçimini kısmen suçtan sağlamaya alışması yeterlidir."
     ],
     "yanlis": [
-      "Suç unsuru",
-      "Sabıkalı",
-      "Sürekli suç işleyen",
-      "Hükümlü"
+      "Suç gelirinin maaşından yüksek olması gerekir.",
+      "Geçim giderlerinin tamamını suç kazancıyla karşılaması gerekir.",
+      "Ücretli işini bırakıp gelirini tek kaynaktan sağlaması gerekir.",
+      "Suçtan elde ettiği kazancın sabit olması aranır."
     ],
-    "aciklama": "İlgili madde: 5237 m. 6.\nHükmün özü: i) Suçu meslek edinen kişi deyiminden; kısmen de olsa geçimini suçtan elde ettiği kazançla sağlamaya alışmış kişi,\nNeden doğru: Doğru seçenek, yürürlükteki resmî madde metnindeki hükümle örtüşmektedir.\nNerede karışır: Diğer seçenekler aynı alandaki yakın kavram, merci veya süreleri değiştirerek kurulmuştur.\nAklında kalsın: Sorudaki işlem ile resmî hükmün özne, koşul ve sonucunu birlikte eşleştir.",
-    "guven": 88,
-    "pasif": false,
-    "cevapEslemeSkoru": 0.532,
-    "cevapEslemeFarki": 0.408
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının i bendinde geçimin bir bölümünü suç geliriyle karşılama alışkanlığı yeterlidir. Kişinin ayrıca maaş alması bu niteliği ortadan kaldırmaz. Gelirin tamamını suçtan elde etme şartı aranmadığı gibi maaşla bir oran karşılaştırması da yapılmaz.",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakSorularTxtIds": [
+      "20236",
+      "20282",
+      "20328",
+      "20355"
+    ]
   },
   {
     "id": "ks-resmi-40151",
     "kaynakSoruId": "40151",
     "kaynakSoruIds": [
-      "40151"
+      "40151",
+      "60538"
     ],
     "kaynakHavuzlari": [
-      "kamusinav_sorular.txt"
+      "kamusinav_sorular.txt",
+      "sorular.txt"
     ],
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "cikmis-benzeri",
-    "surum": "2026-12-08",
-    "kaynakTuru": "kamusinav-resmi-metin-eslesmesi",
-    "madde": "5237 m. 6",
+    "tur": "madde",
+    "surum": "2026-12-28",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-d",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "6"
+        "madde": "6",
+        "fikra": "1",
+        "bent": "d"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 6 – (1) Ceza kanunlarının uygulanmasında;\nd) Yargı görevi yapan deyiminden; yüksek mahkemeler, adlî ve idarî mahkemeler üye ve hakimleri ile Cumhuriyet savcısı ve avukatlar,",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanununa göre; \"yüksek mahkemeler, adlî ve idarî mahkemeler üye ve hakimleri ile Cumhuriyet savcısı ve avukatlar\" tanımı aşağıdakilerden hangisini ifade etmektedir?",
+    "mevzuatAlinti": "d) Yargı görevi yapan deyiminden; yüksek mahkemeler, adlî ve idarî mahkemeler üye ve hakimleri ile Cumhuriyet savcısı ve avukatlar,",
+    "soru": "I. İdare mahkemesi hâkimi\nII. Cumhuriyet savcısı\nIII. Avukat\nIV. Zabıt kâtibi\n\n**5237 sayılı Türk Ceza Kanunu’na göre yukarıdakilerden hangileri yargı görevi yapan kişiler arasında sayılmıştır?**",
     "dogru": [
-      "Yargı görevi yapan"
+      "I, II ve III"
     ],
     "yanlis": [
-      "Hukukçular",
-      "Mahkemeler",
-      "Yüksek Mahkemeler",
-      "İnceleme mercileri"
+      "I, II ve IV",
+      "I, III ve IV",
+      "II, III ve IV",
+      "I ve II"
     ],
-    "aciklama": "İlgili madde: 5237 m. 6.\nHükmün özü: d) Yargı görevi yapan deyiminden; yüksek mahkemeler, adlî ve idarî mahkemeler üye ve hakimleri ile Cumhuriyet savcısı ve avukatlar,\nNeden doğru: Doğru seçenek, yürürlükteki resmî madde metnindeki hükümle örtüşmektedir.\nNerede karışır: Diğer seçenekler aynı alandaki yakın kavram, merci veya süreleri değiştirerek kurulmuştur.\nAklında kalsın: Sorudaki işlem ile resmî hükmün özne, koşul ve sonucunu birlikte eşleştir.",
-    "guven": 88,
-    "pasif": false,
-    "cevapEslemeSkoru": 0.57,
-    "cevapEslemeFarki": 0.57
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının d bendi idari yargı hâkimleriyle birlikte Cumhuriyet savcılarını ve avukatları da sayar. Bu nedenle ilk üç kişi tanıma girer. Zabıt kâtibinin duruşmada görev alması onu bu bentte sayılan kişiler arasına sokmaz.",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakSorularTxtIds": [
+      "20204",
+      "20280",
+      "20417",
+      "20445",
+      "20532"
+    ]
   },
   {
     "id": "ks-resmi-40161",
     "kaynakSoruId": "40161",
     "kaynakSoruIds": [
-      "40161"
+      "40161",
+      "60539"
     ],
     "kaynakHavuzlari": [
-      "kamusinav_sorular.txt"
+      "kamusinav_sorular.txt",
+      "sorular.txt"
     ],
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "cikmis-benzeri",
-    "surum": "2026-12-08",
-    "kaynakTuru": "kamusinav-resmi-metin-eslesmesi",
-    "madde": "5237 m. 6",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "kaynakTuru": "arsiv-uyarlama",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6/1-g",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "6"
+        "madde": "6",
+        "fikra": "1",
+        "bent": "g"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 6 – (1) Ceza kanunlarının uygulanmasında;\ng) Basın ve yayın yolu ile deyiminden; her türlü yazılı, görsel, işitsel ve elektronik kitle iletişim aracıyla yapılan yayınlar,",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanununun uygulamasında, her türlü yazılı, görsel, işitsel ve elektronik kitle iletişim aracıyla yapılan yayınlar tanımı aşağıdakilerden hangisini ifade etmektedir?",
+    "mevzuatAlinti": "g) Basın ve yayın yolu ile deyiminden; her türlü yazılı, görsel, işitsel ve elektronik kitle iletişim aracıyla yapılan yayınlar,",
+    "soru": "Bir haber kuruluşu hazırladığı sesli haber bültenini halka açık bir elektronik kitle iletişim aracında yayımlamıştır. Haberin basılı nüshası ve görüntüsü yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu yayının basın ve yayın yolu kapsamında değerlendirilmesinde hangi özellik belirleyicidir?**",
     "dogru": [
-      "Basın ve yayın yolu"
+      "Elektronik kitle iletişim aracı kullanılması"
     ],
     "yanlis": [
-      "Gazete",
-      "Televizyon",
-      "Radyo",
-      "Medya kuruluşu"
+      "Haberin basılı bir gazetede de yayımlanmış olması",
+      "Ses kaydına hareketli görüntü eklenmesi",
+      "Yayının düzenli aralıklarla yeniden yayımlanması",
+      "Basılı nüshanın ayrıca satışa sunulması"
     ],
-    "aciklama": "İlgili madde: 5237 m. 6.\nHükmün özü: g) Basın ve yayın yolu ile deyiminden; her türlü yazılı, görsel, işitsel ve elektronik kitle iletişim aracıyla yapılan yayınlar,\nNeden doğru: Doğru seçenek, yürürlükteki resmî madde metnindeki hükümle örtüşmektedir.\nNerede karışır: Diğer seçenekler aynı alandaki yakın kavram, merci veya süreleri değiştirerek kurulmuştur.\nAklında kalsın: Sorudaki işlem ile resmî hükmün özne, koşul ve sonucunu birlikte eşleştir.",
-    "guven": 88,
-    "pasif": false,
-    "cevapEslemeSkoru": 0.635,
-    "cevapEslemeFarki": 0.635
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesinin birinci fıkrasının g bendi işitsel ve elektronik kitle iletişim araçlarıyla yapılan yayınları kapsar. Sesli haber bülteni halka bu yolla ulaştığı için tanıma girer. Yazılı nüsha veya görüntü, sesli yayına eklenmesi gereken bir koşul değildir.",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "kaynakSorularTxtIds": [
+      "20409"
+    ]
   },
   {
     "id": "ks-resmi-41921",
@@ -2298,9 +2318,10 @@
     "aciklama": "İlgili madde: 5237 m. 6.\nHükmün özü: i) Suçu meslek edinen kişi deyiminden; kısmen de olsa geçimini suçtan elde ettiği kazançla sağlamaya alışmış kişi,\nNeden doğru: Doğru seçenek, yürürlükteki resmî madde metnindeki hükümle örtüşmektedir.\nNerede karışır: Diğer seçenekler aynı alandaki yakın kavram, merci veya süreleri değiştirerek kurulmuştur.\nAklında kalsın: Sorudaki işlem ile resmî hükmün özne, koşul ve sonucunu birlikte eşleştir.",
     "guven": 70,
     "pasif": true,
-    "pasifNeden": "guven-esigi-altinda: #40 ile yinelenen.",
+    "pasifNeden": "sistemde-tekrar",
     "cevapEslemeSkoru": 0.532,
-    "cevapEslemeFarki": 0.439
+    "cevapEslemeFarki": 0.439,
+    "tekrarAsliId": "ks-resmi-40100"
   },
   {
     "id": "ks-resmi-60538",
@@ -2342,9 +2363,10 @@
     "aciklama": "İlgili madde: 5237 m. 6.\nHükmün özü: d) Yargı görevi yapan deyiminden; yüksek mahkemeler, adlî ve idarî mahkemeler üye ve hakimleri ile Cumhuriyet savcısı ve avukatlar,\nNeden doğru: Doğru seçenek, yürürlükteki resmî madde metnindeki hükümle örtüşmektedir.\nNerede karışır: Diğer seçenekler aynı alandaki yakın kavram, merci veya süreleri değiştirerek kurulmuştur.\nAklında kalsın: Sorudaki işlem ile resmî hükmün özne, koşul ve sonucunu birlikte eşleştir.",
     "guven": 70,
     "pasif": true,
-    "pasifNeden": "guven-esigi-altinda: #41 ile yinelenen; stemde \"askerî\" ifadesi m.6/d metninde yok.",
+    "pasifNeden": "sistemde-tekrar",
     "cevapEslemeSkoru": 0.57,
-    "cevapEslemeFarki": 0.57
+    "cevapEslemeFarki": 0.57,
+    "tekrarAsliId": "ks-resmi-40151"
   },
   {
     "id": "ks-resmi-60539",
@@ -2386,9 +2408,10 @@
     "aciklama": "İlgili madde: 5237 m. 6.\nHükmün özü: g) Basın ve yayın yolu ile deyiminden; her türlü yazılı, görsel, işitsel ve elektronik kitle iletişim aracıyla yapılan yayınlar,\nNeden doğru: Doğru seçenek, yürürlükteki resmî madde metnindeki hükümle örtüşmektedir.\nNerede karışır: Diğer seçenekler aynı alandaki yakın kavram, merci veya süreleri değiştirerek kurulmuştur.\nAklında kalsın: Sorudaki işlem ile resmî hükmün özne, koşul ve sonucunu birlikte eşleştir.",
     "guven": 70,
     "pasif": true,
-    "pasifNeden": "guven-esigi-altinda: #42 ile yinelenen.",
+    "pasifNeden": "sistemde-tekrar",
     "cevapEslemeSkoru": 0.68,
-    "cevapEslemeFarki": 0.68
+    "cevapEslemeFarki": 0.68,
+    "tekrarAsliId": "ks-resmi-40161"
   },
   {
     "id": "ks-resmi-60540",
@@ -2430,9 +2453,10 @@
     "aciklama": "İlgili madde: 5237 m. 6.\nHükmün özü: j) Örgüt mensubu suçlu deyiminden; bir suç örgütünü kuran, yöneten, örgüte katılan veya örgüt adına diğerleriyle birlikte veya tek başına suç işleyen kişi,\nNeden doğru: Doğru seçenek, yürürlükteki resmî madde metnindeki hükümle örtüşmektedir.\nNerede karışır: Diğer seçenekler aynı alandaki yakın kavram, merci veya süreleri değiştirerek kurulmuştur.\nAklında kalsın: Sorudaki işlem ile resmî hükmün özne, koşul ve sonucunu birlikte eşleştir.",
     "guven": 70,
     "pasif": true,
-    "pasifNeden": "guven-esigi-altinda: #35 ile yinelenen.",
+    "pasifNeden": "sistemde-tekrar",
     "cevapEslemeSkoru": 0.682,
-    "cevapEslemeFarki": 0.682
+    "cevapEslemeFarki": 0.682,
+    "tekrarAsliId": "ks-resmi-40064"
   },
   {
     "id": "ks-resmi-60643",
