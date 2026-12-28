@@ -2,9 +2,9 @@
   "tarih": "2026-12-28",
   "testNotu": null,
   "toplam": {
-    "toplam": 37860,
+    "toplam": 37878,
     "aktif": 18245,
-    "pasif": 19615,
+    "pasif": 19633,
     "ajanKuyruk": 0,
     "benzersizAktif": 18245
   },
@@ -14,11 +14,11 @@
     "paketSha256": "9feed515498bf6a7fb64c046249a779c7f87a0ccdb9119fd4ed119f091687679"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1130,
+    "guven-esigi-altinda": 1135,
     "(belirtilmemiş)": 1597,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
     "sistemde-tekrar": 362,
-    "puanlama-bekliyor": 387,
+    "puanlama-bekliyor": 400,
     "tekrar": 2,
     "kapsam-disi": 150,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14276,
@@ -171,7 +171,7 @@
       "pasif": 5,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 5
+        "guven-esigi-altinda": 5
       }
     },
     {
@@ -203,6 +203,26 @@
       "pasifNedenler": {
         "guven-esigi-altinda": 5,
         "sistemde-tekrar": 4
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-adalet-kultur.json",
+      "toplam": 6,
+      "aktif": 0,
+      "pasif": 6,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 6
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-adalet-matematik.json",
+      "toplam": 12,
+      "aktif": 0,
+      "pasif": 12,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 12
       }
     },
     {

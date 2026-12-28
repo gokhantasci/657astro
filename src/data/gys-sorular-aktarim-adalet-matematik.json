@@ -1,0 +1,400 @@
+[
+ {
+  "id": "akt-adalet-mat-001",
+  "kanun": "uds",
+  "bolum": "uds:matematik",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Kesişimdeki eleman sayısı",
+  "soru": "Bir arşivde incelenen 86 dosyadan 52’sinde tutanak, 47’sinde rapor vardır. Dosyaların 8’inde bu iki belge türünden hiçbiri yoktur. **Kaç dosyada hem tutanak hem rapor vardır?**",
+  "dogru": [
+   "21"
+  ],
+  "yanlis": [
+   "13",
+   "15",
+   "18",
+   "23",
+   "29",
+   "31"
+  ],
+  "aciklama": "En az bir belge türünü içeren 86 − 8 = 78 dosya vardır. İki listenin toplamında ortak dosyalar iki kez sayıldığı için kesişim 52 + 47 − 78 = 21 dosyadır. Toplamdan doğrudan 86 çıkarmak, iki listenin dışında kalan dosyaları da birleşime katar.",
+  "kaynak": "MEB OGM Materyal, Kümelerde eleman sayısı (https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/defterim/9/matematik/matematik.pdf#page=49)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:52664"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-mat-002",
+  "kanun": "uds",
+  "bolum": "uds:matematik",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Bir kümenin tümleyeni",
+  "soru": "64 personelin 48’i arşiv veya yazışma eğitimlerinden en az birine katılmıştır. Arşiv eğitimine katılan 31 kişinin 12’si yazışma eğitimine de katılmıştır. **Yazışma eğitimine __katılmayan__ kaç personel vardır?**",
+  "dogru": [
+   "35"
+  ],
+  "yanlis": [
+   "16",
+   "19",
+   "29",
+   "33",
+   "36",
+   "47"
+  ],
+  "aciklama": "Yalnız arşiv eğitimine katılan 31 − 12 = 19 kişi vardır. İki eğitime de katılmayan 64 − 48 = 16 kişi de yazışma kümesinin dışındadır. Tümleyen bu iki gruptan oluştuğu için sonuç 19 + 16 = 35 olur.",
+  "kaynak": "MEB OGM Materyal, Kümelerde eleman sayısı (https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/defterim/9/matematik/matematik.pdf#page=49)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:52665"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-mat-003",
+  "kanun": "uds",
+  "bolum": "uds:matematik",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Çarpma yoluyla sayma",
+  "soru": "Bir arşiv etiketi için 6 birim simgesinden biri, 5 raf renginden biri ve 4 sıra numarasından biri seçilecektir. Birimlerden birinde iki raf rengi kullanılamamaktadır. Diğer birimlerde kısıtlama yoktur. **Kaç farklı etiket oluşturulabilir?**",
+  "dogru": [
+   "112"
+  ],
+  "yanlis": [
+   "100",
+   "104",
+   "108",
+   "110",
+   "116",
+   "120"
+  ],
+  "aciklama": "Kısıtlamasız beş birim 5 × 5 × 4 = 100 seçenek verir. Kalan birimde 3 renk kullanılabildiğinden 1 × 3 × 4 = 12 seçenek daha vardır. Toplam 112’dir. Yasak iki renk, her sıra numarası için ayrı ayrı elendiğinden 120’den sadece 2 çıkarılmaz.",
+  "kaynak": "MEB OGM Materyal, Sıralama ve seçme (https://ogmmateryal.eba.gov.tr/panel/upload/files/he5fuhxkq3b.pdf#page=1)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:29739",
+   "KS:30674"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-mat-004",
+  "kanun": "uds",
+  "bolum": "uds:matematik",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Farklı görevler için sıralı seçim",
+  "soru": "Altı uzmandan biri incelemeyi yapacak, başka biri sonucu kontrol edecektir. Uzmanlardan ikisinin kontrol yetkisi yoktur. **Bu iki görev kaç farklı biçimde dağıtılabilir?**",
+  "dogru": [
+   "20"
+  ],
+  "yanlis": [
+   "10",
+   "12",
+   "15",
+   "18",
+   "24",
+   "30"
+  ],
+  "aciklama": "Önce kontrol görevlisi dört yetkili uzman arasından seçilir. İnceleme için bu kişi dışında beş uzman kaldığından 4 × 5 = 20 dağılım vardır. Görevler farklı olduğu için sonucu ikiye bölmek, görevlerin yer değiştirdiği durumları kaybettirir.",
+  "kaynak": "MEB OGM Materyal, Sıralama ve seçme (https://ogmmateryal.eba.gov.tr/panel/upload/files/he5fuhxkq3b.pdf#page=1)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:110008"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-mat-005",
+  "kanun": "uds",
+  "bolum": "uds:matematik",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Yarı açık aralıkta tam sayı sayma",
+  "soru": "Bir ölçüm cihazı her tam sayı kademesinde 4 birimlik artış yapar. n bir tam sayı olmak üzere cihazın n’inci kademesinde gösterge 4n + 7 değerini alır. **Gösterge değerinin 27’yi aştığı ancak 91’i aşmadığı kaç kademe vardır?**",
+  "dogru": [
+   "16"
+  ],
+  "yanlis": [
+   "13",
+   "14",
+   "15",
+   "17",
+   "18",
+   "19"
+  ],
+  "aciklama": "27 < 4n + 7 ≤ 91 eşitsizliğinden 5 < n ≤ 21 bulunur. İlk uygun kademe 6, sonuncusu 21 olduğundan 21 − 6 + 1 = 16 kademe vardır. Beşinci kademede gösterge tam 27 olduğu için bu uç sayılmaz.",
+  "kaynak": "MEB OGM Materyal, Birinci dereceden bir bilinmeyenli eşitsizlikler (https://ogmmateryal.eba.gov.tr/panel/upload/pdf/j2nq4uakuxx.pdf#page=104)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:69608",
+   "ST:69917"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-mat-006",
+  "kanun": "uds",
+  "bolum": "uds:matematik",
+  "seviye": "zor",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "İki doğrusal sınırın ortak çözümü",
+  "soru": "Bir atölyede n adet ürün için hazırlık dâhil 3n + 18 dakika gerekir. Ayrılan süre 2n + 46 dakikadır. Üretim süresinin 60 dakikayı aşması, ancak ayrılan süreyi aşmaması isteniyor. **Bu koşullara göre n kaç farklı tam sayı değeri alabilir?**",
+  "dogru": [
+   "14"
+  ],
+  "yanlis": [
+   "11",
+   "12",
+   "13",
+   "15",
+   "16",
+   "17"
+  ],
+  "aciklama": "3n + 18 > 60 koşulu n > 14, 3n + 18 ≤ 2n + 46 koşulu n ≤ 28 verir. Ortak çözüm 15’ten 28’e kadar 14 tam sayıdır. Üst sınırdaki eşitliğe izin verildiği için 28 de sayılır.",
+  "kaynak": "MEB OGM Materyal, Birinci dereceden bir bilinmeyenli eşitsizlikler (https://ogmmateryal.eba.gov.tr/panel/upload/pdf/j2nq4uakuxx.pdf#page=104)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:69668"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-mat-007",
+  "kanun": "uds",
+  "bolum": "uds:matematik",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Mutlak değerde iki çözüm",
+  "soru": "Bir termometrede okunan sıcaklığın 32 °C’den uzaklığı tam 11 °C’dir. **Bu koşulu sağlayan iki sıcaklık arasındaki fark kaç santigrat derecedir?**",
+  "dogru": [
+   "22"
+  ],
+  "yanlis": [
+   "11",
+   "16",
+   "21",
+   "32",
+   "43",
+   "64"
+  ],
+  "aciklama": "Mutlak değer bir uzaklık gösterir. Sıcaklık 32 − 11 = 21 veya 32 + 11 = 43 derece olabilir. Aranan fark 43 − 21 = 22 derecedir. Verilen 11 derece, her bir değerin merkeze uzaklığıdır.",
+  "kaynak": "MEB OGM Materyal, Mutlak değer (https://ogmmateryal.eba.gov.tr/panel/upload/pdf/4ix4mivsk5p.pdf#page=146)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:69531"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-mat-008",
+  "kanun": "uds",
+  "bolum": "uds:matematik",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "5 ve 9 ile birlikte bölünebilme",
+  "soru": "Bir depodaki kart sayısı 3a7b biçiminde dört basamaklı bir sayıdır. Kartlar beşerli de dokuzarlı da gruplandığında artan kart olmuyor. **Bu koşula uyan __en büyük__ kart sayısı kaçtır?**",
+  "dogru": [
+   "3870"
+  ],
+  "yanlis": [
+   "3375",
+   "3475",
+   "3770",
+   "3875",
+   "3970",
+   "3975"
+  ],
+  "aciklama": "Beşerli gruplama için son rakam 0 veya 5 olmalıdır. Rakamlar toplamı 10 + a + b olduğundan dokuzarlı gruplama için bu toplam 18 olmalıdır. Olası sayılar 3870 ve 3375’tir. Son basamağı büyük olan 3375’in yüzler basamağı daha küçüktür.",
+  "kaynak": "MEB OGM Materyal, Bölünebilme kuralları (https://ogmmateryal.eba.gov.tr/panel/upload/pdf/j2nq4uakuxx.pdf#page=45)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:69537"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-mat-009",
+  "kanun": "uds",
+  "bolum": "uds:matematik",
+  "seviye": "zor",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "12 ile bölünebilme",
+  "soru": "Bir matbaada 12 sayfalık formalarla basılacak bir kitabın sayfa sayısı 7a2 biçiminde üç basamaklıdır. Boş sayfa eklenmeden tüm formalar doldurulacaktır. **Uygun sayfa sayılarının toplamı kaçtır?**",
+  "dogru": [
+   "1524"
+  ],
+  "yanlis": [
+   "1428",
+   "1452",
+   "1476",
+   "1500",
+   "1512",
+   "1548"
+  ],
+  "aciklama": "12 ile tam bölünmek için hem 3 hem 4 ile bölünebilmek gerekir. Son iki basamak 4’ün katı olacağından a tek olmalı, 9 + a ise 3’ün katı olmalıdır. Bu koşulları sağlayan 732 ve 792’nin toplamı 1524’tür. 762 sayısı 3’e bölünse de son iki basamağının oluşturduğu 62 sayısı 4’e bölünmez.",
+  "kaynak": "MEB OGM Materyal, Bölünebilme kuralları (https://ogmmateryal.eba.gov.tr/panel/upload/pdf/j2nq4uakuxx.pdf#page=45)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:69598"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-mat-010",
+  "kanun": "uds",
+  "bolum": "uds:matematik",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Basamakların yer değiştirmesi",
+  "soru": "İki basamaklı bir dolap numarasının rakamları toplamı 11’dir. Numarayı ters sırada okuyan görevli, doğru numaradan 27 küçük bir sayı elde ediyor. **Doğru dolap numarası kaçtır?**",
+  "dogru": [
+   "74"
+  ],
+  "yanlis": [
+   "38",
+   "47",
+   "56",
+   "65",
+   "83",
+   "92"
+  ],
+  "aciklama": "Onlar rakamı a, birler rakamı b olsun. İki okuma arasındaki fark 9(a − b) = 27 olduğundan a − b = 3 bulunur. Bu eşitlik ile a + b = 11 birlikte çözülürse a = 7 ve b = 4 olur. 47 ters okumadır, doğru numara 74’tür.",
+  "kaynak": "MEB OGM Materyal, Sayı basamakları (https://ogmmateryal.eba.gov.tr/panel/upload/pdf/4ix4mivsk5p.pdf#page=90)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:69461"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-mat-011",
+  "kanun": "uds",
+  "bolum": "uds:matematik",
+  "seviye": "zor",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Ters yazılan sayıların toplamı",
+  "soru": "İki basamaklı bir sayıyla rakamları ters sırada yazılarak elde edilen iki basamaklı sayının toplamı 132’dir. İlk sayı ikinci sayıdan büyüktür. **İlk sayının alabileceği değerlerin toplamı kaçtır?**",
+  "dogru": [
+   "252"
+  ],
+  "yanlis": [
+   "198",
+   "225",
+   "231",
+   "243",
+   "264",
+   "318"
+  ],
+  "aciklama": "Rakamlar a ve b ise iki sayının toplamı 11(a + b) olduğundan a + b = 12’dir. İlk sayı daha büyük olduğu için a > b olmalıdır. Uygun sayılar 75, 84 ve 93 olup toplamları 252’dir. 66 eşitlik oluşturduğu için bu toplama girmez.",
+  "kaynak": "MEB OGM Materyal, Sayı basamakları (https://ogmmateryal.eba.gov.tr/panel/upload/pdf/4ix4mivsk5p.pdf#page=90)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:20674"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-mat-012",
+  "kanun": "uds",
+  "bolum": "uds:matematik",
+  "seviye": "kolay",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Bölme işleminde kalan",
+  "soru": "Ardışık olarak numaralanmış 347 evrak, ilk evraktan başlanarak her biri 16 evrak alan kutulara sırayla yerleştiriliyor. **Son kutunun dolması için kaç evrak daha gerekir?**",
+  "dogru": [
+   "5"
+  ],
+  "yanlis": [
+   "3",
+   "4",
+   "6",
+   "7",
+   "9",
+   "11"
+  ],
+  "aciklama": "347 = 16 × 21 + 11 olduğundan 21 kutu dolar ve son kutuda 11 evrak bulunur. Kalan 11, kullanılan yer sayısıdır. Boş yer sayısı 16 − 11 = 5’tir.",
+  "kaynak": "MEB OGM Materyal, Bölünebilme kuralları (https://ogmmateryal.eba.gov.tr/panel/upload/pdf/j2nq4uakuxx.pdf#page=45)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:69548"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ }
+]

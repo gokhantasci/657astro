@@ -4,9 +4,11 @@
 
 Bu dosya, bir ajanın yarım bıraktığı GYS işini başka bir ajanın kaldığı yerden sürdürebilmesi için tutulur.
 Sayılar için önce `docs/gys-durum.md` (otomatik üretilir), ayrıntı ve karar için bu dosya okunur.
-Son güncelleme: 2026-12-10 (Türkçe yazım kuralları özgün çoklu-doğru partisi ve kaynak kimliği genişletmesi)
+Son güncelleme: 2026-12-28 (Adalet İcra ve ÜDS adayları)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
+
+28.12 · Etkin ekleme yok. [Adalet incelemesi ve kimlikler](gys-daimi/2026-12-28-adalet-bekci.md) iki pasif aktarım dosyasını kapsar.
 
 | Parti | Dosya | Kayıt | Kaynak | Güven | Durum |
 |---|---|---|---|---|---|
@@ -26,6 +28,8 @@ Son güncelleme: 2026-12-10 (Türkçe yazım kuralları özgün çoklu-doğru pa
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+28.12 · gys-sorular-aktarim-5271-cmk.json içindeki beş aday 68–81 puanla pasif kaldı.
+
 | Ne | Dosya | Adet | pasifNeden | Neden karantinada |
 |---|---|---|---|---|
 | Semantik cevap eşleştirmeleri | `src/data/gys-sorular-kamusinav-semantik.json` | 361 | `yeniden-inceleme-bekliyor` | Doğru cevap ve madde bağlamı yeniden incelenecek. **Bu oturumda yerelde pasif yapıldı, commit edilmedi.** |
@@ -36,6 +40,8 @@ Son güncelleme: 2026-12-10 (Türkçe yazım kuralları özgün çoklu-doğru pa
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+28.12 · gys-sorular-aktarim-adalet-kultur.json (6) ve gys-sorular-aktarim-adalet-matematik.json (12) bağımsız doğrulama bekliyor. 12 KS ve 9 ST kimliği bağlı. Etkin aktarım sayısına eklenmedi.
 
 - 25.12 amatör telsiz (`src/data/gys-sorular-amator-telsiz.json`, 202 pasif: mevzuat/uluslararası 66, işletme 47, teknik 89) ve MBSTS ilk parti (`src/data/gys-sorular-mbsts.json`, 27 pasif, fıkıh-ilmihal). `puanlama-bekliyor`, üreten claude-sonnet-5-6. Kategori kodları (`telsiz:*`, `mbsts:*`) henüz `gys-mufredat.json`/`gys-agac.json` içinde yok; eklenmeden etkinleştirilmez. İşletme/teknik ve ITU kayıtlarında `dogrulama: yapilamadi` (hesaplar kodla doğrulandı).
 
@@ -54,6 +60,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+28.12 · Paket ve durum doğrulaması, 6 test dosyası ve 86 Node testi geçti. Önceki 845 kapsam ihlali ve genel ağaç/kart hataları sürüyor.
 
 - 2026-12-10: TDK 2026 Yazım Kılavuzu dayanaklı Türkçe partisi **4 özgün çoklu-doğru soru / 178 kaynak kimliği** ekledi; dört kayıt da otomatik soru kılavuzu denetiminde **100/100** aldı. Yayın paketi **80 paket / 17.881 aktif / 36.431 tekil**, kapsam ihlali **0**; sorular.txt aktif bağlı kimlik **11.252** oldu.
 - 2026-12-10: kamusinav üreticisindeki genel yönetmelik dışlama kuralı kaldırıldı; yalnız tam resmî belge adı ve mevcut yüksek kök/şık örtüşmesi kapılarıyla **2 yeni soru**, **51 kanonik bağ** üretildi. Kamusınav aktif bağlı kimlik **4.208**, yayın paketi **17.801 aktif / 36.340 tekil**, kapsam ihlali **0**.
