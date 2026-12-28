@@ -11540,7 +11540,10 @@
                       {
                         "id": "cte-ikinci-mudur-a3",
                         "ad": "4675 Sayılı İnfaz Hâkimliği Kanunu",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "4675:infaz-hakimligi"
+                        ]
                       },
                       {
                         "id": "cte-ikinci-mudur-a4",
@@ -11583,7 +11586,10 @@
                       {
                         "id": "cte-ikinci-mudur-a10",
                         "ad": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "cte-odul:odullendirme"
+                        ]
                       },
                       {
                         "id": "cte-ikinci-mudur-a11",
@@ -11669,12 +11675,18 @@
                       {
                         "id": "cte-ikinci-mudur-a23",
                         "ad": "5510 Sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "5510:idari-para-cezalari"
+                        ]
                       },
                       {
                         "id": "cte-ikinci-mudur-a24",
                         "ad": "3071 Sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "3071:dilekce"
+                        ]
                       },
                       {
                         "id": "cte-ikinci-mudur-a25",
@@ -11727,12 +11739,18 @@
                       {
                         "id": "cte-ikinci-mudur-a34",
                         "ad": "Adalet Bakanlığı Disiplin Yönetmeliği",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "adalet:disiplin-yonetmeligi"
+                        ]
                       },
                       {
                         "id": "cte-ikinci-mudur-a35",
                         "ad": "Gözlem ve Sınıflandırma Merkezleri İle Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "cte-gozlem:degerlendirme"
+                        ]
                       }
                     ]
                   }
@@ -11917,7 +11935,10 @@
                       {
                         "id": "cte-ds-mudur-yardimcisi-a14",
                         "ad": "4675 Sayılı İnfaz Hâkimliği Kanunu",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "4675:infaz-hakimligi"
+                        ]
                       },
                       {
                         "id": "cte-ds-mudur-yardimcisi-a15",
@@ -11931,7 +11952,10 @@
                       {
                         "id": "cte-ds-mudur-yardimcisi-a16",
                         "ad": "5510 Sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "5510:idari-para-cezalari"
+                        ]
                       },
                       {
                         "id": "cte-ds-mudur-yardimcisi-a17",
@@ -11960,7 +11984,10 @@
                       {
                         "id": "cte-ds-mudur-yardimcisi-a20",
                         "ad": "3071 Sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "3071:dilekce"
+                        ]
                       },
                       {
                         "id": "cte-ds-mudur-yardimcisi-a21",
@@ -11990,7 +12017,10 @@
                       {
                         "id": "cte-ds-mudur-yardimcisi-a26",
                         "ad": "Adalet Bakanlığı Disiplin Yönetmeliği",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "adalet:disiplin-yonetmeligi"
+                        ]
                       }
                     ]
                   }
@@ -12104,7 +12134,10 @@
                       {
                         "id": "cte-idare-memuru-a3",
                         "ad": "4675 Sayılı İnfaz Hakimliği Kanunu",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "4675:infaz-hakimligi"
+                        ]
                       },
                       {
                         "id": "cte-idare-memuru-a4",
@@ -12147,7 +12180,10 @@
                       {
                         "id": "cte-idare-memuru-a10",
                         "ad": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "cte-odul:odullendirme"
+                        ]
                       },
                       {
                         "id": "cte-idare-memuru-a11",
@@ -12191,7 +12227,10 @@
                       {
                         "id": "cte-idare-memuru-a18",
                         "ad": "5510 Sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "5510:idari-para-cezalari"
+                        ]
                       },
                       {
                         "id": "cte-idare-memuru-a19",
@@ -12238,7 +12277,10 @@
                       {
                         "id": "cte-idare-memuru-a24",
                         "ad": "3071 Sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "3071:dilekce"
+                        ]
                       },
                       {
                         "id": "cte-idare-memuru-a25",
@@ -12276,12 +12318,18 @@
                       {
                         "id": "cte-idare-memuru-a31",
                         "ad": "Adalet Bakanlığı Disiplin Yönetmeliği",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "adalet:disiplin-yonetmeligi"
+                        ]
                       },
                       {
                         "id": "cte-idare-memuru-a32",
                         "ad": "Gözlem ve Sınıflandırma Merkezleri İle Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "cte-gozlem:degerlendirme"
+                        ]
                       }
                     ]
                   }
@@ -12466,7 +12514,10 @@
                       {
                         "id": "cte-ds-sefi-a14",
                         "ad": "4675 Sayılı İnfaz Hâkimliği Kanunu",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "4675:infaz-hakimligi"
+                        ]
                       },
                       {
                         "id": "cte-ds-sefi-a15",
@@ -12480,7 +12531,10 @@
                       {
                         "id": "cte-ds-sefi-a16",
                         "ad": "5510 Sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "5510:idari-para-cezalari"
+                        ]
                       },
                       {
                         "id": "cte-ds-sefi-a17",
@@ -12509,7 +12563,10 @@
                       {
                         "id": "cte-ds-sefi-a20",
                         "ad": "3071 Sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "3071:dilekce"
+                        ]
                       },
                       {
                         "id": "cte-ds-sefi-a21",
@@ -12534,7 +12591,10 @@
                       {
                         "id": "cte-ds-sefi-a25",
                         "ad": "Adalet Bakanlığı Disiplin Yönetmeliği",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "adalet:disiplin-yonetmeligi"
+                        ]
                       },
                       {
                         "id": "cte-ds-sefi-a26",
@@ -12632,7 +12692,10 @@
                       {
                         "id": "cte-sayman-a0",
                         "ad": "5510 Sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "5510:idari-para-cezalari"
+                        ]
                       },
                       {
                         "id": "cte-sayman-a1",
@@ -12861,7 +12924,10 @@
                       {
                         "id": "cte-ikm-basmemur-a3",
                         "ad": "4675 Sayılı İnfaz Hâkimliği Kanunu",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "4675:infaz-hakimligi"
+                        ]
                       },
                       {
                         "id": "cte-ikm-basmemur-a4",
@@ -12904,7 +12970,10 @@
                       {
                         "id": "cte-ikm-basmemur-a10",
                         "ad": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "cte-odul:odullendirme"
+                        ]
                       },
                       {
                         "id": "cte-ikm-basmemur-a11",
@@ -12938,7 +13007,10 @@
                       {
                         "id": "cte-ikm-basmemur-a16",
                         "ad": "5510 Sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "5510:idari-para-cezalari"
+                        ]
                       },
                       {
                         "id": "cte-ikm-basmemur-a17",
@@ -12972,7 +13044,10 @@
                       {
                         "id": "cte-ikm-basmemur-a20",
                         "ad": "3071 Sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "3071:dilekce"
+                        ]
                       },
                       {
                         "id": "cte-ikm-basmemur-a21",
@@ -12997,12 +13072,18 @@
                       {
                         "id": "cte-ikm-basmemur-a25",
                         "ad": "Adalet Bakanlığı Disiplin Yönetmeliği",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "adalet:disiplin-yonetmeligi"
+                        ]
                       },
                       {
                         "id": "cte-ikm-basmemur-a26",
                         "ad": "Gözlem ve Sınıflandırma Merkezleri İle Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "cte-gozlem:degerlendirme"
+                        ]
                       }
                     ]
                   }
@@ -13110,7 +13191,10 @@
                       {
                         "id": "cte-ogretmen-a5",
                         "ad": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "cte-odul:odullendirme"
+                        ]
                       },
                       {
                         "id": "cte-ogretmen-a6",
@@ -13130,7 +13214,10 @@
                       {
                         "id": "cte-ogretmen-a9",
                         "ad": "Gözlem ve Sınıflandırma Merkezleri İle Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "cte-gozlem:degerlendirme"
+                        ]
                       },
                       {
                         "id": "cte-ogretmen-a10",
@@ -13271,7 +13358,10 @@
                       {
                         "id": "cte-sosyal-calismaci-a4",
                         "ad": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "cte-odul:odullendirme"
+                        ]
                       },
                       {
                         "id": "cte-sosyal-calismaci-a5",
@@ -13281,7 +13371,10 @@
                       {
                         "id": "cte-sosyal-calismaci-a6",
                         "ad": "Gözlem ve Sınıflandırma Merkezleri İle Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
-                        "tur": "unite"
+                        "tur": "unite",
+                        "bolumler": [
+                          "cte-gozlem:degerlendirme"
+                        ]
                       },
                       {
                         "id": "cte-sosyal-calismaci-a7",

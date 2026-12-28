@@ -4,9 +4,19 @@
 
 Bu dosya, bir ajanın yarım bıraktığı GYS işini başka bir ajanın kaldığı yerden sürdürebilmesi için tutulur.
 Sayılar için önce `docs/gys-durum.md` (otomatik üretilir), ayrıntı ve karar için bu dosya okunur.
-Son güncelleme: 2026-12-28 (Adalet İcra ve ÜDS adayları)
+Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
+
+28.12 · 04.55 yaması birleştirildi. 18.251 etkin soru origin/main ile aynı. [Birleştirme ve inceleme](gys-daimi/2026-12-28-cte-gozlem.md).
+
+28.12 · Beş CTE unvanına gözlem ve sınıflandırma yönetmeliği bağlandı. Etkin ekleme yok. [İnceleme](gys-daimi/2026-12-28-cte-gozlem.md).
+
+28.12 · CTE’de beş unvana ödüllendirme yönetmeliği bağlandı. Etkin ekleme yok. [İnceleme ve kaynaklar](gys-daimi/2026-12-28-cte-odul.md).
+
+28.12 · CTE’de beş unvana 4675 bölümü bağlandı. Yeni etkin soru yok. [Kimlikler ve puanlar](gys-daimi/2026-12-28-cte-4675.md).
+
+28.12 · CTE’de 6 unvana 16 bölüm bağlantısı eklendi. Etkin soru sayısı değişmedi. [Kaynak ve puan dökümü](gys-daimi/2026-12-28-adalet-cte-cmk.md).
 
 28.12 · Etkin ekleme yok. [Adalet incelemesi ve kimlikler](gys-daimi/2026-12-28-adalet-bekci.md) iki pasif aktarım dosyasını kapsar.
 
@@ -28,6 +38,16 @@ Son güncelleme: 2026-12-28 (Adalet İcra ve ÜDS adayları)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+28.12 · Üç Anayasa adayı incelendi. İki tekrar ve bir eşik altı kayıt pasif kaldı.
+
+28.12 · Beş CMK ve beş Anayasa adayı puanlandı. Onu da etkin asıllarına bağlanarak pasif tutuldu.
+
+28.12 · Dört CMK adayı puanlanıp asıl sorulara bağlandı ve pasif kaldı.
+
+28.12 · İki HMK sorusunun eski sürümlerindeki eş anlamlı seçenekler 4b3a1d18 üzerinde giderilmiş. Yeni etkin sürümler korundu. Dört CMK kaydı pasif kaldı. yd-081 kapsam dışında.
+
+28.12 · CMK aktarımında 9 kapsam dışı ve 8 tekrar pasif tutuldu. Önceki beşli CMK incelemesinin dört kaydı tekrar, biri yeniden yazım olarak ayrıldı.
+
 28.12 · gys-sorular-aktarim-5271-cmk.json içindeki beş aday 68–81 puanla pasif kaldı.
 
 | Ne | Dosya | Adet | pasifNeden | Neden karantinada |
@@ -40,6 +60,16 @@ Son güncelleme: 2026-12-28 (Adalet İcra ve ÜDS adayları)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+28.12 · CTE gözlem ve sınıflandırma için 35 ek arşiv kimliğinden 12 aday daha yazıldı. Toplam 32 aday bağımsız doğrulama bekliyor. Sırada m. 16 var.
+
+28.12 · Gözlem ve sınıflandırma için 58 eski kimlikten yazılan 20 pasif aday farklı sağlayıcının incelemesini bekliyor.
+
+28.12 · gys-sorular-aktarim-cte-odul.json içinde 63 kaynak kimliğine bağlı 20 pasif aday bağımsız inceleme bekliyor.
+
+28.12 · gys-sorular-aktarim-cte-4675.json içindeki 19 aday ve gys-sorular.json içindeki cte5275-02 bağımsız inceleme bekliyor. Toplam 50 arşiv kimliği bağlı.
+
+28.12 · İcra kültür bölümüne 8 pasif aday daha eklendi. akt-5271-cmk-0001 yeni sürümüyle bağımsız inceleme bekliyor.
 
 28.12 · gys-sorular-aktarim-adalet-kultur.json (6) ve gys-sorular-aktarim-adalet-matematik.json (12) bağımsız doğrulama bekliyor. 12 KS ve 9 ST kimliği bağlı. Etkin aktarım sayısına eklenmedi.
 
@@ -60,6 +90,16 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+28.12 · Paket ve durum doğrulaması, 7 test dosyası ve 86 Node testi geçti. 845 kapsam ihlali ve genel doğrulama hataları sürüyor.
+
+28.12 · Gözlem aktarımında paket ve durum doğrulaması, 6 test dosyası ve 86 Node testi geçti. Genel doğrulama sorunları ve 845 kapsam ihlali sürüyor.
+
+28.12 · Ödüllendirme aktarımından sonra paket ve durum kontrolü, 6 test dosyası ve 86 Node testi geçti. Genel doğrulama hataları ve 845 kapsam ihlali sürüyor.
+
+28.12 · 4675 sonrası paket doğrulandı. 18.243 etkin, 19.662 pasif. Altı test dosyası ve 86 Node testi geçti. 845 kapsam ihlali ve genel doğrulama hataları sürüyor.
+
+28.12 · CTE eşlemesi sonrası 6 test dosyası ve 86 Node testi geçti. Kapsam denetimi 845 ihlal bildirdi. Genel doğrulama çıktısı 16 satır azaldı.
 
 28.12 · Paket ve durum doğrulaması, 6 test dosyası ve 86 Node testi geçti. Önceki 845 kapsam ihlali ve genel ağaç/kart hataları sürüyor.
 

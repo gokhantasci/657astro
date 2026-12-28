@@ -1,10 +1,10 @@
 {
   "tarih": "2026-12-28",
-  "testNotu": "Giriş paneli, 19 revizyon, altı ÜDS eklemesi.",
+  "testNotu": null,
   "toplam": {
-    "toplam": 37884,
+    "toplam": 37963,
     "aktif": 18251,
-    "pasif": 19633,
+    "pasif": 19712,
     "ajanKuyruk": 0,
     "benzersizAktif": 18251
   },
@@ -14,13 +14,13 @@
     "paketSha256": "462fef64e2f8b0aea99887b21ffce3cd4d0c5511f963355a2960b1da85541fbe"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1135,
-    "(belirtilmemiş)": 1597,
+    "guven-esigi-altinda": 1133,
+    "(belirtilmemiş)": 1595,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "sistemde-tekrar": 362,
-    "puanlama-bekliyor": 400,
+    "sistemde-tekrar": 388,
+    "puanlama-bekliyor": 447,
     "tekrar": 2,
-    "kapsam-disi": 150,
+    "kapsam-disi": 160,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14276,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
@@ -171,7 +171,8 @@
       "pasif": 5,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 5
+        "puanlama-bekliyor": 1,
+        "sistemde-tekrar": 4
       }
     },
     {
@@ -207,12 +208,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-adalet-kultur.json",
-      "toplam": 6,
+      "toplam": 14,
       "aktif": 0,
-      "pasif": 6,
+      "pasif": 14,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 6
+        "puanlama-bekliyor": 14
       }
     },
     {
@@ -232,7 +233,39 @@
       "pasif": 14,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 14
+        "sistemde-tekrar": 2,
+        "guven-esigi-altinda": 1,
+        "puanlama-bekliyor": 11
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-cte-4675.json",
+      "toplam": 19,
+      "aktif": 0,
+      "pasif": 19,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 19
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-cte-gozlem.json",
+      "toplam": 32,
+      "aktif": 0,
+      "pasif": 32,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 32
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-cte-odul.json",
+      "toplam": 20,
+      "aktif": 0,
+      "pasif": 20,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 20
       }
     },
     {
@@ -252,7 +285,8 @@
       "pasif": 13,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 13
+        "sistemde-tekrar": 5,
+        "puanlama-bekliyor": 8
       }
     },
     {
@@ -280,7 +314,10 @@
       "pasif": 53,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 53
+        "puanlama-bekliyor": 27,
+        "sistemde-tekrar": 15,
+        "kapsam-disi": 9,
+        "guven-esigi-altinda": 2
       }
     },
     {
@@ -1297,8 +1334,8 @@
       "pasif": 105,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 104,
-        "kapsam-disi": 1
+        "(belirtilmemiş)": 103,
+        "kapsam-disi": 2
       }
     },
     {
@@ -1308,8 +1345,9 @@
       "pasif": 27,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 25,
-        "kapsam-disi": 2
+        "(belirtilmemiş)": 24,
+        "kapsam-disi": 2,
+        "puanlama-bekliyor": 1
       }
     }
   ]

@@ -4,30 +4,30 @@
   "kanun": "5271",
   "bolum": "5271:yazi-isleri-kapsam",
   "seviye": "orta",
-  "tur": "madde",
-  "surum": "2026-12-25",
-  "madde": "5271 m. 160",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Ceza Muhakemesi Kanunu m. 160/2",
   "maddeler": [
    {
     "kanun": "5271",
-    "madde": "160"
+    "madde": "160",
+    "fikra": "2"
    }
   ],
-  "soru": "5271 sayılı Ceza Muhakemesi Kanunu kapsamında ceza muhakemesinde şeklî gerçekle yetinilmeyip işin esasının araştırılmasını öngören ilke aşağıdakilerden hangisidir?",
+  "soru": "Bir tanık, şüpheliyi olay yerinde gördüğünü söyler. Adlî kolluk, aynı saatte şüphelinin başka bir yerde bulunduğunu gösterebilecek bir kamera kaydına ulaşır. **5271 sayılı Ceza Muhakemesi Kanunu’na göre Cumhuriyet savcısının maddi gerçeği araştırma yükümlülüğü bu durumda hangi işlemi gerektirir?**",
   "dogru": [
-   "Maddî gerçeğin araştırılması ilkesi"
+   "Her iki delili de toplatarak koruma altına almayı"
   ],
   "yanlis": [
-   "Duruşmaların halka aleniyeti ilkesi",
-   "Sanığın sözlü savunması ilkesi",
-   "Ceza kanunlarının ülkeselliği ilkesi",
-   "Delillerin serbestçe takdiri ilkesi",
-   "Tarafların silahların eşitliği ilkesi",
-   "Yargılamanın sözlülüğü ilkesi",
-   "Suçsuzluk karinesinin kabulü ilkesi"
+   "Kaydın toplanmasını müdafiin talebine bırakmayı",
+   "Önce tanığın beyanını değiştirmesini beklemeyi",
+   "Kaydı dosyaya almayı iddianamenin kabulüne ertelemeyi",
+   "Kaydın korunmasını şüphelinin başvurusuna bağlamayı",
+   "İki delilden daha güvenilir görüneni saklamakla yetinmeyi",
+   "Lehe delili mahkemenin toplamasını beklemeyi"
   ],
-  "aciklama": "5271 sayılı Ceza Muhakemesi Kanununun 160 ıncı maddesinin ikinci fıkrasında Cumhuriyet savcısının maddî gerçeğin araştırılması ve adil bir yargılamanın yapılabilmesi için emrindeki adlî kolluk görevlileri marifetiyle şüphelinin lehine ve aleyhine olan delilleri toplayarak muhafaza altına almakla ve şüphelinin haklarını korumakla yükümlü olduğu hükme bağlanmıştır. Ceza muhakemesinde şeklî gerçekle yetinilmeyip işin esasının araştırılması bu ilke ile ifade edilir. Duruşmaların halka aleniyeti ilkesi yargılamanın açıklığını ilgilendirdiğinden bu soruda doğru cevap olamaz.",
-  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "aciklama": "Ceza Muhakemesi Kanunu’nun 160. maddesinin ikinci fıkrası, Cumhuriyet savcısına şüphelinin hem lehine hem aleyhine olan delilleri toplatıp koruma görevi verir. Tanık anlatımı ile görüntü kaydı farklı sonuçlara işaret ettiği için ikisi de korunmalıdır. Lehe kaydın toplanması için müdafiin talebi beklenmez. Delilin güvenilirliğini değerlendirmek ile onu muhafaza etmek ayrı işlemlerdir.",
+  "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu, madde 160",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "Cumhuriyet savcısı, maddî gerçeğin araştırılması ve adil bir yargılamanın yapılabilmesi için, emrindeki adlî kolluk görevlileri marifetiyle, şüphelinin lehine ve aleyhine olan delilleri toplayarak muhafaza altına almakla ve şüphelinin haklarını korumakla yükümlüdür.",
   "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
@@ -38,10 +38,9 @@
   "kaynakSoruIds": [
    "KS:3779"
   ],
-  "uretenModel": "openrouter/prime-intellect/intellect-4:free",
+  "uretenModel": "gpt-6-codex",
   "pasif": true,
-  "pasifNeden": "guven-esigi-altinda",
-  "guven": 81
+  "pasifNeden": "puanlama-bekliyor"
  },
  {
   "id": "akt-5271-cmk-0002",
@@ -84,8 +83,9 @@
   ],
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": true,
-  "pasifNeden": "guven-esigi-altinda",
-  "guven": 77
+  "pasifNeden": "sistemde-tekrar",
+  "guven": 77,
+  "tekrarAsliId": "esk-adl-02338"
  },
  {
   "id": "akt-5271-cmk-0003",
@@ -126,8 +126,9 @@
   ],
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": true,
-  "pasifNeden": "guven-esigi-altinda",
-  "guven": 79
+  "pasifNeden": "sistemde-tekrar",
+  "guven": 79,
+  "tekrarAsliId": "eh-adl-02383"
  },
  {
   "id": "akt-5271-cmk-0004",
@@ -170,8 +171,9 @@
   ],
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": true,
-  "pasifNeden": "guven-esigi-altinda",
-  "guven": 74
+  "pasifNeden": "sistemde-tekrar",
+  "guven": 74,
+  "tekrarAsliId": "eh-adl-02399"
  },
  {
   "id": "akt-5271-cmk-0005",
@@ -213,7 +215,8 @@
   ],
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": true,
-  "pasifNeden": "guven-esigi-altinda",
-  "guven": 68
+  "pasifNeden": "sistemde-tekrar",
+  "guven": 68,
+  "tekrarAsliId": "st-p2-011"
  }
 ]

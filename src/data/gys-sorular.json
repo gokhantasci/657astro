@@ -1603,33 +1603,47 @@
   },
   {
     "id": "cte5275-02",
-    "kanun": "5275",
-    "bolum": "5275:infaz",
+    "kanun": "4675",
+    "bolum": "4675:infaz-hakimligi",
     "seviye": "orta",
-    "madde": "4675 s. İnfaz Hâkimliği K. m.5",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "**4675 sayılı İnfaz Hâkimliği Kanunu m. 5’e göre, ceza infaz kurumlarında hükümlü ve tutuklular hakkında yapılan işlem veya faaliyetlere karşı İnfaz Hâkimliğine şikâyet süresi ne kadardır?**",
-    "dogru": [
-      "Öğrenmeden itibaren 15 gün, her hâlde yapılma tarihinden itibaren 30 gün"
-    ],
-    "yanlis": [
-      "Öğrenme tarihinden itibaren 7 gün ve her hâlde 15 gün içinde",
-      "Öğrenme tarihinden itibaren 30 gün ve her hâlde 60 gün içinde",
-      "Öğrenme tarihinden itibaren 10 gün içinde",
-      "Öğrenmeden itibaren 3 gün, her hâlde yapılma tarihinden itibaren 10 gün"
-    ],
-    "aciklama": "4675 s.K. m.5: Şikâyet, işlem veya faaliyetin öğrenildiği tarihten itibaren 15 gün, her hâlde yapıldığı tarihten itibaren 30 gün içinde İnfaz Hâkimliğine yapılır.",
-    "surum": "2025-08-20",
-    "tur": "madde",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "4675 sayılı İnfaz Hâkimliği Kanunu m. 5/1",
     "maddeler": [
       {
-        "kanun": "5275",
-        "madde": "5"
+        "kanun": "4675",
+        "madde": "5",
+        "fikra": "1"
       }
     ],
-    "guven": 84,
-    "mevzuatAlinti": "Madde 5 – ... bu karar, işlem veya faaliyetlerin öğrenildiği tarihten itibaren onbeş gün, herhalde yapıldığı tarihten itibaren otuz gün içinde şikâyet yoluyla infaz hâkimliğine başvurulabilir.",
-    "pasif": true
+    "soru": "Bir hükümlü, kurum idaresinin kendisiyle ilgili işlemini yapıldığı tarihten bir süre sonra öğrenir. **4675 sayılı İnfaz Hâkimliği Kanunu’na göre şikâyette öğrenme tarihinden başlayan süre ile işlem tarihinden başlayan üst sınır __sırasıyla__ kaç gündür?**",
+    "dogru": [
+      "15 ve 30"
+    ],
+    "yanlis": [
+      "10 ve 30",
+      "15 ve 45",
+      "10 ve 20",
+      "20 ve 30",
+      "30 ve 60",
+      "15 ve 60"
+    ],
+    "aciklama": "İnfaz Hâkimliği Kanunu’nun 5. maddesi şikâyet için öğrenmeden itibaren 15 günlük süre ve işlemin yapıldığı tarihten itibaren 30 günlük üst sınır koyar. İşlemin geç öğrenilmesi, işlem tarihine bağlı sınırı ileri taşımaz. Bu nedenle iki süreyi birbirine ekleyerek 45 gün hesaplamak yanlıştır.",
+    "kaynak": "4675 sayılı İnfaz Hâkimliği Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4675&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "bu karar, işlem veya faaliyetlerin öğrenildiği tarihten itibaren onbeş gün, herhalde yapıldığı tarihten itibaren otuz gün içinde şikâyet yoluyla infaz hâkimliğine başvurulabilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:42813",
+      "KS:42821",
+      "KS:86697"
+    ]
   },
   {
     "id": "mali5018-01",

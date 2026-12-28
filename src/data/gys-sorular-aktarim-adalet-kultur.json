@@ -121,7 +121,8 @@
    "kamusinav_sorular.txt"
   ],
   "kaynakSoruIds": [
-   "KS:18914"
+   "KS:18914",
+   "KS:18831"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -186,6 +187,260 @@
   ],
   "kaynakSoruIds": [
    "KS:18794"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-kultur-007",
+  "kanun": "ortak",
+  "bolum": "ortak:turk-kultur",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Osmanlı ticaret yollarında haberleşme ve güvenlik",
+  "soru": "Osmanlı dönemine ait iki yol kaydından ilki resmî haberlerin taşındığı durakları, ikincisi geçitlerde yol güvenliğini sağlayan görevlileri konu edinmektedir. **Bu kayıtlarda sözü edilen teşkilat ve görevli __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Menzil ve derbentçi"
+  ],
+  "yanlis": [
+   "Derbent ve menzilci",
+   "Menzil ve kervancı",
+   "Lonca ve derbentçi",
+   "Derbent ve kervancı",
+   "Lonca ve menzilci"
+  ],
+  "aciklama": "Osmanlı yol ağında menzil teşkilatı haberleşmenin sürmesini sağlardı. Derbentçiler ise geçitlerde yol ve ticaret güvenliğini korurdu. İki hizmet de aynı yol üzerinde yürütülebildiğinden önce haberin taşınmasına, sonra geçidin korunmasına bakılır.",
+  "kaynak": "MEB OGM Materyal, Osmanlı ticaret yollarında haberleşme ve güvenlik (https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/defterim/10/tarih/files/basic-html/page329.html)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:18843"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-kultur-008",
+  "kanun": "ortak",
+  "bolum": "ortak:turk-kultur",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Tımar sisteminin askerî işlevi",
+  "soru": "Bir tımarlı sipahinin dirliği büyüyünce sefer için yetiştirmesi gereken asker sayısı da artmıştır. **Osmanlı askerî teşkilatında bu yükümlülük kapsamında yetiştirilen askere ne ad verilirdi?**",
+  "dogru": [
+   "Cebelü"
+  ],
+  "yanlis": [
+   "Azap",
+   "Akıncı",
+   "Cebeci",
+   "Yeniçeri",
+   "Levent"
+  ],
+  "aciklama": "Tımarlı sipahi, dirliğinin büyüklüğüne göre cebelü yetiştirirdi. Adı benzeyen cebeci ise ordunun silah ve teçhizatıyla görevliydi. Burada askerin niteliğini belirleyen ipucu, yetiştirilmesinin bir sipahinin dirlik gelirine bağlı olmasıdır.",
+  "kaynak": "MEB OGM Materyal, Tımar sisteminin askerî işlevi (https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/10/unite3/icerik/TAR10S76.3/index.html)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:18912"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-kultur-009",
+  "kanun": "ortak",
+  "bolum": "ortak:turk-kultur",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Osmanlı yönetici sınıfları",
+  "soru": "Bir sergide Osmanlı görevlilerine ait üç belge bulunmaktadır. Birinci belge bir müderrise, ikinci belge bir sancakbeyine, üçüncü belge bir defterdara aittir. **Bu görevlilerin mensup olduğu sınıflar __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "İlmiye, seyfiye, kalemiye"
+  ],
+  "yanlis": [
+   "İlmiye, kalemiye, seyfiye",
+   "Seyfiye, ilmiye, kalemiye",
+   "Seyfiye, kalemiye, ilmiye",
+   "Kalemiye, ilmiye, seyfiye",
+   "Kalemiye, seyfiye, ilmiye"
+  ],
+  "aciklama": "Öğretim görevi üstlenen müderris ilmiye, sancağı yöneten sancakbeyi seyfiye mensubudur. Maliye işlerini yürüten defterdar kalemiye içinde yer alır. Sancakbeyinin idari görevleri onu mali kayıtları tutan kalemiye sınıfına sokmaz.",
+  "kaynak": "MEB OGM Materyal, Osmanlı yönetici sınıfları (https://ogmmateryal.eba.gov.tr/panel/upload/pdf/rw0hf3ajmga.pdf#page=102)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:18832",
+   "KS:18910"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-kultur-010",
+  "kanun": "ortak",
+  "bolum": "ortak:turk-kultur",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Osmanlı basınında resmî gazete",
+  "soru": "Bir kütüphaneci, 1831’de yayımlanmaya başlayan ve Osmanlı Devleti’nin ilk resmî Türkçe gazetesi olan bir süreli yayını kataloglamaktadır. **Bu yayının adı hangisidir?**",
+  "dogru": [
+   "Takvim-i Vekayi"
+  ],
+  "yanlis": [
+   "Ceride-i Havadis",
+   "Tercüman-ı Ahval",
+   "Tasvir-i Efkâr",
+   "Tercüman-ı Hakikat"
+  ],
+  "aciklama": "Osmanlı Devleti’nin 1831’de yayımlamaya başladığı ilk resmî Türkçe gazete Takvim-i Vekayi’dir. Ceride-i Havadis daha sonraki bir yayındır. Katalogdaki resmî yayın niteliği ile 1831 tarihi birlikte aynı gazeteyi gösterir.",
+  "kaynak": "MEB OGM Materyal, Osmanlı basınında resmî gazete (https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/11/unite6/files/basic-html/page10.html)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:18911"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-kultur-011",
+  "kanun": "ortak",
+  "bolum": "ortak:turk-kultur",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "İlk Türk devletlerinde mezar buluntuları",
+  "soru": "Bir kurganda ölen kişinin yanına gündelik eşyalarının, silahlarının ve at koşumlarının bırakıldığı belirlenmiştir. **Bu buluntular eski Türklerin inançlarıyla ilgili hangi çıkarımı __en doğrudan__ destekler?**",
+  "dogru": [
+   "Ölümden sonra hayatın sürdüğü"
+  ],
+  "yanlis": [
+   "Makamın aile içinde kaldığı",
+   "Yas süresinin mevsime bağlı olduğu",
+   "Mezar yerini boy beyinin seçtiği",
+   "Ölülerin aynı törenle uğurlandığı"
+  ],
+  "aciklama": "Mezara kullanım eşyalarının bırakılması, kişinin bunlara ölümden sonra da ihtiyaç duyabileceği inancıyla açıklanır. Böyle bir buluntu, makamın kimden kime geçtiğini göstermez. Buradaki ipucu, gündelik eşyaların ölen kişiyle birlikte gömülmesidir.",
+  "kaynak": "MEB OGM Materyal, İlk Türk devletlerinde mezar buluntuları (https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/turkkulturvemedeniyettarihi/sec/unite6/files/basic-html/page3.html)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:19015",
+   "KS:19020"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-kultur-012",
+  "kanun": "ortak",
+  "bolum": "ortak:turk-kultur",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "İlk Türk sanatında kurganlar",
+  "soru": "**Orta Asya maden sanatının örneklerinden Altın Elbiseli Adam hangi kurganda bulunmuştur?**",
+  "dogru": [
+   "Esik Kurganı"
+  ],
+  "yanlis": [
+   "Pazırık Kurganı",
+   "Noin Ula Kurganı",
+   "Kudırge Kurganı",
+   "Tuyahta Kurganı"
+  ],
+  "aciklama": "Altın Elbiseli Adam, Esik Kurganı’nda ortaya çıkarılmıştır. Pazırık da önemli bir kurgan alanıdır ancak bu buluntunun kazı yeri değildir. Katalogda altın giysi ile Esik eşleştirilmelidir.",
+  "kaynak": "MEB OGM Materyal, İlk Türk sanatında kurganlar (https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/turkkulturvemedeniyettarihi/sec/unite6/files/basic-html/page3.html)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:19121"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-kultur-013",
+  "kanun": "ortak",
+  "bolum": "ortak:turk-kultur",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Türk İslam devletlerinde ticaret yolları",
+  "soru": "Bir Selçuklu tüccarı, şehirler arasındaki yolculuğunda yük hayvanlarıyla birlikte geceleyebileceği ve mallarını koruyabileceği bir yapı aramaktadır. Ertesi gün şehirde değerli eşyaların satıldığı kapalı çarşıya gidecektir. **Tüccarın uğrayacağı yapılar __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Kervansaray ve bedesten"
+  ],
+  "yanlis": [
+   "Bedesten ve kervansaray",
+   "Kervansaray ve darüşşifa",
+   "Tabhane ve bedesten",
+   "İmaret ve kervansaray",
+   "Bedesten ve tabhane"
+  ],
+  "aciklama": "Kervansaraylar, ticaret yollarındaki kervanların güven içinde konaklayabilmesi için yapılırdı. Bedesten ise değerli malların satıldığı kapalı çarşıdır. Sıralamayı belirlerken yolculuk sırasındaki konaklamayı şehirdeki alışverişten ayırmak gerekir.",
+  "kaynak": "MEB OGM Materyal, Türk İslam devletlerinde ticaret yolları (https://ogmmateryal.eba.gov.tr/panel/upload/pdf/0k21zctmwhm.pdf#page=136) · MEB OGM Materyal, Ticaret mekânları (https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/konu-pekistirme/ayt/tarih/tarih.pdf#page=33)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:18804"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-kultur-014",
+  "kanun": "ortak",
+  "bolum": "ortak:turk-kultur",
+  "seviye": "orta",
+  "tur": "kavram",
+  "surum": "2026-12-28",
+  "madde": "Osmanlı esnafında mesleki eğitim",
+  "soru": "Osmanlı şehirlerinde aynı mesleği sürdüren ustalar, çıraklara işin inceliklerini öğretmekte ve aidatlardan oluşturulan ortak sandıkla çalışamayan üyelerine destek olmaktadır. **Bu uygulamaları birlikte yürüten esnaf örgütü hangisidir?**",
+  "dogru": [
+   "Lonca"
+  ],
+  "yanlis": [
+   "Gedik",
+   "Vakıf",
+   "Arasta",
+   "Bedesten"
+  ],
+  "aciklama": "Lonca, meslek mensuplarını bir araya getirerek hem çırakların yetişmesini hem esnafın dayanışmasını sağlardı. Gedik ise bir işi yapma yetkisiyle ilgilidir. Ortak sandık ve çırak eğitimi birlikte düşünüldüğünde örgütün iki temel işlevi görülür.",
+  "kaynak": "MEB OGM Materyal, Osmanlı esnafında mesleki eğitim (https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/defterim/10/tarih/files/basic-html/page329.html) · MEB OGM Materyal, Gedik (https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/kazanim_kavrama/10/tar/files/basic-html/page55.html)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:18835"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
