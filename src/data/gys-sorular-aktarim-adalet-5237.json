@@ -4549,5 +4549,228 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-120",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 68/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Türkiye’de suç işleyen iki yetişkine verilen hapis cezaları kesinleşmiştir. İlk hükümlünün cezası on dokuz yıl on bir ay, ikincisininki tam yirmi yıldır. İnfaza başlanmamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ceza zamanaşımı süreleri __sırasıyla__ kaç yıldır?**",
+    "dogru": [
+      "20 ve 24"
+    ],
+    "yanlis": [
+      "20 ve 20",
+      "24 ve 24",
+      "24 ve 30",
+      "20 ve 30"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 68. maddesi yirmi yıllık hapis cezasını yirmi dört yıllık zamanaşımı dilimine alır. İlk ceza bu eşiğin bir ay altında kaldığından ona yirmi yıllık süre uygulanır. Her iki cezanın da beş yılı aşması, ikinci ceza için özel eşiği ortadan kaldırmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 68- (1) Bu maddede yazılı cezalar aşağıdaki sürelerin geçmesiyle infaz edilmez: a) Ağırlaştırılmış müebbet hapis cezalarında kırk yıl. b) Müebbet hapis cezalarında otuz yıl. c) Yirmi yıl ve daha fazla süreli hapis cezalarında yirmidört yıl. d) Beş yıldan fazla hapis cezalarında yirmi yıl. e) Beş yıla kadar hapis ve adlî para cezalarında on yıl.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40031",
+      "KS:60683",
+      "KS:40078",
+      "KS:60689"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-121",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 68/1 ve 68/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Türkiye’de işledikleri suçlar nedeniyle iki yetişkinden biri müebbet, diğeri ağırlaştırılmış müebbet hapis cezasına mahkûm olmuştur. Hükümler aynı gün kesinleşmiş, infaz başlamamış ve zamanaşımı kesilmemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu cezalar için kesinleşmeden itibaren işleyecek zamanaşımı süreleri __sırasıyla__ kaç yıldır?**",
+    "dogru": [
+      "30 ve 40"
+    ],
+    "yanlis": [
+      "24 ve 30",
+      "30 ve 36",
+      "36 ve 40",
+      "40 ve 44"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 68. maddesinde müebbet hapis için otuz, ağırlaştırılmış müebbet hapis için kırk yıl öngörülür. Yirmi dört yıllık süre ise yirmi yıl veya daha uzun süreli hapis cezaları içindir. Müebbet hapis bu gruba girmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 68- (1) Bu maddede yazılı cezalar aşağıdaki sürelerin geçmesiyle infaz edilmez: a) Ağırlaştırılmış müebbet hapis cezalarında kırk yıl. b) Müebbet hapis cezalarında otuz yıl. c) Yirmi yıl ve daha fazla süreli hapis cezalarında yirmidört yıl. d) Beş yıldan fazla hapis cezalarında yirmi yıl. e) Beş yıla kadar hapis ve adlî para cezalarında on yıl. (5) Ceza zamanaşımı, hükmün kesinleştiği veya infazın herhangi bir suretle kesintiye uğradığı günden itibaren işlemeye başlar ve kalan ceza miktarı esas alınarak süre hesaplanır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40045",
+      "KS:60681"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-122",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 68/1 ve 68/2",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "2"
+      }
+    ],
+    "soru": "Fiili işlediği gün 15 yaşını dolduran sanığa dört yıl hapis cezası verilmiştir. Hüküm kesinleştiğinde sanık 18 yaşını doldurmuştur. İnfaz henüz başlamamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ceza zamanaşımı süresi ne kadardır?**",
+    "dogru": [
+      "6 yıl 8 ay"
+    ],
+    "yanlis": [
+      "3 yıl 4 ay",
+      "5 yıl",
+      "10 yıl",
+      "13 yıl 4 ay"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 68. maddesi yaş grubunu belirlerken fiilin işlendiği günü esas alır. Dört yıllık hapsin on yıllık zamanaşımı süresinin üçte ikisi seksen ay, yani altı yıl sekiz aydır. Kesinleşme günündeki yaşa bakmak hatalı biçimde on yıl sonucunu verir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 68- (1) Bu maddede yazılı cezalar aşağıdaki sürelerin geçmesiyle infaz edilmez: a) Ağırlaştırılmış müebbet hapis cezalarında kırk yıl. b) Müebbet hapis cezalarında otuz yıl. c) Yirmi yıl ve daha fazla süreli hapis cezalarında yirmidört yıl. d) Beş yıldan fazla hapis cezalarında yirmi yıl. e) Beş yıla kadar hapis ve adlî para cezalarında on yıl. (2) Fiili işlediği sırada oniki yaşını doldurmuş olup da onbeş yaşını doldurmamış olanlar hakkında, bu sürelerin yarısının; onbeş yaşını doldurmuş olup da onsekiz yaşını doldurmamış olan kişiler hakkında ise, üçte ikisinin geçmesiyle ceza infaz edilmez.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40052"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-123",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 68/1 ve 70/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "70",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Bir yetişkin hakkında ayrı dosyalarda verilen adli para cezası ile eşya müsaderesi kararı aynı gün kesinleşmiştir. İnfaza başlanmamış ve zamanaşımı kesilmemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre adli para cezası ile müsadere hükmünün zamanaşımı süreleri __sırasıyla__ kaç yıldır?**",
+    "dogru": [
+      "10 ve 20"
+    ],
+    "yanlis": [
+      "20 ve 10",
+      "10 ve 10",
+      "20 ve 20",
+      "10 ve 24"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 68. maddesi adli para cezası için on yıllık süre belirler. Kanun’un 70. maddesi müsadere için kesinleşmeden başlayan yirmi yıllık ayrı bir süre belirler. İki kararın aynı gün kesinleşmesi sürelerini eşitlemez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 68- (1) Bu maddede yazılı cezalar aşağıdaki sürelerin geçmesiyle infaz edilmez: a) Ağırlaştırılmış müebbet hapis cezalarında kırk yıl. b) Müebbet hapis cezalarında otuz yıl. c) Yirmi yıl ve daha fazla süreli hapis cezalarında yirmidört yıl. d) Beş yıldan fazla hapis cezalarında yirmi yıl. e) Beş yıla kadar hapis ve adlî para cezalarında on yıl. Madde 70- (1) Müsadereye ilişkin hüküm, kesinleşmeden itibaren yirmi yıl geçtikten sonra infaz edilmez.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40041"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-124",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 68/1 ve 68/5 ve 69/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "68",
+        "fikra": "5"
+      },
+      {
+        "kanun": "5237",
+        "madde": "69",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Türkiye’de işlenen suçtan dolayı bir yetişkine tam beş yıl hapis cezası verilmiştir. Hükümde ayrıca bir hak yoksunluğu belirtilmiştir. İnfaz başlamamış, zamanaşımını kesen bir olay yaşanmamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hak yoksunluğu kesinleşmeden itibaren kaç yıl devam eder?**",
+    "dogru": [
+      "10 yıl"
+    ],
+    "yanlis": [
+      "15 yıl",
+      "20 yıl",
+      "24 yıl",
+      "30 yıl"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 69. maddesi hükümdeki hak yoksunluğunu ceza zamanaşımının sonuna kadar sürdürür. Kanun’un 68. maddesine göre tam beş yıl hapis, on yıllık süreye tabidir. Yirmi yıllık süreye geçmek için hapsin beş yılı aşması gerekir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 68- (1) Bu maddede yazılı cezalar aşağıdaki sürelerin geçmesiyle infaz edilmez: a) Ağırlaştırılmış müebbet hapis cezalarında kırk yıl. b) Müebbet hapis cezalarında otuz yıl. c) Yirmi yıl ve daha fazla süreli hapis cezalarında yirmidört yıl. d) Beş yıldan fazla hapis cezalarında yirmi yıl. e) Beş yıla kadar hapis ve adlî para cezalarında on yıl. (5) Ceza zamanaşımı, hükmün kesinleştiği veya infazın herhangi bir suretle kesintiye uğradığı günden itibaren işlemeye başlar ve kalan ceza miktarı esas alınarak süre hesaplanır. Madde 69- (1) Cezaya bağlı olan veya hükümde belirtilen hak yoksunluklarının süresi ceza zamanaşımı doluncaya kadar devam eder.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]

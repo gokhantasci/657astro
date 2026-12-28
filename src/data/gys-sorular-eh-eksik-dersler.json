@@ -26504,37 +26504,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 8",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 8/1 ve 7/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "8"
+        "madde": "8",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "7",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 8 – (1) Türkiye'de işlenen suçlar hakkında Türk kanunları uygulanır. Fiilin kısmen veya tamamen Türkiye'de işlenmesi veya neticenin Türkiye'de gerçekleşmesi halinde suç, Türkiye'de işlenmiş sayılır.\nb) Açık denizde ve bunun üzerindeki hava sahasında, Türk deniz ve hava araçlarında veya bu araçlarla,\nc) Türk deniz ve hava savaş araçlarında veya bu araçlarla,",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu kapsamında yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları bakımından aşağıdaki değerlendirmelerden hangisi kaynak düzenlemeye aykırıdır?",
+    "mevzuatAlinti": "Madde 8- (1) Türkiye'de işlenen suçlar hakkında Türk kanunları uygulanır. Fiilin kısmen veya tamamen Türkiye'de işlenmesi veya neticenin Türkiye'de gerçekleşmesi halinde suç, Türkiye'de işlenmiş sayılır. Madde 7- (1) İşlendiği zaman yürürlükte bulunan kanuna göre suç sayılmayan bir fiilden dolayı kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz. İşlendikten sonra yürürlüğe giren kanuna göre suç sayılmayan bir fiilden dolayı da kimse cezalandırılamaz ve hakkında güvenlik tedbiri uygulanamaz. Böyle bir ceza veya güvenlik tedbiri hükmolunmuşsa infazı ve kanuni neticeleri kendiliğinden kalkar.",
+    "soru": "Yurt dışında başlatılan bir fiilin neticesi İzmir’de gerçekleşmiştir. Hüküm kesinleştikten sonra sürekli nitelikteki yeni kanun fiili suç olmaktan çıkarmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre suçun işlendiği yer ve henüz tamamlanmamış infaz bakımından hangi sonuç doğar?**",
     "dogru": [
-      "Madde 8: Yer bakımından uygulama: İşlendiği zaman yürürlükte bulunan kanuna göre suç sayılmayan bir fiilden dolayı kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz."
+      "Suç Türkiye’de işlenmiş sayılır ve infaz kendiliğinden kalkar."
     ],
     "yanlis": [
-      "Madde 11: Vatandaş tarafından işlenen suç: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile.",
-      "Madde 12: Yabancı tarafından işlenen suç: Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.",
-      "Madde 13: Diğer suçlar: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.",
-      "Madde 14: Seçimlik cezalarda soruşturma: 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz."
+      "Suç Türkiye’de işlenmiş sayılır ve infaz eski kanuna göre sürer.",
+      "Suç yurt dışında işlenmiş sayılır ve infaz kendiliğinden kalkar.",
+      "Suç yurt dışında işlenmiş sayılır ve infaz eski kanuna göre sürer.",
+      "Suç Türkiye’de işlenmiş sayılır ve infaz şikâyetten vazgeçilince kalkar."
     ],
-    "aciklama": "Kaynak: Madde 8\nHükmün bağlamı: yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 8: Yer bakımından uygulama: İşlendiği zaman yürürlükte bulunan kanuna göre suç sayılmayan bir fiilden dolayı kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz.” biçimindedir. Kaynak hükümde doğru kural: Madde 8: Yer bakımından uygulama: Türkiye’de işlenen suçlar hakkında Türk kanunları uygulanır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 8 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Türkiye’de işlenen suçlar hakkında Türk kanunları uygulanır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 8: Yer bakımından uygulama: İşlendiği zaman yürürlükte bulunan kanuna göre suç sayılmayan bir fiilden dolayı kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz.” biçimindedir. Kaynak hükümde doğru kural: Madde 8: Yer bakımından uygulama: Türkiye’de işlenen suçlar hakkında Türk kanunları uygulanır.\nSınavda ölçülen kritik ayrım: Madde 8: Yer bakımından uygulama hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 8 = Yer bakımından uygulama.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 8. maddesine göre neticenin İzmir’de gerçekleşmesi yer bakımından yeterlidir. Kanun’un 7. maddesi fiil suç olmaktan çıktığında infazı ve kanuni sonuçları kendiliğinden kaldırır. Hükmün kesinleşmiş olması eski cezanın infazını sürdürmez.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-0999-94054db3"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0003",
@@ -26547,37 +26550,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 2 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 20",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 20/1 ve 21/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "20"
+        "madde": "20",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "21",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 20 – (1) Ceza sorumluluğu şahsidir. Kimse başkasının fiilinden dolayı sorumlu tutulamaz.\n(2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu uyarınca şahsilik, kast ve taksir hakkında aşağıdaki ifadelerden hangisi mevzuat hükmünü yanlış yansıtır?",
+    "mevzuatAlinti": "Madde 20- (1) Ceza sorumluluğu şahsidir. Kimse başkasının fiilinden dolayı sorumlu tutulamaz. Madde 21- (1) Suçun oluşması kastın varlığına bağlıdır. Kast, suçun kanuni tanımındaki unsurların bilerek ve istenerek gerçekleştirilmesidir.",
+    "soru": "İki kardeşin ortak işlettiği dükkânda biri, suçun kanuni tanımındaki bütün unsurları bilerek ve isteyerek gerçekleştirir. Diğer kardeşin fiile katılımı veya kendisine yüklenebilecek bir ihmali yoktur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ilk kardeşin manevi durumu ile diğer kardeşin ortaklık nedeniyle sorumluluğu nasıl değerlendirilir?**",
     "dogru": [
-      "Madde 20: Ceza sorumluluğunun şahsiliği: Suçun oluşması kastın varlığına bağlıdır."
+      "İlk kardeş kasten hareket etmiştir, diğeri sorumlu tutulamaz."
     ],
     "yanlis": [
-      "Madde 22: Taksir: Taksir.",
-      "Madde 20: Şahsilik ve tüzel kişi: Ceza sorumluluğu şahsidir; tüzel kişiye ceza yaptırımı uygulanamaz ancak kanunda öngörülen güvenlik tedbirleri saklıdır.",
-      "Madde 21: Olası kast: Olası kast.",
-      "Madde 22: Bilinçli taksir: Üçte birden yarısına kadar artırılır."
+      "İlk kardeş kasten hareket etmiştir, diğeri de kastla sorumludur.",
+      "İlk kardeş olası kastla hareket etmiştir, diğeri sorumlu tutulamaz.",
+      "İlk kardeş bilinçli taksirle hareket etmiştir, diğeri de taksirle sorumludur.",
+      "İlk kardeş olası kastla hareket etmiştir, diğeri de olası kastla sorumludur."
     ],
-    "aciklama": "Kaynak: Madde 20\nHükmün bağlamı: şahsilik, kast ve taksir hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 20: Ceza sorumluluğunun şahsiliği: Suçun oluşması kastın varlığına bağlıdır.” biçimindedir. Kaynak hükümde doğru kural: Madde 20: Ceza sorumluluğunun şahsiliği: Ceza sorumluluğu şahsidir.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 20 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Ceza sorumluluğu şahsidir” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 20: Ceza sorumluluğunun şahsiliği: Suçun oluşması kastın varlığına bağlıdır.” biçimindedir. Kaynak hükümde doğru kural: Madde 20: Ceza sorumluluğunun şahsiliği: Ceza sorumluluğu şahsidir.\nSınavda ölçülen kritik ayrım: Madde 20: Ceza sorumluluğunun şahsiliği hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 20 = Ceza sorumluluğunun şahsiliği.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 21. maddesinde kastın ölçüsü suçun unsurlarını bilerek ve isteyerek gerçekleştirmektir. Olayda ilk kardeş sonucu yalnızca göze almakla kalmamış, istemiştir. Kanun’un 20. maddesindeki şahsilik ilkesi gereğince ortaklık, diğer kardeşi bu fiilden sorumlu kılmaz.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-1000-4d2bf989"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0004",
@@ -26685,37 +26691,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 45",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 44/1 ve 45/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "45"
+        "madde": "44",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "45",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 45 – (1) Suç karşılığında uygulanan yaptırım olarak cezalar, hapis ve adlî para cezalarıdır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerine göre cezalar, hapis cezaları ve adlî para cezası konusunda aşağıdaki ifadelerden hangisi yanlıştır?",
+    "mevzuatAlinti": "Madde 44- (1) İşlediği bir fiil ile birden fazla farklı suçun oluşmasına sebebiyet veren kişi, bunlardan en ağır cezayı gerektiren suçtan dolayı cezalandırılır. Madde 45- (1) Suç karşılığında uygulanan yaptırım olarak cezalar, hapis ve adlî para cezalarıdır.",
+    "soru": "Tek fiille iki farklı suç işleyen kişi hakkında fikrî içtima koşulları oluşmuştur. Suçlardan biri yalnız hapis, diğeri yalnız adli para cezası gerektirmektedir. Daha ağır cezayı gerektiren suçun hapis öngören suç olduğu belirlenmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hangi cezaya hükmedilir?**",
     "dogru": [
-      "Madde 45: Cezalar: İşlediği bir fiil ile birden fazla farklı suçun oluşmasına sebebiyet veren kişi, bunlardan en ağır cezayı gerektiren suçtan dolayı cezalandırılır."
+      "Hapis gerektiren suçun cezasına"
     ],
     "yanlis": [
-      "Madde 45: Cezalar: Suç karşılığında uygulanan yaptırım olarak cezalar, hapis ve adlî para cezalarıdır.",
-      "Madde 46: Hapis cezaları: Hapis cezaları şunlardır: a) Ağırlaştırılmış müebbet hapis cezası.",
-      "Madde 47: Ağırlaştırılmış müebbet hapis cezası: Ağırlaştırılmış müebbet hapis cezası hükümlünün hayatı boyunca devam eder, kanun ve tüzükte belirtilen sıkı güvenlik rejimine göre çektirilir.",
-      "Madde 48: Müebbet hapis cezası: Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder."
+      "Para cezası gerektiren suçun cezasına",
+      "Hapis ve adli para cezalarının ikisine",
+      "Hapis cezası ile adli para cezasının yarısına",
+      "Adli para cezası ile hapis cezasının yarısına"
     ],
-    "aciklama": "Kaynak: Madde 45\nHükmün bağlamı: cezalar, hapis cezaları ve adlî para cezası hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 45: Cezalar: İşlediği bir fiil ile birden fazla farklı suçun oluşmasına sebebiyet veren kişi, bunlardan en ağır cezayı gerektiren suçtan dolayı cezalandırılır.” biçimindedir. Kaynak hükümde doğru kural: Madde 45: Cezalar: Suç karşılığında uygulanan yaptırım olarak cezalar, hapis ve adlî para cezalarıdır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 45 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Suç karşılığında uygulanan yaptırım olarak cezalar, hapis ve adlî para cezalarıdır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 45: Cezalar: İşlediği bir fiil ile birden fazla farklı suçun oluşmasına sebebiyet veren kişi, bunlardan en ağır cezayı gerektiren suçtan dolayı cezalandırılır.” biçimindedir. Kaynak hükümde doğru kural: Madde 45: Cezalar: Suç karşılığında uygulanan yaptırım olarak cezalar, hapis ve adlî para cezalarıdır.\nSınavda ölçülen kritik ayrım: Madde 45: Cezalar hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 45 = Cezalar.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 45. maddesi hem hapsi hem de adli para cezasını ceza türü olarak kabul eder. Ancak 44. madde uyarınca tek fiilden doğan farklı suçlar arasında daha ağır cezayı gerektiren suç esas alınır. Bu nedenle hapse ayrıca para cezası eklenmez.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-1003-851a84e2"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0007",
@@ -26863,37 +26872,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 9",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 8/2 ve 9/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "9"
+        "madde": "8",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "9",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 9 – (1) Türkiye'de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye'de yeniden yargılanır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerinde yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları düzenlenirken aşağıdaki sonuçlardan hangisine yer verilmemiştir?",
+    "mevzuatAlinti": "(2) Suç; a) Türk kara ve hava sahaları ile Türk karasularında, b) Açık denizde ve bunun üzerindeki hava sahasında, Türk deniz ve hava araçlarında veya bu araçlarla, c) Türk deniz ve hava savaş araçlarında veya bu araçlarla, d) Türkiye'nin kıt'a sahanlığında veya münhasır ekonomik bölgesinde tesis edilmiş sabit platformlarda veya bunlara karşı, işlendiğinde Türkiye'de işlenmiş sayılır. Madde 9- (1) Türkiye'de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye'de yeniden yargılanır.",
+    "soru": "Yabancı bir limanda demirli Türk savaş gemisinde işlenen suç hakkında liman devletinde hüküm verilmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre Türkiye’de yeniden yargılama bakımından hangi değerlendirme doğrudur?**",
     "dogru": [
-      "Madde 9: Yabancı ülkede hüküm verilmesi: Türkiye’de işlenen suçlar hakkında Türk kanunları uygulanır."
+      "Gemi Türk savaş aracı olduğundan yeniden yargılama yapılır."
     ],
     "yanlis": [
-      "Madde 8: Yer bakımından uygulama: Türkiye’de işlenen suçlar hakkında Türk kanunları uygulanır.",
-      "Madde 9: Yabancı ülkede hüküm verilmesi: Türkiye’de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye’de yeniden yargılanır.",
-      "Madde 10: Görev suçları: Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye’de yeniden yargılanır.",
-      "Madde 11: Vatandaş tarafından işlenen suç: Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye’de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye’de kovuşturulabilirliğin bulunması koşulu ile."
+      "Gemi açık denizde bulunmadığından yeniden yargılama yapılamaz.",
+      "Yabancı mahkeme hüküm verdiğinden yeniden yargılama yapılamaz.",
+      "Yeniden yargılama için geminin Türk karasularına dönmesi gerekir.",
+      "Yeniden yargılama için liman devletinin hükmü kaldırması gerekir."
     ],
-    "aciklama": "Kaynak: Madde 9\nHükmün bağlamı: yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 9: Yabancı ülkede hüküm verilmesi: Türkiye’de işlenen suçlar hakkında Türk kanunları uygulanır.” biçimindedir. Kaynak hükümde doğru kural: Madde 9: Yabancı ülkede hüküm verilmesi: Türkiye’de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye’de yeniden yargılanır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 9 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Türkiye’de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye’de yeniden yargılanır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 9: Yabancı ülkede hüküm verilmesi: Türkiye’de işlenen suçlar hakkında Türk kanunları uygulanır.” biçimindedir. Kaynak hükümde doğru kural: Madde 9: Yabancı ülkede hüküm verilmesi: Türkiye’de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye’de yeniden yargılanır.\nSınavda ölçülen kritik ayrım: Madde 9: Yabancı ülkede hüküm verilmesi hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 9 = Yabancı ülkede hüküm verilmesi.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 8. maddesi Türk deniz savaş araçları için açık deniz koşulu aramaz. Bu nedenle yabancı limanda da suç Türkiye’de işlenmiş sayılır. Kanun’un 9. maddesi uyarınca yabancı hükme rağmen Türkiye’de yeniden yargılama yapılır.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-1007-d468477b"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0011",
@@ -27043,37 +27055,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 3 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 46",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 46/1 ve 49/2",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "46"
+        "madde": "46",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "49",
+        "fikra": "2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 46 – (1) Hapis cezaları şunlardır:\na) Ağırlaştırılmış müebbet hapis cezası.\nb) Müebbet hapis cezası.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu bakımından cezalar, hapis cezaları ve adlî para cezası konusunda aşağıdakilerden hangisi doğru değildir?",
+    "mevzuatAlinti": "Madde 46- (1) Hapis cezaları şunlardır: a) Ağırlaştırılmış müebbet hapis cezası. b) Müebbet hapis cezası. c) Süreli hapis cezası. (2) Hükmedilen bir yıl veya daha az süreli hapis cezası, kısa süreli hapis cezasıdır.",
+    "soru": "Mahkeme aynı dosyada iki sanıktan birine tam bir yıl, diğerine bir yıl bir ay hapis cezası vermiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu cezaların türü ve kısa süreli sayılması konusunda hangi değerlendirme doğrudur?**",
     "dogru": [
-      "Madde 46: Hapis cezaları: Suç karşılığında uygulanan yaptırım olarak cezalar, hapis ve adlî para cezalarıdır."
+      "İki süreli hapis cezasından ilki kısa sürelidir."
     ],
     "yanlis": [
-      "Madde 51: Hapis cezasının ertelenmesi: Hapis cezasının ertelenmesi.",
-      "Madde 52: Adlî para cezası: Adlî para cezası.",
-      "Madde 49: Süreli hapis: Kural olarak 1 ay–20 yıl; hükmedilen 1 yıl veya daha az hapis kısa sürelidir.",
-      "Madde 50: Zorunlu seçenek yaptırım: Kısa süreli hapis seçenek yaptırımlardan birine çevrilir."
+      "İkisi de süreli hapistir, her ikisi de kısa sürelidir.",
+      "İkisi de süreli hapistir, ikisi de kısa süre sınırını aşar.",
+      "İlki kısa süreli olduğu için süreli hapis türünün dışındadır.",
+      "İkincisi bir yılı aştığı için süreli hapis türünün dışındadır."
     ],
-    "aciklama": "Kaynak: Madde 46\nHükmün bağlamı: cezalar, hapis cezaları ve adlî para cezası hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 46: Hapis cezaları: Suç karşılığında uygulanan yaptırım olarak cezalar, hapis ve adlî para cezalarıdır.” biçimindedir. Kaynak hükümde doğru kural: Madde 46: Hapis cezaları: Hapis cezaları şunlardır: a) Ağırlaştırılmış müebbet hapis cezası.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 46 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Hapis cezaları şunlardır: a) Ağırlaştırılmış müebbet hapis cezası” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 46: Hapis cezaları: Suç karşılığında uygulanan yaptırım olarak cezalar, hapis ve adlî para cezalarıdır.” biçimindedir. Kaynak hükümde doğru kural: Madde 46: Hapis cezaları: Hapis cezaları şunlardır: a) Ağırlaştırılmış müebbet hapis cezası.\nSınavda ölçülen kritik ayrım: Madde 46: Hapis cezaları hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 46 = Hapis cezaları.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 46. maddesindeki türlerden süreli hapis, her iki mahkûmiyeti de kapsar. Kanun’un 49. maddesi bir yılı kısa süreye dâhil eder. İkinci cezanın fazladan bir ayı kısa süre sınırını aşmasına yol açar.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-1011-64b3bcd4"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0015",
@@ -27224,37 +27239,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 10",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 9/1 ve 10/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "10"
+        "madde": "9",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "10",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 10 – (1) Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye'de yeniden yargılanır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu uyarınca yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları hakkında aşağıdaki ifadelerden hangisi mevzuat hükmünü yanlış yansıtır?",
+    "mevzuatAlinti": "Madde 9- (1) Türkiye'de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye'de yeniden yargılanır. Madde 10- (1) Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye'de yeniden yargılanır.",
+    "soru": "İlk dosyada Antalya’da işlenen bir suç için yabancı ülkede hüküm verilmiştir. İkinci dosyada Türkiye adına yurt dışında görev üstlenen kişi, orada bu görevinden dolayı işlediği suçtan aynı ülkede mahkûm olmuştur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre Türkiye’de yeniden yargılamanın dayanağı iki dosyada __sırasıyla__ hangisidir?**",
     "dogru": [
-      "Madde 10: Görev suçları: Türkiye’de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye’de yeniden yargılanır."
+      "Türkiye’de işlenen suç ve görev suçu"
     ],
     "yanlis": [
-      "Madde 11: Şikâyet süresi: Vatandaşın Türkiye'ye girdiği tarihten itibaren 6 ay.",
-      "Madde 12: Yabancı fail — Türkiye zararına: Aşağı sınır en az 2 yıl + fail Türkiye'de + Adalet Bakanının istemi.",
-      "Madde 12: Yabancı mağdur: Türk kanununa göre hapis cezasının aşağı sınırı 3 yıldan az olmamalıdır.",
-      "Madde 8: Yer bakımından uygulama: Türkiye’de işlenen suçlar hakkında Türk kanunları uygulanır."
+      "Görev bağlantısı ve suçun işlendiği yer",
+      "Failin vatandaşlığı ve görev bağlantısı",
+      "Suçun işlendiği yer ve mağdurun vatandaşlığı",
+      "Mağdurun vatandaşlığı ve failin vatandaşlığı"
     ],
-    "aciklama": "Kaynak: Madde 10\nHükmün bağlamı: yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 10: Görev suçları: Türkiye’de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye’de yeniden yargılanır.” biçimindedir. Kaynak hükümde doğru kural: Madde 10: Görev suçları: Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye’de yeniden yargılanır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 10 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye’de yeniden yargılanır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 10: Görev suçları: Türkiye’de işlediği suçtan dolayı yabancı ülkede hakkında hüküm verilmiş olan kimse, Türkiye’de yeniden yargılanır.” biçimindedir. Kaynak hükümde doğru kural: Madde 10: Görev suçları: Yabancı ülkede Türkiye namına memuriyet veya görev üstlenmiş olup da bundan dolayı bir suç işleyen kimse, bu fiile ilişkin olarak yabancı ülkede hakkında mahkûmiyet hükmü verilmiş bulunsa bile, Türkiye’de yeniden yargılanır.\nSınavda ölçülen kritik ayrım: Madde 10: Görev suçları hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 10 = Görev suçları.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 9. maddesi ilk dosyada suçun Antalya’da işlenmiş olmasına sonuç bağlar. İkinci dosyada ise 10. madde uyarınca Türkiye adına üstlenilen görev ile suç arasındaki bağ belirleyicidir. Yabancı mahkûmiyet bu bağın doğurduğu yeniden yargılamayı engellemez.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-1015-7eec4d14"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0019",
@@ -28340,37 +28358,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 13",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 13/1 ve 13/2",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "13"
+        "madde": "13",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "13",
+        "fikra": "2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 13 – (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır:\ni) Deniz, demiryolu veya havayolu ulaşım araçlarının kaçırılması veya alıkonulması (madde 223, fıkra 2, 3) ya da bu araçlara karşı işlenen zarar verme (madde 152) suçları.\n(3) Birinci fıkranın (a) ve (b) bentlerinde yazılı suçlar dolayısıyla yabancı bir ülkede mahkûmiyet veya beraat kararı verilmiş olsa bile, Adalet Bakanının talebi üzerine Türkiye'de yargılama yapılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu kapsamında yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları bakımından aşağıdaki değerlendirmelerden hangisi kaynak düzenlemeye aykırıdır?",
+    "mevzuatAlinti": "Madde 13- (1) Aşağıdaki suçların, vatandaş veya yabancı tarafından, yabancı ülkede işlenmesi halinde, Türk kanunları uygulanır: d) Çevrenin kasten kirletilmesi (madde 181). (2) (Ek ikinci fıkra: 29/6/2005 – 5377/3 md.) İkinci Kitap, Dördüncü Kısım altındaki Üçüncü, Dördüncü, Beşinci, Altıncı ve Yedinci Bölümlerde yer alanlar hariç; birinci fıkra kapsamına giren suçlardan dolayı Türkiye'de yargılama yapılması, Adalet Bakanının talebine bağlıdır",
+    "soru": "Bir yabancı başka bir ülkede çevreyi kasten kirletmiştir. Fiil hakkında o ülkede henüz hüküm verilmemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu suç için Türkiye’de yargılama yapılması hangi makamın talebine bağlıdır?**",
     "dogru": [
-      "Madde 13: Diğer suçlar: Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır."
+      "Adalet Bakanının"
     ],
     "yanlis": [
-      "Madde 12: Yabancı tarafından işlenen suç: Yabancı tarafından işlenen suç.",
-      "Madde 13: Diğer suçlar: Diğer suçlar.",
-      "Madde 14: Seçimlik cezalarda soruşturma: Seçimlik cezalarda soruşturma.",
-      "Madde 16: Cezadan mahsup: Cezadan mahsup."
+      "Dışişleri Bakanının",
+      "İçişleri Bakanının",
+      "Çevre, Şehircilik ve İklim Değişikliği Bakanının",
+      "Yargıtay Cumhuriyet Başsavcısının"
     ],
-    "aciklama": "Kaynak: Madde 13\nHükmün bağlamı: yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 13: Diğer suçlar: Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.” biçimindedir. Kaynak hükümde doğru kural: Madde 13: Diğer suçlar: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 13 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 13: Diğer suçlar: Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az iki yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye’nin zararına işlediği ve kendisi Türkiye’de bulunduğu takdirde, Adalet Bakanının istemi ile yargılanır.” biçimindedir. Kaynak hükümde doğru kural: Madde 13: Diğer suçlar: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.\nSınavda ölçülen kritik ayrım: Madde 13: Diğer suçlar hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 13 = Diğer suçlar.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 77,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 13. maddesi çevrenin kasten kirletilmesini failin vatandaşlığına bakılmaksızın kapsar. Bu suç ikinci fıkradaki istisnalar arasında yer almadığından Adalet Bakanının talebi gerekir. Çevre alanındaki idari görevler, talep yetkisini ilgili bakana vermez.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:eh-ek-adl-tck1-f-nal-neg-0002"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0043",
@@ -28664,37 +28685,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 3",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 3/1 ve 4/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "3"
+        "madde": "3",
+        "fikra": "1"
+      },
+      {
+        "kanun": "5237",
+        "madde": "4",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 3 – (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur.\n(2) Ceza Kanununun uygulamasında kişiler arasında ırk, dil, din, mezhep, milliyet, renk, cinsiyet, siyasal veya diğer fikir yahut düşünceleri, felsefi inanç, milli veya sosyal köken, doğum, ekonomik ve diğer toplumsal konumları yönünden ayrım yapılamaz ve hiçbir kimseye ayrıcalık tanınamaz.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu bakımından kanunîlik, eşitlik ve zaman bakımından uygulama konusunda aşağıdakilerden hangisi doğru değildir?",
+    "mevzuatAlinti": "Madde 3- (1) Suç işleyen kişi hakkında işlenen fiilin ağırlığıyla orantılı ceza ve güvenlik tedbirine hükmolunur. Madde 4- (1) Ceza kanunlarını bilmemek mazeret sayılmaz.",
+    "soru": "Sanık, ceza kanununu bilmediğini ileri sürmüştür. Mahkeme ayrıca güvenlik tedbirinin fiilin ağırlığıyla orantılı olup olmayacağını tartışmaktadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu iki konuda hangi sonuca varılmalıdır?**",
     "dogru": [
-      "Madde 3: Adalet ve kanun önünde eşitlik ilkesi: Kanunun bağlayıcılığı."
+      "Bilmemek mazeret sayılmaz, tedbirde orantı aranır."
     ],
     "yanlis": [
-      "Madde 7: Zaman bakımından uygulama: İşlendiği zaman yürürlükte bulunan kanuna göre suç sayılmayan bir fiilden dolayı kimseye ceza verilemez ve güvenlik tedbiri uygulanamaz.",
-      "Madde 2: Suçta ve cezada kanunîlik ilkesi: Suçta ve cezada kanunîlik ilkesi.",
-      "Madde 3: Adalet ve kanun önünde eşitlik ilkesi: Adalet ve kanun önünde eşitlik ilkesi.",
-      "Madde 7: Zaman bakımından uygulama: Zaman bakımından uygulama."
+      "Bilmemek mazeret sayılır, tedbirde de orantı aranır.",
+      "Bilmemek mazeret sayılmaz, tedbirde orantı aranmaz.",
+      "Bilmemek mazeret sayılır, tedbirde orantı aranmaz.",
+      "Bilmemek mazeret sayılmaz, tedbirde orantı hâkimin tercihine kalır."
     ],
-    "aciklama": "Kaynak: Madde 3\nHükmün bağlamı: kanunîlik, eşitlik ve zaman bakımından uygulama hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 3: Adalet ve kanun önünde eşitlik ilkesi: Kanunun bağlayıcılığı.” biçimindedir. Kaynak hükümde doğru kural: Madde 3: Adalet ve kanun önünde eşitlik ilkesi: Adalet ve kanun önünde eşitlik ilkesi.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 3 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Adalet ve kanun önünde eşitlik ilkesi” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 3: Adalet ve kanun önünde eşitlik ilkesi: Kanunun bağlayıcılığı.” biçimindedir. Kaynak hükümde doğru kural: Madde 3: Adalet ve kanun önünde eşitlik ilkesi: Adalet ve kanun önünde eşitlik ilkesi.\nSınavda ölçülen kritik ayrım: Madde 3: Adalet ve kanun önünde eşitlik ilkesi hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 3: Adalet ve kanun önünde eşitlik ilkesi.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 4. maddesi ceza kanununu bilmemeyi mazeret kabul etmez. Kanun’un 3. maddesi fiilin ağırlığıyla orantı şartını güvenlik tedbirlerine de getirir. Bu şartı hapis veya para cezasıyla sınırlamak tedbirleri dışarıda bırakır.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:magdur-cocuk-aile-4787ailemahkemeleri-1006-9ef92534"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0050",
@@ -28707,45 +28731,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 14, 11, 12",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 11/2 ve 14/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "14"
+        "madde": "11",
+        "fikra": "2"
       },
       {
         "kanun": "5237",
-        "madde": "11"
-      },
-      {
-        "kanun": "5237",
-        "madde": "12"
+        "madde": "14",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 14 – (1) 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.\nMadde 11 – (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.\n(2) Suç, aşağı sınırı bir yıldan az hapis cezasını gerektirdiğinde yargılama yapılması zarar görenin veya yabancı hükûmetin şikayetine bağlıdır. Bu durumda şikayet, vatandaşın Türkiye'ye girdiği tarihten itibaren altı ay içinde yapılmalıdır.\nMadde 12 – (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır.\n(2) Yukarıdaki fıkrada belirtilen suçun bir Türk vatandaşının veya Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisinin zararına işlenmesi ve failin Türkiye'de bulunması halinde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması koşulu ile suçtan zarar görenin şikayeti üzerine fail, Türk kanunlarına göre cezalandırılır.\na) Suçun, Türk kanunlarına göre aşağı sınırı üç yıldan az olmayan hapis cezasını gerektirmesi.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu hükümlerinde yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları düzenlenirken aşağıdaki sonuçlardan hangisine yer verilmemiştir?",
+    "mevzuatAlinti": "(2) Suç, aşağı sınırı bir yıldan az hapis cezasını gerektirdiğinde yargılama yapılması zarar görenin veya yabancı hükûmetin şikayetine bağlıdır. Bu durumda şikayet, vatandaşın Türkiye'ye girdiği tarihten itibaren altı ay içinde yapılmalıdır. Madde 14- (1) 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.",
+    "soru": "Yabancı ülkede suç işleyen Türk vatandaşı Türkiye’ye döndükten iki ay sonra zarar gören şikâyette bulunmuştur. Vatandaşın yurt dışında işlediği suçlara ilişkin genel hüküm kapsamındaki fiil için alt sınırı altı ay olan hapis veya adli para cezası seçimliktir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre şikâyetin soruşturmaya etkisi nedir?**",
     "dogru": [
-      "Madde 14: Seçimlik cezalarda soruşturma: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır."
+      "Seçimlik yaptırım nedeniyle soruşturma açılmaz."
     ],
     "yanlis": [
-      "Madde 9: Yabancı ülkede hüküm verilmesi: Yabancı ülkede hüküm verilmesi.",
-      "Madde 10: Görev suçları: Görev suçları.",
-      "Madde 11: Vatandaş tarafından işlenen suç: Vatandaş tarafından işlenen suç.",
-      "Madde 12: Yabancı tarafından işlenen suç: Yabancı tarafından işlenen suç."
+      "Şikâyet süresinde olduğundan doğrudan soruşturma açılır.",
+      "Altı aylık şikâyet süresi dolduğunda soruşturma açılır.",
+      "Yabancı hükûmet de şikâyete katılırsa soruşturma açılır.",
+      "Zarar gören hapis cezasını tercih ederse soruşturma açılır."
     ],
-    "aciklama": "Kaynak: Madde 14\nHükmün bağlamı: yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 14: Seçimlik cezalarda soruşturma: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.” biçimindedir. Kaynak hükümde doğru kural: Madde 14: Seçimlik cezalarda soruşturma: 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 14 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 14: Seçimlik cezalarda soruşturma: Kanunda sınırlı olarak sayılan bazı suçların vatandaş veya yabancı tarafından yabancı ülkede işlenmesi halinde Türk kanunları uygulanır.” biçimindedir. Kaynak hükümde doğru kural: Madde 14: Seçimlik cezalarda soruşturma: 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.\nSınavda ölçülen kritik ayrım: Madde 14: Seçimlik cezalarda soruşturma hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 14 = Seçimlik cezalarda soruşturma.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 77,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 11. maddesindeki altı aylık süre içinde şikâyet edilmiştir. Buna karşılık 14. madde, hapis ile adli para cezası arasında seçim tanınan bu durumda soruşturmayı ve kovuşturmayı engeller. Şikâyetin zamanında yapılması bu engeli kaldırmaz.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:eh-ek-adl-tck1-f-nal-neg-0010"
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0051",
@@ -29089,45 +29108,40 @@
     "kaynakHavuz": "AdaletSen Akademi 5237 TCK Birinci Kitap Ders 1 ULTRA DETAYLI + Görsel Çalışma Rehberi",
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
-    "seviye": "zor",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 15, 11, 12",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 14/1 ve 15/1",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "15"
+        "madde": "14",
+        "fikra": "1"
       },
       {
         "kanun": "5237",
-        "madde": "11"
-      },
-      {
-        "kanun": "5237",
-        "madde": "12"
+        "madde": "15",
+        "fikra": "1"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 15 – (1) Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır.\nMadde 11 – (1) Bir Türk vatandaşı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı bir yıldan az olmayan hapis cezasını gerektiren bir suçu yabancı ülkede işlediği ve kendisi Türkiye'de bulunduğu takdirde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması ve Türkiye'de kovuşturulabilirliğin bulunması koşulu ile Türk kanunlarına göre cezalandırılır.\n(2) Suç, aşağı sınırı bir yıldan az hapis cezasını gerektirdiğinde yargılama yapılması zarar görenin veya yabancı hükûmetin şikayetine bağlıdır. Bu durumda şikayet, vatandaşın Türkiye'ye girdiği tarihten itibaren altı ay içinde yapılmalıdır.\nMadde 12 – (1) Bir yabancı, 13 üncü maddede yazılı suçlar dışında, Türk kanunlarına göre aşağı sınırı en az bir yıl hapis cezasını gerektiren bir suçu yabancı ülkede Türkiye'nin zararına işlediği ve kendisi Türkiye'de bulunduğu takdirde, Türk kanunlarına göre cezalandırılır. Yargılama yapılması Adalet Bakanının istemine bağlıdır.\n(2) Yukarıdaki fıkrada belirtilen suçun bir Türk vatandaşının veya Türk kanunlarına göre kurulmuş özel hukuk tüzel kişisinin zararına işlenmesi ve failin Türkiye'de bulunması halinde, bu suçtan dolayı yabancı ülkede hüküm verilmemiş olması koşulu ile suçtan zarar görenin şikayeti üzerine fail, Türk kanunlarına göre cezalandırılır.\n(4) Birinci fıkra kapsamına giren suçtan dolayı yabancı mahkemece mahkûm edilen veya herhangi bir nedenle davası veya cezası düşen veya beraat eden yahut suçu kovuşturulabilir olmaktan çıkan yabancı hakkında Adalet Bakanının istemi üzerine Türkiye'de yeniden yargılama yapılır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu uyarınca yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları hakkında aşağıdaki ifadelerden hangisi mevzuat hükmünü yanlış yansıtır?",
+    "mevzuatAlinti": "Madde 14- (1) 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz. Madde 15- (1) Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır.",
+    "soru": "Yurt dışında suç işleyen vatandaşla ilgili ilk dosyada kanun hapis veya adli para cezası öngörür. İkinci dosyada yalnız hapis öngörülmüş, ceza miktarı soruşturma koşulu olmuş ve kanuni hafifletici neden ileri sürülmüştür. Her iki dosya da vatandaşın yabancı ülkede işlediği suçlara ilişkin genel hükme tabidir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre ilk dosyada soruşturma ve ikinci dosyada hafifletici nedenin sınırı bakımından hangi işlem yapılır?**",
     "dogru": [
-      "Madde 15: Soruşturma koşulu olan cezanın hesaplanması: 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz."
+      "Soruşturma açılmaz, üst sınır esas alınır."
     ],
     "yanlis": [
-      "Madde 17: Hak yoksunlukları: Yukarıdaki maddelerde açıklanan hallerde mahkeme, yabancı mahkemelerden verilen ve Türk hukuk düzenine aykırı düşmeyen hükmün, Türk kanunlarına göre bir haktan yoksunluğu gerektirmesi halinde, Cumhuriyet savcısının istemi üzerine Türk kanunlarındaki sonuçlarının geçerli olmasına karar verir.",
-      "Madde 19: Yabancı kanunun göz önünde bulundurulması: Türkiye’nin egemenlik alanı dışında işlenen suçlar dolayısıyla Türkiye’de yargılama yapılırken, Türk kanununa göre verilecek olan ceza, suçun işlendiği ülke kanununda öngörülen cezanın üst sınırından fazla olamaz.",
-      "Madde 8: Yer bakımından uygulama: Yer bakımından uygulama.",
-      "Madde 9: Yabancı ülkede hüküm verilmesi: Yabancı ülkede hüküm verilmesi."
+      "Soruşturma açılmaz, alt sınır esas alınır.",
+      "Soruşturma açılır, üst sınır esas alınır.",
+      "Soruşturma açılır, iki sınırın ortalaması alınır.",
+      "Soruşturma açılmaz, iki sınırın ortalaması alınır."
     ],
-    "aciklama": "Kaynak: Madde 15\nHükmün bağlamı: yer bakımından uygulama ve milletlerarası ceza hukuku bağlantıları hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 15: Soruşturma koşulu olan cezanın hesaplanması: 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.” biçimindedir. Kaynak hükümde doğru kural: Madde 15: Soruşturma koşulu olan cezanın hesaplanması: Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 15 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 15: Soruşturma koşulu olan cezanın hesaplanması: 11 ve 12 nci maddelerde belirtilen hallerde, soruşturma konusu suçun yer aldığı kanun maddesinde hapis cezası ile adli para cezasından birinin uygulanması seçimlik sayılmış ise soruşturma veya kovuşturma açılmaz.” biçimindedir. Kaynak hükümde doğru kural: Madde 15: Soruşturma koşulu olan cezanın hesaplanması: Miktarının soruşturma koşulu oluşturduğu hallerde ceza, soruşturma evresinde ileri sürülen kanuni ağırlaştırıcı nedenlerin aşağı sınırı ve kanuni hafifletici nedenlerin yukarı sınırı göz önünde bulundurularak hesaplanır.\nSınavda ölçülen kritik ayrım: Madde 15: Soruşturma koşulu olan cezanın hesaplanması hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Madde 15 = Soruşturma koşulu olan cezanın hesaplanması.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Zor",
-    "guven": 90,
-    "pasifNeden": "mukerrer-soru",
-    "denetimDurumu": "ayni-kok:eh-ek-adl-tck1-f-nal-neg-0018",
-    "pasif": true
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 14. maddesi ilk dosyada seçimlik ceza nedeniyle soruşturma açılmasını engeller. İkinci dosyada 15. maddeye göre hafifletici nedenin üst sınırı hesaba katılır. Alt sınır ise ağırlaştırıcı nedenler için kullanılır.",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tck1-f-nal-neg-0059",
@@ -29141,36 +29155,44 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-08",
+    "tur": "capraz-madde",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "5237 m. 20",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 20/2 ve 60/3 ve 60/4",
     "maddeler": [
       {
         "kanun": "5237",
-        "madde": "20"
+        "madde": "20",
+        "fikra": "2"
+      },
+      {
+        "kanun": "5237",
+        "madde": "60",
+        "fikra": "3"
+      },
+      {
+        "kanun": "5237",
+        "madde": "60",
+        "fikra": "4"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 20 – (1) Ceza sorumluluğu şahsidir. Kimse başkasının fiilinden dolayı sorumlu tutulamaz.\n(2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunu bakımından şahsilik, kast ve taksir konusunda aşağıdakilerden hangisi doğru değildir?",
+    "mevzuatAlinti": "(2) Tüzel kişiler hakkında ceza yaptırımı uygulanamaz. Ancak, suç dolayısıyla kanunda öngörülen güvenlik tedbiri niteliğindeki yaptırımlar saklıdır. (3) Yukarıdaki fıkralar hükümlerinin uygulanmasının işlenen fiile nazaran daha ağır sonuçlar ortaya çıkarabileceği durumlarda, hakim bu tedbirlere hükmetmeyebilir. (4) Bu madde hükümleri kanunun ayrıca belirttiği hallerde uygulanır.",
+    "soru": "Özel hukuk tüzel kişisi yararına işlenen suçta kanun, tüzel kişilere özgü güvenlik tedbirlerinin uygulanmasını ayrıca öngörmektedir. Hâkim, koşulları oluşan tedbirin fiile göre daha ağır sonuçlar doğurabileceğini saptamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hâkimin tüzel kişi bakımından hangi yetkisi vardır?**",
     "dogru": [
-      "Madde 20: Şahsilik ve tüzel kişi: Tüzel kişiye hiçbir tür yaptırım uygulanamaz."
+      "Hâkim bu tedbirlere hükmetmeyebilir."
     ],
     "yanlis": [
-      "Madde 22: Bilinçli taksir: Üçte birden yarısına kadar artırılır.",
-      "Madde 23: Netice sebebiyle ağırlaşmış suç: Bu ağır/başka netice bakımından en az taksir.",
-      "Madde 20: Ceza sorumluluğunun şahsiliği: Ceza sorumluluğu şahsidir.",
-      "Madde 21: Kast: Suçun oluşması kastın varlığına bağlıdır."
+      "Tedbiri adli para cezasına çevirebilir.",
+      "Tedbir yerine kısa süreli hapis verebilir.",
+      "Tedbiri temsilcinin cezasından indirebilir.",
+      "Tedbir yerine tüzel kişinin cezasını erteleyebilir."
     ],
-    "aciklama": "Kaynak: Madde 20\nHükmün bağlamı: şahsilik, kast ve taksir hükümlerinin birbirinden ayrılması\nHükmün özü: Yanlış ifade “Madde 20: Şahsilik ve tüzel kişi: Tüzel kişiye hiçbir tür yaptırım uygulanamaz.” biçimindedir. Kaynak hükümde doğru kural: Madde 20: Şahsilik ve tüzel kişi: Ceza sorumluluğu şahsidir; tüzel kişiye ceza yaptırımı uygulanamaz ancak kanunda öngörülen güvenlik tedbirleri saklıdır.\nDoğru cevabın gerekçesi: Soru olumsuz köklüdür. İşaretlenen ifade Madde 20 düzenlemesindeki şartı, oranı, süreyi veya hukukî sonucu değiştirmektedir. Kaynak hükme göre doğru düzenleme “Ceza sorumluluğu şahsidir; tüzel kişiye ceza yaptırımı uygulanamaz ancak kanunda öngörülen güvenlik tedbirleri saklıdır” şeklindedir; bu nedenle mevzuata aykırı ifade doğru cevap olur.\nUygulama sonucu: Uygulamada önce olayın hangi madde/fıkra kapsamına girdiği belirlenmeli; ardından süre, oran, makam veya yaptırım unsuru aynen uygulanmalıdır. Bu soru bakımından sonuç: Yanlış ifade “Madde 20: Şahsilik ve tüzel kişi: Tüzel kişiye hiçbir tür yaptırım uygulanamaz.” biçimindedir. Kaynak hükümde doğru kural: Madde 20: Şahsilik ve tüzel kişi: Ceza sorumluluğu şahsidir; tüzel kişiye ceza yaptırımı uygulanamaz ancak kanunda öngörülen güvenlik tedbirleri saklıdır.\nSınavda ölçülen kritik ayrım: Madde 20: Şahsilik ve tüzel kişi hükmündeki özel şartı diğer yakın hükümlerle karıştırmamak.\nAklında kalsın: Şahsilik + tüzel kişide ceza yok, güvenlik tedbiri olabilir.\nSoru tekniği: Olumsuz kök / yanlış-değildir | Zorluk: Orta",
-    "guven": 70,
-    "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:eh-ek-adl-tck1-f-nal-neg-0019",
-    "pasif": true
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 20. maddesi tüzel kişilere ceza verilmesini engellerken kanunda yer alan güvenlik tedbirlerine izin verir. Kanun’un 60. maddesi, fiile göre daha ağır sonuçlar doğabilecekse hâkime tedbiri uygulamama yetkisi tanır. Bu takdir yetkisi tedbiri para cezasına dönüştürmeyi kapsamaz.",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-ek-adl-tmk-bk-det-0008",

@@ -6,10 +6,10 @@ Son üretim: 2026-12-28
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38364**
+- Toplam kayıt (dosyalar arası kopya dahil): **38369**
 - Benzersiz etkin soru kimliği: **18065**
 - Aktif (`pasif` değil): **18065**
-- Pasif (karantina/bekleyen dâhil): **20299**
+- Pasif (karantina/bekleyen dâhil): **20304**
 - `durum: ajan_kuyruk` olan: **0**
 - Yerel yayın paketindeki 18065 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
@@ -20,9 +20,9 @@ Son üretim: 2026-12-28
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14273 |
 | `(belirtilmemiş)` | 1594 |
 | `guven-esigi-altinda` | 1111 |
-| `puanlama-bekliyor` | 823 |
-| `yeniden-inceleme-bekliyor` | 565 |
-| `sistemde-tekrar` | 424 |
+| `puanlama-bekliyor` | 828 |
+| `yeniden-inceleme-bekliyor` | 576 |
+| `sistemde-tekrar` | 414 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
 | `kapsam-disi` | 167 |
@@ -38,7 +38,7 @@ Son üretim: 2026-12-28
 | `sistemde-tekrar: aynı hüküm resmî kaynakla doğrulanmış aktif çoklu seçim sorusunda temsil ediliyor` | 27 |
 | `kapsam-disi-2828-dogrulama-bekliyor` | 23 |
 | `resmi-madde-eslesmesi-bekliyor` | 21 |
-| `mukerrer-soru` | 20 |
+| `mukerrer-soru` | 19 |
 | `kaynak-cevap-anlam-denetimi-bekliyor` | 18 |
 | `denetim: uydurma ya da yanlış madde atfı (D1)` | 17 |
 | `dusuk-guven-incelemede` | 16 |
@@ -123,7 +123,7 @@ Son üretim: 2026-12-28
 | `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
 | `gys-sorular-aktarim-657.json` | 2 | 0 | 2 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
-| `gys-sorular-aktarim-adalet-5237.json` | 119 | 0 | 119 | 0 |
+| `gys-sorular-aktarim-adalet-5237.json` | 124 | 0 | 124 | 0 |
 | `gys-sorular-aktarim-adalet-kultur.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-adalet-matematik.json` | 12 | 0 | 12 | 0 |
 | `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
