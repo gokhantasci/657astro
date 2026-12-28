@@ -139,14 +139,11 @@ async function hazirla(icerik, kullanici, token) {
 async function bir(h, kullanici, token) {
   const caption = h.aciklama || (!h.hikaye && yazi(h));
   let icerik;
-  if (h.kartSayisi > 1) {
-    const ilk = ozelGorsel('kart', h.url);
-    if (!ilk || !Number.isInteger(h.kartSayisi) || h.kartSayisi > 10) throw new Error('Geçersiz kart dizisi.');
+  if (h.kartSayisi > 1 || h.kartlar?.length > 1) {
+    const urls = h.kartlar ?? haberKartlari(h);
     const children = [];
-    for (let i = 1; i <= h.kartSayisi; i++) {
-      const yol = i === 1 ? ilk : ilk.replace(/\.jpg$/, `-${i}.jpg`);
-      if (!existsSync(new URL(`../public/${yol}`, import.meta.url))) throw new Error(`Eksik kart: ${i}`);
-      children.push(await hazirla({ image_url: `${SITE}/${yol}`, is_carousel_item: 'true' }, kullanici, token));
+    for (const image_url of urls) {
+      children.push(await hazirla({ image_url, is_carousel_item: 'true' }, kullanici, token));
     }
     icerik = { media_type: 'CAROUSEL', children: children.join(','), caption };
   } else {
@@ -154,6 +151,18 @@ async function bir(h, kullanici, token) {
   }
   const creation_id = await hazirla(icerik, kullanici, token);
   return graph(`/${kullanici}/media_publish`, { creation_id, access_token: token });
+}
+
+function haberKartlari(h) {
+    const ilk = ozelGorsel('kart', h.url);
+    if (!ilk || !Number.isInteger(h.kartSayisi) || h.kartSayisi > 10) throw new Error('Geçersiz kart dizisi.');
+    const urls = [];
+    for (let i = 1; i <= h.kartSayisi; i++) {
+      const yol = i === 1 ? ilk : ilk.replace(/\.jpg$/, `-${i}.jpg`);
+      if (!existsSync(new URL(`../public/${yol}`, import.meta.url))) throw new Error(`Eksik kart: ${i}`);
+      urls.push(`${SITE}/${yol}`);
+    }
+    return urls;
 }
 
 // Yanlış hesaba paylaşımı önlemek için: kimliğin sahibi @657comtr değilse hiçbir şey gönderilmez.
@@ -187,18 +196,28 @@ async function gorselDogrula(gorsel) {
   if (!head.ok || !/image\/jpeg/.test(head.headers.get('content-type') || '')) throw new Error(`Görsel yayında değil: ${gorsel}`);
 }
 
-// Tek görsellik elle paylaşım: node instagram-paylas.mjs ozel <görsel-url> <açıklama-dosyası>
+// Elle paylaşımda her JPEG adresi ayrı satırda, gönderi sırasıyla verilir.
 async function ozel(gorsel, aciklamaDosyasi) {
   const kullanici = process.env.IG_KULLANICI_ID, token = process.env.IG_TOKEN;
   if (!gorsel || !aciklamaDosyasi) throw new Error('Görsel URL’si ve açıklama dosyası gerekli.');
-  await gorselDogrula(gorsel);
+  const kartlar = gorsel.trim().split(/\r?\n/).map(x => x.trim());
+  if (kartlar.length > 10 || new Set(kartlar).size !== kartlar.length) throw new Error('1–10 farklı görsel gerekli.');
+  for (const url of kartlar) await gorselDogrula(url);
   const aciklama = readFileSync(aciklamaDosyasi, 'utf8').trim().slice(0, 2200);
   if (!kullanici || !token) return console.log(`DENEME: paylaşılacaktı → ${gorsel}\n${aciklama}`);
   await hesabiDogrula(kullanici, token);
-  const yay = await bir({ gorsel, aciklama }, kullanici, token);
+  if (kartlar.length > 1) {
+    if (!aciklama) throw new Error('Kaydırmalı paylaşım için açıklama gerekli.');
+    const son = await graph(`/${kullanici}/media?fields=caption,permalink&limit=25`, { access_token: token }, 'GET');
+    const mevcut = son.data.find(x => x.caption?.trim() === aciklama);
+    if (mevcut) return console.log('Zaten yayımlanmış:', mevcut.permalink);
+  }
+  const yay = await bir({ gorsel: kartlar[0], kartlar, aciklama }, kullanici, token);
   console.log(`Paylaşıldı: ${gorsel} (${yay.id})`);
-  const gonderi = await graph(`/${yay.id}?fields=permalink`, { access_token: token }, 'GET').catch(() => null);
+  const fields = kartlar.length > 1 ? 'permalink,media_type,children{id}' : 'permalink';
+  const gonderi = await graph(`/${yay.id}?fields=${fields}`, { access_token: token }, 'GET').catch(() => null);
   if (gonderi?.permalink) console.log(`Instagram bağlantısı: ${gonderi.permalink}`);
+  if (gonderi?.children) console.log('Yayın kontrolü:', gonderi.media_type, gonderi.children.data.length);
 }
 
 async function yayinla() {
