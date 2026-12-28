@@ -397,3 +397,64 @@ Sırada m. 39’daki başvuru yollarını 4675 havuzuyla karşılaştırmak, kal
 Etkin paket karşılaştırmasında yalnızca yukarıdaki dört kayıt çıkarıldı. Kalan 18.247 kayıt değişmedi. Paket ve durum doğrulaması, yedi bağımsız dosya ve 86 test geçti. Genel doğrulama hatalarının çıktı özeti değişmedi, kapsam denetiminde 845 ihlal sürüyor. Merkezi API iki kontrolde de erişilemediği için yazışmalar ve Dot raporu doğrulanamadı. Yayın yapılmadı.
 
 Sırada 208 eşleşmeyi ayırmak, 141 CTE sorusunu ve 0058’i farklı sağlayıcıya inceletmek ve komisyon serisinde 0058 sonrasına geçmek var.
+
+## Dokuzuncu aktarım · Kalan 208 arşiv eşleşmesi
+
+[Resmî yönetmelik](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=36118&mevzuatTertip=5&mevzuatTur=KurumVeKurulusYonetmeligi) üzerinden 60 eski kayıttan 20 özgün soru hazırlandı. 78 kaynak kimliği mevcut 49 pasif soruya bağlandı. 014’te yönetmelik adının yerinde kalan işaret düzeltildi. Toplam 12 KS ve 126 ST kimliği eklendi. CTE gözlem dosyasında 560 benzersiz kaynak kimliği ve 161 pasif aday var.
+
+| akt-cte-gozlem | Kazanım | Arşiv |
+| --- | --- | --- |
+| 142 | Merkez müdürü sayısı | ST:44297, ST:44361, ST:90058 |
+| 143 | Kuruma kabulde dayanak | ST:90130, ST:109654 |
+| 144 | Ziyarette iletişim sınırı | ST:44378, ST:90076 |
+| 145 | Dinletiye toplu katılım | ST:44291, ST:110549 |
+| 146 | Ara değerlendirme aralığı | ST:38387, ST:38398, ST:44325, ST:116970 |
+| 147 | Rejimi saptayan kurul | ST:38429, ST:44312 |
+| 148 | İncelemenin amacı | ST:38408, ST:38466, ST:109653, ST:44286, ST:89994 |
+| 149 | 40 ve 90 gün için servis sayıları | ST:44322, ST:44360, ST:90018 |
+| 150 | Puanlama başlangıcı | ST:90044, ST:90113 |
+| 151 | Ara değerlendirmede puan türü | ST:90137, ST:109687 |
+| 152 | Erken ayrılma usulünü belirleyen birim | ST:38417 |
+| 153 | Rapor biçimini belirleyen makam | ST:44311 |
+| 154 | Olumsuzluk yaşanmayan işlem günü | ST:38365, ST:44375, ST:90055, ST:109669 |
+| 155 | Ön inceleme yetkisi | ST:90006, ST:116939 |
+| 156 | Fiziksel engelin gruplandırılması | ST:38450, ST:44321, ST:38437, KS:60756, KS:86650 |
+| 157 | Destek çalışmalarının kaydı | ST:90038 |
+| 158 | Aynı kurumda infaz | ST:44313, ST:90057, ST:90154, ST:109688, KS:60684 |
+| 159 | İyileştirme süresi | ST:38477, ST:38377 |
+| 160 | Gözlemin devamı | ST:89995, ST:90087, ST:109683, KS:60743, ST:38392, ST:44308, ST:109693 |
+| 161 | Uygun kuruma ayırma yetkisi | ST:90012, ST:38449, ST:90166, ST:109663, KS:60686 |
+
+### Bağlanmayan 70 kayıt
+
+| İnceleme grubu | Kimlikler |
+| --- | --- |
+| Başka mevzuat (işyurtları ve 5275) | KS:61246, KS:81188, KS:85095 |
+| Amaç, tanımlar ve kapsam | ST:38382, ST:44357, ST:90176, ST:116967 |
+| Kabul, yerleştirme ve ilk gözlem | KS:86877, ST:38424, ST:44296, ST:90036, ST:90142, ST:90168, ST:109658, ST:109659, ST:109674, ST:116943, ST:116951 |
+| Kurul, iyi hâl ve gruplandırma | KS:60685, ST:38366, ST:38381, ST:38393, ST:38416, ST:38441, ST:38456, ST:44294, ST:44397, ST:44398, ST:90068, ST:90167, ST:90183, ST:116946, ST:116947, ST:116950, ST:116954 |
+| İyileştirme, sağlık ve destek | ST:38373, ST:38433, ST:38474, ST:38475, ST:44402, ST:90051, ST:90069, ST:90112, ST:90115, ST:90139, ST:90141, ST:90156, ST:90158, ST:90164, ST:109664, ST:116933, ST:116940 |
+| Rapor, puan, başvuru ve işlem sonrası | KS:60814, KS:60821, KS:60826, ST:38368, ST:38370, ST:38390, ST:38405, ST:38418, ST:38426, ST:38471, ST:44400, ST:90144, ST:90148, ST:90161, ST:109657, ST:110546, ST:116934, ST:116968 |
+
+KS:61246 işyurtları başlığında incelenmeli. KS:81188 ve KS:85095 aynı 5275 sorusunun iki kaydı. Kalan 67 kayıt için önce dayanağı açık olan ST:109658 (ilk gözlem istisnası), ST:44402 (salıverilme sonrasına hazırlık) ve ST:44398 (disiplin cezaları ve ödüller) incelenecek. ST:44296 madde numarası ezberi şeklinde alınmamalı. KS:60814’te olumsuz köke rağmen seçenekler puanlama ölçütleriyle örtüşüyor. Anahtarı taşınmadı.
+
+### Komisyon incelemesi
+
+[2802 sayılı Hâkimler ve Savcılar Kanunu](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2802.pdf) m. 113 ve 115–117 ile kör çözümler karşılaştırıldı. Aşağıdaki puanlar eh-adl-2802-onuncu-ckkstd40 serisinin önceki metinlerine ait editoryal değerlendirmelerdir. Sıra doğruluk, kök, seçenek ve açıklama şeklindedir. Üretici bilgisi eksik olduğu için bağımsız kabul verilmedi.
+
+| Son ek | Kör çözüm ve gerekçe | Puan | İşlem |
+| --- | --- | --- | --- |
+| 0065 | I ve II. Aynı yerdeki hâkimi komisyon başkanı görevlendirir. Başsavcı savcılar için yetkilidir. | 35+20+9+6 = 70 | Öncüllerle ilgisiz seçenek ve genel açıklama çıkarıldı. Yeni vaka pasif. |
+| 0072 | I ve II. Her komisyonda büro vardır. Görev suçlarında savcılık doğrudan soruşturur. Kıyafeti Bakanlık sağlar. | 35+23+21+8 = 87 | Kaynak listesine ve alıntıya m. 116 ve 117 eklendi. Kök ve anahtar korundu. |
+| 0073 | Adli komisyon ağır ceza, idari komisyon bölge idare mahkemesi bulunan yerde kurulur. | 35+23+18+10 = 86 | Kaynak adı, bağlantı ve kuruluş yerlerini gösteren alıntı düzeltildi. |
+| 0074 | Başkanlar hariç adli yargıda 1 asıl ve 1 yedek, idari yargıda 2 asıl ve 1 yedek hâkim. | 33+16+12+9 = 70 | Başkanların dışarıda tutulduğu açıklandı. Seçenekler aynı biçimde yazıldı. Pasif. |
+
+0072 için daha yakın yanlış seçenek olarak “Yalnız II”, 0073 için “Adli yargıda bölge adliye mahkemesinin, idari yargıda bölge idare mahkemesinin bulunduğu yer” önerildi. Etkin seçenekler değiştirilmedi.
+
+### Kontrol ve devir
+
+53 seçenek birleşiminde bir kayıtlı doğru ve dört farklı yanlış bulundu. 23 açıklama, 14.473 arşiv çözümü ve 38.092 banka kaydı karşısında benzerlik eşiğini aşmadı. Ortak kural motoru hata veya uyarı vermedi. 014 ve 0065’teki K6 bildirimleri tekli öncüllere, 014’teki K12 ise örnekteki kişi adlarına ilişkin. 149’da PDF satır sonundaki bozuk ayraç “psiko-sosyal” olarak düzeltildi.
+
+Paket 18.245 etkin soru içeriyor. Önceki pakete göre sadece 0065 ve 0074 çıkarıldı, 0072 ve 0073’te kaynak alanları değişti. Durum ve paket doğrulaması, yedi bağımsız test dosyası ve 86 test geçti. Kapsam denetiminde 845 ihlal sürüyor. Genel doğrulama çıktısı önceki tur ile aynı. Merkezi denetime girişte ve kapanışta erişilemedi. Dot raporu ve yazışmalar doğrulanamadı. Yayın yapılmadı.
+
+Sırada 67 eşleşmenin değerlendirilmesi, 0074 sonrasındaki komisyon soruları ve pasif adayların farklı sağlayıcı tarafından incelenmesi var.

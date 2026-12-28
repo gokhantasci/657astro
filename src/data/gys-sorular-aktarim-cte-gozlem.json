@@ -35,7 +35,10 @@
   ],
   "kaynakSoruIds": [
    "KS:60671",
-   "ST:38395"
+   "ST:38395",
+   "ST:44295",
+   "ST:90072",
+   "ST:90133"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -123,7 +126,9 @@
    "KS:60673",
    "ST:89986",
    "ST:90169",
-   "ST:109682"
+   "ST:109682",
+   "ST:38476",
+   "ST:116955"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -167,7 +172,8 @@
   "kaynakSoruIds": [
    "KS:60674",
    "ST:109665",
-   "ST:116966"
+   "ST:116966",
+   "ST:90123"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -205,10 +211,15 @@
   "mevzuatAlinti": "ağırlaştırılmış müebbet hapis, müebbet hapis veya iki yıldan fazla süreli hapis cezasına mahkûm olan hükümlülerin",
   "kaynakTuru": "eski-havuz-aktarim",
   "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
    "sorular.txt"
   ],
   "kaynakSoruIds": [
-   "ST:90145"
+   "ST:90145",
+   "ST:44355",
+   "ST:90073",
+   "KS:86897",
+   "ST:44287"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -338,7 +349,9 @@
   ],
   "kaynakSoruIds": [
    "KS:60676",
-   "ST:38379"
+   "ST:38379",
+   "ST:90024",
+   "ST:44403"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -582,7 +595,7 @@
     "fikra": "1"
    }
   ],
-  "soru": "İlk gözlemdeki Ali ağırlaştırılmış müebbet, Banu müebbet, Cem ise süreli hapis cezasına hükümlüdür. Her birinin bulunduğu kurumda özel yemekhane vardır ve güvenlik yönünden tehlike saptanmamıştır. **@ bu kişilerden hangileri toplu yemek uygulamasından yararlanabilir?**",
+  "soru": "İlk gözlemdeki Ali ağırlaştırılmış müebbet, Banu müebbet, Cem ise süreli hapis cezasına hükümlüdür. Her birinin bulunduğu kurumda özel yemekhane vardır ve güvenlik yönünden tehlike saptanmamıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu kişilerden hangileri toplu yemek uygulamasından yararlanabilir?**",
   "dogru": [
    "Banu ve Cem"
   ],
@@ -606,7 +619,9 @@
    "KS:60680",
    "KS:60682",
    "ST:90129",
-   "ST:109661"
+   "ST:109661",
+   "ST:38384",
+   "ST:44351"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -735,7 +750,9 @@
   "kaynakSoruIds": [
    "ST:38360",
    "ST:44338",
-   "ST:89997"
+   "ST:89997",
+   "ST:109671",
+   "ST:116944"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -775,7 +792,8 @@
    "sorular.txt"
   ],
   "kaynakSoruIds": [
-   "ST:116962"
+   "ST:116962",
+   "ST:90030"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -816,7 +834,9 @@
    "sorular.txt"
   ],
   "kaynakSoruIds": [
-   "ST:90085"
+   "ST:90085",
+   "ST:38419",
+   "ST:90043"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -985,7 +1005,8 @@
   "kaynakSoruIds": [
    "ST:44289",
    "ST:90047",
-   "ST:90101"
+   "ST:90101",
+   "ST:38420"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -1160,7 +1181,8 @@
    "KS:60692",
    "ST:44385",
    "ST:109696",
-   "ST:109698"
+   "ST:109698",
+   "ST:90001"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -1370,7 +1392,8 @@
    "sorular.txt"
   ],
   "kaynakSoruIds": [
-   "ST:90023"
+   "ST:90023",
+   "ST:44407"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -1496,7 +1519,9 @@
    "KS:60708",
    "ST:38422",
    "ST:38464",
-   "ST:109673"
+   "ST:109673",
+   "ST:44316",
+   "KS:86651"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -1663,7 +1688,8 @@
   ],
   "kaynakSoruIds": [
    "ST:38479",
-   "ST:44343"
+   "ST:44343",
+   "ST:90042"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -1921,7 +1947,8 @@
   ],
   "kaynakSoruIds": [
    "ST:44372",
-   "ST:90099"
+   "ST:90099",
+   "ST:44304"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -2095,7 +2122,9 @@
   ],
   "kaynakSoruIds": [
    "KS:60723",
-   "ST:38423"
+   "ST:38423",
+   "ST:44408",
+   "ST:89987"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -2143,7 +2172,8 @@
    "ST:44349",
    "ST:90015",
    "ST:90100",
-   "ST:90187"
+   "ST:90187",
+   "ST:38443"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -2355,7 +2385,10 @@
   "kaynakSoruIds": [
    "ST:38427",
    "ST:44373",
-   "ST:90009"
+   "ST:90009",
+   "ST:38438",
+   "ST:90179",
+   "ST:38448"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -2400,7 +2433,8 @@
    "KS:60748",
    "KS:87167",
    "ST:116953",
-   "ST:116963"
+   "ST:116963",
+   "ST:44337"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -2493,7 +2527,9 @@
    "ST:44354",
    "ST:90029",
    "ST:90093",
-   "ST:109676"
+   "ST:109676",
+   "ST:38432",
+   "KS:86751"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -2664,7 +2700,8 @@
   ],
   "kaynakSoruIds": [
    "ST:44370",
-   "ST:90041"
+   "ST:90041",
+   "ST:44317"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -2709,7 +2746,10 @@
    "ST:38359",
    "ST:90007",
    "ST:90065",
-   "ST:90088"
+   "ST:90088",
+   "ST:44335",
+   "KS:60759",
+   "ST:38444"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -2840,7 +2880,8 @@
   ],
   "kaynakSoruIds": [
    "ST:38394",
-   "ST:90117"
+   "ST:90117",
+   "ST:90008"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -2882,7 +2923,8 @@
   ],
   "kaynakSoruIds": [
    "KS:60766",
-   "ST:90106"
+   "ST:90106",
+   "ST:44371"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -2923,7 +2965,9 @@
    "sorular.txt"
   ],
   "kaynakSoruIds": [
-   "ST:38455"
+   "ST:38455",
+   "ST:38400",
+   "ST:44352"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -2978,7 +3022,9 @@
    "ST:90056",
    "ST:90061",
    "ST:38442",
-   "ST:90079"
+   "ST:90079",
+   "ST:89985",
+   "ST:90019"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -3114,7 +3160,8 @@
   "kaynakSoruIds": [
    "ST:38452",
    "ST:109694",
-   "ST:116936"
+   "ST:116936",
+   "ST:44339"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -3159,7 +3206,9 @@
    "ST:109680",
    "ST:116958",
    "ST:90103",
-   "ST:90150"
+   "ST:90150",
+   "ST:38473",
+   "ST:44303"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -3237,11 +3286,13 @@
   "mevzuatAlinti": "(1) Psiko-sosyal yardım programları; ölçme değerlendirme araçlarını kullanarak, bireysel görüşme ve grup çalışması yöntemlerini uygulayarak, bir plân çerçevesinde yapılan iyileştirme faaliyetlerini kapsar. Bu programlar, ilgili mevzuat ve Bakanlık ile kurum ve kuruluşlar arasında yapılan iş birliği protokollerine göre yürütülür.",
   "kaynakTuru": "eski-havuz-aktarim",
   "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
    "sorular.txt"
   ],
   "kaynakSoruIds": [
    "ST:38388",
-   "ST:109686"
+   "ST:109686",
+   "KS:60772"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -3328,7 +3379,9 @@
    "ST:90124",
    "ST:90185",
    "ST:109692",
-   "ST:116948"
+   "ST:116948",
+   "ST:44368",
+   "ST:89989"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -3412,7 +3465,8 @@
    "ST:44396",
    "ST:90109",
    "ST:90172",
-   "ST:109695"
+   "ST:109695",
+   "ST:90039"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -3539,7 +3593,9 @@
   ],
   "kaynakSoruIds": [
    "ST:44333",
-   "ST:90171"
+   "ST:90171",
+   "ST:90016",
+   "ST:90059"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -3663,7 +3719,8 @@
    "KS:60778",
    "ST:38409",
    "ST:44365",
-   "ST:110547"
+   "ST:110547",
+   "ST:90097"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -3707,7 +3764,9 @@
    "ST:38446",
    "ST:38462",
    "ST:44342",
-   "ST:90143"
+   "ST:90143",
+   "ST:90011",
+   "ST:90067"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -3748,7 +3807,8 @@
    "sorular.txt"
   ],
   "kaynakSoruIds": [
-   "ST:44305"
+   "ST:44305",
+   "ST:44399"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -4102,7 +4162,9 @@
   ],
   "kaynakSoruIds": [
    "KS:60816",
-   "ST:90074"
+   "ST:90074",
+   "ST:44350",
+   "KS:86896"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -4144,7 +4206,9 @@
   "kaynakSoruIds": [
    "ST:44279",
    "ST:89998",
-   "ST:90105"
+   "ST:90105",
+   "ST:38458",
+   "ST:44364"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -4181,11 +4245,13 @@
   "mevzuatAlinti": "(2) Hükümlü hakkında idare ve gözlem kurulunca altı ayda bir yapılacak değerlendirme öncesinde, UYAP’a kaydedilen bilgiler ve dönem içerisinde yapılan gözlemler dikkate alınarak gelişim değerlendirme raporları hazırlanır.",
   "kaynakTuru": "eski-havuz-aktarim",
   "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
    "sorular.txt"
   ],
   "kaynakSoruIds": [
    "ST:90060",
-   "ST:44331"
+   "ST:44331",
+   "KS:60819"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -4312,7 +4378,9 @@
   ],
   "kaynakSoruIds": [
    "ST:90135",
-   "ST:38463"
+   "ST:38463",
+   "ST:44344",
+   "ST:90027"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -4484,7 +4552,9 @@
    "KS:60823",
    "ST:38378",
    "ST:90149",
-   "ST:90177"
+   "ST:90177",
+   "ST:44310",
+   "ST:44391"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -4570,7 +4640,8 @@
   ],
   "kaynakSoruIds": [
    "ST:44363",
-   "ST:90104"
+   "ST:90104",
+   "ST:90049"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -4610,7 +4681,8 @@
    "sorular.txt"
   ],
   "kaynakSoruIds": [
-   "ST:44401"
+   "ST:44401",
+   "ST:38469"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -4654,7 +4726,8 @@
    "ST:38465",
    "ST:44319",
    "ST:44389",
-   "ST:90013"
+   "ST:90013",
+   "ST:90014"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -4958,7 +5031,10 @@
   ],
   "kaynakSoruIds": [
    "KS:60829",
-   "ST:90180"
+   "ST:90180",
+   "ST:38440",
+   "ST:44281",
+   "ST:90062"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -5386,7 +5462,8 @@
    "ST:90035",
    "ST:90045",
    "ST:90053",
-   "ST:90108"
+   "ST:90108",
+   "ST:44284"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -5471,7 +5548,8 @@
   "kaynakSoruIds": [
    "ST:44353",
    "ST:90102",
-   "ST:90181"
+   "ST:90181",
+   "ST:90010"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -5514,7 +5592,8 @@
    "ST:38364",
    "ST:90125",
    "ST:90155",
-   "ST:109685"
+   "ST:109685",
+   "ST:44282"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -5768,7 +5847,8 @@
    "ST:44300",
    "ST:90025",
    "ST:90063",
-   "ST:116945"
+   "ST:116945",
+   "ST:90134"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -5945,7 +6025,8 @@
    "KS:60669",
    "ST:90138",
    "ST:90184",
-   "ST:109655"
+   "ST:109655",
+   "ST:38428"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -6072,6 +6153,852 @@
   ],
   "kaynakSoruIds": [
    "ST:44334"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-142",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 5/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "5",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre gözlem ve sınıflandırma merkezinde uzman görevlilerin yanı sıra mümkün olduğunca kaç müdür bulundurulması öngörülür?**",
+  "dogru": [
+   "1"
+  ],
+  "yanlis": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 5. maddesi merkezde bir müdür bulunmasını öngörür. İhtiyaca göre değişen sayı uzman görevlilere aittir. Birden fazla uzmanlık alanı sayılması, her alan için ayrı bir müdür görevlendirilmesini gerektirmez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Gözlem ve sınıflandırma merkezlerinde mümkün olduğunca; kriminoloji, penoloji, davranış bilimleri, adalet psikolojisi veya ceza hukuku alanında bilgi ve deneyimi olan bir müdür ve yeteri kadar psikiyatri uzmanı, hekim, adlî tıp uzmanı, psikolog, pedagog, çocuk gelişimcisi, sosyal çalışmacı, psikolojik danışman, rehberlik uzmanı ve öğretmen gibi uzman görevliler ile diğer kurum görevlileri bulundurulur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:44297",
+   "ST:44361",
+   "ST:90058"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-143",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 7/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "7",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre hükümlünün kuruma kabulünde Ceza İnfaz Kurumlarının Yönetimi ile Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Yönetmelik ile birlikte hangi kanun uygulanır?**",
+  "dogru": [
+   "5275 sayılı Kanun"
+  ],
+  "yanlis": [
+   "5271 sayılı Kanun",
+   "5237 sayılı Kanun",
+   "4675 sayılı Kanun",
+   "5402 sayılı Kanun"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 7. maddesi kuruma kabul işlemlerinde 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a gönderme yapar. Kabulde bu kanunun hükümleri kurum yönetimine ilişkin yönetmelikle birlikte uygulanır. Suç ve cezaları düzenleyen 5237 sayılı Türk Ceza Kanunu bu işlem için gösterilen dayanak değildir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Hükümlünün ceza infaz kurumuna kabulü, 5275 sayılı Kanunun 21 ve 22 nci maddeleri ile Ceza İnfaz Kurumlarının Yönetimi ile Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Yönetmeliğin 55 ve 56 ncı maddelerine göre yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:90130",
+   "ST:109654"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-144",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 11/2",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "11",
+    "fikra": "2"
+   }
+  ],
+  "soru": "İlk gözlem sırasında bir hükümlü ziyaretçisiyle görüşecektir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre görüşme düzeni kurulurken hükümlünün kimlerle iletişim __kurmaması__ sağlanmalıdır?**",
+  "dogru": [
+   "Diğer hükümlülerle"
+  ],
+  "yanlis": [
+   "Görüşe kabul edilen vasisiyle",
+   "Ziyaretine gelen kardeşiyle",
+   "Görüşe kabul edilen eşiyle",
+   "Ziyaretine gelen çocuğuyla"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 11. maddesi ziyaret sırasında diğer hükümlülerle iletişim kurulmasını önleyecek bir düzen ister. Sınırlama ziyaretçinin akrabalık derecesine bağlanmamıştır. Örneğin kardeşi ziyarete kabul edilmişse hükümlü onunla görüşebilir, ancak bu sırada başka hükümlülerle haberleşemez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Tüm hükümlüler; ceza infaz kurumlarıyla ilgili düzenlemeler kapsamında mektup alıp gönderebilir, telefon görüşmesi yapabilir ve diğer hükümlülerle iletişim kurmayacak şekilde ziyaretçileriyle görüşebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:44378",
+   "ST:90076"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-145",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 11/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "11",
+    "fikra": "1"
+   }
+  ],
+  "soru": "İlk gözleme tabi tutulan süreli hapis cezası hükümlüleri kurumda düzenlenen bir dinletiye birlikte katılmak istemektedir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu kişilerin toplu katılımı için hangi koşul aranır?**",
+  "dogru": [
+   "Güvenlik yönünden tehlike doğmaması"
+  ],
+  "yanlis": [
+   "İlk gözlem süresinin tamamlanmış olması",
+   "Açık kuruma ayrılma hakkının kazanılması",
+   "Kurumda özel bir yemekhanenin bulunması",
+   "İlk gelişim puanının hesaplanmış olması"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 11. maddesi sosyal ve kültürel etkinliklere toplu katılımda güvenlik bakımından tehlike bulunmamasını arar. Dinleti bir kültür etkinliği olduğundan güvenlik koşulu bu talep için de geçerlidir. Özel yemekhane şartı toplu yemek uygulamasına özgüdür.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Gözlem ve sınıflandırma merkezlerinde bulunan veya ceza infaz kurumlarında ilk gözleme tabi tutulmakta olan ağırlaştırılmış müebbet hapis cezasına hükümlü olanlar dışında kalan hükümlüler, güvenlik bakımından tehlike yaratmadığı takdirde; a) Özel yemekhanesi olan ceza infaz kurumlarında toplu olarak yemek yiyebilir. b) Sosyal ve kültürel etkinliklerde toplu olarak bulunabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:44291",
+   "ST:110549"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-146",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 14/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "14",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre idare ve gözlem kurulu bütün hükümlüler hakkındaki ara değerlendirmeleri __en geç__ kaç ayda bir yapar?**",
+  "dogru": [
+   "6"
+  ],
+  "yanlis": [
+   "2",
+   "3",
+   "4",
+   "9",
+   "12"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 14. maddesi bütün hükümlülerin ara değerlendirmeleri arasında altı aydan uzun süre geçmesine izin vermez. Kurul üçüncü ayda da değerlendirme yapabilir. Böyle bir takvim seçilmesi yasal üst sınırı üç aya indirmez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) İdare ve gözlem kurulu; mevzuatta verilen diğer görevlerinin yanında hükümlünün kademeli olarak toplumla bütünleştirilmesi ile ilgili aşağıda sayılan görevleri yapar: a) Hükümlüleri sınıflandırır. b) Hükümlüleri gruplandırır. c) Hükümlülerin durumlarına uygun infaz kurumlarına ayrılmalarına karar verir. ç) Uygulanacak infaz ve iyileştirme rejimini saptar. d) Mevzuatta iyi hâlliliğin arandığı diğer durumlar ile ilgili değerlendirmeleri yapar. e) 5275 sayılı Kanunun 89 uncu maddesinin birinci fıkrası uyarınca bütün hükümlüler hakkındaki ara değerlendirmeleri en geç altı ayda bir yapar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38387",
+   "ST:38398",
+   "ST:44325",
+   "ST:116970"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-147",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 14/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "14",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Gözlem çalışmaları tamamlanan bir hükümlüye uygulanacak infaz ve iyileştirme rejiminin saptanması gerekmektedir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu görev hangi organa aittir?**",
+  "dogru": [
+   "İdare ve gözlem kuruluna"
+  ],
+  "yanlis": [
+   "Cumhuriyet başsavcılığına",
+   "Ceza infaz kurumu izleme kuruluna",
+   "Eğitim kuruluna",
+   "Disiplin kuruluna"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 14. maddesi hükümlünün toplumla kademeli olarak bütünleştirilmesine yönelik görevleri idare ve gözlem kuruluna verir. Kurul hem infaz hem de iyileştirme rejimini saptar. Rejimin eğitim faaliyetleri içermesi bu yetkiyi eğitim kuruluna taşımaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) İdare ve gözlem kurulu; mevzuatta verilen diğer görevlerinin yanında hükümlünün kademeli olarak toplumla bütünleştirilmesi ile ilgili aşağıda sayılan görevleri yapar: a) Hükümlüleri sınıflandırır. b) Hükümlüleri gruplandırır. c) Hükümlülerin durumlarına uygun infaz kurumlarına ayrılmalarına karar verir. ç) Uygulanacak infaz ve iyileştirme rejimini saptar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38429",
+   "ST:44312"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-148",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Kurul, hükümlünün kurum kurallarına uyumunu, haklarını nasıl kullandığını ve toplumla bütünleşmeye ne ölçüde hazır olduğunu infaz boyunca incelemektedir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu inceleme hangi hususun belirlenmesine dayanak oluşturur?**",
+  "dogru": [
+   "İyi hâlin"
+  ],
+  "yanlis": [
+   "İnfaz süresinin",
+   "Koşullu salıverilme tarihinin",
+   "Ceza zamanaşımının",
+   "Hak ederek tahliye tarihinin"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesi davranış, yükümlülük ve risk incelemesini iyi hâlin belirlenmesine bağlar. Kurul hükümlünün infaz sırasındaki gelişimini gözetir. Salıverilme tarihinin hesabı ile hükümlünün o tarihte iyi hâlli sayılıp sayılmayacağı ayrı konulardır.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Hükümlüler ceza infaz kurumlarında bulunduğu tüm aşamalarda; ceza infaz kurumlarının düzen ve güvenliği amacıyla konulmuş kurallara uyup uymadığı, haklarını iyi niyetle kullanıp kullanmadığı, yükümlülükleri eksiksiz yerine getirip getirmediği, uygulanan iyileştirme programlarına göre toplumla bütünleşmeye hazır olup olmadığı, tekrar suç işleme ve mağdura veya başkalarına zarar verme riskinin düşük olup olmadığı hususlarında; idare ve gözlem kurulu tarafından, iyi hâlin belirlenmesine esas olmak üzere bir değerlendirmeye tabi tutulur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38408",
+   "ST:38466",
+   "ST:109653",
+   "ST:44286",
+   "ST:89994"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-149",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 16/4",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "16",
+    "fikra": "4"
+   }
+  ],
+  "soru": "Aynı kurumda kalacak iki hükümlüden birinin kalış süresi 40 gün, diğerininki 90 gündür. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre gözlem değerlendirme raporunu hazırlayacak servis sayıları __sırasıyla__ kaçtır?**",
+  "dogru": [
+   "2 ve 4"
+  ],
+  "yanlis": [
+   "2 ve 3",
+   "3 ve 4",
+   "4 ve 2",
+   "4 ve 4",
+   "2 ve 2"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 16. maddesi altmış günden kısa kalışta yönetim ve psiko-sosyal yardım servislerini görevlendirir. Bu nedenle kırk günlük kalışta iki servis rapor hazırlar. Doksan gün, altmış günü aştığı ve altı aydan kısa olduğu için eğitim ve öğretim ile güvenlik ve gözetim servisleri de katılır. Raporların adının aynı olması görevli servis sayısını eşitlemez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(4) Bulunduğu ceza infaz kurumunda kalacağı süre 60 günden fazla, altı aydan az olan hükümlüler hakkında yönetim, eğitim ve öğretim, psiko-sosyal yardım ile güvenlik ve gözetim servislerince “gözlem değerlendirme raporu” düzenlenir. Ancak ceza infaz kurumunda kalma süresi 60 günden az olan hükümlü hakkında yalnızca yönetim ve psiko-sosyal yardım servisi tarafından gözlem değerlendirme raporu düzenlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:44322",
+   "ST:44360",
+   "ST:90018"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-150",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 31/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "31",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre hükümlünün davranışları ve iyileştirme programlarına katılımı üzerinden gelişiminin ölçülüp puanlanması hangi andan itibaren başlar?**",
+  "dogru": [
+   "Hükmün infazına başlandığında"
+  ],
+  "yanlis": [
+   "Mahkûmiyet hükmü açıklandığında",
+   "İlk değerlendirme dönemi bittiğinde",
+   "İlk iyileştirme programı tamamlandığında",
+   "Açık kuruma ayrılma talebi alındığında"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 31. maddesi gelişimin ölçülmesi için başlangıç noktası olarak hükmün infazını esas alır. Hükmün açıklanması tek başına kurum içindeki davranışların izlenebileceği anlamına gelmez. İlk dönemin sonunda yapılan değerlendirme ise o zamana kadar gözlenen gelişime dayanır.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Hükmün infazına başlanması ile birlikte, ceza infaz kurumlarında bulunduğu süre içerisindeki tutum ve davranışları, kurum düzeni ve güvenliğine katkısı, yükümlülüklerini yerine getirmesi ile yürütülen iyileştirme ve topluma kazandırma programlarına katılımı sonucunda hükümlünün gösterdiği gelişim ölçülerek puanlanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:90044",
+   "ST:90113"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-151",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 32/8",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "32",
+    "fikra": "8"
+   }
+  ],
+  "soru": "Ara değerlendirme dönemi sona ermiştir. Kurul, gözlem ve değerlendirme dosyasındaki bilgi ve belgeleri incelemiştir. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre kurul bu belgelerle birlikte hangi puanı esas alır?**",
+  "dogru": [
+   "Dönem puanını"
+  ],
+  "yanlis": [
+   "Gelişim puanını",
+   "Servis puanını",
+   "Eşik puanı",
+   "Ceza puanını"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 32. maddesi ara değerlendirmede dosya içeriğinin dönem puanıyla birlikte ele alınmasını öngörür. Kurul biten döneme ilişkin sonucu kullanır. Tek bir servisin kendi raporunda hesapladığı puan bu ortak sonucun yerini tutmaz.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(8) İdare ve gözlem kurulu, ara değerlendirme dönemleri sonunda gözlem ve değerlendirme dosyasındaki bilgi ve belgeler ile dönem puanını esas alarak değerlendirme yapar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:90137",
+   "ST:109687"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-152",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 32/9",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "32",
+    "fikra": "9"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre erken iyileşme nedeniyle açık ceza infaz kurumuna erken ayrılmanın usul ve esaslarını hangi birim gösterir?**",
+  "dogru": [
+   "Genel Müdürlük"
+  ],
+  "yanlis": [
+   "İdare ve gözlem kurulu",
+   "Kurum müdürlüğü",
+   "Cumhuriyet başsavcılığı",
+   "Kurul sekretaryası"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 32. maddesi erken ayrılmanın usul ve esaslarını gösterme görevini Genel Müdürlüğe verir. İdare ve gözlem kurulu ise belirlenen ölçütleri somut olayda uygulayarak hükümlü hakkında karar verir. Tek bir hükümlünün başvurusunu karara bağlama yetkisi genel usulü belirleme yetkisinden ayrılır.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(9) Kapalı ceza infaz kurumunda bulunan ve gelişim puanı Genel Müdürlükçe belirlenen eşik puanı aşan ve erken iyileşme gösterdiği kanaatine varılan iyi halli hükümlü hakkında idare ve gözlem kurulu tarafından, kapalı ceza infaz kurumunda kalması gereken toplam sürenin onda birine kadar daha erken açık ceza infaz kurumuna ayrılma kararı verilebilir. Erken iyileşmeye bağlı olarak, erken açık ceza infaz kurumuna ayrılma ile ilgili esas ve usuller Genel Müdürlükçe gösterilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38417"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-153",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 34/2",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "34",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Bir öğretmen ile bir psikolog kendi servislerine ait gözlem değerlendirme ve gelişim değerlendirme raporlarını hazırlayacaktır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre her iki görevli de raporlarını hangi makamın belirlediği biçime uygun düzenlemelidir?**",
+  "dogru": [
+   "Genel Müdürlüğün"
+  ],
+  "yanlis": [
+   "Kurum müdürünün",
+   "İdare ve gözlem kurulunun",
+   "İlgili servis amirinin",
+   "İyileştirmeden sorumlu ikinci müdürün"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 34. maddesi raporların biçimini belirleme görevini Genel Müdürlüğe bırakır. Öğretmen ve psikolog farklı servislerde çalışsalar da aynı makamın belirlediği biçimi kullanırlar. İkinci müdür yönetim servisinin raporunu hazırlar, diğer servisler için rapor biçimi belirlemez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Bu amaçla; a) Yönetim servisi gözlem değerlendirme raporu ile gelişim değerlendirme raporu, iyileştirmeden sorumlu ikinci müdür tarafından, b) Eğitim ve öğretim servisi gözlem değerlendirme raporu ile gelişim değerlendirme raporu, öğretmen tarafından, c) Psiko-sosyal yardım servisi gözlem değerlendirme raporu ile gelişim değerlendirme raporu, psikolog, sosyal çalışmacı, sosyolog veya çocuk gelişimi uzmanı tarafından, ç) Güvenlik ve gözetim servisi gözlem değerlendirme raporu ile gelişim değerlendirme raporu, sorumlu infaz ve koruma başmemuru tarafından, Genel Müdürlükçe belirlenen formata uygun olarak düzenlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:44311"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-154",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 37/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "37",
+    "fikra": "1"
+   }
+  ],
+  "soru": "İdare ve gözlem kurulu olumlu iyi hâl kararı vermiştir. İşlem gününe kadar iyi hâli etkileyen yeni bir olumsuzluk yaşanmamıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre işlem günü geldiğinde nasıl hareket edilir?**",
+  "dogru": [
+   "İdare kalan işlemleri yürütür."
+  ],
+  "yanlis": [
+   "Kurul aynı dönem için yeniden iyi hâl kararı verir.",
+   "Sekretarya yeni bir değerlendirme dönemi başlatır.",
+   "İdare işlemleri bir sonraki ara değerlendirmeye bırakır.",
+   "Kurul ilk gözlem sürecinin tekrarlanmasına karar verir."
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 37. maddesi olumlu karardan işlem gününe kadar geçen sürede iyi hâli etkileyen bir gelişme olup olmadığına bakar. Örnekte olumsuzluk yaşanmadığından idare zamanı gelen işlemleri sürdürür. Aradan süre geçmiş olması kendiliğinden yeni bir kurul kararı gerektirmez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Kurulun, hükümlünün iyi hâlli olduğuna karar verdiği tarih ile işlem tarihi arasında geçen sürede iyi hâli etkileyen başkaca bir olumsuzluk yaşanmaması halinde, günü geldiğinde diğer işlemlerin ikmaline idarece devam edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38365",
+   "ST:44375",
+   "ST:90055",
+   "ST:109669"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-155",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 36/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "36",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir hükümlü açık ceza infaz kurumuna ayrılma talebinde bulunmuştur. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre talebin süre ve disiplin cezasına ilişkin şartları taşıyıp taşımadığını ilk olarak kim araştırır?**",
+  "dogru": [
+   "Kurum idaresi"
+  ],
+  "yanlis": [
+   "Kurul sekretaryası",
+   "Disiplin kurulu",
+   "İnfaz hâkimi",
+   "Cumhuriyet başsavcılığı"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 36. maddesi talep üzerine yapılacak ön incelemeyi idareye verir. Süre ve disiplin cezası bu aşamada araştırılır. Sekretarya ise şekil şartlarını taşıyan dosyaları işleme alır.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Hükümlülerin açık ceza infaz kurumuna ayrılmalarına, denetimli serbestlik tedbiri uygulanarak cezalarının infaz edilmesine ve ceza infaz kurumlarından doğrudan koşullu salıverilmelerine ilişkin talebi üzerine, ilgili talebin mevzuatta belirtilen süre ve kaldırılmamış disiplin cezasının bulunmaması gibi şartları taşıyıp taşımadığı idare tarafından araştırılır, gerekli şartları taşımayan talep reddedilerek hükümlüye tebliğ edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:90006",
+   "ST:116939"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-156",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 23/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "23",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre fiziksel engelli hükümlüler için ayrıca öngörülen gruplandırma hangi ölçüte dayanır?**",
+  "dogru": [
+   "Zihinsel ve bedensel duruma"
+  ],
+  "yanlis": [
+   "Hükümlülük süresinin uzunluğuna",
+   "Örgüt içindeki konuma",
+   "İşlenen suçun türüne",
+   "Önceki mahkûmiyetlerin sayısına"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 23. maddesi fiziksel engeli zihinsel ve bedensel duruma göre yapılan gruplandırmada sayar. Burada belirleyici olan hükümlünün kendi durumudur. Suçun niteliği veya cezanın uzunluğu fiziksel engelin hangi başlık altında ele alınacağını değiştirmez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Zihinsel ve bedensel durumları nedeniyle gruplandırma MADDE 23 – (1) 19 uncu maddenin birinci fıkrasının (b) bendinde belirtilen suçlular 22 nci maddede belirtilen şekilde ve ayrıca; a) Fiziksel engelliler, b) Akıl hastalığı olanlar, c) Akıl hastalığı dışında psikolojik rahatsızlığı olanlar, ç) Uyuşturucu ve alkol bağımlılığı olanlar, d) Cinsel yönelimi farklı olanlar, şeklinde gruplandırmaya tâbi tutulurlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38450",
+   "ST:44321",
+   "ST:38437",
+   "KS:60756",
+   "KS:86650"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-157",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 28/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "28",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Destek programları kapsamındaki kütüphane çalışmaları ve sportif etkinlikler sırasında hükümlünün gösterdiği gelişim kayda alınacaktır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre ilgili servisler bu bilgileri hangi raporlara işler?**",
+  "dogru": [
+   "Gözlem değerlendirme veya gelişim değerlendirme raporlarına"
+  ],
+  "yanlis": [
+   "Risk değerlendirme veya gelişim değerlendirme raporlarına",
+   "Gözlem değerlendirme veya risk değerlendirme raporlarına",
+   "Gözlem ve sınıflandırma merkezi raporuna veya sağlık kurulu raporuna",
+   "Risk değerlendirme raporuna veya gözlem ve sınıflandırma merkezi raporuna"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 28. maddesi kitaplık çalışmalarını ve sportif etkinlikleri destek programları arasında sayar. Bu çalışmalardaki ilerleme hükümlü için düzenlenen gözlem değerlendirme veya gelişim değerlendirme raporuna kaydedilir. Risk değerlendirme raporu bu iki belgenin yerine geçmez.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 28 – (1) Ceza infaz kurumlarında hükümlünün toplumsal uyumunu artırmak ve iyileştirme faaliyetlerini desteklemek amacıyla aşağıda belirtilen destek programları uygulanır: a) Kütüphane ve kitaplık çalışmaları: Tüm hükümlüler kütüphane ve kitaplıklardan azamî ölçüde yararlanmaya ve okuma alışkanlığı kazanmaya teşvik edilir. Bu çalışmalar, ilgili mevzuat ve yapılan iş birliği protokolleri çerçevesinde eğitim ve öğretim servisince yürütülür ve puanlanır. b) Din kültürü ve ahlâk öğretimi: Hükümlülerin ahlâki gelişiminin sağlanması, yeniden suç işlemesinin önlenmesi ve topluma kazandırılması amacıyla, ceza infaz kurumlarında din kültürü ve ahlâk öğretimi programları uygulanır. Ancak, hükümlülerin bu programlara katılması isteğe bağlıdır. Hükümlünün talep etmesi halinde, mensup olduğu dine uygun ibadetinin yerine getirilmesine yardımcı olunur. Din kültürü ve ahlâk eğitimi vermek ve manevi rehberlik hizmeti sunmak üzere manevi rehberlik birimleri oluşturularak eğitim ve rehberlik programları uygulanır. Bu programlar, ilgili mevzuat ve işbirliği protokolleri çerçevesinde yürütülür ve bu birimden hükümlü hakkında gönderilen yazılı bildirimler, eğitim ve öğretim servisi tarafından değerlendirilir. c) Sosyal, kültürel ve sportif etkinlikler: Hükümlülerin, kişisel, sosyal, kültürel, mesleki, ahlâki ve sağlık yönünden gelişmelerini sağlayacak, insan haklarına saygıyı, yurt ve ulus sevgisini geliştirecek, aile bağlarını sağlamlaştıracak nitelikte sosyal, kültürel ve sportif etkinlikler ilgili mevzuat çerçevesinde düzenlenir. ç) (a), (b) ve (c) bentlerindeki çalışmalara ilişkin bilgiler ile hükümlünün gösterdiği gelişim, ilgili servislerce gözlem değerlendirme veya gelişim değerlendirme raporlarına işlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:90038"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-158",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 12/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "12",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Gözlem sonunda idare ve gözlem kurulu, hükümlünün bulunduğu ceza infaz kurumunda kalmasını uygun görmüştür. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre bu durumda dosya ve infaz hakkında nasıl işlem yapılır?**",
+  "dogru": [
+   "Dosya Bakanlığa gönderilmez, infaz aynı kurumda sürer."
+  ],
+  "yanlis": [
+   "Dosya Bakanlığa gönderilir, kurum seçimi Bakanlığa bırakılır.",
+   "Dosya Bakanlığa gönderilmez, hükümlü başka bir kuruma nakledilir.",
+   "Dosya Bakanlığa gönderilir, infaz için Bakanlık onayı beklenir.",
+   "Dosya Bakanlığa gönderilmez, yeni bir ilk gözlem kararı alınır."
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 12. maddesi aynı kurumda kalması uygun görülen hükümlü için genel dosya gönderme usulüne istisna getirir. Kurulun kararı üzerine infaz bulunduğu kurumda sürer. Bakanlığa yeniden kurum seçimi yaptırmak bu istisnayı gözden kaçırır.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Gözlem sonunda, gözlem ve sınıflandırma merkezi hükümlüye ait dosyayı görüşü ile birlikte Bakanlığa gönderir. Gözlem sonucuna göre hükümlünün gönderileceği ceza infaz kurumu Bakanlıkça belirlenir. Ancak yapılan gözlem ve sınıflandırma sonunda, idare ve gözlem kurulunca aynı ceza infaz kurumunda veya o yer Cumhuriyet başsavcılığına bağlı diğer ceza infaz kurumlarında kalması uygun bulunan hükümlülerin dosyaları Bakanlığa gönderilmez ve cezalarının infazına, bulundukları veya Cumhuriyet başsavcılığınca gönderilecekleri bağlı ceza infaz kurumlarında devam olunur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:44313",
+   "ST:90057",
+   "ST:90154",
+   "ST:109688",
+   "KS:60684"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-159",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 3/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "3",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre iyileştirme çalışmalarının tanımında esas alınan süre hangi iki olay arasındadır?**",
+  "dogru": [
+   "Kuruma giriş ile salıverilme"
+  ],
+  "yanlis": [
+   "İlk gözlem kararı ile açık kuruma ayrılma",
+   "Mahkûmiyet kararı ile infaza başlama",
+   "Kuruma giriş ile ilk değerlendirme",
+   "İlk gözlemin bitişi ile salıverilme"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 3. maddesi iyileştirme çalışmalarının başlangıcını hükümlünün kuruma girmesine bağlar. Bedensel ve zihinsel sağlığın korunması gibi önlemler salıverilmeye kadar uzanır. İlk gözlemin bitmesini beklemek, kurumda geçen ilk günleri kapsam dışında bırakır.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "j) İyileştirme: Hükümlülerin, ceza infaz kurumuna girişinden salıverilmesine kadar geçen süre içerisinde, bedensel ve zihinsel sağlıklarını sürdürmeleri veya bunlara yeniden kavuşmaları için gerekli önlemlerin alınması, suçluluk duygusundan arınması, kişisel ve toplumsal gelişiminin sağlanması amacıyla uygulanacak, eğitim-öğretim, sağlık, psiko-sosyal hizmetler ile meslek edindirme, bireyselleştirilme ile toplum yaşamıyla uyumlaşmasını ve geliştirilmesini sağlayacak programların tümüyle; hükümlüde, kanunlara saygılı olarak yaşama düşünce ve duygusunun yerleşmesi, ailesine ve topluma karşı sorumluluk geliştirmesi, toplum yaşamına uyması, geçimini sağlayabilmesi konularında uygulanacak rejim, önlem ve yöntemleri,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:38477",
+   "ST:38377"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-160",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "madde",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 19/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "19",
+    "fikra": "1"
+   }
+  ],
+  "soru": "**Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre hükümlülerin gruplandırılmasında gözlem süreciyle ilgili hangi karar ayrı bir grup oluşturulmasına dayanak olarak açıkça sayılmıştır?**",
+  "dogru": [
+   "Gözlemin sürdürülmesi"
+  ],
+  "yanlis": [
+   "İlk gözlemin tamamlanması",
+   "İlk gözlemden vazgeçilmesi",
+   "Gözlem yerinin değiştirilmesi",
+   "Gözlem raporunun yenilenmesi"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 19. maddesi gözlem sürecinin devamına karar verilenleri ayrı bir grup olarak gösterir. Belirleyici unsur izleme ihtiyacının sürmesidir. İlk gözlemin bitmesi tek başına bu gruba alınmak için yeterli değildir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Hükümlüler, bulundukları veya gönderildikleri ceza infaz kurumlarında; a) İlk defa suç işleyenler, mükerrirler, itiyadî suçlular veya suç işlemeyi meslek edinenler, b) Zihinsel ve bedensel durumları nedeniyle veya yaşları itibarıyla özel bir infaz rejimine tâbi tutulması gerekenler, c) Tehlike hâli taşıyanlar, ç) Terör suçluları, d) Suç örgütlerine veya çıkar amaçlı suç örgütlerine mensup olan suçlular, e) Gözlem sürecinin devamına karar verilenler, gibi gruplara ayrılırlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:89995",
+   "ST:90087",
+   "ST:109683",
+   "KS:60743",
+   "ST:38392",
+   "ST:44308",
+   "ST:109693"
+  ],
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-gozlem-161",
+  "kanun": "cte-gozlem",
+  "bolum": "cte-gozlem:degerlendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-28",
+  "madde": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik m. 14/1",
+  "maddeler": [
+   {
+    "kanun": "cte-gozlem",
+    "madde": "14",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir hükümlünün hangi tür kuruma ayrılacağı değerlendirilirken sınıflandırma ve gruplandırma çalışmaları tamamlanmıştır. **Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’e göre hükümlünün durumuna uygun infaz kurumuna ayrılmasına hangi organ karar verir?**",
+  "dogru": [
+   "İdare ve gözlem kurulu"
+  ],
+  "yanlis": [
+   "Güvenlik ve gözetim servisi",
+   "Ceza infaz kurumu izleme kurulu",
+   "Psiko-sosyal yardım servisi",
+   "Eğitim kurulu"
+  ],
+  "aciklama": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik’in 14. maddesi sınıflandırma ve gruplandırma ile uygun infaz kurumuna ayırma kararını idare ve gözlem kurulunun görevleri arasında sayar. Soruda hükümlünün özelliklerine göre kurum türü seçilmektedir. İzleme kurulunun adında da kurul sözcüğü geçer, ancak ayırma kararını verme yetkisi bu kurula ait değildir.",
+  "kaynak": "Gözlem ve Sınıflandırma Merkezleri ile Hükümlülerin Değerlendirilmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=36118&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) İdare ve gözlem kurulu; mevzuatta verilen diğer görevlerinin yanında hükümlünün kademeli olarak toplumla bütünleştirilmesi ile ilgili aşağıda sayılan görevleri yapar: a) Hükümlüleri sınıflandırır. b) Hükümlüleri gruplandırır. c) Hükümlülerin durumlarına uygun infaz kurumlarına ayrılmalarına karar verir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
+   "sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "ST:90012",
+   "ST:38449",
+   "ST:90166",
+   "ST:109663",
+   "KS:60686"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,

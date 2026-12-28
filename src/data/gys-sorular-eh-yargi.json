@@ -83111,7 +83111,7 @@
     "bolum": "yargi:komisyon-orgut",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
     "madde": "2802 m. 115",
     "maddeler": [
@@ -83120,23 +83120,25 @@
         "madde": "115"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/",
-    "soru": "2802 sayılı Hâkimler ve Savcılar Kanununun Onuncu Kısmı hükümlerine göre, hâkim yerine zorunlu görevlendirme bakımından;\nI. Görevine gelemeyen hâkimin yerine o yerdeki hâkimler arasından görevlendirme yapılır.\nII. Bu görevlendirmeyi adalet komisyonu başkanı yapar.\nIII. Hâkim yerine görevlendirmede ağır ceza Cumhuriyet başsavcısı yetkilidir.\n**ifadelerinden hangileri doğrudur?**",
+    "kaynak": "2802 sayılı Hâkimler ve Savcılar Kanunu",
+    "soru": "Bir hâkim hastalığı nedeniyle görevine gelememiştir. Yerine yapılacak geçici görevlendirmeyle ilgili şu görüşler ileri sürülmüştür.\nI. Görevlendirilecek kişi o yerdeki hâkimler arasından seçilir.\nII. Görevlendirme kararını adalet komisyonu başkanı verir.\nIII. Görevlendirme için ağır ceza Cumhuriyet başsavcısının onayı gerekir.\n**2802 sayılı Hâkimler ve Savcılar Kanunu’na göre bu görüşlerden hangileri doğrudur?**",
     "dogru": [
       "I ve II"
     ],
     "yanlis": [
+      "Yalnız I",
+      "Yalnız II",
       "Yalnız III",
       "I ve III",
       "II ve III",
-      "I, II ve III",
-      "Görevlendirme yetkisi, adli ve idari yargıda her durumda doğrudan Adalet Bakanlığınca kullanılır."
+      "I, II ve III"
     ],
-    "aciklama": "İlgili madde: 2802 sayılı Hâkimler ve Savcılar Kanunu m.115.\nHükmün özü: Önermeler, Onuncu Kısmın ilgili maddesindeki görev, yetki, kuruluş, süre veya usul ayrımına göre birlikte değerlendirilir.\nDoğru cevap: I ve II\nÖnerme analizi: I: Doğru — Görevine gelemeyen hâkimin yerine o yerdeki hâkimler arasından görevlendirme yapılır. II: Doğru — Bu görevlendirmeyi adalet komisyonu başkanı yapar. III: Yanlış — Hâkim yerine görevlendirmede ağır ceza Cumhuriyet başsavcısı yetkilidir.\nNerede karışır: Maddeli sorularda her önermedeki makam, alan, süre ve istisna ayrı ayrı kontrol edilmelidir.\nAklında kalsın: Doğru kombinasyon: I ve II.\nSoru tekniği: Maddeli / çoklu önerme | Zorluk: Zor",
-    "guven": 87,
-    "mevzuatAlinti": "Madde 115 – Herhangi bir nedenle görevine gelemeyen hâkimin yerine, bu hâkim görevine başlayıncaya veya Hâkimler ve Savcılar Yüksek Kurulunca yetkilendirme yapılıncaya kadar, o yerdeki hâkimler arasından, adalet komisyonu başkanınca; adlî yargı çevresinde herhangi bir nedenle görevine gelemeyen Cumhuriyet savcısının yerine bu Cumhuriyet savcısı görevine başlayıncaya veya Hâkimler ve Savcılar Yüksek Kurulunca yetkilendirme yapılıncaya kadar, yargı çevresindeki Cumhuriyet savcıları arasından, ağır ceza Cumhuriyet başsavcısı tarafından görevlendirilir.",
-    "pasifNeden": "guven-esigi-altinda",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/"
+    "aciklama": "2802 sayılı Hâkimler ve Savcılar Kanunu’nun 115. maddesi, görevine gelemeyen hâkimin yerine aynı yerdeki hâkimlerden birinin seçilmesini öngörür. Seçimi adalet komisyonu başkanı yapar. Ağır ceza Cumhuriyet başsavcısı, görevine gelemeyen bir Cumhuriyet savcısının yerine görevlendirme yapar. Bu nedenle hâkimin yerine yapılacak görevlendirmede başsavcı onayı arayan üçüncü görüş yanlıştır.",
+    "mevzuatAlinti": "Herhangi bir nedenle görevine gelemeyen hâkimin yerine, bu hâkim görevine başlayıncaya veya Hâkimler ve Savcılar Yüksek Kurulunca yetkilendirme yapılıncaya kadar, o yerdeki hâkimler arasından, adalet komisyonu başkanınca; adlî yargı çevresinde herhangi bir nedenle görevine gelemeyen Cumhuriyet savcısının yerine bu Cumhuriyet savcısı görevine başlayıncaya veya Hâkimler ve Savcılar Yüksek Kurulunca yetkilendirme yapılıncaya kadar, yargı çevresindeki Cumhuriyet savcıları arasından, ağır ceza Cumhuriyet başsavcısı tarafından görevlendirilir.",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2802&MevzuatTur=1&MevzuatTertip=5",
+    "pasif": true,
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-adl-2802-onuncu-ckkstd40-0070",
@@ -83220,9 +83222,17 @@
       {
         "kanun": "2802",
         "madde": "113"
+      },
+      {
+        "kanun": "2802",
+        "madde": "116"
+      },
+      {
+        "kanun": "2802",
+        "madde": "117"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/",
+    "kaynak": "2802 sayılı Hâkimler ve Savcılar Kanunu",
     "soru": "2802 sayılı Hâkimler ve Savcılar Kanununun Onuncu Kısmı hükümlerine göre, adalet teşkilatındaki görevliler hakkında;\nI. Adli ve idari yargı adalet komisyonları ayrı ayrı kurulur ve her birinde birer büro bulunur.\nII. Bu kısımda yazılı memurların görevlerinden doğan suçlarından dolayı Cumhuriyet savcılığınca doğrudan doğruya genel hükümler dairesinde soruşturma yapılır.\nIII. Zabıt kâtibi ve mübaşirlerin resmî kıyafetleri Hâkimler ve Savcılar Kurulunca sağlanır.\n**ifadelerinden hangileri doğrudur?**",
     "dogru": [
       "I ve II"
@@ -83235,7 +83245,8 @@
     ],
     "aciklama": "2802 s.K. m. 113 gereği adli ve idari komisyonlar ayrı kurulur ve büro bulunur (I doğru). m. 116 gereği görev suçlarında Cumhuriyet savcılığınca doğrudan genel hükümler uygulanır (II doğru). m. 117 gereği kıyafetler Adalet Bakanlığınca sağlanır (III yanlış).",
     "guven": 90,
-    "mevzuatAlinti": "2802 s.K. m. 113: a) Adli yargı ilk derece mahkemesi adalet komisyonları: Ağır ceza mahkemelerinin bulunduğu yerlerde; başkanı ve bir asıl, bir yedek üyesi Hakimler ve Savcılar Kurulunca belirlenecek hakimler ile o yer Cumhuriyet savcısından oluşur. Başkanın yokluğunda komisyona asıl üye başkanlık eder. Asıl üyenin komisyona başkanlık etmesi veya yokluğunda yedek üye, Cumhuriyet başsavcısının yokluğunda ise kendisine vekalet eden Cumhuriyet savcısı komisyona katılır. b) İdari yargı adalet komisyonları: Bölge idare mahkemelerinin bulunduğu yerlerde; bölge idare mahkemesi başkanının başkanlığında, iki asıl ve bir yedek üyesi Hakimler ve Savcılar Kurulunca belirlenecek idari yargı hakimlerinden oluşur. Başkanın yokluğunda komisyona kıdemli asıl üye başkanlık eder. Üyelerden birinin komisyona başkanlık etmesi veya yokluğunda yedek üye komisyona katılır. (a) ve (b) bentlerinin ikinci paragraflarında belirtilen üyelerin de yokluğu hâlinde, birinci sınıfa ayrılma incelemesine tâbi tutulup da ayrılamayanlar hariç, en kıdemli hâkimden başlayarak komisyon oluşturulur. Bu durumda kıdemli olan, komisyona başkanlık eder. Adalet komisyonlarında, bir yazı işleri müdürü ile yeteri kadar memurdan oluşan birer büro bulunur."
+    "mevzuatAlinti": "Madde 113 – a) Adli yargı ilk derece mahkemesi adalet komisyonları: Ağır ceza mahkemelerinin bulunduğu yerlerde; başkanı ve bir asıl, bir yedek üyesi Hakimler ve Savcılar Yüksek Kurulunca belirlenecek hakimler ile o yer Cumhuriyet savcısından oluşur.\nb) İdari yargı adalet komisyonları: Bölge idare mahkemelerinin bulunduğu yerlerde; bölge idare mahkemesi başkanının başkanlığında, iki asıl ve bir yedek üyesi Hakimler ve Savcılar Yüksek Kurulunca belirlenecek idari yargı hakimlerinden oluşur.\nAdalet komisyonlarında, bir yazı işleri müdürü ile yeteri kadar memurdan oluşan birer büro bulunur.\nMadde 116 – Bu kısımda yazılı memurların görevlerinden doğan suçlarından dolayı bulundukları yer Cumhuriyet savcılığınca doğrudan doğruya genel hükümler dairesinde soruşturma ve kovuşturma yapılır.\nMadde 117 – Zabıt katipleri ile mübaşirlerin görev sırasında giyecekleri resmi kıyafetlerin şekli, bunların giyilme zamanı ve yerleri ile yenilenme süreleri Adalet Bakanlığınca çıkarılacak yönetmelikte düzenlenir. Kıyafetler Bakanlıkça sağlanır.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2802&MevzuatTur=1&MevzuatTertip=5"
   },
   {
     "id": "eh-adl-2802-onuncu-ckkstd40-0073",
@@ -83253,7 +83264,7 @@
         "madde": "113"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/",
+    "kaynak": "2802 sayılı Hâkimler ve Savcılar Kanunu",
     "soru": "**2802 sayılı Hâkimler ve Savcılar Kanununun Onuncu Kısmı hükümlerine göre, aşağıdaki seçeneklerden hangisinde adli ve idari yargı adalet komisyonlarının kuruluş yerleri doğru eşleştirilmiştir?**",
     "dogru": [
       "Adli: ağır ceza mahkemesinin bulunduğu yer — İdari: bölge idare mahkemesinin bulunduğu yer"
@@ -83266,7 +83277,8 @@
     ],
     "aciklama": "İlgili madde: 2802 sayılı Hâkimler ve Savcılar Kanunu m.113.\nHükmün özü: Adli komisyon ağır ceza, idari komisyon bölge idare mahkemesi bulunan yerde kurulur.\nNerede karışır: Kuruluş yerini il merkezi veya üst mahkeme adıyla karıştırmayın.\nAklında kalsın: Adli=ağır ceza; idari=bölge idare.\nSoru tekniği: Karşılaştırma / çapraz hüküm | Zorluk: Orta",
     "guven": 90,
-    "mevzuatAlinti": "2802 s.K. m. 113: a) Adli yargı ilk derece mahkemesi adalet komisyonları: Ağır ceza mahkemelerinin bulunduğu yerlerde; başkanı ve bir asıl, bir yedek üyesi Hakimler ve Savcılar Kurulunca belirlenecek hakimler ile o yer Cumhuriyet savcısından oluşur. Başkanın yokluğunda komisyona asıl üye başkanlık eder. Asıl üyenin komisyona başkanlık etmesi veya yokluğunda yedek üye, Cumhuriyet başsavcısının yokluğunda ise kendisine vekalet eden Cumhuriyet savcısı komisyona katılır. b) İdari yargı adalet komisyonları: Bölge idare mahkemelerinin bulunduğu yerlerde; bölge idare mahkemesi başkanının başkanlığında, iki asıl ve bir yedek üyesi Hakimler ve Savcılar Kurulunca belirlenecek idari yargı hakimlerinden oluşur. Başkanın yokluğunda komisyona kıdemli asıl üye başkanlık eder. Üyelerden birinin komisyona başkanlık etmesi veya yokluğunda yedek üye komisyona katılır. (a) ve (b) bentlerinin ikinci paragraflarında belirtilen üyelerin de yokluğu hâlinde, birinci sınıfa ayrılma incelemesine tâbi tutulup da ayrılamayanlar hariç, en kıdemli hâkimden başlayarak komisyon oluşturulur. Bu durumda kıdemli olan, komisyona başkanlık eder. Adalet komisyonlarında, bir yazı işleri müdürü ile yeteri kadar memurdan oluşan birer büro bulunur."
+    "mevzuatAlinti": "a) Adli yargı ilk derece mahkemesi adalet komisyonları: Ağır ceza mahkemelerinin bulunduğu yerlerde; başkanı ve bir asıl, bir yedek üyesi Hakimler ve Savcılar Yüksek Kurulunca belirlenecek hakimler ile o yer Cumhuriyet savcısından oluşur.\nb) İdari yargı adalet komisyonları: Bölge idare mahkemelerinin bulunduğu yerlerde; bölge idare mahkemesi başkanının başkanlığında, iki asıl ve bir yedek üyesi Hakimler ve Savcılar Yüksek Kurulunca belirlenecek idari yargı hakimlerinden oluşur.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2802&MevzuatTur=1&MevzuatTertip=5"
   },
   {
     "id": "eh-adl-2802-onuncu-ckkstd40-0074",
@@ -83275,7 +83287,7 @@
     "bolum": "yargi:komisyon-orgut",
     "seviye": "orta",
     "tur": "madde",
-    "surum": "2026-12-06",
+    "surum": "2026-12-28",
     "kaynakTuru": "arsiv-uyarlama",
     "madde": "2802 m. 113",
     "maddeler": [
@@ -83284,20 +83296,24 @@
         "madde": "113"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/",
-    "soru": "**2802 sayılı Hâkimler ve Savcılar Kanununun Onuncu Kısmı hükümlerine göre, aşağıdaki seçeneklerden hangisinde adli ve idari komisyonların hâkim üye yapısı doğru karşılaştırılmıştır?**",
+    "kaynak": "2802 sayılı Hâkimler ve Savcılar Kanunu",
+    "soru": "Bir çizelgede adli yargı ilk derece mahkemesi adalet komisyonu ile idari yargı adalet komisyonunun hâkim üyeleri karşılaştırılacaktır. Başkanlar çizelgeye alınmayacaktır. **2802 sayılı Hâkimler ve Savcılar Kanunu’na göre asıl ve yedek hâkim sayıları hangi seçenekte doğru gösterilmiştir?**",
     "dogru": [
-      "Adli: 1 asıl + 1 yedek hâkim — İdari: 2 asıl + 1 yedek idari yargı hâkimi"
+      "Adli yargıda 1 asıl ve 1 yedek, idari yargıda 2 asıl ve 1 yedek"
     ],
     "yanlis": [
-      "Adli: 2 asıl + 1 yedek — İdari: 1 asıl + 1 yedek",
-      "Her ikisi: 2 asıl + 2 yedek",
-      "Adli: 1 asıl + savcı, yedek yok — İdari: 1 asıl + 1 yedek",
-      "Adli: 3 asıl — İdari: 3 asıl"
+      "Adli yargıda 2 asıl ve 1 yedek, idari yargıda 1 asıl ve 1 yedek",
+      "Adli yargıda 1 asıl ve 2 yedek, idari yargıda 2 asıl ve 1 yedek",
+      "Adli yargıda 1 asıl ve 1 yedek, idari yargıda 1 asıl ve 2 yedek",
+      "Adli yargıda 2 asıl ve 1 yedek, idari yargıda 2 asıl ve 1 yedek",
+      "Adli yargıda 1 asıl ve 1 yedek, idari yargıda 2 asıl ve 2 yedek"
     ],
-    "aciklama": "İlgili madde: 2802 sayılı Hâkimler ve Savcılar Kanunu m.113.\nHükmün özü: 113'te adli komisyonda 1+1; idari komisyonda 2+1 hâkim üye düzeni vardır.\nNerede karışır: Savcılık unsuru ayrıca değerlendirilir.\nAklında kalsın: 1+1 / 2+1.\nSoru tekniği: Karşılaştırma / çapraz hüküm | Zorluk: Orta",
-    "guven": 90,
-    "mevzuatAlinti": "2802 s.K. m. 113: a) Adli yargı ilk derece mahkemesi adalet komisyonları: Ağır ceza mahkemelerinin bulunduğu yerlerde; başkanı ve bir asıl, bir yedek üyesi Hakimler ve Savcılar Kurulunca belirlenecek hakimler ile o yer Cumhuriyet savcısından oluşur. Başkanın yokluğunda komisyona asıl üye başkanlık eder. Asıl üyenin komisyona başkanlık etmesi veya yokluğunda yedek üye, Cumhuriyet başsavcısının yokluğunda ise kendisine vekalet eden Cumhuriyet savcısı komisyona katılır. b) İdari yargı adalet komisyonları: Bölge idare mahkemelerinin bulunduğu yerlerde; bölge idare mahkemesi başkanının başkanlığında, iki asıl ve bir yedek üyesi Hakimler ve Savcılar Kurulunca belirlenecek idari yargı hakimlerinden oluşur. Başkanın yokluğunda komisyona kıdemli asıl üye başkanlık eder. Üyelerden birinin komisyona başkanlık etmesi veya yokluğunda yedek üye komisyona katılır. (a) ve (b) bentlerinin ikinci paragraflarında belirtilen üyelerin de yokluğu hâlinde, birinci sınıfa ayrılma incelemesine tâbi tutulup da ayrılamayanlar hariç, en kıdemli hâkimden başlayarak komisyon oluşturulur. Bu durumda kıdemli olan, komisyona başkanlık eder. Adalet komisyonlarında, bir yazı işleri müdürü ile yeteri kadar memurdan oluşan birer büro bulunur."
+    "aciklama": "2802 sayılı Hâkimler ve Savcılar Kanunu’nun 113. maddesine göre başkan dışında adli yargı komisyonunda bir, idari yargı komisyonunda iki asıl hâkim bulunur. Her iki komisyonda da birer yedek hâkim vardır. Adli yargı komisyonundaki Cumhuriyet savcısını hâkim sayısına eklemek asıl üye sayısını yanlışlıkla ikiye çıkarır.",
+    "mevzuatAlinti": "a) Adli yargı ilk derece mahkemesi adalet komisyonları: Ağır ceza mahkemelerinin bulunduğu yerlerde; başkanı ve bir asıl, bir yedek üyesi Hakimler ve Savcılar Yüksek Kurulunca belirlenecek hakimler ile o yer Cumhuriyet savcısından oluşur.\nb) İdari yargı adalet komisyonları: Bölge idare mahkemelerinin bulunduğu yerlerde; bölge idare mahkemesi başkanının başkanlığında, iki asıl ve bir yedek üyesi Hakimler ve Savcılar Yüksek Kurulunca belirlenecek idari yargı hakimlerinden oluşur.",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2802&MevzuatTur=1&MevzuatTertip=5",
+    "pasif": true,
+    "pasifNeden": "yeniden-inceleme-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-adl-2802-onuncu-ckkstd40-0075",

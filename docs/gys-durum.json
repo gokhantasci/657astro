@@ -2,23 +2,23 @@
   "tarih": "2026-12-28",
   "testNotu": null,
   "toplam": {
-    "toplam": 38072,
-    "aktif": 18247,
-    "pasif": 19825,
+    "toplam": 38092,
+    "aktif": 18245,
+    "pasif": 19847,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18247
+    "benzersizAktif": 18245
   },
   "paketDogrulama": {
-    "aktif": 18247,
-    "kaynakSha256": "ec50d6ff0a468f9805ea86205264bdc310de7a3456f6c3c2de75d787901a0616",
-    "paketSha256": "ec50d6ff0a468f9805ea86205264bdc310de7a3456f6c3c2de75d787901a0616"
+    "aktif": 18245,
+    "kaynakSha256": "6250eb9ce8dd950566d17c96bc8ec0194b516e263fbbbe65cb8d22d0377f50f7",
+    "paketSha256": "6250eb9ce8dd950566d17c96bc8ec0194b516e263fbbbe65cb8d22d0377f50f7"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1133,
     "(belirtilmemiş)": 1595,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
     "sistemde-tekrar": 408,
-    "puanlama-bekliyor": 532,
+    "puanlama-bekliyor": 552,
     "kapsam-disi": 167,
     "tekrar": 2,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14276,
@@ -59,7 +59,7 @@
     "tebligat-yonetmeligi-kaynak-incelemede": 141,
     "mukerrer-soru-koku-yeniden-yazim-bekliyor": 6,
     "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
-    "yeniden-inceleme-bekliyor": 362,
+    "yeniden-inceleme-bekliyor": 364,
     "kapsam-disi-2828-dogrulama-bekliyor": 23,
     "kaynak-yeniden-kullanim-izni-bekliyor": 179,
     "pilot-bagimsiz-elektronik-tebligat-kapsami-belirsiz": 1,
@@ -250,12 +250,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-cte-gozlem.json",
-      "toplam": 141,
+      "toplam": 161,
       "aktif": 0,
-      "pasif": 141,
+      "pasif": 161,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 141
+        "puanlama-bekliyor": 161
       }
     },
     {
@@ -568,8 +568,8 @@
     {
       "dosya": "gys-sorular-eh-yargi.json",
       "toplam": 2531,
-      "aktif": 2223,
-      "pasif": 308,
+      "aktif": 2221,
+      "pasif": 310,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "kaynak-cevap-anlam-denetimi-bekliyor": 4,
@@ -583,7 +583,7 @@
         "k955-cmk-253-3-bagimsiz-kabul-bekliyor": 1,
         "puanlama-bekliyor: PUAN (Claude) 25.12 düzeltmesi, farklı modelle doğrulanacak": 2,
         "denetim-bulgusu": 1,
-        "yeniden-inceleme-bekliyor": 1
+        "yeniden-inceleme-bekliyor": 3
       }
     },
     {
