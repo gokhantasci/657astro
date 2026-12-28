@@ -56,3 +56,19 @@ test('kriterler sayfası hatayı ve barajı resmî kurala göre hesaplar', async
   await page.getByLabel('Doğru kelime').fill('80');
   await expect(gecer).toContainText('10 doğru kelime daha gerekir');
 });
+
+test('metin ilerledikçe yazılan kelime görünür kalır', async ({ page }) => {
+  await page.route('**/_657-servis/api/**', (r) => r.fulfill({ json: {} }));
+  await page.goto('/on-parmak-app/hiz-testi/?grup=pgm-2026&metin=2');
+  await page.locator('[data-ht-style="klasik"]').click();
+  await page.locator('[data-ht-start]').click();
+  const kaynak = page.locator('#htSource [data-ht-wi]');
+  const kelimeler = await kaynak.allTextContents();
+  const son = Math.floor(kelimeler.length * 0.8);
+  await page.locator('#htInput').fill(kelimeler.slice(0, son).join(' ') + ' ');
+  await expect(kaynak.nth(son)).toBeInViewport({ ratio: 1 });
+  expect(await kaynak.nth(son).evaluate((el) => {
+    const k = el.parentElement!.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return r.top >= k.top && r.bottom <= k.bottom;
+  })).toBe(true);
+});

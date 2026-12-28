@@ -844,6 +844,9 @@ if (root) {
           const sty = i === idx ? 'background:var(--op-tint);color:var(--op-accent);outline:1px solid var(--op-accent);font-weight:650' : (i < idx ? (uw[i] === w ? 'color:var(--op-good)' : 'color:var(--op-bad)') : '');
           return `<span data-ht-wi="${i}" style="display:inline-block;padding:1px 4px;border-radius:4px;margin:0 1px;${sty}">${esc(w)}</span>`;
         }).join(' ');
+        // Kutu kendiliğinden kaymaz: yazılan kelimenin satırı üstten ikinci sırada tutulur.
+        const simdiki = src.querySelector<HTMLElement>(`[data-ht-wi="${idx}"]`);
+        if (simdiki) src.scrollTop += simdiki.getBoundingClientRect().top - src.getBoundingClientRect().top - simdiki.offsetHeight * 1.5;
         updatePaceCaret();
       }
     }
