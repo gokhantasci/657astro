@@ -2,25 +2,25 @@
   "tarih": "2026-12-28",
   "testNotu": null,
   "toplam": {
-    "toplam": 38255,
-    "aktif": 18192,
-    "pasif": 20063,
+    "toplam": 38265,
+    "aktif": 18186,
+    "pasif": 20079,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18192
+    "benzersizAktif": 18186
   },
   "paketDogrulama": {
-    "aktif": 18192,
-    "kaynakSha256": "bbddf73ca7d2df29b8db618f0e49550b98e81cb611e720db63ed28420ca4b202",
-    "paketSha256": "bbddf73ca7d2df29b8db618f0e49550b98e81cb611e720db63ed28420ca4b202"
+    "aktif": 18186,
+    "kaynakSha256": "c0c28e7bfb72ef02e1eaa1c0656eca204487018a9974d70c5a6c6213fc6ad058",
+    "paketSha256": "c0c28e7bfb72ef02e1eaa1c0656eca204487018a9974d70c5a6c6213fc6ad058"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1125,
+    "guven-esigi-altinda": 1124,
     "(belirtilmemiş)": 1594,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "sistemde-tekrar": 428,
-    "puanlama-bekliyor": 714,
+    "sistemde-tekrar": 426,
+    "puanlama-bekliyor": 724,
     "kapsam-disi": 167,
-    "yeniden-inceleme-bekliyor": 407,
+    "yeniden-inceleme-bekliyor": 417,
     "tekrar": 2,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14273,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 34,
@@ -39,7 +39,7 @@
     "tekrar-eden-soru-k1114": 6,
     "resmi-madde-eslesmesi-bekliyor": 21,
     "gecici-madde-guncellik-denetimi-bekliyor": 2,
-    "mukerrer-soru": 28,
+    "mukerrer-soru": 27,
     "sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 149,
     "sistemde-tekrar: 170/1 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 64,
     "sistemde-tekrar: 154/2 sayılı Genelgenin aynı hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor": 43,
@@ -209,12 +209,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-adalet-5237.json",
-      "toplam": 10,
+      "toplam": 20,
       "aktif": 0,
-      "pasif": 10,
+      "pasif": 20,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 10
+        "puanlama-bekliyor": 20
       }
     },
     {
@@ -495,17 +495,17 @@
     {
       "dosya": "gys-sorular-eh-eksik-dersler.json",
       "toplam": 756,
-      "aktif": 613,
-      "pasif": 143,
+      "aktif": 607,
+      "pasif": 149,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 66,
+        "guven-esigi-altinda": 65,
         "resmi-madde-eslesmesi-bekliyor": 21,
         "gecici-madde-guncellik-denetimi-bekliyor": 2,
         "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 4,
-        "sistemde-tekrar": 26,
-        "mukerrer-soru": 12,
-        "yeniden-inceleme-bekliyor": 12
+        "sistemde-tekrar": 24,
+        "mukerrer-soru": 11,
+        "yeniden-inceleme-bekliyor": 22
       }
     },
     {

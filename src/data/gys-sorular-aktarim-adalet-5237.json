@@ -387,5 +387,384 @@
     "uretenModel": "gpt-6-codex",
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-011",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "madde",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 61/6",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "61",
+        "fikra": "6"
+      }
+    ],
+    "soru": "**5237 sayılı Türk Ceza Kanunu’na göre hapis ve adli para cezalarının hesabında __sırasıyla__ hangi birimlerin altında kalan artık kısımlar __infaz edilmez__?**",
+    "dogru": [
+      "Bir gün ve bir Türk lirası"
+    ],
+    "yanlis": [
+      "Bir gün ve beş Türk lirası",
+      "İki gün ve bir Türk lirası",
+      "Üç gün ve beş Türk lirası",
+      "Bir ay ve on Türk lirası"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 61. maddesinin altıncı fıkrası hapis cezasında bir günü, adli para cezasında bir Türk lirasını esas alır. Bu birimlerin altında kalan kısımlar hesaba katılmaz. Hapis süresinin ay olarak da ifade edilebilmesi, bir aydan kısa sürelerin tamamını kapsam dışına çıkarmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(6) Hapis cezasının süresi gün, ay ve yıl hesabıyla belirlenir. Bir gün, yirmidört saat; bir ay, otuz gündür. Yıl, resmi takvime göre hesap edilir. Hapis cezası için bir günün, adlî para cezası için bir Türk Lirasının artakalanı hesaba katılmaz ve bu cezalar infaz edilmez.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60640"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-012",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 62/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "62",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Süreli hapis cezasına hükmeden mahkeme, fail lehine takdiri indirim nedenlerinin bulunduğuna karar vermiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme bu cezayı __en fazla__ hangi oranda indirebilir?**",
+    "dogru": [
+      "1/6"
+    ],
+    "yanlis": [
+      "1/5",
+      "1/4",
+      "1/3",
+      "1/2"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 62. maddesi, süreli hapis cezasında takdiri indirimin üst sınırını altıda bir olarak belirler. Hâkim daha düşük bir oran seçebilir. Beşte bir oranı bu sınırı aşar.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Madde 62- (1) Fail yararına cezayı hafifletecek takdiri nedenlerin varlığı halinde, ağırlaştırılmış müebbet hapis cezası yerine, müebbet hapis; müebbet hapis cezası yerine,\nyirmibeş yıl hapis cezası verilir. Diğer cezaların altıda birine kadarı indirilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60645"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-013",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Önödeme teklifini alan fail süresinde taksit talep etmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre Cumhuriyet savcısının belirleyeceği ödeme planı nasıl olmalıdır?**",
+    "dogru": [
+      "Birer ay arayla üç eşit taksit"
+    ],
+    "yanlis": [
+      "Birer ay arayla dört eşit taksit",
+      "İkişer ay arayla üç eşit taksit",
+      "İkişer ay arayla dört eşit taksit",
+      "Üçer ay arayla iki eşit taksit"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin ilk fıkrası uyarınca taksit talebi üzerine tutar üç eşit parçaya ayrılır. Ödemeler arasında birer ay bulunur. Taksit sayısını üç tutup aralığı iki aya çıkarmak da kanundaki plana aykırıdır.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Soruşturma giderleri ile birlikte, Cumhuriyet savcılığınca yapılacak tebliğ üzerine on gün içinde ödediği takdirde hakkında kamu davası açılmaz. (Ek cümleler:17/10/2019- 7188/16 md.) Failin on gün içinde talep etmesi koşuluyla bu miktarın birer ay ara ile üç eşit taksit hâlinde ödenmesine Cumhuriyet savcısı tarafından karar verilir. Taksitlerin süresinde ödenmemesi hâlinde önödeme hükümsüz kalır ve soruşturmaya devam edilir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "ST:115228"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-014",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Cumhuriyet savcısı önödeme tutarının taksitle ödenmesine karar vermiştir. Fail ilk taksiti ödemiş, ikinci taksiti süresinde yatırmamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu aksamanın sonucu nedir?**",
+    "dogru": [
+      "Önödeme hükümsüz kalır ve soruşturma sürer."
+    ],
+    "yanlis": [
+      "Ödenmeyen taksit son taksitin tutarına eklenir.",
+      "Soruşturma son taksitin vadesine kadar durur.",
+      "Kalan tutar için yeni bir ödeme takvimi düzenlenir.",
+      "İlk taksit oranında kovuşturmaya yer olmadığına karar verilir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin ilk fıkrasında taksitlerin zamanında ödenmesi şarttır. İlk ödemenin yapılması sonraki gecikmeyi telafi etmez. Önödeme geçerliliğini kaybeder ve son vade beklenmeden soruşturmaya devam edilir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "Soruşturma giderleri ile birlikte, Cumhuriyet savcılığınca yapılacak tebliğ üzerine on gün içinde ödediği takdirde hakkında kamu davası açılmaz. (Ek cümleler:17/10/2019- 7188/16 md.) Failin on gün içinde talep etmesi koşuluyla bu miktarın birer ay ara ile üç eşit taksit hâlinde ödenmesine Cumhuriyet savcısı tarafından karar verilir. Taksitlerin süresinde ödenmemesi hâlinde önödeme hükümsüz kalır ve soruşturmaya devam edilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-015",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Kasten işlenen bir suçta önödeme üzerine kovuşturmaya yer olmadığına karar verilmiştir. Fail üç yıl sonra önödemeye tabi başka bir kasıtlı suç işlemiştir. İki suç da özel olarak sayılan suçlar dışındadır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre yeni suç için teklif edilecek önödeme miktarı nasıl belirlenir?**",
+    "dogru": [
+      "Yarı oranında artırılır."
+    ],
+    "yanlis": [
+      "Üçte bir oranında artırılır.",
+      "Dörtte bir oranında artırılır.",
+      "Önceki ödeme tutarı düşülür.",
+      "İlk teklifin tutarı aynen alınır."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin ilk fıkrasında beş yıllık süre önceki karar tarihinden itibaren işler. Yeni kasıtlı suç üçüncü yılda işlendiği için bu suç üzerinden hesaplanan tutara yarısı eklenir. Önceki dosyada ödenen miktar yeni borçtan düşülmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(Ek cümle: 24/11/2016-6763/12 md.) Taksirli suçlar hariç olmak üzere, önödemeye bağlı olarak kovuşturmaya yer olmadığına veya kamu davasının düşmesine karar verildiği tarihten itibaren beş yıl içinde önödemeye tabi bir suçu işleyen faile bu fıkra uyarınca teklif edilecek önödeme miktarı yarı oranında artırılır.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40046",
+      "KS:60717"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-016",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/5",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "5"
+      }
+    ],
+    "soru": "Önödeme nedeniyle kamu davası açılmamıştır. Suçtan zarar gören, malını geri isteyip isteyemeyeceğini sormaktadır. Dosyada müsadere konusu da gündemdedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre önödemenin malın geri alınmasına ve müsadereye ilişkin hükümlere etkisi nedir?**",
+    "dogru": [
+      "Her iki konuya ilişkin hükümleri de etkilemez."
+    ],
+    "yanlis": [
+      "Malın geri alınması için ceza davasının açılması gerekir.",
+      "Müsadere hükümleri ödeme tarihinden itibaren askıya alınır.",
+      "Malın geri alınması önödeme tutarıyla sınırlı kalır.",
+      "Ödeme her iki konudaki işlemleri de sona erdirir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin beşinci fıkrası, kamu davası açılmasa da malın geri alınmasına ve müsadereye ilişkin hükümleri saklı tutar. Bu nedenle iade istemi için ceza davası açılması beklenmez. Müsadere konusunda da kendi koşulları değerlendirilir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(5) Bu madde gereğince kamu davasının açılmaması veya ortadan kaldırılması, kişisel hakkın istenmesine, malın geri alınmasına ve müsadereye ilişkin hükümleri etkilemez.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt",
+      "sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:60719",
+      "ST:130820"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-017",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/2,3",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75"
+      }
+    ],
+    "soru": "Savcılık önödeme işlemini yapmadan dava açmıştır. Mahkeme, suçun önödeme kapsamında olduğunu belirlemiştir. Fail hâkimin bildirimi üzerine belirlenen parayı yargılama giderleriyle birlikte usulüne uygun ödemiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu ödemenin yargılamaya etkisi nedir?**",
+    "dogru": [
+      "Kamu davası düşer."
+    ],
+    "yanlis": [
+      "Kamu davası durur.",
+      "Sanık beraat eder.",
+      "Davanın reddine karar verilir.",
+      "Dosya savcılığa iade edilir."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin üçüncü fıkrası, önödeme yapılmadan dava açılmışsa ikinci fıkradaki usulü devreye sokar. Hâkim bildirimi sonrasında gerekli tutar giderlerle birlikte ödendiğinde dava düşer. Dava zaten açıldığı için soruşturma aşamasındaki usule geri dönülmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Özel kanun hükümleri gereğince işin doğrudan mahkemeye intikal etmesi halinde de fail, hakim tarafından yapılacak bildirim üzerine birinci fıkra hükümlerine göre saptanacak miktardaki parayı yargılama giderleriyle birlikte ödediğinde kamu davası düşer. (3) Cumhuriyet savcılığınca madde kapsamına giren suç nedeniyle önödeme işlemi yapılmadan dava açılması veya dava konusu fiilin niteliğinin değişmesi suretiyle madde kapsamına giren bir suça dönüşmesi halinde de yukarıdaki fıkra uygulanır.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-018",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/4",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "4"
+      }
+    ],
+    "soru": "Bir suçta hapis cezası ile adli para cezasından sadece biri uygulanabilmektedir. Önödeme tutarının adli para cezası üzerinden belirlenmesi için hapis cezasının üst sınırı incelenmektedir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre bu kuralın uygulanabilmesi için hapis cezasının üst sınırı __en fazla__ kaç ay olabilir?**",
+    "dogru": [
+      "6"
+    ],
+    "yanlis": [
+      "1",
+      "3",
+      "9",
+      "12"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin dördüncü fıkrasında seçimlik yaptırımlar için altı aylık üst sınır öngörülür. Üst sınırın tam altı ay olması yeterlidir. Değerlendirme suçun kanuni cezası üzerinden yapılır, hâkimin verebileceği somut ceza üzerinden yapılmaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(4) Suçla ilgili kanun maddesinde yukarı sınırı altı ayı aşmayan hapis cezası veya adlî para cezasından yalnız birinin uygulanabileceği hallerde ödenmesi gereken miktar, yukarıdaki fıkralara göre adlî para cezası esas alınarak belirlenir.",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "KS:40087",
+      "KS:60720"
+    ]
+  },
+  {
+    "id": "akt-adalet-5237-019",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/1",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "1"
+      }
+    ],
+    "soru": "Bir suç için hapis cezasıyla birlikte alt ve üst sınırı bulunan adli para cezası öngörülmüştür. Önödeme teklifinde hapis cezasına karşılık gelen tutar hesaplanmıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre soruşturma giderleri dışında bu tutara hangi değer eklenmelidir?**",
+    "dogru": [
+      "Adli para cezasının aşağı sınırı"
+    ],
+    "yanlis": [
+      "Adli para cezasının yukarı sınırı",
+      "Adli para cezasının iki sınırının ortalaması",
+      "Hapis cezasının parasal karşılığının yarısı",
+      "Adli para cezasının üst sınırının yarısı"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin ilk fıkrasına göre birlikte öngörülen iki yaptırımın karşılığı toplanır. Hapis cezasına karşılık gelen tutara adli para cezasının alt sınırı eklenir. İki sınırın ortalamasını almak kanundaki hesap yöntemini değiştirir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "a) Adlî para cezası maktu ise bu miktarı, değilse aşağı sınırını, b) Hapis cezasının aşağı sınırının karşılığı olarak her gün için yüz Türk Lirası üzerinden bulunacak miktarı, c) Hapis cezası ile birlikte adlî para cezası da öngörülmüş ise, hapis cezası için bu fıkranın (b) bendine göre belirlenecek miktar ile adlî para cezasının aşağı sınırını, Soruşturma giderleri ile birlikte, Cumhuriyet savcılığınca yapılacak tebliğ üzerine on gün içinde ödediği takdirde hakkında kamu davası açılmaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-020",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-28",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 75/7",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "75",
+        "fikra": "7"
+      }
+    ],
+    "soru": "Önödeme üzerine verilen düşme kararı buna özgü sisteme kaydedilmiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre hangi talep bu kaydın kanunda belirtilen amaçla kullanılmasına imkân verir?**",
+    "dogru": [
+      "Cumhuriyet savcısının bir soruşturmayla bağlantılı talebi"
+    ],
+    "yanlis": [
+      "Disiplin kurulunun yürüttüğü idari incelemeye ilişkin talebi",
+      "İşverenin işe alım sırasında aday hakkında bilgi edinme talebi",
+      "Baronun mesleğe kabul işlemleri kapsamında yaptığı başvuru",
+      "İdarenin personel nakline ilişkin değerlendirme talebi"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 75. maddesinin yedinci fıkrasında kayda erişim, talepte bulunan merci ve işlemin amacıyla sınırlandırılmıştır. Cumhuriyet savcısı, hâkim veya mahkeme kaydı bir soruşturma ya da kovuşturmayla bağlantılı olarak isteyebilir. İdari inceleme yürüten disiplin kurulu bu merciler arasında yer almaz.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(7) (Ek: 24/11/2016-6763/12 md.) Ödemede bulunulması üzerine verilen kovuşturmaya yer olmadığına dair kararlar ile düşme kararları, bunlara mahsus bir sisteme kaydedilir. Bu kayıtlar, ancak bir soruşturma veya kovuşturmayla bağlantılı olarak Cumhuriyet savcısı, hâkim veya mahkeme tarafından istenmesi hâlinde, bu maddede belirtilen amaç için kullanılabilir.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]

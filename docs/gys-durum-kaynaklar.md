@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 28.12.2026 · [TCK ve önödeme](gys-daimi/2026-12-28-tck-onodeme.md) incelemesinde altı etkin kayıt düzeltme sonrası pasife alındı. Etkinleştirme yapılmadı.
+
 - 28.12.2026 · [TCK 63–74](gys-daimi/2026-12-28-tck-63-74.md) incelemesinde 12 etkin soru yeniden yazılıp pasife alındı. Etkinleştirme yapılmadı.
 
 - 28.12.2026 · [İşyurtları m. 39–64](gys-daimi/2026-12-28-isyurtlari-ihale.md) tarandı. Etkin paket değişmedi.
@@ -70,6 +72,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 28.12.2026 · 10 eski soru yeniden yazıldı. 6 uyarlama ve 4 özgün soru eklendi. 20 kayıt pasif. 16 KS kaynak metni puanlandı.
+
 - 28.12.2026 · 13 KS ve 11 ST kimliği eşleştirildi. 12 düzeltme, 8 yeni uyarlama ve 2 özgün soru bağımsız inceleme bekliyor.
 
 - 28.12.2026 · 103–126 pasif eklendi. 106 arşiv kaydından 23 uyarlama ve bir özgün soru hazırlandı. 25 KS metni puanlandı.
@@ -124,6 +128,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 28.12.2026 · KS 60634–60639 ve TCK m. 57–58 eşleştirmesi, farklı sağlayıcıyla kör çözüm bekliyor.
 
 - 28.12.2026 · KS 61374–61453 kapsam dışında. TCK olumsuz kökleri, önödeme ve KS 60648 öncesi incelenecek.
 
@@ -186,6 +192,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 28.12.2026 · 38.265 toplam, 18.186 etkin, 20.079 pasif. Paket doğrulaması, 86 test ve 7 ek kontrol geçti. Kapsam ve genel doğrulama hataları değişmedi.
 
 - 28.12.2026 · 38.255 toplam, 18.192 etkin, 20.063 pasif. Paket doğrulaması, 86 test ve 7 ek kontrol geçti. 845 kapsam ihlali ve genel doğrulama hataları sürüyor.
 
