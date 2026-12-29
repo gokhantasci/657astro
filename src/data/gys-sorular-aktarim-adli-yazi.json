@@ -711,5 +711,209 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adli-yazi-bam-0019",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 48, 89",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "48"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "89"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinin istinaf işlerine ilişkin kayıt listesinde vezne, zimmet ve muhabere kayıtları yer almaktadır. Bir görevli, hukuk dairelerine özgü listede görünmeyen iki kaydın silinmesini önermiştir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre bu üç kaydın dayanağı nasıl ayrılır?**",
+  "dogru": [
+   "Vezne hukuk dairesi listesinde, zimmet ve muhabere ortak kayıtlardadır."
+  ],
+  "yanlis": [
+   "Zimmet hukuk dairesi listesinde, vezne ve muhabere ortak kayıtlardadır.",
+   "Muhabere hukuk dairesi listesinde, vezne ve zimmet ortak kayıtlardadır.",
+   "Vezne ve zimmet hukuk dairesi listesinde, muhabere ortak kayıtlardadır.",
+   "Zimmet ve muhabere hukuk dairesi listesinde, vezne ortak kayıtlardadır."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 48. maddesi hukuk dairesi için vezne kaydını sayar. 89. madde ise daireleri de kapsayan ortak listeye zimmet ve muhabereyi alır. Bu iki kayıt özel listede görülmese de dairede tutulmalıdır.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 48 – (1) Hukuk dairelerinde; a) Esas kaydı, b) Duruşma ve keşif günleri kaydı, c) Karar kaydı, ç) Uyuşmazlığın giderilmesi başvuru kaydı, d) İstinabe kaydı, e) Temyiz kaydı, f) Değişik işler kaydı, g) Posta mutemet kaydı, ğ) Dağıtım kaydı, h) Vezne kaydı, ı) Taşra temyiz kaydı, i) Dava nakil istekleri kaydı, j) Harç tahsil müzekkeresi kaydı, k) Kıymetli evrak ve eşya kaydı, l) Sosyal inceleme-görüşme rapor kaydı, tutulması zorunludur. Madde 89 – (1) Bölge adliye mahkemesi başkanlığı, daireler, Cumhuriyet başsavcılığı ile komisyonlarda; a) Zimmet kaydı, b) Muhabere kaydı, c) Disiplin soruşturma kaydı, ç) Teftiş kaydı, d) Bilgi edinme kaydı, tutulması zorunludur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86426",
+   "KS:86427",
+   "KS:86428"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0020",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 49, 52",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "49"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "52"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesine önce bir görev uyuşmazlığı başvurusu gelmiştir. Ardından benzer olaylarda farklı hukuk dairelerinin verdiği kesin kararlar arasındaki uyuşmazlığın giderilmesi için başkanlar kuruluna yapılan başvuru kayda alınacaktır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre bu başvurular __sırasıyla__ hangi kayıtlara işlenir?**",
+  "dogru": [
+   "Esas kaydı ve uyuşmazlığın giderilmesi başvuru kaydı"
+  ],
+  "yanlis": [
+   "Karar kaydı ve uyuşmazlığın giderilmesi başvuru kaydı",
+   "Değişik işler kaydı ve uyuşmazlığın giderilmesi başvuru kaydı",
+   "Uyuşmazlığın giderilmesi başvuru kaydı ve esas kaydı",
+   "Esas kaydı ve dava nakil istekleri kaydı"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 49. maddesi görev veya yetki konusundaki başvuruyu esas kaydına yönlendirir. 52. maddede ise kesin kararlar arasındaki farklılığın giderilmesi için başkanlar kuruluna başvurulur. Kayıt seçimini uyuşmazlık sözcüğü yerine başvurunun konusu belirler.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 49 – (1) Adlî yargı ilk derece hukuk mahkemelerinden istinaf incelemesi için gelen dosyaların kaydedilerek ön inceleme ve tahkikat aşamalarının işlendiği kayıttır. (2) Yetki ve görev uyuşmazlıklarına ilişkin başvurular da bu esasa kaydedilir. Madde 52 – (1) Benzer olaylarda bölge adliye mahkemesi hukuk dairelerince ya da bu mahkeme ile başka bir bölge adliye mahkemesi hukuk dairelerince verilen kesin nitelikteki kararlar arasında uyuşmazlığın giderilmesi için başkanlar kuruluna yapılan başvuru bilgilerinin tutulduğu kayıttır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86429",
+   "KS:86432"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0021",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 50",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "50"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinde duruşma ve keşif takvimleri için iki ayrı kayıt şablonu hazırlanıyor. Her iki şablona da esas numarası ve değişik iş numarası eklenmiştir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre duruşma için ilk şablona, keşif için ikinci şablona özgü sütunlar __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "İstinabe numarası ve bilirkişi"
+  ],
+  "yanlis": [
+   "Bilirkişi ve istinabe numarası",
+   "Davanın türü ve bilirkişi",
+   "İstinabe numarası ve davanın türü",
+   "Duruşmanın bırakıldığı tarih ve sıra numarası"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 50. maddesi duruşma listesindeki istinabe numarasına karşılık keşif listesinde bilirkişi bilgisini sayar. Davanın türü ile sıra numarası her iki listede de bulunur. Bu ortak alanlar iki şablonu birbirinden ayırmaz.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 50 – (1) Hukuk dairelerinin iş durumlarına göre duruşma ve keşif yapılacak gün ve saatlerinin bir sıra dâhilinde tutulduğu kayıttır. (2) Duruşma günleri kaydı; sıra numarası, esas numarası, değişik iş numarası, istinabe numarası, duruşma gün ve saati, tarafların adı ve soyadı, varsa vekilleri, davanın türü, duruşmanın bırakıldığı tarih ile düşünceler sütunlarından oluşur. (3) Keşif günleri kaydı; sıra numarası, esas numarası, değişik iş numarası, keşif gün ve saati, davanın türü, bilirkişi, taraflar, varsa vekillerinin kimlik bilgileri ile düşünceler sütunlarından oluşur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86430"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0022",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 50, 51",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "50"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "51"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinde duruşma günleri kaydından kopyalanan bir şablon karar kaydı için uyarlanıyor. Görevli, davanın türü başlığını korumuş ve kararı veren heyetin sicil numaralarını eklemiştir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre karar kaydındaki sütun adlarına uyum için hangi düzeltme yapılmalıdır?**",
+  "dogru": [
+   "Davanın türü yerine davanın konusu yazılmalı, sicil numaraları korunmalıdır."
+  ],
+  "yanlis": [
+   "Davanın türü korunmalı, sicil numaralarının yerine duruşma saati yazılmalıdır.",
+   "Davanın türü ve sicil numaraları korunmalı, istinabe numarası eklenmelidir.",
+   "Davanın türü yerine davanın konusu yazılmalı, heyetin sicil numaraları çıkarılmalıdır.",
+   "Davanın türü korunmalı, sicil numaraları yerine keşif tarihi eklenmelidir."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 50. maddesinde duruşma çizelgesi için davanın türü belirtilir. 51. maddede kararın hangi konudaki davaya ait olduğu ve heyet üyelerinin sicil bilgileri aranır. Başlığı değiştirirken sicil sütunlarını silmek kaydı eksik bırakır.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Duruşma günleri kaydı; sıra numarası, esas numarası, değişik iş numarası, istinabe numarası, duruşma gün ve saati, tarafların adı ve soyadı, varsa vekilleri, davanın türü, duruşmanın bırakıldığı tarih ile düşünceler sütunlarından oluşur. Madde 51 – (1) Hukuk dairesince verilen kararların tutulduğu kayıttır. (2) Bu kayıt; karar numarası, karar tarihi, esas numarası, kararı veren dairenin başkan ve üyelerinin adı, soyadı, sicil numaraları, tarafların kimlik bilgileri, varsa kanunî temsilcileri ile vekillerinin kimlik bilgileri, gönderen mahkemenin adı ile esas ve karar numarası, davanın konusu, inceleme sonunda verilen karar ile düşünceler sütunlarından oluşur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86431"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0023",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 49",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "49"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinin verdiği karar temyizde bozulmuş ve dosya aynı daireye dönmüştür. Görevli, dosyanın önceki esas numarasıyla bağlantısını korumak istemektedir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre esas kaydında hangi işlem yapılır?**",
+  "dogru": [
+   "Yeni esas numarası verilir, ilk esasın düşünceler sütununa not düşülür."
+  ],
+  "yanlis": [
+   "İlk esas numarası korunur, bozma işlemi davanın aşaması sütununa yazılır.",
+   "Yeni esas numarası verilir, ilk esasın karar tarihi sütununa not düşülür.",
+   "İlk esas numarası korunur, dosya ayrıca değişik işler kaydına geçirilir.",
+   "Yeni esas numarası verilir, eski bağlantı karar kaydının düşünceler sütununa yazılır."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 49. maddesi bozma üzerine dönen dosyanın yeni bir numarayla kaydını gerektirir. Bağlantı, eski esas satırındaki düşünceler alanına işlenir. Eski numarayı kullanmayı sürdürmek yeni kayıt şartını karşılamaz.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Bu kayıt; sıra numarası, gönderen mahkeme, esas ve karar numarası ile karar tarihi, dosyanın daireye geliş tarihi, tarafları, varsa kanunî temsilcileri ile vekillerinin kimlik bilgileri, varsa ticaret sicil numarası veya merkezî tüzel kişi kimlik numarası, davanın konusu, davanın aşaması, nihai karar ve tarihi, kanun yolları işlemleri ile düşünceler sütunlarından oluşur. (5) Dairece verilen kararın, temyiz kanun yolu incelemesi sonucunda bozularak daireye iadesi hâlinde, dosyaya yeni bir esas numarası verilir. Ancak bu husus dosyanın ilk esas numarası karşısındaki düşünceler sütununda gösterilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
