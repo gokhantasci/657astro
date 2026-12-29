@@ -41,6 +41,7 @@ const TURKCE_HECELER_REFLEKS: readonly string[] = [
   'ak', 'el', 'da', 'ka', 'me', 'ta', 'la', 'ra', 'sa', 'şa', 'gö', 'çö', 'iş', 'öz', 'kar', 'hak', 'kat',
 ];
 
+import { elRehberi } from './on-parmak-eller';
 const root = document.querySelector<HTMLElement>('[data-op-oyunlar]');
 if (root) {
   const elOyunBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-oyun-sec]')];
@@ -65,6 +66,26 @@ if (root) {
   let aktifHavuz: HavuzTuru = 'katiplik';
   let duzen: KlavyeDuzeni = tercihOku().klavye;
   let calisiyor = false;
+  const eller = elRehberi(root,elGiris);
+  function hedefKelime() {
+    if (aktifOyun==='yagmur') {
+      const onEk=elGiris.value.toLocaleLowerCase('tr-TR').trim();
+      return yagmurListesi.filter(k=>k.kelime.startsWith(onEk)).sort((a,b)=>b.yPct-a.yPct)[0]?.kelime ?? '';
+    }
+    if (aktifOyun==='yaris') return yarisKelimeler[yarisIdx] ?? '';
+    if (aktifOyun==='refleks') return refleksHedef;
+    return jetSira[jetIndeks] ?? '';
+  }
+  function parmakGoster() {
+    eller.goster(calisiyor ? hedefKelime()[elGiris.value.trim().length] || '' : '',duzen);
+  }
+  elGiris.addEventListener('beforeinput', e=>{
+    const tus=e.data?.toLocaleLowerCase('tr-TR');
+    if (!calisiyor || tus?.length!==1) return;
+    const onEk=elGiris.value.slice(0,elGiris.selectionStart ?? 0).toLocaleLowerCase('tr-TR')+tus;
+    const dogru=aktifOyun==='yagmur' ? yagmurListesi.some(k=>k.kelime.startsWith(onEk)) : hedefKelime().startsWith(onEk);
+    eller.say(tus,dogru,duzen);
+  });
   elDuzenBtns.forEach((b) => {
     const secili = b.dataset.oyunDuzen === duzen;
     b.setAttribute('aria-pressed', String(secili));
@@ -209,6 +230,7 @@ if (root) {
   }
 
   function oyunuBitir(baslik = 'Oyun Tamamlandı!') {
+    eller.goster('',duzen);
     if (calisiyor && dogruAdet + yanlisAdet > 0) void aracKullanildi('on-parmak-oyunlar');
     calisiyor = false;
     donguyuDurdur();
@@ -294,6 +316,7 @@ if (root) {
   }
 
   function yagmurCiz() {
+    parmakGoster();
     const yazilan = elGiris.value.trim().toLocaleLowerCase('tr-TR');
     const html = yagmurListesi
       .map((item) => {
@@ -494,6 +517,8 @@ if (root) {
   }
 
   function oyunuBaslat() {
+    eller.sifirla();
+    queueMicrotask(parmakGoster);
     donguyuDurdur();
     calisiyor = true;
     yazmaBaslangicKaydet(`oyun-${aktifOyun}:${duzen}`);
@@ -595,6 +620,7 @@ if (root) {
   }
 
   elGiris.addEventListener('input', () => {
+    queueMicrotask(parmakGoster);
     if (!calisiyor) return;
     const ham = elGiris.value.toLocaleLowerCase('tr-TR');
     const temiz = ham.trim();

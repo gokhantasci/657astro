@@ -1,3 +1,4 @@
+import { calismaOzeti } from './on-parmak-ozet';
 import { gunlukPlan } from '../lib/onparmak-gunluk-plan';
 import { planAdimlariHtml } from '../lib/onparmak-plan-gorunum';
 import type { MetinGrupOzet } from '../lib/klavye-calisma-modlari';
@@ -9,7 +10,7 @@ import {
   isiRengi,
   type KlavyeDuzeni,
 } from '../lib/klavye-analiz';
-import { tercihKaydet, tercihOku, zayifTuslarV2Oku } from '../lib/onparmak-depo';
+import { tercihOku, zayifTuslarV2Oku } from '../lib/onparmak-depo';
 import { hataliKelimeDepoOku } from '../lib/klavye-hatali-kelimeler';
 import {
   enYavasIkililer,
@@ -43,6 +44,7 @@ const IMLA_AD: Record<string, string> = {
 };
 
 if (root) {
+  const ozetle = calismaOzeti(root);
   let duzen: KlavyeDuzeni | 'all' = tercihOku().klavye;
   let turFiltre = 'all';
   let acikIdx: number | null = null;
@@ -252,8 +254,12 @@ if (root) {
       </tr>`;
   }
 
+  let ilkCizim = true;
   function ciz() {
     const tum = oku();
+    const yazma = tum.filter(r=>r.tur!=='ders' && r.tur!=='oyun');
+    if (ilkCizim && yazma.length && !yazma.some(r=>(r.klavye || 'f')===duzen)) duzen='all';
+    ilkCizim=false;
     seriHesapla(tum);
 
     // Sekme sayıları
@@ -277,6 +283,7 @@ if (root) {
       .filter(({ r }) => (turFiltre === 'all' ? true : (r.tur || 'calisma') === turFiltre));
 
     const liste = eslesen.map((x) => x.r);
+    ozetle(liste, [duzen === 'all' ? 'Tüm klavyeler' : tabLabels[duzen], elTur?.selectedOptions[0]?.textContent].filter(Boolean).join(' · '), !yazma.length);
     const bestDks = liste.reduce((m, r) => Math.max(m, r.dks || 0), 0);
     const avgDks = liste.length ? Math.round(liste.reduce((a, b) => a + (b.dks || 0), 0) / liste.length) : 0;
     const bestNet = liste.reduce((m, r) => Math.max(m, r.net || 0), 0);
@@ -477,7 +484,7 @@ if (root) {
   elTabs.forEach((b) =>
     b.addEventListener('click', () => {
       duzen = (b.dataset.gKb as KlavyeDuzeni | 'all') || 'f';
-      if (duzen !== 'all') tercihKaydet({ klavye: duzen });
+      // Geçmiş filtresi kullanıcının sınav için seçtiği klavyeyi değiştirmesin.
       acikIdx = null;
       ciz();
     })

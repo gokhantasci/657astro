@@ -1,0 +1,59 @@
+---
+const {dugme='btn btn--quiet btn--kucuk'} = Astro.props;
+const parmaklar = [
+  { x: 42, y: 126 }, { x: 113, y: 57 }, { x: 184, y: 22 }, { x: 255, y: 54 }, { x: 352, y: 231 },
+];
+---
+<button type="button" class={dugme} data-op-eller hidden aria-pressed="false" title="Parmak rehberini aç veya kapat">Eller: Kapalı</button>
+{['sol','sag'].map((yon) => (
+  <aside class="op-el" data-op-el={yon} hidden aria-hidden="true">
+    <svg viewBox="0 0 404 492" xmlns="http://www.w3.org/2000/svg">
+      <g transform={yon==='sag' ? 'translate(404 0) scale(-1 1)' : undefined}>
+        <path class="el-avuç" d="M11 245L73 245 Q77 255 82 220 L144 220 Q149 246 153 211 L215 211 Q221 243 224 218 L286 218 L286 338 Q287 354 297 338 L321 286 L383 286 L383 344 Q375 385 307 439 Q282 456 273 484 L80 484 C84 439 13 414 11 297Z" />
+      </g>
+      {parmaklar.map(({x,y},i) => {
+        const no=i===4 ? 5 : yon==='sol'? i+1 : 9-i;
+        const cx=yon==='sol'?x:404-x;
+        return <g data-parmak={no} transform={`translate(${cx} ${y})`}>
+          <rect x="-31" width="62" height={i===4?130:Math.max(135,250-y)} rx="30"/>
+          <text class="el-tus" y="36"></text>
+          <text class="el-sayi" y="64">0</text>
+          <text class="el-dogru" y="88">—</text>
+          <text class="el-yanlis" y="111">—</text>
+        </g>
+      })}
+      <g transform={`translate(${yon==='sol'?160:244} 0)`}>
+        <text class="el-ad" y="319">{yon==='sol'?'Sol el':'Sağ el'}</text>
+        <text class="el-yon" y="353"></text>
+        <text y="399" class="el-aciklama">Vuruş sayısı</text>
+        <text class="el-dogru" x="-46" y="426">Doğru</text>
+        <text class="el-yanlis" x="48" y="426">Yanlış</text>
+      </g>
+    </svg>
+  </aside>
+))}
+<style>
+[data-op-eller][hidden]{display:none!important}
+.op-el{position:fixed;pointer-events:none;z-index:3;color:var(--color-ink,currentColor);font-variant-numeric:tabular-nums}
+.op-el svg>g{opacity:.2}
+.op-el svg>g.aktif{opacity:.54}
+.op-el svg>g:last-child{opacity:.3}
+.op-el[hidden]{display:none}
+:global(.dr-sahne:is(:fullscreen,.is-tamekran)[style*="--el-pay"]){padding-inline:var(--el-pay)!important;backdrop-filter:none!important}
+svg{display:block;width:100%;overflow:visible}
+.el-avuç,rect{fill:var(--color-paper-2,#f5f6fa);stroke:currentColor;stroke-opacity:.24;stroke-width:2}
+text{text-anchor:middle;fill:currentColor;font:700 20px "Segoe UI",sans-serif}
+.el-ad{font-size:27px}
+.el-sayi{font-size:22px}
+.el-tus{font-size:26px}
+.el-yon{fill:var(--op-accent,#a51236);font-size:24px}
+.el-dogru{fill:#087353}
+.el-yanlis{fill:#b12040}
+:global(html[data-theme="dark"]) .el-dogru{fill:#79efb8}
+:global(html[data-theme="dark"]) .el-yanlis{fill:#ff96a8}
+:global(html[data-theme="dark"]) .el-yon{fill:#ff96a8}
+g.aktif rect{stroke:#ae153e;stroke-opacity:1;stroke-width:4;fill:#981434}
+g.aktif text{fill:white}
+g.aktif .el-dogru{fill:#9affcd}
+g.aktif .el-yanlis{fill:#ffded6}
+</style>
