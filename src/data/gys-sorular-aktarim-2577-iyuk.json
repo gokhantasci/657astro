@@ -549,7 +549,8 @@
    "kamusinav_sorular.txt"
   ],
   "kaynakSoruIds": [
-   "KS:65787"
+   "KS:65787",
+   "KS:85994"
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": false,
@@ -3712,6 +3713,431 @@
   "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "3. Taraflar, yapılacak tebliğlere karşı, tebliğ tarihinden itibaren otuz gün içinde cevap verebilirler. Bu süre, ancak haklı sebeplerin bulunması halinde, taraflardan birinin isteği üzerine görevli mahkeme kararı ile otuz günü geçmemek ve bir defaya mahsus olmak üzere uzatılabilir. Sürenin geçmesinden sonra yapılan uzatma talepleri kabul edilmez.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0093",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 16",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "16"
+   }
+  ],
+  "soru": "Bir tam yargı davasında ikinci dilekçe süresi geçmiştir. Davacı, nihai karardan önce harcını ödeyerek talep miktarını ilk kez artırmıştır. Davalı idare de süresinden sonra verdiği savunmaya dayanarak hak ileri sürmektedir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre bu iki talep nasıl değerlendirilir?**",
+  "dogru": [
+   "Miktar artırılabilir, idare geç savunmaya dayanamaz."
+  ],
+  "yanlis": [
+   "Miktar artırılamaz, idare geç savunmaya dayanabilir.",
+   "Miktar artırılabilir, idare de geç savunmayla hak kazanır.",
+   "Miktar artışı için idarenin geç savunmasını geri çekmesi gerekir.",
+   "Miktar artışı ve geç savunmayla hak iddiası birlikte reddedilir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 16. maddesi süresi geçen savunmaya dayanarak hak ileri sürülmesini engeller. Tam yargıda talep miktarı için ayrı bir kural vardır. Davacı harcı ödeyip nihai karardan önce ilk kez artırım yaptığından ikinci dilekçe süresinin geçmesi bu işleme engel olmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "4. Taraflar, sürenin geçmesinden sonra verecekleri savunmalara veya ikinci dilekçelere dayanarak hak iddia edemezler. (Ek cümle: 11/4/2013-6459/4 md.) Ancak, tam yargı davalarında dava dilekçesinde belirtilen miktar, süre veya diğer usul kuralları gözetilmeksizin nihai karar verilinceye kadar, harcı ödenmek suretiyle bir defaya mahsus olmak üzere artırılabilir ve miktarın artırılmasına ilişkin dilekçe otuz gün içinde cevap verilmek üzere karşı tarafa tebliğ edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85967"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0094",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 17",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "17"
+   }
+  ],
+  "soru": "Bir şirket istinaf dilekçesinde duruşma istemiştir. Karşı taraf, kendisi bu yönde bir talepte bulunmadığı için duruşma yapılamayacağını savunmaktadır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre istinaf incelemesinde duruşma konusunda hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Duruşma istemini ilgili bölge idare mahkemesi karara bağlar."
+  ],
+  "yanlis": [
+   "Şirketin istemi üzerine duruşma yapılması zorunludur.",
+   "İlk derece mahkemesi istinafta duruşma yapılıp yapılmayacağını belirler.",
+   "Bölge adliye mahkemesi istemi kabul ederse duruşma yapılabilir.",
+   "Bölge idare mahkemesi duruşma için Danıştayın onayını alır."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 17. maddesi istinafta duruşma kararını ilgili bölge idare mahkemesine bırakır. Mahkeme taraflardan ortak bir istem gelmesini beklemeden de duruşma kararı alabilir. Şirketin talebi ise tek başına mahkemeyi bağlamaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "2. Temyiz ve istinaflarda duruşma yapılması tarafların istemine ve Danıştay veya ilgili bölge idare mahkemesi kararına bağlıdır. 3. Duruşma talebi, dava dilekçesi ile cevap ve savunmalarda yapılabilir. 4. (Değişik: 5/4/1990-3622/7 md.) 1 ve 2 nci fıkralarda yer alan kayıtlara bağlı olmaksızın Danıştay, mahkeme ve hakim kendiliğinden duruşma yapılmasına karar verebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85970"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0095",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 20",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20"
+   }
+  ],
+  "soru": "Vergi mahkemesinde heyetçe görülen bir davada dosya bir üyeye havale edilmiştir. Bu üye, idareden kayıt istemiş ve haklı sebep üzerine kayıtların sunulması için verilen süreyi ilk kez uzatmıştır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre üyenin verdiği ara kararları yetki yönünden nasıl değerlendirilir?**",
+  "dogru": [
+   "Dosyanın havale edildiği üye iki kararı da verebilir."
+  ],
+  "yanlis": [
+   "Üye belge isteyebilir, ancak süreyi mahkeme başkanı uzatmalıdır.",
+   "Üye süreyi uzatabilir, belgeyi ise heyet istemelidir.",
+   "Her iki karar için de heyet oylaması gerekir.",
+   "Üyenin iki kararı da mahkeme başkanının onayıyla geçerli olur."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 20. maddesi bilgi ve belge isteme ile ek süre tanıma yetkisini dosyanın havale edildiği üyeye de verir. Davanın heyetçe görülmesi bu iki işlem için heyet kararı gerektirmez. Haklı sebep ve ilk uzatma koşulları da olayda sağlanmıştır.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 20 – 1. (Değişik birinci cümle: 18/6/2014-6545/17 md.) Danıştay, bölge idare mahkemeleri ile idare ve vergi mahkemeleri, bakmakta oldukları davalara ait her türlü incelemeyi kendiliğinden yapar. Mahkemeler belirlenen süre içinde lüzum gördükleri evrakın gönderilmesini ve her türlü bilgilerin verilmesini taraflardan ve ilgili diğer yerlerden isteyebilirler. Bu husustaki kararların, ilgililerce, süresi içinde yerine getirilmesi mecburidir. Haklı sebeplerin bulunması halinde bu süre, bir defaya mahsus olmak üzere uzatılabilir. 6. (Ek: 2/7/2012-6352/56 md.) Bölge idare mahkemelerindeki istinaf kanun yolu incelemeleri ile idare ve vergi mahkemelerinde heyet halinde görülen davalarda, birinci fıkrada belirtilen bilgi ve belgelerin istenmesine ve ek süre verilmesine ilişkin ara kararları daire başkanı, mahkeme başkanı veya dosyanın havale edildiği üye tarafından da verilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85981"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0096",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 20/A",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20/A"
+   }
+  ],
+  "soru": "Acele kamulaştırma işlemine karşı açılan davada idare, savunma süresinin bitmesine dokuz gün kala savunmasını vermiştir. Mahkeme daha sonra keşif yapılmasına karar vermiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre mahkemenin karar vermesi için öngörülen bir aylık süre hangi olayla başlar?**",
+  "dogru": [
+   "Savunmanın verilmesiyle"
+  ],
+  "yanlis": [
+   "Savunma için tanınan sürenin bitmesiyle",
+   "Keşfin yapılmasıyla",
+   "Dava dilekçesinin idareye tebliğiyle",
+   "Keşif kararının taraflara tebliğiyle"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 20/A maddesinde savunmanın verilmesi dosyayı tekemmül ettirir. Savunma geldiği için kalan dokuz gün beklenmez. Bir aylık karar süresi tekemmüle bağlanmıştır ve keşif de bu nedenle ivedilikle yürütülür.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "1. İvedi yargılama usulü aşağıda sayılan işlemlerden doğan uyuşmazlıklar hakkında uygulanır: b) Acele kamulaştırma işlemleri. 2. İvedi yargılama usulünde: d) Savunma süresi dava dilekçesinin tebliğinden itibaren on beş gün olup, bu süre bir defaya mahsus olmak üzere en fazla on beş gün uzatılabilir. Savunmanın verilmesi veya savunma verme süresinin geçmesiyle dosya tekemmül etmiş sayılır. f) Bu davalar dosyanın tekemmülünden itibaren en geç bir ay içinde karara bağlanır. Ara kararı verilmesi, keşif, bilirkişi incelemesi ya da duruşma yapılması gibi işlemler ivedilikle sonuçlandırılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85982"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0097",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 20/A",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20/A"
+   }
+  ],
+  "soru": "İvedi yargılama usulüne tabi bir uyuşmazlıkta kalem, dava dilekçesiyle eklerinin ve daha sonra verilen temyiz dilekçesinin incelenip tebliğe çıkarılması için iki ayrı süre kaydedecektir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre dava ve temyiz aşamalarındaki süreler __sırasıyla__ hangisidir?**",
+  "dogru": [
+   "Yedi gün ve üç gün"
+  ],
+  "yanlis": [
+   "Üç gün ve yedi gün",
+   "Yedi gün ve on beş gün",
+   "On beş gün ve üç gün",
+   "Üç gün ve on beş gün"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 20/A maddesi dava açıldığında ilk inceleme ve tebliğe çıkarma için yedi gün ayırır. Temyiz dilekçesi üzerindeki karşılık gelen işlemler üç günde tamamlanır. On beş gün ise temyiz başvurusu ve buna cevap için taraflara tanınan süredir.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "2. İvedi yargılama usulünde: c) Yedi gün içinde ilk inceleme yapılır ve dava dilekçesi ile ekleri tebliğe çıkarılır. g) Verilen nihai kararlara karşı tebliğ tarihinden itibaren on beş gün içinde temyiz yoluna başvurulabilir. h) Temyiz dilekçeleri üç gün içinde incelenir ve tebliğe çıkarılır. Bu Kanunun 48 inci maddesinin bu maddeye aykırı olmayan hükümleri kıyasen uygulanır. ı) Temyiz dilekçelerine cevap verme süresi on beş gündür.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85984",
+   "KS:85987"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0098",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 20/A",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20/A"
+   }
+  ],
+  "soru": "Bir ihale sonucuna karşı ivedi yargılama usulüyle açılan davada yürütmenin durdurulması talebi reddedilmiştir. Davacı daha sonra tebliğ edilen nihai kararı da aleyhine bulmaktadır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre davacının bu iki karara karşı başvuru imkânı nedir?**",
+  "dogru": [
+   "Ara karara itiraz edemez, nihai kararı temyiz edebilir."
+  ],
+  "yanlis": [
+   "Ara karara itiraz edebilir, nihai kararı istinafa götürebilir.",
+   "Ara kararı temyiz edebilir, nihai karara itiraz edebilir.",
+   "Her iki kararı da doğrudan temyize götürebilir.",
+   "Her iki karar için de istinaf yoluna başvurabilir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 20/A maddesi yürütmenin durdurulması isteğine ilişkin kararı itiraz dışında tutar. Bu sınırlama esas hakkında verilen nihai karara uzanmaz. Nihai kararın tebliğiyle davacı için on beş günlük temyiz süresi başlar.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "1. İvedi yargılama usulü aşağıda sayılan işlemlerden doğan uyuşmazlıklar hakkında uygulanır: a) İhaleden yasaklama kararları hariç ihale işlemleri. 2. İvedi yargılama usulünde: e) Yürütmenin durdurulması talebine ilişkin olarak verilecek kararlara itiraz edilemez. g) Verilen nihai kararlara karşı tebliğ tarihinden itibaren on beş gün içinde temyiz yoluna başvurulabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85986"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0099",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 20",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20"
+   }
+  ],
+  "soru": "Mahkeme, davalı idareden denetim tutanaklarını istemektedir. Heyet, idarenin tutanakları sunmamasının hükme etkisini hangi aşamada değerlendireceğini tartışmaktadır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre heyet bu konuda nasıl hareket etmelidir?**",
+  "dogru": [
+   "Etkisini önceden değerlendirip ara kararında belirtmelidir."
+  ],
+  "yanlis": [
+   "Etkisini süre bittiğinde değerlendirip ikinci ara kararına yazmalıdır.",
+   "Etkisini nihai hükmü verirken ilk kez değerlendirip gerekçeye yazmalıdır.",
+   "Etkisini davacının itirazı üzerine duruşma tutanağına geçirmelidir.",
+   "Etkisini belirleme işini bilirkişiye bırakmalıdır."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 20. maddesi tarafın ara kararını yerine getirmemesinin sonucunu mahkemenin önceden değerlendirmesini ister. İdare hangi sonuçla karşılaşabileceğini belgeyi isteyen ara kararından öğrenmelidir. Değerlendirmeyi ilk kez nihai hükümde yapmak bu işlevi karşılamaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 20 – 1. (Değişik birinci cümle: 18/6/2014-6545/17 md.) Danıştay, bölge idare mahkemeleri ile idare ve vergi mahkemeleri, bakmakta oldukları davalara ait her türlü incelemeyi kendiliğinden yapar. Mahkemeler belirlenen süre içinde lüzum gördükleri evrakın gönderilmesini ve her türlü bilgilerin verilmesini taraflardan ve ilgili diğer yerlerden isteyebilirler. Bu husustaki kararların, ilgililerce, süresi içinde yerine getirilmesi mecburidir. Haklı sebeplerin bulunması halinde bu süre, bir defaya mahsus olmak üzere uzatılabilir. 2. Taraflardan biri ara kararının icaplarını yerine getirmediği takdirde, bu durumun verilecek karar üzerindeki etkisi mahkemece önceden takdir edilir ve arakararında bu husus ayrıca belirtilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0100",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 20",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20"
+   }
+  ],
+  "soru": "Öncelik veya ivedilik kapsamına girmeyen iki dosyadan ilki ocakta mahkemeye gelmiş ve mayısta tekemmül etmiştir. Şubatta gelen ikinci dosya ise martta tekemmül etmiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre önce hangi dosya karara bağlanır ve o dosya için altı aylık süre hangi aydan hesaplanır?**",
+  "dogru": [
+   "İkinci dosya, marttan itibaren"
+  ],
+  "yanlis": [
+   "İlk dosya, ocaktan itibaren",
+   "İkinci dosya, şubattan itibaren",
+   "İlk dosya, mayıstan itibaren",
+   "İkinci dosya, mayıstan itibaren"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 20. maddesi öncelikli işler dışında kalan dosyalarda hem karar sırasını hem de altı aylık sınırı tekemmül tarihine bağlar. İkinci dosya martta karara hazır hâle geldiği için mayısta tamamlanan dosyadan önce gelir. Şubat ayı ise dosyanın mahkemeye gelişini gösterir.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "5. (Değişik: 5/4/1990-3622/8 md.) Danıştay, bölge idare, idare ve vergi mahkemelerinde dosyalar, bu Kanun ve diğer kanunlarda belirtilen öncelik veya ivedilik durumları ile Danıştay için Başkanlar Kurulunca; diğer mahkemeler için Hakimler ve Savcılar Yüksek Kurulunca konu itibariyle tespit edilip Resmi Gazete'de ilan edilecek öncelikli işler gözönünde bulundurulmak suretiyle geliş tarihlerine göre incelenir ve tekemmül ettikleri sıra dahilinde bir karara bağlanır. Bunların dışında kalan dosyalar ise tekemmül ettikleri sıraya göre ve tekemmül tarihinden itibaren en geç altı ay içinde sonuçlandırılır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0101",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 20/A, 20/B",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20/A"
+   },
+   {
+    "kanun": "2577",
+    "madde": "20/B"
+   }
+  ],
+  "soru": "Acele kamulaştırma işlemiyle ilgili bir davada ve ÖSYM’nin yaptığı merkezî sınavın sonucuna ilişkin başka bir davada idareler ilk kez ek savunma süresi istemiştir. Mahkeme her iki dosyada da izin verilen en uzun ek süreyi vermiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre ilk savunma süresine eklenecek süreler kamulaştırma ve sınav dosyalarında __sırasıyla__ kaç gündür?**",
+  "dogru": [
+   "On beş gün ve üç gün"
+  ],
+  "yanlis": [
+   "Otuz gün ve altı gün",
+   "On beş gün ve altı gün",
+   "Yedi gün ve üç gün",
+   "Otuz gün ve üç gün"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 20/A maddesi acele kamulaştırmada ilk on beş güne bir kez daha on beş gün eklenmesine izin verir. Merkezî sınav uyuşmazlığında ise 20/B maddesi uyarınca üç günlük süre en çok üç gün uzar. Otuz ve altı gün, uzatma ile birlikte kullanılabilen toplam sürelerdir.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "1. İvedi yargılama usulü aşağıda sayılan işlemlerden doğan uyuşmazlıklar hakkında uygulanır: b) Acele kamulaştırma işlemleri. 2. İvedi yargılama usulünde: d) Savunma süresi dava dilekçesinin tebliğinden itibaren on beş gün olup, bu süre bir defaya mahsus olmak üzere en fazla on beş gün uzatılabilir. Savunmanın verilmesi veya savunma verme süresinin geçmesiyle dosya tekemmül etmiş sayılır. 1. Millî Eğitim Bakanlığı ile Ölçme, Seçme ve Yerleştirme Merkezi tarafından yapılan merkezî ve ortak sınavlar, bu sınavlara ilişkin iş ve işlemler ile sınav sonuçları hakkında açılan davalara ilişkin yargılama usulünde: ç) Savunma süresi dava dilekçesinin tebliğinden itibaren üç gün olup, bu süre bir defaya mahsus olmak üzere en fazla üç gün uzatılabilir. Savunmanın verilmesi veya savunma verme süresinin geçmesiyle dosya tekemmül etmiş sayılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85989",
+   "KS:85993"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0102",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 20/A, 20/B",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20/A"
+   },
+   {
+    "kanun": "2577",
+    "madde": "20/B"
+   }
+  ],
+  "soru": "Bir avukat acele kamulaştırma davası ile ÖSYM’nin yaptığı merkezî sınavın sonucuna ilişkin davada verilen nihai kararları temyiz edecektir. Her iki başvuruyu da ilgili kararın tebliğini izleyen sekizinci gün yapmıştır. Süreleri etkileyen tatil veya başka bir neden yoktur.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre başvurular süre yönünden nasıl değerlendirilir?**",
+  "dogru": [
+   "Kamulaştırmada süre korunmuş, sınavda aşılmıştır."
+  ],
+  "yanlis": [
+   "Sınavda süre korunmuş, kamulaştırmada aşılmıştır.",
+   "İki başvuru da on günlük süre içinde yapılmıştır.",
+   "Her iki başvuru da beş günlük süreden sonra yapılmıştır.",
+   "İki başvuru da on beş günlük sürede yapılmıştır."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 20/A maddesindeki on beş günlük temyiz süresi acele kamulaştırma dosyasında henüz dolmamıştır. Sınav sonucuna karşı açılan davada 20/B maddesi temyiz için beş gün tanır. Sınav davasını açmak için tanınan on gün temyiz aşamasına taşınmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "1. İvedi yargılama usulü aşağıda sayılan işlemlerden doğan uyuşmazlıklar hakkında uygulanır: b) Acele kamulaştırma işlemleri. 2. İvedi yargılama usulünde: g) Verilen nihai kararlara karşı tebliğ tarihinden itibaren on beş gün içinde temyiz yoluna başvurulabilir. 1. Millî Eğitim Bakanlığı ile Ölçme, Seçme ve Yerleştirme Merkezi tarafından yapılan merkezî ve ortak sınavlar, bu sınavlara ilişkin iş ve işlemler ile sınav sonuçları hakkında açılan davalara ilişkin yargılama usulünde: a) Dava açma süresi on gündür. f) Verilen nihai kararlara karşı tebliğ tarihinden itibaren beş gün içinde temyiz yoluna başvurulabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85991"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0103",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 20/A, 20/B",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20/A"
+   },
+   {
+    "kanun": "2577",
+    "madde": "20/B"
+   }
+  ],
+  "soru": "Danıştayda biri ivedi yargılama usulüne, diğeri Millî Eğitim Bakanlığının yaptığı ortak sınava ilişkin özel usule tabi iki dosyada temyiz incelemesi sonuçlanmıştır. Kalem, kararların tebliğe çıkarılması için son tarihleri belirleyecektir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre kalemin ivedi yargılama ve ortak sınav dosyalarında __sırasıyla__ esas alacağı azami süreler hangileridir?**",
+  "dogru": [
+   "Bir ay ve yedi gün"
+  ],
+  "yanlis": [
+   "İki ay ve on beş gün",
+   "Bir ay ve on beş gün",
+   "İki ay ve yedi gün",
+   "On beş gün ve üç gün"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 20/A maddesi ivedi yargılamada kararı tebliğe çıkarmak için bir ay tanır. Ortak sınav dosyasında 20/B maddesi aynı işlem için yedi gün öngörür. İki ay ve on beş gün ise Danıştayın temyiz istemlerini karara bağlaması için belirlenen üst sınırlardır.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "2. İvedi yargılama usulünde: j) Temyiz istemi en geç iki ay içinde karara bağlanır. Karar en geç bir ay içinde tebliğe çıkarılır. 1. Millî Eğitim Bakanlığı ile Ölçme, Seçme ve Yerleştirme Merkezi tarafından yapılan merkezî ve ortak sınavlar, bu sınavlara ilişkin iş ve işlemler ile sınav sonuçları hakkında açılan davalara ilişkin yargılama usulünde: ı) Temyiz istemi en geç on beş gün içinde karara bağlanır. Karar en geç yedi gün içinde tebliğe çıkarılır.",
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,
