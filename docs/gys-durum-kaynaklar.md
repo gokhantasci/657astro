@@ -4,9 +4,11 @@
 
 Bu dosya, bir ajanın yarım bıraktığı GYS işini başka bir ajanın kaldığı yerden sürdürebilmesi için tutulur.
 Sayılar için önce `docs/gys-durum.md` (otomatik üretilir), ayrıntı ve karar için bu dosya okunur.
-Son güncelleme: 2026-12-30 (Adalet, adlî ve idari yargı komisyonları)
+Son güncelleme: 2026-12-30 (Adalet, komisyon kararları ve UYAP)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. Pasif toplam 20.998 oldu.
 
 - 30.12.2026 · Etkin toplam 18.414 olarak kaldı. gys-sorular-eh-yazi-isleri.json içinde 10 mevcut soruya 11 kaynak bağlantısı eklendi.
 
@@ -218,6 +220,8 @@ Son güncelleme: 2026-12-30 (Adalet, adlî ve idari yargı komisyonları)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 30.12.2026 · [KS 86096–86115](gys-daimi/2026-12-30-uyap-86096-86115.md) aralığında 20 kayıt puanlandı. 12 yeni kaynak bağlantısı eklendi, iki bağlantı korundu. Altı kaynak beş vakaya dönüştürüldü. Bir özgün karşı oy sorusu eklendi.
+
 - 30.12.2026 · [KS 86076–86095](gys-daimi/2026-12-30-yazi-isleri-86076-86095.md) aralığındaki 20 arşiv kaydı puanlandı. Adlî ve idari yazı işleri aktarım dosyalarında altı uyarlama ve iki özgün vaka pasif.
 
 - 30.12.2026 · [KS 86056–86075](gys-daimi/2026-12-30-adli-yazi-86056-86075.md) aralığındaki 20 arşiv kaydı puanlandı. gys-sorular-aktarim-adli-yazi.json içinde beş uyarlama ve iki özgün vaka pasif.
@@ -420,6 +424,8 @@ Son güncelleme: 2026-12-30 (Adalet, adlî ve idari yargı komisyonları)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 30.12.2026 · KS 86116 ile devam et. akt-idari-yazi-bim-0005–0010 farklı sağlayıcı incelemesi bekliyor.
 
 - 30.12.2026 · KS 86096 ile bölge idare mahkemesi komisyon kararlarından devam et. akt-adli-yazi-bam-0015–0018 ve akt-idari-yazi-bim-0001–0004 farklı sağlayıcı incelemesi bekliyor.
 
@@ -630,6 +636,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
 
 - 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
 

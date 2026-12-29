@@ -167,5 +167,238 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-idari-yazi-bim-0005",
+  "kanun": "yazi-isleri",
+  "bolum": "idari:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "İdari Yazı İşleri Yönetmeliği m. 20",
+  "maddeler": [
+   {
+    "kanun": "idari-yazi",
+    "madde": "20"
+   }
+  ],
+  "soru": "Bölge idare mahkemesi adalet komisyonunun karar taslağında başvuru yolu ve süresi gösterilmiş, başvurunun nereye yapılacağı belirtilmemiştir. Raportör, taslağın sonuna kararın yazılacağı ve tebliğe çıkarılacağı tarihleri eklemeyi önermiştir.\n\n**Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre karardaki eksiklik hangi bilgiyle giderilir?**",
+  "dogru": [
+   "Başvuru mercii"
+  ],
+  "yanlis": [
+   "Tebliğe çıkarma tarihi",
+   "Gerekçenin yazım tarihi",
+   "Tebligat birimi",
+   "Kayıt görevlisinin sicili"
+  ],
+  "aciklama": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğin 20. maddesi, ilgilinin hangi yola, hangi sürede ve hangi mercie başvurabileceğini karardan öğrenmesini sağlar. Yedi günlük süre komisyonun yazım ve tebliğe çıkarma işlemlerini sınırlar. Planlanan tarihleri yazmak, merci bilgisindeki eksikliği gidermez.",
+  "kaynak": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 20 – (1) Kararlarda; a) Karar tarihi ve karar numarası, b) Karara katılanların, varsa karşı oy kullananların, adı, soyadı ve sicil numaraları, c) İlgililerin ad ve soyadları ile sicil numaraları ve görevleri, ç) Konunun, varsa iddia ve savunmanın özeti, d) Kararın ve karşı oyun gerekçesi ile sonucu, e) Karara karşı başvuru yolu, süresi ve mercii, yer alır. (2) Kararlar en geç yedi gün içinde yazılır ve ilgilisine tebliğe çıkarılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86097"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-idari-yazi-bim-0006",
+  "kanun": "yazi-isleri",
+  "bolum": "idari:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "İdari Yazı İşleri Yönetmeliği m. 5",
+  "maddeler": [
+   {
+    "kanun": "idari-yazi",
+    "madde": "5"
+   }
+  ],
+  "soru": "Vergi mahkemesinde gelen evraktan sorumlu personel sabah iş listesini kontrol etmiştir. Öğleden sonra listeye yeni bir dilekçe düştüğünü görür. Müdür o sırada toplantıdadır.\n\n**Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre personel dilekçeyi ne zaman ve kime aktarmalıdır?**",
+  "dogru": [
+   "Derhal ilgili kişiye"
+  ],
+  "yanlis": [
+   "Mesai bitiminde yazı işleri müdürüne",
+   "Ertesi sabah ilgili kişiye",
+   "Toplantı bittiğinde müdüre",
+   "Günlük kontrolün ardından mahkeme başkanına"
+  ],
+  "aciklama": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğin 5. maddesinin beşinci fıkrası, belgeyi gören evrak görevlisine hemen yönlendirme görevi yükler. Listenin her gün kontrol edilmesi genel bir yükümlülüktür. Sabah yapılan kontrol, yeni dilekçeyi ertesi güne bırakma hakkı vermez.",
+  "kaynak": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Başkan, üye, müdür ve diğer personel iş listesini günlük olarak kontrol etmek, yargılama ile idarî işlerin bulunduğu aşamanın gereklerini yerine getirmek, ihtiyaç duyulan alanlarda veri ve bilgilerin derlenmesi, değerlendirilmesi ile gerekli adlî istatistiklerin üretilmesine esas bilgileri güvenilirlik, tutarlılık ve güncellik ilkelerine uygun olarak UYAP ortamına (Değişik ibare:RG-13/5/2017-30065) doğru, eksiksiz ve zamanında girmekle yükümlüdür. (5) Gelen evraktan sorumlu personel, UYAP üzerinden mahkemelere gönderilen ve iş listesine düşen belgeleri derhal ilgili kişiye aktarır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86110",
+   "KS:86115"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-idari-yazi-bim-0007",
+  "kanun": "yazi-isleri",
+  "bolum": "idari:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "İdari Yazı İşleri Yönetmeliği m. 5",
+  "maddeler": [
+   {
+    "kanun": "idari-yazi",
+    "madde": "5"
+   }
+  ],
+  "soru": "İdare mahkemesine sunulan bir belgenin niteliği gereği elektronik ortama aktarılması imkânsızdır. İlgili birim henüz belgenin gönderilmesini gerektiren bir işlem bildirmemiştir.\n\n**Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre bu belgenin saklanması ve iletilmesinde hangi usul izlenir?**",
+  "dogru": [
+   "Fizikî olarak saklanır ve gerektiğinde gönderilir."
+  ],
+  "yanlis": [
+   "Fizikî olarak saklanır ve her durumda aynı gün gönderilir.",
+   "Belgenin özeti sisteme girilir ve aslı sunana iade edilir.",
+   "İlk iş gününde aslı gönderilir ve örneği saklanır.",
+   "Tutanak düzenlenir ve belge doğrudan arşive devredilir."
+  ],
+  "aciklama": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğin 5. maddesinin yedinci fıkrası, sayısallaştırılamayan belgenin kâğıt ortamında korunmasını öngörür. Gönderim için ihtiyaç doğması aranır. Geçici teknik aksaklık giderilince yapılacak derhal aktarım, bu belgenin hemen postaya verilmesini gerektirmez.",
+  "kaynak": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(7) Teknik nedenlerle fizikî olarak düzenlenen belge veya kararlar, engelin ortadan kalkmasından sonra derhal elektronik ortama aktarılır, yetkili kişilerce güvenli elektronik imza ile imzalanarak UYAP’a kaydedilir ve gerektiğinde UYAP vasıtasıyla ilgili birimlere iletilir. Bu şekilde elektronik ortama aktarılarak ilgili birimlere iletilen belge ve kararların asılları mahallinde saklanır, ayrıca fizikî olarak gönderilmez. Ancak, belge veya kararın aslının incelenmesinin zorunlu olduğu hâller saklıdır. Elektronik ortama aktarılması imkânsız olan belgeler ise fizikî ortamda saklanır ve gerektiğinde fizikî olarak gönderilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86111"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-idari-yazi-bim-0008",
+  "kanun": "yazi-isleri",
+  "bolum": "idari:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "İdari Yazı İşleri Yönetmeliği m. 5",
+  "maddeler": [
+   {
+    "kanun": "idari-yazi",
+    "madde": "5"
+   }
+  ],
+  "soru": "Bölge idare mahkemesinde güvenli elektronik imzayla hazırlanan karar dış birime elektronik yoldan iletilememiştir. Çıktıya aslının aynı olduğu yazılmıştır. Başkan ve yazı işleri müdürü o gün mahkemede bulunmamaktadır.\n\n**Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre aşağıdakilerden hangisi bu örneği imzalayabilir?**",
+  "dogru": [
+   "Başkanın görevlendirdiği üye"
+  ],
+  "yanlis": [
+   "Müdürün görevlendirdiği zabıt kâtibi",
+   "Kararı kaleme alan zabıt kâtibi",
+   "Evrak kaydından sorumlu memur",
+   "Dış yazışmaları yürüten şef"
+  ],
+  "aciklama": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğin 5. maddesinin sekizinci fıkrasında imza yetkisi başkana, onun görevlendirdiği üyeye ve yazı işleri müdürüne tanınmıştır. Müdürün bir kâtibe iş vermesi, kâtibi bu yetkinin sahipleri arasına katmaz.",
+  "kaynak": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(8) UYAP üzerinden hazırlanmış ve güvenli elektronik imza ile imzalanmış evrakın dış birimlere elektronik ortamda gönderilememesi hâlinde; belge veya kararın fizikî örneği alınır, güvenli elektronik imza ile imzalanmış aslının aynı olduğu belirtilerek altı; başkan, görevlendirdiği üye veya yazı işleri müdürü tarafından imzalanmak sureti ile gönderilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86112"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-idari-yazi-bim-0009",
+  "kanun": "yazi-isleri",
+  "bolum": "idari:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "İdari Yazı İşleri Yönetmeliği m. 5",
+  "maddeler": [
+   {
+    "kanun": "idari-yazi",
+    "madde": "5"
+   }
+  ],
+  "soru": "Bir mahkeme çalışanı iş listesini her gün kontrol etmekte, sonuçlanan dosyalara ait istatistik verilerini ise öngörülen kayıt zamanı geçtikten sonra ay sonunda topluca girmektedir. Denetimde sayılar ile dosyalar arasında fark bulunmamıştır.\n\n**Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre bu uygulamada hangi yükümlülük ihlal edilmiştir?**",
+  "dogru": [
+   "Bilgileri zamanında girmek"
+  ],
+  "yanlis": [
+   "İş listesini günlük inceleme",
+   "Dosya sayılarını doğru bildirme",
+   "Kayıtlarda tutarlılığı koruma",
+   "Verileri eksiksiz biçimde aktarma"
+  ],
+  "aciklama": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğin 5. maddesinin ikinci fıkrası bilgi girişinde doğruluk, eksiksizlik ve zamanında kayıt şartlarını birlikte arar. Ay sonundaki sayımın dosyalarla uyuşması verinin doğruluğunu destekler. Gecikmeyi ise ortadan kaldırmaz.",
+  "kaynak": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Başkan, üye, müdür ve diğer personel iş listesini günlük olarak kontrol etmek, yargılama ile idarî işlerin bulunduğu aşamanın gereklerini yerine getirmek, ihtiyaç duyulan alanlarda veri ve bilgilerin derlenmesi, değerlendirilmesi ile gerekli adlî istatistiklerin üretilmesine esas bilgileri güvenilirlik, tutarlılık ve güncellik ilkelerine uygun olarak UYAP ortamına (Değişik ibare:RG-13/5/2017-30065) doğru, eksiksiz ve zamanında girmekle yükümlüdür.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86114"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-idari-yazi-bim-0010",
+  "kanun": "yazi-isleri",
+  "bolum": "idari:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "İdari Yazı İşleri Yönetmeliği m. 19, 20",
+  "maddeler": [
+   {
+    "kanun": "idari-yazi",
+    "madde": "19"
+   },
+   {
+    "kanun": "idari-yazi",
+    "madde": "20"
+   }
+  ],
+  "soru": "Bölge idare mahkemesi adalet komisyonunda bir üye çoğunluk görüşüne katılmamıştır. Karar kaydına geçilmeden önce bu üyenin imzası ile karşı oy gerekçesinin nasıl ele alınacağı tartışılmaktadır.\n\n**Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğe göre hangi işlem usule uygundur?**",
+  "dogru": [
+   "Üye kararı UYAP’ta imzalar, karşı oy gerekçesi kararda gösterilir."
+  ],
+  "yanlis": [
+   "Üye karşı oy yazısını imzalar, kararı çoğunluğu oluşturanlar imzalar.",
+   "Üye kararı UYAP’ta imzalar, karşı oy gerekçesini karar metninin dışında tutar.",
+   "Üye karar yerine toplantı tutanağını imzalar, gerekçesi karara yazılır.",
+   "Üye kararı imzalamaz, karşı oy gerekçesi ayrı bir kayıtta tutulur."
+  ],
+  "aciklama": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmeliğin 19. maddesi kararın başkan ve üyelerce sistemde imzalanmasını öngörür. 20. madde uyarınca karşı oyun sonucu ve gerekçesi de karar metnine girer. Muhalif üyenin imzası çoğunluk görüşünü benimsediği anlamına gelmez.",
+  "kaynak": "Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin İdari İşler ile Yazı İşleri Hizmetlerinin Yürütülmesi Usul ve Esaslarına İlişkin Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20899&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(5) Komisyon oy çokluğuyla karar verir. (6) Komisyon kararları, UYAP ortamında üyeler ve başkan tarafından imzalanıp karar kaydına işlenir. Madde 20 – (1) Kararlarda; a) Karar tarihi ve karar numarası, b) Karara katılanların, varsa karşı oy kullananların, adı, soyadı ve sicil numaraları, c) İlgililerin ad ve soyadları ile sicil numaraları ve görevleri, ç) Konunun, varsa iddia ve savunmanın özeti, d) Kararın ve karşı oyun gerekçesi ile sonucu, e) Karara karşı başvuru yolu, süresi ve mercii, yer alır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

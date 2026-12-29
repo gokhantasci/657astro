@@ -5591,7 +5591,13 @@
       "En geç on gün içinde yazılır ve ilgilisine tebliğe çıkarılır."
     ],
     "aciklama": "İlgili madde: İdari İşler ve Yazı İşleri Yönetmeliği m. 20/2.\nHükmün özü: Kararlar en geç yedi gün içinde yazılır ve ilgilisine tebliğe çıkarılır.\nNeden doğru: Hem yedi günlük azami yazım süresini hem de yazımdan sonraki tebliğ işlemini doğru verir.\nNerede karışır: Gündemin 1 gün önce dağıtılması ve komisyonun 15 günde bir toplanması süreleriyle karıştırılmamalıdır.\nAklında kalsın: Karar yazımı ve tebliğe çıkarma süresi en geç 7 gündür.",
-    "guven": 88
+    "guven": 88,
+    "kaynakSoruIds": [
+      "86096"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01653",
@@ -5858,7 +5864,11 @@
       "32319"
     ],
     "kaynakHavuzlari": [
-      "sorular.txt"
+      "sorular.txt",
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "86107"
     ]
   },
   {
@@ -6032,7 +6042,13 @@
     "guven": 70,
     "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "ayni-kok:eh-adl-bam-uyap5-det-0102",
-    "pasif": true
+    "pasif": true,
+    "kaynakSoruIds": [
+      "86108"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01666",
@@ -6230,7 +6246,13 @@
       "I, II, III ve IV"
     ],
     "aciklama": "İlgili madde: Madde 5.\nHükmün özü: Elektronik işlemlerde süre gün sonunda biter ve işlemlerin saat 00:00’a kadar yapılması gerekir. Fizikî işlemlerde süre mesai saati sonunda biter. Güvenli elektronik imzalı belge, elle imzalı belgeyle çelişirse UYAP’taki güvenli elektronik imzalı belge geçerlidir.\nNeden doğru: I, II ve III doğrudur. IV yanlıştır; çünkü çelişki halinde elle imzalı belge değil, UYAP’taki güvenli elektronik imzalı belge geçerlidir.\nNerede karışır: Süre sorularında elektronik ve fizikî işlem ayrımı; belge çelişkisinde ise e-imza üstünlüğü birlikte sorulabilir.\nAklında kalsın: Elektronik gün sonu/00:00; fizikî mesai sonu; çelişkide UYAP e-imza.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSoruIds": [
+      "86109"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01672",
@@ -15887,7 +15909,13 @@
       "Saat 23.30’a kadar"
     ],
     "aciklama": "İlgili madde: Madde 5.\nHükmün özü: Elektronik ortamda kanun yolu başvurusu saat 00.00’a kadar yapılabilir.\nNeden doğru: Doğru seçenek, elektronik başvuruda gün sonu sınırını doğru verir.\nNerede karışır: Fizikî ortamda başvuru mesai saatleri içinde yapılır. Elektronik ortamda ise saat 00.00’a kadar başvuru yapılabilir.\nAklında kalsın: Fiziki başvuru mesai; elektronik kanun yolu başvurusu 00.00.",
-    "guven": 88
+    "guven": 88,
+    "kaynakSoruIds": [
+      "86113"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-01981",

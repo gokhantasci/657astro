@@ -4282,7 +4282,13 @@
     "aciklama": "İlgili madde: CMK m.38/A-8\nHükmün özü: Ceza muhakemesinde fiziki örnek onaylama yetkilileri hukuk muhakemesine göre daha geniştir; savcı ve yetkili kişi de eklenmiştir.\nNeden doğru: İlgili fıkrada açıkça 'hâkim, Cumhuriyet savcısı veya görevlendirilen yetkili kişi tarafından imzalanır ve mühürlenir' ifadesi yer alır.\nNerede karışır: HMK m.445/3'teki 'hâkim veya görevlendirdiği yazı işleri müdürü' düzenlemesiyle en çok karışan ve sınavda ters köşe yapılan yerdir.\nAklında kalsın: Ceza işin içindeyse listede mutlaka 'Cumhuriyet savcısı' yer alır.",
     "guven": 87,
     "pasif": true,
-    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor"
+    "pasifNeden": "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor",
+    "kaynakSoruIds": [
+      "86103"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05458",
@@ -4324,7 +4330,12 @@
       "89706"
     ],
     "kaynakHavuzlari": [
-      "sorular.txt"
+      "sorular.txt",
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "86101",
+      "86106"
     ]
   },
   {
@@ -5080,7 +5091,13 @@
       "Bilişim teknik amiri"
     ],
     "aciklama": "İlgili madde: CMK m.38/A-7\nHükmün özü: Cezada zorunlu fiziki evrakı tarayıp UYAP'a yükleme görevi genel bir unvanla yetkili kişilere bırakılmıştır.\nNeden doğru: Yedinci fıkrada aynen 'zorunlu nedenlerle fiziki olarak düzenlenmiş belge veya kararlar, yetkili kişilerce taranarak UYAP'a aktarılır' denmektedir.\nNerede karışır: Sadece başsavcı veya mahkeme başkanının bu taramaya onay verebileceği gibi katı hiyerarşik çeldiriciler mevzuatın esnek 'yetkili kişiler' tanımı karşısında elenir.\nAklında kalsın: CMK'da tarama işini 'yetkili kişiler' yapar.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSoruIds": [
+      "86105"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05502",
@@ -5711,7 +5728,13 @@
       "Süre takip eden günün öğle tatili başında biter."
     ],
     "aciklama": "İlgili madde: CMK m.38/A-9\nHükmün özü: Ceza muhakemesinde de e-işlemler için süre sınırı gün sonudur.\nNeden doğru: Dokuzuncu fıkrada net bir şekilde 'Elektronik ortamda yapılan işlemlerde süre gün sonunda biter' kuralı yer almaktadır.\nNerede karışır: Kalemdeki fiziki işlemler için geçerli olan mesai saati bitimi kuralı e-işlem süreleriyle sürekli karıştırılmaktadır.\nAklında kalsın: E-ortamda süre gün sonudur (saat 00:00).",
-    "guven": 90
+    "guven": 90,
+    "kaynakSoruIds": [
+      "86102"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05521",
@@ -6794,7 +6817,13 @@
     "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
     "alintiKapsamEski": 0.5,
     "alintiKapsamYeni": 1,
-    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi"
+    "alintiOnarimYontemi": "resmi-madde-dogru-cevap-fikra-eslesmesi",
+    "kaynakSoruIds": [
+      "86098"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-05574",
@@ -7122,7 +7151,13 @@
       "Türkiye Adli Ağ Altyapı Sistemi (TAAS)"
     ],
     "aciklama": "İlgili madde: HMK m.445/1\nHükmün özü: Kanun koyucu adli otomasyonun adını net ve lafzi olarak tanımlamıştır.\nNeden doğru: Birinci fıkranın ilk cümlesinde 'Ulusal Yargı Ağı Bilişim Sistemi (UYAP)...' denmektedir.\nNerede karışır: Diğer şıklardaki uydurma kurum/sistem isimleri resmi tınıya sahip olduğu için kafa karıştırabilir.\nAklında kalsın: Sistemin tek yasal ismi UYAP'tır.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSoruIds": [
+      "86099"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-bam-uyap5-det-0001",
