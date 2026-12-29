@@ -606,5 +606,202 @@
   "pasifNeden": "sistemde-tekrar",
   "guven": 84,
   "tekrarAsliId": "sorutxt-resmi-2709-46"
+ },
+ {
+  "id": "akt-anayasa-0015",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 87, 101",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "87"
+   },
+   {
+    "kanun": "2709",
+    "madde": "101"
+   }
+  ],
+  "soru": "Bir öğrenci, para basılmasına karar verme ve Cumhurbaşkanını seçme yetkilerini aynı devlet organına vermiştir. Öğretmeni bu iki işlemi ayrı satırlara yazmasını ister.\n\n**Türkiye Cumhuriyeti Anayasasına göre bu iki yetkiyi __sırasıyla__ kim kullanır?**",
+  "dogru": [
+   "TBMM ve halk"
+  ],
+  "yanlis": [
+   "Cumhurbaşkanı ve halk",
+   "TBMM ve TBMM Genel Kurulu",
+   "Cumhurbaşkanı ve TBMM",
+   "Halk ve milletvekilleri"
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 87. maddesi para basma kararını Meclise bırakır. 101. madde ise Cumhurbaşkanını seçme yetkisini doğrudan seçmene verir. Milletvekillerinin yasama yetkisi, bu seçimde halkın yerine oy kullanmalarına imkân vermez.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Türkiye Büyük Millet Meclisinin görev ve yetkileri, kanun koymak, değiştirmek ve kaldırmak; bütçe ve kesinhesap kanun tekliflerini görüşmek ve kabul etmek; para basılmasına ve savaş ilânına karar vermek; milletlerarası andlaşmaların onaylanmasını uygun bulmak, Türkiye Büyük Millet Meclisi üye tamsayısının beşte üç çoğunluğunun kararı ile genel ve özel af ilânına karar vermek ve Anayasanın diğer maddelerinde öngörülen yetkileri kullanmak ve görevleri yerine getirmektir. Cumhurbaşkanı, kırk yaşını doldurmuş, yükseköğrenim yapmış, milletvekili seçilme yeterliliğine sahip Türk vatandaşları arasından, doğrudan halk tarafından seçilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86238"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0016",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 67",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "67"
+   }
+  ],
+  "soru": "Seçim kanunundaki bir değişiklik kabulünden dört ay sonra yürürlüğe girmiştir. İlk seçim yürürlükten on ay sonra, ikinci seçim ise yürürlükten on altı ay sonra yapılacaktır.\n\n**Türkiye Cumhuriyeti Anayasasına göre bir yıllık uygulama engeli bu seçimleri nasıl etkiler?**",
+  "dogru": [
+   "İlk seçimde uygulanmaz, ikincisinde uygulanır."
+  ],
+  "yanlis": [
+   "Kabulden beri bir yıl geçtiği için iki seçimde de uygulanır.",
+   "İlk seçimde uygulanır, ikinci seçimde uygulanmaz.",
+   "İki seçim de ilk iki yıla rastladığından ikisinde de uygulanmaz.",
+   "İlk seçimden sonra bir yıl geçmediği için ikincisinde de uygulanmaz."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 67. maddesi bir yıllık bekleme süresini değişikliğin yürürlüğe girişine bağlar. Kabulden beri on dört ay geçse de ilk seçimde yürürlük süresi henüz on aydır. İkinci seçimde ise on altı ay geçtiğinden bu engel kalkar.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek fıkra: 3/10/2001-4709/24 md.) Seçim kanunlarında yapılan değişiklikler, yürürlüğe girdiği tarihten itibaren bir yıl içinde yapılacak seçimlerde uygulanmaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86240"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0017",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 95, 94",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "95"
+   },
+   {
+    "kanun": "2709",
+    "madde": "94"
+   }
+  ],
+  "soru": "Mecliste on sekiz sandalyesi bulunan bir partinin milletvekili sayısı iki yeni katılımla yirmiye çıkmıştır. Parti, grup kurarak Meclis Başkanlığı için grup adına aday göstermek istemektedir.\n\n**Türkiye Cumhuriyeti Anayasasına göre partinin iki girişimi nasıl değerlendirilir?**",
+  "dogru": [
+   "Grup kurabilir, grup adına aday gösteremez."
+  ],
+  "yanlis": [
+   "Grup kurabilir ve grup adına aday gösterebilir.",
+   "Grup kurmak için beş milletvekiline daha ihtiyaç duyar.",
+   "Grup kurabilir, aday göstermek için otuz üyeye ulaşmalıdır.",
+   "Grup kurmak ve aday göstermek için otuz üyeye ulaşmalıdır."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 95. maddesindeki yirmi üyelik eşik iki katılımla tam olarak sağlanır. 94. madde gruplara Divanda sayılarıyla orantılı temsil imkânı verirken Başkanlık için grupça aday göstermeyi yasaklar. Üye sayısının artması bu yasağı kaldırmaz.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İçtüzük hükümleri, siyasî parti gruplarının, Meclisin bütün faaliyetlerine üye sayısı oranında katılmalarını sağlayacak yolda düzenlenir. Siyasî parti grupları, en az yirmi üyeden meydana gelir. Başkanlık Divanı, Meclisteki siyasî parti gruplarının üye sayısı oranında Divana katılmalarını sağlayacak şekilde kurulur. Siyasî parti grupları Başkanlık için aday gösteremezler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86243"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0018",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 69",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "69"
+   }
+  ],
+  "soru": "Bir siyasi partinin mali denetiminde Sayıştaydan yardım alınmıştır. Aynı parti hakkında ayrıca kapatma davası açılması gündeme gelmiştir.\n\n**Türkiye Cumhuriyeti Anayasasına göre kapatma davasını kim açar ve hangi organ kesin kararı verir?**",
+  "dogru": [
+   "Yargıtay Cumhuriyet Başsavcısı açar, Anayasa Mahkemesi karar verir."
+  ],
+  "yanlis": [
+   "Sayıştay Başsavcısı açar, Anayasa Mahkemesi Genel Kurulu karar verir.",
+   "Yargıtay Cumhuriyet Başsavcısı açar, Yargıtay Büyük Genel Kurulu karar verir.",
+   "Danıştay Başsavcısı açar, Anayasa Mahkemesi Genel Kurulu karar verir.",
+   "Sayıştay Başsavcısı açar, Yargıtay Büyük Genel Kurulu karar verir."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 69. maddesi, mali denetimde Sayıştaya yardımcı bir görev verir. Bu görev Sayıştay Başsavcısına kapatma davası açma yetkisi kazandırmaz. Davayı Yargıtay Cumhuriyet Başsavcısı açar ve Anayasa Mahkemesi uyuşmazlığı kesin karara bağlar.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Siyasî partilerin gelir ve giderlerinin amaçlarına uygun olması gereklidir. Bu kuralın uygulanması kanunla düzenlenir. Anayasa Mahkemesince siyasî partilerin mal edinimleri ile gelir ve giderlerinin kanuna uygunluğunun tespiti, bu hususun denetim yöntemleri ve aykırılık halinde uygulanacak yaptırımlar kanunda gösterilir. Anayasa Mahkemesi, bu denetim görevini yerine getirirken Sayıştaydan yardım sağlar. Anayasa Mahkemesinin bu denetim sonunda vereceği kararlar kesindir. Siyasî partilerin kapatılması, Yargıtay Cumhuriyet Başsavcısının açacağı dava üzerine Anayasa Mahkemesince kesin olarak karara bağlanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86244"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0019",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 149",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "149"
+   }
+  ],
+  "soru": "Anayasa Mahkemesi Genel Kurulunda bir siyasi partinin Devlet yardımından yoksun bırakılması görüşülmektedir. Toplantıya katılan on iki üyeden sekizi yaptırıma olumlu oy vermiştir.\n\n**Türkiye Cumhuriyeti Anayasasına göre bu oylama için hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Katılan üyelerin üçte iki çoğunluğu sağlanmıştır."
+  ],
+  "yanlis": [
+   "Üye tam sayısının üçte iki çoğunluğu gerektiğinden oylar yetersizdir.",
+   "Katılan üyelerin dörtte üç çoğunluğu aranacağı için oylar eksiktir.",
+   "Katılanların salt çoğunluğu bu yaptırım için yeterlidir.",
+   "Üye tam sayısının beşte üçü gerektiğinden bir oy eksiktir."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 149. maddesi, Devlet yardımından yoksun bırakma kararında genel oylama kuralından ayrılır. Hesaba toplantıda bulunan on iki üye girer. Sekiz olumlu oy gereken üçte iki oranını tam karşılar. Mahkemenin tüm üyelerini esas almak gerekli oy sayısını yükseltir.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Anayasa Mahkemesi, iki bölüm ve Genel Kurul halinde çalışır. Bölümler, başkanvekili başkanlığında dört üyenin katılımıyla toplanır. Genel Kurul, Mahkeme Başkanının veya Başkanın belirleyeceği başkanvekilinin başkanlığında en az on üye ile toplanır. Bölümler ve Genel Kurul, kararlarını salt çoğunlukla alır. Bireysel başvuruların kabul edilebilirlik incelemesi için komisyonlar oluşturulabilir. Siyasî partilere ilişkin dava ve başvurulara, iptal ve itiraz davaları ile Yüce Divan sıfatıyla yürütülecek yargılamalara Genel Kurulca bakılır, bireysel başvurular ise bölümlerce karara bağlanır. Anayasa değişikliğinde iptale, siyasî partilerin kapatılmasına ya da Devlet yardımından yoksun bırakılmasına karar verilebilmesi için toplantıya katılan üyelerin üçte iki oy çokluğu şarttır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
