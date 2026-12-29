@@ -2361,5 +2361,156 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-atama-059",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 29",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "29"
+   }
+  ],
+  "soru": "Bir memur hakkında yürütülen idari soruşturmanın raporunda olumsuzluk tespit edilmiştir. Memurun zorunlu çalışma süresi henüz dolmamış, yer değiştirme dönemi de başlamamıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre hizmet gereği başka bir yere atama bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Zorunlu süre ve atama dönemi beklenmeden atama yapılabilir."
+  ],
+  "yanlis": [
+   "Yer değiştirme dönemi beklenmeyebilir ancak zorunlu çalışma süresi tamamlanmalıdır.",
+   "Zorunlu süre dolmasa da atama için yer değiştirme döneminin başlaması gerekir.",
+   "Atama için hem zorunlu çalışma süresi dolmalı hem yer değiştirme dönemi başlamalıdır.",
+   "Atama için idari rapora ek olarak adli soruşturma raporu da alınmalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 29. maddesinin ilk fıkrası idari soruşturma raporunda olumsuzluk saptanmasını hizmet gereği atama nedenleri arasında sayar. İdare zorunlu süreyi ve olağan atama dönemini beklemeden işlem yapabilir. Ayrıca adli soruşturma raporu aranmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 29 – (Değişik birinci fıkra:RG-14/7/2012-28353) Adlî veya idarî soruşturma ya da denetim elemanlarınca düzenlenen raporlara göre olumsuzluğu tespit edilmiş olanlar veya tutum ve davranışları nedeniyle o yerde kalmaları, ilgisine göre Bakanlıktaki birim amiri, Cumhuriyet başsavcısı, bölge idare mahkemesi başkanı veya Adlî Tıp Kurumu Başkanınca uygun görülmeyip gerekçeli olarak atanmaları teklif edilenler, bu Yönetmelikte belirtilen zorunlu çalışma sürelerini tamamlamadan (Değişik ibare:RG-21/11/2015-29539) ve yer değiştirme sureti ile atanma dönemi beklenmeksizin hizmet gereği olarak başka bir yere atanabilirler. Memurun görev yaptığı yerde ihtiyaç bulunmaması halinde diğer yerlere de ataması yapılabilir. Atamaları adalet komisyonlarınca teklif edilenler komisyonlarca komisyon merkez veya mülhakatlarına atanabilecekleri gibi komisyonların teklifi üzerine Bakanlık onayı ile başka yerlere de atanabilirler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85464"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-060",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 29",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "29"
+   }
+  ],
+  "soru": "Atamaları adalet komisyonunca teklif edilen iki memur hizmet gereği nakledilmiştir. Selin aynı komisyon içinde, Kerem ise komisyon dışında göreve başlamıştır. Yeni görevlerinde dört yılı tamamladıktan sonra her ikisi de önceki görev yerlerinin bağlı olduğu komisyonun başka bir mülhakatına geçmek istemektedir. İstenen yer ikisinin de önceki görev yerinden farklıdır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre beş yıllık dönüş kısıtı bu talepleri nasıl etkiler?**",
+  "dogru": [
+   "Selin için engel yoktur, Kerem beş yıl dolmadan atanamaz."
+  ],
+  "yanlis": [
+   "Her iki memurun talebi de eski komisyon sınırları içinde kaldığı için kısıta girer.",
+   "Kerem için engel yoktur, Selin beş yıl dolmadan atanamaz.",
+   "İki memur da farklı bir görev yeri istediği için talepleri kısıt dışında kalır.",
+   "İki memur da üç yılı tamamladığı için talepleri kısıt dışında kalır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 29. maddesinin altıncı fıkrasında aynı komisyon içinde atanan Selin için beş yıllık yasak önceki görev yeriyle sınırlıdır. Komisyon dışına atanan Kerem için eski merkezin mülhakatı da yasak kapsamındadır. Üç yıllık talep süresinin dolması bu coğrafi kısıtı kaldırmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Bu maddeye göre hizmet gereği naklen ataması yapılanlar, a) Atandığı yerde göreve başladığı tarihten itibaren en az üç yıl görev yapması, b) Atandığı yerdeki son üç yıla ait sicil raporları ile denetim elemanlarınca düzenlenen gizli raporlarının iyi olması, c) Atandığı yerdeki herhangi bir eylemi ile ilgili olarak son üç yıl içerisinde uyarma dışında herhangi bir disiplin cezası almamış bulunması, d) Atandığı yerdeki herhangi bir eylemi ile ilgili olarak son üç yıl içerisinde taksirli suçlar dışında paraya çevrilmiş veya tecil edilmiş olsa bile hükümlülüğü ile adlî ve idarî soruşturması veya ceza davasının bulunmaması, e) Atanmak istediği yerde durumuna uygun boş kadro ve ihtiyaç bulunması şartıyla kendi isteği ile naklen atanma talebinde bulunabilirler. (Değişik cümle:RG-8/12/2020-31328) Ancak askerlikte, açıkta ve aylıksız izinde geçirilen sürelerin tamamı ile hastalık raporlarının üç aydan fazlası üç yıllık süreden sayılmaz. (Değişik altıncı fıkra:RG-8/12/2020-31328) Hizmet gereği olarak atananlardan; aynı komisyon içinde bir yere atananlar önceki görev yerine, komisyon dışı bir yere atananlar önceki görev yerinin bağlı olduğu merkez ve mülhakatına, atamaları komisyonlarca teklif edilenler dışında kalanlar önceki görev yerinin il ve ilçelerine beş yıl dolmadan atanamazlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85465"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-061",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 29",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "29"
+   }
+  ],
+  "soru": "Hizmet gereği nakledilen bir memurun yeni görevine başlamasından bu yana 38 ay geçmiştir. Memur bu sürede iki ay aylıksız izin kullanmış ve başka bir dönemde dört ay hastalık raporu almıştır. Diğer koşulları sağlamaktadır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre kendi isteğiyle nakil talebi için gereken süreyi tamamlamasına kaç ay kalmıştır?**",
+  "dogru": [
+   "Bir ay"
+  ],
+  "yanlis": [
+   "İki ay",
+   "Üç ay",
+   "Dört ay",
+   "Beş ay"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 29. maddesinin beşinci fıkrası yeni görevde üç yılın tamamlanmasını arar. İki aylık aylıksız iznin tamamı ve dört aylık raporun üç ayı aşan bir ayı hesaptan düşülür. Böylece 38 ayın 35 ayı sayılır ve 36 aya ulaşmak için bir ay daha gerekir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Bu maddeye göre hizmet gereği naklen ataması yapılanlar, a) Atandığı yerde göreve başladığı tarihten itibaren en az üç yıl görev yapması, b) Atandığı yerdeki son üç yıla ait sicil raporları ile denetim elemanlarınca düzenlenen gizli raporlarının iyi olması, c) Atandığı yerdeki herhangi bir eylemi ile ilgili olarak son üç yıl içerisinde uyarma dışında herhangi bir disiplin cezası almamış bulunması, d) Atandığı yerdeki herhangi bir eylemi ile ilgili olarak son üç yıl içerisinde taksirli suçlar dışında paraya çevrilmiş veya tecil edilmiş olsa bile hükümlülüğü ile adlî ve idarî soruşturması veya ceza davasının bulunmaması, e) Atanmak istediği yerde durumuna uygun boş kadro ve ihtiyaç bulunması şartıyla kendi isteği ile naklen atanma talebinde bulunabilirler. (Değişik cümle:RG-8/12/2020-31328) Ancak askerlikte, açıkta ve aylıksız izinde geçirilen sürelerin tamamı ile hastalık raporlarının üç aydan fazlası üç yıllık süreden sayılmaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85466",
+   "KS:85467"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-062",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 29",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "29"
+   }
+  ],
+  "soru": "Bir yüksek mahkemede 657 sayılı Kanuna tabi olarak çalışan personelin hizmet gereği taşra teşkilatına atanması değerlendiriliyor. Personelin kazanmış olduğu kadro ve aylığa uygun bir taşra kadrosu bulunmuştur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre teklifi yapacak makam ile atamayı yapacak makam __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "İlgili yüksek mahkeme ve Adalet Bakanlığı"
+  ],
+  "yanlis": [
+   "Adalet Bakanlığı ve ilgili yüksek mahkeme",
+   "İlgili adalet komisyonu ve Adalet Bakanlığı",
+   "İlgili yüksek mahkeme ve taşradaki adalet komisyonu",
+   "Cumhuriyet başsavcılığı ve ilgili adalet komisyonu"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 29. maddesinin dördüncü fıkrası yüksek mahkemede çalışan bu personel için teklifi görev yaptığı mahkemeye bırakır. Uygun taşra kadrosuna atama işlemini Adalet Bakanlığı yapar. Kadronun taşrada olması teklif yetkisini yerel komisyona geçirmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Yüksek mahkemelerde görev yapan 657 sayılı Devlet Memurları Kanununa tâbi personel, ilgili yüksek mahkemenin teklifi üzerine iktisap ettikleri kadro ve aylığa uygun taşra teşkilâtı kadrolarına Bakanlıkça atanabilirler.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

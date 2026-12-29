@@ -1408,7 +1408,13 @@
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85455"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
  },
  {
   "id": "akt-cbk-devlet-035",
@@ -1777,7 +1783,8 @@
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
    "KS:85420",
-   "KS:85426"
+   "KS:85426",
+   "KS:85458"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -2335,7 +2342,8 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
-   "KS:85442"
+   "KS:85442",
+   "KS:85460"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -2373,5 +2381,344 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cbk-devlet-059",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 510",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "510"
+   }
+  ],
+  "soru": "Bir dış temsilcilik rehberinde daimi maslahatgüzarlık ve büyükelçilik konsolosluk şubesi aynı gruba yazılmıştır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu iki kuruluş __sırasıyla__ hangi gruplarda gösterilmelidir?**",
+  "dogru": [
+   "Diplomatik temsilcilik ve konsolosluk"
+  ],
+  "yanlis": [
+   "Konsolosluk ve diplomatik temsilcilik",
+   "Diplomatik temsilcilik ve ihtisas birimi",
+   "İhtisas birimi ve diplomatik temsilcilik",
+   "Konsolosluk ve ihtisas birimi"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 510. maddesinin üçüncü fıkrası daimi maslahatgüzarlığı diplomatik temsilcilikler arasında sayar. Dördüncü fıkra ise büyükelçilik bünyesindeki konsolosluk şubesini konsolosluk grubuna alır. Şubenin büyükelçilik içinde çalışması bu sınıflandırmayı değiştirmez.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Diplomatik temsilcilik; büyükelçilik, daimi temsilcilik, temsilcilik, elçilik, ortaelçilik, büyükelçilik ve elçilik büroları ve daimi maslahatgüzarlıklarıdır. (4) Konsolosluk; başkonsolosluk, konsolosluk, muavin konsolosluk, konsolosluk ajanlığı ve büyükelçilik konsolosluk şubeleri ile fahri başkonsolosluk ve fahri konsolosluklardır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85448",
+   "KS:85463"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-060",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 503, 504",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "503"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "504"
+   }
+  ],
+  "soru": "Bir bakan yardımcısı, yürüttüğü hizmetler hakkında hesap vereceği makamı belirlemek istiyor. Aynı dosyada bakanlığa bağlı bir kuruluşun hesaplarını denetlemeye yetkili en üst amirin de gösterilmesi gerekiyor.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu iki görev bakımından __sırasıyla__ hangi makamlar yazılmalıdır?**",
+  "dogru": [
+   "Bakan ve bakan"
+  ],
+  "yanlis": [
+   "Cumhurbaşkanı ve bakan",
+   "Bakan ve bakan yardımcısı",
+   "Cumhurbaşkanı ve genel müdür",
+   "Bakan yardımcısı ve genel müdür"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 504. maddesi bakan yardımcısını yürüttüğü hizmetler bakımından bakana karşı sorumlu tutar. 503. maddeye göre bakan en üst amir sıfatıyla bağlı kuruluşun hesaplarını da denetler. Bakan yardımcısının hizmetleri bakan adına yürütmesi bu amirlik sıfatını ona geçirmez.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 503 – (1) Bakan, bakanlık kuruluşunun en üst amiri olup, bakanlık icraatından ve emri altındakilerin faaliyet ve işlemlerinden sorumlu, bakanlık merkez, taşra ve yurtdışı teşkilatı ile bağlı, ilgili ve ilişkili kuruluşların faaliyetlerini, işlemlerini ve hesaplarını denetlemekle görevli ve yetkilidir. Madde 504 – (1) Bakan Yardımcıları, bakanın emrinde ve onun yardımcısı olup bakanlık hizmetlerini bakan adına ve bakanın direktif ve emirleri yönünde, bakanlığın amaç ve politikalarına, kalkınma planlarına ve yıllık programlara, stratejik plan ve performans hedefleri ile hizmet gereklerine, mevzuat hükümlerine uygun olarak düzenler ve yürütür. Bu amaçla bakanlık teftiş kurulu hariç bakanlık kuruluşlarına gereken emirleri verir ve bunların uygulanmasını gözetir ve sağlar. (2) Bakan Yardımcıları yukarıda belirtilen hizmetlerin yürütülmesinden Bakana karşı sorumludur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85449",
+   "KS:85454"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-061",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 20, 521",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "20"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "521"
+   }
+  ],
+  "soru": "İdari Kurul, Konsey ve Komisyonlar bölümünde kuruluşu düzenlenen yapılar için bir dizin hazırlanıyor. Taslağa Göç Kurulu, Toptancı Hal Konseyi ve Cumhurbaşkanlığı Hukuk Politikaları Kurulu yazılmıştır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre dizinde hangi düzeltme yapılmalıdır?**",
+  "dogru": [
+   "Hukuk Politikaları Kurulu çıkarılmalıdır."
+  ],
+  "yanlis": [
+   "Göç Kurulu ile Toptancı Hal Konseyi çıkarılmalıdır.",
+   "Toptancı Hal Konseyi çıkarılmalıdır.",
+   "Göç Kurulu çıkarılmalıdır.",
+   "Toptancı Hal Konseyi ile Hukuk Politikaları Kurulu çıkarılmalıdır."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 521. maddesi bu bölümün kapsadığı yapıları tek tek belirtir. Göç Kurulu ve Toptancı Hal Konseyi listede yer alır. Hukuk Politikaları Kurulu ise 20. maddede Cumhurbaşkanlığı bünyesinde düzenlendiğinden bu dizinden çıkarılır.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 20 – (1) Cumhurbaşkanlığı bünyesinde aşağıda yer alan kurullar kurulmuştur. d) Hukuk Politikaları Kurulu. Madde 521 – (1) Bu Bölümün amacı, çeşitli kanunlarla görev verilmiş olan Malvarlığının Dondurulmasını Değerlendirme Komisyonu, Kültür Varlıklarını Koruma Yüksek Kurulu, Ekonomik İşler Olağanüstü Hal Koordinasyon Kurulu, 4/6/1985 tarihli ve 3213 sayılı Maden Kanununun 7 nci maddesinde belirtilen Kurul, İthalatta Haksız Rekabeti Değerlendirme Kurulu, Bireysel Emeklilik Danışma Kurulu, Asgari Ücret Tespit Komisyonu, 4/12/2003 tarihli ve 5015 sayılı Petrol Piyasası Kanununun 16 ncı maddesinde belirtilen Komisyon, Toptancı Hal Konseyi, Göç Kurulu, Afet ve Acil Durum Kurulu, Uluslararası İşgücü Danışma Kurulu ile Biyogüvenlik Kurulunun kuruluşunu düzenlemektir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85450"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2026-06-20"
+ },
+ {
+  "id": "akt-cbk-devlet-062",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 510/B, 514",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "510/B"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "514"
+   }
+  ],
+  "soru": "Geçici bir yurt dışı teşkilatının kuruluş kararında birimin niteliği, kurulacağı yer, görevleri, coğrafi görev alanı ve bağlı olacağı misyon gösterilmiştir. Personelin dil yeterliğine ve birimin çalışma süresine yer verilmemiştir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre Cumhurbaşkanı kararında tamamlanması gereken bilgi hangisidir?**",
+  "dogru": [
+   "Geçici teşkilatın görev süresi"
+  ],
+  "yanlis": [
+   "Atanacak memurların yabancı dil düzeyi",
+   "Memurların temsil yeteneğini ölçme yöntemi",
+   "Mesleki yeterliği değerlendirme ölçütleri",
+   "Personelin dil bilgisi ile mesleki bilgi düzeyi"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 510/B maddesi kuruluş geçiciyse süresinin kararda gösterilmesini ister. Personelin yabancı dil bilgisi ve temsil yeteneği ise 514. maddede atama şartı olarak ele alınır. Bu niteliklerin tespiti yönetmelikle düzenlenir.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 510/B – (Ek:RG-10/1/2019-30651-CK-27/103 md.) (1) Yurtdışı teşkilatı kurulurken niteliği, kurulacağı yer, görevleri, yer itibarıyla görev alanı, bağlı veya ilgili olacağı misyon, konsolosluk şefliği ve geçici olanların süresi, Cumhurbaşkanı kararında belirtilir. Madde 514 – (1) Yurtdışı teşkilatında bir göreve atanacak memurların gerekli ve yeterli mesleki bilgi, yabancı dil bilgisi ve temsil yeteneğine sahip olmaları gereklidir. (2) Bu nitelikler ve bunların tespiti ile ilgili hususlar Cumhurbaşkanlığınca yürürlüğe konulacak yönetmelikle düzenlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85451"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-063",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 529, 535",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "529"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "535"
+   }
+  ],
+  "soru": "Yatırım ve Finans Ofisinde iki dosya açılmıştır. İlki yurt dışı teşkilatı kurulmasıyla, ikincisi personelin görev sırasında yaptığı faaliyet giderlerinden hangilerinin Ofis bütçesinden karşılanabileceğiyle ilgilidir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre ilk işlemde esas alınan düzenleme ile ikinci işlemin usul ve esaslarını belirleyen düzenleme __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Cumhurbaşkanlığı kararnamesi ve yönetmelik"
+  ],
+  "yanlis": [
+   "Cumhurbaşkanı kararı ve Cumhurbaşkanlığı kararnamesi",
+   "Yönetmelik ve Cumhurbaşkanlığı kararnamesi",
+   "Cumhurbaşkanlığı kararnamesi ve Cumhurbaşkanı kararı",
+   "Cumhurbaşkanı kararı ve genelge"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 535. maddesi yurt dışı teşkilatı kurulmasında ilgili Cumhurbaşkanlığı kararnamesine uyulmasını öngörür. 529. maddenin dördüncü fıkrasında görev giderlerinin bütçeden karşılanmasına ilişkin kurallar yönetmeliğe bırakılır. Kuruluşun dayanağı ile harcama usulü bu nedenle farklıdır.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 535 – (1) Başkanlık yurtdışı teşkilatı ile ilgili Cumhurbaşkanlığı kararnamesi doğrultusunda yurtdışı teşkilatı kurabilir. (4) Personelin istihdamı ile başkan ve diğer personelin görevlerinin ifası sırasında yaptıkları faaliyet giderlerinin hangilerinin Ofis bütçesinden karşılanabileceğine dair usûl ve esaslar yönetmelikle belirlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85452",
+   "KS:85453"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-03-28"
+ },
+ {
+  "id": "akt-cbk-devlet-064",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 509",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "509"
+   }
+  ],
+  "soru": "Bir bakanlık, il valisine bağlı il kuruluşu ile doğrudan merkeze bağlı bir taşra kuruluşunu aynı şemada gösterecektir. Taslakta belediye de bakanlığın taşra birimi olarak gösterilmiştir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre genel teşkilat yapısına uygun bir şema için hangi değişiklik yapılmalıdır?**",
+  "dogru": [
+   "Belediye çıkarılmalı, iki taşra kuruluşu da korunmalıdır."
+  ],
+  "yanlis": [
+   "İl kuruluşu belediyeye bağlanıp diğer iki kuruluş korunmalıdır.",
+   "Merkeze bağlı kuruluş çıkarılıp belediye valiye bağlanmalıdır.",
+   "İl kuruluşu çıkarılıp belediye doğrudan merkeze bağlanmalıdır.",
+   "İl kuruluşu kaymakama bağlanıp belediye şemada tutulmalıdır."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 509. maddesinin üçüncü fıkrası valiye bağlı il kuruluşu ile merkeze bağlı taşra kuruluşunun birlikte bulunmasına izin verir. Belediye bu fıkrada sayılan taşra kuruluşlarından biri değildir. İl kuruluşunun bağlı olduğu makamı değiştirmek gerekmez.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 509 – (1) Bakanlıklar, merkez teşkilatı ile ihtiyaca göre kurulan taşra ve yurtdışı teşkilatından ve bağlı, ilgili ve ilişkili kuruluşlardan meydana gelir. (2) Bakanlık merkez teşkilatı, bakanlığın sorumlu olduğu hizmetlerin yürütülmesi, bu hizmetlerle ilgili amaç ve politika tayini, planlama, kaynakları düzenleme ve sağlama, koordinasyon, gözetim ve takip, idareyi geliştirme ve denetim gibi görevleri yerine getirmek üzere gerekli birimlerden meydana gelir. (3) Bakanlığın kuruluş amaçlarını gerçekleştirmek ve yürütmekte oldukları hizmetleri vatandaşlara sunmakla görevli bakanlık taşra teşkilatı, ihtiyaca göre aşağıdaki kuruluşların tamamından veya birkaçından meydana gelecek şekilde düzenlenir. a) İl valisine bağlı il kuruluşları, b) Kaymakama bağlı ilçe kuruluşları, c) Doğrudan merkeze bağlı taşra kuruluşları.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85456",
+   "KS:85457"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-065",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 510, 512",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "510"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "512"
+   }
+  ],
+  "soru": "Bir diplomatik temsilciliğin en üst yöneticisi ortaelçi unvanını taşımaktadır. Aynı yerde Dışişleri Bakanlığına mensup diplomatik statüde bir ataşe de görev yapmaktadır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu görevlilerin statüsü hakkında hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Ortaelçi misyon şefidir, ataşe diplomatik personeldir."
+  ],
+  "yanlis": [
+   "Ortaelçi konsolosluk şefidir, ataşe diplomatik personeldir.",
+   "İki görevli de diplomatik statüleri gereği misyon şefidir.",
+   "Ataşe misyon şefidir, ortaelçi konsolosluk memurudur.",
+   "Ortaelçi misyon şefidir, ataşe teknik personel sayılır."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 510. maddesi ortaelçiyi misyon şefliği üstlenebilecek unvanlar arasında sayar. Temsilciliğin en üst yöneticisi olduğu için ortaelçi bu sıfatı taşır. 512. madde ataşeyi diplomatik personel arasında gösterse de diplomatik statü tek başına şeflik sağlamaz.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "(7) Misyon şefi; diplomatik temsilciliklerin, büyükelçi, daimi temsilci, temsilci, elçi, ortaelçi, maslahatgüzar unvanlarından birini taşıyan en üst yöneticisidir. Madde 512 – (1) Diplomatik temsilciliklerdeki memur ve diğer görevliler aşağıda gösterilen unvan veya nitelikleri taşıyan personelden meydana gelir: a) Dışişleri Bakanlığına mensup diplomatik statüye haiz büyükelçi, daimi temsilci, daimi temsilci yardımcısı, temsilci, elçi, ortaelçi, maslahatgüzar, elçi müsteşar, birinci müsteşar, müsteşar, hukuk müşaviri, başkatip, ikinci katip, üçüncü katip, ataşe ve ataşe yardımcıları,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85459",
+   "KS:85461"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-066",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 519",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "519"
+   }
+  ],
+  "soru": "Dışişleri Bakanlığına doğrudan bağlı bir büyükelçilikte misyon şefine bağlı ihtisas birimi, merkezdeki kurumuna yazı gönderecektir. Yazı askerî ataşelere veya özel görevlilere ilişkin değildir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre yazının iletilmesinde hangi yol izlenir?**",
+  "dogru": [
+   "Misyon şefi yazıyı kuruma iletir, gerek görürse Dışişleri Bakanlığına da örnek gönderir."
+  ],
+  "yanlis": [
+   "Birim yazıyı doğrudan kurumuna iletir, misyon şefine daha sonra bir örnek gönderir.",
+   "Misyon şefi yazıyı önce Dışişleri Bakanlığının onayına sunar, onaydan sonra kuruma iletir.",
+   "Birim yazıyı doğrudan Dışişleri Bakanlığına yollar, Bakanlık ilgili kuruma iletir.",
+   "Misyon şefi yazıyı ilgili kuruma iletir ve her yazının bir örneğini Dışişleri Bakanlığına gönderir."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 519. maddesinin (a) ve (b) bentlerine göre bağlı birimin yazısı misyon şefi aracılığıyla ilgili kuruma ulaşır. Şef gerekli bulduğu yazıları ayrıca Dışişleri Bakanlığıyla paylaşabilir. Bu takdir yetkisi her yazının örneğini gönderme zorunluluğu doğurmaz.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 519 – (1) Yurtdışı teşkilatı ile merkez arasındaki yazışmalarda aşağıdaki esaslar uygulanır: a) Bir misyon veya konsolosluk şefine bağlı yurtdışı teşkilatı ile merkez arasındaki yazışmalar, ilgili misyon veya konsolosluk şefi aracılığı ile yapılır. Askeri ataşeler ile özel görevlilere dair düzenlemeler saklıdır. b) Dışişleri Bakanlığına doğrudan bağlı bulunan dış temsilciliklerin misyon ve konsolosluk şefleri, ihtisas birimlerinin kendileri aracılığı ile gönderecekleri yazıları, ilgili kamu kurum veya kuruluşlarına intikal ettirirler. Ancak, bunlardan gerekli gördüklerinin bir örneğini Dışişleri Bakanlığına da gönderebilirler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85462"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
  }
 ]
