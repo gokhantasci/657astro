@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-28",
+ "guncelleme": "2026-12-29",
  "duyurular": [
   {
    "id": "2026-12-24-dolap-1.3.0",
@@ -1048,6 +1048,26 @@
   ],
   "dolap": [
    {
+    "surum": "1.7.11",
+    "tarih": "2026-12-29",
+    "notlar": [
+     "Tebliğ dönüşünü izleyin: son mazbatadan 10 gün sonra kontrol hatırlatılır.",
+     "Taraflar ve vekiller liste açıkken yenilenir.",
+     "Haber şeridi vekil sunucu arkasında Windows oturumuyla bağlanmayı dener.",
+     "Not renkleri dar alanda alt satıra geçer."
+    ]
+   },
+   {
+    "surum": "1.7.9",
+    "tarih": "2026-12-29",
+    "notlar": [
+     "Taraflar tablosunda vekilleri, karar tebliğini ve kanun yolu dilekçelerini birlikte izleyin.",
+     "UYAP sorgusunda yeni tebligatlar masraf hesabına katılır. Teslim hareketleri barkoda göre eşleştirilir.",
+     "Arama açık listedeki kayıtları süzer. Not renkleri dar alanda alt satıra geçer.",
+     "Bağlantı kesildiğinde son haber başlıkları korunur."
+    ]
+   },
+   {
     "surum": "1.7.8",
     "tarih": "2026-12-28",
     "notlar": [
@@ -1187,14 +1207,6 @@
     "notlar": [
      "“Zaten güncel” uyarısı artık çıkmıyor",
      "Listede değişecek bir şey yoksa kart açılmıyor"
-    ]
-   },
-   {
-    "surum": "1.5.9",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "UYAP okuması daha kararlı",
-     "UYAP üstündeki pencereler açık tema ve hafif saydam"
     ]
    }
   ],

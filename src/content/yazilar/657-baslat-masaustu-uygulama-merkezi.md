@@ -42,7 +42,7 @@ kaynak: "https://657.com.tr/dosyalar/"
 6. **Ceza Hesap** (`v3.1.5`) — TCK m. 61 sıra kontrollü oran, indirim ve artırım hesabı
 7. **Mevzuat 657** (`v2.0.2`) — Mini Ceza Mevzuatı okuyucu
 8. **Derdest** (`v1.4.2`) — Derdest dosya ve gecikmeli yargı takibi
-9. **Dolap** (`v1.1.4`) — Adliye dosya, hatırlatma ve takvim takibi
+9. **Dolap** (`v1.7.11`) — Adliye dosya, hatırlatma ve takvim takibi
 10. **jRobot 657** (`v2.2.5`) — UYAP JSON Robot masaüstü kabuğu
 
 ## Hızlı Başlangıç

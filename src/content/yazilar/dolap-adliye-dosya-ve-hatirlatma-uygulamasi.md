@@ -1,6 +1,6 @@
 ---
-title: "Dolap v1.1.3: Adliye Dosya, Hatırlatma ve Takvim Takip Uygulaması"
-description: "Birim bazlı esas/karar takibi, resmî ve adli tatil işaretli takvim, canlı 657 tatil/tebligat senkronu, otomatik günlük yedek ve koyu/açık temasıyla yenilenen Dolap."
+title: "Dolap v1.7.11 ile adliye dosyalarını, tarafları ve tebligatları takip edin"
+description: "Dolap 1.7.11 ile tarafları ve vekilleri tek tabloda görün. Karar tebliğini, istinaf ve temyiz dilekçelerini dosya bazında takip edin."
 date: "2026-12-13"
 kategori: ["Programlar", "Araçlar", "Haberler"]
 odakAnahtar: "dolap dosya takip"
@@ -9,23 +9,31 @@ etiketler: ["dolap", "windows uygulaması", "dosya takibi"]
 kaynak: "https://657.com.tr/dosyalar/"
 ---
 
-**Dolap** (Müdürün Dolabı), adliye birimlerinde dosya, hatırlatma, duruşma ve günlük iş takibini tek yerde toplamak için geliştirilmiş **4,24 MiB** tek dosya (`.exe`) Windows uygulamasıdır. **v1.1.3** sürümüyle tamamen **koyu ve açık tema** standardına geçirildi ve `657.com.tr` ortak veri kaynaklarına bağlandı.
+**Dolap** (Müdürün Dolabı), adliye birimlerinde dosyaları, duruşmaları ve hatırlatmaları takip etmek için geliştirilen bir Windows uygulamasıdır. **1.7.11 sürümünde** dosya numarasının yanındaki **Taraflar** düğmesiyle tarafları, vekilleri ve tebliğ tarihlerini aynı tabloda görebilirsiniz.
+
+## 1.7.11 sürümündeki yenilikler
+
+- **Taraflar tablosu** üzerinden gerekçeli kararın tebliğe çıkarıldığı ve tebliğ edildiği tarihleri girin. İstinaf ve temyiz dilekçelerinin karşı tarafa tebliğini de buradan izleyin.
+- **Tebligat sorgusunda** yeni gönderiler masraf hesabına eklenir. Teslim hareketleri barkoda göre eşleştirilir. Tereddütlü kayıtları mazbatadan kontrol edin.
+- **Tebliğ dönüşü:** Son mazbatadan 10 gün sonra kontrol hatırlatılır. Bu hatırlatma kesinleşme hesabından ayrıdır.
+- **Haber şeridi**, Windows oturumuyla vekil sunucuya bağlanmayı dener.
+- **Ctrl+K** veya **Ctrl+F** ile açık listedeki kayıtları süzün. Arama sırasında öneri penceresi açılmaz.
+- Not renkleri dar alanda alt satıra geçer. Bağlantı kesilirse son alınan haber başlıkları görünür kalır.
 
 ## Sürüm ve Doğrulama Bilgileri
 
 | Bilgi | Değer |
 |---|---|
 | Ürün | Dolap |
-| Güncel sürüm | **v1.1.3** |
-| Dosya boyutu | **4,24 MiB** (`4.443.136 bayt`) |
+| Güncel sürüm | **v1.7.11** |
+| Dosya boyutu | **4,80 MiB** (`5.035.008 bayt`) |
 | Gereksinim | Windows 10 / 11 (.NET Framework 4.7.2) |
-| İndirme | [dolap.exe indir](https://657.com.tr/dosyalar/uygulamalar/dolap.exe) |
-| SHA-256 | `8f20f17bccfad007dc6434e0805603c94ac30666fb24a0567a1e8eb65b79ba9a` |
+| İndirme | [dolap.exe indir](https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.7.11) |
+| SHA-256 | `80c19bd141c8ed7b3878a7ac1adfaaf3d0c414c0f0b9fe6c39e0fe09088105cd` |
 
-## v1.1.3 ile Neler Yenilendi?
+## Diğer özellikler
 
 - **Koyu ve açık tema:** Tüm paneller, menüler, uyarılar ve formlar `657.com.tr` tasarımıyla uyumlu.
-- **Sadeleşmiş yapı:** Harici gömülü uygulama modülleri kaldırıldı; diğer 657 araçları **[657 Başlat](https://657.com.tr/657-baslat-masaustu-uygulama-merkezi/)** üzerinden bağımsız olarak çalışır.
 - **Renkli tatil işaretli takvim:** Açılır takvimde **resmî tatiller kırmızı**, **hafta sonları kehribar** ve **adli tatil günleri mavi** olarak belirgin biçimde işaretlenir.
 - **Ortak canlı kaynaklar:** Resmî tatiller (`tatiller.json`) ve tebligat ücretleri (`tebligat-ucretleri.json`) diğer 657 uygulamalarıyla aynı canlı kaynaktan (GitHub yedekli) güncellenir.
 - **Hızlı klavye akışı:** `Esas No` alanında `2026/1` yazıp **`Enter`** veya **`Tab`** bastığınızda doğrudan **`Karar No`** alanına geçer; `/` tuşu yıl ve sıra kutuları arasında hızlı geçiş sağlar.
@@ -34,4 +42,4 @@ kaynak: "https://657.com.tr/dosyalar/"
 
 ## İndirme ve Başlatma
 
-[dolap.exe](https://657.com.tr/dosyalar/uygulamalar/dolap.exe) dosyasını doğrudan indirebilir veya **[657 Başlat](https://657.com.tr/657-baslat-masaustu-uygulama-merkezi/)** üzerinden kurup tek tıkla güncel tutabilirsiniz.
+[dolap.exe](https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.7.11) dosyasını doğrudan indirebilir veya **[657 Başlat](https://657.com.tr/657-baslat-masaustu-uygulama-merkezi/)** üzerinden kurup tek tıkla güncel tutabilirsiniz.
