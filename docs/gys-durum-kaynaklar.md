@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 29.12.2026 · Devlet teşkilatı aktarımında etkin paket 18.065 soruda kaldı.
+
 - 29.12.2026 · İYUK 0054–0063 eklenirken 18.065 etkin soru korundu.
 
 - 29.12.2026 · İYUK aktarımında etkin paket değişmedi.
@@ -148,6 +150,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 29.12.2026 · [KS 85350–85367](gys-daimi/2026-12-29-cbk-85350-85367.md) için 18 arşiv kaydı puanlandı. On uyarlama ve bir özgün vaka pasif.
+
 - 29.12.2026 · [İYUK temyiz ve yenileme](gys-daimi/2026-12-29-iyuk-85329-85349.md) için 16 arşiv kaydı puanlandı. Dört eski bağlantı korundu. Sekiz uyarlama ve iki özgün vaka pasif.
 
 - 29.12.2026 · [KS 85309–85327](gys-daimi/2026-12-29-iyuk-85309-85327.md) için 19 arşiv puanı, 11 uyarlama, bir özgün vaka ve bir mevcut kayda kaynak bağlantısı eklendi. 12 aday pasif.
@@ -280,6 +284,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 29.12.2026 · KS 85368–85387 sırada. akt-cbk-devlet-001–011 bağımsız inceleme bekliyor.
 
 - 29.12.2026 · İYUK 0054–0063 bağımsız inceleme bekliyor. KS 85350–85367 sırada. Öneksiz kaynak numaralarını da tara.
 
@@ -420,6 +426,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 29.12.2026 · Devlet teşkilatı için paket doğrulaması, 7 bağımsız kontrol ve 86 test geçti. 845 kapsam ihlali ve genel doğrulama hataları sürüyor.
 
 - 29.12.2026 · İYUK paket doğrulaması, 7 bağımsız kontrol ve 86 test geçti. 845 kapsam ihlali ve genel doğrulama çıktısı değişmedi.
 
