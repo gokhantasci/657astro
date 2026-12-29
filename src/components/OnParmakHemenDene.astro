@@ -36,12 +36,12 @@ const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, 
 
 <script>
   import { sahneOlustur } from '../lib/onparmak-sahne';
-  import { tekrarBolumu, type Kare } from '../lib/onparmak-tekrar-video';
+  import { hizala, tekrarBolumu, type Kare } from '../lib/onparmak-tekrar-video';
 
-  // Yalnız bir kez: cümle bitirildikten sonraki açılışlarda bölüm gösterilmez.
+  // Yalnız ilk girişte: testi bitiren ya da daha önce çalışmış olan kişiye gösterilmez.
   const BITTI = '657:onparmak:hemen-dene-bitti';
   let kok = document.querySelector<HTMLElement>('[data-hd]');
-  try { if (kok && localStorage.getItem(BITTI)) { kok.remove(); kok = null; } } catch {}
+  try { if (kok && (localStorage.getItem(BITTI) || (localStorage.getItem('657:onparmak:gecmis') ?? '[]') !== '[]')) { kok.remove(); kok = null; } } catch {}
   if (kok) {
     const veri: { baslik: string; metinler: { ad: string; m: string }[] } = JSON.parse(document.querySelector('[data-hd-veri]')!.textContent!);
     const SURE = 60_000;
@@ -61,11 +61,12 @@ const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, 
     };
     const boya = () => {
       const v = giris.value, hedef = hedefMetin();
-      harfler.forEach((s, i) => { s.className = i < v.length ? (v[i] === hedef[i] ? 'ok' : 'hata') : i === v.length ? 'sira' : ''; });
+      const h = hizala(hedef, v);
+      harfler.forEach((s, i) => { s.className = h.durum[i] === 1 ? 'ok' : h.durum[i] === 2 ? 'hata' : i === h.imlec ? 'sira' : ''; });
       // Yazılan satır ikinci sırada kalsın.
-      const simdiki = harfler[Math.min(v.length, harfler.length - 1)];
+      const simdiki = harfler[Math.min(h.imlec, harfler.length - 1)];
       if (simdiki) hedefEl.scrollTop = Math.max(0, simdiki.offsetTop - harfler[0].offsetTop - simdiki.offsetHeight * 1.4);
-      sahne.goster(v.length < hedef.length ? hedef[v.length] : '');
+      sahne.goster(h.imlec < hedef.length ? hedef[h.imlec] : '');
     };
     const sifirla = () => {
       window.clearInterval(saat);
@@ -81,13 +82,18 @@ const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, 
       window.clearInterval(saat);
       const v = giris.value, hedef = hedefMetin();
       const gecen = Math.min(SURE, performance.now() - basla);
-      const dogru = [...v].filter((h, i) => h === hedef[i]).length;
+      const dogru = hizala(hedef, v).dogru;
       const wpm = Math.round((dogru / 5) / (Math.max(1000, gecen) / 60000));
       const dogruluk = Math.max(0, Math.round(100 * (1 - yanlis / Math.max(1, vurus))));
       giris.disabled = true; sahneKap.hidden = true; eylem.hidden = false;
       try { localStorage.setItem(BITTI, '1'); } catch {}
-      durum.textContent = `Dakikada ${wpm} kelime, %${dogruluk} doğruluk.`;
-      tekrarBolumu(tekrarKap, { kayit, hedef, duzen, wpm, dogruluk });
+      durum.textContent = `Dakikada ${wpm} kelime, %${dogruluk} doğruluk. Son 24 saat sıralamasındaki yerinizi 3 dakikalık çalışmada görürsünüz.`;
+      const son = giris.value;
+      tekrarBolumu(tekrarKap, { kayit: kayit.slice(), hedef, duzen, wpm, dogruluk }, { ekran: {
+        ac: () => { sahneKap.hidden = false; hedefEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+        ciz: (kare) => { giris.value = kare.v; boya(); },
+        kapat: () => { giris.value = son; boya(); sahneKap.hidden = true; },
+      } });
     };
     const duzenSec = (d: 'q' | 'f') => {
       duzen = d;
@@ -113,10 +119,16 @@ const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, 
       const t = performance.now() - basla;
       if (t > SURE) { bitir(); return; }
       kayit.push({ t, v });
-      if (v.length > onceki) { vurus++; if (v[v.length - 1] !== hedef[v.length - 1]) yanlis++; }
+      if (v.length > onceki) {
+        vurus++;
+        const yazilan = v.split(' '), beklenen = hedef.split(' ');
+        // Boşlukta biten kelimenin tamamı, yazarken o anki harf denetlenir.
+        const son = yazilan.length - (v.endsWith(' ') ? 2 : 1), kelime = yazilan[son] ?? '';
+        if (v.endsWith(' ') ? kelime !== beklenen[son] : kelime.at(-1) !== beklenen[son]?.[kelime.length - 1]) yanlis++;
+      }
       onceki = v.length;
       boya();
-      if (v.length >= hedef.length) bitir();
+      if (hizala(hedef, v).imlec >= hedef.length) bitir();
     });
     kok.querySelectorAll<HTMLElement>('[data-hd-kb]').forEach(b => b.addEventListener('click', () => duzenSec(b.dataset.hdKb as 'q' | 'f')));
     q('[data-hd-yeni]').addEventListener('click', () => { sira = (sira + 1) % veri.metinler.length; sifirla(); giris.focus(); });

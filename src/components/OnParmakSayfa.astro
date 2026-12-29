@@ -564,8 +564,9 @@ const jsonLd = [
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-sifirla>Sıfırla</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-ses-btn aria-pressed="false" title="Klavye tuş sesini aç/kapat">Ses: Kapalı</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-saat-ses-btn aria-pressed="true" title="Kronometre saati sesini aç/kapat">Saat: Açık</button>
-          <button type="button" class="btn btn--quiet btn--kucuk" data-op-kb-toggle aria-pressed="true" title="Sanal klavyeyi göster/gizle (Alt+V)">Klavye: Açık</button>
+            <button type="button" class="btn btn--quiet btn--kucuk" data-op-sustur aria-pressed="false" title="Klavye, salon ve saat seslerinin hepsini kapatır">🔇 Sesi kapat</button>
           <OnParmakEller />
+          <button type="button" class="btn btn--quiet btn--kucuk" data-op-kb-toggle aria-pressed="true" title="Sanal klavyeyi göster/gizle (Alt+V)">Klavye: Açık</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-tamekran-ac title="Çalışma alanını tam ekranda aç">Tam ekran</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-op-zen-cik hidden>Zen’den Çık (Esc)</button>
           <button type="button" class="btn btn--kucuk op-tamekran-cik" data-op-tamekran-cik hidden title="Tam ekrandan çık (Esc)">✕ Tam Ekrandan Çık (Esc)</button>
@@ -1088,17 +1089,9 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
 .op-parmak-ipucu{padding:var(--space-xs) var(--space-lg);font-size:var(--text-xs);font-weight:600;color:var(--color-muted);text-align:center;border-top:1px solid var(--color-rule);background:var(--color-paper-2);}
 .op-kb{padding:var(--space-sm) var(--space-md) var(--space-md);background:var(--color-paper-2);display:grid;gap:6px;justify-items:center;overflow-x:auto;}
 .op-kb[hidden]{display:none;}
-.op-kb :global(.op-kb__row){display:flex;gap:5px;justify-content:center;}
-.op-kb :global(.op-kb__key){display:grid;place-items:center;min-width:42px;height:40px;padding:0 8px;border-radius:6px;border:1px solid var(--color-rule);font-size:var(--text-sm);font-weight:600;background:var(--color-paper-3);color:var(--color-ink);transition:transform 80ms,background 80ms,border-color 80ms;}
-.op-kb :global(.op-kb__key--space){min-width:260px;font-size:var(--text-xs);}
-.op-kb :global(.op-kb__key--wide){min-width:86px;font-size:var(--text-xs);}
-.op-kb :global(.op-kb__p1),.op-kb :global(.op-kb__p9){border-bottom:3px solid #e11d48;}
-.op-kb :global(.op-kb__p2),.op-kb :global(.op-kb__p8){border-bottom:3px solid #d97706;}
-.op-kb :global(.op-kb__p3),.op-kb :global(.op-kb__p7){border-bottom:3px solid #059669;}
-.op-kb :global(.op-kb__p4),.op-kb :global(.op-kb__p6){border-bottom:3px solid #0284c7;}
-.op-kb :global(.op-kb__p5){border-bottom:3px solid #6366f1;}
-.op-kb :global(.op-kb__key.is-next){background:var(--op-dolgu);color:var(--color-accent-ink);border-color:var(--color-accent-strong);transform:translateY(-2px);box-shadow:0 3px 8px color-mix(in srgb,var(--color-accent) 35%,transparent);}
-.op-kb :global(.op-kb__key.is-pressed){transform:scale(.94);background:var(--color-ink);color:var(--color-paper-2);}
+.op-kb :global(canvas){width:100%;height:auto;}
+/* Tam ekranda klavye, metin ve yazı alanına yer bırakacak kadar küçülür. */
+.op-sahne:is(:fullscreen,.is-tamekran) .op-kb :global(canvas){max-width:min(680px,62vh) !important;margin-top:0 !important;}
 
 /* Sonuç Tutanağı */
 .op-sonuc[hidden]{display:none;}
@@ -1237,8 +1230,6 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
 @media(max-width:768px){
   .op-arsiv__liste{grid-template-columns:minmax(0,1fr);}
   .op-sonuc :global(.op-sonuc-kartlar){grid-template-columns:repeat(2,minmax(0,1fr));}
-  .op-kb :global(.op-kb__key){min-width:28px;height:34px;font-size:var(--text-xs);padding:0 4px;}
-  .op-kb :global(.op-kb__key--space){min-width:160px;}
 }
   :global(textarea.op-yazi-gizli) { color: transparent !important; text-shadow: none !important; caret-color: var(--op-ink); }
   .op-sahne[data-oturum-modu]:is(:fullscreen,.is-tamekran)[style*="--el-pay"] { padding-inline:var(--el-pay) !important;box-sizing:border-box; }
@@ -1256,7 +1247,6 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
     .op-sahne:is(:fullscreen,.is-tamekran) .op-kb{gap:3px;padding:4px 12px}
     .op-sahne:is(:fullscreen,.is-tamekran) .op-baraj{padding-block:4px}
     .op-sahne:is(:fullscreen,.is-tamekran) .op-parmak-ipucu{padding-block:3px}
-    .op-sahne:is(:fullscreen,.is-tamekran) .op-kb :global(.op-kb__key){height:30px}
   }
   @media(max-width:640px){
     .op-sahne .op-sahne__meta{padding:10px 12px;gap:6px}

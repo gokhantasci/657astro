@@ -61,7 +61,7 @@ Asistan paneli üzerinden **Belge Özeti**, **Soru Sor** ve **Model & Donanım**
 | **Gizlilik Modeli** | %100 istemci taraflı çalışma; belgeler sunucuya gönderilmez |
 | **Hazır Şablonlar** | Sihirbazlı dilekçeler, 4 resmî bilirkişi raporu şablonu, antet hazırlayıcı ve ortak kütüphane |
 | **Hukuk & Güvenlik** | E-imza inceleme, tek tıkla KVKK maskeleme, OCR belge tarama, filigran ve sürüm geçmişi |
-| **Erişilebilirlik** | Koyu tema, gece okuma modu, sesli okuma, canlı yazım/WPM sayacı, embed & WordPress desteği |
+| **Erişilebilirlik** | Koyu tema, gece okuma modu, sesli okuma, canlı yazım hızı sayacı, embed & WordPress desteği |
 
 ## İlgili Araçlar ve Rehberler
 

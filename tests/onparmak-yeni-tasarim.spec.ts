@@ -76,9 +76,9 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
     const anaAra = page.locator('[data-ana-metin-ara]');
     await expect(anaAra).toHaveValue(/^\d+ - /, { timeout: 15000 });
     await anaAra.click();
-    await anaAra.fill('15 -');
+    await anaAra.fill('10 -');
     const anaEslesen = page.locator('[data-ana-metin-liste] .op-metin-liste__item').first();
-    await expect(anaEslesen).toContainText('15 -');
+    await expect(anaEslesen).toContainText('10 -');
     await anaEslesen.dispatchEvent('mousedown');
     await page.locator('[data-ana-sure]').selectOption('60');
     await page.locator('[data-ana-kb="q"]').click();
@@ -86,7 +86,7 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
 
     await expect(page).toHaveURL(/\/on-parmak-app\/sinav\/\?/);
     await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
-    await expect(page.locator('[data-op-metin]')).toHaveValue('14');
+    await expect(page.locator('[data-op-metin]')).toHaveValue('9');
     await expect(page.locator('[data-op-kalan]')).toHaveText('01:00');
     await expect(page.locator('[data-op-klavye-duzen="q"]')).toHaveAttribute('aria-pressed', 'true');
 
@@ -190,10 +190,7 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
     // E Klavye dersler sayfası: gerçek TS 13771 tuş haritası
     await page.goto('/on-parmak-app/dersler/e-klavye/');
     await expect(page.locator('[data-d-duzen="e"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('.op-kb .op-kb__key[data-key="e"]')).toBeVisible();
-    await expect(page.locator('.op-kb .op-kb__key[data-key="ğ"]')).toBeVisible();
-    await expect(page.locator('.op-kb .op-kb__key[data-key="l"]')).toBeVisible();
-    await expect(page.locator('.op-kb .op-kb__key[data-key="p"]')).toBeVisible();
+    await expect(page.locator('[data-d-sahne-kb] canvas')).toBeVisible();
 
     // F ve E dersler responsive + taşmasız klavye
     for (const vp of [
@@ -206,8 +203,8 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
         await page.goto(rota);
         const check = await page.evaluate(() => {
           const docOverflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-          const kb = document.querySelector('.op-kb')?.getBoundingClientRect();
-          const parent = document.querySelector('.op-kb')?.parentElement?.getBoundingClientRect();
+          const kb = document.querySelector('[data-d-sahne-kb] canvas')?.getBoundingClientRect();
+          const parent = document.querySelector('[data-d-sahne-kb]')?.getBoundingClientRect();
           const kbOk = !kb || !parent || (kb.left >= parent.left - 1 && kb.right <= parent.right + 1);
           return { docOverflow, kbOk };
         });

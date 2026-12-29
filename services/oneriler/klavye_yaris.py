@@ -121,6 +121,8 @@ def duz(metin):
 def donem_baslangici(donem, simdi):
     if donem == 'tum':
         return 0
+    if donem == 'gun':
+        return simdi - 86400  # "Günlük" sıralama gece yarısında sıfırlanmaz; son 24 saat.
     gun = datetime.fromtimestamp(simdi, TR).replace(hour=0, minute=0, second=0, microsecond=0)
     if donem == 'hafta':
         gun -= timedelta(days=gun.weekday())
@@ -339,7 +341,18 @@ def register_klavye_yaris(app, db, limited):
             if listede and not kayit:
                 conn.execute('INSERT INTO klavye_skor VALUES (?, ?, ?, ?)', (kimlik, dogru, yanlis, simdi))
             ad = gorunen_adlar(conn, [kimlik])[kimlik]
-        return jsonify(dogru=dogru, yanlis=yanlis, listede=listede, ad=ad, ilk10=ilk10)
+            # Bu denemenin son 24 saatteki yeri; ilk 10 dışında kalan da görür.
+            gun_sira = None
+            if listede:
+                tablo, kosul, degerler = (('klavye_metin_skor', 'kod = ? AND ', [kayit['kod']]) if kayit
+                                          else ('klavye_skor', '', []))
+                en_iyiler = (f'SELECT MAX(dogru * 1000000 - yanlis) AS puan FROM {tablo} '
+                             f'WHERE {kosul}t >= ? AND kimlik != ? GROUP BY kimlik')
+                once, digerleri = conn.execute(
+                    f'SELECT COALESCE(SUM(puan > ?), 0), COUNT(*) FROM ({en_iyiler})',
+                    [dogru * 1000000 - yanlis, *degerler, donem_baslangici('gun', simdi), kimlik]).fetchone()
+                gun_sira = {'sira': once + 1, 'toplam': digerleri + 1}
+        return jsonify(dogru=dogru, yanlis=yanlis, listede=listede, ad=ad, ilk10=ilk10, gunSira=gun_sira)
 
     @app.route('/api/klavye/metin-liderlik', methods=['GET'])
     def klavye_metin_liderlik():

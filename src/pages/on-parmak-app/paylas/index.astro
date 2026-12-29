@@ -1,0 +1,41 @@
+---
+import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
+---
+<SubdomainLayout
+  title="Tekrar videonu paylaş | onparmak"
+  description="Bilgisayarda yaptığın denemenin tekrar videosunu telefonda hazırlayıp paylaş."
+  canonical="https://onparmak.657.com.tr/paylas/"
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+  noindex
+>
+  <div class="container page">
+    <section class="panel" style="padding:18px;max-width:480px;margin:0 auto">
+      <h1 style="font-size:1.3rem;margin:0 0 6px;text-align:center">Denemeni paylaş</h1>
+      <p style="text-align:center;color:var(--op-muted);margin:0 0 14px">Önce videoyu hazırla, sonra Paylaş'a basıp Instagram'ı seç.</p>
+      <div data-paylas><p style="text-align:center">Deneme yükleniyor…</p></div>
+    </section>
+  </div>
+</SubdomainLayout>
+
+<script>
+  import { paketiAc } from '../../../lib/onparmak-aktarim';
+  import { tekrarBolumu } from '../../../lib/onparmak-tekrar-video';
+
+  async function kur() {
+    const kap = document.querySelector<HTMLElement>('[data-paylas]')!;
+    const d = await paketiAc(location.hash.slice(1));
+    if (!d) {
+      kap.innerHTML = '<p style="text-align:center">Bu bağlantıda deneme yok. Bilgisayarda denemeni bitirip <b>Telefondan paylaş</b> karekodunu okut.</p><p style="text-align:center"><a class="op-btn-primary" href="/">Deneme yap</a></p>';
+      return;
+    }
+    tekrarBolumu(kap, d, { karekodsuz: true });
+  }
+  window.addEventListener('hashchange', kur);
+  kur();
+</script>

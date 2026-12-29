@@ -38,20 +38,13 @@ test('Ana sayfada sınav öncesi ve sonrası, hız testinde HSK ayarı',async({p
   await expect(page.locator('#htImla')).toHaveValue('imlali');
 });
 
-test('el tercihi ders, oyun ve hız testinde ortak',async({page})=>{
-  await page.setViewportSize({width:1920,height:1080});
+test('el tercihi klavye çizimindeki elleri açıp kapatır ve sayfalar arasında hatırlanır',async({page})=>{
   await page.goto('/on-parmak-app/dersler/');
   const btn=page.locator('[data-op-eller]');
-  await expect(btn).toHaveAttribute('aria-pressed','false');
-  await btn.click();
-  await expect(page.locator('[data-op-el]:visible')).toHaveCount(2);
-  await page.goto('/on-parmak-app/oyunlar/');
   await expect(btn).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('[data-op-el]')).toHaveCount(0);
   await btn.click();
-  await page.goto('/on-parmak-app/hiz-testi/?grup=hsk-2027&metin=1');
-  await page.locator('[data-ht-start]').click();
-  await expect(btn).toBeVisible();
+  await expect(btn).toHaveText('Eller: Kapalı');
+  await page.reload();
   await expect(btn).toHaveAttribute('aria-pressed','false');
-  await btn.click();
-  await expect(page.locator('[data-parmak="2"] .el-tus')).toHaveText('S');
 });

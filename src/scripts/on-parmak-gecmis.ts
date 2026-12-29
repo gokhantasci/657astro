@@ -296,7 +296,7 @@ if (root) {
 
     const kbEtiket = duzen === 'all' ? 'Tümü' : duzen.toUpperCase();
     elOzet.innerHTML = `
-      <div class="op-g-stat"><small>En Yüksek Hız (${kbEtiket})</small><strong>${bestDks || '—'}</strong><span>${avgDks ? `Ort. ${avgDks} DKS/WPM` : 'Henüz veri yok'}</span></div>
+      <div class="op-g-stat"><small>En Yüksek Hız (${kbEtiket})</small><strong>${bestDks || '—'}</strong><span>${avgDks ? `Ort. ${avgDks} kelime/dk` : 'Henüz veri yok'}</span></div>
       <div class="op-g-stat"><small>En Yüksek Net</small><strong>${bestNet || '—'}</strong><span>${barajGecen ? `${barajGecen} sınav barajı geçti` : `${liste.length} kayıtlı deneme`}</span></div>
       <div class="op-g-stat"><small>Ortalama Doğruluk</small><strong>${avgAcc === '—' ? '—' : `%${avgAcc}`}</strong><span>${validAcc.length} ölçümlü çalışma</span></div>
       <div class="op-g-stat"><small>Toplam Süre</small><strong>${topSure ? `${Math.max(1, Math.round(topSure / 60))} dk` : '0 dk'}</strong><span>${topSure ? `${topSure} saniye` : '—'}</span></div>`;

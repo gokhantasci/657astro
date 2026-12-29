@@ -13,7 +13,7 @@ test('metin sıralaması penceresi dönem sekmeleriyle tek liste gösterir', asy
   await expect(pencere.locator('[data-ml-donem="tum"] li')).toHaveCount(3);
   await expect(pencere.locator('[data-ml-panel]:visible')).toHaveCount(1);
   if (process.env.GORUNTU) await pencere.screenshot({ path: process.env.GORUNTU + '/dolu.png' });
-  await pencere.getByRole('button', { name: 'Bugün' }).click();
+  await pencere.getByRole('button', { name: 'Son 24 saat' }).click();
   await expect(pencere.locator('[data-ml-bos="gun"]')).toBeVisible();
   await expect(pencere.locator('[data-ml-panel="tum"]')).toBeHidden();
   if (process.env.GORUNTU) await pencere.screenshot({ path: process.env.GORUNTU + '/bos.png' });

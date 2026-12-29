@@ -6,7 +6,8 @@ test('kişi ilk üçün dışında kalan sırasını seçili dönemle birlikte g
     const req = route.request();
     if (new URL(req.url()).pathname.endsWith('/metin-liderlik/ben')) {
       expect(req.method()).toBe('POST');
-      expect(req.postDataJSON().metinIdx).toBe(0);
+      // Ana sayfa en son ilanın (HSK 2027) ilk metniyle açılır.
+      expect(req.postDataJSON().metinIdx).toBe(231);
       return route.fulfill({ json: {
         ad: 'Sakin Kumru 41',
         siralar: { gun: null, hafta: { sira: 4, dogru: 30 }, ay: null, tum: { sira: 11, dogru: 30 } },
@@ -31,7 +32,7 @@ test('kişi ilk üçün dışında kalan sırasını seçili dönemle birlikte g
   await expect(dialog.locator('[data-ml-donem="tum"] li')).toHaveCount(3);
   await dialog.getByRole('button', { name: 'Bu hafta', exact: true }).click();
   await expect(kisisel).toContainText('Sizin sıranız: 4.');
-  await dialog.getByRole('button', { name: 'Bugün', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Son 24 saat', exact: true }).click();
   await expect(kisisel).toContainText('Bu dönemde sıralama kaydınız yok.');
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();

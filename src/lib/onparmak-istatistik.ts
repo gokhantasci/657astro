@@ -228,7 +228,7 @@ const esc = (v: unknown) =>
 export function ortalamaYorumuUret(
   mevcut: { dks: number; net: number; dogruluk: number | null },
   donemler: TumDonemOrtalamalari,
-  birim: 'DKS' | 'WPM' = 'DKS'
+  birim: 'DKS' | 'Kelime/dk' = 'DKS'
 ): string {
   const t = donemler.toplam;
   const b = donemler.bugun;
@@ -276,7 +276,7 @@ export function donemOrtalamalariKartHTML(
   mevcut: { dks: number; net: number; dogruluk: number | null },
   donemler: TumDonemOrtalamalari,
   baslik: string,
-  birim: 'DKS' | 'WPM' = 'DKS'
+  birim: 'DKS' | 'Kelime/dk' = 'DKS'
 ): string {
   const satirlar: [string, DonemOrtalama][] = [
     ['Günlük', donemler.bugun],

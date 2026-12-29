@@ -6,7 +6,6 @@ import { gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
 import { metinHazirla, type YazimModu } from '../lib/klavye-degerlendirme';
 import { beklenenHarf, dogruVurusSay } from '../lib/klavye-dogru-vurus';
 import {
-  PARMAK_ADLARI,
   type KlavyeDuzeni,
   type TusVurusu,
 } from '../lib/klavye-analiz';
@@ -252,7 +251,7 @@ if (root) {
       <section class="panel op-ayarlar" data-solid>
         <div class="op-ph">
           <span>◷ Hız testi ayarları</span>
-          <small>WPM &amp; doğruluk</small>
+          <small>Kelime/dk ve doğruluk</small>
         </div>
         <div class="op-card-body">
           <div class="ht-hizli" role="group" aria-label="Hemen başla">
@@ -409,10 +408,10 @@ if (root) {
                   <label for="htPaceWpm">Hedef tempo (Pace)</label>
                   <select id="htPaceWpm" data-ht-set="paceWpm">
                     <option value="0" ${state.paceWpm===0?'selected':''}>Kapalı</option>
-                    <option value="30" ${state.paceWpm===30?'selected':''}>30 WPM (90 net barajı)</option>
-                    <option value="40" ${state.paceWpm===40?'selected':''}>40 WPM (120 net hedefi)</option>
-                    <option value="50" ${state.paceWpm===50?'selected':''}>50 WPM (150 net ileri)</option>
-                    <option value="60" ${state.paceWpm===60?'selected':''}>60 WPM (180 net şampiyon)</option>
+                    <option value="30" ${state.paceWpm===30?'selected':''}>30 kelime/dk (90 net barajı)</option>
+                    <option value="40" ${state.paceWpm===40?'selected':''}>40 kelime/dk (120 net hedefi)</option>
+                    <option value="50" ${state.paceWpm===50?'selected':''}>50 kelime/dk (150 net ileri)</option>
+                    <option value="60" ${state.paceWpm===60?'selected':''}>60 kelime/dk (180 net şampiyon)</option>
                   </select>
                 </div>
               </div>
@@ -430,12 +429,12 @@ if (root) {
                   <label for="htMetronome">Intersteno ritim metronomu</label>
                   <select id="htMetronome" data-ht-set="metronomeBpm">
                     <option value="0" ${state.metronomeBpm===0?'selected':''}>Kapalı</option>
-                    <option value="150" ${state.metronomeBpm===150?'selected':''}>150 BPM (~30 WPM)</option>
-                    <option value="200" ${state.metronomeBpm===200?'selected':''}>200 BPM (~40 WPM)</option>
-                    <option value="250" ${state.metronomeBpm===250?'selected':''}>250 BPM (~50 WPM)</option>
-                    <option value="300" ${state.metronomeBpm===300?'selected':''}>300 BPM (~60 WPM)</option>
-                    <option value="350" ${state.metronomeBpm===350?'selected':''}>350 BPM (~70 WPM)</option>
-                    <option value="400" ${state.metronomeBpm===400?'selected':''}>400 BPM (~80 WPM)</option>
+                    <option value="150" ${state.metronomeBpm===150?'selected':''}>dakikada 150 vuruş (~30 kelime/dk)</option>
+                    <option value="200" ${state.metronomeBpm===200?'selected':''}>dakikada 200 vuruş (~40 kelime/dk)</option>
+                    <option value="250" ${state.metronomeBpm===250?'selected':''}>dakikada 250 vuruş (~50 kelime/dk)</option>
+                    <option value="300" ${state.metronomeBpm===300?'selected':''}>dakikada 300 vuruş (~60 kelime/dk)</option>
+                    <option value="350" ${state.metronomeBpm===350?'selected':''}>dakikada 350 vuruş (~70 kelime/dk)</option>
+                    <option value="400" ${state.metronomeBpm===400?'selected':''}>dakikada 400 vuruş (~80 kelime/dk)</option>
                   </select>
                 </div>
               </div>
@@ -452,7 +451,7 @@ if (root) {
 
           <div class="op-sep"></div>
           <div class="op-card-foot">
-            <small style="color:var(--op-muted)">WPM hesabı kâtiplik resmî puanından ayrı sunulur.</small>
+            <small style="color:var(--op-muted)">Kelime/dk hesabı kâtiplik resmî puanından ayrı sunulur.</small>
             <button type="button" class="op-btn-primary" data-ht-start>Çalışmayı başlat →</button>
           </div>
         </div>
@@ -536,7 +535,7 @@ if (root) {
           <div id="htInlineTarget" style="font-family:var(--op-type-font);font-size:1.3rem;line-height:1.85"></div>
           <input id="htCapture" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Satır içi yazma alanı" style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;pointer-events:none">
         </div>
-        <small style="display:block;margin-top:6px;color:var(--op-muted)">Doğrudan metin üzerine yazın.${state.paceWpm > 0 ? ` Hayalet hedef imleci: ${state.paceWpm} WPM.` : ''}</small>`;
+        <small style="display:block;margin-top:6px;color:var(--op-muted)">Doğrudan metin üzerine yazın.${state.paceWpm > 0 ? ` Hayalet hedef imleci: ${state.paceWpm} kelime/dk.` : ''}</small>`;
     } else if (st === 'akis') {
       stageBody = `
         <div id="htWordStream" style="display:flex;flex-wrap:wrap;gap:6px 10px;padding:14px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-bg);margin-bottom:12px"></div>
@@ -792,7 +791,7 @@ if (root) {
       state.paceWpm > 0
         ? ` · Hedef ${state.paceWpm}: <strong style="color:${m.wpm >= state.paceWpm ? 'var(--op-good)' : 'var(--op-bad)'}">${m.wpm >= state.paceWpm ? `+${m.wpm - state.paceWpm}` : m.wpm - state.paceWpm}</strong>`
         : '';
-    el.innerHTML = `<strong>${m.wpm}</strong> WPM · <strong>${m.cpm}</strong> CPM · ${m.acc === null ? '—' : `%${m.acc}`}${paceNot}`;
+    el.innerHTML = `<strong>${m.wpm}</strong> kelime/dk · <strong>${m.cpm}</strong> karakter/dk · ${m.acc === null ? '—' : `%${m.acc}`}${paceNot}`;
   }
 
   function paintStage() {
@@ -971,8 +970,12 @@ if (root) {
       { dks: m.wpm, net: netKelime, dogruluk: m.acc },
       donemOrtalamalariHesapla(mid),
       'Bu Hız Testindeki Dönemsel Ortalamaların ve Yorum',
-      'WPM'
+      'Kelime/dk'
     );
+
+    const sahnePaneli = [...root!.children] as HTMLElement[];
+    const sonDurum = { typed: run.typed, ws: run.wordsState && { ...run.wordsState, typedWords: [...run.wordsState.typedWords], statuses: [...run.wordsState.statuses] } };
+    const tekrarSahnesi = document.createElement('div');
 
     const maxY = Math.max(80, ...series);
     const poly = series.length > 1
@@ -999,10 +1002,10 @@ if (root) {
             <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Doğru Karakter</small><strong>${m.correctChars}</strong></div>
             <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Hatalı Karakter</small><strong>${m.wrongChars}</strong></div>
             <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Geri Silme</small><strong>${run.backspaces}</strong></div>
-            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Tutarlılık (CV)</small><strong>${consistency === null ? '—' : `%${consistency}`}</strong></div>
+            <div style="padding:10px;border:1px solid var(--op-line);border-radius:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><small>Tutarlılık</small><strong>${consistency === null ? '—' : `%${consistency}`}</strong></div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--op-muted)">
-            <span>Tepe Patlama Hızı: <strong style="color:var(--op-heading)">${peakBurst} WPM</strong></span>
+            <span>Tepe Patlama Hızı: <strong style="color:var(--op-heading)">${peakBurst} kelime/dk</strong></span>
             <span>·</span>
             <span>Ölçülen vuruş geçişi: <strong style="color:var(--op-heading)">${run.vuruslar.length}</strong></span>
           </div>
@@ -1034,7 +1037,34 @@ if (root) {
       duzen: state.kb,
       wpm: m.wpm,
       dogruluk: m.acc,
-    });
+    }, { ekran: {
+      ac: () => {
+        tekrarSahnesi.replaceChildren(...sahnePaneli);
+        tekrarSahnesi.inert = true; // Yalnız izlenir; eski sahnenin düğmeleri çalışmaz.
+        root!.prepend(tekrarSahnesi);
+        run.started = 0;
+        tekrarSahnesi.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      },
+      ciz: (kare) => {
+        const ws = run.wordsState;
+        if (ws) {
+          const yazilan = kare.v.split(' ');
+          run.typed = yazilan.pop() ?? '';
+          ws.typedWords = yazilan;
+          ws.statuses = yazilan.map((k, n) => k === ws.words[n]);
+          ws.idx = yazilan.length;
+          ws.pageStart = Math.floor(ws.idx / 24) * 24;
+        } else run.typed = kare.v;
+        const giris = root!.querySelector<HTMLInputElement>('#htInput,#htCapture');
+        if (giris) giris.value = run.typed;
+        paintStage();
+      },
+      kapat: () => {
+        run.typed = sonDurum.typed;
+        run.wordsState = sonDurum.ws;
+        tekrarSahnesi.remove();
+      },
+    } });
   }
 
   function tercihSenkronla() {

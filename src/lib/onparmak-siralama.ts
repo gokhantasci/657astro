@@ -18,6 +18,8 @@ export type SiralamaSonucu = {
   yanlis: number;
   listede: boolean;
   ad: string;
+  /** Bu denemenin son 24 saatteki yeri; eski sunucu göndermez. */
+  gunSira?: { sira: number; toplam: number } | null;
   ilk10: { donem: 'gun' | 'hafta' | 'ay' | 'tum'; sira: number }[];
 };
 

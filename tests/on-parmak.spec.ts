@@ -211,7 +211,7 @@ test.describe('On Parmak Klavye Sınavı arayüzü ve entegrasyonu', () => {
     expect(hedef.trim().split(/\s+/).length).toBeGreaterThan(50);
 
     // Sanal klavyede Q düzeni uygulanmış olmalı
-    await expect(page.locator('[data-op-klavye] .op-kb__key[data-key="q"]')).toBeVisible();
+    await expect(page.locator('[data-op-klavye] canvas')).toBeVisible();
 
     // Yazmaya başlayınca otomatik başlama ve canlı metrikler (1 kasıtlı hata ile)
     const ilkKelimeler = hedef.trim().split(/\s+/).slice(0, 5);

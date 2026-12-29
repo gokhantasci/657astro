@@ -2,69 +2,126 @@
 import type { KlavyeDuzeni } from './klavye-analiz';
 import { hedefPoz, pozKaydir, sahneCiz, temaSec, type Poz } from './onparmak-sahne';
 
-export interface Kare { t: number; v: string }
-export interface Tekrar { kayit: Kare[]; hedef: string; duzen: KlavyeDuzeni; wpm: number; dogruluk: number | null }
+/** h: hedef metin o anda değiştiyse (blok, tekrar turu) ekranda oynatma için saklanır. */
+export interface Kare { t: number; v: string; h?: string }
+/** Denemeyi yazıldığı ekranda, o an yazılıyormuş gibi yeniden oynatan sayfa kancası. */
+export interface Ekran { ac: () => void; ciz: (kare: Kare) => void; kapat: () => void }
+/** Denemenin tamamının özeti; telefona yalnız ilk bölümün vuruşlarıyla birlikte bu gider. */
+export interface Ozet { sure: number; karakter: number; dogruKelime: number; yanlisKelime: number; egri: number[] }
+export interface Tekrar { kayit: Kare[]; hedef: string; duzen: KlavyeDuzeni; wpm: number; dogruluk: number | null; ozet?: Ozet }
 
-const EN_UZUN = 85_000; // Reels sınırının altında kalmak için uzun denemeler hızlandırılır.
-const KUYRUK = 2000;
-const sonu = (d: Tekrar) => d.kayit.length ? d.kayit[d.kayit.length - 1].t : 0;
-export const hizKati = (d: Tekrar) => Math.max(1, sonu(d) / EN_UZUN);
-export const videoSuresi = (d: Tekrar) => sonu(d) / hizKati(d) + KUYRUK;
-
-/** EKG benzeri hız eğrisi: son 1 saniyedeki ilerlemeden, sık aralıklarla örneklenen kelime/dk. */
-export function hizEgrisi(d: Tekrar): { t: number; dks: number }[] {
-  const son = sonu(d), adim = Math.max(100, son / 240);
-  const uzunluk = (t: number) => { let n = 0; for (const k of d.kayit) { if (k.t > t) break; n = k.v.length; } return n; };
-  const out = [{ t: 0, dks: 0 }];
-  for (let t = adim; t < son + adim; t += adim) {
-    const an = Math.min(t, son), pencere = 1000;
-    out.push({ t: an, dks: Math.max(0, Math.round((uzunluk(an) - uzunluk(an - pencere)) / 5 * (60000 / pencere))) });
-  }
-  return out;
-}
+// Reels her zaman 30 saniyedir: denemenin başı, sona sarma efekti, sonuç.
+const REELS = 30_000;
+export const REELS_BASLANGIC = 22_000;
+const GECIS = 2000;
+const KUYRUK = 4500; // Ekrandaki oynatmada son saniyelerde sonuç kartı görünür.
+const EGRI_NOKTA = 60;
+const sonu = (d: Tekrar) => d.ozet?.sure ?? (d.kayit.length ? d.kayit[d.kayit.length - 1].t : 0);
+export const videoSuresi = (d: Tekrar, reels = false) => reels ? REELS : sonu(d) + KUYRUK;
 
 /**
- * Videonun içindeki EKG: her vuruş bir atım, yüksekliği o andaki hıza bağlı.
- * Yazarken son 4 saniye akar; bitince denemenin tamamı tek şeritte kalır.
+ * Yazılanı hedefle kelime kelime karşılaştırır: atlanan bir harf sonraki kelimeleri yanlış göstermez.
+ * durum: hedefin her karakteri için 0 yazılmadı, 1 doğru, 2 yanlış.
  */
-function ekgCiz(c: CanvasRenderingContext2D, d: Tekrar, egri: { t: number; dks: number }[], tema: ReturnType<typeof temaSec>, x: number, y: number, w: number, h: number, t: number, bitti: boolean) {
-  const son = sonu(d);
-  const tavan = Math.max(20, ...egri.map(e => e.dks));
-  const pencere = bitti ? Math.max(1000, son) : 4000;
-  const ucu = bitti ? son : Math.min(t, son + 200);
-  const bas = bitti ? 0 : ucu - pencere;
-  const hiz = (an: number) => { let v = 0; for (const e of egri) { if (e.t > an) break; v = e.dks; } return v; };
-  const atimlar = d.kayit.filter(k => k.t >= bas - 200 && k.t <= ucu).map(k => ({ t: k.t, boy: 0.3 + 0.7 * Math.min(1, hiz(k.t) / tavan) }));
-  // Atım biçimi: küçük çukur, sivri tepe, derin çukur, taban.
-  const bicim: [number, number][] = [[-0.022, 0], [-0.013, -0.14], [0, 1], [0.012, -0.36], [0.022, 0]];
-  const taban = y + h * 0.72;
-  const px = (an: number) => x + ((an - bas) / pencere) * w;
+export function hizala(hedef: string, yazilan: string) {
+  const h = hedef.split(' '), y = yazilan.split(' ');
+  const durum = new Uint8Array(hedef.length);
+  let bas = 0, imlec = 0, dogru = 0, yanlis = 0, dogruKelime = 0, yanlisKelime = 0;
+  h.forEach((k, w) => {
+    const t = yazilan ? y[w] : undefined;
+    if (t !== undefined) {
+      const bitti = w < y.length - 1;
+      for (let n = 0; n < k.length; n++) {
+        if (n < t.length) durum[bas + n] = t[n] === k[n] ? 1 : 2;
+        else if (bitti) durum[bas + n] = 2;
+      }
+      if (bitti && t.length > k.length && k) durum[bas + k.length - 1] = 2;
+      if (bitti && bas + k.length < hedef.length) durum[bas + k.length] = 1;
+      if (t === k) dogruKelime++;
+      else if (bitti) yanlisKelime++;
+      if (w === y.length - 1) imlec = bas + Math.min(t.length, k.length);
+    }
+    bas += k.length + 1;
+  });
+  for (const d of durum) { if (d === 1) dogru++; else if (d === 2) yanlis++; }
+  return { durum, imlec, dogru, yanlis, dogruKelime, yanlisKelime };
+}
+
+/** Özet: süre, sayılar ve son 3 saniyedeki ilerlemeden eşit aralıklı hız eğrisi (karakter/dk). */
+export function ozetle(d: Tekrar): Ozet {
+  if (d.ozet) return d.ozet;
+  const sure = sonu(d), yazilan = d.kayit[d.kayit.length - 1]?.v ?? '';
+  const s = hizala(d.hedef || yazilan, yazilan);
+  let i = 0;
+  const uzunluk: number[] = d.kayit.map(k => k.v.length);
+  const anda = (t: number) => { while (i + 1 < d.kayit.length && d.kayit[i + 1].t <= t) i++; while (i > 0 && d.kayit[i].t > t) i--; return d.kayit[i] && d.kayit[i].t <= t ? uzunluk[i] : 0; };
+  const egri = Array.from({ length: EGRI_NOKTA }, (_, n) => {
+    const an = sure * n / (EGRI_NOKTA - 1), pencere = Math.min(3000, Math.max(1500, an));
+    const sonraki = anda(an), onceki = anda(an - pencere);
+    return n ? Math.max(0, Math.round((sonraki - onceki) * (60000 / pencere))) : 0;
+  });
+  return { sure, karakter: yazilan.length, dogruKelime: s.dogruKelime, yanlisKelime: s.yanlisKelime, egri };
+}
+
+/** Videonun içindeki grafik: hıza göre yükselip alçalan tek çizgi; ucundaki nokta soldan sağa ilerler. */
+function grafikCiz(c: CanvasRenderingContext2D, o: Ozet, tema: ReturnType<typeof temaSec>, x: number, y: number, w: number, h: number, t: number) {
+  const tavan = Math.max(100, ...o.egri);
+  const son = o.egri.length - 1;
+  const px = (n: number) => x + (n / son) * w;
+  const py = (kdk: number) => y + h - (kdk / tavan) * (h - 34);
+  // Örnekler arasında doğrusal geçiş: nokta sıçramadan akar.
+  const yer = Math.max(0, Math.min(1, t / Math.max(1, o.sure))) * son;
+  const i = Math.floor(yer);
+  const simdi = o.egri[i] + ((o.egri[i + 1] ?? o.egri[i]) - o.egri[i]) * (yer - i);
   const yol = new Path2D();
-  yol.moveTo(x, taban);
-  let sonX = x;
-  for (const a of atimlar) for (const [kay, oran] of bicim) {
-    const nx = Math.max(sonX, Math.min(px(Math.min(ucu, a.t + kay * pencere * 0.6)), px(ucu)));
-    yol.lineTo(nx, taban - oran * a.boy * h * 0.7);
-    sonX = nx;
-  }
-  yol.lineTo(Math.max(sonX, px(ucu)), taban);
+  yol.moveTo(px(0), py(o.egri[0]));
+  for (let n = 1; n <= i; n++) yol.lineTo(px(n), py(o.egri[n]));
+  yol.lineTo(px(yer), py(simdi));
+  const alan = new Path2D(yol);
+  alan.lineTo(px(yer), y + h); alan.lineTo(x, y + h); alan.closePath();
   c.save();
-  c.lineJoin = 'round'; c.lineCap = 'round';
-  const iz = c.createLinearGradient(x, 0, x + w, 0);
-  iz.addColorStop(0, 'rgba(165,18,54,0.15)'); iz.addColorStop(0.45, tema.vurgu); iz.addColorStop(1, tema.vurgu);
-  c.strokeStyle = bitti ? tema.vurgu : iz; c.lineWidth = bitti ? 3 : 5;
-  c.shadowColor = tema.vurgu; c.shadowBlur = 14;
+  c.strokeStyle = tema.soluk; c.globalAlpha = 0.3; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(x, y + h); c.lineTo(x + w, y + h); c.stroke();
+  c.globalAlpha = 0.14; c.fillStyle = tema.vurgu; c.fill(alan);
+  c.globalAlpha = 1; c.strokeStyle = tema.vurgu; c.lineWidth = 5; c.lineJoin = 'round'; c.lineCap = 'round';
   c.stroke(yol);
-  if (!bitti) {
-    const sonAtim = atimlar[atimlar.length - 1];
-    const nabiz = sonAtim ? Math.max(0, 1 - (ucu - sonAtim.t) / 180) : 0;
-    c.fillStyle = tema.vurgu; c.beginPath(); c.arc(px(ucu), taban, 8 + 8 * nabiz, 0, Math.PI * 2); c.fill();
-  }
+  c.fillStyle = tema.vurgu; c.shadowColor = tema.vurgu; c.shadowBlur = 18;
+  c.beginPath(); c.arc(px(yer), py(simdi), 12, 0, Math.PI * 2); c.fill();
+  c.shadowBlur = 0; c.fillStyle = tema.yazi; c.font = '700 28px "Segoe UI", system-ui, sans-serif';
+  c.textAlign = px(yer) > x + w - 130 ? 'right' : px(yer) < x + 130 ? 'left' : 'center';
+  c.fillText(`${Math.round(simdi)} karakter/dk`, px(yer), py(simdi) - 22);
+  c.restore();
+}
+
+/** Video bitince metin ve klavyenin yerini alan sonuç kartı; "giris" 0..1 arasında büyüyerek gelir. */
+function sonucCiz(c: CanvasRenderingContext2D, d: Tekrar, o: Ozet, tema: ReturnType<typeof temaSec>, giris: number) {
+  c.save();
+  c.globalAlpha = giris;
+  c.translate(540, 1100); c.scale(0.85 + 0.15 * giris, 0.85 + 0.15 * giris); c.translate(-540, -1100);
+  c.textAlign = 'center';
+  c.fillStyle = tema.soluk; c.font = '700 40px "Segoe UI", system-ui, sans-serif';
+  c.fillText('SONUÇ', 540, 700);
+  c.fillStyle = tema.vurgu; c.font = '800 260px "Segoe UI", system-ui, sans-serif';
+  c.fillText(String(d.wpm), 540, 960);
+  c.fillStyle = tema.yazi; c.font = '600 46px "Segoe UI", system-ui, sans-serif';
+  c.fillText('kelime/dk', 540, 1030);
+  const sn = Math.round(o.sure / 1000);
+  const satir: [string, string][] = [
+    ['Doğru kelime', String(o.dogruKelime)],
+    ['Yanlış kelime', String(o.yanlisKelime)],
+    ['En yüksek hız', `${Math.max(0, ...o.egri)} karakter/dk`],
+    ['Süre', sn < 60 ? `${sn} sn` : `${Math.floor(sn / 60)} dk ${sn % 60} sn`],
+  ];
+  satir.forEach(([ad, deger], n) => {
+    const y = 1180 + n * 100;
+    c.textAlign = 'left'; c.fillStyle = tema.soluk; c.font = '600 44px "Segoe UI", system-ui, sans-serif'; c.fillText(ad, 150, y);
+    c.textAlign = 'right'; c.fillStyle = tema.yazi; c.font = '800 48px "Segoe UI", system-ui, sans-serif'; c.fillText(deger, 930, y);
+  });
   c.restore();
 }
 
 /** Her vuruş için sentezlenmiş tuş sesi; vuruşlar kayıttaki anlarda çaldığından tempo yazma hızını izler. */
-export function sesKur(d: Tekrar, kayda = false) {
+export function sesKur(d: Tekrar, kayda = false, sinir = Infinity) {
   const ctx = new AudioContext();
   const cikis = kayda ? ctx.createMediaStreamDestination() : null;
   const gurultu = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.035), ctx.sampleRate);
@@ -73,7 +130,8 @@ export function sesKur(d: Tekrar, kayda = false) {
   const bas = ctx.currentTime + 0.05;
   let onceki = '', sonAn = -1000;
   for (const k of d.kayit) {
-    const an = k.t / hizKati(d), ara = an - sonAn;
+    const an = k.t, ara = an - sonAn;
+    if (an > sinir) break;
     const kaynak = ctx.createBufferSource(), suzgec = ctx.createBiquadFilter(), ses = ctx.createGain();
     kaynak.buffer = gurultu;
     suzgec.type = 'bandpass'; suzgec.Q.value = 0.9;
@@ -100,21 +158,28 @@ function satirlar(metin: string, en: number) {
   return out;
 }
 
-export function tekrarCizici(tuval: HTMLCanvasElement, d: Tekrar) {
+export function tekrarCizici(tuval: HTMLCanvasElement, d: Tekrar, reels = false) {
   tuval.width = 1080; tuval.height = 1920;
   const c = tuval.getContext('2d')!;
   const tema = temaSec();
   let poz: Poz = hedefPoz(d.duzen, '');
-  const egri = hizEgrisi(d);
+  const o = ozetle(d);
+  const bas = Math.min(REELS_BASLANGIC, o.sure);
   return (an: number) => {
-    const t = an * hizKati(d);
+    // Reels: ilk bölüm gerçek hızda, sonra kalan süre iki saniyede sarılır.
+    const sarma = reels ? Math.max(0, Math.min(1, (an - bas) / GECIS)) : 0;
+    const t = !reels || an < bas ? an : sarma < 1 ? bas + (o.sure - bas) * sarma * sarma * (3 - 2 * sarma) : o.sure + 1000;
+    const sonucAni = reels ? bas + GECIS : o.sure + 900;
     let i = -1;
     while (i + 1 < d.kayit.length && d.kayit[i + 1].t <= t) i++;
     const yazilan = i < 0 ? '' : d.kayit[i].v;
     const onceki = i < 1 ? '' : d.kayit[i - 1].v;
     const ch = i < 0 ? '' : yazilan.length < onceki.length ? 'Backspace' : yazilan.slice(-1);
-    const hatali = ch !== 'Backspace' && yazilan.length > 0 && !!d.hedef && yazilan[yazilan.length - 1] !== d.hedef[yazilan.length - 1];
-    const bitti = t > sonu(d) + 400;
+    const metin = d.hedef || yazilan;
+    const s = hizala(metin, yazilan);
+    const hatali = ch !== 'Backspace' && ch !== ' ' && s.imlec > 0 && s.durum[s.imlec - 1] === 2;
+    const bitti = t > o.sure + 400;
+    const sonuc = an >= sonucAni;
     poz = pozKaydir(poz, hedefPoz(d.duzen, bitti ? '' : ch), 0.5);
 
     c.fillStyle = tema.kagit; c.fillRect(0, 0, 1080, 1920);
@@ -123,45 +188,58 @@ export function tekrarCizici(tuval: HTMLCanvasElement, d: Tekrar) {
     c.fillText('OnParmak', 70, 150);
     c.fillStyle = tema.soluk; c.font = '600 34px "Segoe UI", system-ui, sans-serif';
     c.textAlign = 'right';
-    c.fillText(`${d.duzen.toLocaleUpperCase('tr-TR')} klavye${hizKati(d) > 1.01 ? ` · ${hizKati(d).toFixed(1).replace('.', ',')}× hızlı` : ''}`, 1010, 150);
+    c.fillText(`${d.duzen.toLocaleUpperCase('tr-TR')} klavye`, 1010, 150);
 
-    const gecen = Math.max(1000, Math.min(t, sonu(d)));
-    const dks = bitti ? d.wpm : Math.round((yazilan.length / 5) / (gecen / 60000));
-    let hata = 0;
-    for (let n = 0; n < yazilan.length; n++) if (d.hedef && yazilan[n] !== d.hedef[n]) hata++;
-    const dogruluk = bitti && d.dogruluk !== null ? d.dogruluk : yazilan.length ? Math.round(100 * (1 - hata / yazilan.length)) : 100;
+    const anlik = s.dogru + s.yanlis ? Math.round(100 * s.dogru / (s.dogru + s.yanlis)) : 100;
+    const oran = bitti ? 1 : sarma;
+    const karakter = Math.round(yazilan.length + (o.karakter - yazilan.length) * oran);
+    const dogruluk = bitti && d.dogruluk !== null ? d.dogruluk : anlik;
     c.textAlign = 'center';
-    [[String(dks), 'kelime/dk', 270], [`%${dogruluk}`, 'doğruluk', 810]].forEach(([deger, ad, x]) => {
+    [[String(karakter), 'karakter', 270], [`%${dogruluk}`, 'doğruluk', 810]].forEach(([deger, ad, x]) => {
       c.fillStyle = tema.yazi; c.font = '800 140px "Segoe UI", system-ui, sans-serif'; c.fillText(String(deger), Number(x), 360);
       c.fillStyle = tema.soluk; c.font = '600 36px "Segoe UI", system-ui, sans-serif'; c.fillText(String(ad), Number(x), 420);
     });
 
-    ekgCiz(c, d, egri, tema, 70, 450, 940, 120, t, bitti);
+    grafikCiz(c, o, tema, 70, 440, 940, 130, t);
 
-    c.textAlign = 'left';
-    c.font = '500 46px Consolas, "Cascadia Mono", monospace';
-    const en = Math.floor(940 / c.measureText('m').width);
-    const metin = d.hedef || yazilan;
-    const tum = satirlar(metin, en);
-    let imlec = tum.findIndex(([a, b]) => yazilan.length >= a && yazilan.length < b);
-    if (imlec < 0) imlec = Math.max(0, tum.length - 1);
-    const ilk = Math.max(0, imlec - 2);
-    tum.slice(ilk, ilk + 5).forEach(([a, b], s) => {
-      const y = 620 + s * 76;
-      for (let n = a; n < b; n++) {
-        const x = 70 + c.measureText(metin.slice(a, n)).width;
-        const harf = metin[n];
-        const g = c.measureText(harf).width;
-        const yazildi = n < yazilan.length;
-        const yanlis = yazildi && !!d.hedef && yazilan[n] !== d.hedef[n];
-        if (yanlis) { c.globalAlpha = 0.22; c.fillStyle = tema.yanlis; c.fillRect(x, y - 48, g, 62); c.globalAlpha = 1; }
-        if (n === yazilan.length) { c.fillStyle = tema.vurgu; c.fillRect(x, y + 14, g, 6); }
-        c.fillStyle = yanlis ? tema.yanlis : yazildi ? tema.dogru : tema.soluk;
-        c.fillText(harf, x, y);
+    if (sonuc) sonucCiz(c, d, o, tema, Math.min(1, (an - sonucAni) / 500));
+    else {
+      c.textAlign = 'left';
+      c.font = '500 46px Consolas, "Cascadia Mono", monospace';
+      const en = Math.floor(940 / c.measureText('m').width);
+      const tum = satirlar(metin, en);
+      let imlec = tum.findIndex(([a, b]) => s.imlec >= a && s.imlec < b);
+      if (imlec < 0) imlec = Math.max(0, tum.length - 1);
+      const ilk = Math.max(0, imlec - 2);
+      tum.slice(ilk, ilk + 5).forEach(([a, b], sira) => {
+        const y = 660 + sira * 70;
+        for (let n = a; n < b; n++) {
+          const x = 70 + c.measureText(metin.slice(a, n)).width;
+          const harf = metin[n];
+          const g = c.measureText(harf).width;
+          const yanlis = s.durum[n] === 2;
+          if (yanlis) { c.globalAlpha = 0.22; c.fillStyle = tema.yanlis; c.fillRect(x, y - 48, g, 62); c.globalAlpha = 1; }
+          if (n === s.imlec) { c.fillStyle = tema.vurgu; c.fillRect(x, y + 14, g, 6); }
+          c.fillStyle = yanlis ? tema.yanlis : s.durum[n] === 1 ? tema.dogru : tema.soluk;
+          c.fillText(harf, x, y);
+        }
+      });
+      sahneCiz(c, 30, 1000, 1020, { duzen: d.duzen, ch: bitti ? '' : ch, poz, tema, hatali });
+      if (sarma > 0) {
+        // Sona sarma efekti: sahne silinir, ortada ileri işareti, sonunda kısa bir parlama.
+        c.save();
+        c.globalAlpha = Math.min(0.92, sarma * 3); c.fillStyle = tema.kagit; c.fillRect(0, 600, 1080, 1100);
+        c.globalAlpha = 1; c.textAlign = 'center'; c.fillStyle = tema.vurgu;
+        for (let n = 0; n < 3; n++) {
+          const x = 390 + n * 110 + 40 * ((sarma * 4) % 1);
+          c.globalAlpha = 0.35 + 0.65 * ((n + Math.floor(sarma * 9)) % 3) / 2;
+          c.beginPath(); c.moveTo(x, 960); c.lineTo(x + 90, 1030); c.lineTo(x, 1100); c.closePath(); c.fill();
+        }
+        c.globalAlpha = 1; c.font = '700 48px "Segoe UI", system-ui, sans-serif'; c.fillText('sona sarılıyor', 540, 1210);
+        if (sarma > 0.8) { c.globalAlpha = (sarma - 0.8) * 5; c.fillStyle = '#fff'; c.fillRect(0, 0, 1080, 1920); }
+        c.restore();
       }
-    });
-
-    sahneCiz(c, 30, 960, 1020, { duzen: d.duzen, ch: bitti ? '' : ch, poz, tema, hatali });
+    }
 
     c.textAlign = 'center'; c.fillStyle = tema.kagit; c.fillRect(0, 1700, 1080, 220);
     c.fillStyle = tema.yazi; c.font = '700 44px "Segoe UI", system-ui, sans-serif';
@@ -189,11 +267,11 @@ export function videoTuru() {
   return ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) ?? '';
 }
 
-export function videoKaydet(tuval: HTMLCanvasElement, ciz: (an: number) => void, sure: number, d?: Tekrar): Promise<File> {
+export function videoKaydet(tuval: HTMLCanvasElement, ciz: (an: number) => void, sure: number, d?: Tekrar, sinir?: number): Promise<File> {
   const tur = videoTuru();
   const akis = tuval.captureStream(30);
   let ses: ReturnType<typeof sesKur> | null = null;
-  if (d) { ses = sesKur(d, true); ses.akis?.getAudioTracks().forEach(iz => akis.addTrack(iz)); }
+  if (d) { ses = sesKur(d, true, sinir); ses.akis?.getAudioTracks().forEach(iz => akis.addTrack(iz)); }
   const kayitci = new MediaRecorder(akis, { mimeType: tur, videoBitsPerSecond: 6_000_000 });
   const parcalar: Blob[] = [];
   kayitci.ondataavailable = e => { if (e.data.size) parcalar.push(e.data); };
@@ -212,18 +290,21 @@ export function videoKaydet(tuval: HTMLCanvasElement, ciz: (an: number) => void,
 }
 
 /** Sonuç ekranına "Tekrarı izle" bölümünü kurar. */
-export function tekrarBolumu(kap: HTMLElement, d: Tekrar) {
+export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?: boolean; ekran?: Ekran } = {}) {
   if (d.kayit.length < 2) return;
   kap.innerHTML = `
     <h3 style="margin:0 0 8px">Tekrarını izle</h3>
     <canvas style="display:block;width:100%;max-width:320px;margin:0 auto;border:1px solid var(--op-line);border-radius:12px" role="img" aria-label="Denemenin klavye üzerinde tekrarı"></canvas>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+      <button type="button" class="op-btn-primary" data-tk="ekranda" hidden>▶ Yazdığımı ekranda oynat</button>
       <button type="button" class="op-btn-primary" data-tk="oynat">▶ Oynat</button>
       <button type="button" class="op-kb-btn" data-tk="ses" aria-pressed="true">Ses: Açık</button>
-      <button type="button" class="op-kb-btn" data-tk="video">Reels videosu hazırla</button>
+      <button type="button" class="op-kb-btn" data-tk="video">30 sn Reels videosu hazırla</button>
       <button type="button" class="op-kb-btn" data-tk="paylas" hidden>Paylaş (Instagram Reels vb.)</button>
       <a class="op-kb-btn" data-tk="indir" hidden style="text-decoration:none">Videoyu indir</a>
+      <button type="button" class="op-kb-btn" data-tk="telefon" aria-expanded="false" hidden>📱 Telefondan paylaş</button>
     </div>
+    <div data-tk="karekod" hidden style="text-align:center;margin-top:10px"></div>
     <p data-tk="durum" role="status" style="text-align:center;font-size:13px;color:var(--op-muted);margin:8px 0 0">Video cihazınızda hazırlanır; siz paylaşmadıkça hiçbir yere gönderilmez.</p>`;
   const tuval = kap.querySelector<HTMLCanvasElement>('canvas')!;
   const q = <T extends HTMLElement>(ad: string) => kap.querySelector<T>(`[data-tk="${ad}"]`)!;
@@ -236,21 +317,23 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar) {
     sesDug.setAttribute('aria-pressed', String(sesli));
     durdur();
   };
-  const yeni = () => tekrarCizici(tuval, d);
-  yeni()(videoSuresi(d));
+  // Telefona gelen denemede yalnız ilk bölümün vuruşları vardır; ekranda da Reels kurgusu oynar.
+  const kisaKayit = !!d.ozet;
+  const yeni = (reels = kisaKayit) => tekrarCizici(tuval, d, reels);
+  yeni()(videoSuresi(d, kisaKayit));
   oynatDug.onclick = () => {
     durdur();
     const ses = sesli ? sesKur(d) : null;
-    const dur = oynat(yeni(), videoSuresi(d), () => ses?.durdur());
+    const dur = oynat(yeni(), videoSuresi(d, kisaKayit), () => ses?.durdur());
     durdur = () => { dur(); ses?.durdur(); };
   };
   if (!videoTuru() || !tuval.captureStream) { videoDug.hidden = true; durum.textContent = 'Bu tarayıcı video kaydını desteklemiyor.'; }
   videoDug.onclick = async () => {
     durdur();
     videoDug.disabled = oynatDug.disabled = true;
-    durum.textContent = `Video hazırlanıyor (${Math.ceil(videoSuresi(d) / 1000)} sn). Sekmeyi açık tutun.`;
+    durum.textContent = 'Video hazırlanıyor (30 sn). Sekmeyi açık tutun.';
     try {
-      dosya = await videoKaydet(tuval, yeni(), videoSuresi(d), sesli ? d : undefined);
+      dosya = await videoKaydet(tuval, yeni(true), REELS, sesli ? d : undefined, REELS_BASLANGIC);
       if (indir.href) URL.revokeObjectURL(indir.href);
       indir.href = URL.createObjectURL(dosya);
       indir.download = dosya.name;
@@ -264,6 +347,54 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar) {
     }
     videoDug.disabled = oynatDug.disabled = false;
   };
+  // Zaten telefondaysa karekoda gerek yok; doğrudan paylaşılır.
+  const telefon = q<HTMLButtonElement>('telefon'), alan = q('karekod');
+  telefon.hidden = !!secenek.karekodsuz || matchMedia('(pointer: coarse)').matches || typeof CompressionStream === 'undefined';
+  telefon.onclick = async () => {
+    if (!alan.hidden) { alan.hidden = true; telefon.setAttribute('aria-expanded', 'false'); return; }
+    const [{ paketle, PAYLAS_ADRESI }, { karekod }] = await Promise.all([import('./onparmak-aktarim'), import('./onparmak-karekod')]);
+    const adres = `${PAYLAS_ADRESI}#${await paketle(d)}`;
+    const m = adres.length <= 1500 ? karekod(adres) : null;
+    alan.hidden = false;
+    telefon.setAttribute('aria-expanded', 'true');
+    if (!m) { alan.textContent = 'Bu deneme karekoda sığmayacak kadar uzun. Videoyu hazırlayıp indirin ya da 1 dakikalık bir deneme yapın.'; return; }
+    const kare = 4, n = m.length + 8;
+    alan.innerHTML = '<canvas role="img" aria-label="Telefonla okutulacak karekod"></canvas><p style="font-size:13px;margin:6px 0 0">Telefonun kamerasıyla okutun; video telefonda hazırlanır, oradan Instagram’da paylaşırsınız.</p>';
+    const k = alan.querySelector('canvas')!, c = k.getContext('2d')!;
+    k.width = k.height = n * kare;
+    // Modül başına tam sayı piksel: kesirli küçültme karekodu okunmaz yapar.
+    k.style.cssText = `width:${n * Math.max(2, Math.floor(420 / n))}px;max-width:100%;height:auto;image-rendering:pixelated`;
+    c.fillStyle = '#fff'; c.fillRect(0, 0, k.width, k.height);
+    c.fillStyle = '#000';
+    m.forEach((satir, y) => satir.forEach((koyu, x) => { if (koyu) c.fillRect((x + 4) * kare, (y + 4) * kare, kare, kare); }));
+  };
+  const ekranda = q<HTMLButtonElement>('ekranda'), ekran = secenek.ekran;
+  if (ekran) {
+    ekranda.hidden = false;
+    // Yanında video önizlemesi de durduğundan onun düğmesi adını söyler.
+    oynatDug.textContent = '▶ Video önizle';
+    oynatDug.className = 'op-kb-btn';
+    let bitir: (() => void) | null = null;
+    ekranda.onclick = () => {
+      if (bitir) { bitir(); return; }
+      durdur();
+      const ses = sesli ? sesKur(d) : null;
+      let istek = 0, i = 0;
+      const bas = performance.now(), son = d.kayit[d.kayit.length - 1].t;
+      ekran.ac();
+      ekran.ciz({ t: 0, v: '', h: d.kayit[0].h });
+      bitir = () => { cancelAnimationFrame(istek); ses?.durdur(); ekran.kapat(); bitir = null; ekranda.textContent = '▶ Yazdığımı ekranda oynat'; };
+      ekranda.textContent = '⏹ Durdur';
+      const adim = () => {
+        if (!kap.isConnected) { cancelAnimationFrame(istek); ses?.durdur(); return; }
+        const an = performance.now() - bas;
+        while (i < d.kayit.length && d.kayit[i].t <= an) ekran.ciz(d.kayit[i++]);
+        if (an < son + 1500) istek = requestAnimationFrame(adim); else bitir?.();
+      };
+      istek = requestAnimationFrame(adim);
+    };
+    durdur = () => bitir?.();
+  }
   paylas.onclick = async () => {
     if (!dosya) return;
     try { await navigator.share({ files: [dosya], text: `${d.wpm} kelime/dk · onparmak.657.com.tr` }); } catch { /* kullanıcı vazgeçti */ }

@@ -91,7 +91,7 @@ Sınav süresi tamamlandığında sistem yalnızca net kelimeyi değil, Adalet B
 
 - **Platform Ana Sayfa:** [onparmak.657.com.tr](https://onparmak.657.com.tr/)
 - **3 Dakikalık Sınav Simülatörü (İmlasız & İmlalı):** [onparmak.657.com.tr/sinav/](https://onparmak.657.com.tr/sinav/)
-- **Hız Testi (WPM/DKS · Sudden Death · Hedef Tempo):** [onparmak.657.com.tr/hiz-testi/](https://onparmak.657.com.tr/hiz-testi/)
+- **Hız Testi (kelime/dk · ani bitiş · hedef tempo):** [onparmak.657.com.tr/hiz-testi/](https://onparmak.657.com.tr/hiz-testi/)
 - **F, Q ve E Klavye Dersleri (30'ar Ders):** [onparmak.657.com.tr/dersler/](https://onparmak.657.com.tr/dersler/)
 - **Egzersizler & Klavye Oyunları (5 Oyun):** [Egzersizler](https://onparmak.657.com.tr/egzersizler/) · [Klavye Oyunları](https://onparmak.657.com.tr/oyunlar/)
 - **Canlı Sınav & Sıralama:** [onparmak.657.com.tr/canli-sinav/](https://onparmak.657.com.tr/canli-sinav/)

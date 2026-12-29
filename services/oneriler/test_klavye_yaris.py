@@ -74,6 +74,14 @@ class KlavyeYarisTest(unittest.TestCase):
         self.assertEqual(self.liste(1_800_000_200), [{'ad': sonuc['ad'], 'dogru': 40, 'yanlis': 0}])
         self.assertEqual(self.liste(1_800_000_000 + 40 * 86400, 'gun'), [])
 
+    def test_daily_list_is_the_last_24_hours_and_the_finisher_gets_a_rank(self):
+        yaris = self.post('yaris/basla', 1_800_000_000).get_json()
+        yazilan = ' '.join(yaris['metin'].split()[:40])
+        sonuc = self.post('yaris/bitir', 1_800_000_180, id=yaris['id'], yazilan=yazilan).get_json()
+        self.assertEqual(sonuc['gunSira'], {'sira': 1, 'toplam': 1})
+        self.assertEqual(len(self.liste(1_800_000_180 + 86_000)), 1)  # gece yarısı geçse de listede
+        self.assertEqual(self.liste(1_800_000_180 + 86_401), [])
+
     def test_early_finish_replay_and_foreign_origin_are_rejected(self):
         yaris = self.post('yaris/basla', 1_800_000_000).get_json()
         metin = ' '.join(yaris['metin'].split()[:20])

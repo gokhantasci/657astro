@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { varsayilanHedef } from '../src/lib/onparmak-gunluk-plan';
 
 const kayit = (dkOnce: number, ek = {}) => ({
   tarih: new Date(Date.now() - dkOnce * 60_000).toISOString(), grup: 'g', grupId: 'pgm-2026', metinIdx: 0, metin: 'm',
@@ -16,6 +17,7 @@ test.beforeEach(async ({ page }) => {
 for (const width of [390, 768, 1366]) {
   test(`plan ilk ekranda tek dokunuşla geri sayımı başlatır (${width}px)`, async ({ page }) => {
     await page.setViewportSize({ width, height: width < 500 ? 844 : 768 });
+    await doldur(page, [kayit(3000)]);
     await page.goto('/on-parmak-app/');
     const baslat = page.locator('[data-op-plan] a');
     await expect(baslat).toHaveAttribute('href', /\?id=[a-z0-9-]+&sure=180.*klavye=f/);
@@ -63,4 +65,11 @@ test('sınav hedefi tarayıcıda kalır ve kalan günü gösterir', async ({ pag
   await page.reload();
   await expect(page.locator('[data-plan-net]')).toHaveValue('115');
   await expect(page.locator('[data-plan-durum]')).toContainText('Sınava 10 gün');
+});
+
+test('hedef yazılmadıysa 120 kelime, çalışması varsa ortalamanın %20 fazlası önerilir', () => {
+  const simdi = Date.parse('2026-12-30T12:00:00+03:00');
+  expect(varsayilanHedef([], simdi)).toEqual({ tarih: '2027-01-09', net: 120 });
+  expect(varsayilanHedef([kayit(20), kayit(10, { net: 100 })] as never, simdi).net).toBe(108);
+  expect(varsayilanHedef([], Date.parse('2027-02-01'))).toEqual({ tarih: undefined, net: undefined });
 });

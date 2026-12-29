@@ -65,94 +65,134 @@ export function pozKaydir(a: Poz, b: Poz, oran: number): Poz {
 }
 
 type N = [number, number];
-const ara = (a: N, b: N, t: number): N => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const AYNA = 13.5;
+const sinirla = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 
-/** Noktalardan geçen yumuşak eğri (Catmull-Rom); elin tek parça dış çizgisi bununla çizilir. */
-function egri(yol: Path2D, n: N[], basla = true) {
-  if (basla) yol.moveTo(...n[0]);
-  for (let i = 0; i < n.length - 1; i++) {
-    const a = n[i - 1] ?? n[i], b = n[i], c = n[i + 1], d = n[i + 2] ?? c;
-    yol.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]);
-  }
+/** Tuşun üstünde kıvrılan parmak. Uzak tuşta orta eklem açılır, uç yastığı tuşun üzerinde kalır. */
+function parmakNoktalari(sol: N, sag: N, uc: N, kavis: number) {
+  const en = (sag[0] - sol[0]) / 2;
+  const x = sol[0] + en, y = (sol[1] + sag[1]) / 2, [tx, ty] = uc;
+  const dx = tx - x, dy = ty - y;
+  const boy = Math.hypot(dx, dy);
+  // Birinci boğum tuşa doğru yükselir, ikinci boğumdan sonra uç aşağı kıvrılır.
+  const bukum = sinirla((3.45 - boy) / 1.65, 0, 1) * kavis;
+  const yon = Math.atan2(dy, dx) + bukum * 0.95;
+  const tx1 = Math.cos(yon), ty1 = Math.sin(yon);
+  const nokta = (yan: number, ileri = 0): N => [
+    tx + en * (ileri * tx1 - yan * ty1),
+    ty + en * (ileri * ty1 + yan * tx1),
+  ];
+  const aci = Math.atan2(dy, dx) - 0.17 * bukum;
+  const kx = x + dx * 0.38 - 0.16 * bukum;
+  const ky = y + dy * 0.56 - 0.24 * bukum;
+  const eklem = (yan: number, ileri = 0): N => [
+    kx - en * yan * Math.sin(aci) + ileri * Math.cos(aci),
+    ky + en * yan * Math.cos(aci) + ileri * Math.sin(aci),
+  ];
+  const d = boy * 0.16;
+  const yol = new Path2D();
+  yol.moveTo(...sol);
+  yol.bezierCurveTo(x - en + dx * 0.05, y + dy * 0.28, ...eklem(-1, -d), ...eklem(-1));
+  yol.bezierCurveTo(...eklem(-1, d), ...nokta(-0.88, -boy * 0.45), ...nokta(-0.78));
+  yol.bezierCurveTo(...nokta(-0.76, 0.99), ...nokta(0.76, 0.99), ...nokta(0.78));
+  yol.bezierCurveTo(...nokta(0.74, -boy * 0.32), ...eklem(0.93, d), ...eklem(0.93));
+  yol.bezierCurveTo(...eklem(0.93, -d), x + en + dx * 0.04, y + dy * 0.17, ...sag);
+  const kivrim = new Path2D();
+  kivrim.moveTo(...eklem(-0.42));
+  kivrim.quadraticCurveTo(...eklem(-0.13, 0.06), ...eklem(0.24, 0.01));
+  return { yol, kivrim };
 }
-
-/** Bir parmağın iki yanı ve yuvarlak ucu. Boğumlar hafif şişkin, uç daralır. */
-function parmakNoktalari(kok: N, uc: N, en: number, kavis: number) {
-  const dx = uc[0] - kok[0], dy = uc[1] - kok[1], boy = Math.hypot(dx, dy) || 1;
-  const yon: N = [dx / boy, dy / boy], dik: N = [-yon[1], yon[0]]; // yukarı giden parmakta sağa bakar; eksi yan soldur
-  const nokta = (t: number, yan: number, ileri = 0): N => {
-    const m = ara(kok, uc, t), yay = Math.sin(Math.PI * t) * kavis;
-    return [m[0] + dik[0] * (yan * en + yay) + yon[0] * ileri, m[1] + dik[1] * (yan * en + yay) + yon[1] * ileri];
-  };
-  const sol: N[] = [nokta(0.14, -1.06), nokta(0.42, -0.98), nokta(0.56, -1.02), nokta(0.76, -0.92), nokta(0.96, -0.86)];
-  const tepe: N[] = [nokta(1, -0.55, en * 0.62), nokta(1, 0, en * 0.9), nokta(1, 0.55, en * 0.62)];
-  const sag: N[] = [nokta(0.96, 0.86), nokta(0.76, 0.92), nokta(0.56, 1.02), nokta(0.42, 0.98), nokta(0.14, 1.06)];
-  return { sol, tepe, sag, nokta };
-}
-
-// Sol elin eklem yerleri (tuş birimi); sağ el aynanın ta kendisidir.
-const AYNA = 13.5; // A ile K tuşlarının orta ekseninin iki katı
-const KOKLER: N[] = [[2.75, 4.95], [3.55, 4.55], [4.4, 4.45], [5.2, 4.7]];
-const EN = [0.29, 0.34, 0.36, 0.37];
-const KAVIS = [-0.1, -0.06, 0.02, 0.08];
 
 function elCiz(ctx: CanvasRenderingContext2D, u: number, poz: Poz, sag: boolean, aktif: number, tema: Tema, hatali: boolean) {
-  const nolar = sag ? [9, 8, 7, 6] : [1, 2, 3, 4], bas = sag ? 10 : 5;
-  const ic = (p: N): N => sag ? [AYNA - p[0], p[1]] : p;
-  const uclar = nolar.map(n => ic(poz.uclar[n]));
-  const basUc = ic(poz.uclar[bas]);
-  // Uzak tuşa giderken el de o yöne kayar.
-  const evX = [2.25, 3.25, 4.25, 5.25];
-  let kx = 0, ky = 0;
-  uclar.forEach((p, i) => { const sapx = p[0] - evX[i], sapy = p[1] - 2.5; if (Math.abs(sapx) + Math.abs(sapy) > Math.abs(kx) + Math.abs(ky)) { kx = sapx; ky = sapy; } });
-  kx *= 0.45; ky *= 0.4;
-  const O = ([x, y]: N): N => [x + kx, y + ky];
-  const ekrana = ([x, y]: N): N => [(sag ? AYNA - x : x) * u, y * u];
+  const nolar = sag ? [9, 8, 7, 6] : [1, 2, 3, 4];
+  const yerel = (no: number): N => {
+    const [x, y] = poz.uclar[no];
+    return [sag ? AYNA - x : x, y];
+  };
+  const uclar = nolar.map(yerel);
+  // Parmak hedefleri arasında geçiş yaparken bileği de kesintisiz kaydır.
+  let dx = 0, dy = 0;
+  uclar.forEach(([x, y], i) => { dx += x - 2.25 - i; dy += y - 2.5; });
+  dx = sinirla(dx * 0.29, -0.52, 0.47);
+  dy = sinirla(dy * 0.32, -0.48, 0.32);
+  ctx.save();
+  ctx.translate((sag ? AYNA - dx : dx) * u, dy * u);
+  ctx.scale(sag ? -u : u, u);
+  // Komşu parmaklar aynı noktada birleşir; elin dışı bileğe doğru genişler.
+  const kokler: N[] = [[1.14, 4.26], [1.81, 4.09], [2.6, 3.9], [3.43, 4.06], [4.3, 4.35]];
+  const yukseklik = [0.12, -0.02, -0.13, 0.03];
+  const kavis = [0.77, 1, 1.09, 0.78];
+  const parmaklar = uclar.map(([x, y], i) =>
+    parmakNoktalari(kokler[i], kokler[i+1], [x - dx, y - dy + yukseklik[i]], kavis[i]));
 
-  const parmaklar = uclar.map((uc, i) => parmakNoktalari(O(KOKLER[i]), [uc[0], uc[1] + 0.02], EN[i], KAVIS[i]));
-  const basKok = O([5.15, 6.95]);
-  const bp = parmakNoktalari(basKok, [basUc[0], basUc[1] + 0.05], 0.44, -0.12);
-  const perde = (i: number): N => { const a = KOKLER[i], b = KOKLER[i + 1]; return O([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.05]); };
-
-  const dis: N[] = [O([3.15, 8.7]), O([2.95, 7.2]), O([2.45, 6.05]), O([2.35, 5.35])];
-  parmaklar.forEach((p, i) => {
-    dis.push(...p.sol, ...p.tepe, ...p.sag);
-    if (i < 3) dis.push(perde(i));
-  });
-  // İşaret parmağından başparmağa inen yumuşak açıklık.
-  dis.push(O([5.55, 5.5]), ...bp.sol.slice(3), ...bp.tepe, ...bp.sag.slice(0, 4), bp.nokta(0.16, 1.15), O([5.3, 7.5]), O([5.15, 8.7]));
-
-  const yol = new Path2D();
-  egri(yol, dis.map(ekrana));
+  // Başparmağın kısa uç boğumunu, tabandaki geniş yastıktan ayrı hareket ettir.
+  const [bx, by] = yerel(sag ? 10 : 5);
+  const x = bx - dx * 0.56 - 0.25, y = by - dy * 0.47 + (sag ? 0.32 : 0.06);
+  const bas = new Path2D();
+  bas.moveTo(4.43, 6.39);
+  bas.bezierCurveTo(4.63, 6.07, x - 1.12, y + 0.82, x - 0.8, y + 0.75);
+  bas.bezierCurveTo(x - 0.7, y + 0.34, x - 0.38, y - 0.18, x, y - 0.23);
+  bas.bezierCurveTo(x + 0.27, y - 0.31, x + 0.44, y - 0.1, x + 0.32, y + 0.22);
+  bas.bezierCurveTo(x + 0.13, y + 0.61, x + 0.22, y + 0.91, x + 0.04, y + 1.16);
+  const avuc = new Path2D();
+  avuc.moveTo(x + 0.04, y + 1.16);
+  avuc.bezierCurveTo(x - 0.38, y + 1.74, 5.53, 7.08, 4.86, 7.78);
+  avuc.bezierCurveTo(4.58, 8.07, 4.29, 8.45, 4.13, 9.2);
+  avuc.lineTo(0.57, 9.2);
+  avuc.bezierCurveTo(0.73, 7.89, 1.02, 7.15, 0.99, 6.27);
+  avuc.bezierCurveTo(0.96, 5.52, 1.08, 4.84, ...kokler[0]);
+  const icKenar = (p: Path2D) => p.bezierCurveTo(4.42, 4.88, 4.28, 5.62, 4.43, 6.39);
+  const ic = new Path2D();
+  ic.moveTo(...kokler[4]);
+  icKenar(ic);
+  ic.quadraticCurveTo(4.51, 6.74, 4.44, 7.13);
+  // Aynı yöndeki alt yolları tek seferde doldur ki kesişen bölgeler koyulaşmasın.
+  const dolgu = new Path2D(avuc);
+  for (const kok of kokler.slice(1)) dolgu.lineTo(...kok);
+  icKenar(dolgu);
+  dolgu.addPath(bas);
+  for (const p of parmaklar) dolgu.addPath(p.yol);
+  ctx.lineCap = ctx.lineJoin = 'round';
+  const kalinlik = Math.max(0.86 / u, 0.043);
+  ctx.lineWidth = kalinlik;
+  ctx.globalAlpha *= 0.76;
   ctx.fillStyle = sag ? tema.el2 : tema.el;
-  ctx.fill(yol);
-  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  ctx.strokeStyle = tema.kontur; ctx.lineWidth = Math.max(1, u * 0.032);
-  ctx.stroke(yol);
-
-  const cizgi = (n: N[]) => { const y = new Path2D(); egri(y, n.map(ekrana)); ctx.stroke(y); };
-  const aktifSira = nolar.indexOf(aktif);
-  const secili = aktifSira >= 0 ? parmaklar[aktifSira] : aktif === 5 && !sag ? bp : undefined;
-  if (secili) {
-    const y = new Path2D();
-    egri(y, [...secili.sol, ...secili.tepe, ...secili.sag].map(ekrana));
-    ctx.fillStyle = hatali ? tema.yanlisAcik : tema.vurguAcik;
-    ctx.globalAlpha *= 0.55; ctx.fill(y); ctx.globalAlpha /= 0.55;
-    ctx.strokeStyle = hatali ? tema.yanlis : tema.vurgu; ctx.lineWidth = u * 0.055;
-    ctx.stroke(y);
-    ctx.strokeStyle = tema.kontur;
+  ctx.fill(dolgu);
+  ctx.strokeStyle = tema.kontur;
+  ctx.stroke(avuc);
+  ctx.stroke(ic);
+  // Parmak aralarındaki kısa kıvrımlar.
+  for (let i = 0; i < 3; i++) {
+    const [a, b] = kokler[i + 1];
+    ctx.beginPath();
+    ctx.moveTo(a, b);
+    ctx.quadraticCurveTo(a - 0.04, b + 0.3, a - 0.02, b + [0.82, 0.44, 0.69][i]);
+    ctx.lineWidth = kalinlik * 0.86;
+    ctx.stroke();
   }
-  // Boğum çizgileri, tırnak ve el sırtındaki kiriş izleri.
-  ctx.lineWidth = Math.max(0.8, u * 0.022);
-  const parmakHepsi = [...parmaklar, bp];
-  ctx.globalAlpha *= 0.5;
-  for (const p of parmakHepsi) cizgi([p.nokta(0.52, -0.36), p.nokta(0.5, 0), p.nokta(0.52, 0.36)]);
-  ctx.globalAlpha /= 0.5;
-  // Tırnak: ucun içinde kapalı, oval.
-  for (const p of parmakHepsi) cizgi([p.nokta(0.84, 0), p.nokta(0.87, -0.42), p.nokta(0.97, -0.4), p.nokta(1.03, 0), p.nokta(0.97, 0.4), p.nokta(0.87, 0.42), p.nokta(0.84, 0)]);
-  ctx.globalAlpha *= 0.45;
-  for (let i = 1; i < 4; i++) cizgi([O([KOKLER[i][0] - 0.05, KOKLER[i][1] + 0.35]), O([KOKLER[i][0] - 0.12 * i + 0.1, KOKLER[i][1] + 1.25])]);
-  ctx.globalAlpha /= 0.45;
+  const vurgu = hatali ? tema.yanlis : tema.vurgu;
+  const ciz = (yol: Path2D, secili: boolean) => {
+    ctx.lineWidth = secili ? 1.16 * kalinlik : kalinlik;
+    ctx.strokeStyle = secili ? vurgu : tema.kontur;
+    ctx.stroke(yol);
+  };
+  ciz(bas, !sag && aktif === 5);
+  // Öndeki parmak alttaki çizgiyi örter. Tuşa basan parmak her zaman üsttedir.
+  for (let i = 0; i < 4; i++) {
+    ctx.save();
+    for (const j of [i - 1, i + 1]) {
+      if (!parmaklar[j] || (j < i && nolar[j] !== aktif) || nolar[i] === aktif) continue;
+      const kes = new Path2D(parmaklar[j].yol);
+      kes.rect(-4, -2, 16, 13);
+      ctx.clip(kes, 'evenodd');
+    }
+    ciz(parmaklar[i].yol, nolar[i] === aktif);
+    ctx.globalAlpha *= 0.42;
+    ctx.lineWidth = kalinlik * 0.6;
+    ctx.stroke(parmaklar[i].kivrim);
+    ctx.restore();
+  }
+  ctx.restore();
 }
 
 function klavyeCiz(ctx: CanvasRenderingContext2D, u: number, duzen: KlavyeDuzeni, aktif: Tus | undefined, tema: Tema, hatali: boolean) {
@@ -207,7 +247,7 @@ export function sahneOlustur(kap: HTMLElement, duzen: KlavyeDuzeni) {
   const tuval = document.createElement('canvas');
   tuval.style.cssText = 'display:block;width:100%;max-width:780px;margin:12px auto 0';
   tuval.setAttribute('aria-hidden', 'true');
-  tuval.dataset.opSahne = '';
+  tuval.dataset.elTuval = '';
   kap.replaceChildren(tuval);
   requestAnimationFrame(() => document.dispatchEvent(new CustomEvent('op:eller'))); // Eller düğmesi görünsün.
   let ch = '', poz = hedefPoz(duzen, ''), istek = 0;

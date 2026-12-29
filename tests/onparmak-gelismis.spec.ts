@@ -123,9 +123,6 @@ test('onparmak dersler: tamamlananlar ayrışır, başarı yazılır ve düzey �
   await expect(page.locator('[data-d-liste] .dr-item.is-done')).toHaveCount(1);
   await expect(page.locator('[data-d-liste] .dr-item.is-weak')).toHaveCount(1);
   await expect(page.locator('[data-d-zayif-tekrar]')).toBeVisible();
-
-  await page.locator('[data-d-filtre="tamam"]').click();
-  await expect(page.locator('[data-d-liste] .dr-item')).toHaveCount(2);
   await page.locator('[data-d-zayif-tekrar]').click();
   await expect(page.locator('[data-d-baslik]')).toContainText('Ders 2');
 });

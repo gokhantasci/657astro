@@ -2,7 +2,7 @@ import { klavyeKimligi, KLAVYE_SERVIS } from '../lib/klavye-kimlik';
 import { siralamaTekrariAc } from '../lib/onparmak-siralama-tekrar';
 
 const dialog = document.querySelector<HTMLDialogElement>('[data-op-liderlik]');
-const donemAdlari = { gun: 'Bugün', hafta: 'Bu hafta', ay: 'Bu ay', tum: 'Tüm zamanlar' } as const;
+const donemAdlari = { gun: 'Son 24 saat', hafta: 'Bu hafta', ay: 'Bu ay', tum: 'Tüm zamanlar' } as const;
 type Donem = keyof typeof donemAdlari;
 type Lider = { ad: string; dogru: number; tekrar?: string };
 type KisiselSiralama = { ad: string; adSecilir?: boolean; siralar: Record<Donem, { sira: number; dogru: number } | null> };

@@ -31,7 +31,7 @@ test('normal 3 dakikalık çalışma sıralamaya kendiliğinden işlenir', async
   await page.locator('[data-op-giris]').fill('suç toplumda düzeni bozan');
   await page.clock.runFor(181_000);
   await expect(page.locator('[data-op-siralama-durum]')).toContainText('Sıralamaya işlendi (Sakin Kumru 41)');
-  await expect(page.locator('[data-op-siralama-durum]')).toContainText('Bugün 2. sıra');
+  await expect(page.locator('[data-op-siralama-durum]')).toContainText('Son 24 saat 2. sıra');
   expect(istekler.map((i) => i.yol)).toEqual(['basla', 'bitir']);
   expect(typeof istekler[0].veri.metinIdx).toBe('number');
   expect(istekler[1].veri).toMatchObject({ id: 'deneme-1', yazilan: 'suç toplumda düzeni bozan', sure: 180 });

@@ -298,7 +298,7 @@ const F_DERSLER: Ders[] = [
   },
   {
     id: 'f-29', duzen: 'f', baslik: 'Ders 29: En Sık 200 Türkçe Kelime',
-    aciklama: 'Türkçede en yüksek frekanslı 200 kelimede maksimum WPM/DBK hızı.',
+    aciklama: 'Türkçede en yüksek frekanslı 200 kelimede en yüksek kelime/dk hızı.',
     tuslar: 'Top-200 Türkçe Kelime',
     seviyeler: [
       { ad: 'Seviye 1: İlk 70 Çekirdek Kelime', metin: 've bir bu da de için ile olarak daha çok ne gibi ama ancak veya ise kadar göre sonra önce her tüm kendi yıl gün zaman' },
@@ -730,11 +730,11 @@ if (root) {
         tuslar: egzersiz.ad, seviyeler: egzersiz.seviyeler.map((seviye) => ({ ...seviye })) });
     }
   }
-  // F klavyede önce tuş tuş öğreten adımlar gelir.
-  const adimlar = adimDersleri();
+  // Üç düzende de önce tuş tuş öğreten adımlar gelir.
+  const adimlar = { f: adimDersleri('f'), q: adimDersleri('q'), e: adimDersleri('e') };
   for (const d of ['q', 'e'] as const) dersler[d].push(...ileriDersler(d, dersler[d].length + 1));
   for (const d of ['f', 'q', 'e'] as const) dersler[d].push(...sinavDersleri(d, dersler[d].length + 1));
-  const dersListesiAl = (d: KlavyeDuzeni): Ders[] => (d === 'f' ? [...adimlar, ...dersler.f] : dersler[d]);
+  const dersListesiAl = (d: KlavyeDuzeni): Ders[] => [...adimlar[d], ...dersler[d]];
   let aktifFiltre: 'tumu' | 'tamam' | 'eksik' = 'tumu';
   let aktifDers: Ders = dersListesiAl(duzen)[0];
   let aktifSeviyeIdx = 0;

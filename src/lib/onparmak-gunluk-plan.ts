@@ -3,6 +3,7 @@ import type { KlavyeDuzeni } from './klavye-analiz.ts';
 import { metinIdUret, type MetinGrupOzet } from './klavye-calisma-modlari.ts';
 import { enYavasIkililer, type DuzenTelemetri } from './onparmak-telemetri.ts';
 import { gunKimligi } from './onparmak-gunluk.ts';
+import { sinavAyari } from './onparmak-sinav-ayari.ts';
 
 export const HEDEF_KEY = '657:onparmak:hedef:v1';
 const GUN = 86_400_000;
@@ -60,6 +61,27 @@ export function hedefOku(depo: Pick<Storage, 'getItem'>): SinavHedefi {
   } catch {
     return {};
   }
+}
+
+/** Takvimi belli, henüz geçmemiş resmî sınav. */
+const AKTIF_SINAV = 'hsk-2027';
+const ILK_HEDEF = 120;
+
+/**
+ * Kişi kendisi yazmadıysa: tarih aktif sınavın günü; hedef, geçmiş çalışmaların 3 dakikaya
+ * çevrilmiş net ortalamasının %20 fazlası, geçmiş yoksa aktif sınav için 120 kelime.
+ */
+export function varsayilanHedef(gecmis: readonly Kayit[], simdi = Date.now()): SinavHedefi {
+  const gun = sinavAyari(AKTIF_SINAV)?.tarih?.slice(0, 10);
+  const tarih = gun && gun >= gunKimligi(simdi) ? gun : undefined;
+  const netler = gecmis
+    .filter((k) => k && (k.tur === 'calisma' || k.tur === 'sinav') && (k.yontem ?? 'standart') === 'standart'
+      && (k.sure ?? 0) >= 60 && (k.yazilanKelime ?? 0) >= EN_AZ_KELIME && (k.net ?? 0) > 0)
+    .map((k) => (k.net! * 180) / k.sure!);
+  const net = netler.length
+    ? Math.min(400, Math.round((netler.reduce((a, b) => a + b, 0) / netler.length) * 1.2))
+    : tarih ? ILK_HEDEF : undefined;
+  return { tarih, net };
 }
 
 export function gunlukPlan(girdi: {

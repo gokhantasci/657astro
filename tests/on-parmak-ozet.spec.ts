@@ -53,29 +53,3 @@ test('eski tarihler, ders ayrımı ve sistem paylaşımı',async({page})=>{
   await page.locator('[data-recap-paylas]').click();
   await expect(page.locator('html')).toHaveAttribute('data-paylasim','1/image/png/1080/1920');
 });
-
-test('yan rehber çalışma alanına taşmaz, tercih hatırlanır, dar ekranda gizlenir',async({page})=>{
-  await page.setViewportSize({width:1920,height:1080});
-  await page.goto('/on-parmak-app/sinav/?id=hsk-2027-1&sure=180&mod=imlali&klavye=q');
-  const sahne=page.locator('[data-op-sahne]');
-  await sahne.evaluate(el=>el.scrollIntoView());
-  const eller=page.locator('[data-op-el]:visible');
-  const btn=page.locator('[data-op-eller]');
-  await expect(btn).toHaveAttribute('aria-pressed','false');
-  await expect(eller).toHaveCount(0);
-  await btn.click();
-  await expect(eller).toHaveCount(2);
-  await expect(page.locator('[data-parmak="2"] .el-tus')).toHaveText('S');
-  const sol=(await eller.first().boundingBox())!;
-  expect(sol.x+sol.width).toBeLessThan((await sahne.boundingBox())!.x);
-  await btn.click();
-  await expect(eller).toHaveCount(0);
-  await page.reload();
-  await sahne.evaluate(el=>el.scrollIntoView());
-  await expect(btn).toHaveAttribute('aria-pressed','false');
-  await btn.click();
-  await expect(eller).toHaveCount(2);
-  await page.setViewportSize({width:1366,height:800});
-  await expect(btn).toBeHidden();
-  await expect(eller).toHaveCount(0);
-});

@@ -13,7 +13,7 @@ export function elRehberi(sahne: HTMLElement, giris: Giris | (() => Giris | null
   const alan = () => (typeof giris === 'function' ? giris() : giris);
   function yaz() {
     const acik = ellerAcik();
-    dugme.hidden = !document.querySelector('canvas[data-op-sahne]');
+    dugme.hidden = !document.querySelector('canvas[data-el-tuval]');
     dugme.setAttribute('aria-pressed', String(acik));
     const yazi = acik ? 'Eller: Açık' : 'Eller: Kapalı';
     if (dugme.textContent !== yazi) dugme.textContent = yazi;

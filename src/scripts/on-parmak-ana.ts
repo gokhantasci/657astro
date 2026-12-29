@@ -3,7 +3,7 @@ import { yerindeListe } from './arama-konumu';
 import type { KlavyeDuzeni } from '../lib/klavye-analiz';
 import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
 import { istanbulBugun, yerelKayitlariOku } from '../lib/onparmak-istatistik';
-import { gunlukPlan, HEDEF_KEY, hedefMetni, hedefOku } from '../lib/onparmak-gunluk-plan';
+import { gunlukPlan, HEDEF_KEY, hedefMetni, hedefOku, varsayilanHedef } from '../lib/onparmak-gunluk-plan';
 import { planAdimlariHtml } from '../lib/onparmak-plan-gorunum';
 import { telemetriOku } from '../lib/onparmak-telemetri';
 import { hataliKelimeDepoOku } from '../lib/klavye-hatali-kelimeler';
@@ -266,7 +266,11 @@ if (root) {
       const ham = JSON.parse(localStorage.getItem('657:onparmak:gecmis') || '[]');
       if (Array.isArray(ham)) gecmis = ham;
     } catch { /* Yerel depolama kapalı ya da bozuk: ilk ölçüm önerilir. */ }
-    const hedef = hedefOku(localStorage);
+    const kayitli = hedefOku(localStorage), varsayilan = varsayilanHedef(gecmis);
+    const hedef = { tarih: kayitli.tarih ?? varsayilan.tarih, net: kayitli.net ?? varsayilan.net };
+    // Kişinin yazmadığı alanlarda güncel varsayılan görünür.
+    if (document.activeElement !== elPlanTarih) elPlanTarih.value = hedef.tarih ?? '';
+    if (document.activeElement !== elPlanNet) elPlanNet.value = hedef.net ? String(hedef.net) : '';
     const plan = gunlukPlan({
       gecmis,
       telemetri: telemetriOku(localStorage, aktifKb),
@@ -297,12 +301,13 @@ if (root) {
   elKbBtns.forEach((btn) => btn.addEventListener('click', () => klavyeSec(btn.dataset.anaKb)));
   elPlanKb.forEach((btn) => btn.addEventListener('click', () => klavyeSec(btn.dataset.planKb)));
 
-  const kayitliHedef = hedefOku(localStorage);
-  elPlanTarih.value = kayitliHedef.tarih ?? '';
-  elPlanNet.value = kayitliHedef.net ? String(kayitliHedef.net) : '';
   for (const el of [elPlanTarih, elPlanNet]) el.addEventListener('change', () => {
     try {
-      localStorage.setItem(HEDEF_KEY, JSON.stringify({ tarih: elPlanTarih.value || undefined, net: Number(elPlanNet.value) || undefined }));
+      // Yalnız değiştirilen alan saklanır; boşaltılan alan varsayılana döner.
+      const yeni = { ...hedefOku(localStorage) };
+      if (el === elPlanTarih) yeni.tarih = elPlanTarih.value || undefined;
+      else yeni.net = Number(elPlanNet.value) || undefined;
+      localStorage.setItem(HEDEF_KEY, JSON.stringify(yeni));
     } catch { /* Yerel depolama kapalı. */ }
     planCiz();
   });

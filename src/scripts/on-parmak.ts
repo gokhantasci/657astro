@@ -7,6 +7,8 @@ import { yerindeListe } from './arama-konumu';
 import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
 import { canliSinavBagla } from './canli-sinav';
 import { gunlukKelimeSay, gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
+import { sahneOlustur } from '../lib/onparmak-sahne';
+import { tekrarBolumu, type Ekran, type Kare } from '../lib/onparmak-tekrar-video';
 import { SIRALAMA_SURESI, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
 import { platformSayacYenile } from './platform-sayac';
 import {
@@ -352,6 +354,7 @@ if (root) {
   const elKaydirmaSec = elTamEkranOnay?.querySelector<HTMLSelectElement>('[data-op-kaydirma-sec]');
   const elSinavTamEkranSec = elTamEkranOnay?.querySelector<HTMLSelectElement>('[data-op-sinav-tamekran-sec]');
   const elSanalKlavye = root.querySelector<HTMLElement>('[data-op-klavye]')!;
+  let sahne: ReturnType<typeof sahneOlustur> | null = null;
   const elParmakIpucu = root.querySelector<HTMLElement>('[data-op-parmak-ipucu]')!;
   const VARSAYILAN_PLACEHOLDER = elGiris.placeholder;
 
@@ -584,6 +587,7 @@ if (root) {
   }
 
   function sesButonunuGuncelle() {
+    susturDugmesiniGuncelle();
     if (!elSesBtn) return;
     if (oturumModu === 'sinav') {
       elSesBtn.setAttribute('aria-pressed', String(sinavOrtamSes));
@@ -691,6 +695,17 @@ if (root) {
 
   let saatSesiAcik = kayitliTercih.kronometreSesi;
 
+  // Tek dokunuşla bütün sesler: klavye, salon uğultusu ve saat. Geri açınca önceki seçim döner.
+  const elSusturBtn = root.querySelector<HTMLButtonElement>('[data-op-sustur]');
+  let susturmaOncesi = { ses: false, saat: true, salon: true };
+  const hepsiSessiz = () => !saatSesiAcik && !sesAcik && !(oturumModu === 'sinav' && sinavOrtamSes);
+  function susturDugmesiniGuncelle() {
+    if (!elSusturBtn) return;
+    const sessiz = hepsiSessiz();
+    elSusturBtn.setAttribute('aria-pressed', String(sessiz));
+    elSusturBtn.textContent = sessiz ? '🔊 Sesi aç' : '🔇 Sesi kapat';
+  }
+
   function saatSesiDurumunuUygula(acik: boolean) {
     saatSesiAcik = acik;
     if (elSaatSesChk) elSaatSesChk.checked = acik;
@@ -700,6 +715,7 @@ if (root) {
     }
     tercihKaydet({ kronometreSesi: acik });
     ozetCipGuncelle();
+    susturDugmesiniGuncelle();
   }
 
   function sesDurumunuUygula(acik: boolean) {
@@ -842,30 +858,12 @@ if (root) {
   };
 
   function klavyeCiz() {
-    const satirlar = klavyeDuzeni === 'q' ? KLAVYE_Q : klavyeDuzeni === 'e' ? KLAVYE_E : KLAVYE_F;
-    elSanalKlavye.innerHTML = '';
-    for (const satir of satirlar) {
-      const row = document.createElement('div');
-      row.className = 'op-kb__row';
-      for (const t of satir) {
-        const key = document.createElement('span');
-        const genisSinif =
-          t.ch === ' ' ? ' op-kb__key--space' : t.genis ? ' op-kb__key--wide' : '';
-        key.className = `op-kb__key op-kb__p${t.parmak}${genisSinif}`;
-        key.dataset.key = t.ch;
-        key.textContent =
-          t.ch === ' '
-            ? 'Boşluk (Başparmak)'
-            : (t.label ?? t.ch.toLocaleUpperCase('tr-TR'));
-        row.append(key);
-      }
-      elSanalKlavye.append(row);
-    }
+    // Sitenin tek klavyesi: tekrar ve videoyla aynı klavye ve el çizimi.
+    sahne = sahneOlustur(elSanalKlavye, klavyeDuzeni);
     siradakiTusuVurgula();
   }
 
   function siradakiTusuVurgula() {
-    elSanalKlavye.querySelectorAll('.is-next').forEach((e) => e.classList.remove('is-next'));
     const yazilan = elGiris.value;
     let nextChar = '';
     if (yazilan.length < hedefMetin.length) {
@@ -882,17 +880,12 @@ if (root) {
       }
     }
     eller.goster(nextChar, klavyeDuzeni);
+    sahne?.goster(nextChar);
     if (!nextChar || elSanalKlavye.hidden) return;
-    const tusEl = elSanalKlavye.querySelector<HTMLElement>(
-      `.op-kb__key[data-key="${CSS.escape(nextChar)}"]`
-    );
-    if (tusEl) {
-      tusEl.classList.add('is-next');
-      const satirlar = klavyeDuzeni === 'q' ? KLAVYE_Q : klavyeDuzeni === 'e' ? KLAVYE_E : KLAVYE_F;
-      const tanim = satirlar.flat().find((x) => x.ch === nextChar);
-      if (tanim && elParmakIpucu) {
-        elParmakIpucu.textContent = `Sıradaki tuş: "${nextChar === ' ' ? 'BOŞLUK' : nextChar.toLocaleUpperCase('tr-TR')}" · Parmak: ${PARMAK_ADLARI[tanim.parmak]}`;
-      }
+    const satirlar = klavyeDuzeni === 'q' ? KLAVYE_Q : klavyeDuzeni === 'e' ? KLAVYE_E : KLAVYE_F;
+    const tanim = satirlar.flat().find((x) => x.ch === nextChar);
+    if (tanim && elParmakIpucu) {
+      elParmakIpucu.textContent = `Sıradaki tuş: "${nextChar === ' ' ? 'BOŞLUK' : nextChar.toLocaleUpperCase('tr-TR')}" · Parmak: ${PARMAK_ADLARI[tanim.parmak]}`;
     }
   }
 
@@ -1975,6 +1968,26 @@ if (root) {
     }
   });
 
+  /** Yazılanı aynı metin alanı ve klavyede yeniden oynatır; bitince ekran eski hâline döner. */
+  function ekranTekrari(): Ekran {
+    let onceki = { deger: '', hedef: '', kelimeler: [] as string[] };
+    const uygula = (deger: string, hedef: string, kelimeler = hedef.split(/\s+/)) => {
+      hedefMetin = hedef;
+      hedefKelimeler = kelimeler;
+      elGiris.value = deger;
+      hedefEkraniCiz();
+      siradakiTusuVurgula();
+    };
+    return {
+      ac: () => {
+        onceki = { deger: elGiris.value, hedef: hedefMetin, kelimeler: hedefKelimeler };
+        elMetinAlani.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      },
+      ciz: (kare) => uygula(kare.v, kare.h ?? onceki.hedef),
+      kapat: () => uygula(onceki.deger, onceki.hedef, onceki.kelimeler),
+    };
+  }
+
   function siralamaUygunlugu(): number | string {
     const oge = siralanabilirMetin();
     if (!oge) return 'Sıralama yalnızca arşiv metinlerinde tutulur.';
@@ -2004,13 +2017,14 @@ if (root) {
         alan.textContent = 'Sonuç sıralamaya gönderilemedi. Bağlantınızı kontrol edip yeniden çalışabilirsiniz.';
         return;
       }
-      const donemAdlari = { gun: 'Bugün', hafta: 'Bu hafta', ay: 'Bu ay', tum: 'Tüm zamanlar' };
+      const yer = s.gunSira ? ` Son 24 saatte ${s.gunSira.toplam} kişi içinde ${s.gunSira.sira}. sıradasınız.` : '';
+      const donemAdlari = { gun: 'Son 24 saat', hafta: 'Bu hafta', ay: 'Bu ay', tum: 'Tüm zamanlar' };
       const siralar = s.ilk10.map((x) => `${donemAdlari[x.donem]} ${x.sira}. sıra`);
       alan.textContent = !s.listede
         ? 'Sıralamaya en az 10 doğru kelime ve en çok %25 yanlışla girilir.'
         : siralar.length
-          ? `Sıralamaya işlendi (${s.ad}). İlk 10’dasınız: ${siralar.join(', ')}.`
-          : `Sıralamaya işlendi (${s.ad}). En iyi sonucunuz sıralamada tutulur.`;
+          ? `Sıralamaya işlendi (${s.ad}).${yer} İlk 10’dasınız: ${siralar.join(', ')}.`
+          : `Sıralamaya işlendi (${s.ad}).${yer} En iyi sonucunuz sıralamada tutulur.`;
       document.dispatchEvent(new CustomEvent('op:siralama-sonucu', { detail: { idx: deneme.idx, ilk10: siralar.length > 0 } }));
     });
   }
@@ -2116,6 +2130,7 @@ if (root) {
     metronom.durdur();
     elGeriSayimPerde.hidden = true;
     durum = 'hazir';
+    kendiKaydi = [];
     siralamaDenemesi = null;
     siralamaNotu = '';
     kalanSaniye = calismaYontemi === 'tamamla' ? 0 : sureSaniye;
@@ -2423,6 +2438,8 @@ if (root) {
     hataliPaneliGuncelle(guncelKelimeSonuc.depo);
     void metinIstatistikKaydet(sonuc);
     sonucTutanaginiGoster(sonuc, gecenSn, analiz);
+    const tekrarKap = elSonuc.querySelector<HTMLElement>('[data-op-kendi-tekrar]');
+    if (tekrarKap) tekrarBolumu(tekrarKap, { kayit: kendiKaydi.slice(), hedef: tamHedefMetniAl(), duzen: klavyeDuzeni, wpm: sonuc.dks, dogruluk: sonuc.dogrulukYuzdesi }, { ekran: ekranTekrari() });
     if (params.get('plan') === '1') {
       const kok = location.pathname.startsWith('/on-parmak-app') ? '/on-parmak-app' : '';
       elSonuc.insertAdjacentHTML('afterbegin', planDevamHtml(gunlukPlan({
@@ -2877,6 +2894,7 @@ if (root) {
         </div>
       </div>
       <div class="op-sonuc__govde">
+        <section data-op-kendi-tekrar></section>
         ${siralanabilirMetin() ? '<p>Bu sonuç çalışma geçmişinize kaydedildi.</p><p data-op-siralama-durum role="status"></p>' : ''}
         <div class="op-durum-bant ${egzersizMi() ? '' : s.basarili ? 'op-durum-bant--ok' : 'op-durum-bant--err'}">
           <strong>${egzersizMi() ? `Çalışma tamamlandı · ${s.dogruKelime} doğru, ${s.hataliKelime} hatalı kelime` : s.basarili ? 'BAŞARILI · Resmî baraj ve anlam bütünlüğü sağlandı' : 'BAŞARISIZ · Resmî kriterler sağlanamadı'}</strong>
@@ -2925,7 +2943,7 @@ if (root) {
                 <tr><th>İmla Durumu</th><td class="num">${YAZIM_MODU_ETIKETLERI[etkinYazimModu()]}</td></tr>
                 <tr><th>Doğruluk Oranı</th><td class="num">% ${s.dogrulukYuzdesi}</td></tr>
                 <tr><th>3 Dk Resmî Eşdeğeri</th><td class="num">${s.ucDakikaEsdegeri}</td></tr>
-                <tr><th>Ritim Tutarlılığı (CV)</th><td class="num">% ${tutarlilikVePatlamaHesapla(hizGecmisi.map((h) => h.netDbk)).tutarlilik}</td></tr>
+                <tr><th>Ritim Tutarlılığı</th><td class="num">% ${tutarlilikVePatlamaHesapla(hizGecmisi.map((h) => h.netDbk)).tutarlilik}</td></tr>
                 <tr><th>Tepe Patlama Hızı</th><td class="num">${tutarlilikVePatlamaHesapla(hizGecmisi.map((h) => h.netDbk)).patlamaDks || s.dks} DKS</td></tr>
               </tbody>
             </table>
@@ -3753,6 +3771,20 @@ if (root) {
   });
   elSaatSesChk?.addEventListener('change', () => saatSesiDurumunuUygula(elSaatSesChk.checked));
   elSaatSesBtn?.addEventListener('click', () => saatSesiDurumunuUygula(!saatSesiAcik));
+  // Yazı kutusundaki odak kaybolmasın.
+  elSusturBtn?.addEventListener('mousedown', (e) => e.preventDefault());
+  elSusturBtn?.addEventListener('click', () => {
+    const ac = hepsiSessiz();
+    if (!ac) susturmaOncesi = { ses: sesAcik, saat: saatSesiAcik, salon: sinavOrtamSes };
+    sinavOrtamSes = ac && susturmaOncesi.salon;
+    sinavAyarlariniKaydet();
+    saatSesiDurumunuUygula(ac && susturmaOncesi.saat);
+    sesDurumunuUygula(ac && susturmaOncesi.ses);
+    if (durum === 'calisiyor' && oturumModu === 'sinav') {
+      if (sinavOrtamSes) salonSesiBaslat();
+      else salonSesiDurdur();
+    }
+  });
   elSesBtn?.addEventListener('click', () => {
     if (oturumModu === 'sinav') {
       sinavOrtamSes = !sinavOrtamSes;
@@ -3934,6 +3966,14 @@ if (root) {
         sinaviBitir();
       }
     }
+  });
+
+  // Kendi yazdığını izleme: çalışma başladıktan sonraki her değişiklik, duraklamalar sayılmadan.
+  let kendiKaydi: Kare[] = [];
+  elGiris.addEventListener('input', () => {
+    if (durum !== 'calisiyor') return;
+    const v = tamYazilanMetniAl();
+    if (v !== (kendiKaydi.at(-1)?.v ?? '') && kendiKaydi.length < 8000) kendiKaydi.push({ t: gecenMs + performance.now() - baslangicZamani, v, h: tamHedefMetniAl() });
   });
 
   elGiris.addEventListener('keydown', (e) => {
