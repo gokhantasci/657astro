@@ -1571,5 +1571,638 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-5275-038",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 2/2, 6/1",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "2",
+    "fikra": "2"
+   },
+   {
+    "kanun": "5275",
+    "madde": "6",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir hükümlü, kanunda disiplin suçu olarak gösterilen bir davranışla kurum düzenini bozar. Görevli, caydırıcılık amacıyla hükümlünün diğer hükümlüler önünde aşağılanmasını önerir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre kurum düzeninin korunması bakımından hangi işlem hukuka uygundur?**",
+  "dogru": [
+   "Kanundaki disiplin cezasını yetkili merciin süresinde vermesi"
+  ],
+  "yanlis": [
+   "Kurum müdürünün disiplin cezası yerine adlî para cezası vermesi",
+   "Disiplin kurulunun cezanın süresini kurum içi teamüle göre belirlemesi",
+   "Yetkili merciin disiplin cezasına alenen aşağılama tedbiri eklemesi",
+   "Kurum müdürünün ihlal nedeniyle hapis süresini uzatması"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 6. maddesi, düzen ihlalinin kanunda gösterilen merci ve süreler içinde disiplin yaptırımıyla karşılanmasını öngörür. Yetkili merci de 2. maddedeki onur kırıcı davranış yasağıyla bağlıdır. Caydırıcılık gerekçesi bu yasağı kaldırmaz.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Ceza ve güvenlik tedbirlerinin infazında zalimane, insanlık dışı, aşağılayıcı ve onur kırıcı davranışlarda bulunulamaz. h) Kanunlarda gösterilen tutum, davranış ve eylemler ile kurum düzenini ihlâl edenler hakkında Kanunda belirtilen disiplin cezaları uygulanır. Cezalara, Kanunda belirtilen merciler, sürelerine uygun olarak hükmederler. Cezalara karşı savunma ve itirazlar da Kanunun gösterdiği mercilere yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85066",
+   "KS:85074",
+   "KS:85079"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-039",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 3/1",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "3",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir kurum, hükümlülerin yeniden topluma katılmasını kolaylaştıracak bir meslek programı hazırlamaktadır. Taslakta programın yakın hedefi ile infazın öncelikli amacı ayrı başlıklarda gösterilecektir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre öncelikli amaç ve bu amaca ulaşmayı destekleyen hedef __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Genel ve özel önleme ile yeniden sosyalleşmeyi teşvik"
+  ],
+  "yanlis": [
+   "Toplumu suça karşı koruma ile genel ve özel önlemeyi sağlama",
+   "Yeniden sosyalleşme ile toplumu suça karşı koruma",
+   "Üretken yaşama uyum ile genel ve özel önlemeyi sağlama",
+   "Sorumluluk kazanma ile yeniden suç işlemeyi önleme"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 3. maddesi önceliği genel ve özel önlemeye verir. Programın sağladığı meslek becerisi hükümlünün toplumsal yaşama dönüşünü destekler. Yeniden sosyalleşmeyi ilk sıraya koymak amaçla ona ulaşma yolunu tersine çevirir.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 3- (1) Ceza ve güvenlik tedbirlerinin infazı ile ulaşılmak istenilen temel amaç, öncelikle genel ve özel önlemeyi sağlamak, bu maksatla hükümlünün yeniden suç işlemesini engelleyici etkenleri güçlendirmek, toplumu suça karşı korumak, hükümlünün; yeniden sosyalleşmesini teşvik etmek, üretken ve kanunlara, nizamlara ve toplumsal kurallara saygılı, sorumluluk taşıyan bir yaşam biçimine uyumunu kolaylaştırmaktır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85067",
+   "KS:85068",
+   "KS:85069"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-040",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 4/1, 5/1",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "4",
+    "fikra": "1"
+   },
+   {
+    "kanun": "5275",
+    "madde": "5",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Mahkûmiyet hükmüne karşı süresinde yapılan istinaf başvurusu henüz sonuçlanmamıştır. Kalem görevlisi, hükmün açıklanmış olmasını infaz için yeterli görmektedir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre infaza geçiş ve infazın izlenmesi hangi seçenekte doğru açıklanmıştır?**",
+  "dogru": [
+   "Kesinleşme beklenir, mahkemenin onayladığı hüküm başsavcılığa gider ve infazı Cumhuriyet savcısı izler."
+  ],
+  "yanlis": [
+   "Kesinleşme beklenir, mahkemenin onayladığı hüküm infaz hâkimliğine gider ve infazı Cumhuriyet savcısı izler.",
+   "Hüküm açıklandığında doğrudan Cumhuriyet Başsavcılığına gönderilir ve infazı Cumhuriyet savcısı izler.",
+   "Kesinleşme beklenir, mahkemenin onayladığı hüküm Cumhuriyet Başsavcılığına gider ve infazı kurum müdürü izler.",
+   "Hüküm açıklandığında infaz hâkimliğine gönderilir ve infazı hükmü veren mahkeme izler."
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 4. maddesi gereğince hükmün açıklanması tek başına infazı başlatmaz. Kesinleşmeden sonra mahkeme yerine getirilmesini onayladığı hükmü başsavcılığa iletir. 5. maddede izleme ve denetleme görevi Cumhuriyet savcısına verilmiştir.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 4- (1) Mahkûmiyet hükümleri kesinleşmedikçe infaz olunamaz. Madde 5- (1) Mahkeme, kesinleşen ve yerine getirilmesini onayladığı cezaya ilişkin hükmü Cumhuriyet Başsavcılığına gönderir. Bu hükme göre cezanın infazı Cumhuriyet savcısı tarafından izlenir ve denetlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85070",
+   "KS:85071",
+   "KS:85072",
+   "KS:85073"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-041",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 6/1",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "6",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir denetçi, infazda adaletin sağlanması için kurumun hangi düzenlemelere dayanılarak denetleneceğini ve iyileştirme sırasında hükümlülerin haklarını koruyan ilkeleri raporuna yazacaktır.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre denetimin yetki kaynakları ile hakların korunmasında esas alınan ilkeler hangi seçenekte doğru eşleştirilmiştir?**",
+  "dogru": [
+   "Kanun ve yönetmelik — kanunîlik ve hukuka uygunluk"
+  ],
+  "yanlis": [
+   "Kanun ve kurum genelgesi — kanunîlik ve hukuka uygunluk",
+   "Yönetmelik ve genelge — eşitlik ve hukuka uygunluk",
+   "Kanun ve yönetmelik — eşitlik ve bireyselleştirme",
+   "Genelge ve tebliğ — kanunîlik ve bireyselleştirme"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 6. maddesi uyarınca denetçiler yetkilerini kanundan ve yönetmelikten alır. Aynı maddenin (c) bendi hükümlünün haklarını korumak için kanunîlik ve hukuka uygunluğu birlikte arar. Genelgeyi yönetmeliğin yerine koymak denetimin yasal dayanağını değiştirir.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "c) Cezanın infazında hükümlünün iyileştirilmesi hususunda mümkün olan araç ve olanaklar kullanılır. Hükümlünün kanun (…) ve yönetmeliklerle tanınmış haklarının dokunulmazlığını sağlamak üzere cezanın infazında ve iyileştirme çabalarında kanunîlik ve hukuka uygunluk ilkeleri esas alınır. e) Cezanın infazında adalet esaslarına uygun hareket edilir. Bu maksatla ceza infaz kurumları kanun (…) ve yönetmeliklerin verdiği yetkilere dayanarak nitelikli elemanlarca denetlenir. g) Hükümlünün infazın amacına uygun olarak kanun (…) ve yönetmeliklerin belirttiği hükümlere uyması zorunludur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85075",
+   "KS:85076",
+   "KS:85077"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-042",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 6/1, 7/1, 7/2",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "6",
+    "fikra": "1"
+   },
+   {
+    "kanun": "5275",
+    "madde": "7",
+    "fikra": "1"
+   },
+   {
+    "kanun": "5275",
+    "madde": "7",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Kurum, iyileştirme ihtiyacı saptanmayan bir hükümlü için program hazırlayacaktır. Başka bir hükümlünün katıldığı iyileştirme programında ise devam çizelgesi eksiksizdir ancak henüz beceri değerlendirmesi yapılmamıştır.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre ilk hükümlünün programını belirlemede ve ikinci programın başarısını ölçmede __sırasıyla__ hangi ölçütler esas alınır?**",
+  "dogru": [
+   "Kişilik özellikleri ve kazanılan yeni tutum ve beceriler"
+  ],
+  "yanlis": [
+   "Ceza süresi ve iyileştirme programında geçirilen toplam süre",
+   "Kişilik özellikleri ve programa düzenli olarak katılma süresi",
+   "Ekonomik durum ve kazanılan yeni tutum ve beceriler",
+   "Yaş grubu ve program boyunca gösterilen katılım isteği"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 6. maddesi, iyileştirme gereksinimi saptanmasa da programın kişiye göre düzenlenmesini gözetir. 7. maddeye göre hapsin zararlı etkilerini azaltmayı amaçlayan çalışmalarda isteklilik teşvik edilir. Devam çizelgesi katılımı gösterir, başarıyı değerlendirmek için davranış ve becerilerdeki kazanıma bakılır.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "d) İyileştirmeye gereksinimleri olmadığı saptanan hükümlülere ilişkin infaz rejiminde, bu hükümlülerin kişilikleriyle orantılı bireyselleştirilmiş programlara yer verilmesine özen gösterilir ve bu hususlar yönetmeliklerde düzenlenir. Madde 7- (1) Hapis cezalarının infazında hükümlülerin iyileştirilmeleri amacını güden programların başarısı, elde ettikleri yeni tutum ve becerilerle orantılı olarak ölçülür. Bunun için iyileştirme çabalarına yönelik olarak hükümlünün istekli bulunması teşvik edilir. (2) Hapis cezasının, kendisinde var olan zararlı etki yapıcı niteliğini mümkün olduğu ölçüde azaltacak biçimde düzenlenecek programlar, usûller, araçlar ve zihniyet doğrultusunda yerine getirilmesi esasına uyulur. İyileştirme araçları hükümlünün sağlığını ve kişiliğine olan saygısını korumasını sağlayacak usûl ve esaslara göre uygulanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85078",
+   "KS:85080",
+   "KS:85081"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-043",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 8/1, 14/1",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "8",
+    "fikra": "1"
+   },
+   {
+    "kanun": "5275",
+    "madde": "14",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Yeni bir tesiste hükümlülerin çalışması ve meslek edinmesi ön plandadır. Firara karşı engel ve dış güvenlik görevlisi yoktur. Güvenliği kurum görevlileri gözetim ve denetimle sağlamaktadır.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre bu tesisin türü ve ihtiyaca göre kurulabilen iki özel biçimi hangisidir?**",
+  "dogru": [
+   "Açık ceza infaz kurumu — kadın ve gençlik"
+  ],
+  "yanlis": [
+   "Açık ceza infaz kurumu — çocuk ve gençlik",
+   "Kapalı ceza infaz kurumu — kadın ve gençlik",
+   "Açık ceza infaz kurumu — kadın ve çocuk",
+   "Kapalı ceza infaz kurumu — çocuk ve gençlik"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 14. maddesinde açık kurumun güvenliği personelin gözetimine dayanır. Dış güvenlik görevlileri ve firar engelleri ise 8. maddedeki kapalı kurumun özellikleridir. Açık kurumun ihtiyaca göre kurulabilecek türleri arasında kadın ve gençlik kurumları sayılır.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 8- (1) Kapalı ceza infaz kurumları, iç ve dış güvenlik görevlileri bulunan, firara karşı teknik, mekanik, elektronik veya fizikî engellerle donatılmış, oda ve koridor kapıları kapalı tutulan, ancak mevzuatın belirttiği hâllerde aynı oda dışındaki hükümlüler arasında ve dış çevre ile temasın olanaklı bulunduğu, yeterli düzeyde güvenlik sağlanmış ve hükümlünün gereksinimine göre bireysel, grup hâlinde veya toplu olarak iyileştirme yöntemlerinin uygulanabileceği tesislerdir. Madde 14- (1) Açık ceza infaz kurumları, hükümlülerin iyileştirilmelerinde, çalıştırılmaları ve meslek edindirilmelerine öncelik verilen, firara karşı engelleri ve dış güvenlik görevlisi bulunmayan, güvenlik bakımından kurum görevlilerinin gözetim ve denetimi ile yetinilen kurumlardır. Açık ceza infaz kurumları ihtiyaca göre ayrıca; a) Kadın açık ceza infaz kurumları, b) Gençlik açık ceza infaz kurumları, Şeklinde kurulabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85082",
+   "KS:85103"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-044",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 9/2, 9/3, 9/4",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "9",
+    "fikra": "2"
+   },
+   {
+    "kanun": "5275",
+    "madde": "9",
+    "fikra": "3"
+   },
+   {
+    "kanun": "5275",
+    "madde": "9",
+    "fikra": "4"
+   }
+  ],
+  "soru": "Bir yetişkin, suç örgütünün faaliyeti çerçevesinde uyuşturucu madde imal ve ticareti suçundan mahkûm olmuştur. Başka bir yetişkin ise bulunduğu kurumda iyileştirme tedbirlerine ısrarla karşı koymaktadır. Yüksek güvenlikli kapalı kurumlar ihtiyacı karşılayamamaktadır.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre iki hükümlü için de hangi yerleştirme çözümü öngörülür?**",
+  "dogru": [
+   "Diğer kapalı kurumların yüksek güvenlikli bölümleri"
+  ],
+  "yanlis": [
+   "Diğer kapalı kurumların gözlem ve sınıflandırma bölümleri",
+   "Açık kurumların gözetim ve denetim altındaki bölümleri",
+   "Diğer kapalı kurumların genel barınma bölümleri",
+   "Gençlik kapalı kurumlarının güvenlikli bölümleri"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 9. maddesi ilk hükümlü için örgüt faaliyeti kapsamındaki suçu, ikinci hükümlü içinse tedbirlere ısrarlı karşı koymayı esas alır. Her ikisi de yüksek güvenlik rejimine tabidir. Kapasite yetersizliği rejimi değiştirmez, diğer kapalı kurumların bu amaçla ayrılmış bölümleri kullanılır.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Ağırlaştırılmış müebbet hapis cezasına mahkûm olanlar ile süresine bakılmaksızın, suç işlemek amacıyla örgüt kurmak, yönetmek veya bu örgütün faaliyeti çerçevesinde, Türk Ceza Kanununda yer alan; a) İnsanlığa karşı suçlardan (madde 77, 78), b) Kasten öldürme suçlarından (madde 81, 82), c) Uyuşturucu veya uyarıcı madde imal ve ticareti suçundan (madde 188), d) Devletin güvenliğine karşı suçlardan (madde 302, 303, 304, 307, 308), e) Anayasal düzene ve bu düzenin işleyişine karşı suçlardan (madde 309, 310, 311, 312, 313, 314, 315), Mahkûm olanların cezaları, bu kurumlarda infaz edilir. (3) Eylem ve tutumları nedeniyle tehlikeli hâlde bulunan ve özel gözetim ve denetim altında bulundurulmaları gerekli olduğu saptananlar ile bulundukları kurumlarda düzen ve disiplini bozanlar veya iyileştirme tedbir, araç ve usûllerine ısrarla karşı koyanlar bu kurumlara gönderilirler. (4) Birinci fıkrada tanımı yapılan kurumların ihtiyacı karşılama bakımından yetersiz olması hâlinde, diğer kapalı ceza infaz kurumlarının yüksek güvenlikli bölümleri kullanılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85084",
+   "KS:85085"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-045",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 11/2, 11/4",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "11",
+    "fikra": "2"
+   },
+   {
+    "kanun": "5275",
+    "madde": "11",
+    "fikra": "4"
+   }
+  ],
+  "soru": "Çocuk kapalı ceza infaz kurumunda on beş yaşındaki çocukların bölümleri belirlenirken cinsiyetleri ve fizikî gelişimleri dikkate alınmıştır. Ayrıca bazı bölümlerde öğretimin yerine yalnız meslek atölyesi konulması önerilmiştir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre yerleştirme ve eğitim planında hangi düzeltme yapılmalıdır?**",
+  "dogru": [
+   "Suç türleri de gözetilmeli, eğitim ve öğretim birlikte sürdürülmelidir."
+  ],
+  "yanlis": [
+   "Ceza süreleri de gözetilmeli, öğretim yerine meslek eğitimi verilmelidir.",
+   "Suç türleri de gözetilmeli, öğretim çocukların tercihine bırakılmalıdır.",
+   "Kuruma giriş tarihleri de gözetilmeli, eğitim ve öğretim birlikte sürdürülmelidir.",
+   "Ceza süreleri de gözetilmeli, öğretim atölye sonrasına ertelenmelidir."
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 11. maddesinin ikinci fıkrası bu yaş grubunda bölüm ayrımı için suç türünün de hesaba katılmasını ister. Dördüncü fıkra eğitimle öğretimi birlikte güvence altına alır. Meslek atölyesi öğretimin yerini tutmaz.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Oniki-onsekiz yaş grubu çocuklar, suç türleri, cinsiyetleri ve fizikî gelişim durumları göz önüne alınarak bu kurumların ayrı ayrı bölümlerinde barındırılırlar. (4) Bu kurumlarda çocuklara eğitim ve öğretim verilmesi ilkesine tam olarak uyulur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85089",
+   "KS:85090"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2026-08-18"
+ },
+ {
+  "id": "akt-cte-5275-046",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 12/1, 12/2, 13/1",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "12",
+    "fikra": "1"
+   },
+   {
+    "kanun": "5275",
+    "madde": "12",
+    "fikra": "2"
+   },
+   {
+    "kanun": "5275",
+    "madde": "13",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Hükmü on yedi yaşında kesinleşen bir kişi, cezasının infazına başlandığında on sekiz yaşını bitirmiştir ve henüz on dokuz yaşındadır. Ayrı bir gençlik kapalı ceza infaz kurumu kurulamamıştır. Hükümlü özel güvenlik rejimine tabi değildir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre uygun kuruma ayrımı kim yapar ve hükümlü nerede barındırılır?**",
+  "dogru": [
+   "Gözlem ve sınıflandırma merkezi, kapalı kurumun gençlere ayrılan bölümünde"
+  ],
+  "yanlis": [
+   "Gözlem ve sınıflandırma merkezi, kapalı kurumun çocuklara ayrılan bölümünde",
+   "Cumhuriyet Başsavcılığı, kapalı kurumun gençlere ayrılan bölümünde",
+   "Gençlik kurumu müdürlüğü, çocuk eğitimevinin gençlere ayrılan bölümünde",
+   "Ceza infaz kurumu müdürlüğü, diğer kapalı kurumun yetişkinlere ayrılan bölümünde"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 12. maddesi yaş hesabında kesinleşme gününü değil, infazın başladığı günü esas alır. Bu yüzden genç hükümlü için ayrı kurum bulunmasa da infaz ertelenmez ve kapalı kurumun gençlere ayrılan bölümü kullanılır. 13. madde uygun kuruma ayırma görevini gözlem ve sınıflandırma merkezlerine verir.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 12- (1) Gençlik kapalı ceza infaz kurumları, cezanın infazına başlandığı tarihte onsekiz yaşını bitirmiş olup da yirmibir yaşını doldurmamış genç hükümlülerin cezalarını çektikleri, eğitim ve öğretim esasına dayalı, firara karşı engelleri olan, iç ve dış güvenlik görevlileri bulunan kurumlardır. (2) Bu hükümlüler için ayrı bir kurum kurulamadığı takdirde, yukarıdaki fıkra kapsamındaki hükümlüler, diğer kapalı ceza infaz kurumlarının gençlere ayrılan bölümlerinde bu maddedeki esaslara göre barındırılırlar. Madde 13- (1) Hükümlülerin durumlarına uygun kurumlara ayrımı, 23 üncü maddede belirtilen gözlem ve sınıflandırma merkezlerince yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85092",
+   "KS:85094",
+   "KS:85096"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-047",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 14/5",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "14",
+    "fikra": "5"
+   }
+  ],
+  "soru": "Açık kurumda bir hükümlünün çalışma koşullarına uyum sağlayamayacağı saptanmıştır. Diğer hükümlünün kınama dışındaki disiplin cezası kesinleşmiştir. İdare ve gözlem kurulu her ikisinin de kapalı kuruma gönderilmesine karar vermiştir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre infaz hâkiminin onayı hangi karar için gereklidir?**",
+  "dogru": [
+   "Çalışma koşullarına uyum sağlayamayan hükümlü için"
+  ],
+  "yanlis": [
+   "Disiplin cezası kesinleşen hükümlü için",
+   "Kapalı kuruma gönderilmesine karar verilen her iki hükümlü için",
+   "Doğrudan açık kuruma alınmış olmaları koşuluyla her ikisi için",
+   "Hücreye koyma cezası almışsa ikinci hükümlü için"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 14. maddesinin beşinci fıkrasında onay gerekip gerekmediğini gönderme nedeni belirler. Uyumsuzluk tespiti üzerine kurulun kararına infaz hâkiminin onayı eklenir. Kınama dışındaki disiplin cezası kesinleştiğinde ise kurul kararı yeterlidir.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(5) (Ek:14/4/2020-7242/18 md.) Doğrudan açık ceza infaz kurumuna alınanlar dahil olmak üzere bu kurumlarda bulunan hükümlülerden; a) Firar edenler veya başka bir fiilden dolayı haklarında tutuklama kararı verilenler idare ve gözlem kurulu kararıyla, b) Kınamadan başka bir disiplin cezası alıp, bu cezası kesinleşmiş olanlar veya asayiş ve düzenin sağlanması amacıyla disiplin cezası kesinleşmemiş olsa bile eylemi kurum düzeni ya da kişi güvenliği bakımından tehlike oluşturanlar idare ve gözlem kurulu kararıyla, c) Açık ceza infaz kurumu şartlarına veya çalışma koşullarına uyum sağlayamayacakları saptananlar idare ve gözlem kurulunun kararı ve infaz hâkiminin onayıyla, kapalı ceza infaz kurumlarına gönderilirler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85099",
+   "KS:85102"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-048",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 9/3, 12/1, 12/3",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "9",
+    "fikra": "3"
+   },
+   {
+    "kanun": "5275",
+    "madde": "12",
+    "fikra": "1"
+   },
+   {
+    "kanun": "5275",
+    "madde": "12",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Cezasının infazına yirmi yaşında başlayan bir hükümlünün eylemleri nedeniyle tehlikeli hâlde bulunduğu ve özel gözetim altında tutulması gerektiği saptanmıştır. Gençlik kapalı ceza infaz kurumunda uygun yer vardır.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre bu hükümlünün cezası nerede infaz edilir?**",
+  "dogru": [
+   "Gençlik kapalı kurumunun güvenlikli bölümünde"
+  ],
+  "yanlis": [
+   "Yetişkinlere ait yüksek güvenlikli kapalı kurumda",
+   "Gençlik kapalı kurumunun genel barınma bölümünde",
+   "Çocuk kapalı kurumunun güvenlikli bölümünde",
+   "Diğer kapalı kurumların gençlere ayrılan bölümünde"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 9. maddesi özel gözetim gerektiren tehlikelilik hâlini yüksek güvenlik kapsamında ele alır. Hükümlü infaza başlarken genç yaş grubunda olduğundan 12. maddenin özel yerleştirme kuralı uygulanır. Güvenlik ihtiyacı gençlik kurumunun kendi bünyesinde karşılanır.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Eylem ve tutumları nedeniyle tehlikeli hâlde bulunan ve özel gözetim ve denetim altında bulundurulmaları gerekli olduğu saptananlar ile bulundukları kurumlarda düzen ve disiplini bozanlar veya iyileştirme tedbir, araç ve usûllerine ısrarla karşı koyanlar bu kurumlara gönderilirler. Madde 12- (1) Gençlik kapalı ceza infaz kurumları, cezanın infazına başlandığı tarihte onsekiz yaşını bitirmiş olup da yirmibir yaşını doldurmamış genç hükümlülerin cezalarını çektikleri, eğitim ve öğretim esasına dayalı, firara karşı engelleri olan, iç ve dış güvenlik görevlileri bulunan kurumlardır. (3) 9 uncu madde kapsamındaki gençlerin cezaları, gençlik kapalı ceza infaz kurumlarının güvenlikli bölümlerinde yerine getirilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-5275-049",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 14/5",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "14",
+    "fikra": "5"
+   }
+  ],
+  "soru": "Açık ceza infaz kurumundaki bir hükümlüye kınama dışında bir disiplin cezası verilmiştir. Ceza henüz kesinleşmemiştir. Hükümlü hakkında firar, tutuklama veya uyumsuzluk tespiti yoktur.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre asayiş ve düzeni sağlamak amacıyla idare ve gözlem kurulunun kesinleşmeyi __beklemeden__ kapalı kuruma gönderme kararı alabilmesi için hangi durum aranır?**",
+  "dogru": [
+   "Eylemin kurum düzeni veya kişi güvenliği için tehlike yaratması"
+  ],
+  "yanlis": [
+   "Disiplin cezasının kurum müdürü tarafından yazılı olarak bildirilmesi",
+   "Hükümlünün aynı açık kurumda daha önce kınama cezası almış olması",
+   "Disiplin kararının infaz hâkimliğine inceleme için gönderilmesi",
+   "Hükümlünün açık kuruma doğrudan alınmış olması"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 14. maddesinin beşinci fıkrasına göre disiplin cezasının verilmiş olması kural olarak tek başına yetmez. Kurum düzenini ya da kişilerin güvenliğini tehlikeye sokan eylemde ise kurul kesinleşmeden karar alabilir. Önceki bir kınama bu tehlikenin yerini tutmaz.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(5) (Ek:14/4/2020-7242/18 md.) Doğrudan açık ceza infaz kurumuna alınanlar dahil olmak üzere bu kurumlarda bulunan hükümlülerden; a) Firar edenler veya başka bir fiilden dolayı haklarında tutuklama kararı verilenler idare ve gözlem kurulu kararıyla, b) Kınamadan başka bir disiplin cezası alıp, bu cezası kesinleşmiş olanlar veya asayiş ve düzenin sağlanması amacıyla disiplin cezası kesinleşmemiş olsa bile eylemi kurum düzeni ya da kişi güvenliği bakımından tehlike oluşturanlar idare ve gözlem kurulu kararıyla, c) Açık ceza infaz kurumu şartlarına veya çalışma koşullarına uyum sağlayamayacakları saptananlar idare ve gözlem kurulunun kararı ve infaz hâkiminin onayıyla, kapalı ceza infaz kurumlarına gönderilirler.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-5275-050",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 92/2",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "92",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Örgüt faaliyeti kapsamında işlenen bir suçla ilgili bilgilerin doğruluğunu araştırmak için hükümlünün kurumdan geçici olarak alınması zorunlu görülmüştür. Hükümlünün rızası ve gerekli talepler vardır. Sulh ceza hâkimi hükümlüyü dinlemiştir. İşlem sırasında yer gösterme de yapılacaktır.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre ilk işlem için süre üst sınırı ile yer gösterme belgelerinin bir örneğinin gönderileceği makam hangisidir?**",
+  "dogru": [
+   "Dört gün — Cumhuriyet Başsavcılığı"
+  ],
+  "yanlis": [
+   "On beş gün — Cumhuriyet Başsavcılığı",
+   "Dört gün — hükmü veren mahkeme",
+   "On beş gün — sulh ceza hâkimliği",
+   "Dört gün — ceza infaz kurumu müdürlüğü"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 92. maddesinin ikinci fıkrası bir seferde dört güne izin verir. On beş gün, işlemlerin tamamı için geçerli üst sınırdır. Geçici çıkışı hâkim karara bağlasa da yer gösterme belgelerinin örneği dosyada saklanmak üzere başsavcılığa iletilir.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) (Ek: 25/5/2005-5351/6 md.) Terör ve örgüt faaliyeti çerçevesinde işlenen suçlarla ilgili olarak alınan bilgilerin doğruluğunun araştırılması bakımından zorunlu görülen hâllerde, hükümlü veya tutuklular, rızaları alınmak koşuluyla, ilgili makamın ve Cumhuriyet Başsavcılığının talebi üzerine sulh ceza hâkimi kararı ile geçici sürelerle ceza infaz kurumundan alınabilirler. Bu süreler, hükümlü veya tutuklu dinlendikten sonra işin niteliğine göre, her defasında dört günü ve hiçbir surette onbeş günü geçmemek üzere hâkim tarafından tayin olunur ve hükümlülük ve tutuklulukta geçmiş sayılır. Ceza infaz kurumundan ayrılış ve dönüşlerinde hükümlü veya tutuklunun sağlık durumu doktor raporu ile tespit edilir. Yer gösterme sırasında yapılan işlemlere ilişkin belgelerin bir örneği ilgilinin dosyasında muhafaza edilmek üzere Cumhuriyet Başsavcılığına gönderilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85161",
+   "KS:85162"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-051",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 93/1, 93/2",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "93",
+    "fikra": "1"
+   },
+   {
+    "kanun": "5275",
+    "madde": "93",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Yüksek güvenlikli kurumlar dışındaki hükümlüler için hazırlanan izin rehberinde mazeret izni ve özel izin yer almaktadır. Rehbere kanunda sayılan eksik izin türü ile izinlerin kullanım ayrıntılarını düzenleyen yönetmeliği çıkaran makam eklenecektir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre rehbere hangi ikili yazılmalıdır?**",
+  "dogru": [
+   "İş arama izni — Cumhurbaşkanı"
+  ],
+  "yanlis": [
+   "Çalışma izni — Adalet Bakanlığı",
+   "Sağlık izni — Cumhurbaşkanı",
+   "İş arama izni — Adalet Bakanlığı",
+   "Çalışma izni — Cumhuriyet Başsavcılığı"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 93. maddesi mazeret izni ve özel iznin yanında iş arama iznini sayar. Çalışma izni bu üçlüde yer almaz. İzinlerin nasıl kullandırılacağını belirleyen yönetmeliği Cumhurbaşkanı çıkarır.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 93- (1) Yüksek güvenlikli ceza infaz kurumlarında bulunanlar dışındaki hükümlülere mazeret izni, özel izin veya iş arama izni verilebilir. İzinde geçen süreler hükümlülükte geçmiş sayılır. (2) İzinlerin kullandırılması ile ilgili ayrıntılar Cumhurbaşkanınca çıkarılan yönetmelikte gösterilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85163",
+   "KS:85164"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
  }
 ]
