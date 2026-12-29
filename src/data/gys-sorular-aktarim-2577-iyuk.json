@@ -2203,5 +2203,399 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "mevzuatDegisiklikTarihi": "2026-07-31"
+ },
+ {
+  "id": "akt-2577-iyuk-0054",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 49",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "49"
+   }
+  ],
+  "soru": "Danıştayın incelediği iki karardan ilkinde sonuç hukuka uygun, fakat gerekçe eksiktir. İkincisinde ise yargılama usulüne ilişkin bir hata hükmü etkileyebilecek niteliktedir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre Danıştay __sırasıyla__ hangi kararları verir?**",
+  "dogru": [
+   "Gerekçeyi değiştirerek onama ve bozma"
+  ],
+  "yanlis": [
+   "Maddi hatayı düzelterek onama ve gerekçeyi değiştirerek onama",
+   "Bozma ve maddi hatayı düzelterek onama",
+   "Gerekçeyi olduğu gibi koruyarak onama ve bozma",
+   "Her iki kararı da gerekçelerini değiştirerek onama"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 49. maddesinin ilk fıkrası, sonuç doğruysa eksik gerekçenin değiştirilerek kararın onanmasını öngörür. İkinci dosyada sorun gerekçenin yazımıyla sınırlı kalmaz. Usul hatasının kararı etkileyebilecek olması ikinci fıkra uyarınca bozma için yeterlidir.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "1. Temyiz incelemesi sonunda Danıştay; a) Kararı hukuka uygun bulursa onar. Kararın sonucu hukuka uygun olmakla birlikte gösterilen gerekçeyi doğru bulmaz veya eksik bulursa, kararı, gerekçesini değiştirerek onar. b) Kararda yeniden yargılama yapılmasına ihtiyaç duyulmayan maddi hatalar ile düzeltilmesi mümkün eksiklik veya yanlışlıklar varsa kararı düzelterek onar. 2. Temyiz incelemesi sonunda Danıştay; a) Görev ve yetki dışında bir işe bakılmış olması, b) Hukuka aykırı karar verilmesi, c) Usul hükümlerinin uygulanmasında kararı etkileyebilecek nitelikte hata veya eksikliklerin bulunması, sebeplerinden dolayı incelenen kararı bozar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85332",
+   "KS:85334",
+   "KS:85335"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0055",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 50",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "50"
+   }
+  ],
+  "soru": "Danıştayın ilgili dairesi bir kararı onamıştır. Dosya, onama tarihinden beş gün sonra kararı veren ilk derece mahkemesine ulaşmıştır. Kalem, taraflara yapılacak bildirim için süreyi hesaplamaktadır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre tebliğe çıkarma süresi hangi tarihten itibaren kaç gündür?**",
+  "dogru": [
+   "Dosyanın mahkemeye gelişinden itibaren yedi gün"
+  ],
+  "yanlis": [
+   "Danıştayın onama kararı verdiği tarihten itibaren yedi gün",
+   "Karar örneğinin bölge idare mahkemesine ulaşmasından itibaren yedi gün",
+   "Dosyanın ilk derece mahkemesine gelişinden itibaren on beş gün",
+   "Danıştayın dosyayı gönderdiği tarihten itibaren on gün"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 50. maddesinin ilk fıkrası yedi günlük süreyi dosyanın gelişine bağlar. Gönderimde geçen beş gün bu süreyi kısaltmaz. Bölge idare mahkemesine gönderilen karar örneğinin ulaşma tarihi de süreyi başlatmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "1. Temyiz incelemesi sonucunda verilen karar, dosyayla birlikte kararı veren mercie gönderilir. (Ek cümle: 20/7/2017-7035/7 md.) Ancak Danıştay ilgili dairesinin onamaya ilişkin kararları, dosyayla birlikte kararı veren ilk derece mahkemesine, kararın bir örneği de bölge idare mahkemesine gönderilir. Bu kararlar, dosyanın geldiği tarihten itibaren yedi gün içinde taraflara tebliğe çıkarılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85336"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0056",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 50",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "50"
+   }
+  ],
+  "soru": "Bir vergi davasında bölge idare mahkemesi, Danıştayın bozma kararından sonra önceki hükmünde ısrar etmiştir. Taraflardan biri ısrar kararını temyiz etmiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre temyizi hangi merci inceler ve bu merciin kararı nasıl uygulanır?**",
+  "dogru": [
+   "Vergi Dava Daireleri Kurulu inceler, kararına uyulur."
+  ],
+  "yanlis": [
+   "Bozmayı yapan vergi dava dairesi inceler, kararına uyulur.",
+   "İdari Dava Daireleri Kurulu inceler, mahkeme yeniden ısrar edebilir.",
+   "Vergi Dava Daireleri Kurulu inceler, mahkeme yeniden ısrar edebilir.",
+   "İlk derece vergi mahkemesi inceler, görüşünü bölge idare mahkemesine iletir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 50. maddesi bölge idare mahkemesine dairenin bozma kararına karşı ısrar imkânı verir. Uyuşmazlık vergiye ilişkin olduğundan temyiz incelemesi Vergi Dava Daireleri Kuruluna geçer. Kurulun kararı bağlayıcıdır ve aynı ısrar imkânı bu aşamada sürmez.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "3. Bölge idare mahkemesi, Danıştayca verilen bozma kararına uyabileceği gibi kararında ısrar da edebilir. 4. Danıştayın bozma kararına uyulduğu takdirde, bu kararın temyiz incelemesi, bozma kararına uygunlukla sınırlı olarak yapılır. 5. Bölge idare mahkemesi, bozmaya uymayarak kararında ısrar ederse, ısrar kararının temyizi hâlinde, talep, konusuna göre Danıştay İdari veya Vergi Dava Daireleri Kurulunca incelenir ve karara bağlanır. Danıştay İdari ve Vergi Dava Daireleri Kurulları kararlarına uyulması zorunludur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85337"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0057",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 51",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "51"
+   }
+  ],
+  "soru": "Bir idare mahkemesinin kararı istinaf incelemesinden geçmeden kesinleşmiştir. Kararın yürürlükteki hukuka aykırı bir sonuç doğurduğunu saptayan Başsavcı, ilgili bakanlıktan bir talep gelmeden harekete geçmek istemektedir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre hangi yol izlenebilir ve bozma hâlinde önceki kararın hukuki sonuçları ne olur?**",
+  "dogru": [
+   "Başsavcı kendiliğinden kanun yararına temyize gidebilir, sonuçlar korunur."
+  ],
+  "yanlis": [
+   "Başsavcının resen başvurusu üzerine kanun yararına bozulan hüküm tüm sonuçlarıyla ortadan kalkar.",
+   "Başsavcı ilgili bakanlığın talebini beklemelidir, bozma önceki hukuki sonuçları kaldırır.",
+   "Bakanlık doğrudan kanun yararına temyize gitmelidir, önceki kararın sonuçları korunur.",
+   "Başsavcı olağan istinaf başvurusu yapabilir, önceki kararın hukuki sonuçları askıya alınır."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 51. maddesi Başsavcıya bakanlık girişimi olmadan da kanun yararına temyiz yetkisi tanır. Bu yol hukuka aykırı sonucun saptanmasını sağlar. Kanun yararına bozma, kesinleşmiş kararın taraflar için doğurduğu hukuki sonuçları ortadan kaldırmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 51 – 1. (Değişik: 5/4/1990-3622/20 md.) İdare ve vergi mahkemeleri ile bölge idare mahkemelerinin kesin olarak verdiği kararlar ile istinaf veya temyiz incelemesinden geçmeden kesinleşmiş bulunan kararlardan niteliği bakımından yürürlükteki hukuka aykırı bir sonucu ifade edenler, ilgili bakanlıkların göstereceği lüzum üzerine veya kendiliğinden Başsavcı tarafından kanun yararına temyiz olunabilir. 2. (Değişik: 5/4/1990-3622/20 md.) Temyiz isteği yerinde görüldüğü takdirde karar, kanun yararına bozulur. Bu bozma kararı, daha önce kesinleşmiş olan merci kararının hukuki sonuçlarını kaldırmaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85338",
+   "KS:85339"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0058",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 52",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "52"
+   }
+  ],
+  "soru": "Temyiz incelemesi sırasında yürütmenin durdurulması istemi reddedilmiştir. Daha sonra Danıştay temyiz edilen kararı bozmuştur.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre ret kararına itiraz ve bozmanın yürütmeye etkisi bakımından hangisi doğrudur?**",
+  "dogru": [
+   "Ret kararı kesindir, bozma yürütmeyi kendiliğinden durdurur."
+  ],
+  "yanlis": [
+   "Ret kararına yedi gün içinde itiraz edilebilir, bozma yürütmeyi durdurur.",
+   "Ret kararı kesindir, bozma sonrasında yürütmenin durması için yeni bir istem gerekir.",
+   "Ret kararına on beş gün içinde itiraz edilebilir, bozma üzerine teminat yatırılmalıdır.",
+   "Ret kararı kesindir, yürütme ancak mahkeme bozmaya uyduğunda durur."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 52. maddesi temyiz sırasında yürütmeyi durdurma istemi hakkında verilen kararı kesin sayar. Temyize başvurmak tek başına yürütmeyi durdurmaz. Bozma kararı çıktığında ise yürütme ayrıca bir istem aranmadan durur.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 52 – 1. (Değişik: 5/4/1990-3622/21 md.) Temyiz veya istinaf yoluna başvurulmuş olması, hakim, mahkeme veya Danıştay kararlarının yürütülmesini durdurmaz. Ancak, bu kararların teminat karşılığında yürütülmesinin durdurulmasına temyiz istemini incelemeye yetkili Danıştay dava dairesi, kurulu veya istinaf başvurusunu incelemeye yetkili bölge idare mahkemesince karar verilebilir. (Ek Cümle: 10/6/1994-4001/22 md.) Davanın reddine ilişkin kararlara karşı temyiz ya da istinaf yoluna başvurulması halinde, dava konusu işlem hakkında yürütmenin durdurulması kararı verilebilmesi 27 nci maddede öngörülen koşulun varlığına bağlıdır. 4. (Ek: 20/7/2017-7035/8 md.) Temyiz ve istinaf incelemesi sırasında yürütmenin durdurulması istemleri hakkında verilen kararlar kesindir. 5. Kararın bozulması, kararın yürütülmesini kendiliğinden durdurur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85340"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0059",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 48, 53",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "48"
+   },
+   {
+    "kanun": "2577",
+    "madde": "53"
+   }
+  ],
+  "soru": "İlk dosyada taraf, temyize açık bir karara karşı süresinde temyiz dilekçesi hazırlamaktadır. İkinci dosyada kesinleşmiş hükme dayanak olan ilam, daha sonra kesinleşen başka bir mahkeme kararıyla bozulup ortadan kalkmıştır. Görev değişikliği yoktur.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre ilk dilekçenin hitap makamı ve ikinci dosyada başvurulabilecek yol __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Danıştay Başkanlığı ve yargılamanın yenilenmesi"
+  ],
+  "yanlis": [
+   "Kararı veren bölge idare mahkemesi ve yargılamanın yenilenmesi",
+   "Danıştay Başkanlığı ve olağan istinaf başvurusu",
+   "İlk derece mahkemesi başkanlığı ve kanun yararına temyiz",
+   "Bölge idare mahkemesi başkanlığı ve olağan temyiz başvurusu"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 48. maddesine göre temyiz dilekçesi Danıştay Başkanlığına hitaben yazılır. İkinci olayda dayanak ilamın kesinleşen bir kararla ortadan kalkması, 53. maddede özel bir yenileme sebebidir. Yenileme talebini, görev değişmediği için esas kararı veren mahkeme inceler.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "1. Temyiz istemleri Danıştay Başkanlığına hitaben yazılmış dilekçeler ile yapılır. Madde 53 – 1. (Değişik birinci cümle: 5/4/1990-3622/22 md.) Danıştay ile bölge idare, idare ve vergi mahkemelerinden verilen kararlar hakkında, aşağıda yazılı sebepler dolayısıyla yargılamanın yenilenmesi istenebilir. c) Karara esas olarak alınan bir ilam hükmünün, kesinleşen bir mahkeme kararıyla bozularak ortadan kalkması, 2. Yargılamanın yenilenmesi istekleri esas kararı vermiş olan mahkemece karara bağlanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85342"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0060",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 53, 55",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "53"
+   },
+   {
+    "kanun": "2577",
+    "madde": "55"
+   }
+  ],
+  "soru": "Esas kararı veren idare mahkemesinin baktığı konu, sonradan başka bir mahkemenin görevine girmiştir. Yargılamanın yenilenmesini isteyen taraf, başvurusunda duruşma da talep etmiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre istemi kim karara bağlar ve duruşma nasıl belirlenir?**",
+  "dogru": [
+   "Yeni görevli mahkeme karar verir, duruşma yapıp yapmamayı kendisi belirler."
+  ],
+  "yanlis": [
+   "Esas kararı veren mahkeme karar verir, taraf talebi üzerine duruşma yapmak zorundadır.",
+   "Yeni görevli mahkeme karar verir, taraf talebi üzerine duruşma yapmak zorundadır.",
+   "Esas kararı veren mahkeme karar verir, duruşma konusunda yeni mahkemenin onayını alır.",
+   "Yeni görevli mahkeme karar verir, duruşmayı esas kararı veren mahkeme belirler."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 53. maddesinde genel kural esas kararı veren mahkemenin yetkili olmasıdır. Konu başka bir mahkemenin görevine geçtiğinde 55. madde gereği yenileme istemini yeni mahkeme karara bağlar. Tarafın talebi o mahkemeyi duruşma yapmakla yükümlü kılmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "2. Yargılamanın yenilenmesi istekleri esas kararı vermiş olan mahkemece karara bağlanır. Madde 55 – 1. İsteğin ilişkin olduğu konu, diğer bir daire veya mahkemenin görevine girmiş ise karar bu daire veya mahkemece verilir. 4. Yargılamanın yenilenmesi (…) istemlerinde duruşma yapılması, görevli daire veya mahkemenin kararına bağlıdır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85343",
+   "KS:85349"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0061",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 53, 55",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "53"
+   },
+   {
+    "kanun": "2577",
+    "madde": "55"
+   }
+  ],
+  "soru": "Bir davada vekil, davayı açtığı tarihte geçerli temsil yetkisine sahip olduğu hâlde vekâletnameyi dosyaya daha sonra sunmuştur. Karşı tarafın savunması alınmış ve yenileme isteyenin bu gecikme dışında bir sebebe dayanmadığı anlaşılmıştır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre mahkeme yargılamanın yenilenmesi istemi hakkında nasıl karar verir?**",
+  "dogru": [
+   "Temsil yetkisi bulunduğundan istemi reddeder."
+  ],
+  "yanlis": [
+   "Belge dava açıldıktan sonra sunulduğundan davaya yeniden bakar.",
+   "Temsil yetkisini belgenin sunulduğu tarihten başlatarak istemi kabul eder.",
+   "Belgeyi geç sunan vekilin yeniden onay vermesine kadar incelemeyi erteler.",
+   "Vekâletnamenin sunulmasından önceki işlemleri tekrarlamak üzere davayı yeniler."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 53. maddesinin ilk fıkrasındaki temsil sorunu, davanın vekil veya kanuni temsilci sıfatı taşımayan biriyle görülüp karara bağlanmasıdır. Olayda yetki baştan beri vardır, geciken belge sunumudur. Kanuni bir yenileme nedeni bulunmadığı için 55. madde uyarınca istem reddedilir.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 53 – 1. (Değişik birinci cümle: 5/4/1990-3622/22 md.) Danıştay ile bölge idare, idare ve vergi mahkemelerinden verilen kararlar hakkında, aşağıda yazılı sebepler dolayısıyla yargılamanın yenilenmesi istenebilir. f) Vekil veya kanuni temsilci olmayan kimseler ile davanın görülüp karara bağlanmış bulunması, 2. Karşı tarafın savunması alındıktan sonra istekler incelenir ve kanunda yazılı sebepler varsa davaya yeniden bakılarak karar verilir. 3. (Değişik: 10/6/1994-4001/25 md.) Yargılamanın yenilenmesi (…) istemleri, kanunda yazılı sebeplere dayanmıyor ise, istemin reddine karar verilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85347"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0062",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 49",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "49"
+   }
+  ],
+  "soru": "Temyize konu kararın verilmesine katılan bir hâkim daha sonra aynı dosyanın temyiz incelemesini yapacak heyete atanmıştır. İnceleme sonunda hükmün bir kısmının onanması, kalan kısmının bozulması söz konusudur.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre hâkimin durumu ve kesinleşen kısmın gösterileceği karar bakımından hangisi doğrudur?**",
+  "dogru": [
+   "Hâkim incelemeye katılamaz, kesinleşen kısmı Danıştay belirtir."
+  ],
+  "yanlis": [
+   "Hâkim incelemeye katılabilir, kesinleşen kısmı ilk derece mahkemesi belirtir.",
+   "Hâkim incelemeye katılamaz, kesinleşen kısmı bölge idare mahkemesi belirler.",
+   "Hâkim onanacak kısım için incelemeye katılabilir, kesinleşen kısmı Danıştay belirtir.",
+   "Hâkim taraflar itiraz etmezse incelemeye katılır, kesinleşen kısmı kararı veren mahkeme gösterir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 49. maddesi önceki karara katılan hâkimin aynı davanın temyiz incelemesinde görev almasını engeller. Bu sınır hükmün onanacak bölümü için de geçerlidir. Kısmi onama ve bozma hâlinde hangi kısmın kesinleştiği Danıştay kararından anlaşılır.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "3. Kararların kısmen onanması ve kısmen bozulması hâllerinde kesinleşen kısım Danıştay kararında belirtilir. 5. Temyize konu edilen kararı veren ya da karara katılan hâkim aynı davanın temyiz incelemesinde görev alamaz.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0063",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 50",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "50"
+   }
+  ],
+  "soru": "Bölge idare mahkemesi Danıştayın bozma kararına uymuş, gerekli araştırmayı tamamlayarak yeniden karar vermiştir. Yeni karar da temyiz edilmiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre ikinci temyiz incelemesinin kapsamı nedir?**",
+  "dogru": [
+   "Yeni kararın bozma kararına uygunluğu"
+  ],
+  "yanlis": [
+   "Davanın bütün maddi ve hukuki yönleriyle baştan incelenmesi",
+   "İlk derece kararının istinaf başvurusundaki gerekçelerle sınırlı denetimi",
+   "Bozmadan sonra toplanan delillerin şekil bakımından geçerliliği",
+   "İlk temyiz dilekçesinde yer verilen bütün itirazların yeniden incelenmesi"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 50. maddesinin dördüncü fıkrası, mahkeme bozmaya uyduğunda sonraki temyizin sınırını belirler. Danıştay yeni hükmün bozma kararının gereklerini karşılayıp karşılamadığını denetler. Yeniden araştırma yapılmış olması tüm uyuşmazlığı ikinci kez incelemeye açmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "2. Temyiz incelemesi sonucunda verilen bozma kararı üzerine ilgili merci, dosyayı öncelikle inceler ve varsa gerekli tahkik işlemlerini tamamlayarak yeniden karar verir. 3. Bölge idare mahkemesi, Danıştayca verilen bozma kararına uyabileceği gibi kararında ısrar da edebilir. 4. Danıştayın bozma kararına uyulduğu takdirde, bu kararın temyiz incelemesi, bozma kararına uygunlukla sınırlı olarak yapılır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
