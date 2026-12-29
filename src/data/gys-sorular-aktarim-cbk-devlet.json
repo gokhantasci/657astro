@@ -117,7 +117,8 @@
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
    "KS:85352",
-   "KS:85366"
+   "KS:85366",
+   "KS:85370"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -156,7 +157,8 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
-   "KS:85353"
+   "KS:85353",
+   "KS:85384"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -237,7 +239,8 @@
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
    "KS:85355",
-   "KS:85362"
+   "KS:85362",
+   "KS:85375"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -446,6 +449,468 @@
   "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
   "mevzuatAlinti": "(3) Cumhurbaşkanı, yetkilerinden bir kısmını gerektiğinde sınırlarını yazılı olarak belirterek astlarına devredebilir. Ancak devrettiği yetkiyi, gerek gördüğünde kendisi de doğrudan kullanabilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cbk-devlet-012",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 13",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "13"
+   }
+  ],
+  "soru": "Bir kamu kurumunda çalışan uzman, hizmetine ihtiyaç duyulduğu için Cumhurbaşkanlığı Genel Sekreterliğinin talebi üzerine bir Genel Sekreterlik kadrosunda süreli görevlendirilmiştir. İlk dönem sonunda aynı hizmete ihtiyaç devam etmektedir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre ilk görevlendirmenin süresi ve yeni dönem için izlenecek usul hangisidir?**",
+  "dogru": [
+   "Üç yıl, aynı usulle yeniden görevlendirme"
+  ],
+  "yanlis": [
+   "Üç yıl, ilk talebe dayanarak kendiliğinden uzatma",
+   "İki yıl, aynı usulle yeniden görevlendirme",
+   "Dört yıl, personelin yazılı talebiyle uzatma",
+   "İki yıl, kurumun tek taraflı kararıyla yenileme"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 13. maddesinin üçüncü fıkrası bir görevlendirme dönemini üç yıl olarak belirler. Sürenin dolması uzmanın yeniden görevlendirilmesini engellemez. İhtiyacın sürmesi kendiliğinden uzatma sağlamaz, ilk görevlendirmedeki usul yeniden izlenir.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Kamu kurum ve kuruluşlarında, mevzuatın verdiği yetkiye dayanılarak kurulan banka ve kuruluşlarda, bunların sermayelerinin yarısından fazlasına katılması suretiyle kurulan kuruluşlarda çalışanlar (…) hizmetlerine ihtiyaç duyulması sebebiyle ve üç yıl süreyle Genel Sekreterliğin talebi üzerine Genel Sekreterlik kadrolarında süreli olarak görevlendirilebilir. Süresi bitenlerin aynı usulle yeniden görevlendirilmeleri mümkündür.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85368"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2024-12-28"
+ },
+ {
+  "id": "akt-cbk-devlet-013",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 98",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "98"
+   }
+  ],
+  "soru": "Bir teşkilat çizelgesinde çevre ve şehircilik hizmetlerinden sorumlu bakanlığın güncel adı ile teşkilatının bütün bölümleri tek satırda gösterilecektir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre hangi satır eksiksiz ve doğrudur?**",
+  "dogru": [
+   "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı — merkez, taşra ve yurt dışı"
+  ],
+  "yanlis": [
+   "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı — merkez teşkilatı ve taşra teşkilatı",
+   "Çevre ve Şehircilik Bakanlığı — merkez, taşra ve yurt dışı teşkilatı",
+   "Bayındırlık ve İskân Bakanlığı — merkez, taşra ve yurt dışı teşkilatı",
+   "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı — merkez ve yurt dışı teşkilatı"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 98. maddesinde bakanlığın adında iklim değişikliğine de yer verilir. Bakanlık merkez ve taşra birimlerinin yanında yurt dışında da teşkilatlanır. Dolayısıyla adı doğru yazılsa bile yurt dışı birimlerini atlayan satır eksik kalır.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 98 – (Değişik:RG-10/1/2019-30651-CK-27/27 md.) (1) Çevre, Şehircilik ve İklim Değişikliği Bakanlığı; merkez, taşra ve yurtdışı teşkilatından oluşur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85369"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-014",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 6, 11",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "6"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "11"
+   }
+  ],
+  "soru": "Bir organizasyon şemasında Cumhurbaşkanlığı Merkez Teşkilatını oluşturan yapılar ilk düzeyde, Genel Sekreterliğin kendi birimleri ise onun altında gösterilecektir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre hangi ikilide ilk yapı merkez teşkilatının bir unsuru, ikincisi de bu yapının kendi birimidir?**",
+  "dogru": [
+   "Cumhurbaşkanlığı Genel Sekreterliği ve Güvenlik İşleri Genel Müdürlüğü"
+  ],
+  "yanlis": [
+   "Cumhurbaşkanlığı Politika Kurulları ve Hukuk ve Mevzuat Genel Müdürlüğü",
+   "Cumhurbaşkanı Yardımcılıkları ve Personel ve Prensipler Genel Müdürlüğü",
+   "Cumhurbaşkanlığı Makamı ve Destek ve Mali Hizmetler Genel Müdürlüğü",
+   "Cumhurbaşkanlığı Genel Sekreterliği ve İletişim Hizmetleri Genel Müdürlüğü"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 11. maddesi Genel Sekreterliği merkez teşkilatını oluşturan yapılar arasında gösterir. 6. maddede Güvenlik İşleri Genel Müdürlüğü bu yapının iç birimidir. Hukuk ve mevzuat işlerini yürüten genel müdürlük de Genel Sekreterliğe bağlıdır, politika kurullarının birimi sayılmaz.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 11 – (1) (Değişik:RG-10/1/2019-30651-CK-27/3 md.) Cumhurbaşkanlığı Makamı, Cumhurbaşkanlığı Genel Sekreterliği, Cumhurbaşkanı Yardımcılıkları ve Cumhurbaşkanlığı Politika Kurullarından oluşan Cumhurbaşkanlığı Merkez Teşkilatının kadroları, Cumhurbaşkanı kararıyla belirlenir. (2) Genel Sekreterliğin birimleri aşağıda gösterilmiştir. a) Hukuk ve Mevzuat Genel Müdürlüğü b) Personel ve Prensipler Genel Müdürlüğü c) Güvenlik İşleri Genel Müdürlüğü ç) Destek ve Mali Hizmetler Genel Müdürlüğü d) (Ek: RG-10/1/2019-30651-CK-27/1 md.) Koruma Hizmetleri Genel Müdürlüğü",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85371",
+   "KS:85374",
+   "KS:85380"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2024-12-28"
+ },
+ {
+  "id": "akt-cbk-devlet-015",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 4, 12",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "4"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "12"
+   }
+  ],
+  "soru": "Cumhurbaşkanı bir kişiyi özel temsilci olarak görevlendirmiştir. Cumhurbaşkanınca atanan bir genel müdür de büyükelçi gibi akredite edilmeden yurt dışında özel bir misyon üstlenmiştir. İkisine de büyükelçi unvanı verilmiştir. Görevler sona ermiş, Cumhurbaşkanı unvanları geri almamıştır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre görevler bittiğinde büyükelçi unvanları bakımından hangi sonuç doğar?**",
+  "dogru": [
+   "Özel temsilcinin unvanı sona erer, genel müdürünki sürer."
+  ],
+  "yanlis": [
+   "Her iki unvan da ilgili görevin tamamlandığı tarihte sona erer.",
+   "Özel temsilcinin unvanı sürer, genel müdürünki görevle sona erer.",
+   "Cumhurbaşkanı geri alana kadar iki unvan da geçerliliğini korur.",
+   "Her iki unvan da yeni görevlendirme yapılıncaya kadar devam eder."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 4. maddesi özel temsilciye verilen unvanı temsil görevinin süresiyle sınırlar. 12. maddenin ikinci fıkrasında özel misyon üstlenen genel müdür için belirleyici olan Cumhurbaşkanının unvanı geri almasıdır. Görevlerin aynı tarihte bitmesi bu iki sonucu eşitlemez.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 4 – (1) Cumhurbaşkanı, özel bilgi ve uzmanlık gerektiren konularda, dış ülkelerde veya uluslararası kuruluşlar nezdinde özel bir görevi ifa etmek üzere özel temsilci görevlendirebilir. Bu şekilde görevlendirileceklere Büyükelçi unvanı verilebilir. Büyükelçilik unvanı özel temsilcilik görevi müddetince devam eder. Madde 12 – (1) Genel Sekreter, Cumhurbaşkanlığı Özel Kalem Müdürü, Başdanışmanlar, Danışmanlar ve Genel Müdürler Cumhurbaşkanı tarafından; diğer personel ise Genel Sekreter tarafından atanır veya görevlendirilir. (Ek cümle:RG-10/1/2019-30651-CK-27/4 md.) Koruma Hizmetleri Genel Müdürlüğü personeli, Genel Sekreterliğin talebi üzerine Emniyet, Jandarma veya Sahil Güvenlik Hizmetleri sınıflarına mensup olanlar arasından İçişleri Bakanlığınca görevlendirilir. (2) Birinci fıkrada belirtilen personelden Cumhurbaşkanı tarafından atananlar, dış ülkelerde veya uluslararası kuruluşlar nezdinde, büyükelçi gibi akredite edilmeksizin, özel bir misyonla görevlendirilebilir. Bu şekilde görevlendirileceklere Cumhurbaşkanının onayı ile büyükelçi unvanı verilebilir. (Değişik cümle:RG-10/1/2019-30651-CK-27/4 md.) Büyükelçilik unvanı Cumhurbaşkanınca geri alınmadığı müddetçe devam eder.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85372"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-016",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 20, 33",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "20"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "33"
+   }
+  ],
+  "soru": "Tarım ürünlerinin fiyatlandırılmasına ilişkin bir konu hem Ekonomi Politikaları Kurulunun hem de Tarım ve Gıda Politikaları Kurulunun görev alanına girmektedir. Kurullardan biri ön hazırlık için çalışma grubu oluşturmuştur.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre ortak konuya ilişkin görüş nasıl oluşturulmalıdır?**",
+  "dogru": [
+   "İlgili kurullar genişletilmiş kurul toplantısında birlikte görüş oluşturur."
+  ],
+  "yanlis": [
+   "Çalışma grubunu kuran kurul diğer kurulun yazılı önerilerini alıp görüşü tek başına belirler.",
+   "İki kurul ayrı görüş hazırlar, Genel Sekreterlik bunlardan birini ortak görüş olarak seçer.",
+   "Çalışma grubu iki kurul adına karar verir ve sonucu kurul başkanvekillerine bildirir.",
+   "Ekonomi Politikaları Kurulu görüşünü belirler, diğer kurul uygulama takvimini hazırlar."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 20. maddesi iki kurulu da politika kurulları arasında sayar. 33. madde çalışma grubu kurulmasına izin verir ancak konunun birden fazla kurulu ilgilendirmesi hâlinde ortak çalışmayı genişletilmiş toplantıya bırakır. Hazırlık grubunun kurulması diğer kurulun görüş oluşturmadaki rolünü kaldırmaz.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 20 – (1) Cumhurbaşkanlığı bünyesinde aşağıda yer alan kurullar kurulmuştur. c) Ekonomi Politikaları Kurulu. ğ) (Ek:RG-28/3/2025-32855-CK-183/2 md.) Tarım ve Gıda Politikaları Kurulu. (5) Kurullar, görev alanlarına giren konularla ilgili olarak çalışma grupları oluşturabilir. (6) Birden fazla kurulun görev alanına giren hususlar genişletilmiş kurul toplantılarında ilgili kurullar tarafından müştereken çalışılır ve görüşler müştereken oluşturulur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85373",
+   "KS:85379",
+   "KS:85387"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-03-28"
+ },
+ {
+  "id": "akt-cbk-devlet-017",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 11",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "11"
+   }
+  ],
+  "soru": "Cumhurbaşkanlığı Merkez Teşkilatında biri dolu, diğeri boş iki kadro için değişiklik yapılacaktır. Dolu kadroda derece, boş kadroda ise hem sınıf hem unvan değişikliği önerilmiştir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre Genel Sekreter bu önerilerden hangilerini gerçekleştirebilir?**",
+  "dogru": [
+   "Dolu kadroda dereceyi, boş kadroda sınıfı ve unvanı değiştirebilir."
+  ],
+  "yanlis": [
+   "Dolu kadroda dereceyi değiştirebilir, boş kadroda sınıf değişikliği için Cumhurbaşkanı kararı gerekir.",
+   "Boş kadroda sınıfı ve unvanı değiştirebilir, dolu kadrodaki dereceye müdahale edemez.",
+   "Dolu kadroda derece yerine unvanı, boş kadroda ise sınıfı değiştirebilir.",
+   "Her iki kadroda dereceyi değiştirebilir, unvan değişikliği için kadronun dolmasını beklemelidir."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 11. maddesi kadroların belirlenmesiyle mevcut kadroların değiştirilmesini ayırır. Genel Sekreter dolu kadronun derecesini değiştirebilir. Kadro boşsa bu yetki sınıf ve unvanı da kapsadığından önerilen üç işlem de yapılabilir.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 11 – (1) (Değişik:RG-10/1/2019-30651-CK-27/3 md.) Cumhurbaşkanlığı Makamı, Cumhurbaşkanlığı Genel Sekreterliği, Cumhurbaşkanı Yardımcılıkları ve Cumhurbaşkanlığı Politika Kurullarından oluşan Cumhurbaşkanlığı Merkez Teşkilatının kadroları, Cumhurbaşkanı kararıyla belirlenir. (2) Genel Sekreter, dolu kadrolarda derece değişikliğine, boş kadrolarda ise sınıf, unvan ve derece değişikliğine yetkilidir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85376"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2024-12-28"
+ },
+ {
+  "id": "akt-cbk-devlet-018",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 12, 14",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "12"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "14"
+   }
+  ],
+  "soru": "Genel Sekreterlikte bir genel müdür atanacak, koruma personeli dışında kalan ve özel atama hükmüne tabi olmayan bir büro çalışanı görevlendirilecek, ayrıca sözleşmeli bir personelle sözleşme yapılacaktır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu üç işlemde yetkili makamlar __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Cumhurbaşkanı, Genel Sekreter, Genel Sekreter"
+  ],
+  "yanlis": [
+   "Genel Sekreter, Cumhurbaşkanı, Genel Sekreter",
+   "Cumhurbaşkanı, Cumhurbaşkanı, Genel Sekreter",
+   "Cumhurbaşkanı, Genel Sekreter, Cumhurbaşkanı yardımcısı",
+   "Genel Sekreter, Genel Sekreter, Cumhurbaşkanı"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 12. maddesinde genel müdür ataması Cumhurbaşkanına bırakılır. Özel bir hüküm kapsamına girmeyen büro çalışanı için görevlendirme yetkisi Genel Sekreterdedir. 14. madde sözleşmeli personelle sözleşme yapma yetkisini de Genel Sekretere verir.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 12 – (1) Genel Sekreter, Cumhurbaşkanlığı Özel Kalem Müdürü, Başdanışmanlar, Danışmanlar ve Genel Müdürler Cumhurbaşkanı tarafından; diğer personel ise Genel Sekreter tarafından atanır veya görevlendirilir. (Ek cümle:RG-10/1/2019-30651-CK-27/4 md.) Koruma Hizmetleri Genel Müdürlüğü personeli, Genel Sekreterliğin talebi üzerine Emniyet, Jandarma veya Sahil Güvenlik Hizmetleri sınıflarına mensup olanlar arasından İçişleri Bakanlığınca görevlendirilir. Madde 14 – (1) Genel Sekreterlikte, (…) sözleşmeli personel çalıştırılabilir. Sözleşmeli personel hakkında, bu Kararnamede düzenlenmeyen ve sözleşmede yer almayan hususlarda sözleşmeli personel çalıştırılmasına ilişkin mevzuat hükümleri uygulanır. (2) Sözleşme yapmaya Genel Sekreter yetkilidir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85377",
+   "KS:85383"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2024-12-28"
+ },
+ {
+  "id": "akt-cbk-devlet-019",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 1, 16",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "1"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "16"
+   }
+  ],
+  "soru": "Yürütme yetkisinin sahibi ile Cumhurbaşkanlığı Genel Sekreterliğinde görevli bir birim yöneticisi, yetkilerinin bir bölümünü astlarına devretmek istemektedir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre yürütme yetkisi kime aittir ve iki devirde de hangi koşul aranır?**",
+  "dogru": [
+   "Cumhurbaşkanına aittir, yetki sınırları yazılı belirtilir."
+  ],
+  "yanlis": [
+   "Cumhurbaşkanına aittir, devralanın sözlü kabulü sınırların belirtilmesi yerine geçer.",
+   "Cumhurbaşkanı yardımcılarına aittir, yetki sınırları yazılı belirtilir.",
+   "Cumhurbaşkanına aittir, her iki devir için Genel Sekreterin onayı gerekir.",
+   "Cumhurbaşkanı ile bakanlara birlikte aittir, devir sınırları yazıyla belirlenir."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 1. maddesi yürütme yetkisini Cumhurbaşkanına verir. Cumhurbaşkanı astına devrettiği yetkinin sınırlarını yazılı biçimde gösterir. 16. madde Genel Sekreterlik yöneticisi için de sınırların açıkça yazılmasını ister, sözlü kabul bu şartı karşılamaz.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 1 – (1) Cumhurbaşkanı Devletin başıdır. Yürütme yetkisi Cumhurbaşkanına aittir. (3) Cumhurbaşkanı, yetkilerinden bir kısmını gerektiğinde sınırlarını yazılı olarak belirterek astlarına devredebilir. Ancak devrettiği yetkiyi, gerek gördüğünde kendisi de doğrudan kullanabilir. (2) Genel Sekreterliğin her kademedeki yöneticileri, gerektiğinde sınırlarını yazılı olarak açıkça belirtmek şartıyla yetkilerinden bir kısmını astlarına devredebilirler. (3) Yetki devri, yetki devreden amirin sorumluluğunu kaldırmaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85378",
+   "KS:85385"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2024-12-28"
+ },
+ {
+  "id": "akt-cbk-devlet-020",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 13",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "13"
+   }
+  ],
+  "soru": "Genel Sekreterlik bir mimarı haftanın belirli günlerinde çalıştırmak, ayrıca kamu uzmanlarından kurduğu araştırma komisyonunda özel sektörde çalışan bir uzmana görev vermek istemektedir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre mimarın çalışma biçimi ve uzmanın komisyona katılımı için hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Mimar kısmi zamanlı çalışabilir, uzman komisyonda görev alabilir."
+  ],
+  "yanlis": [
+   "Mimar kısmi zamanlı çalışabilir, uzmanın önce kamu kadrosuna atanması gerekir.",
+   "Mimarın kadroya bağlı süreli görevlendirilmesi gerekir, uzman komisyona katılabilir.",
+   "Mimar kısmi zamanlı çalışabilir, uzman ancak komisyon dışında görüş sunabilir.",
+   "Mimarın kadrolu atanması gerekir, uzman sözleşmeli personel olursa komisyona katılabilir."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 13. maddesinin beşinci fıkrası mimarların belirli günlerde kısmi zamanlı çalışmasına izin verir. Altıncı fıkrada kamu uzmanlarından oluşturulan komisyonlara özel sektörden de uzman alınabilir. Komisyonda görev almak için önce kamu kadrosuna atanma şartı aranmaz.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "(5) Doktor, mühendis ve mimarlar ile diğer sağlık personeli ve teknik personel Genel Sekreterlikte haftanın belirli günlerinde veya günün belirli saatlerinde kısmî zamanlı olarak çalıştırılabilir. (6) Genel Sekreterlik birinci fıkrada belirtilen istihdam şekilleriyle bağlı olmaksızın, gerekli gördüğü konularda araştırma, inceleme ve çalışma yaptırmak amacıyla kamu kurum ve kuruluşlarında çalışan uzman personelden oluşan komisyonlar, danışma kurulları ve çalışma grupları kurmaya yetkilidir. Serbest veya özel sektörde çalışan uzman kişilere de bu komisyonlarda görev verilebilir. Komisyonlarda görevlendirilenler çalışmaları ile ilgili gizli bilgileri açıklayamazlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85381"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2024-12-28"
+ },
+ {
+  "id": "akt-cbk-devlet-021",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 5, 16",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "5"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "16"
+   }
+  ],
+  "soru": "Genel Sekreterlikte bir şube müdürü, yetkisinin bir kısmını sınırlarını açıkça yazarak astına devretmiştir. Müdürün doğrudan bağlı olduğu yönetici genel müdürdür. İncelemede hem müdürün sorumluluğu hem de hizmetlerin Cumhurbaşkanının talimatlarına uygun yürütülmesinden Genel Sekreterin kime karşı sorumlu olduğu ele alınmaktadır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre sorumluluk ilişkileri nasıl belirlenir?**",
+  "dogru": [
+   "Müdür genel müdüre, Genel Sekreter Cumhurbaşkanına karşı sorumludur."
+  ],
+  "yanlis": [
+   "Müdürün sorumluluğu devralan asta geçer, Genel Sekreter Cumhurbaşkanına karşı sorumludur.",
+   "Müdür doğrudan Genel Sekretere, Genel Sekreter Cumhurbaşkanı yardımcısına karşı sorumludur.",
+   "Müdür ile Genel Sekreter hizmetlerin yürütülmesinden doğrudan Cumhurbaşkanına karşı sorumludur.",
+   "Müdür genel müdüre, Genel Sekreter ilgili bakana karşı sorumludur."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 16. maddesi yetki devrine rağmen müdürün kendi üst yöneticisine karşı sorumluluğunu korur. Olayda bu kişi genel müdürdür. 5. madde ise Genel Sekreteri hizmetlerin mevzuata, politika ve talimatlara uygun yürütülmesinden Cumhurbaşkanına karşı sorumlu tutar.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Genel Sekreter bütün birimlerin faaliyetlerini, işlemlerini ve hesaplarını denetlemekle görevli ve yetkili olup yukarıda belirtilen hizmetlerin mevzuata, Cumhurbaşkanının politika ve talimatlarına uygun olarak yürütülmesinde Cumhurbaşkanına karşı sorumludur. Madde 16 – (1) Genel Sekreterliğin her kademesindeki yöneticileri, yapmakla yükümlü bulundukları hizmet veya görevleri verilecek emir ve direktifler doğrultusunda mevzuata, plan ve programlara uygun olarak yerine getirmek ve yürütmekten bir üst yöneticiye karşı sorumludur. (2) Genel Sekreterliğin her kademedeki yöneticileri, gerektiğinde sınırlarını yazılı olarak açıkça belirtmek şartıyla yetkilerinden bir kısmını astlarına devredebilirler. (3) Yetki devri, yetki devreden amirin sorumluluğunu kaldırmaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85382",
+   "KS:85386"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2024-12-28"
+ },
+ {
+  "id": "akt-cbk-devlet-022",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 33",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "33"
+   }
+  ],
+  "soru": "Bir politika kurulu görev alanına giren bir çalışma için akademisyenlerle birlikte yabancı bir uzmanı da toplantıya çağırmayı ve hazırlığı bir çalışma grubuna vermeyi planlamaktadır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre kurulun bu planı hakkında hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Yabancı uzman davet edilebilir ve çalışma grubu kurulabilir."
+  ],
+  "yanlis": [
+   "Yabancı uzman davet edilebilir, çalışma grubunu ilgili bakanlık kurmalıdır.",
+   "Çalışma grubu kurulabilir, yabancı uzman yerine yerli uzman çağrılmalıdır.",
+   "Yabancı uzman ancak başka bir kurulun da görev alanına giren konularda çağrılabilir.",
+   "Çalışma grubu oluşturulması için toplantıya kamu kurumu temsilcilerinin katılması gerekir."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 33. maddesinin dördüncü fıkrasında davet edilebilecek kişiler arasında yabancı uzmanlar da vardır. Beşinci fıkra kurula kendi alanında çalışma grubu oluşturma imkânı tanır. Bu iki işlem için konunun başka bir kurulu da ilgilendirmesi gerekmez.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "(4) Kurulların görev alanlarıyla ilgili toplantı ve çalışmalara; bakanlıklar, kamu kurum ve kuruluşları, sivil toplum ile özel sektör temsilcileri, akademisyenler ve yerli veya yabancı uzmanlar davet edilebilir. (5) Kurullar, görev alanlarına giren konularla ilgili olarak çalışma grupları oluşturabilir.",
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,
