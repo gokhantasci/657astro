@@ -41,9 +41,11 @@ for (const [engine, launcher, launchConfig, device] of [
       if (r.method()!=='GET'||u.origin!==new URL(url).origin||/^\/(_657-servis|api)\//.test(u.pathname))return route.abort();
       if (u.origin==='https://onparmak.657.com.tr'){
         if (!['document','script','stylesheet','font','image'].includes(r.resourceType())) return route.abort();
+        if (!u.pathname.startsWith('/_astro/')) return route.continue();
         if(!assets.has(u.href)){
           const res=await route.fetch({maxRedirects:0});
           console.log('GET',res.status(),u.pathname);
+          if (!res.ok()) return route.continue();
           assets.set(u.href,{status:res.status(),contentType:res.headers()['content-type'],body:await res.body()});
         }
         return route.fulfill(assets.get(u.href));
