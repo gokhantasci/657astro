@@ -803,5 +803,202 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0020",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 75, 93",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "75"
+   },
+   {
+    "kanun": "2709",
+    "madde": "93"
+   }
+  ],
+  "soru": "TBMM tatildeyken 120 milletvekili aynı konunun görüşülmesi için Meclis Başkanına yazılı istemde bulunmuştur. Meclis bu istem üzerine toplanmış, ancak konu görüşülmeden tatile dönülmesi önerilmiştir.\n\n**Türkiye Cumhuriyeti Anayasasına göre istem ve tatile dönüş önerisi nasıl değerlendirilir?**",
+  "dogru": [
+   "İmza sayısı yeterlidir, çağrı konusu önce görüşülmelidir."
+  ],
+  "yanlis": [
+   "İmza sayısı yeterlidir, konunun gündeme alınması tatile dönüş için yeterlidir.",
+   "İmza sayısı yeterlidir, konunun komisyona sevkiyle tatile dönülebilir.",
+   "İstem için 150 imza gerekir, çağrı konusu önce görüşülmelidir.",
+   "İstem için 200 imza gerekir, konunun gündeme alınması yeterlidir."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 75. maddesinde belirlenen 600 üyenin beşte biri 120 eder. Böylece 93. maddedeki yazılı istem eşiğine ulaşılır. Çağrı nedenini gündeme yazmak görüşme yerine geçmez. Meclis bu konuyu ele almadan tatiline devam edemez.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Türkiye Büyük Millet Meclisi genel oyla seçilen altıyüz milletvekilinden oluşur. Meclis, bir yasama yılında en çok üç ay tatil yapabilir; ara verme veya tatil sırasında (…) Cumhurbaşkanınca toplantıya çağrılır. Meclis Başkanı da doğrudan doğruya veya üyelerin beşte birinin yazılı istemi üzerine, Meclisi toplantıya çağırır. Ara verme veya tatil sırasında toplanan Türkiye Büyük Millet Meclisinde, öncelikle bu toplantıyı gerektiren konu görüşülmeden ara verme veya tatile devam edilemez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86249"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0021",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 35, 39",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "35"
+   },
+   {
+    "kanun": "2709",
+    "madde": "39"
+   }
+  ],
+  "soru": "Kamu göreviyle ilgisi bulunmayan bir hakaret davasında şikâyetçi, isnadın doğruluğunun ispatına razıdır. Ayrı bir olayda mülkiyet hakkı kanunla sınırlanmış, ancak sınırlamada kamu yararı amacı gözetilmemiştir.\n\n**Türkiye Cumhuriyeti Anayasasına göre hangi işlem için kamu yararının bulunmaması tek başına engel oluşturur?**",
+  "dogru": [
+   "Mülkiyet hakkının sınırlanması için"
+  ],
+  "yanlis": [
+   "İspat isteminin kabul edilmesi için",
+   "Her iki işlemin de yapılabilmesi için",
+   "Şikâyetçinin ispata rıza gösterebilmesi için",
+   "Sanığın isnadı ispat talebinde bulunması için"
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 35. maddesi mülkiyete getirilecek sınırlamanın hem kanuna dayanmasını hem de kamu yararı taşımasını gerektirir. 39. maddedeki özel görev bağlantısı bulunmadığında ise şikâyetçinin rızası ispat isteminin kabulü için ayrı bir dayanak sağlar. Bu nedenle iki olayda kamu yararı aynı işlevi görmez.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Herkes, mülkiyet ve miras haklarına sahiptir. Bu haklar, ancak kamu yararı amacıyla, kanunla sınırlanabilir. Kamu görev ve hizmetinde bulunanlara karşı, bu görev ve hizmetin yerine getirilmesiyle ilgili olarak yapılan isnatlardan dolayı açılan hakaret davalarında, sanık, isnadın doğruluğunu ispat hakkına sahiptir. Bunun dışındaki hallerde ispat isteminin kabulü, ancak isnat olunan fiilin doğru olup olmadığının anlaşılmasında kamu yararı bulunmasına veya şikâyetçinin ispata razı olmasına bağlıdır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86251"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0022",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 118",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "118"
+   }
+  ],
+  "soru": "Millî Güvenlik Kurulunun gündeminde bir ekonomik güvenlik konusu vardır. Hazine ve Maliye Bakanı bu konu hakkında görüş bildirmek üzere toplantıya çağrılmıştır.\n\n**Türkiye Cumhuriyeti Anayasasına göre bu çağrı Bakanın Kuruldaki konumunu nasıl etkiler?**",
+  "dogru": [
+   "Kurul üyesi olmadan görüşü alınabilir."
+  ],
+  "yanlis": [
+   "Gündemdeki konu görüşülürken Kurul üyesi sayılır.",
+   "Toplantı süresince Kurulda yedek üye olarak görev alır.",
+   "Gündemi belirleme yetkisini Cumhurbaşkanıyla paylaşır.",
+   "Takip eden toplantılara da üye sıfatıyla katılır."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 118. maddesi Kurul üyelerini sayarken Hazine ve Maliye Bakanına yer vermez. Gündemle ilgili bir bakanın görüşüne başvurulabilmesi, o kişiye geçici üyelik kazandırmaz. Gündemi düzenleme yetkisi de Cumhurbaşkanında kalır.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik birinci fıkra: 3/10/2001-4709/32 md.) Millî Güvenlik Kurulu; Cumhurbaşkanının başkanlığında, Cumhurbaşkanı yardımcıları, Adalet, Millî Savunma, İçişleri, Dışişleri Bakanları, Genelkurmay Başkanı, Kara, Deniz ve Hava kuvvetleri komutanlarından kurulur. Gündemin özelliğine göre Kurul toplantılarına ilgili bakan ve kişiler çağrılıp görüşleri alınabilir. Milli Güvenlik Kurulunun gündemi; Cumhurbaşkanı yardımcıları ve Genelkurmay Başkanının önerileri dikkate alınarak Cumhurbaşkanınca düzenlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86252"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0023",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 19",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "19"
+   }
+  ],
+  "soru": "Olağan dönemde toplu işlenen bir suç nedeniyle yakalanan kişinin en yakın mahkemeye gönderilmesi için altı saat gerekmektedir. Görevli, kişinin yakınlarına da mahkemeye varıldığında haber vermeyi planlamaktadır.\n\n**Türkiye Cumhuriyeti Anayasasına göre hâkim önüne çıkarma süresi ve yakınlara bildirim bakımından hangi işlem doğrudur?**",
+  "dogru": [
+   "Gerekli yol süresi dört günün dışında tutulur, yakınlara derhal bildirilir."
+  ],
+  "yanlis": [
+   "Gerekli yol süresi dört günün içinde sayılır, yakınlara derhal bildirilir.",
+   "Gerekli yol süresi dört günün dışında tutulur, yakınlara mahkemeye varıldığında bildirilir.",
+   "Gerekli yol süresi kırk sekiz saatin dışında tutulur, yakınlara derhal bildirilir.",
+   "Gerekli yol süresi kırk sekiz saate katılır, yakınlara hâkim önüne çıkıldığında bildirilir."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 19. maddesi toplu suçta dört günlük üst sınırın hesabından zorunlu yolculuğu çıkarır. Kırk sekiz saatlik genel sınır bu olaya uygulanmaz. Yakalanmanın yakınlara duyurulması ayrı bir yükümlülüktür ve yolculuğun bitmesini bekleyemez.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik birinci cümle: 3/10/2001-4709/4 md.) Yakalanan veya tutuklanan kişi, tutulma yerine en yakın mahkemeye gönderilmesi için gerekli süre hariç en geç kırksekiz saat ve toplu olarak işlenen suçlarda en çok dört gün içinde hâkim önüne çıkarılır. Kimse, bu süreler geçtikten sonra hakim kararı olmaksızın hürriyetinden yoksun bırakılamaz. Bu süreler olağanüstü hal (…) ve savaş hallerinde uzatılabilir. (Değişik fıkra: 3/10/2001-4709/4 md.) Kişinin yakalandığı veya tutuklandığı, yakınlarına derhal bildirilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86256"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0024",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 108",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "108"
+   }
+  ],
+  "soru": "Bir kamu kuruluşunun dört ayrı şirketteki sermaye payları yüzde 49, 50, 51 ve 60’tır. Kalan payların tamamı özel kişilere aittir. Cumhurbaşkanı bu şirketlerin incelenmesini istemiştir.\n\n**Türkiye Cumhuriyeti Anayasasına göre hangi iki şirketteki kamu payları, Devlet Denetleme Kurulunun görev alanı için öngörülen sermaye koşulunu karşılar?**",
+  "dogru": [
+   "Yüzde 51 ve yüzde 60"
+  ],
+  "yanlis": [
+   "Yüzde 49 ve yüzde 50",
+   "Yüzde 49 ve yüzde 51",
+   "Yüzde 50 ve yüzde 51",
+   "Yüzde 50 ve yüzde 60"
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 108. maddesi kamu kurumlarının sermayedeki payının yarıyı aşmasını arar. Yüzde 49 sınırın altında kalır, yüzde 50 ise tam yarıya karşılık gelir. Yüzde 51 ve yüzde 60 bu eşiği aşar. Denetim için sermayenin tümünün kamuda bulunması gerekmez.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İdarenin hukuka uygunluğunun, düzenli ve verimli şekilde yürütülmesinin ve geliştirilmesinin sağlanması amacıyla, Cumhurbaşkanlığına bağlı olarak kurulan Devlet Denetleme Kurulu, Cumhurbaşkanının isteği üzerine, tüm kamu kurum ve kuruluşlarında ve sermayesinin yarısından fazlasına bu kurum ve kuruluşların katıldığı her türlü kuruluşta, kamu kurumu niteliğinde olan meslek kuruluşlarında, her düzeydeki işçi ve işveren meslek kuruluşlarında, kamuya yararlı derneklerle vakıflarda, her türlü idari soruşturma, inceleme, araştırma ve denetlemeleri yapar. (…) yargı organları, Devlet Denetleme Kurulunun görev alanı dışındadır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
