@@ -228,10 +228,10 @@ function klavyeCiz(ctx: CanvasRenderingContext2D, u: number, duzen: KlavyeDuzeni
 export const ELLER_AYAR = '657:onparmak:eller';
 export function ellerAcik() { try { return localStorage.getItem(ELLER_AYAR) !== '0'; } catch { return true; } }
 
-// Her parmağın sabit rengi (sol ve sağ aynı). Koyu temada mavi kullanılmaz.
+// Her parmağın sabit rengi (sol ve sağ aynı). Koyu temanın mavisizlik kuralı arka plan içindir; vurgu mavi olabilir.
 const PARMAK_RENGI: Record<string, [string, string]> = {
   serce: ['#7b3fbf', '#b58cf0'], yuzuk: ['#c2610f', '#f0a054'], orta: ['#1d7a52', '#79e0ac'],
-  isaret: ['#a51236', '#e0506e'], bas: ['#6f6863', '#a8a19b'],
+  isaret: ['#1f5fbf', '#6ea8ff'], bas: ['#6f6863', '#a8a19b'],
 };
 export function parmakTemasi(tema: Tema, parmak: number): Tema {
   const ad = ['', 'serce', 'yuzuk', 'orta', 'isaret', 'bas', 'isaret', 'orta', 'yuzuk', 'serce'][parmak];
