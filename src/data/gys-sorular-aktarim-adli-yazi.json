@@ -1,0 +1,272 @@
+[
+ {
+  "id": "akt-adli-yazi-bam-0001",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 70",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "70"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi adalet komisyonu yazı işleri müdürü, zorunlu kayıtları denetlemektedir. Özlük, karar, personel nöbet, duyuru, hâkim bilgi, komisyon gündem, bilirkişi listesi ve dava işleri kayıtları açılmıştır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre müdürün listeyi tamamlamak için açtırması gereken üç kayıt hangisidir?**",
+  "dogru": [
+   "Genelge ve görüş, fazla ve esnek çalışma, sınav"
+  ],
+  "yanlis": [
+   "Genelge ve görüş, fazla ve esnek çalışma, lojman",
+   "Hâkim ve savcı adayları, fazla ve esnek çalışma, sınav",
+   "Genelge ve görüş, avukat stajyerleri, sınav",
+   "Genelge ve görüş, fazla ve esnek çalışma, tasdik şerhi"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 70. maddesi bölge adliye mahkemesi komisyonu için on bir kayıt sayar. Açılan sekiz kayıt arasında genelge ve görüşler, fazla ve esnek çalışma ve sınavlar için ayrılan kayıtlar eksiktir. Lojman kaydı bu listedeki sınav kaydının yerini tutmaz.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 70 – (1) Komisyon yazı işleri müdürlüğünde; a) Özlük kaydı, b) Karar kaydı, c) Personel nöbet kaydı, ç) Genelge ve görüş kaydı, d) Duyuru kaydı, e) Fazla ve esnek çalışma kaydı, f) Hâkim bilgi kaydı, g) Komisyon gündem kaydı, ğ) Bilirkişi listesi kaydı, h) Sınav kaydı, ı) Dava işleri kaydı, tutulması zorunludur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86036",
+   "KS:86037",
+   "KS:86038"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0002",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 72, 78",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "72"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "78"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi adalet komisyonunda bir görevli, gündemin kimlere dağıtıldığını ve işin görüşülme sonucunu işleyecektir. Ardından farklı toplantılarda verilen kararları ilgili kayda aktaracaktır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre görevli ilk işlemde hangi kaydı, ikinci işlemde hangi sıralamayı kullanmalıdır?**",
+  "dogru": [
+   "Komisyon gündem kaydını ve karar tarihlerini"
+  ],
+  "yanlis": [
+   "Karar kaydını ve kararların evrak numaralarını",
+   "Komisyon gündem kaydını ve ilgililerin soyadlarını",
+   "Karar kaydını ve gündemin dağıtıldığı tarihleri",
+   "Komisyon gündem kaydını ve kararların gönderildiği yerleri"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 78. maddesi dağıtım ve görüşme sonucunu komisyon gündem kaydına bağlar. Kararların sırasını ise 72. madde uyarınca verildikleri tarih belirler. Evrak numarasının karar kaydında ayrı bir sütunu bulunması sıralamanın da bu numaraya göre yapılacağı anlamına gelmez.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 72 – (1) Komisyonca verilen kararların tarih sırasına göre tutulduğu kayıttır. (2) Bu kayıt; sıra numarası, evrak numarası, gönderildiği yer, alındığı tarih, ilgilinin adı ve soyadı sütunlarından oluşur. Madde 78 – (1) Komisyon gündemine ilişkin bilgilerin tutulduğu kayıttır. (2) Bu kayıt; gündemin dağıtıldığı tarih ve kişiler ile konusu, görüşülme tarihi ve sonucu sütunlarından oluşur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86042",
+   "KS:86049"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0003",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 73, 76",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "73"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "76"
+   }
+  ],
+  "soru": "Başka bir birimden bölge adliye mahkemesi adalet komisyonu emrine görevlendirilen memurun nöbet yeri değişmiştir. Memura ayrıca fazla çalışması karşılığında izin verilmiştir. Atamasını bu komisyon yapmamıştır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre nöbet yeri değişikliği ve fazla çalışma karşılığındaki izin __sırasıyla__ hangi kayıtlara işlenir?**",
+  "dogru": [
+   "Personel nöbet kaydına ve fazla ve esnek çalışma kaydına"
+  ],
+  "yanlis": [
+   "Özlük kaydına ve personel nöbet kaydına",
+   "Fazla ve esnek çalışma kaydına ve personel nöbet kaydına",
+   "Personel nöbet kaydına ve komisyon gündem kaydına",
+   "Komisyon gündem kaydına ve fazla ve esnek çalışma kaydına"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 73 ve 76. maddeleri komisyon emrine görevlendirilenleri de kapsar. Nöbet yerindeki değişikliği nöbet listesi üzerinden izlemek gerekir. Memurun ek çalışması nedeniyle kullandığı izin ise çalışma süresi ve ücretle aynı kayıtta gösterilir.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 73 – (1) Ataması komisyonca yapılan ya da komisyon emrinde görevlendirilen personelin nöbet listesinin tutulduğu kayıttır. (2) Bu kayıt; ilgili personelin adı, soyadı, sicil numarası, görev yeri ile nöbet yeri, zamanı ve nöbet değişiklikleri sütunlarından oluşur. Madde 76 – (1) Ataması komisyon tarafından yapılan ya da komisyon emrinde görevlendirilen personelin fazla ve esnek çalışmasına ilişkin bilgilerin tutulduğu kayıttır. (2) Bu kayıt; ilgili personelin adı, soyadı, sicil numarası, fazla çalışma yapılan tarih, süre ile esnek çalışmanın türü, süresi, ödenen fazla çalışma ücreti ve verilen izin sütunlarından oluşur.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adli-yazi-bam-0004",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 74, 75",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "74"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "75"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi adalet komisyonuna Adalet Bakanlığından bir genelge ve başka bir bakanlıktan adlî teşkilâta iletilmesi gereken bir duyuru gelmiştir. Görevli, her iki kayıtta tarih ve konu sütunlarını doldurmuştur.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre ilgili maddelerde açıkça sayılan diğer sütunlar hangi seçenekte doğru gösterilmiştir?**",
+  "dogru": [
+   "Genelgede sıra numarası ve çıkaran birim, duyuruda gönderen birim"
+  ],
+  "yanlis": [
+   "Genelgede gönderen birim, duyuruda sıra numarası ve çıkaran birim",
+   "Genelgede evrak numarası ve gönderen birim, duyuruda dağıtım tarihi",
+   "Genelgede çıkaran birim, duyuruda sıra numarası ve gönderen birim",
+   "Genelgede sıra numarası ve dağıtım tarihi, duyuruda çıkaran birim"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 74. maddesi genelgenin sıra numarası ile onu çıkaran birimin kaydedilmesini ister. Duyurular için 75. maddede tarih ve konuya eklenen bilgi gönderen birimdir. Sıra numarasını duyuruya taşımak iki kaydın sütunlarını karıştırır.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 74 – (1) Bakanlık ve Kurul tarafından çıkarılan genelge ve görüşlerin tutulduğu kayıttır. (2) Bu kayıt; genelge ve görüşlerin sıra numarası, tarihi ve konusuyla çıkaran birim sütunlarından oluşur. Madde 75 – (1) Bakanlıklar, Kurul ya da diğer kamu kurum veya kuruluşları tarafından çıkarılıp, adlî teşkilâta duyurulmasına gerek görülen duyuruların tutulduğu kayıttır. (2) Bu kayıt; duyurunun, tarihi ve konusuyla gönderen birim sütunlarından oluşur.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adli-yazi-bam-0005",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 79, 80",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "79"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "80"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi adalet komisyonunda bilirkişi listesi kaydı ile sınav kaydının sütunları karşılaştırılmaktadır. Ortak alanlar tek bir çizelgede gösterilecektir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre hangi iki bilgi her iki kayıtta da açıkça sayılmıştır?**",
+  "dogru": [
+   "Kimlik ve iletişim bilgileri"
+  ],
+  "yanlis": [
+   "Öğrenim durumu ve kimlik bilgileri",
+   "İletişim bilgileri ve merkezî sınav puanı",
+   "Mesleki tecrübe ve sınav sonucu",
+   "Kimlik bilgileri ve uzmanlık alanı"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 79 ve 80. maddeler iki kayıtta da kişinin tanınmasını ve kendisine ulaşılmasını sağlayan bilgileri arar. Öğrenim durumu bilirkişi listesine, merkezî sınav puanı ise sınav kaydına özgüdür. Kimlik bilgisiyle birlikte öğrenim durumunu seçmek bu ayrımı gözden kaçırır.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 79 – (1) Komisyon tarafından her yıl için oluşturulan bilirkişi listelerinin tutulduğu kayıttır. (2) Bu kayıt; ilgililerin kimlik ve iletişim, uzmanlık alanı, mesleki tecrübe, öğrenim durumu, adlî sicil ve arşiv, meslekten men, bilirkişilik listesinden çıkarılma, ikamet ve iş yeri bilgileri ile yemin tutanağı ve IBAN numarası sütunlarından oluşur. Madde 80 – (1) İlk defa Devlet memurluğuna atanacaklar için yapılacak sınavlar ile görevde yükselme ve unvan değişikliği gibi sınavlara ilişkin bilgilerin tutulduğu kayıttır. (2) Bu kayıt; ilgililerin kimlik bilgileri, merkezî sınav puanı, iletişim bilgileri, sınavın konusu, türü, yeri, zamanı, sonucu ve sınavın niteliği sütunlarından oluşur.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adli-yazi-bam-0006",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 80, 81",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "80"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "81"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi adalet komisyonunun yürüttüğü unvan değişikliği sınavının sonucuna karşı dava açılmıştır. Komisyonun taraf olduğu bu davada istinaf incelemesi bitmiş ve karar uygulanmıştır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre sınav sonucu ile istinaf sonucu ve kararın uygulanmasına ilişkin bilgiler nasıl kaydedilir?**",
+  "dogru": [
+   "Sınav sonucu sınav kaydına, diğer iki bilgi dava işleri kaydına işlenir."
+  ],
+  "yanlis": [
+   "Sınav ve istinaf sonuçları sınav kaydına, uygulama bilgisi karar kaydına işlenir.",
+   "Sınav sonucu karar kaydına, diğer iki bilgi komisyon gündem kaydına işlenir.",
+   "Sınav ve istinaf sonuçları dava işleri kaydına, uygulama bilgisi özlük kaydına işlenir.",
+   "Sınav sonucu sınav kaydına, diğer iki bilgi karar kaydına işlenir."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 80. maddesi unvan değişikliği sınavının sonucunu sınav kaydı kapsamında tutar. Komisyonun taraf olduğu uyuşmazlıkta kanun yolunun sonucu ve ilamın nasıl uygulandığı 81. madde gereğince dava işleri kaydında izlenir. Davaya konu olması sınav sonucunun kaydedileceği yeri değiştirmez.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 80 – (1) İlk defa Devlet memurluğuna atanacaklar için yapılacak sınavlar ile görevde yükselme ve unvan değişikliği gibi sınavlara ilişkin bilgilerin tutulduğu kayıttır. (2) Bu kayıt; ilgililerin kimlik bilgileri, merkezî sınav puanı, iletişim bilgileri, sınavın konusu, türü, yeri, zamanı, sonucu ve sınavın niteliği sütunlarından oluşur. Madde 81 – (1) Komisyonun taraf olduğu davalara ilişkin bilgilerin tutulduğu kayıttır. (2) Bu kayıt; davaya bakan mahkeme, esas numarası, davacı, davalı ve varsa vekilleri, davanın konusu ve açıldığı tarih, dava dilekçesinin tebliğ tarihi, cevap dilekçesi tarihi, yürütmeyi durdurma kararı tarihi, karar ve tarihi, karar numarası, itiraz, istinaf ve temyiz tarihi, kanun yolu sonuçları ile kararın uygulama bilgileri sütunlarından oluşur.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adli-yazi-bam-0007",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 78, 84",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "78"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "84"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi adalet komisyonu bir toplantıda gündemin personel bölümündeki bir işi tamamlayamamıştır. Sonraki toplantı için farklı bölümlerde yeni işler de bulunmaktadır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre tamamlanamayan iş yeni gündemde nereye alınır ve görüşme sonucu hangi kayıtta izlenir?**",
+  "dogru": [
+   "Kendi bölümünün ilk sırasına alınır, komisyon gündem kaydında izlenir."
+  ],
+  "yanlis": [
+   "Bütün bölümlerin ardından gündemin sonuna alınır, komisyon gündem kaydında izlenir.",
+   "Kendi bölümünün son sırasına alınır, komisyon gündem kaydında izlenir.",
+   "Kendi bölümünün ilk sırasına alınır, personelin özlük kaydında izlenir.",
+   "Yeni işlerden sonraki ilk boş sıraya alınır, özlük kaydında izlenir."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 84. maddesi yarım kalan işe ait olduğu bölüm içinde öncelik tanır. Bu nedenle yeni personel işleri o işin önüne geçmez. Görüşmenin sonucu ise 78. madde uyarınca gündemin dağıtım ve görüşme bilgileriyle birlikte izlenir.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 78 – (1) Komisyon gündemine ilişkin bilgilerin tutulduğu kayıttır. (2) Bu kayıt; gündemin dağıtıldığı tarih ve kişiler ile konusu, görüşülme tarihi ve sonucu sütunlarından oluşur. Madde 84 – (1) Toplantı gündemi, toplantıdan en az bir gün önce üyelere dağıtılır. (2) Gündem, başkan tarafından işin önemine, ivedi veya süreli oluşuna göre belirlenir. (3) Gündem, toplantının yapılacağı gün ve saati, görüşülecek işleri ve sırasını gösterir. (4) Gündemde olup tamamlanmayan işler, bir sonraki gündemin kendi bölümünde ilk sırada yer alır. (5) Gündemde değişiklik yapılması komisyon kararı ile olur. Gündemin düzenlenmesinden sonra ortaya çıkan ivedi ve süreli işlerin gündeme alınması, işlerden birinin sırasından önce veya sonra görüşülmesi, ertelenmesi ya da gündemden çıkarılması başkan veya üyelerce istenebilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ }
+]
