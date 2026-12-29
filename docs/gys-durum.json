@@ -2,22 +2,22 @@
   "tarih": "2026-12-30",
   "testNotu": null,
   "toplam": {
-    "toplam": 39375,
+    "toplam": 39384,
     "aktif": 18414,
-    "pasif": 20961,
+    "pasif": 20970,
     "ajanKuyruk": 0,
     "benzersizAktif": 18414
   },
   "paketDogrulama": {
     "aktif": 18414,
-    "kaynakSha256": "ad3d8d50d4e958c3ebd865a85d54ddc8bd3f8a4fda01e287b006a6a7e5b6b1ad",
-    "paketSha256": "ad3d8d50d4e958c3ebd865a85d54ddc8bd3f8a4fda01e287b006a6a7e5b6b1ad"
+    "kaynakSha256": "f6a38599c35ac1ebf130cb192a21652fe56ae8eef55a547b18e26fa2ab511549",
+    "paketSha256": "f6a38599c35ac1ebf130cb192a21652fe56ae8eef55a547b18e26fa2ab511549"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1112,
     "(belirtilmemiş)": 1593,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 1473,
+    "puanlama-bekliyor": 1482,
     "sistemde-tekrar": 418,
     "kapsam-disi": 167,
     "yeniden-inceleme-bekliyor": 588,
@@ -130,13 +130,13 @@
     },
     {
       "dosya": "gys-sorular-aktarim-2577-iyuk.json",
-      "toplam": 111,
+      "toplam": 120,
       "aktif": 31,
-      "pasif": 80,
+      "pasif": 89,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 5,
-        "puanlama-bekliyor": 75
+        "puanlama-bekliyor": 84
       }
     },
     {
