@@ -2377,5 +2377,546 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5302-061",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 34",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "34"
+   }
+  ],
+  "soru": "İl genel meclisinin bir üyesi hakkında göreviyle ilgili suç iddiasıyla soruşturma açılmıştır. Üyenin durumunu izleyen birim, kesin hükümden önce uygulanabilecek önlemi ve inceleme takvimini belirleyecektir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre hangi geçici önlem uygulanabilir ve önlem hangi aralıkla gözden geçirilir?**",
+  "dogru": [
+   "Görevden uzaklaştırma, iki ayda bir"
+  ],
+  "yanlis": [
+   "Görevden uzaklaştırma, üç ayda bir",
+   "Görevden uzaklaştırma, altı ayda bir",
+   "Üyelik yetkilerini sınırlama, iki ayda bir",
+   "Oy hakkını askıya alma, ayda bir"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 34. maddesi görevle ilgili soruşturma açıldığında geçici olarak görevden uzaklaştırmaya imkân tanır. İki aylık süre önlemin sona erme tarihi değil, yeniden değerlendirme aralığıdır. Sürdürülmesinde kamu yararı kalmamışsa önlem kaldırılır.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 34 – Görevleriyle ilgili bir suç nedeniyle haklarında soruşturma veya kovuşturma açılan il özel idaresi organları veya bu organların üyeleri, geçici bir önlem olarak kesin hükme kadar görevden uzaklaştırılabilir. Görevden uzaklaştırma önlemi iki ayda bir gözden geçirilir. Devamında kamu yararı bakımından yarar görülmeyen görevden uzaklaştırma önlemi kaldırılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85846",
+   "KS:85847"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-062",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 35",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "35"
+   }
+  ],
+  "soru": "İlin hizmet ihtiyaçları değiştiği için norm kadroya uygun biçimde oluşturulmuş iki ek birimin birleştirilmesi planlanmaktadır. Bir ilçede de özel idare teşkilatı kurulması düşünülmektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre birleştirme kararını kim verir ve kurulacak ilçe teşkilatı kime bağlanır?**",
+  "dogru": [
+   "İl genel meclisi ve kaymakam"
+  ],
+  "yanlis": [
+   "İl genel meclisi ve genel sekreter",
+   "İl encümeni ve kaymakam",
+   "Vali ve il genel meclisi başkanı",
+   "İl encümeni ve genel sekreter"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 35. maddesi ihtiyaca göre kurulan ek birimleri birleştirme kararını il genel meclisine bırakır. İlçedeki özel idare teşkilatı kaymakama bağlanır. Genel sekreterin il düzeyindeki hizmetleri yönetmesi bu bağlılığı değiştirmez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 35 – İl özel idaresi teşkilatı; genel sekreterlik, malî işler, sağlık, tarım, imar, insan kaynakları, hukuk işleri birimlerinden oluşur. İlin nüfusu, fiziki ve coğrafi yapısı, ekonomik, sosyal, kültürel özellikleri ile gelişme potansiyeli dikkate alınarak norm kadro sistemine ve ihtiyaca göre oluşturulacak diğer birimlerin kurulması, kaldırılması veya birleştirilmesi il genel meclisinin kararıyla olur. Bu birimler büyükşehir belediyesi olan illerde daire başkanlığı ve müdürlük, diğer illerde müdürlük şeklinde kurulur. İlçelerde, özel idare işlerini yürütmek amacıyla kaymakama bağlı ilçe özel idare teşkilâtı oluşturulabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85848",
+   "KS:85851"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-063",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 35",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "35"
+   }
+  ],
+  "soru": "Nüfusu 640.000 olan bir ilde üç genel sekreter yardımcılığı kadrosu açılması önerilmiştir. Teklif dosyasına ayrıca genel sekreterin hizmetlerin yürütülmesinden kime karşı sorumlu olduğu yazılacaktır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre en fazla kaç yardımcılık kadrosu açılabilir ve genel sekreter kime karşı sorumludur?**",
+  "dogru": [
+   "İki kadro, valiye"
+  ],
+  "yanlis": [
+   "Üç kadro, valiye",
+   "Dört kadro, valiye",
+   "İki kadro, il encümenine",
+   "Üç kadro, il genel meclisine"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 35. maddesinde üç milyon nüfusa kadar olan iller için yardımcılık sayısı ikiyle sınırlanır. İhtiyaç bildirilmesi üçüncü kadroyu açmaya yetmez. Genel sekreter yürüttüğü hizmetlerden valiye karşı sorumludur.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Genel sekreter yukarıda belirtilen hizmetlerin yürütülmesinden valiye karşı sorumludur. Toplam nüfusu 3.000.000'a kadar olan illerde, ihtiyaca göre en fazla iki, nüfusu bunun üzerinde olan illerde en fazla dört genel sekreter yardımcılığı kadrosu ihdas edilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85850"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-064",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 36",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "36"
+   }
+  ],
+  "soru": "İl özel idaresi, belirlenmiş norm kadro standartlarına göre kendi kadro çalışmasını dışarıdan hizmet alarak yaptırmak istemektedir. Ardından özel atama usulü bulunmayan bir memur kadrosuna atama yapılacaktır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre norm kadro çalışmasını yaptırmaya ve personeli atamaya sırasıyla kim yetkilidir?**",
+  "dogru": [
+   "İl özel idaresi ve vali"
+  ],
+  "yanlis": [
+   "İl özel idaresi ve genel sekreter",
+   "İçişleri Bakanlığı ve vali",
+   "İl encümeni ve genel sekreter",
+   "İçişleri Bakanlığı ve il genel meclisi"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 36. maddesi standartları belirleme işiyle bunları uygulayarak kadro çalışması yapmayı ayırır. İl özel idaresi kendi çalışmasını yapabilir veya yaptırabilir. Atamayı vali yapar, meclise ilk toplantıda bilgi verilir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 36 – Norm kadro ilke ve standartları İçişleri Bakanlığı ve Devlet Personel Başkanlığı tarafından müştereken belirlenir. Bu ilke ve standartlar çerçevesinde norm kadro çalışmasını il özel idaresi yapar veya yaptırır. İl özel idaresi personeli, vali tarafından atanır ve ilk toplantıda il genel meclisinin bilgisine sunulur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85852",
+   "KS:85853"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-065",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 36",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "36"
+   }
+  ],
+  "soru": "İl özel idaresinde genel sekreterlik kadrosu boşalmıştır. Personel birimi, diğer memur atamalarında olduğu gibi valinin tek başına atama işlemini tamamlayacağını düşünmektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre genel sekreterin atanmasında teklifi ve onayı sırasıyla kim verir?**",
+  "dogru": [
+   "Vali ve İçişleri Bakanı"
+  ],
+  "yanlis": [
+   "Genel sekreter yardımcısı ve vali",
+   "İl genel meclisi ve vali",
+   "İl encümeni ve İçişleri Bakanı",
+   "Vali ve il genel meclisi başkanı"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 36. maddesi genel sekreterlik için ayrı bir atama usulü öngörür. Vali teklifte bulunur, onayı İçişleri Bakanı verir. Personeli atama konusundaki genel yetki bu kadroda tek başına yeterli olmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İl özel idaresi personeli, vali tarafından atanır ve ilk toplantıda il genel meclisinin bilgisine sunulur. (Ek fıkra: 24/10/2011-KHK-661/62 md.) Genel sekreter, valinin teklifi ve İçişleri Bakanının onayı ile atanır ve aynı usulle görevden alınır. Büyükşehir belediyesi bulunan illerde genel sekreter kadrosuna atananlar, genel idare hizmetleri sınıfına dahil bakanlık genel müdürleri, genel sekreter yardımcısı kadrosuna atananlar bakanlık bağımsız daire başkanları, 1. hukuk müşaviri ve daire başkanı kadrosuna atananlar ise bakanlık daire başkanları için ilgili mevzuatında öngörülen ek gösterge, makam, görev ve temsil tazminatları ile 657 sayılı Devlet Memurları Kanununun 152 nci maddesi uyarınca ödenen zam ve tazminatlardan aynen yararlanırlar; diğer illerde ise genel sekreter kadrosuna atananlar genel idare hizmetleri sınıfına dahil bakanlık bağımsız daire başkanları, genel sekreter yardımcısı kadrosuna atananlar ise genel idare hizmetleri sınıfına dahil bakanlık daire başkanları için ilgili mevzuatında öngörülen ek gösterge, makam, görev ve temsil tazminatları ile 657 sayılı Devlet Memurları Kanununun 152 nci maddesi uyarınca ödenen zam ve tazminatlardan aynı usul ve esaslar dahilinde yararlanırlar. Genel sekreter olarak atananların bu görevde geçen süreleri mesleki kıdemlerinde geçmiş sayılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85854"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-066",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 36",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "36"
+   }
+  ],
+  "soru": "Büyükşehir belediyesi bulunmayan bir ilde genel sekreter ile yardımcısının ek göstergeleri için karşılaştırma yapılmaktadır. İki kadroya da aynı bakanlık unvanının esas alınması önerilmiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre genel sekreter ve yardımcısı için sırasıyla hangi bakanlık unvanları esas alınır?**",
+  "dogru": [
+   "Bağımsız daire başkanı ve daire başkanı"
+  ],
+  "yanlis": [
+   "Genel müdür ve bağımsız daire başkanı",
+   "Daire başkanı ve bağımsız daire başkanı",
+   "Bağımsız daire başkanı ve genel müdür yardımcısı",
+   "Genel müdür yardımcısı ve daire başkanı"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 36. maddesinin diğer illere ilişkin hükmünde genel sekreter için bakanlık bağımsız daire başkanının ek göstergesi esas alınır. Yardımcı için karşılık bakanlık daire başkanıdır. Genel müdür unvanını esas almak iki il grubuna ilişkin düzenlemeleri karıştırır.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek fıkra: 24/10/2011-KHK-661/62 md.) Genel sekreter, valinin teklifi ve İçişleri Bakanının onayı ile atanır ve aynı usulle görevden alınır. Büyükşehir belediyesi bulunan illerde genel sekreter kadrosuna atananlar, genel idare hizmetleri sınıfına dahil bakanlık genel müdürleri, genel sekreter yardımcısı kadrosuna atananlar bakanlık bağımsız daire başkanları, 1. hukuk müşaviri ve daire başkanı kadrosuna atananlar ise bakanlık daire başkanları için ilgili mevzuatında öngörülen ek gösterge, makam, görev ve temsil tazminatları ile 657 sayılı Devlet Memurları Kanununun 152 nci maddesi uyarınca ödenen zam ve tazminatlardan aynen yararlanırlar; diğer illerde ise genel sekreter kadrosuna atananlar genel idare hizmetleri sınıfına dahil bakanlık bağımsız daire başkanları, genel sekreter yardımcısı kadrosuna atananlar ise genel idare hizmetleri sınıfına dahil bakanlık daire başkanları için ilgili mevzuatında öngörülen ek gösterge, makam, görev ve temsil tazminatları ile 657 sayılı Devlet Memurları Kanununun 152 nci maddesi uyarınca ödenen zam ve tazminatlardan aynı usul ve esaslar dahilinde yararlanırlar. Genel sekreter olarak atananların bu görevde geçen süreleri mesleki kıdemlerinde geçmiş sayılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85855",
+   "KS:85856"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-067",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 36",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "36"
+   }
+  ],
+  "soru": "İki genel sekreterin görevi sona ermiştir. İlki aynı il özel idaresinde çalışırken, ikincisi başka bir kamu kurumunda çalışırken genel sekreter olmuştur. İkisi de mülki idare amiri değildir ve ikinci kişinin eski kadrosu boştur.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre ilk kişi hangi kadroya atanır ve ikinci kişinin eski kurumuna atanması için tanınan süre nedir?**",
+  "dogru": [
+   "Uzman kadrosu, bir ay"
+  ],
+  "yanlis": [
+   "Uzman kadrosu, on beş gün",
+   "Uzman kadrosu, iki ay",
+   "Önceki kadrosu, bir ay",
+   "Önceki kadrosu, on beş gün"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 36. maddesi kurum içinden gelen kişi için il özel idaresindeki uzman kadrosunu öngörür. Diğer kişi bir ay içinde önceki kurumundaki kadrosuna veya eşdeğerine atanır. On beş günlük başvuru süresi geçici görevlendirmeden dönen memurlara ilişkindir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek fıkra: 24/10/2011-KHK-661/62 md.) İl özel idaresinde görev yapmakta iken genel sekreterliğe atananlar görevlerinin sona ermesinden itibaren il özel idaresinde bulunan uzman kadrosuna atanırlar. Diğer kurumlarda görev yapmakta iken genel sekreterliğe atananlar ise görevlerinin sona ermesinden itibaren, en son görev yaptıkları kurumdaki kadrolarına veya eşdeğer bir kadroya bir ay içinde atanırlar. Ayrıldıkları kadronun dolu olması ve eşdeğer kadronun bulunmaması halinde genel sekreterlikten önceki hizmet sınıfında durumlarına uygun bir göreve, bunun da mümkün olmaması halinde il özel idaresinde bulunan uzman kadrosuna atanırlar. Uzman olarak atananlar, doğrudan genel sekretere bağlı olarak çalışırlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85857",
+   "KS:85858"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-068",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 36",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "36"
+   }
+  ],
+  "soru": "Bir kamu kurumundaki memur, il özel idaresinde birim müdürü olarak görevlendirilebilmek için gereken kıdem ve öğrenim koşullarını taşımaktadır. Vali görevlendirmeyi talep etmiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre valinin talebine ek olarak hangi iki irade açıklaması birlikte aranır?**",
+  "dogru": [
+   "Memurun isteği ve kurumunun muvafakati"
+  ],
+  "yanlis": [
+   "Memurun isteği ve il encümeninin onayı",
+   "Kurumunun muvafakati ve meclis başkanının onayı",
+   "Genel sekreterin teklifi ve memurun isteği",
+   "Kurumunun muvafakati ve genel sekreterin teklifi"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 36. maddesi valinin talebi yanında memurun görevi istemesini ve çalıştığı kurumun buna izin vermesini arar. Kıdem ve öğrenim şartlarının sağlanması bu iki gereği ortadan kaldırmaz. Encümen kararı memurun kurumunun vereceği iznin yerine geçmez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Kamu kurum ve kuruluşlarında istihdam edilmekte olan memurlar, valinin talebi, kendilerinin isteği ve kurumlarının muvafakatiyle il özel idarelerinin birim müdürü ve üstü yönetici kadrolarında görevlendirilebilirler. Bu şekilde görevlendirmelerde 657 sayılı Devlet Memurları Kanununun 68 inci maddesinin (B) bendinde öngörülen şartlar dikkate alınır. İl özel idarelerinde bu şekilde istihdam edilen kamu kurum ve kuruluşları personeli kurumlarından izinli sayılırlar. Bu personelin görevlendirildikleri süre zarfındaki, görevlendirildikleri kadroya ait her türlü malî hakları ile kurumları tarafından karşılanması gereken sosyal güvenlik ve benzeri diğer hakları il özel idaresi tarafından ödenir. İzinli oldukları müddet, terfi ve emekliliklerinde hesaba katılır ve terfi haklarını kazananlar başkaca bir işleme lüzum kalmaksızın terfi ettirilirler. Bu şekilde görevlendirilenler, görevlendirme süresinin sona ermesinden itibaren onbeş gün içerisinde yazılı olarak eski kurumlarına başvurmaları halinde en geç bir ay içerisinde kadrolarında göreve başlatılırlar, kadroları kaldırılmış veya kadrolarına zorunlu sebeplerle atama yapılmış ise durumlarına uygun bir kadroya atanırlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85859"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-069",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 36",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "36"
+   }
+  ],
+  "soru": "İl özel idaresinde birim müdürü olarak görevlendirilen memurun görevlendirme süresi bitmiştir. Önceki kurumunda kadrosu korunmaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre görevlendirmenin bitiminden itibaren yazılı başvuru süresi ile süresinde başvuran memurun göreve başlatılması için öngörülen azami süre sırasıyla nedir?**",
+  "dogru": [
+   "On beş gün ve bir ay"
+  ],
+  "yanlis": [
+   "On gün ve bir ay",
+   "On beş gün ve iki ay",
+   "Bir ay ve on beş gün",
+   "On beş gün ve on beş gün"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 36. maddesi eski kuruma yazılı başvuru için görevlendirmenin bitişinden başlayarak on beş gün tanır. Süresinde başvuran memuru kurumu en geç bir ayda göreve başlatır. Bir aylık süreyi başvuruya ayırmak işlemlerin sırasını tersine çevirir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Kamu kurum ve kuruluşlarında istihdam edilmekte olan memurlar, valinin talebi, kendilerinin isteği ve kurumlarının muvafakatiyle il özel idarelerinin birim müdürü ve üstü yönetici kadrolarında görevlendirilebilirler. Bu şekilde görevlendirmelerde 657 sayılı Devlet Memurları Kanununun 68 inci maddesinin (B) bendinde öngörülen şartlar dikkate alınır. İl özel idarelerinde bu şekilde istihdam edilen kamu kurum ve kuruluşları personeli kurumlarından izinli sayılırlar. Bu personelin görevlendirildikleri süre zarfındaki, görevlendirildikleri kadroya ait her türlü malî hakları ile kurumları tarafından karşılanması gereken sosyal güvenlik ve benzeri diğer hakları il özel idaresi tarafından ödenir. İzinli oldukları müddet, terfi ve emekliliklerinde hesaba katılır ve terfi haklarını kazananlar başkaca bir işleme lüzum kalmaksızın terfi ettirilirler. Bu şekilde görevlendirilenler, görevlendirme süresinin sona ermesinden itibaren onbeş gün içerisinde yazılı olarak eski kurumlarına başvurmaları halinde en geç bir ay içerisinde kadrolarında göreve başlatılırlar, kadroları kaldırılmış veya kadrolarına zorunlu sebeplerle atama yapılmış ise durumlarına uygun bir kadroya atanırlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85860",
+   "KS:85861"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-070",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 36",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "36"
+   }
+  ],
+  "soru": "Genel sekreterlik görevi sona eren bir mülki idare amirinin hangi göreve atanacağı belirlenirken genel sekreterlikte geçirdiği sürenin kıdemden çıkarılması önerilmiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre bu süre mesleki kıdeme nasıl yansır ve İçişleri Bakanlığı yeni atamayı hangi sürede yapar?**",
+  "dogru": [
+   "Kıdeme sayılır, bir ay içinde"
+  ],
+  "yanlis": [
+   "Kıdeme sayılır, on beş gün içinde",
+   "Kıdeme sayılmaz, bir ay içinde",
+   "Kıdeme sayılır, iki ay içinde",
+   "Kıdeme sayılmaz, üç ay içinde"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 36. maddesi mülki idare amirinin genel sekreterlikte geçirdiği süreyi mesleki kıdemine ekler. Görev bitiminden itibaren bir ay içinde Bakanlık bu kıdeme uygun atama yapar. Geçici görevlendirmedeki on beş günlük başvuru kuralı bu atamaya uygulanmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Genel sekreter olarak atanan mülki idare amirlerinin bu görevde geçen süreleri meslekî kıdemlerinde geçmiş sayılır. Bu şekilde atananlar genel sekreterlik görevinin sona ermesinden itibaren bir ay içerisinde İçişleri Bakanlığı tarafından meslekî kıdemlerine uygun görevlere atanırlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85862"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-071",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 36",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "36"
+   }
+  ],
+  "soru": "Bir il özel idaresinde 140 memur, 20 sözleşmeli personel ve 40 işçi çalışmaktadır. Encümen başarı durumuna göre ikramiye ödenecek memurların listesini ve yıllık ödeme takvimini hazırlamaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre bir ödeme döneminde listeye en fazla kaç memur alınabilir ve yılda en çok kaç kez ikramiye ödenebilir?**",
+  "dogru": [
+   "14 memur, 2 kez"
+  ],
+  "yanlis": [
+   "20 memur, 2 kez",
+   "16 memur, 2 kez",
+   "14 memur, 3 kez",
+   "20 memur, 1 kez"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 36. maddesinde yüzde onluk sınır memur sayısına uygulanır. İşçiler ve sözleşmeliler eklenirse yirmi kişilik hatalı bir sonuç çıkar, oysa yüz kırk memurun onda biri on dörttür. Encümen bir yılda en fazla iki ödeme kararlaştırabilir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Sözleşmeli ve işçi statüsünde çalışanlar hariç olmak üzere il özel idaresi memurlarına, başarı durumlarına göre toplam memur sayısının %10’unu ve Devlet memurlarına uygulanan aylık katsayısının 20000 gösterge rakamı ile çarpımı sonucu bulunacak miktarı geçmemek üzere, çalıştıkları sürelerle (hastalık ve yıllık izinleri dahil) orantılı olarak, encümen kararı ile yılda en fazla iki kez ikramiye ödenebilir. Büyükşehir belediyelerinin olduğu yerlerde bu rakam 30000 olarak uygulanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85863",
+   "KS:85864"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-072",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 37",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "37"
+   }
+  ],
+  "soru": "Bir denetim ekibi, köy yolları bakım hizmetinin sonuçlarını önceden belirlenen kalite ölçütleriyle karşılaştırmış ve sahadan kanıt toplamıştır. Taslakta denetimin son adımı olarak il genel meclisinin görev alanının genişletilmesi önerilmiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre aşağıdakilerden hangisi ekibin bu aşamada yapması gereken iştir?**",
+  "dogru": [
+   "Sonuçları rapora bağlayıp ilgililere duyurmak"
+  ],
+  "yanlis": [
+   "İl genel meclisinin görev alanını yeniden belirlemek",
+   "Hizmetin yürütülmesini denetim birimine devretmek",
+   "Önceden belirlenen hedefleri sonuçlara göre değiştirmek",
+   "İncelenen birimin yetkilerini doğrudan genişletmek"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 37. maddesi değerlendirmeyi kanıtlara dayandırır ve bulguların raporlanarak ilgililere iletilmesini öngörür. Denetim, işleyişin geliştirilmesine rehberlik eder. Bu amaç ekibe meclisin görev alanını değiştirme yetkisi vermez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 37 – İl özel idarelerinin denetimi; faaliyet ve işlemlerinde hataların önlenmesine yardımcı olmak, çalışanların ve il özel idaresi teşkilâtının gelişmesine, yönetim ve kontrol sistemlerinin geçerli, güvenilir ve tutarlı duruma gelmesine rehberlik etmek amacıyla; hizmetlerin süreç ve sonuçlarını mevzuata, önceden belirlenmiş amaç ve hedeflere, performans ölçütlerine ve kalite standartlarına göre tarafsız olarak analiz etmek, karşılaştırmak ve ölçmek; kanıtlara dayalı olarak değerlendirmek, elde edilen sonuçları rapor hâline getirerek ilgililere duyurmaktır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85865"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-073",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 34",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "34"
+   }
+  ],
+  "soru": "Göreviyle ilgili bir suçtan dolayı görevden uzaklaştırılan il genel meclisi üyesi hakkında mahkûmiyet hükmü kesinleşmiştir. Suç, üyelikten düşürülmeyi gerektirmemektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre uygulanmış olan geçici önlem hakkında hangi işlem yapılır?**",
+  "dogru": [
+   "Görevden uzaklaştırma önlemi kaldırılır."
+  ],
+  "yanlis": [
+   "Önlem cezanın infazı bitene kadar sürdürülür.",
+   "Önlem ilk olağan seçime kadar devam eder.",
+   "Önlem üyelikten düşürme kararına çevrilir.",
+   "Önlemin kaldırılması genel affa kadar ertelenir."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 34. maddesi mahkûmiyetin görevden düşürülmeyi gerektirip gerektirmediğine bakar. Burada suç böyle bir sonuç doğurmadığından uzaklaştırma kaldırılır. Cezanın infazının tamamlanması veya genel af beklenmez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Soruşturma veya kovuşturma sebebiyle görevden uzaklaştırılan il özel idaresi organları veya bu organların üyeleri hakkında; 4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanuna göre soruşturma izni verilmemesi, takipsizlik, kamu davasının düşmesi veya beraat kararı verilmesi, davanın genel af ile ortadan kaldırılması veya görevden düşürülmeyi gerektirmeyen bir suçla mahkûm olunması durumunda görevden uzaklaştırma önlemi kaldırılır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5302-074",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 36",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "36"
+   }
+  ],
+  "soru": "Başka bir kamu kurumundan il özel idaresine yönetici olarak görevlendirilen bir memur, asıl kurumunda izinli sayıldığı süre içinde terfi hakkını kazanmıştır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre bu süre emeklilik hesabına girer mi ve terfi için ayrıca işlem gerekir mi?**",
+  "dogru": [
+   "Süre hesaba katılır, ek işlem gerekmez."
+  ],
+  "yanlis": [
+   "Süre hesaba katılır, kurum onayı gerekir.",
+   "Süre hesaba katılmaz, ek işlem gerekmez.",
+   "Süre hesaba katılmaz, encümen kararı gerekir.",
+   "Süre hesaba katılır, yazılı başvuru gerekir."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 36. maddesi görevlendirmede izinli geçen zamanı hem terfi hem emeklilik bakımından hizmete dâhil eder. Terfi hakkı doğduğunda ayrıca başvuru beklenmez. Görevlendirme başında alınan kurum izni terfi için yeniden aranmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Kamu kurum ve kuruluşlarında istihdam edilmekte olan memurlar, valinin talebi, kendilerinin isteği ve kurumlarının muvafakatiyle il özel idarelerinin birim müdürü ve üstü yönetici kadrolarında görevlendirilebilirler. Bu şekilde görevlendirmelerde 657 sayılı Devlet Memurları Kanununun 68 inci maddesinin (B) bendinde öngörülen şartlar dikkate alınır. İl özel idarelerinde bu şekilde istihdam edilen kamu kurum ve kuruluşları personeli kurumlarından izinli sayılırlar. Bu personelin görevlendirildikleri süre zarfındaki, görevlendirildikleri kadroya ait her türlü malî hakları ile kurumları tarafından karşılanması gereken sosyal güvenlik ve benzeri diğer hakları il özel idaresi tarafından ödenir. İzinli oldukları müddet, terfi ve emekliliklerinde hesaba katılır ve terfi haklarını kazananlar başkaca bir işleme lüzum kalmaksızın terfi ettirilirler. Bu şekilde görevlendirilenler, görevlendirme süresinin sona ermesinden itibaren onbeş gün içerisinde yazılı olarak eski kurumlarına başvurmaları halinde en geç bir ay içerisinde kadrolarında göreve başlatılırlar, kadroları kaldırılmış veya kadrolarına zorunlu sebeplerle atama yapılmış ise durumlarına uygun bir kadroya atanırlar.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
