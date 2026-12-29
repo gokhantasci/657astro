@@ -2,25 +2,25 @@
   "tarih": "2026-12-29",
   "testNotu": null,
   "toplam": {
-    "toplam": 38733,
-    "aktif": 18065,
-    "pasif": 20668,
+    "toplam": 38744,
+    "aktif": 18053,
+    "pasif": 20691,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18065
+    "benzersizAktif": 18053
   },
   "paketDogrulama": {
-    "aktif": 18065,
-    "kaynakSha256": "d48352f17aa72b11531bf27afe9f84ebe9fa1bc8762950e33ae9931fdfaf543c",
-    "paketSha256": "d48352f17aa72b11531bf27afe9f84ebe9fa1bc8762950e33ae9931fdfaf543c"
+    "aktif": 18053,
+    "kaynakSha256": "ffa53b4864df53325e4e10602c5a50ebd87a8d2bb9afe4c852f828c3288fa811",
+    "paketSha256": "ffa53b4864df53325e4e10602c5a50ebd87a8d2bb9afe4c852f828c3288fa811"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1111,
     "(belirtilmemiş)": 1594,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 1192,
+    "puanlama-bekliyor": 1203,
     "sistemde-tekrar": 418,
     "kapsam-disi": 167,
-    "yeniden-inceleme-bekliyor": 576,
+    "yeniden-inceleme-bekliyor": 588,
     "tekrar": 2,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14270,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 33,
@@ -170,6 +170,16 @@
       "pasifNedenler": {
         "puanlama-bekliyor": 1,
         "sistemde-tekrar": 4
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-5302.json",
+      "toplam": 11,
+      "aktif": 0,
+      "pasif": 11,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 11
       }
     },
     {
@@ -484,8 +494,8 @@
     {
       "dosya": "gys-sorular-eh-adalet-personel.json",
       "toplam": 809,
-      "aktif": 725,
-      "pasif": 84,
+      "aktif": 713,
+      "pasif": 96,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "sistemde-tekrar": 42,
@@ -493,6 +503,7 @@
         "guven-esigi-altinda": 28,
         "denetim: mülga olduğu kayıtta yazılı (D2)": 9,
         "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 2,
+        "yeniden-inceleme-bekliyor": 12,
         "tekrar-eden-soru-k1114": 1
       }
     },
