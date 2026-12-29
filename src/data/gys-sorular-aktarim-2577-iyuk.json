@@ -1460,7 +1460,8 @@
    "kamusinav_sorular.txt"
   ],
   "kaynakSoruIds": [
-   "KS:99235"
+   "KS:99235",
+   "KS:85324"
   ],
   "uretenModel": "claude-sonnet-5-6",
   "pasif": true,
@@ -1718,5 +1719,489 @@
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
   ]
+ },
+ {
+  "id": "akt-2577-iyuk-0042",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 41, 42",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "41"
+   },
+   {
+    "kanun": "2577",
+    "madde": "42"
+   }
+  ],
+  "soru": "Bağlantı iddiasını reddeden ara kararın tebliğini izleyen on ikinci gün taraflardan biri yetkili mercie başvurmuştur. Mahkeme, başvuru sonuçlanmadan usul işlemlerine devam etmek istemektedir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre başvurunun süresi ve usul işlemleri bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Başvuru süresindedir, karar verilene kadar usul işlemleri durur."
+  ],
+  "yanlis": [
+   "Başvuru süresindedir, inceleme sırasında usul işlemleri devam eder.",
+   "On günlük süre dolmuştur, mahkeme işlemlere kaldığı yerden devam eder.",
+   "Yedi günlük süre aşılmıştır, dosya yeniden ilk incelemeye alınır.",
+   "Başvuru süresindedir, işlemlerin durması için karşı tarafın onayı gerekir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 41. maddesi tebliği izleyen günden başlayarak on beş gün tanır. On ikinci gün yapılan başvuru zamanındadır. 42. madde uyarınca bağlantı konusunda karar beklenirken usul işlemleri durur, inceleme bitince dava kaldığı yerden sürer.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 41 – Bağlantı iddiaları mahkemelerce kabul edilmediği takdirde, bu hususta verilen ara kararı taraflara tebliğ edilir. Taraflar, tebliğ tarihini izleyen onbeş gün içerisinde, aynı yargı çevresindeki mahkemeler için o yer bölge idare mahkemesine, 38 nci maddenin 2 ve 3 ncü fıkrasındaki durumlarla ilgili davalar için Danıştaya başvuruda bulunabilirler. Başvuru üzerine bölge idare mahkemesi veya Danıştay görevli dairesince durum, yukarıdaki maddelerde yazılı usullere göre incelenerek karara bağlanır. Madde 42 – 1. Bağlantının varlığı yolunda idare ve vergi mahkemelerince veya bu konuda yapılacak itiraz üzerine bölge idare mahkemesi veya Danıştayca bağlantı hakkında karar verilinceye kadar usuli işlemler durur. 2. Bağlantıya ilişkin işlemler sonuçlandırıldıktan sonra bu davalara bakmakla yetkili kılınan mahkeme veya Danıştay, davalara bırakıldığı yerden devam eder.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85309"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0043",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 43",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "43"
+   }
+  ],
+  "soru": "İdari yargıya giren bir davada idare mahkemesi görevsizlik kararıyla dosyayı Danıştaya göndermiştir. Danıştay da davanın kendi görevine girmediğini belirlemiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre Danıştay bu dosya hakkında nasıl bir karar verir?**",
+  "dogru": [
+   "Dosyanın yetkili ve görevli mahkemeye gönderilmesine"
+  ],
+  "yanlis": [
+   "Dosyanın merci tayini için bölge idare mahkemesine gönderilmesine",
+   "İlk kararı veren mahkemenin davayı esastan sonuçlandırmasına",
+   "Görevli mahkemenin belirlenmesi için dosyanın taraflara iadesine",
+   "İdari yargıdaki görev uyuşmazlığının Uyuşmazlık Mahkemesine sunulmasına"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 43. maddesinde Danıştaya gelen dosya için özel bir yol öngörülür. Danıştay davayı kendi görevi dışında görürse dosyanın görevli ve yetkili mahkemeye gönderilmesine karar verir. İki ilk derece mahkemesinin yargı çevrelerini karşılaştırma kuralı bu aşamada uygulanmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 43 – 1. İdare ve vergi mahkemeleri, idari yargının görev alanına giren bir davada görevsizlik veya yetkisizlik sebebiyle davanın reddine karar verirlerse dosyayı Danıştaya veya görevli ve yetkili idare veya vergi mahkemesine gönderirler. a) Görevsizlik sebebiyle gönderilen dosyalarda Danıştay, davayı görevi içinde görmezse dosyanın yetkili ve görevli mahkemeye gönderilmesine karar verir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85310"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0044",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 43",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "43"
+   }
+  ],
+  "soru": "Yetkisizlik kararıyla dosyayı alan ikinci idare mahkemesi de kendisini yetkisiz görmüştür. İlk olayda iki mahkeme aynı bölge idare mahkemesinin yargı çevresinde, ikinci olayda ise farklı çevrelerdedir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre uyuşmazlıkları __sırasıyla__ hangi merciler çözer ve kararların niteliği nedir?**",
+  "dogru": [
+   "Bölge idare mahkemesi ve Danıştay, iki karar da kesindir."
+  ],
+  "yanlis": [
+   "Danıştay ve bölge idare mahkemesi, iki karar da kesindir.",
+   "Bölge idare mahkemesi ve Danıştay, ilk karar temyize açıktır.",
+   "Her iki olayda da Danıştay, iki karar da itiraza açıktır.",
+   "Her iki olayda da ilk mahkemenin bağlı olduğu bölge idare mahkemesi, kararlar kesindir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 43. maddesinde her iki mahkemenin de yetkiyi reddetmesi hâlinde ortak yargı çevresi belirleyicidir. Aynı çevrede bölge idare mahkemesi, farklı çevrelerde Danıştay karar verir. Kararın taraflara tebliği yeni bir itiraz süresi başlatmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "b) Görevsizlik veya yetkisizlik sebebiyle dosyanın gönderildiği mahkeme kendisini görevsiz veya yetkisiz gördüğü takdirde, söz konusu mahkeme ile ilk görevsizlik veya yetkisizlik kararını veren mahkeme aynı bölge idare mahkemesinin yargı çevresinde ise, uyuşmazlık bölge idare mahkemesince, aksi halde Danıştayca çözümlenir. 2. Görev ve yetki uyuşmazlıklarında Danıştay ve bölge idare mahkemesince verilen kararlar ilgili mahkemelere bildirilir ve bu husus taraflara tebliğ olunur. 3. Danıştay ve bölge idare mahkemesince görev ve yetki uyuşmazlıkları ile ilgili olarak verilen kararlar kesindir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85311",
+   "KS:85312",
+   "KS:85313"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0045",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 44",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "44"
+   }
+  ],
+  "soru": "Aynı bölge idare mahkemesinin yargı çevresindeki iki idare mahkemesi de aynı davaya bakmaya yetkili olduğuna karar vermiştir. Taraflar talepte bulunmamış, mahkemeler merci tayini istemiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre dosyanın gönderilmesi ve verilecek karar bakımından hangisi doğrudur?**",
+  "dogru": [
+   "Bölge idare mahkemesine gönderilir, karar kesindir."
+  ],
+  "yanlis": [
+   "Danıştaya gönderilir, yetkili mahkeme kesin olarak belirlenir.",
+   "Bölge idare mahkemesine gönderilir, karar Danıştayda temyiz edilebilir.",
+   "Taraflardan biri de istemde bulunana kadar dosya gönderilemez.",
+   "Mahkemelerden biri yetkisizlik kararı verinceye kadar merci tayini istenemez."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 44. maddesi iki mahkemenin de yetkiyi kabul etmesini merci tayini nedenleri arasında sayar. Mahkemeler tarafların talebini beklemeden bu yolu kullanabilir. Ortak çevrede bölge idare mahkemesi yetkili mahkemeyi kesin olarak belirler.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 44 – 1. Yetkili mahkemenin bir davaya bakmasına fiili veya hukuki bir engel çıktığı veya iki mahkemenin yargı çevresi sınırlarında tereddüt edildiği veya iki mahkemenin de aynı davaya bakmaya yetkili olduklarına karar verdikleri hallerde dava dosyaları, tarafların veya mahkemelerin istemi üzerine merci tayini için: a) Uyuşmazlığın aynı yargı çevresindeki mahkeme veya mahkemeler arasında çıkması halinde, o yargı çevresindeki bölge idare mahkemesine, b) Sair hallerde Danıştaya, Gönderilir. 2. Danıştay ve bölge idare mahkemesi görevli ve yetkili mahkemeyi kararlaştırır. 3. Danıştay ve bölge idare mahkemesinin bu konuda vereceği kararlar kesindir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85314"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0046",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 45",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "45"
+   }
+  ],
+  "soru": "Bir avukat, aynı gün tebliğ edilen iki idare mahkemesi kararını incelemektedir. İlki genel usulde verilmiş, istinafa açık bir karardır. İkincisi ivedi yargılama usulüne tabi bir davada verilmiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre bu kararlar için istinaf olanağı __sırasıyla__ nasıldır?**",
+  "dogru": [
+   "İlkinde otuz gün, ikincisinde istinaf yolu kapalıdır."
+  ],
+  "yanlis": [
+   "İlkinde otuz gün, ikincisinde on gün içinde istinafa gidilebilir.",
+   "İlkinde on beş gün, ikincisinde istinaf yolu kapalıdır.",
+   "Her iki karar için de tebliğden itibaren otuz gün içinde istinafa gidilebilir.",
+   "İlkinde yedi gün, ikincisinde on beş gün içinde istinafa gidilebilir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 45. maddesi olağan istinaf başvurusu için tebliğden itibaren otuz gün tanır. İvedi yargılamada ise daha kısa bir istinaf süresi hesaplanmaz. Bu usulde istinaf yolu kapalıdır.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "1. İdare ve vergi mahkemelerinin kararlarına karşı, başka kanunlarda farklı bir kanun yolu öngörülmüş olsa dahi, mahkemenin bulunduğu yargı çevresindeki bölge idare mahkemesine, kararın tebliğinden itibaren otuz gün içinde istinaf yoluna başvurulabilir. (Değişik cümle:28/7/2024-7524/52 md.) Ancak, konusu otuz bir bin Türk lirasını geçmeyen; vergi davaları, tam yargı davaları ve idari işlemlere karşı açılan iptal davaları hakkında idare ve vergi mahkemelerince verilen kararlar kesin olup, bunlara karşı istinaf yoluna başvurulamaz. 8. İvedi yargılama usulüne tabi olan davalarda istinaf yoluna başvurulamaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85315",
+   "KS:85316"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0047",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 45",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "45"
+   }
+  ],
+  "soru": "İlk dosyada istinaf başvurusu reddedilmiş ve temyize kapalı karar dosyayla birlikte ilk derece mahkemesine ulaşmıştır. İkinci dosyada bölge idare mahkemesinin Kanunun 48. maddesinin yedinci fıkrası uyarınca verdiği karar tebliğ edilmiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre ilk dosyada tebliğe çıkarma ve ikinci dosyada temyiz süreleri __sırasıyla__ kaç gündür?**",
+  "dogru": [
+   "Yedi ve yedi"
+  ],
+  "yanlis": [
+   "Yedi ve otuz",
+   "On beş ve yedi",
+   "Otuz ve on beş",
+   "On ve otuz",
+   "On beş ve otuz"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 45. maddesinin altıncı fıkrası, ilk derece mahkemesine tebliğe çıkarma işlemi için yedi gün verir. İkinci fıkradaki özel kararda temyiz için tanınan yedi gün, tebliğin ertesi günü işlemeye başlar. İlk süre mahkemeye, ikincisi başvuru sahibine aittir.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "2. İstinaf, temyizin şekil ve usullerine tabidir. İstinaf başvurusuna konu olacak kararlara karşı yapılan kanun yolu başvurularında dilekçelerdeki hitap ve istekle bağlı kalınmaksızın dosyalar bölge idare mahkemesine gönderilir. (Ek cümle:28/7/2024-7524/52 md.) Bölge idare mahkemesinin 48 inci maddenin yedinci fıkrası uyarınca verdiği kararlara karşı tebliğ tarihini izleyen günden itibaren yedi gün içinde temyiz yoluna başvurulabilir. 6. Bölge idare mahkemelerinin 46 ncı maddeye göre temyize açık olmayan kararları kesindir. (Ek cümle: 20/7/2017-7035/6 md.) Bu kararlar, dosyayla birlikte kararı veren ilk derece mahkemesine gönderilir ve bu mahkemelerce yedi gün içinde tebliğe çıkarılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85317",
+   "KS:85319"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2024-08-02"
+ },
+ {
+  "id": "akt-2577-iyuk-0048",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 45",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "45"
+   }
+  ],
+  "soru": "Bölge idare mahkemesi, ilk derece mahkemesinin ulaştığı sonucu hukuka uygun bulmuş ancak gerekçenin eksik olduğunu saptamıştır. Hüküm bütün talepleri karşılamaktadır. Başka bir eksiklik yoktur.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre istinaf incelemesi nasıl sonuçlandırılır?**",
+  "dogru": [
+   "Gerekçe değiştirilerek istinaf başvurusu reddedilir."
+  ],
+  "yanlis": [
+   "Karar kaldırılarak dosya gerekçe yazılması için ilk derece mahkemesine gönderilir.",
+   "İstinaf başvurusu kabul edilerek aynı sonuçla yeniden hüküm kurulur.",
+   "Eksik gerekçenin tamamlanması için ilk derece mahkemesi istinabe edilir.",
+   "Kararın gerekçesi olduğu gibi korunarak istinaf başvurusu reddedilir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 45. maddesinin üçüncü fıkrası, sonuç doğruysa eksik gerekçeyi bölge idare mahkemesinin değiştirmesine imkân verir. Bu işlem istinafın reddiyle sonuçlanır. Gerekçedeki eksiklik ile bir talep hakkında hüküm kurulmamış olması farklı durumlardır.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "3. (Değişik:16/7/2026-7589/5 md.) Bölge idare mahkemesi, ilk derece mahkemesinin kararına ilişkin yaptığı inceleme sonunda; a) Kararı hukuka uygun bulursa, b) Kararın sonucu hukuka uygun olmakla birlikte gösterilen gerekçeyi doğru bulmaz veya eksik bulursa kararın gerekçesini değiştirerek, c) Karardaki maddi yanlışlıkların düzeltilmesi mümkün ise gerekli düzeltmeyi yaparak, istinaf başvurusunun reddine karar verir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85318"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2026-07-31"
+ },
+ {
+  "id": "akt-2577-iyuk-0049",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 45, 46",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "45"
+   },
+   {
+    "kanun": "2577",
+    "madde": "46"
+   }
+  ],
+  "soru": "İki ayrı vergi davasından ilkinde dava değeri uygulanacak istinaf sınırına tam eşittir. İkincisinde tutar uygulanacak temyiz sınırına tam eşittir ve bölge idare mahkemesi istinaf başvurusunu reddetmiştir. Başka bir kanun yolu nedeni yoktur.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre salt tutar bakımından ilk karara karşı istinaf ve ikinci karara karşı temyiz olanağı nasıldır?**",
+  "dogru": [
+   "İki kararda da ilgili başvuru yolu kapalıdır."
+  ],
+  "yanlis": [
+   "İlkinde istinaf açık, ikincisinde temyiz kapalıdır.",
+   "İlkinde istinaf kapalı, ikincisinde temyiz açıktır.",
+   "İki kararda da ilgili sınırın karşılanması başvuru için yeterlidir.",
+   "İlkinde istinaf kapalıdır, ikincisinde ret kararının oy çokluğuyla verilmesi temyiz için yeterlidir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 45. maddesi istinaf sınırını geçmeyen tutarları kesinlik kapsamında tutar. 46. maddede de tutara bağlı temyiz için sınırın aşılması gerekir. Eşitlik iki durumda da yeterli olmaz ve ikinci dosyada ilk karar kaldırılmamıştır.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "1. İdare ve vergi mahkemelerinin kararlarına karşı, başka kanunlarda farklı bir kanun yolu öngörülmüş olsa dahi, mahkemenin bulunduğu yargı çevresindeki bölge idare mahkemesine, kararın tebliğinden itibaren otuz gün içinde istinaf yoluna başvurulabilir. (Değişik cümle:28/7/2024-7524/52 md.) Ancak, konusu otuz bir bin Türk lirasını geçmeyen; vergi davaları, tam yargı davaları ve idari işlemlere karşı açılan iptal davaları hakkında idare ve vergi mahkemelerince verilen kararlar kesin olup, bunlara karşı istinaf yoluna başvurulamaz. 1. Danıştay dava dairelerinin nihai kararları ile bölge idare mahkemelerinin aşağıda sayılan davalar hakkında verdikleri kararlar, başka kanunlarda aksine hüküm bulunsa dahi Danıştayda, kararın tebliğinden itibaren otuz gün içinde temyiz edilebilir: b) (İptal bent: Anayasa Mahkemesinin 26/7/2023 tarihli ve E.:2023/36 K.:2023/142 sayılı Kararı ile) (Yeniden Düzenleme:28/7/2024-7524/53 md.) Konusu dokuz yüz yirmi bin Türk lirasını aşan; vergi davaları, tam yargı davaları ve idari işlemler hakkında açılan davalar. 2. (Ek:16/7/2026-7589/6 md.) Birinci fıkra kapsamında olmayan davalarda bölge idare mahkemesinin istinaf kanun yolu incelemesinde ilk derece mahkemesi kararını kaldırması üzerine yeniden verdiği kararlar, tebliğinden itibaren otuz gün içinde Danıştayda temyiz edilebilir. Ancak, aşağıda sayılan dava ve işler bakımından kaldırma kararı üzerine yeniden bir karar verilmiş olsa dahi temyiz yoluna başvurulamaz:",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85320",
+   "KS:85322"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2026-07-31"
+ },
+ {
+  "id": "akt-2577-iyuk-0050",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 46",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "46"
+   }
+  ],
+  "soru": "Bölge idare mahkemesi iki ayrı davada ilk derece kararını kaldırıp yeniden karar vermiştir. Davalar doğrudan temyize açık dava gruplarının dışındadır. İlk dava tek hâkimle görülmüştür. İkinci dava heyetle görülmüş, yeni karar sadece vekâlet ücreti ve yargılama giderlerine ilişkin olmuştur.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre kaldırma üzerine verilen bu kararlar için temyiz olanağı nasıldır?**",
+  "dogru": [
+   "İki karar da temyiz kapsamı dışında kalır."
+  ],
+  "yanlis": [
+   "İlk karar temyize açıktır, ikinci karar kesindir.",
+   "İlk karar kesindir, ikinci karar temyize açıktır.",
+   "Kaldırma üzerine verildikleri için iki karar da otuz gün içinde temyiz edilebilir.",
+   "İki karar da yedi gün içinde Danıştayda temyiz edilebilir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 46. maddesinin ikinci fıkrası, ilk kararın kaldırılıp yeniden hüküm kurulmasına bağlı temyiz yoluna istisnalar getirir. Tek hâkimle görülen dava ilk istisnaya girer. Heyetle görülen ikinci davada ise kararın vekâlet ücreti ve yargılama giderleriyle sınırlı olması temyizi engeller.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "2. (Ek:16/7/2026-7589/6 md.) Birinci fıkra kapsamında olmayan davalarda bölge idare mahkemesinin istinaf kanun yolu incelemesinde ilk derece mahkemesi kararını kaldırması üzerine yeniden verdiği kararlar, tebliğinden itibaren otuz gün içinde Danıştayda temyiz edilebilir. Ancak, aşağıda sayılan dava ve işler bakımından kaldırma kararı üzerine yeniden bir karar verilmiş olsa dahi temyiz yoluna başvurulamaz: a) İdare ve vergi mahkemelerinde tek hâkimle görülen davalar. b) 2/7/1941 tarihli ve 4081 sayılı Çiftçi Mallarının Korunması Hakkında Kanunun uygulanmasından kaynaklanan davalar. c) 4/12/1984 tarihli ve 3091 sayılı Taşınmaz Mal Zilyedliğine Yapılan Tecavüzlerin Önlenmesi Hakkında Kanunun uygulanmasından kaynaklanan davalar. d) 4/4/2013 tarihli ve 6458 sayılı Yabancılar ve Uluslararası Koruma Kanununun uygulanmasından kaynaklanan davalar. e) Miktar veya değeri itibarıyla birinci fıkranın (b) bendinde belirtilen temyiz sınırının altında kalan bölge idare mahkemesinin yeniden verdiği karar ile ilk derece mahkemesi kararı arasındaki farkın, miktar itibarıyla 45 inci maddenin birinci fıkrasının ikinci cümlesinde belirtilen parasal sınırı geçmeyen kararlar. f) Sadece vekalet ücreti ve yargılama giderlerine ilişkin verilen kararlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85323"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2026-07-31"
+ },
+ {
+  "id": "akt-2577-iyuk-0051",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 46",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "46"
+   }
+  ],
+  "soru": "Bölge idare mahkemesi, biri öğrencilik statüsünden çıkarma işleminin iptaline, diğeri parselasyon işlemine ilişkin iki davada istinaf başvurularını reddetmiştir. Kararlar aynı gün tebliğ edilmiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre bu kararlara karşı hangi başvuru yapılabilir?**",
+  "dogru": [
+   "Her iki karar için otuz gün içinde Danıştayda temyiz"
+  ],
+  "yanlis": [
+   "Öğrencilik kararına karşı otuz gün içinde temyiz, parselasyon kararına karşı itiraz",
+   "Parselasyon kararına karşı otuz gün içinde temyiz, öğrencilik kararına karşı itiraz",
+   "Her iki karar için yedi gün içinde Danıştayda temyiz",
+   "Her iki karar için on beş gün içinde bölge idare mahkemesinde itiraz"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 46. maddesi öğrencilik statüsünün sona ermesine yol açan işlemle parselasyon işlemini ayrı bentlerde temyiz kapsamına alır. İstinafta ilk kararın kaldırılmış olması bu gruplar için şart değildir. Her iki dosyada tebliğden itibaren otuz günlük süre uygulanır.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "1. Danıştay dava dairelerinin nihai kararları ile bölge idare mahkemelerinin aşağıda sayılan davalar hakkında verdikleri kararlar, başka kanunlarda aksine hüküm bulunsa dahi Danıştayda, kararın tebliğinden itibaren otuz gün içinde temyiz edilebilir: d) Belli bir meslekten, kamu görevinden veya öğrencilik statüsünden çıkarılma sonucunu doğuran işlemlere karşı açılan iptal davaları. g) İmar planları, parselasyon işlemlerinden kaynaklanan davalar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85321",
+   "KS:85325"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0052",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 48",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "48"
+   }
+  ],
+  "soru": "Bir taraf temyiz dilekçesini kararı veren bölge idare mahkemesine sunacaktır. Dilekçede kanunun aradığı şekil unsurlarından biri eksiktir. Harç ve giderler tam ödenmiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre dilekçenin hitap makamı ve bildirilen şekil eksikliğini tamamlama süresi __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Danıştay Başkanlığı ve on beş gün"
+  ],
+  "yanlis": [
+   "Kararı veren bölge idare mahkemesi ve yedi gün",
+   "Danıştay Başkanlığı ve otuz gün",
+   "Kararı veren bölge idare mahkemesi ve on beş gün",
+   "İlk derece mahkemesi başkanlığı ve yedi gün",
+   "Danıştay Başkanlığı ve yedi gün"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 48. maddesi dilekçenin hitap makamı ile teslim yerini ayırır. Bölge idare mahkemesine verilen dilekçe Danıştay Başkanlığına hitaben yazılır. Şekil eksikliği için verilen on beş gün içinde düzeltme yapılmazsa temyiz isteminde bulunulmamış sayılır.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "1. Temyiz istemleri Danıştay Başkanlığına hitaben yazılmış dilekçeler ile yapılır. 2. Temyiz dilekçelerinin 3 üncü madde esaslarına göre düzenlenmesi gereklidir, düzenlenmemiş ise eksikliklerin onbeş gün içinde tamamlatılması hususu, kararı veren Danıştay veya bölge idare mahkemesince ilgiliye tebliğ olunur. Bu sürede eksiklikler tamamlanmazsa temyiz isteminde bulunulmamış sayılmasına Danıştay veya bölge idare mahkemesince karar verilir. 3. Temyiz dilekçeleri, ilgisine göre kararı veren bölge idare mahkemesine, Danıştaya veya 4 üncü maddede belirtilen mercilere verilir ve kararı veren bölge idare mahkemesi veya Danıştayca karşı tarafa tebliğ edilir. Karşı taraf tebliğ tarihini izleyen otuz gün içinde cevap verebilir. Cevap veren, kararı süresinde temyiz etmemiş olsa bile düzenleyeceği dilekçesinde, temyiz isteminde bulunabilir. Bu takdirde bu dilekçeler temyiz dilekçesi yerine geçer.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85326",
+   "KS:85327"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0053",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 45",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "45"
+   }
+  ],
+  "soru": "İlk dosyada zorunlu duruşma yapılmadan hüküm kurulmuş, ikinci dosyada ise davacının iki talebinden biri hakkında karar verilmemiştir. Bölge idare mahkemesi eksiklikleri dosyaları geri göndermeden gidermek istemektedir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre eksikliği kendisi gidererek karar verme yetkisini bu özel düzenleme kapsamında hangi dosyada kullanabilir?**",
+  "dogru": [
+   "Duruşma yapılmayan ilk dosyada"
+  ],
+  "yanlis": [
+   "Bir talebin karşılıksız kaldığı ikinci dosyada",
+   "Her iki dosyada tarafların birlikte istemi üzerine",
+   "Her iki dosyada eksikliğin usule ilişkin olması nedeniyle",
+   "Her iki dosyada da ancak aynı mahkeme daha önce dosyayı geri göndermişse"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 45. maddesinin beşinci fıkrası duruşma, keşif veya bilirkişi incelemesi eksikliğini bölge idare mahkemesinin kendisinin giderebilmesine izin verir. Bir talebin karara bağlanmaması bu istisnaya girmez. İkinci dosyada karar kaldırılır ve dosya kararı veren mahkemeye gönderilir.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "5. (Değişik:16/7/2026-7589/5 md.) Bölge idare mahkemesi; e) Talep hakkında karar verilmemesi yahut eksik hükümle karar verilmesi, f) Keşif veya bilirkişi incelemesi yaptırılması gerektiği hâlde yaptırılmadan karar verilmesi, g) Duruşma yapılması gerektiği hâlde duruşma yapılmadan karar verilmesi, hallerinde, istinaf başvurusunun kabulü ile ilk derece mahkemesi kararının kaldırılmasına ve dosyanın kararı veren mahkemeye gönderilmesine kesin olarak karar verir. Ancak bölge idare mahkemesi, (f) ve (g) bentlerindeki eksikliği kendisi gidererek karar verebilir. Bu fıkrada sayılan haller dışında kararın kaldırılarak dosyanın kararı veren mahkemeye gönderilmesine karar verilemez.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "mevzuatDegisiklikTarihi": "2026-07-31"
  }
 ]
