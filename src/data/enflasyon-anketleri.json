@@ -1,5 +1,5 @@
 {
- "guncellemeTarihi": "2026-12-28",
+ "guncellemeTarihi": "2026-12-29",
  "aktifHaberSlug": "2026-aralik-ayi-enflasyon-beklentisi",
  "tcmb": {
   "kaynak": "tcmb-pka",
@@ -30,17 +30,17 @@
  "aa": {
   "kaynak": "aa-finans",
   "yil": 2026,
-  "ay": 11,
-  "donemEtiket": "Kasım 2026",
-  "yayinTarihi": "2026-11-27",
-  "haberBasligi": "AA Finans'ın kasım ayı Enflasyon Beklenti Anketi sonuçlandı",
-  "kaynakUrl": "https://www.aa.com.tr/tr/ekonomi/aa-finansin-kasim-ayi-enflasyon-beklenti-anketi-sonuclandi/4140463",
+  "ay": 12,
+  "donemEtiket": "Aralık 2026",
+  "yayinTarihi": "2026-12-29",
+  "haberBasligi": "AA Finans'ın aralık ayı Enflasyon Beklenti Anketi sonuçlandı",
+  "kaynakUrl": "https://www.aa.com.tr/tr/ekonomi/aa-finansin-aralik-ayi-enflasyon-beklenti-anketi-sonuclandi/4174649",
   "katilimci": 20,
-  "aylikOrtalama": 1.13,
-  "aylikMin": 0.8,
+  "aylikOrtalama": 0.75,
+  "aylikMin": 0.5,
   "aylikMax": 1.8,
-  "yillikBeklenti": 30.1,
-  "yilSonuOrtalama": 29.94
+  "yillikBeklenti": 29.89,
+  "yilSonuOrtalama": null
  },
  "gecmis": {
   "tcmb": [
@@ -98,6 +98,21 @@
    }
   ],
   "aa": [
+   {
+    "kaynak": "aa-finans",
+    "yil": 2026,
+    "ay": 12,
+    "donemEtiket": "Aralık 2026",
+    "yayinTarihi": "2026-12-29",
+    "haberBasligi": "AA Finans'ın aralık ayı Enflasyon Beklenti Anketi sonuçlandı",
+    "kaynakUrl": "https://www.aa.com.tr/tr/ekonomi/aa-finansin-aralik-ayi-enflasyon-beklenti-anketi-sonuclandi/4174649",
+    "katilimci": 20,
+    "aylikOrtalama": 0.75,
+    "aylikMin": 0.5,
+    "aylikMax": 1.8,
+    "yillikBeklenti": 29.89,
+    "yilSonuOrtalama": null
+   },
    {
     "kaynak": "aa-finans",
     "yil": 2026,
