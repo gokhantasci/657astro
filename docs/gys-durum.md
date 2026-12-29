@@ -6,10 +6,10 @@ Son üretim: 2026-12-29
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38864**
+- Toplam kayıt (dosyalar arası kopya dahil): **38872**
 - Benzersiz etkin soru kimliği: **18053**
 - Aktif (`pasif` değil): **18053**
-- Pasif (karantina/bekleyen dâhil): **20811**
+- Pasif (karantina/bekleyen dâhil): **20819**
 - `durum: ajan_kuyruk` olan: **0**
 - Yerel yayın paketindeki 18053 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
@@ -19,7 +19,7 @@ Son üretim: 2026-12-29
 |---|---|
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14270 |
 | `(belirtilmemiş)` | 1593 |
-| `puanlama-bekliyor` | 1323 |
+| `puanlama-bekliyor` | 1331 |
 | `guven-esigi-altinda` | 1112 |
 | `yeniden-inceleme-bekliyor` | 588 |
 | `sistemde-tekrar` | 418 |
@@ -120,7 +120,7 @@ Son üretim: 2026-12-29
 | `gys-sorular-aktarim-4982-3071.json` | 13 | 8 | 5 | 0 |
 | `gys-sorular-aktarim-5271-cmk.json` | 5 | 0 | 5 | 0 |
 | `gys-sorular-aktarim-5302.json` | 25 | 0 | 25 | 0 |
-| `gys-sorular-aktarim-5393.json` | 13 | 0 | 13 | 0 |
+| `gys-sorular-aktarim-5393.json` | 20 | 0 | 20 | 0 |
 | `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
 | `gys-sorular-aktarim-657.json` | 2 | 0 | 2 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
@@ -129,7 +129,7 @@ Son üretim: 2026-12-29
 | `gys-sorular-aktarim-adalet-kultur.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-adalet-matematik.json` | 12 | 0 | 12 | 0 |
 | `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
-| `gys-sorular-aktarim-cbk-devlet.json` | 145 | 0 | 145 | 0 |
+| `gys-sorular-aktarim-cbk-devlet.json` | 146 | 0 | 146 | 0 |
 | `gys-sorular-aktarim-cte-4675.json` | 45 | 0 | 45 | 0 |
 | `gys-sorular-aktarim-cte-5275.json` | 51 | 0 | 51 | 0 |
 | `gys-sorular-aktarim-cte-gozlem.json` | 196 | 0 | 196 | 0 |

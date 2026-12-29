@@ -4762,7 +4762,8 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
-   "KS:85708"
+   "KS:85708",
+   "KS:85744"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -4805,7 +4806,8 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
-   "KS:85690"
+   "KS:85690",
+   "KS:85741"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -4978,7 +4980,8 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
-   "KS:85699"
+   "KS:85699",
+   "KS:85740"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -5602,7 +5605,8 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
-   "KS:85721"
+   "KS:85721",
+   "KS:85742"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -6031,7 +6035,13 @@
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:85746"
+  ]
  },
  {
   "id": "akt-cbk-devlet-145",
@@ -6064,6 +6074,55 @@
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "kaynakSoruIds": [
+   "KS:85745"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-146",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 24, 23",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "24"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "23"
+   }
+  ],
+  "soru": "Bir kurul, ülke hedeflerine uygun öğretim politikaları önermek üzere okullardaki uygulamaları izliyor. Derslerde kullanılan teknolojiye ilişkin veriler de ihtiyaç analizine giriyor.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre çalışmanın asıl amacı dikkate alındığında dosya hangi kurula aittir?**",
+  "dogru": [
+   "Eğitim ve Öğretim Politikaları Kurulu"
+  ],
+  "yanlis": [
+   "Bilim, Teknoloji ve Yenilik Politikaları Kurulu",
+   "Sosyal ve Gençlik Politikaları Kurulu",
+   "Yerel Yönetim ve Afet Politikaları Kurulu",
+   "Kültür ve Sanat Politikaları Kurulu"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 24. maddesi, öğretim uygulamalarını izleyip ihtiyaçları belirleme görevini Eğitim ve Öğretim Politikaları Kuruluna verir. Burada teknoloji, okul uygulamalarını değerlendirmeye yarayan bir veridir. 23. maddede ise önerinin konusu doğrudan bilim ve teknoloji politikasıdır.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 24 – (1) Eğitim ve Öğretim Politikaları Kurulunun görev ve yetkileri şunlardır: a) Türkiye’nin hedefleri doğrultusunda eğitim ve öğretim faaliyetleri ile ilgili politika önerilerinde bulunmak, c) Eğitim ve öğretim faaliyetlerinin uygulanmasına yönelik çalışmaları izlemek, ihtiyaç analizi geliştirerek faaliyetlerin geliştirilmesi için politika önerileri oluşturmak, Madde 23 – (1) Bilim, Teknoloji ve Yenilik Politikaları Kurulunun görev ve yetkileri şunlardır: b) Türkiye’nin hedefleri doğrultusunda bilim ve teknoloji alanında politika önerilerinde bulunmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85743"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
  }
 ]

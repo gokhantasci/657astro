@@ -493,5 +493,272 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5393-014",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 26",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "26"
+   }
+  ],
+  "soru": "Belediye meclisinde ulaşım hizmetlerinin nasıl denetleneceği tartışılmaktadır. Bir üye, başka meclislerde kullanılan denetim yollarının belediyede de uygulanabileceğini ileri sürmüştür.\n\n**5393 sayılı Belediye Kanunu’na göre hangi seçenekteki iki yol da belediye meclisinin bilgi edinme ve denetim yolları arasında sayılır?**",
+  "dogru": [
+   "Genel görüşme ve yazılı soru"
+  ],
+  "yanlis": [
+   "Meclis soruşturması ve yazılı soru",
+   "Genel görüşme ve meclis soruşturması",
+   "Gensoru ve güven oylaması",
+   "Güven oylaması ve denetim komisyonu"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 26. maddesi genel görüşmeyi belediye işlerini mecliste ele alma yollarından biri olarak sayar. Listede yer alan denetim komisyonu ile meclis soruşturması farklı kavramlardır. Üyeler ayrıca önergeyle yazılı soru yöneltebilir. Gensoru listede yer alsa da güven oylaması sayılmamıştır.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 26 – Belediye meclisi, bilgi edinme ve denetim yetkisini faaliyet raporunu değerlendirme, denetim komisyonu, soru, genel görüşme ve gensoru yoluyla kullanır. Meclis üyeleri, meclis başkanlığına önerge vererek belediye işleriyle ilgili konularda sözlü veya yazılı soru sorabilir. Soru, belediye başkanı veya görevlendireceği kişi tarafından sözlü veya yazılı olarak cevaplandırılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85747",
+   "KS:85753"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-015",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 26",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "26"
+   }
+  ],
+  "soru": "Üye tam sayısı 30 olan belediye meclisinde 10 üye başkan hakkında gensoru önergesi vermiştir. Toplantıya katılan 24 üyeden 13’ü önergenin gündeme alınmasını desteklemiştir.\n\n**5393 sayılı Belediye Kanunu’na göre önergenin verilmesi ve gündeme alınması için gereken en az imza ve kabul oyu sayıları sırasıyla kaçtır?**",
+  "dogru": [
+   "10 imza ve 16 oy"
+  ],
+  "yanlis": [
+   "10 imza ve 13 oy",
+   "8 imza ve 16 oy",
+   "16 imza ve 16 oy",
+   "10 imza ve 20 oy"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 26. maddesi iki eşiği de meclisin tam kadrosu üzerinden hesaplar. Otuz üyenin üçte biri olan on imza önergeyi vermeye yeter. Gündeme almak için on altı oy gerekir, çünkü on üç oy yalnız katılanların yarısını aşar.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Meclis üye tam sayısının en az üçte biri oranındaki üyenin imzasıyla belediye başkanı hakkında gensoru önergesi verilebilir. Gensoru önergesi, meclis üye tam sayısının salt çoğunluğunun oyu ile gündeme alınır ve üç tam gün geçmedikçe görüşülemez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85748"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-016",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 26",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "26"
+   }
+  ],
+  "soru": "Bir il belediyesinde önceki yılın faaliyet raporuna ilişkin açıklamalar yeterli bulunmamıştır. Meclis başkan vekili yetersizlik kararını ve görüşme tutanağını valiye iletmiştir.\n\n**5393 sayılı Belediye Kanunu’na göre vali gerekçeli görüşünü eklediği dosyayı nereye gönderir ve bu merci yetersizlik kararını uygun bulursa ne olur?**",
+  "dogru": [
+   "Danıştaya gönderir, başkanlık sona erer."
+  ],
+  "yanlis": [
+   "Sayıştaya gönderir, başkanlık sona erer.",
+   "Danıştaya gönderir, başkan geçici olarak uzaklaştırılır.",
+   "İdare mahkemesine gönderir, başkanlık sona erer.",
+   "Sayıştaya gönderir, başkan geçici olarak uzaklaştırılır."
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 26. maddesi uyarınca vali dosyaya kendi değerlendirmesini ekleyip Danıştaya iletir. Başkanın görevi, Danıştayın yetersizlik kararını yerinde bulmasıyla sona erer. Raporun mali bilgiler içermesi bu kararı inceleme yetkisini Sayıştaya vermez.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Belediye başkanınca meclise sunulan bir önceki yıla ait faaliyet raporundaki açıklamalar, meclis üye tam sayısının dörtte üç çoğunluğuyla yeterli görülmezse, yetersizlik kararıyla görüşmeleri kapsayan tutanak, meclis başkan vekili tarafından mahallin mülkî idare amirine gönderilir. Vali, dosyayı gerekçeli görüşüyle birlikte Danıştaya gönderir. Yetersizlik kararı, Danıştayca uygun görüldüğü takdirde belediye başkanı, başkanlıktan düşer.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85750",
+   "KS:85751"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-017",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 27",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "27"
+   }
+  ],
+  "soru": "Belediye meclisinde her biri tek bir kişiyi ilgilendiren beş ayrı başvuru farklı toplantılarda görüşülecektir. Bir üye, başvuru sahipleriyle yakınlığını açıklamıştır.\n\n**5393 sayılı Belediye Kanunu’na göre aşağıdaki gruplardan hangisiyle ilgili kişisel işlerde üyenin toplantıya katılmasına bu yakınlık engel oluşturmaz?**",
+  "dogru": [
+   "Üçüncü derece kan hısımları"
+  ],
+  "yanlis": [
+   "İkinci derece kayın hısımları",
+   "Birinci derece kan hısımları",
+   "İkinci derece kan hısımları",
+   "Üyenin evlatlıkları"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 27. maddesi katılma engelini hem kan hem de kayın hısımlığında ikinci dereceye kadar getirir. İkinci derece sınırın içindedir, üçüncü derece ise dışında kalır. Evlatlık için ayrıca açık bir yasak vardır.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 27 – Belediye başkanı ve meclis üyeleri, münhasıran kendileri, ikinci derece dâhil kan ve kayın hısımları ve evlatlıkları ile ilgili işlerin görüşüldüğü meclis toplantılarına katılamazlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85755"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-018",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 28",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "28"
+   }
+  ],
+  "soru": "Görevinden ayrılalı on sekiz ay olan eski belediye başkanı, belediyeye bağlı bir kuruluşla iş yapacak şirketin temsilciliğini üstlenmek istiyor. Sözleşmede kendi adına bir taahhüdü olmayacaktır.\n\n**5393 sayılı Belediye Kanunu’na göre eski başkanın bu işi üstlenmesini engelleyen yasak ve görev bitiminden itibaren geçerli olan toplam süresi hangisidir?**",
+  "dogru": [
+   "İki yıl temsilcilik"
+  ],
+  "yanlis": [
+   "Bir yıl temsilcilik",
+   "İki yıl komisyonculuk",
+   "Bir yıl komisyonculuk",
+   "İki yıl doğrudan taahhüt"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 28. maddesi eski başkanın temsilcilik yapmasına görev bitiminden sonra iki yıl engel olur. On sekizinci ayda bu süre henüz dolmamıştır. Bir yıllık süre meclis üyesine aittir ve temsilcilik için kişisel taahhüt aranmaz.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 28 – Belediye başkanı görevi süresince ve görevinin sona ermesinden itibaren iki yıl süreyle, meclis üyeleri ise görevleri süresince ve görevlerinin sona ermesinden itibaren bir yıl süreyle, belediye ve bağlı kuruluşlarına karşı doğrudan doğruya veya dolaylı olarak taahhüde giremez, komisyonculuk ve temsilcilik yapamaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85758"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-019",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 26",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "26"
+   }
+  ],
+  "soru": "Bir belediye meclisi üyesi, parkların bakım giderleri hakkında başkanlığa yazılı soru önergesi vermiştir. Aynı üye tek imzayla genel görüşme de istemiştir. Meclisin üye tam sayısı 21’dir.\n\n**5393 sayılı Belediye Kanunu’na göre başkan dışında kim onun adına soruyu cevaplandırabilir ve genel görüşme talebi için kaç imza daha gerekir?**",
+  "dogru": [
+   "Başkanın görevlendireceği kişi, 6 imza"
+  ],
+  "yanlis": [
+   "Başkanın görevlendireceği kişi, 7 imza",
+   "Meclisin görevlendireceği üye, 6 imza",
+   "Encümenin görevlendireceği kişi, 7 imza",
+   "Meclisin görevlendireceği üye, 10 imza"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 26. maddesi başkanın görevlendirdiği kişiye de soruyu yanıtlama yetkisi verir. Genel görüşme talebi için yirmi bir üyenin üçte biri olan yedi üye gerekir. İlk imza zaten bulunduğundan altı imza daha yeter.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Meclis üyeleri, meclis başkanlığına önerge vererek belediye işleriyle ilgili konularda sözlü veya yazılı soru sorabilir. Soru, belediye başkanı veya görevlendireceği kişi tarafından sözlü veya yazılı olarak cevaplandırılır. Meclis üyelerinin en az üçte biri, meclis başkanlığına istekte bulunarak, belediyenin işleriyle ilgili bir konuda genel görüşme açılmasını isteyebilir. Bu istek meclis tarafından kabul edildiği takdirde gündeme alınır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5393-020",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 27, 28",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "27"
+   },
+   {
+    "kanun": "5393",
+    "madde": "28"
+   }
+  ],
+  "soru": "Bir meclis üyesinin evlatlığına ait kişisel başvuru görüşülecektir. Üye ayrıca görevi sona erdikten sekiz ay sonra belediyeye karşı komisyonculuk yapmayı planlamaktadır.\n\n**5393 sayılı Belediye Kanunu’na göre üyenin bu toplantıya katılması ve planladığı tarihte komisyonculuk yapması sırasıyla nasıl değerlendirilir?**",
+  "dogru": [
+   "Katılamaz ve komisyonculuk yapamaz."
+  ],
+  "yanlis": [
+   "Katılabilir ve komisyonculuk yapabilir.",
+   "Katılamaz ancak komisyonculuk yapabilir.",
+   "Katılabilir ancak komisyonculuk yapamaz.",
+   "Oy vermeden katılabilir ancak komisyonculuk yapamaz."
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 27. maddesi evlatlığa özgü işlerde üyenin toplantıya katılmasını engeller. Oy kullanmaktan kaçınmak bu engeli kaldırmaz. 28. maddeye göre eski üyenin komisyonculuk yasağı bir yıl sürdüğünden sekizinci ayda da devam eder.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 27 – Belediye başkanı ve meclis üyeleri, münhasıran kendileri, ikinci derece dâhil kan ve kayın hısımları ve evlatlıkları ile ilgili işlerin görüşüldüğü meclis toplantılarına katılamazlar. Madde 28 – Belediye başkanı görevi süresince ve görevinin sona ermesinden itibaren iki yıl süreyle, meclis üyeleri ise görevleri süresince ve görevlerinin sona ermesinden itibaren bir yıl süreyle, belediye ve bağlı kuruluşlarına karşı doğrudan doğruya veya dolaylı olarak taahhüde giremez, komisyonculuk ve temsilcilik yapamaz.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
