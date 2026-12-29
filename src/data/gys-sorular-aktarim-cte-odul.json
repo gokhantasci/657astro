@@ -293,11 +293,13 @@
   "mevzuatAlinti": "(2) Kurul, ödül verilecek hükümlü ve tutukluları ayda en az bir kez yapacağı toplantıda oy çokluğuyla kararlaştırır ve ödülün niteliğine göre uygun şekilde ilgililere bildirir.",
   "kaynakTuru": "eski-havuz-aktarim",
   "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
    "sorular.txt"
   ],
   "kaynakSoruIds": [
    "ST:40006",
-   "ST:92136"
+   "ST:92136",
+   "KS:44273"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -339,11 +341,14 @@
   "mevzuatAlinti": "g) Hükümlü ve tutuklular hakkında disiplin soruşturmasına başlanılması veya ödüllendirilen tutum ve davranışlarının ortadan kalkması hâlinde ödüllendirme kararı Kurul tarafından derhâl geri alınır ve bu karar ilgiliye tebliğ edilir. (3) Ödülün geri alınmasını gerektiren şartların ortaya çıkması hâlinde Kurul, henüz uygulanmamış veya hâlen uygulanmakta olan ödülün derhâl geri alınmasına karar vererek ilgiliye bildirir.",
   "kaynakTuru": "eski-havuz-aktarim",
   "kaynakHavuzlari": [
+   "kamusinav_sorular.txt",
    "sorular.txt"
   ],
   "kaynakSoruIds": [
    "ST:40001",
-   "ST:40018"
+   "ST:40018",
+   "KS:44283",
+   "KS:44302"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -668,7 +673,8 @@
    "KS:44293",
    "KS:87231",
    "ST:39990",
-   "ST:40014"
+   "ST:40014",
+   "KS:44285"
   ],
   "uretenModel": "gpt-6-codex",
   "pasif": true,
@@ -912,5 +918,1078 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-odul-021",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 12/2, 12/4",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "12",
+    "fikra": "2"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "12",
+    "fikra": "4"
+   }
+  ],
+  "soru": "Aynı kampüsün farklı kurumlarında kalan iki eşten biri hakkında eş görüşmesi ödülü kararı verilmiştir. Eşler bu kararla iki ayrı görüşme yapmak istemektedir.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre ödüllendirme kararları bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Diğer eş için de ayrı karar gerekir, bu kararlarla bir görüşme yapılabilir."
+  ],
+  "yanlis": [
+   "Diğer eş için de ayrı karar gerekir, bu kararlarla iki görüşme yapılabilir.",
+   "Bir eş hakkındaki karar yeterlidir, bu kararla iki görüşme yapılabilir.",
+   "Bir eş hakkındaki karar yeterlidir, bu kararla bir görüşme yapılabilir.",
+   "İki eş hakkında ortak bir karar gerekir, bu kararla iki görüşme yapılabilir."
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 12. maddesinin dördüncü fıkrası aynı kampüste kalan eşlerin her biri için ayrı karar arar. İkinci fıkra her kararla bir kez görüşmeye izin verir. İki eşin kararları aynı görüşmenin koşullarını tamamlar, ikinci bir görüşme hakkı doğurmaz.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Kurul, her bir ödüllendirme kararı ile bir kez eş görüşmesi ödülü verebilir. (4) Aynı kampüs veya kurumda barındırılan hükümlü veya tutuklu eşlerin bu ödülden yararlanmaları için her ikisi hakkında da ayrı ayrı ödüllendirme kararı verilmesi gerekir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44260",
+   "KS:44294",
+   "KS:86607"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-022",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 12/3",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "12",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Aile içi şiddet suçundan hükümlü bir kişinin eş görüşmesi ödülü değerlendirilmektedir. Kurumda psiko-sosyal yardım servisi personeli bulunmadığı için başka bir kurumdan personel sağlanmıştır.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre görevlendirilen personel ilk görüşmeyi nasıl yapmalı ve Kurul raporu nasıl ele almalıdır?**",
+  "dogru": [
+   "Eşlerle ayrı ayrı görüşülür, Kurul raporu dikkate alır."
+  ],
+  "yanlis": [
+   "Eşlerle birlikte görüşülür, Kurul raporu dikkate alır.",
+   "Eşlerle ayrı ayrı görüşülür, Kurul raporu inceleyip incelememekte serbesttir.",
+   "Eşlerle birlikte görüşülür, Kurul rapordaki öneriyi aynen uygular.",
+   "Hükümlüyle görüşülür, eşinin beyanı ödül kararından sonra alınır."
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 12. maddesinin üçüncü fıkrası ilk aşamada eşlerin ayrı dinlenmesini gerektirir. Birlikte görüşme ihtiyaç duyulursa sonradan yapılabilir. Kurul değerlendirme raporunu hesaba katmak zorundadır ancak bu yükümlülük rapordaki öneriyi aynen uygulamak anlamına gelmez.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Cinsel saldırı, cinsel istismar veya aile içi şiddet suçu işlemiş hükümlü ve tutuklular ile eş görüşmesi ödülü verilmesinin hükümlü, tutuklu veya eşi açısından riskli görüldüğü diğer durumlarda kurumda bulunan veya başka kurumlardan temin edilen psiko-sosyal yardım servisi personeli eşlerle öncelikle ayrı ayrı görüşür. Gerekli hâllerde eşlerle birlikte de görüşme yapılabilir. Görüşme sonucunda hazırlanacak değerlendirme raporunun Kurul tarafından dikkate alınması zorunludur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44257"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-023",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "kolay",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 13/1",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "13",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir kurul, eş görüşmesi ödülünün ne sıklıkla verilebileceğini gösteren bir takvim hazırlamaktadır.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre ödülün verilebileceği __en erken__ ve __en geç__ aralıklar __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Ayda bir ve üç ayda bir"
+  ],
+  "yanlis": [
+   "Ayda bir ve iki ayda bir",
+   "İki ayda bir ve üç ayda bir",
+   "İki haftada bir ve üç ayda bir",
+   "Ayda bir ve altı ayda bir"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 13. maddesinin ilk fıkrası eş görüşmesi için bir aylık alt sınır ve üç aylık üst sınır belirler. İki ay bu aralığın içinde kalır ancak iki sınırdan birinin yerine geçmez. Takvimde bu aralıkların gösterilmesi ödülün kendiliğinden verileceği anlamına gelmez.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 13 – (1) Hükümlü ve tutuklulara, en erken ayda bir en geç üç ayda bir, üç saatten yirmi dört saate kadar eş görüşmesi ödülü verilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44252",
+   "KS:44262",
+   "KS:44289"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-024",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 13/1, 13/2",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "13",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "13",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Kapalı ceza infaz kurumundaki bir hükümlü ilk eş görüşmesini yapacaktır. Kurumun fizikî koşulları ve personel sayısı daha uzun görüşmelere elverişlidir.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre ilk görüşmenin süresi ve sonraki görüşmelerde kademeli artışla ulaşılabilecek __en uzun__ süre __sırasıyla__ kaç saattir?**",
+  "dogru": [
+   "3 ve 24"
+  ],
+  "yanlis": [
+   "3 ve 12",
+   "3 ve 18",
+   "6 ve 24",
+   "12 ve 24"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 13. maddesinin ikinci fıkrası ilk görüşmeyi üç saatle sınırlar. Kurumun imkânları elverişli olsa da ilk görüşme doğrudan üst sınırdan başlatılamaz. Sonraki değerlendirmelerde süre kademeli olarak 24 saate çıkarılabilir.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 13 – (1) Hükümlü ve tutuklulara, en erken ayda bir en geç üç ayda bir, üç saatten yirmi dört saate kadar eş görüşmesi ödülü verilebilir. (2) İlk görüşmenin süresi üç saat olarak belirlenir. Bu süre; hükümlü veya tutuklunun tutum ve davranışları, kurumun fizikî yapısı, personel sayısı ve mevcut doluluk durumu dikkate alınarak kademeli şekilde yirmi dört saate kadar artırılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44274",
+   "KS:44282",
+   "KS:44296"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-025",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 13/3, 17/3",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "13",
+    "fikra": "3"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "17",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Bir millî bayram gününe biri yetişkin hükümlünün eş görüşmesi, diğeri çocuk hükümlünün aile görüşmesi olmak üzere iki ödül planlanmıştır. Diğer şartlar sağlanmıştır.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre o gün hangi görüşme yapılabilir?**",
+  "dogru": [
+   "Aile görüşmesi yapılabilir, eş görüşmesi yapılamaz."
+  ],
+  "yanlis": [
+   "Eş görüşmesi yapılabilir, aile görüşmesi yapılamaz.",
+   "Her iki görüşme de süreleri üç saati aşmazsa yapılabilir.",
+   "Her iki görüşme de bayram sonrasına bırakılmalıdır.",
+   "Her iki görüşme de Kurulun ek kararıyla yapılabilir."
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 13. maddesinin üçüncü fıkrası millî bayramlarda eş görüşmesini yasaklar. Çocukların aile görüşmesi için 17. maddenin üçüncü fıkrası aynı günlere açıkça izin verir. Bu nedenle eş görüşmesindeki tarih kısıtlaması çocuğa uygulanmaz.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Eş görüşmesi, dini ve milli bayramlar ile Bakanlık tarafından açık görüşme izni verilen özel günlerde yapılamaz. (3) Aile görüşmesi, dini ve milli bayramlar ile Bakanlık tarafından açık görüşme izni verilen özel günlerde de yaptırılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44269"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-026",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 13/4",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "13",
+    "fikra": "4"
+   }
+  ],
+  "soru": "Kurum idaresi, üç saatlik bir eş görüşmesini saat 16:30’da başlatıp 19:30’da bitirmeyi planlamıştır. Gün ve saat belirlenirken diğer koşullar gözetilmiştir.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre planın saat yönünden değerlendirilmesi nasıldır?**",
+  "dogru": [
+   "09:00 ilâ 17:00 arasında başlayacağı için uygundur."
+  ],
+  "yanlis": [
+   "Bitiş 17:00’yi geçtiği için başlangıç 14:00’e çekilmelidir.",
+   "Başlangıç 16:00’yı geçtiği için görüşme ertelenmelidir.",
+   "Bitiş 18:00’i geçtiği için başlangıç 15:00’e çekilmelidir.",
+   "Başlangıç 15:30’u geçtiği için ek Kurul kararı gerekir."
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 13. maddesinin dördüncü fıkrasında saat aralığı görüşmenin başlangıcı için belirlenmiştir. Saat 16:30 bu aralıktadır. Görüşmeyi 14:00’e çekmek gerektiği düşüncesi, 17:00 sınırını bitiş saatine uygular.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(4) Eş görüşmesinin gün ve saati, kurumun fizikî yapısı, personel sayısı ve mevcut doluluk durumu ile hükümlü ve tutukluların talepleri dikkate alınarak 09:00 ilâ 17:00 saatleri arasında başlayacak şekilde belirlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44275"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-027",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 13/6",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "13",
+    "fikra": "6"
+   }
+  ],
+  "soru": "Bir eş görüşmesi kurumdaki tesisat arızası, bir diğeri ise tutuklunun eşinin kabul edilen mazereti yüzünden zamanında yapılamamıştır.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre yeni tarih belirleme görevi bu iki durumda kime aittir?**",
+  "dogru": [
+   "İki durumda da kurum idaresine"
+  ],
+  "yanlis": [
+   "İki durumda da infaz hâkimliğine",
+   "İlkinde kurum idaresine, ikincisinde infaz hâkimliğine",
+   "İlkinde Cumhuriyet başsavcılığına, ikincisinde kurum idaresine",
+   "İki durumda da Cumhuriyet başsavcılığına"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 13. maddesinin altıncı fıkrası kurumdan doğan aksaklık ile eşin kabul edilebilir mazeretini aynı sonuca bağlar. Kurum idaresi iki görüşme için de yeni tarih belirler. Mazeretin ziyaretçiden kaynaklanması bu görevi infaz hâkimliğine aktarmaz.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(6) Kurumdan kaynaklanan bir sebeple veya hükümlü, tutuklu ya da eşinin kabul edilebilir bir mazereti nedeniyle görüşmenin planlanan gün ve saatte gerçekleşmemesi hâlinde kurum idaresi tarafından başka bir tarih belirlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:87182"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-028",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 14/1, 14/2",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "14",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "14",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Eş görüşmesi odası için güvenlik planı hazırlayan personel, mahremiyeti koruyarak kamera kullanmak ve odayı aramak istemektedir.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre kamera alanı ve arama zamanı bakımından hangi plan uygundur?**",
+  "dogru": [
+   "Kapının dış kısmı kaydedilir, oda her görüşmeden önce ve sonra aranır."
+  ],
+  "yanlis": [
+   "Kapının iç kısmı kaydedilir, oda her görüşmeden önce ve sonra aranır.",
+   "Kapının dış kısmı kaydedilir, oda günün ilk görüşmesinden önce aranıp gün sonunda kapatılır.",
+   "Kapının dış kısmı kaydedilir, oda her görüşmenin ardından aranıp ön arama yapılmaz.",
+   "Odanın içi kaydedilir, oda her görüşmeden önce ve sonra aranır."
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 14. maddesi kameranın giriş kapısının dışını gösterecek biçimde kullanılmasına izin verir. Oda ve eklentileri her görüşmenin hem öncesinde hem de sonrasında aranır. Gün başında yapılan tek arama sonraki görüşmelerin güvenlik kontrolünü karşılamaz.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 14 – (1) Eş görüşmesinin güvenli bir şekilde yapılabilmesi için görüşmenin mahremiyetini ihlâl etmeyecek tüm tedbirler alınır. Görüşme odası giriş kapısının dış kısmını gösterecek şekilde kamera koyularak görüntüler kayıt altına alınabilir. (2) Görüşme odası ve eklentileri her görüşme öncesi ve sonrasında görevli personel tarafından aranır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44271"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-029",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "kolay",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 14/3",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "14",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Eş görüşmesinin bitmesine bir saat kalmıştır. Acil müdahale gerektiren bir durum yoktur.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre bu sırada hangi olay görevli personelin görüşme odasına girmesine izin verir?**",
+  "dogru": [
+   "Çağrı butonuna basılması"
+  ],
+  "yanlis": [
+   "Vardiya değişiminin başlaması",
+   "Rutin sayım saatinin gelmesi",
+   "Kumanya dağıtımının başlaması",
+   "Oda temizlik saatinin gelmesi"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 14. maddesinin üçüncü fıkrası süre bitmeden odaya girişi çağrı butonunun kullanılması veya acil müdahale ihtiyacıyla sınırlar. Olayda acil bir durum bulunmadığı için çağrı belirleyicidir. Rutin bir vardiya değişimi bu koşulu karşılamaz.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Görüşme süresinin sona ermesi, çağrı butonuna basılması veya acil müdahale gereken hâller dışında görüşme odasına girilemez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:87132"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-030",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 15/1, 15/2, 15/3",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "15",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "15",
+    "fikra": "2"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "15",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Bir kurum eş görüşmesi öncesinde koruyucu sağlık tedbirlerini eşlere sözlü anlatmış, ziyaretçinin kan veya cinsel yolla bulaşabilen bir hastalığı olup olmadığı konusunda eşini bilgilendireceğine ilişkin sözlü beyanını da yeterli görmüştür.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre kurumun bilgilendirmesi ve ziyaretçinin beyanı hangi biçimde olmalıdır?**",
+  "dogru": [
+   "Yazılı bilgilendirme ve yazılı beyan"
+  ],
+  "yanlis": [
+   "Yazılı bilgilendirme ve sözlü ziyaretçi beyanı",
+   "Sözlü bilgilendirme ve yazılı ziyaretçi beyanı",
+   "Sözlü bilgilendirme ve sözlü ziyaretçi beyanı",
+   "Sözlü bilgilendirme ve noter onaylı beyan"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 15. maddesinin ilk fıkrası kurumun koruyucu tedbirler ve temizlik konusundaki açıklamasını yazılı yapmasını gerektirir. Üçüncü fıkra ziyaretçinin eşini bilgilendireceğine ilişkin beyanı için de yazılı şekil arar. Bir işlemin yazılı yapılması diğerindeki eksikliği gidermez.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 15 – (1) Kurum, hükümlü ve tutuklular ile eşlerini, koruyucu sağlık tedbirleri ve kurumsal temizlik koşulları konusunda yazılı olarak bilgilendirir. Bu konuda hazırlanmış olan afiş ve broşür benzeri bilgilendirici materyaller hükümlü ve tutukluların kolayca erişebileceği yerlerde bulundurulur. (2) Hepatit veya HIV gibi kan ya da cinsel yolla bulaşabilecek bir hastalığı olduğu kurumca bilinen hükümlü veya tutuklunun eşi, sağlık personeli tarafından yazılı olarak bilgilendirilir. (3) Eş görüşmesi kapsamında kuruma gelen ziyaretçiden ikinci fıkrada yazılı türden bir hastalık taşıyıp taşımadığı konusunda hükümlü veya tutukluyu bilgilendireceği yönünde yazılı beyanı alınır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44280"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-031",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 17/1",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "17",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Çocuk tutukluya vasisiyle aile görüşmesi ödülü verilecektir. Kurum, ödülün hangi sıklıkta verilebileceğini ve tek görüşmenin süre sınırlarını belirlemektedir.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre ödül __en geç__ ne sıklıkla verilebilir ve görüşme kaç saat sürebilir?**",
+  "dogru": [
+   "Ayda bir, üç ile yirmi dört saat arası"
+  ],
+  "yanlis": [
+   "Ayda bir, bir ile on iki saat arası",
+   "Ayda bir, üç ile on iki saat arası",
+   "İki ayda bir, üç ile yirmi dört saat arası",
+   "Üç ayda bir, üç ile yirmi dört saat arası"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 17. maddesinin ilk fıkrasında çocuk için aile görüşmesi üç saatten başlayıp 24 saate kadar çıkabilir. Ödülün verilmesinde üst aralık bir aydır. Eş görüşmesindeki üç aylık aralığın buraya taşınması, süreler benzer olsa da iki ayrı ödülü karıştırır.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 17 – (1) (Değişik:RG-14/9/2021-31598) Çocuk hükümlü ve tutuklulara, en geç ayda bir kez olmak üzere, üç saatten yirmi dört saate kadar ana veya babasıyla veya vasisi ile ya da ana veya babasıyla birlikte kardeşiyle kurum ya da eklentilerinde kurumun bu tür ziyaretler için ayrılan bölümünde ve personelin yakın nezareti olmaksızın aile görüşmesi ödülü verilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44258",
+   "KS:44266",
+   "KS:44306",
+   "KS:87344"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-032",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 13/2, 17/2",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "13",
+    "fikra": "2"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "17",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Bir dosyada eş görüşmesinin süresi kademeli olarak artırılacak, diğerinde ise çocuk hükümlünün aile görüşmesinin süresi belirlenecektir.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre bu iki işlemde açıkça sayılan ölçütler __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Kurumun doluluk durumu ve çocuğun eğitim durumu"
+  ],
+  "yanlis": [
+   "Hükümlünün eğitim durumu ve kurumun doluluk durumu",
+   "Kurumun personel sayısı ve kurumun fizikî yapısı",
+   "Koşullu salıverilme tarihi ve çocuğun eğitim durumu",
+   "Kurumun doluluk durumu ve kurumun personel sayısı"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 13. maddesinin ikinci fıkrası eş görüşmesinin uzatılmasında kurumun kapasitesinin ne ölçüde kullanıldığını dikkate alır. Çocuk için 17. maddede eğitim durumu ve bireysel ihtiyaçlar gibi ölçütler yer alır. Personel sayısı ilk işlemde önem taşır, aile görüşmesinin süresine ilişkin listede yer almaz.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) İlk görüşmenin süresi üç saat olarak belirlenir. Bu süre; hükümlü veya tutuklunun tutum ve davranışları, kurumun fizikî yapısı, personel sayısı ve mevcut doluluk durumu dikkate alınarak kademeli şekilde yirmi dört saate kadar artırılabilir. (2) Aile görüşmesinin süresi, çocuk hükümlü ve tutuklunun işlediği suçun türü, koşullu salıverilme tarihi, kişisel özellikleri ve ihtiyaçları, bedensel ve psikolojik yapısı ile eğitim durumu dikkate alınarak belirlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44292",
+   "KS:44305"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-033",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "kolay",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 27/2",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "27",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Bir hükümlü veya tutuklunun takdir belgesinin kurumda törenle verilmesi ve ardından kendisinin seçtiği bir arkadaşına gönderilmesi planlanmaktadır. Törene dışarıdan kimse katılmayacaktır.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre bu işlemler için kimin rızası aranır?**",
+  "dogru": [
+   "Hükümlü veya tutuklunun"
+  ],
+  "yanlis": [
+   "Belgeyi alacak arkadaşının",
+   "Kurumun ikinci müdürünün",
+   "İlgili Cumhuriyet savcısının",
+   "Hükümlünün kanuni temsilcisinin"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 27. maddesinin ikinci fıkrasında rıza, adına takdir belgesi düzenlenen kişiden alınır. İlgili kişi belgenin ailesi dışında birine gönderilmesini de isteyebilir. Arkadaşının alıcı olması rıza verme yetkisini ona geçirmez.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Takdir belgesi, hükümlü veya tutuklunun rızası alınmak kaydıyla, kurum personeli ile hükümlü ve tutukluların huzurunda törenle verilebilir ve söz konusu belge ailesine veya istediği başka bir kişiye gönderilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86709"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-034",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 28/1, 28/2",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "28",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "28",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Bir hükümlü iş arama izni sırasında özel sektördeki bir işverene başvuracaktır. Kendisi için hazırlanan ödül belgesini salıverilmeden önce kullanmak istemektedir.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre bu amaçla hangi belge ne zaman verilebilir?**",
+  "dogru": [
+   "Tavsiye mektubu, iş arama izninde kullanılmak üzere verilebilir."
+  ],
+  "yanlis": [
+   "Tavsiye mektubu, özel sektör başvurularında salıverilme gününe kadar bekletilir.",
+   "Takdir belgesi, iş arama izni için tavsiye mektubu yerine düzenlenir.",
+   "Tavsiye mektubu, iş arama izninde kamu başvurularıyla sınırlı tutulur.",
+   "Takdir belgesi, salıverilme sırasında işveren adına düzenlenir."
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 28. maddesi iş başvurularında kullanılmak üzere tavsiye mektubu verilmesini düzenler. İkinci fıkra bu mektubun iş arama izni sırasında kullanılmasına da imkân tanır. Özel sektör başvurusu için salıverilme gününü bekleme şartı yoktur.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 28 – (1) Hükümlü ve tutuklulara, salıverilme sonrasında kamu veya özel sektör nezdinde yapacağı iş başvurularında kullanmak üzere ödül olarak tavsiye mektubu verilebilir. (2) Tavsiye mektubu, hükümlü ve tutukluların salıverilmesi sırasında verilebileceği gibi iş arama izni sırasında kullanılmak üzere de verilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44286"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-035",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 16/1, 16/2",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "16",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "16",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Bir tutuklunun eş görüşmesi öğle yemeği saatini kapsamaktadır. Tutuklu, görüşme öncesinde kurum kantininden aldığı gıdaları da odaya götürmek istemektedir.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre öğle yemeği ve kantinden alınan gıdalar için hangi uygulama uygundur?**",
+  "dogru": [
+   "Önceden kumanya verilir, kantin gıdaları odada bulundurulabilir."
+  ],
+  "yanlis": [
+   "Önceden kumanya verilir, kantin gıdaları görüşme bitimine kadar emanete alınır.",
+   "Öğün görüşme sonrası verilir, kantin gıdaları odada bulundurulabilir.",
+   "Öğün saatinde odaya servis yapılır, kantin gıdaları emanete alınır.",
+   "Kantin gıdaları odaya alınırsa o öğüne ait kumanya verilmez."
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 16. maddesi görüşmeye denk gelen öğün için tutukluya önceden kumanya verilmesini öngörür. Tutuklu ayrıca görüşmeden önce kantinden aldığı yiyecekleri odada tutabilir. Kendi alışverişini yapması kurumun öğün sağlama yükümlülüğünü kaldırmaz.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 16 – (1) Hükümlü ve tutuklulara, görüşme saatlerine rastlayan öğünlere ilişkin iaşeler eş görüşmesi öncesinde kumanya olarak verilir. (2) Hükümlü ve tutuklular, eş görüşmesi öncesinde kurum kantininden satın aldığı gıda maddelerini görüşme odasında bulundurabilir.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-odul-036",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 18/1",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "18",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir çocuk hükümlünün aile görüşmesinde ziyaretçi görüşme kurallarını ihlal etmiştir. Hükümlünün kendisi kurallara uymuştur.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre ihlalin görüşmeye ve sonraki ödül değerlendirmelerine etkisi nedir?**",
+  "dogru": [
+   "Görüşme derhâl bitirilebilir, ihlal sonraki değerlendirmelerde dikkate alınır."
+  ],
+  "yanlis": [
+   "Görüşme derhâl bitirilir, ihlal sonraki değerlendirmelerin dışında tutulur.",
+   "Görüşme sürdürülür, ihlal ancak hükümlü de katılırsa sonraki değerlendirmelere alınır.",
+   "Görüşme ancak disiplin kararıyla bitirilebilir, ihlal sonraki değerlendirmelere alınır.",
+   "Görüşme derhâl bitirilebilir, ihlal ancak tekrarlanırsa sonraki değerlendirmelere alınır."
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 18. maddesi ziyaretçinin davranışını da kapsadığından hükümlünün ayrıca ihlalde bulunması aranmaz. Görüşmeyi hemen bitirme konusunda takdir yetkisi vardır. İhlalin sonraki ödül değerlendirmelerinde gözetilmesi ise tekrar koşuluna bağlı değildir.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 18 – (1) Hükümlü ve tutuklu veya ziyaretçi tarafından bu Yönetmelik ve diğer ilgili mevzuatta düzenlenen kurallara uyulmaması hâlinde görüşmeye derhâl son verilebileceği gibi bu husus sonraki ödül değerlendirmelerinde de dikkate alınır.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-odul-037",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 1/1, 5/1",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "1",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "5",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Kurumdaki bir eğitimde ödül usullerini düzenleyen hüküm ile ödüllendirme yoluyla ulaşılmak istenen toplumsal amaç ayrı başlıklarda anlatılacaktır.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre ikinci başlıkta hangi amaca yer verilmelidir?**",
+  "dogru": [
+   "Yeniden sosyalleşme yoluyla insan haklarına ve toplumsal kurallara saygıyı geliştirmek"
+  ],
+  "yanlis": [
+   "Ödül kararlarının denetiminde kurumlar arasında ortak bir kayıt düzeni oluşturmak",
+   "Hükümlülerin kurum içindeki çalışma sürelerini ve mesleki yeterlilik koşullarını düzenlemek",
+   "Kurumda sunulan etkinliklerin personel ve kapasite ihtiyacına göre dağılımını sağlamak",
+   "Ödül türlerine göre yararlanma şartlarını ve başvuru işlemlerini standartlaştırmak"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 1. maddesi düzenlemenin kapsamını, 5. maddesi ise ödül uygulamasından beklenen davranış değişikliğini açıklar. İnsan haklarına saygı ile hukukî ve toplumsal kurallara bağlılık yeniden sosyalleşmenin hedefleridir. Yararlanma koşullarını belirlemek düzenlemenin işlevini anlatır.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 1 – (1) Bu Yönetmeliğin amacı, ceza infaz kurumlarında bulunan hükümlü ve tutukluların ödüllendirilmesine ilişkin usul ve esaslar ile bu ödüllerden yararlanmanın kapsam ve şartlarını düzenlemektir. MADDE 5 – (1) Bu Yönetmeliğin uygulanması ile ilgili olarak aşağıdaki ilkelere uyulur: a) Hükümlü ve tutukluların ödüllendirilmesi ile ulaşılmak istenen temel amaç; bu kişilerin yeniden sosyalleşmesini sağlamak suretiyle insan haklarına saygılı, hukukî ve toplumsal kurallara bağlı bireyler olmalarını teşvik etmektir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44254",
+   "KS:44299"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-038",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 3/1, 30/1",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "3",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "30",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Ödüllendirme uygulamasına ilişkin bir bilgi formunda yönetmeliğin dayandığı kanun ile hükümlerini yürütmekle görevli makam birlikte gösterilecektir.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre forma __sırasıyla__ hangi kanun ve makam yazılmalıdır?**",
+  "dogru": [
+   "5275 sayılı Kanun ve Adalet Bakanı"
+  ],
+  "yanlis": [
+   "4675 sayılı Kanun ve Adalet Bakanı",
+   "5275 sayılı Kanun ve Ceza ve Tevkifevleri Genel Müdürü",
+   "5271 sayılı Kanun ve Adalet Bakanı",
+   "5395 sayılı Kanun ve Ceza ve Tevkifevleri Genel Müdürü"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 3. maddesinde dayanak olarak 5275 sayılı Kanun’un 51. maddesi gösterilir. Yönetmeliğin 30. maddesi yürütme görevini Adalet Bakanına verir. İnfaz hâkimliğinin şikâyetleri incelemesi 4675 sayılı Kanun’u yönetmeliğin dayanağı hâline getirmez.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 3 – (1) Bu Yönetmelik, 13/12/2004 tarihli ve 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanunun 51 inci maddesine dayanılarak hazırlanmıştır. MADDE 30 – (1) Bu Yönetmelik hükümlerini Adalet Bakanı yürütür.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44298",
+   "KS:44265"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-039",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 5/1",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "5",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Bir tutuklu aynı dönemde iki farklı ödül için gereken şartları yerine getirmiş ve her ikisinin de kendisine verilmesini istemiştir.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre Kurulun bu talep karşısındaki yetkisi nasıl açıklanır?**",
+  "dogru": [
+   "Aynı anda birden fazla ödül verilebilir, ödül bir hak değildir."
+  ],
+  "yanlis": [
+   "İki ödülü birlikte vermelidir, şartların sağlanması her iki ödüle de hak kazandırır.",
+   "Ödülleri ayrı dönemlerde vermelidir, aynı ay içinde bir ödül seçilebilir.",
+   "Bir ödül vermelidir, ikinci ödül için tutuklunun hükümlü olması gerekir.",
+   "Ödülleri birlikte verebilmek için infaz hâkimliğinden önceden onay almalıdır."
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 5. maddesinin (e) bendi koşulları karşılayan kişiye eş zamanlı olarak birden fazla ödül verilmesine izin verir. Aynı fıkranın (c) bendi ödülü teşvik amaçlı bir ayrıcalık olarak tanımlar. Tutuklu iki ödülü isteyebilir ancak Kurul bunları vermek zorunda değildir.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 5 – (1) Bu Yönetmeliğin uygulanması ile ilgili olarak aşağıdaki ilkelere uyulur: a) Hükümlü ve tutukluların ödüllendirilmesi ile ulaşılmak istenen temel amaç; bu kişilerin yeniden sosyalleşmesini sağlamak suretiyle insan haklarına saygılı, hukukî ve toplumsal kurallara bağlı bireyler olmalarını teşvik etmektir. b) Hükümlü ve tutuklulara; ırk, dil, din, mezhep, milliyet, renk, cinsiyet, felsefî inanç, millî veya sosyal köken ve siyasî görüşleri ile ekonomik güçleri ve diğer toplumsal konumları yönünden ayrım yapılamaz ve sırf bu nedenlerle ayrıcalık tanınamaz. c) Hükümlü ve tutuklulara ödül verilirken bunların bir hak değil, teşvik esaslı ayrıcalık olarak verilebileceği göz ardı edilemez. ç) Hükümlü ve tutuklulara; işledikleri suçun türü, koşullu salıverilme tarihi, kişisel özellikleri ve ihtiyaçları, bedensel ve psikolojik yapısı, eğitim durumu ve mesleği göz önünde bulundurularak en uygun ödül verilir ve bu karar ilgiliye bildirilir. d) Ödüllendirmede; kurumun fizikî yapısı, personel sayısı, malî ve sosyal imkânları ile mevcut doluluk durumu dikkate alınır. e) Hükümlü ve tutuklulara, gerekli şartları taşımaları hâlinde aynı anda birden fazla ödül verilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44259"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-040",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 5/1",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "5",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Ödül değerlendirme formunda kişiye en uygun ödülün seçimi ile kurumun bu ödülü uygulama imkânları ayrı sütunlara yazılacaktır.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre ilk sütuna kişisel, ikinciye kurumsal ölçüt gelecek şekilde hangi eşleştirme yapılmalıdır?**",
+  "dogru": [
+   "Hükümlünün mesleği ve kurumun doluluk durumu"
+  ],
+  "yanlis": [
+   "Kurumun personel sayısı ve hükümlünün eğitim durumu",
+   "Hükümlünün mesleği ve koşullu salıverilme tarihi",
+   "Kurumun fizikî yapısı ve kurumun malî imkânları",
+   "Kurumun sosyal imkânları ve hükümlünün ihtiyaçları"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 5. maddesinin (ç) bendi mesleği ödülün kişiye uygunluğunu belirleyen unsurlardan sayar. Doluluk ise (d) bendinde kurumun imkânlarıyla birlikte değerlendirilir. Koşullu salıverilme tarihi de kişiye ait olduğundan meslekle aynı sütunda yer alır.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "ç) Hükümlü ve tutuklulara; işledikleri suçun türü, koşullu salıverilme tarihi, kişisel özellikleri ve ihtiyaçları, bedensel ve psikolojik yapısı, eğitim durumu ve mesleği göz önünde bulundurularak en uygun ödül verilir ve bu karar ilgiliye bildirilir. d) Ödüllendirmede; kurumun fizikî yapısı, personel sayısı, malî ve sosyal imkânları ile mevcut doluluk durumu dikkate alınır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44268",
+   "KS:44279"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-041",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 26/2, 26/4",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "26",
+    "fikra": "2"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "26",
+    "fikra": "4"
+   }
+  ],
+  "soru": "Kurum, bir hükümlüye ödül olarak para vermeyi ve tutarı Bakanlık bütçesi dışındaki özel bir kuruluşun bağışından karşılamayı planlamaktadır. Tutar yasal sınırın altındadır.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre hediyenin türü ve kaynağı bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Para hediye edilebilir, özel kuruluş bağışı kullanılabilir."
+  ],
+  "yanlis": [
+   "Para hediye edilebilir, bağışın resmî bir kuruluştan gelmesi gerekir.",
+   "Para yerine eşya verilmelidir, özel kuruluş bağışı kullanılabilir.",
+   "Para hediye edilebilir, bedelin emanet para faizinden karşılanması gerekir.",
+   "Para yerine eşya verilmelidir, bedeli Bakanlık bütçesinden karşılanmalıdır."
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 26. maddesinin ikinci fıkrası hediyenin para olmasına izin verir. Dördüncü fıkra, Bakanlık bütçesi dışındaki özel kuruluş bağışlarını da kaynak olarak kabul eder. Emanet para faizinden yararlanma imkânı diğer kaynakları dışlamaz.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Hediye, para veya ekonomik değer taşıyan bir eşya olabileceği gibi manevi değeri olan bir eşya da olabilir. (3) Hediyenin maddî değeri, hükümlü ve tutukluların kurumdaki haftalık harcama miktarının yarısını geçemez. (4) Hediye olarak verilen para veya eşyanın bedeli; Bakanlık bütçesi dışındaki resmî veya özel kurum ve kuruluşlardan alınan bağışlardan karşılanabileceği gibi 13/7/2005 tarihli ve 25874 sayılı Resmî Gazete’de yayımlanan Hükümlü ve Tutukluların Emanete Alınan Kişisel Paralarının Kullanımına Dair Yönetmeliğin 12 nci maddesi kapsamında Eğitim Kurulunun kararı ile emanet para faizinden de karşılanabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44270"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-042",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 25/1, 25/3",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "25",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "25",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Ortak yaşam alanında televizyon bulunan bir kurumda tek kişilik odada kalan hükümlü, ödül kapsamında kendi odası için de bir cihaz edinmek istemektedir.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre hangi cihaz ve edinme yolu birlikte açıkça düzenlenmiştir?**",
+  "dogru": [
+   "Kurum kantininden televizyon satın alınması"
+  ],
+  "yanlis": [
+   "Kurum kantininden buzdolabı satın alınması",
+   "Kurum ambarından televizyonun bedelsiz tahsisi",
+   "Kurumun eğitim servisinden tablet ödünç alınması",
+   "Kurum ambarından radyonun bedelsiz tahsisi"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 25. maddesi ortak alandaki cihazdan ayrı olarak hükümlünün kantinden televizyon satın alabilmesine izin verir. Ödül kararı kurumun ücretsiz cihaz sağlama yükümlülüğü doğurmaz.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 25 – (1) Ortak yaşam alanlarında bulunan televizyon dışında hükümlü ve tutuklulara, kaldığı tek kişilik odada televizyon bulundurma ödülü verilebilir. (2) Kurul, her bir ödüllendirme kararı ile en fazla altı aya kadar bu ödülün uygulanmasına karar verebilir. (3) Tek kişilik odalarda ödül olarak bulundurulabilecek televizyon, hükümlü veya tutuklu tarafından kurum kantininden satın alınabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44272"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-043",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 7/2",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "7",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Çocuk eğitimevinde kalan bir hükümlünün hafta sonu kurum dışına çıkma ödülünden yararlanması planlanmaktadır.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre gün sayısı ve dışarıda geçirilecek süre bakımından hangi uygulama uygundur?**",
+  "dogru": [
+   "Hafta sonunda bir gün, kurum idaresinin uygun gördüğü süreyle"
+  ],
+  "yanlis": [
+   "Hafta sonunda iki gün, kurum idaresinin uygun gördüğü süreyle",
+   "Hafta sonunda bir gün, çocuğun ailesinin belirlediği süreyle",
+   "Hafta sonunda iki gün, infaz hâkiminin belirlediği süreyle",
+   "Hafta sonunda bir gün, Cumhuriyet savcısının belirlediği süreyle"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 7. maddesinin ikinci fıkrasının (ç) bendi hafta sonunun bir gününde kurum dışına çıkılmasına izin verir. Gün içindeki süreyi kurum idaresi belirler. Süreyi belirleme yetkisi izni hafta sonunun iki gününe yayma imkânı vermez.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) (Değişik:RG-14/9/2021-31598) Çocuk hükümlü ve tutuklulara, yukarıda sayılanlarla birlikte aşağıda sayılan ödüller de verilebilir: a) Çocuk hükümlülere, ana veya babasıyla veya vasisiyle ya da ana veya babasıyla birlikte kardeşiyle kurum ya da eklentilerinde ceza infaz kurumu personelinin yakın nezareti olmaksızın aile görüşmesi yaptırılabilir. b) Çocuk hükümlüler için kurum bünyesinde gerçekleştirilen tören veya anma günü ya da doğum günlerinde çocukların ailelerinin de etkinliklere katılması sağlanabilir. c) Çocuk hükümlünün yanında kalacağı bir yakınının olmaması nedeniyle kullanamadığı özel izinler yerine kurum idaresinin uygun gördüğü gün kadar eğitimevinin bulunduğu il sınırları içinde gündüzleri iznini geçirmesi ve gece eğitimevinde kalması imkânı verilebilir. ç) Çocuk eğitimevinde kalan hükümlünün hafta sonunda bir gün, kurum idaresinin uygun gördüğü süre kadar, kurum dışına çıkmasına izin verilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44284"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-044",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 8/1",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "8",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Disiplin cezası kaldırılmış bir hükümlü, geçerli mazereti dışında iyileştirme faaliyetlerine sürekli ve etkin katılmıştır. Diğer davranış türlerine açıkça aykırılığı yoktur.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre bu katılımın ödüllendirilebilir bir davranış sayılması için aynı bentte aranan ek sonuç hangisidir?**",
+  "dogru": [
+   "Kişisel gelişim göstermesi"
+  ],
+  "yanlis": [
+   "Grubun başarı düzeyini yükseltmesi",
+   "Mesleki yeterlilik belgesi alması",
+   "Kurum iç hizmetlerinde üstün gayret göstermesi",
+   "Ortak kullanım alanlarının düzenini sağlaması"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 8. maddesinin birinci fıkrasının (b) bendi düzenli ve etkin katılımın kişinin gelişimine yansımasını arar. Grup başarısı bu bireysel sonucu göstermez. Ortak alanlara özen ise ayrı bir davranış ölçütüdür.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Disiplin cezası almamış veya kaldırılmış hükümlü ve tutuklulardan aşağıda sayılan tutum ve davranışların bir veya birkaçını sergileyenler, diğer davranış türlerine de açıkça aykırı davranmamaları hâlinde ödüllendirilebilir: a) Tutum ve davranışları ile diğer hükümlü ve tutuklulara iyi örnek olmak. b) İyileştirme faaliyetlerine geçerli mazeret dışında sürekli ve etkin bir şekilde katılarak kişisel gelişim göstermek. c) İş, eğitim ve öğretim faaliyetlerine geçerli mazeret dışında sürekli katılarak üstün başarı göstermek. ç) Kurumdaki kişisel ve ortak kullanım alanları ile bu yerlerde bulunan eşyaların temizlik, düzen ve korunmasına azami özen göstermek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44288",
+   "KS:86858"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-odul-045",
+  "kanun": "cte-odul",
+  "bolum": "cte-odul:odullendirme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik m. 19/1, 19/3",
+  "maddeler": [
+   {
+    "kanun": "cte-odul",
+    "madde": "19",
+    "fikra": "1"
+   },
+   {
+    "kanun": "cte-odul",
+    "madde": "19",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Kurul, bir hükümlünün ziyaret süresini uzatmaya karar vermiş ancak taslakta yalnızca ziyaret süresinin artırılacağını belirtmiştir.\n\n**Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’e göre haftalık ziyaret ödülüne ilişkin kararda hangi iki bilgi açıkça yer almalıdır?**",
+  "dogru": [
+   "Açık veya kapalı ziyaret seçimi ve uzatma süresi"
+  ],
+  "yanlis": [
+   "Açık veya kapalı ziyaret seçimi ve ziyaretçi sayısı",
+   "Ziyaretin yapılacağı salon ve uzatma süresi",
+   "Ziyaretçinin yakınlık derecesi ve ziyaretin başlama saati",
+   "Ziyaretçinin kimliği ve kullanılmayan ziyaret haftaları"
+  ],
+  "aciklama": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik’in 19. maddesinin üçüncü fıkrası Kurulun hangi ziyaret türünü ne kadar uzattığını belirtmesini gerektirir. Yalnızca süre artışından söz etmek bu iki bilgiyi karşılamaz. Kullanılmayan haftaların hesabı başka bir ödül olan ziyaret birleştirmesiyle ilgilidir.",
+  "kaynak": "Hükümlü ve Tutukluların Ödüllendirilmesi Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=17249&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "MADDE 19 – (1) Haftalık ziyaret süresinin uzatılması ödülü verilen hükümlü ve tutukluların açık veya kapalı ziyaret süresi iki saate kadar uzatılabilir. (2) Ağırlaştırılmış müebbet hapis cezasına hükümlü olanlar da Kanunun 25 inci maddesine uygun olacak şekilde bu ödülden yararlanabilir. (3) Kurul, açık veya kapalı ziyaretten hangisinin ne kadar süreyle uzatılacağını ödüllendirme kararında açıkça belirtir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:44276",
+   "KS:44300"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
  }
 ]

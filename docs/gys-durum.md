@@ -6,10 +6,10 @@ Son üretim: 2026-12-29
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38462**
+- Toplam kayıt (dosyalar arası kopya dahil): **38487**
 - Benzersiz etkin soru kimliği: **18065**
 - Aktif (`pasif` değil): **18065**
-- Pasif (karantina/bekleyen dâhil): **20397**
+- Pasif (karantina/bekleyen dâhil): **20422**
 - `durum: ajan_kuyruk` olan: **0**
 - Yerel yayın paketindeki 18065 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
@@ -20,7 +20,7 @@ Son üretim: 2026-12-29
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14270 |
 | `(belirtilmemiş)` | 1594 |
 | `guven-esigi-altinda` | 1111 |
-| `puanlama-bekliyor` | 921 |
+| `puanlama-bekliyor` | 946 |
 | `yeniden-inceleme-bekliyor` | 576 |
 | `sistemde-tekrar` | 418 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
@@ -130,7 +130,7 @@ Son üretim: 2026-12-29
 | `gys-sorular-aktarim-cte-5275.json` | 7 | 0 | 7 | 0 |
 | `gys-sorular-aktarim-cte-gozlem.json` | 196 | 0 | 196 | 0 |
 | `gys-sorular-aktarim-cte-isyurtlari.json` | 126 | 0 | 126 | 0 |
-| `gys-sorular-aktarim-cte-odul.json` | 20 | 0 | 20 | 0 |
+| `gys-sorular-aktarim-cte-odul.json` | 45 | 0 | 45 | 0 |
 | `gys-sorular-aktarim-hat-2577.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-hat-2709.json` | 13 | 0 | 13 | 0 |
 | `gys-sorular-aktarim-hat-4734.json` | 7 | 7 | 0 | 0 |
