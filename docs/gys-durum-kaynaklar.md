@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 29.12.2026 · İl özel idaresi çalışması sonrası etkin sayı 18.053 olarak kaldı.
+
 - 29.12.2026 · 12 eski sürüm bağımsız incelemeye alındı. Etkin sayı 18.053.
 
 - 29.12.2026 · Atama ve nakil çalışması sonrasında etkin sayı 18.065 olarak kaldı.
@@ -164,6 +166,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 29.12.2026 · [KS 85529–85548 incelemesi](gys-daimi/2026-12-29-5302-85529-85548.md) tamamlandı. 10 kaynak mevcut sorularla eşleşti. 7 uyarlama ve 2 özgün soru pasif.
+
 - 29.12.2026 · [KS 85509–85528 incelemesi](gys-daimi/2026-12-29-atama-5302-85509-85528.md) tamamlandı. Ek madde bağlantılı 12 soru düzeltildi, 10 uyarlama ve 1 özgün soru eklendi. 23 kayıt pasif.
 
 - 29.12.2026 · [KS 85489–85508 incelemesi](gys-daimi/2026-12-29-atama-85489-85508.md) tamamlandı. 20 kaynak 13 uyarlamada birleşti. Özgün 090 dahil 14 yeni aday pasif.
@@ -312,6 +316,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 29.12.2026 · KS 85549–85568 ile devam et. akt-5302-012–020 farklı sağlayıcıdan model incelemesi bekliyor.
 
 - 29.12.2026 · KS 85529–85548 ile devam et. eh-adl-01633–01644 ve akt-5302-001–011 bağımsız inceleme bekliyor.
 
@@ -468,6 +474,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 29.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları değişmedi. Çalışma ağacında kurallar.mjs bulunamadığı için ortak biçim motoru doğrudan çalıştırıldı. Merkezi denetim API’sine erişilemedi.
 
 - 29.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hataları değişmedi.
 

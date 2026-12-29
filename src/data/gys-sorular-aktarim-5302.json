@@ -38,7 +38,8 @@
   "kaynakSoruIds": [
    "KS:85513",
    "KS:85514",
-   "KS:85515"
+   "KS:85515",
+   "KS:85530"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -439,6 +440,356 @@
   "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "Hizmetlerin yerine getirilmesinde öncelik sırası, il özel idaresinin malî durumu, hizmetin ivediliği ve verildiği yerin gelişmişlik düzeyi dikkate alınarak belirlenir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5302-012",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 8",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "8"
+   }
+  ],
+  "soru": "İl özel idaresi, halkın ücretsiz kullanımına açık ve gelir getirmeyen bir kütüphane binası inşa ettiriyor. Dosyada bina ve inşaatı için öngörülen muafiyetin kapsamı inceleniyor.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre hangi iki vergi bu muafiyetin __dışında__ kalır?**",
+  "dogru": [
+   "Katma değer vergisi ve özel tüketim vergisi"
+  ],
+  "yanlis": [
+   "Gelir vergisi ve katma değer vergisi",
+   "Özel tüketim vergisi ve kurumlar vergisi",
+   "Katma değer vergisi ve motorlu taşıtlar vergisi",
+   "Özel tüketim vergisi ve veraset ve intikal vergisi"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 8. maddesi kamuya açık ve gelir sağlamayan taşınmazın inşasını da muafiyet kapsamına alır. Kütüphanenin ücretsiz olması bu şartı karşılar. Ancak kanun KDV ile ÖTV’yi ayrıca ayırdığı için bu iki vergide söz konusu muafiyete dayanılmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 8 – İl özel idaresinin kamu hizmetine ayrılan veya kamunun yararlanmasına açık, gelir getirmeyen taşınmaz malları ile bunların inşa ve kullanımları katma değer vergisi ile özel tüketim vergisi hariç her türlü vergi, resim, harç, katkı ve katılma paylarından muaftır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85529"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-013",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 10, 26",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "10"
+   },
+   {
+    "kanun": "5302",
+    "madde": "26"
+   }
+  ],
+  "soru": "İl özel idaresine ait iki taşınmazdan ilki tam üç yıl için kiraya verilecektir. İkincisi üzerinde yirmi beş yıl süreli sınırlı ayni hak kurulması planlanmaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre bu iki işlem için karar verecek organlar __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "İl encümeni ve il genel meclisi"
+  ],
+  "yanlis": [
+   "İl genel meclisi ve il encümeni",
+   "Her iki işlem için il genel meclisi",
+   "Her iki işlem için il encümeni",
+   "Vali ve il genel meclisi"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 26. maddesi üç yılı aşmayan kiralamalarda encümene karar yetkisi verir. Tam üç yıl bu sınırın içindedir. 10. maddeye göre il genel meclisi sınırlı ayni hak için yirmi beş yıla kadar karar verebilir. İkinci işlem de üst sınırı aşmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 10 – İl genel meclisinin görev ve yetkileri şunlardır: f) Taşınmaz mal alımına, satımına, trampa edilmesine, tahsisine, tahsis şeklinin değiştirilmesine veya tahsisli bir taşınmazın akar haline getirilmesine izin; üç yıldan fazla kiralanmasına ve süresi yirmibeş yılı geçmemek kaydıyla bunlar üzerinde sınırlı aynî hak tesisine karar vermek. Madde 26 – Encümenin görev ve yetkileri şunlardır: g) Taşınmaz mal satımına, trampa edilmesine ve tahsisine ilişkin kararları uygulamak, süresi üç yılı geçmemek üzere kiralanmasına karar vermek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85531",
+   "KS:85533"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-014",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 10",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "10"
+   }
+  ],
+  "soru": "İl genel meclisinin gündeminde il özel idaresinin bir yönetmeliğini kabul etmek, norm kadro içinde yeni kadro ihdas etmek ve ihtisas komisyonlarına üye seçmek vardır. Bir üye, personelle ilgili olan ikinci işin gündemden çıkarılmasını önermiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre meclisin karar yetkisi bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Yönetmelik, kadro ihdası ve üye seçimi meclisin yetkisindedir."
+  ],
+  "yanlis": [
+   "Kadro ihdası encümene, yönetmeliği kabul ve üye seçimi meclise aittir.",
+   "Yönetmeliği kabul valiye, kadro ihdası ve üye seçimi meclise aittir.",
+   "Üye seçimi encümene, yönetmeliği kabul ve kadro ihdası meclise aittir.",
+   "Yönetmelik ve kadro ihdası valiye, üye seçimi meclise aittir."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 10. maddesinin (j), (k) ve (l) bentleri üç işi de il genel meclisine verir. İkinci işlem belirli bir memuru göreve getirmek yerine norm kadro içinde bir kadro oluşturmaktadır. Bu yüzden personelle bağlantısı onu meclisin yetkisinden çıkarmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 10 – İl genel meclisinin görev ve yetkileri şunlardır: b) Bütçe ve kesinhesabı kabul etmek, bütçede kurumsal kodlama yapılan birimler ile fonksiyonel sınıflandırmanın birinci düzeyleri arasında aktarma yapmak. j) Encümen üyeleri ile ihtisas komisyonları üyelerini seçmek. k) İl özel idaresi tarafından çıkarılacak yönetmelikleri kabul etmek. l) Norm kadro çerçevesinde il özel idaresinin ve bağlı kuruluşlarının kadrolarının ihdas, iptal ve değiştirilmesine karar vermek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85532",
+   "KS:85534"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-015",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 12",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "12"
+   }
+  ],
+  "soru": "İl genel meclisi başkanı aynı yıl içinde iki kez olağanüstü toplantı çağrısı yapmıştır. Yeni bir acil durum üzerine üçüncü çağrıyı hazırlarken toplantının iki birleşimde yapılmasını planlamaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre çağrı sayısı ve birleşim sınırı yönünden hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Üçüncü çağrı yapılabilir, toplantı bir birleşimi geçemez."
+  ],
+  "yanlis": [
+   "Üçüncü çağrı yapılabilir, toplantı iki birleşimde tamamlanabilir.",
+   "İki çağrıyla yıllık sınır dolmuştur, üçüncü çağrı gelecek yıla kalır.",
+   "Üçüncü çağrı valinin izniyle yapılabilir, iki birleşime izin verilir.",
+   "Yıllık sınır dört çağrıdır, üçüncü toplantı iki birleşim sürebilir."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 12. maddesinin son fıkrası yıllık çağrı sayısını üçle sınırlar. Başkan iki çağrı yaptığından bir çağrı daha yapabilir. Her olağanüstü toplantı tek birleşimle sınırlı olduğundan ikinci birleşim planlanamaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek fıkra: 30/5/2007-5675/2 md.) İl genel meclisi başkanı, acil durumlarda lüzum görmesi halinde il genel meclisini bir yılda üç defadan fazla olmamak ve her toplantı bir birleşimi geçmemek üzere toplantıya çağırır. Olağanüstü toplantı çağrısı ve gündem en az üç gün önceden meclis üyelerine yazılı olarak duyurulur ve ayrıca mutat usûllerle ilan edilir. Olağanüstü toplantılarda çağrıyı gerektiren konuların dışında hiçbir konu görüşülemez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85541"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-016",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 12, 13",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "12"
+   },
+   {
+    "kanun": "5302",
+    "madde": "13"
+   }
+  ],
+  "soru": "Üye tam sayısı 31 olan il genel meclisinin olağan toplantısına 21 üye katılmıştır. Bir üyenin gerekçeli kapalı oturum önerisi 11, başka bir üyenin il özel idaresine ait bir işi gündeme alma önerisi 10 kabul oyu almıştır. Kalan oylar rettir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre bu iki oylamanın sonucu nedir?**",
+  "dogru": [
+   "Kapalı oturum kabul edilir, gündem önerisi reddedilir."
+  ],
+  "yanlis": [
+   "Kapalı oturum reddedilir, gündem önerisi kabul edilir.",
+   "İki öneri de üye tam sayısının salt çoğunluğunu bulamadığı için reddedilir.",
+   "İki öneri de üye tam sayısının dörtte birini geçtiği için kabul edilir.",
+   "Kapalı oturum kabul edilir, gündem önerisi valinin onayına sunulur."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 12. madde kapalı oturum için, 13. madde ise üyenin gündem önerisi için toplantıya katılanları esas alır. Katılan 21 üyenin salt çoğunluğu 11 oydur. İlk öneri bu sayıya ulaşır, ikinci öneri bir oy eksik kalır.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İl genel meclisinin toplantıları açıktır. Meclis başkanı veya üyelerden herhangi birinin gerekçeli önerisi üzerine, toplantıya katılanların salt çoğunluğuyla kapalı oturum yapılmasına karar verilebilir. Salt çoğunluk belli bir sayının yarısından az olmayan çoğunluğu ifade eder. İl genel meclisi üyeleri de il özel idaresine ait işlerle ilgili konuların gündeme alınmasını önerebilir. Öneri, toplantıya katılanların salt çoğunluğuyla kabul edildiği takdirde gündeme alınır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85542",
+   "KS:85547"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-017",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 12",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "12"
+   }
+  ],
+  "soru": "İl genel meclisinin olağan toplantı salonu zorunlu onarıma alınmıştır. Meclis, tatil ayı dışında önceden belirlediği günde başka bir salonda toplanacaktır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre olağan toplantı hangi haftada yapılır, yeni yeri kim belirler ve kimlere önceden bilgi verilir?**",
+  "dogru": [
+   "İlk hafta, meclis başkanı, üyeler ve vali"
+  ],
+  "yanlis": [
+   "İlk hafta, vali, meclis başkanı ve üyeler",
+   "İkinci hafta, meclis başkanı, üyeler ve vali",
+   "İlk hafta, il encümeni, üyeler ve meclis başkanı",
+   "Son hafta, meclis başkanı, encümen üyeleri"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 12. maddesi ayın ilk haftasındaki olağan toplantı gününü belirleme yetkisini meclise verir. Zorunluluk yüzünden salon değiştiğinde yeni yeri başkan seçer ve önceden hem üyelere hem valiye bilgi verir. Yer ve zaman ayrıca halka duyurulur.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 12 – İl genel meclisi, il genel meclisince belirlenecek bir aylık tatil hariç her ayın ilk haftası meclis tarafından önceden belirlenen günde mutat toplantı yerinde toplanır. (Mülga son cümle: 3/7/2005-5393/85 md.) Bütçe görüşmesine rastlayan toplantı süresi en çok yirmi gün, diğer toplantıların süresi en çok beş gündür. Mutat toplantı yeri dışında toplanılmasının zorunlu olduğu durumda üyelere ve valiye önceden bilgi vermek kaydıyla meclis başkanının belirlediği yerde toplantı yapılır. Ayrıca, toplantının yeri ve zamanı mutat usullerle halka duyurulur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85543"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-018",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 14",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "14"
+   }
+  ],
+  "soru": "Üye tam sayısı 40 olan il genel meclisinin ilk toplantısına 16 üye gelmiştir. Başkan iki gün sonrasına yeni bir toplantı koymuş, bu defa 10 üye hazır bulunmuştur.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre toplantı yeter sayısı bakımından hangi sonuç doğar?**",
+  "dogru": [
+   "İlk toplantı yapılamaz, ikinci toplantı yapılabilir."
+  ],
+  "yanlis": [
+   "İlk toplantı yapılabilir, ikinci toplantı yapılamaz.",
+   "İki toplantı da tam sayının dörtte biri sağlandığı için yapılabilir.",
+   "Her iki toplantıda da tam sayının salt çoğunluğu gerektiğinden ikisi de yapılamaz.",
+   "İlk toplantı yapılamaz, ikincisi için en az üç gün beklenmelidir."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 14. maddesine göre ilk toplantı için 16 üye yeterli değildir. Başkanın üç gün içinde belirlediği sonraki toplantıda tam sayının dörtte biri yeterlidir. Kırk üyenin dörtte biri on olduğundan ikinci toplantı açılabilir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 14 – İl genel meclisi, üye tam sayısının salt çoğunluğuyla toplanır ve katılanların salt çoğunluğuyla karar verir. Ancak, karar yeter sayısı, üye tam sayısının dörtte birinden az olamaz. Oylamada eşitlik çıkması durumunda meclis başkanının bulunduğu taraf çoğunluk sayılır. Gizli oylamalarda eşitlik çıkması durumunda oylama tekrarlanır, eşitliğin bozulmaması durumunda meclis başkanı tarafından kur'a çekilir. Meclisin toplanmasında, üye tam sayısının salt çoğunluğu sağlanamadığı takdirde, başkan, gün ve saatini tespit ederek en geç üç gün içinde toplanmak üzere meclisi tatil eder. Gelecek toplantı, üye tam sayısının dörtte birinden az olmayan üye sayısı ile yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85548"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-019",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 11",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "11"
+   }
+  ],
+  "soru": "İl genel meclisinin ilk başkanlık divanı göreve başladıktan sekiz ay sonra meclis başkanlığı boşalmıştır. Meclis hemen yeni başkan seçmiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre yeni başkan hangi süre için seçilmiş olur?**",
+  "dogru": [
+   "Kalan süreyi tamamlamak üzere on altı ay"
+  ],
+  "yanlis": [
+   "Seçimden itibaren yeni bir iki yıllık dönem",
+   "İlk mahallî idareler seçimine kadar kalan süre",
+   "Önceki başkanın görev yaptığı sekiz ay kadar",
+   "Seçildiği takvim yılının sonuna kadar"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 11. maddesi ilk divan için iki yıllık dönem öngörür. Başkanlık boşaldığında yeni seçilen kişi önceki başkanın kalan süresini tamamlar. Yirmi dört aydan sekiz ay çıkarıldığında on altı ay kalır.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 11 – İl genel meclisi, seçim sonuçlarının ilânını izleyen beşinci gün kendiliğinden toplanır. Bu toplantıda meclise en yaşlı üye başkanlık eder. Meclis, bu toplantıda, üyeleri arasından ve gizli oyla meclis başkanını, meclis birinci ve ikinci başkan vekillerini, ikisi yedek olmak üzere dört kâtip üyeyi ilk iki yıl için görev yapmak üzere seçer. İlk iki yıldan sonra seçilecek başkanlık divanı, yapılacak ilk mahallî idareler seçimlerine kadar görev yapar. Meclis başkanlık divanı seçimi üç gün içinde tamamlanır. Meclis başkanlığı ve başkanlık divanında boşalma olması durumunda, kalan süreyi tamamlamak üzere, yenisi seçilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5302-020",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 14",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "14"
+   }
+  ],
+  "soru": "İl genel meclisinde gizli oylamada oylar eşit çıkmıştır. İlk oylamanın ardından başkan, kendi oy verdiği tarafın kazandığını açıklamak istemektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre gizli oylamada eşitlik nasıl çözülür?**",
+  "dogru": [
+   "Oylama tekrarlanır, eşitlik sürerse başkan kura çeker."
+  ],
+  "yanlis": [
+   "Başkanın bulunduğu taraf ilk oylamada çoğunluk sayılır.",
+   "Oylama tekrarlanır, eşitlik sürerse başkanın oyu üstün sayılır.",
+   "İlk eşitlikte meclisin en yaşlı üyesi kura çeker.",
+   "Oylama açık olarak yenilenir, eşitlik sürerse vali karar verir."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 14. maddesi gizli oylamada eşitlik için özel bir usul belirler. Önce yeniden oy verilir. İkinci kez eşitlik çıkarsa meclis başkanı kura çeker. Başkanın tarafına üstünlük veren genel kural bu oylamada uygulanmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 14 – İl genel meclisi, üye tam sayısının salt çoğunluğuyla toplanır ve katılanların salt çoğunluğuyla karar verir. Ancak, karar yeter sayısı, üye tam sayısının dörtte birinden az olamaz. Oylamada eşitlik çıkması durumunda meclis başkanının bulunduğu taraf çoğunluk sayılır. Gizli oylamalarda eşitlik çıkması durumunda oylama tekrarlanır, eşitliğin bozulmaması durumunda meclis başkanı tarafından kur'a çekilir.",
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,
