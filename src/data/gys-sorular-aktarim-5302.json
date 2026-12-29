@@ -1755,5 +1755,627 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5302-046",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 30, 10, 26",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "30"
+   },
+   {
+    "kanun": "5302",
+    "madde": "10"
+   },
+   {
+    "kanun": "5302",
+    "madde": "26"
+   }
+  ],
+  "soru": "İl özel idaresinde aynı gün üç dosya açılmıştır. İlkinde şartsız bir bağış kabul edilecek, ikincisinde borçlanma kararı alınacak, üçüncüsünde öngörülmeyen giderler ödeneğinin nerede harcanacağı belirlenecektir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre bu işlemlerde sırasıyla kimler yetkilidir?**",
+  "dogru": [
+   "Vali, il genel meclisi, il encümeni"
+  ],
+  "yanlis": [
+   "Vali, il encümeni, il genel meclisi",
+   "İl genel meclisi, vali, il encümeni",
+   "İl encümeni, il genel meclisi, vali",
+   "İl genel meclisi, il encümeni, vali"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 30. maddesi bağışa koşul eklenmediğinde kabul yetkisini valiye verir. Borçlanma için 10. madde uyarınca il genel meclisi karar alır. Öngörülmeyen giderler ödeneğinin kullanım yerini ise 26. madde encümene bırakır.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 30 – Valinin görev ve yetkileri şunlardır: l) Şartsız bağışları kabul etmek. Madde 10 – İl genel meclisinin görev ve yetkileri şunlardır: d) Borçlanmaya karar vermek. Madde 26 – Encümenin görev ve yetkileri şunlardır: c) Öngörülmeyen giderler ödeneğinin harcama yerlerini belirlemek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85826",
+   "KS:85838"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-047",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 30, 26",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "30"
+   },
+   {
+    "kanun": "5302",
+    "madde": "26"
+   }
+  ],
+  "soru": "İl özel idaresine ait makinelerle hizmet binalarının yönetimi için bir dosya hazırlanmıştır. İkinci dosya, belediye sınırları dışında umuma açık bir yerin kapanış saatine ilişkindir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre malların idaresi ve kapanış saatinin belirlenmesi sırasıyla kimin görevidir?**",
+  "dogru": [
+   "Vali ve il encümeni"
+  ],
+  "yanlis": [
+   "İl encümeni ve vali",
+   "Vali ve il genel meclisi",
+   "İl genel meclisi ve il encümeni",
+   "İl encümeni ve il genel meclisi"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 30. maddesi hem taşınırların hem taşınmazların yönetimini valiye yükler. İkinci dosyada yerin belediye sınırları dışında olması belirleyicidir. Bu yerin açılış ve kapanış saatleri konusunda 26. madde il encümenini yetkili kılar.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 30 – Valinin görev ve yetkileri şunlardır: e) İl özel idaresinin taşınır ve taşınmaz mallarını idare etmek. Madde 26 – Encümenin görev ve yetkileri şunlardır: h) Belediye sınırları dışındaki umuma açık yerlerin açılış ve kapanış saatlerini belirlemek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85827"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-048",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 27",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "27"
+   }
+  ],
+  "soru": "İl encümeninin olağan toplantılarının iki haftada bir yapılması ve gündeme giren dosyaların en geç on günde karara bağlanması önerilmiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre kanuni asgari toplantı sıklığı ile gündemdeki konuları karara bağlama süresi sırasıyla nedir?**",
+  "dogru": [
+   "Haftada bir, en geç bir hafta"
+  ],
+  "yanlis": [
+   "Haftada bir, en geç on gün",
+   "Haftada iki, en geç bir hafta",
+   "İki haftada bir, en geç bir hafta",
+   "İki haftada bir, en geç on gün"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 27. maddesi her hafta en az bir toplantı yapılmasını ister. Gündeme alınmış bir işin kararı için de bir haftalık üst sınır koyar. Toplantı günlerini önceden belirlemek dosyayı on gün bekletme yetkisi vermez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 27 – Encümen, haftada en az bir defa olmak üzere önceden belirlenen gün ve saatte toplanır. Başkan acil durumlarda encümeni toplantıya çağırabilir. Encümen, gündemindeki konuları en geç bir hafta içinde görüşüp karara bağlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85828",
+   "KS:85832"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-049",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 27",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "27"
+   }
+  ],
+  "soru": "Yedi üyeli il encümeni ihale komisyonu olarak toplanmıştır. İlk dosyada beş katılımcıdan üçü kabul oyu vermiştir. Dört kişinin katıldığı ikinci toplantıda oylar eşit çıkmış ve başkan ret yönünde oy kullanmıştır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre ilk dosyada öneri nasıl sonuçlanır ve ikinci dosyada çoğunluk hangi tarafa ait sayılır?**",
+  "dogru": [
+   "Kabul edilir, başkanın bulunduğu taraf"
+  ],
+  "yanlis": [
+   "Reddedilir, başkanın bulunduğu taraf",
+   "Kabul edilir, başkanın karşısındaki taraf",
+   "Reddedilir, başkanın karşısındaki taraf",
+   "Kabul edilir, yeni oylamayı kazanan taraf"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 27. maddesi ihale komisyonu sıfatıyla yapılan toplantılarda da katılımcı sayısını karar hesabına esas alır. Beş oydan üçü ilk dosyanın kabulü için yeterlidir. İkinci dosyada eşitliği başkanın ret oyu çözer, oylamayı yenilemek gerekmez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Encümen üye tam sayısının salt çoğunluğuyla toplanır ve katılanların salt çoğunluğuyla karar verir. Oyların eşitliği durumunda başkanın bulunduğu taraf çoğunluk sayılır. Çekimser oy kullanılamaz. (Ek cümle: 12/11/2012-6360/23 md.) Encümenin ihale komisyonu olarak yapacağı toplantılarda da bu fıkra hükümleri geçerlidir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85829",
+   "KS:85830"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-050",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 25, 27",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "25"
+   },
+   {
+    "kanun": "5302",
+    "madde": "27"
+   }
+  ],
+  "soru": "Vali il encümeni toplantısına katılamayacağını bildirmiştir. Genel sekreter toplantıya başkanlık edecek, encümenin seçilmiş bir üyesi de gündeme madde eklenmesini önerecektir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre gündemi hazırlama yetkisi ve üyenin öneride bulunma hakkı nasıl değerlendirilir?**",
+  "dogru": [
+   "Gündemi vali hazırlar, üye madde önerebilir."
+  ],
+  "yanlis": [
+   "Gündemi genel sekreter hazırlar, üye madde önerebilir.",
+   "Gündemi vali hazırlar, üye madde öneremez.",
+   "Gündemi genel sekreter hazırlar, üye madde öneremez.",
+   "Gündemi meclis başkanı hazırlar, üye madde önerebilir."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 25. maddesi valinin yokluğunda toplantının yönetimini genel sekretere bırakır. Gündemi hazırlama görevi ise 27. madde uyarınca valide kalır. Üyenin gündeme konu önermesi hazırlama yetkisini devraldığı anlamına gelmez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Valinin katılamadığı encümen toplantısına genel sekreter başkanlık eder. Encümen gündemi vali tarafından hazırlanır. Encümen üyeleri gündem maddesi teklif edebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85831"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-051",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 28",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "28"
+   }
+  ],
+  "soru": "İl encümeninde memur olmayan bir üye ile başkanlık yapmayan bir memur üyenin aynı aya ait brüt ödenekleri karşılaştırılmaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre aylık katsayıyla çarpılacak gösterge rakamları sırasıyla hangileridir?**",
+  "dogru": [
+   "12.000 ve 6.000"
+  ],
+  "yanlis": [
+   "12.000 ve 12.000",
+   "6.000 ve 12.000",
+   "10.000 ve 5.000",
+   "12.000 ve 8.000"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 28. maddesinde memur olmayan üyenin ödeneği için 12.000 gösterge esas alınır. Başkan dışındaki memur üyede bu değerin yarısı uygulandığından ikinci hesap 6.000 üzerinden yapılır. İki kişiye aynı göstergeyi uygulamak üyelik statüsünü gözden kaçırır.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 28 – Encümenin memur olmayan (…), üyelerine 12000 gösterge rakamının Devlet memurları için belirlenen aylık katsayı ile çarpımı sonucu bulunacak miktarda aylık brüt ödenek verilir. Encümen başkanı hariç encümenin memur üyelerine encümen üyeleri için belirlenen gösterge rakamının yarısı ödenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85834"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-052",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 29, 30, 33",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "29"
+   },
+   {
+    "kanun": "5302",
+    "madde": "30"
+   },
+   {
+    "kanun": "5302",
+    "madde": "33"
+   }
+  ],
+  "soru": "İl özel idaresi bir törende tüzel kişiliği adına kimin bulunacağını belirlemektedir. Ayrıca vali ile idare arasında çıkan uyuşmazlıkta dava açılacaktır. İl genel meclisi başkanı görev başındadır ve temsil için başka bir kişiye yetki verilmemiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre tüzel kişiliğin genel temsilcisi kimdir ve bu davada idareyi kim temsil eder?**",
+  "dogru": [
+   "Vali ve meclis başkanı"
+  ],
+  "yanlis": [
+   "Vali ve genel sekreter",
+   "Vali ve meclis başkan vekili",
+   "Genel sekreter ve vali",
+   "Meclis başkanı ve vali yardımcısı"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 29. maddesi genel temsil görevini valiye verir. Vali uyuşmazlığın tarafı olduğunda 33. madde devreye girer ve davayı meclis başkanı yürütür. Başkan görevdeyken vekilinin kendiliğinden öne geçmesi söz konusu değildir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 29 – Vali, il özel idaresinin başı ve tüzel kişiliğinin temsilcisidir. Madde 30 – Valinin görev ve yetkileri şunlardır: c) İl özel idaresini Devlet dairelerinde ve törenlerde, davacı veya davalı olarak da yargı yerlerinde temsil etmek veya vekil tayin etmek. Madde 33 – Vali ile birinci ve ikinci derecedeki kan ve kayın hısımlarının il özel idaresi ile ihtilâflı olduğu durumlarda, dava açılması ve bu davada il özel idaresinin temsili, meclis başkanı, bulunmadığı takdirde başkan vekili veya bunların yetkilendireceği kişiler tarafından yerine getirilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85836",
+   "KS:85845"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-053",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 6, 30",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "6"
+   },
+   {
+    "kanun": "5302",
+    "madde": "30"
+   }
+  ],
+  "soru": "Bir görev çizelgesinde gürültü bariyerlerinin onarımı ile personelin performans ölçütlerinin hazırlanması aynı başlıkta gösterilmiştir. Çizelgeyi inceleyenler, kanunun hizmeti hangi idareye verdiğini ve ölçütleri hazırlama görevini kime yüklediğini ayrı ayrı yazacaktır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre bu iki satıra sırasıyla hangi adlar yazılmalıdır?**",
+  "dogru": [
+   "İl özel idaresi ve vali"
+  ],
+  "yanlis": [
+   "İl özel idaresi ve il encümeni",
+   "İl genel meclisi ve vali",
+   "İl encümeni ve genel sekreter",
+   "Vali ve il genel meclisi"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 6. maddesi yerel ortak ihtiyaç niteliğindeki bariyer onarımını il özel idaresinin hizmetleri arasında düzenler. Personelin performans ölçütlerini hazırlamak ise 30. maddede valiye verilmiştir. Kurumun hizmet alanı ile yöneticinin hazırlık görevi bu nedenle ayrı yazılır.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 6 – İl özel idaresi mahallî müşterek nitelikte olmak şartıyla; c) (Ek:24/12/2020-7261/32 md.) Bisiklet yollarının ve şeritlerinin, bisiklet ve elektrikli skuter park ve şarj istasyonlarının, yaya yollarının ve gürültü bariyerlerinin planlanması, projelendirilmesi, yapımı, bakımı ve onarımıyla ilgili işleri, Yapmakla görevli ve yetkilidir. Madde 30 – Valinin görev ve yetkileri şunlardır: b) İl özel idaresini stratejik plâna uygun olarak yönetmek, il özel idaresinin kurumsal stratejilerini oluşturmak, bu stratejilere uygun olarak bütçeyi, il özel idaresi faaliyetlerinin ve personelinin performans ölçütlerini hazırlamak ve uygulamak, izlemek ve değerlendirmek, bunlarla ilgili raporları meclise sunmak.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85837"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-054",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 10, 30",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "10"
+   },
+   {
+    "kanun": "5302",
+    "madde": "30"
+   }
+  ],
+  "soru": "İl özel idaresi bir yönetmelik taslağı hazırlamış ve bir kadroya personel atanması için gerekli işlemleri tamamlamıştır. Her iki dosyanın aynı makamda sonuçlandırılması önerilmiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre yönetmeliği kabul etme ve personeli atama yetkileri sırasıyla kime aittir?**",
+  "dogru": [
+   "İl genel meclisi ve vali"
+  ],
+  "yanlis": [
+   "Vali ve il genel meclisi",
+   "İl genel meclisi ve il encümeni",
+   "İl encümeni ve vali",
+   "Vali ve il encümeni"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 10. maddesi il özel idaresinin çıkaracağı yönetmelik için kabul kararını meclise bırakır. Personel atamasını ise 30. madde uyarınca vali yapar. Valinin personel üzerindeki yetkisi yönetmeliği kabul etmeye uzanmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 10 – İl genel meclisinin görev ve yetkileri şunlardır: k) İl özel idaresi tarafından çıkarılacak yönetmelikleri kabul etmek. Madde 30 – Valinin görev ve yetkileri şunlardır: j) İl özel idaresi personelini atamak.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85839"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-055",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 26, 30",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "26"
+   },
+   {
+    "kanun": "5302",
+    "madde": "30"
+   }
+  ],
+  "soru": "Bütçede yoksul ve muhtaç kişiler için ayrılan ödenek kullanılacaktır. Aynı gün il özel idaresine kanunla verilen ve meclis ya da encümen kararı gerektirmeyen bir hizmetin yürütülmesi de gündeme gelmiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre bu iki işi yürütme görevi sırasıyla kime aittir?**",
+  "dogru": [
+   "Her iki işte de valiye"
+  ],
+  "yanlis": [
+   "İlkinde encümene, ikincisinde valiye",
+   "İlkinde valiye, ikincisinde encümene",
+   "Her iki işte de il genel meclisine",
+   "İlkinde meclise, ikincisinde valiye"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 30. maddesi sosyal yardım için belirtilen ödeneği kullanmayı ve kurul kararı gerektirmeyen kanuni işleri yürütmeyi valiye verir. 26. maddede encümene ayrılan görev, öngörülmeyen giderler için harcama yeri seçmektir. Yardım ödeneğinin amacı ise bütçede zaten belirlenmiştir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 26 – Encümenin görev ve yetkileri şunlardır: c) Öngörülmeyen giderler ödeneğinin harcama yerlerini belirlemek. Madde 30 – Valinin görev ve yetkileri şunlardır: n) Bütçede yoksul ve muhtaçlar için ayrılan ödeneği kullanmak. o) Kanunlarla il özel idaresine verilen ve il genel meclisi veya il encümeni kararını gerektirmeyen görevleri yapmak ve yetkileri kullanmak.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85840"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-056",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 31",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "31"
+   }
+  ],
+  "soru": "Mahallî idareler genel seçiminin ardından vali, stratejik planın sunulması için bir takvim hazırlamaktadır. Meclis de bütçeyi stratejik plan ile performans planından önce görüşmeyi önermiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre stratejik plan seçimden itibaren en geç ne zaman sunulmalı ve iki plan bütçeye göre hangi sırada kabul edilmelidir?**",
+  "dogru": [
+   "Altı ay içinde, bütçeden önce"
+  ],
+  "yanlis": [
+   "Altı ay içinde, bütçeden sonra",
+   "Üç ay içinde, bütçeden önce",
+   "Bir yıl içinde, bütçeden sonra",
+   "Dokuz ay içinde, bütçeden önce"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 31. maddesi seçimle başlayan altı aylık süre içinde valinin stratejik planı meclise sunmasını öngörür. Her iki plan da bütçenin hazırlanmasına yön verdiği için önce planlar kabul edilir. Bütçeyi öne almak bu sırayı tersine çevirir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 31 – Vali, mahallî idareler genel seçimlerinden itibaren altı ay içinde; kalkınma plân ve programları ile varsa bölge plânına uygun olarak stratejik plân ve ilgili olduğu yıl başından önce de yıllık performans plânı hazırlayıp il genel meclisine sunar. Stratejik plân ve performans plânı bütçenin hazırlanmasına esas teşkil eder ve il genel meclisinde bütçeden önce görüşülerek kabul edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85841",
+   "KS:85843"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-057",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 31",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "31"
+   }
+  ],
+  "soru": "İlde bir üniversite, meslek odaları ve planla ilgili sivil toplum örgütleri bulunmaktadır. Stratejik plan taslağı hazırlanırken bu kuruluşların görüşlerinin alınmasıyla planın yürürlüğe gireceği ileri sürülmüştür.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre hazırlık ve yürürlüğe giriş aşamalarında hangi işlem sırası izlenir?**",
+  "dogru": [
+   "Kuruluşların görüşü alınır, il genel meclisi planı kabul eder."
+  ],
+  "yanlis": [
+   "Kuruluşların görüşü alınır, il encümeni planı kabul eder.",
+   "Kuruluşların onayı alınır, vali planı yürürlüğe koyar.",
+   "İl genel meclisi taslağı kabul eder, kuruluşlar son onayı verir.",
+   "İl encümeni taslağı kabul eder, il genel meclisi görüş bildirir."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 31. maddesi mevcut üniversite ve meslek odalarıyla ilgili sivil toplum örgütlerini görüşlerine başvurulacak kuruluşlar arasında sayar. Görüş bildirmek planı onaylama yetkisi vermez. Planın yürürlüğe girmesi için il genel meclisinin kabulü gerekir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Stratejik plân, varsa üniversiteler ve meslek odaları ile konuyla ilgili sivil toplum örgütlerinin görüşleri alınarak hazırlanır ve il genel meclisinde kabul edildikten sonra yürürlüğe girer.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85842"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-058",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 32",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "32"
+   }
+  ],
+  "soru": "Vali, bazı yetkilerini il merkezinde bir il özel idaresi görevlisine, ilçede ise ilçenin mülki idare amirine devretmek istemektedir. Merkezdeki görevli için yöneticilik niteliğinin gerekip gerekmediği tartışılmaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre hangi ikiliye bu kapsamda yetki devredilebilir?**",
+  "dogru": [
+   "İl özel idaresi yöneticisi ve kaymakam"
+  ],
+  "yanlis": [
+   "İl özel idaresinde yönetici olmayan uzman ve kaymakam",
+   "İl özel idaresi yöneticisi ve belediye başkanı",
+   "İl genel meclisi başkanı ve kaymakam",
+   "İl özel idaresinde yönetici olmayan uzman ve belediye başkanı"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 32. maddesi il özel idaresi personeli arasından yetki alacak kişinin yönetici olmasını arar. İlçede kaymakama devir mümkündür. Belediye başkanı bu maddede sayılmadığı gibi uzmanlık unvanı da tek başına yöneticilik sağlamaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 32 – Vali, görev ve yetkilerinden bir kısmını uygun gördüğü takdirde, vali yardımcılarına, yöneticilik sıfatı bulunan il özel idaresi görevlileri ile ilçelerde kaymakamlara devredebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85844"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-059",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 10, 26, 30",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "10"
+   },
+   {
+    "kanun": "5302",
+    "madde": "26"
+   },
+   {
+    "kanun": "5302",
+    "madde": "30"
+   }
+  ],
+  "soru": "İl özel idaresi bütçesinde üç aktarma dosyası ayrılmıştır. İlki fonksiyonel sınıflandırmanın birinci düzeyleri arasında, ikincisi ikinci düzeyleri arasındadır. Üçüncü aktarma ise meclis ve encümene ayrılan yetkilerin dışında kalmaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre aktarmaları sırasıyla hangi organlar yapar?**",
+  "dogru": [
+   "İl genel meclisi, encümen, vali"
+  ],
+  "yanlis": [
+   "Encümen, il genel meclisi, vali",
+   "İl genel meclisi, vali, encümen",
+   "Vali, il genel meclisi, encümen",
+   "Encümen, vali, il genel meclisi"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 10. maddeye göre birinci düzey aktarması meclisin yetkisindedir. 26. madde ikinci düzeyi encümene ayırır. 30. madde valiye bu iki organın alanı dışında kalan aktarmaları bıraktığından bütçeyi uygulayan vali her dosyayı üstlenemez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 10 – İl genel meclisinin görev ve yetkileri şunlardır: b) Bütçe ve kesinhesabı kabul etmek, bütçede kurumsal kodlama yapılan birimler ile fonksiyonel sınıflandırmanın birinci düzeyleri arasında aktarma yapmak. Madde 26 – Encümenin görev ve yetkileri şunlardır: d) Bütçede fonksiyonel sınıflandırmanın ikinci düzeyleri arasında aktarma yapmak. Madde 30 – Valinin görev ve yetkileri şunlardır: i) Bütçeyi uygulamak, bütçede meclis ve encümenin yetkisi dışında kalan aktarmaları yapmak.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5302-060",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 27",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "27"
+   }
+  ],
+  "soru": "Valinin yeniden görüşülmesini istediği bir kararda il encümeni ısrar etmiştir. Kararın kesinleşmesiyle uygulamanın devam edip etmeyeceği ve itirazın ne zaman sonuçlandırılacağı tartışılmaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre vali uygulama hakkında ne yapar ve Danıştay itirazı en geç kaç günde karara bağlar?**",
+  "dogru": [
+   "Uygulamayı durdurur, altmış gün"
+  ],
+  "yanlis": [
+   "Uygulamayı sürdürür, altmış gün",
+   "Uygulamayı durdurur, on gün",
+   "Uygulamayı sürdürür, otuz gün",
+   "Uygulamayı durdurur, doksan gün"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 27. maddesine göre encümenin ısrarıyla kesinleşen kararın uygulanmasını vali durdurur. Valinin yürütmenin durdurulmasını da isteyerek idari yargıya başvurması için on günü vardır. Danıştayın itiraz hakkında karar verme süresi ise en fazla altmış gündür.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Vali kanun ve diğer mevzuat hükümleri ile il genel meclisi kararlarına aykırı gördüğü encümen kararının bir sonraki toplantıda tekrar görüşülmesini isteyebilir. Encümen, kararında ısrar ederse karar kesinleşir. Bu takdirde, vali, kesinleşen encümen kararının uygulanmasını durdurur ve idari yargı mercilerine yürütmeyi durdurma talebi ile birlikte on gün içinde başvurur. İtiraz Danıştayca en geç altmış gün içinde karara bağlanır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
