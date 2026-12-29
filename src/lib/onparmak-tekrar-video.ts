@@ -23,45 +23,44 @@ export function hizEgrisi(d: Tekrar): { t: number; dks: number }[] {
   return out;
 }
 
-type Tema = ReturnType<typeof temaSec>;
-function egriCiz(c: CanvasRenderingContext2D, egri: { t: number; dks: number }[], tema: Tema, x: number, y: number, w: number, h: number, an: number) {
-  const son = egri[egri.length - 1]?.t || 1;
+/**
+ * Videonun içindeki EKG: her vuruş bir atım, yüksekliği o andaki hıza bağlı.
+ * Yazarken son 4 saniye akar; bitince denemenin tamamı tek şeritte kalır.
+ */
+function ekgCiz(c: CanvasRenderingContext2D, d: Tekrar, egri: { t: number; dks: number }[], tema: ReturnType<typeof temaSec>, x: number, y: number, w: number, h: number, t: number, bitti: boolean) {
+  const son = sonu(d);
   const tavan = Math.max(20, ...egri.map(e => e.dks));
-  const nokta = (e: { t: number; dks: number }) => [x + (e.t / son) * w, y + h - (e.dks / tavan) * h] as const;
-  c.save();
-  c.strokeStyle = tema.soluk; c.globalAlpha = 0.3; c.lineWidth = 1;
-  for (let i = 0; i <= 2; i++) { c.beginPath(); c.moveTo(x, y + (h * i) / 2); c.lineTo(x + w, y + (h * i) / 2); c.stroke(); }
-  c.globalAlpha = 1;
-  const gorunen = egri.filter(e => e.t <= an);
-  if (gorunen.length) {
-    c.beginPath();
-    gorunen.forEach((e, i) => { const [a, b] = nokta(e); if (i) c.lineTo(a, b); else c.moveTo(a, b); });
-    c.strokeStyle = tema.vurgu; c.lineWidth = 4; c.lineJoin = 'round'; c.stroke();
-    const [a, b] = nokta(gorunen[gorunen.length - 1]);
-    c.fillStyle = tema.vurgu; c.beginPath(); c.arc(a, b, 8, 0, Math.PI * 2); c.fill();
+  const pencere = bitti ? Math.max(1000, son) : 4000;
+  const ucu = bitti ? son : Math.min(t, son + 200);
+  const bas = bitti ? 0 : ucu - pencere;
+  const hiz = (an: number) => { let v = 0; for (const e of egri) { if (e.t > an) break; v = e.dks; } return v; };
+  const atimlar = d.kayit.filter(k => k.t >= bas - 200 && k.t <= ucu).map(k => ({ t: k.t, boy: 0.3 + 0.7 * Math.min(1, hiz(k.t) / tavan) }));
+  // Atım biçimi: küçük çukur, sivri tepe, derin çukur, taban.
+  const bicim: [number, number][] = [[-0.022, 0], [-0.013, -0.14], [0, 1], [0.012, -0.36], [0.022, 0]];
+  const taban = y + h * 0.72;
+  const px = (an: number) => x + ((an - bas) / pencere) * w;
+  const yol = new Path2D();
+  yol.moveTo(x, taban);
+  let sonX = x;
+  for (const a of atimlar) for (const [kay, oran] of bicim) {
+    const nx = Math.max(sonX, Math.min(px(Math.min(ucu, a.t + kay * pencere * 0.6)), px(ucu)));
+    yol.lineTo(nx, taban - oran * a.boy * h * 0.7);
+    sonX = nx;
   }
-  c.fillStyle = tema.soluk; c.font = '600 24px "Segoe UI", system-ui, sans-serif'; c.textBaseline = 'alphabetic';
-  c.textAlign = 'left'; c.fillText(`en yüksek ${tavan} kelime/dk`, x, y - 10);
-  c.textAlign = 'right'; c.fillText(`${Math.round(son / 1000)} sn`, x + w, y - 10);
+  yol.lineTo(Math.max(sonX, px(ucu)), taban);
+  c.save();
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  const iz = c.createLinearGradient(x, 0, x + w, 0);
+  iz.addColorStop(0, 'rgba(165,18,54,0.15)'); iz.addColorStop(0.45, tema.vurgu); iz.addColorStop(1, tema.vurgu);
+  c.strokeStyle = bitti ? tema.vurgu : iz; c.lineWidth = bitti ? 3 : 5;
+  c.shadowColor = tema.vurgu; c.shadowBlur = 14;
+  c.stroke(yol);
+  if (!bitti) {
+    const sonAtim = atimlar[atimlar.length - 1];
+    const nabiz = sonAtim ? Math.max(0, 1 - (ucu - sonAtim.t) / 180) : 0;
+    c.fillStyle = tema.vurgu; c.beginPath(); c.arc(px(ucu), taban, 8 + 8 * nabiz, 0, Math.PI * 2); c.fill();
+  }
   c.restore();
-}
-
-/** Paylaşılacak küçük kart: sonuç + hız grafiği. */
-export function grafikKarti(tuval: HTMLCanvasElement, d: Tekrar) {
-  tuval.width = 1080; tuval.height = 540;
-  const c = tuval.getContext('2d')!;
-  const tema = temaSec();
-  c.fillStyle = tema.kagit; c.fillRect(0, 0, 1080, 540);
-  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-  c.fillStyle = tema.vurgu; c.font = '800 44px "Segoe UI", system-ui, sans-serif'; c.fillText('OnParmak', 60, 80);
-  c.fillStyle = tema.yazi; c.font = '800 96px "Segoe UI", system-ui, sans-serif';
-  const hiz = String(d.wpm); c.fillText(hiz, 60, 200);
-  const en = c.measureText(hiz).width;
-  c.fillStyle = tema.soluk; c.font = '600 32px "Segoe UI", system-ui, sans-serif';
-  c.fillText(`kelime/dk${d.dogruluk === null ? '' : ` · %${d.dogruluk} doğruluk`} · ${d.duzen.toLocaleUpperCase('tr-TR')} klavye`, 80 + en, 200);
-  egriCiz(c, hizEgrisi(d), tema, 60, 270, 960, 170, Infinity);
-  c.textAlign = 'center'; c.fillStyle = tema.vurgu; c.font = '700 34px "Segoe UI", system-ui, sans-serif';
-  c.fillText('Sen kaç yazarsın?  onparmak.657.com.tr', 540, 505);
 }
 
 /** Her vuruş için sentezlenmiş tuş sesi; vuruşlar kayıttaki anlarda çaldığından tempo yazma hızını izler. */
@@ -137,7 +136,7 @@ export function tekrarCizici(tuval: HTMLCanvasElement, d: Tekrar) {
       c.fillStyle = tema.soluk; c.font = '600 36px "Segoe UI", system-ui, sans-serif'; c.fillText(String(ad), Number(x), 420);
     });
 
-    egriCiz(c, egri, tema, 70, 475, 940, 80, t);
+    ekgCiz(c, d, egri, tema, 70, 450, 940, 120, t, bitti);
 
     c.textAlign = 'left';
     c.font = '500 46px Consolas, "Cascadia Mono", monospace';
@@ -216,11 +215,6 @@ export function videoKaydet(tuval: HTMLCanvasElement, ciz: (an: number) => void,
 export function tekrarBolumu(kap: HTMLElement, d: Tekrar) {
   if (d.kayit.length < 2) return;
   kap.innerHTML = `
-    <h3 style="margin:0 0 8px">Hız grafiğin</h3>
-    <canvas data-tk="grafik" style="display:block;width:100%;max-width:520px;margin:0 auto;border:1px solid var(--op-line);border-radius:12px" role="img" aria-label="Yazma hızının zamana göre grafiği"></canvas>
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 18px">
-      <button type="button" class="op-btn-primary" data-tk="gpaylas">Grafiği paylaş</button>
-    </div>
     <h3 style="margin:0 0 8px">Tekrarını izle</h3>
     <canvas style="display:block;width:100%;max-width:320px;margin:0 auto;border:1px solid var(--op-line);border-radius:12px" role="img" aria-label="Denemenin klavye üzerinde tekrarı"></canvas>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
@@ -231,23 +225,10 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar) {
       <a class="op-kb-btn" data-tk="indir" hidden style="text-decoration:none">Videoyu indir</a>
     </div>
     <p data-tk="durum" role="status" style="text-align:center;font-size:13px;color:var(--op-muted);margin:8px 0 0">Video cihazınızda hazırlanır; siz paylaşmadıkça hiçbir yere gönderilmez.</p>`;
-  const tuval = kap.querySelector<HTMLCanvasElement>('canvas:not([data-tk])')!;
+  const tuval = kap.querySelector<HTMLCanvasElement>('canvas')!;
   const q = <T extends HTMLElement>(ad: string) => kap.querySelector<T>(`[data-tk="${ad}"]`)!;
   const oynatDug = q<HTMLButtonElement>('oynat'), videoDug = q<HTMLButtonElement>('video'), paylas = q<HTMLButtonElement>('paylas'), indir = q<HTMLAnchorElement>('indir'), durum = q('durum');
   let durdur = () => {}, dosya: File | null = null, sesli = true;
-  const grafik = q<HTMLCanvasElement>('grafik');
-  grafikKarti(grafik, d);
-  q<HTMLButtonElement>('gpaylas').onclick = () => grafik.toBlob(async blob => {
-    if (!blob) return;
-    const resim = new File([blob], 'onparmak-hiz-grafigi.png', { type: 'image/png' });
-    if (navigator.canShare?.({ files: [resim] })) {
-      try { await navigator.share({ files: [resim], text: `${d.wpm} kelime/dk · onparmak.657.com.tr` }); } catch { /* kullanıcı vazgeçti */ }
-      return;
-    }
-    const bag = document.createElement('a');
-    bag.href = URL.createObjectURL(resim); bag.download = resim.name; bag.click();
-    setTimeout(() => URL.revokeObjectURL(bag.href), 1000);
-  });
   const sesDug = q<HTMLButtonElement>('ses');
   sesDug.onclick = () => {
     sesli = !sesli;
