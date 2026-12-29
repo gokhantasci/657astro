@@ -3,7 +3,7 @@ import KurumsalSayfa from '../../components/KurumsalSayfa.astro';
 import { ayarlar } from '../../lib/settings';
 const e = ayarlar.site.eposta;
 ---
-<KurumsalSayfa baslik="Gizlilik politikası ve KVKK aydınlatma metni" path="/657-com-tr-gizlilik-politikasi-ve-kvkk-aydinlatma-metni/" yururluk="2026-11-03"
+<KurumsalSayfa baslik="Gizlilik politikası ve KVKK aydınlatma metni" path="/657-com-tr-gizlilik-politikasi-ve-kvkk-aydinlatma-metni/" yururluk="2026-12-30"
  description="657.com.tr'de hangi kişisel verilerin, hangi amaçla ve hangi hukuki sebeple işlendiği; çerezler, yurt dışına aktarım ve 6698 sayılı KVKK kapsamındaki haklarınız.">
  <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, 657.com.tr'yi ziyaret ettiğinizde kişisel verilerinizin nasıl işlendiğini açıklar.</p>
 
@@ -11,7 +11,7 @@ const e = ayarlar.site.eposta;
  <p>Veri sorumlusu, 657.com.tr'nin işleticisi Gökhan TAŞÇI'dır. İletişim: <a href={`mailto:${e}`}>{e}</a>.</p>
 
  <h2>2. Hesaplama araçları ve öneri formu</h2>
- <p>Hesaplama araçlarına girdiğiniz maaş, tarih ve tutar gibi bilgiler <strong>yalnızca tarayıcınızda</strong> işlenir ve sunucuya gönderilmez. Ziyaretçiler için üyelik, giriş, yorum ya da ödeme sistemi bulunmaz.</p>
+ <p>Hesaplama araçlarına girdiğiniz maaş, tarih ve tutar gibi bilgiler <strong>yalnızca tarayıcınızda</strong> işlenir ve sunucuya gönderilmez. Sitede üyelik ve ödeme sistemi bulunmaz. Ad ya da metin göndererek kullanılan bölümler 4. bölümdeki tabloda gösterilmiştir.</p>
  <p>Asistanda maaş ve süre hesapları, site araması ve cihaz modeli yanıtları tarayıcınızda hazırlanır. “Genel sorularımı yapay zekâ yanıtlasın” seçeneğini kendiniz açarsanız genel sorunuz ve ilgili site metni, kimlik, telefon, IBAN, e-posta ve dosya numarasına benzeyen kısımlar otomatik maskelenerek (her yazım biçimi yakalanamayabilir) yanıt için yurt dışındaki Google Gemini’ye, ona ulaşılamazsa FreeAI’a iletilir; bu hizmetler metni saklayıp ürün geliştirmede kullanabilir. Seçeneği istediğiniz an kapatabilirsiniz; 657.com.tr sohbet kaydı tutmaz. Seçtiğiniz UDF/TXT/Excel dosyaları ve bunlardan hazırlanan metinler cihazınızda işlenir; bu araçlar bunları sunucuya yüklemez. Asistan, site bilgi dizinini ve isteğe bağlı WebGPU modelini sitemizin kendi adresinden indirir. Model dosyaları tarayıcı önbelleğinde tutulabilir; tarayıcınızın site verilerini temizleyerek kaldırabilirsiniz. Bir hesap bağlantısını açtığınızda bağlantıdaki derece, unvan, aile gibi form parametreleri tarayıcı geçmişine ve normal erişim kayıtlarına yansıyabilir; kişisel kimlik bilgisi içeren bağlantı paylaşmayın.</p>
  <p>Sayfa görüntülenme sayacı için sayfanın kalıcı adresi ve yeniden denemelerde aynı ziyaretin iki kez sayılmasını önleyen rastgele bir istek kimliği ortak sayaç servisine gönderilir. Adres bazında toplam görüntülenme ve Türkiye saatine göre günlük sayılar tutulur; varsa eski sitenin arşiv sayıları toplama eklenir. Servise ulaşılamazsa günlük değer gösterilmez ve toplamın yalnız arşiv değeri olduğu belirtilir. Yerel ziyaretler genel toplama eklenmez. Bu sayaç tekil kişi sayısı değildir; hesap bağlantılarındaki form seçimleri ve sorgu parametreleri sayaç servisine gönderilmez.</p>
  <p>Araç kullanım sayacı, tamamlanan hesaplama, dosya işleme, sorgu veya ilgili araç işlemini sayar. Ortak servise yalnız araç anahtarı ve yeniden denemeleri tekilleştiren rastgele işlem kimliği gönderilir; girdiğiniz tutar, kişi bilgisi, sorgu metni, dosya adı veya dosya içeriği gönderilmez. Günlük, haftalık, yıllık ve toplam sayılar Türkiye saatine göre tutulur. Sayfa açılışı kullanım sayılmaz.</p>
@@ -27,29 +27,47 @@ const e = ayarlar.site.eposta;
   <li><strong>İletişim verileri:</strong> Bize e-posta gönderirseniz adınız, e-posta adresiniz ve iletinizin içeriği.</li>
  </ul>
 
- <h2>4. İşleme amaçları ve hukuki sebepler</h2>
+ <h2 id="uygulamalar">4. Uygulamalarda işlenen veriler ve saklama süreleri</h2>
+ <p>Bu bölüm 657.com.tr, onparmak.657.com.tr ve gys.657.com.tr uygulamalarını kapsar. Aşağıdaki veriler, ilgili özelliği kendiniz kullandığınızda sunucumuza gider. Tarayıcınızda üretilen rastgele kimlik sunucuda gizli anahtarla özetlenerek tutulur.</p>
+ <div style="overflow-x:auto"><table>
+  <thead><tr><th>Özellik</th><th>İşlenen veri</th><th>Saklama</th></tr></thead>
+  <tbody>
+   <tr><td>Klavye genel sıralaması</td><td>Rastgele kimlik, sıralama adı, doğru ve yanlış kelime sayısı</td><td>62 gün</td></tr>
+   <tr><td>Metin sıralaması ve tekrar izleme</td><td>Aynı bilgiler; ilk 10’a giren çalışmanın tuş akışı ve tuşlar arası süreleri (yanlış basılan harfler saklanmaz, akış herkese izletilir)</td><td>Silme isteğinize ya da hizmetin kaldırılmasına kadar</td></tr>
+   <tr><td>Sıralama adı</td><td>Listeden seçtiğiniz sıfat, isim ve numara</td><td>Silme isteğinize kadar</td></tr>
+   <tr><td>Adliyeler arası klavye düellosu</td><td>Açık rızanızla: sicil numarasının özeti ve son iki hanesi, seçtiğiniz il, sonuçlar. Sicilin açık hâli saklanmaz.</td><td>400 gün; sayfadan kendiniz de silebilirsiniz</td></tr>
+   <tr><td>Düello odaları ve genel sohbet</td><td>Rumuz, mesajlar; kötüye kullanımı sınırlamak için IP adresi</td><td>Yalnız sunucu belleğinde; yeniden başlatmada silinir</td></tr>
+   <tr><td>Canlı sınav</td><td>Rumuz, puan, doğru ve yanlış sayısı, süre</td><td>Silme isteğinize kadar</td></tr>
+   <tr><td>İstek kutusu ve yorumlar</td><td>Başlık, metin, yazdığınız ad; onaydan sonra yayımlanır</td><td>Silme isteğinize kadar</td></tr>
+   <tr><td>GYS soru bildirimi</td><td>Soru numarası, bildirim türü ve açıklamanız</td><td>180 gün</td></tr>
+   <tr><td>Çevrim içi sayaçları</td><td>Rastgele kimliğin ve ağ adresinin özeti</td><td>Kısa süreli; süre dolunca silinir</td></tr>
+  </tbody>
+ </table></div>
+ <p>Ad, rumuz, mesaj ve açıklama alanlarına T.C. kimlik numarası, sicil, dosya numarası gibi kişisel veya gizli bilgi yazmayın. Hukuki sebep, sizin başlattığınız hizmetin sunulması ve sitenin güvenliği için meşru menfaattir (KVKK m.5/2-f); adliye düellosunda açık rızanızdır (m.5/1).</p>
+
+ <h2>5. İşleme amaçları ve hukuki sebepler</h2>
  <ul>
   <li>Sitenin çalışması, güvenliği ve saldırılara karşı korunması: KVKK m.5/2-f (meşru menfaat) ve m.5/2-ç (hukuki yükümlülük; 5651 sayılı Kanun).</li>
   <li>Ziyaretçi istatistiklerinin çıkarılması ve içeriğin iyileştirilmesi: KVKK m.5/1 (açık rıza; çerez şeridindeki “Kabul et” seçimi).</li>
   <li>E-postalarınızın yanıtlanması ve önerilerinizin değerlendirilmesi: KVKK m.5/2-f (meşru menfaat).</li>
  </ul>
 
- <h2 id="cerezler">5. Çerezler ve tarayıcıda saklanan bilgiler</h2>
+ <h2 id="cerezler">6. Çerezler ve tarayıcıda saklanan bilgiler</h2>
  <p><strong>Tercih bilgileri:</strong> açık ya da koyu tema seçiminiz, “Masam” listesine eklediğiniz araçlar, mülakat kartlarındaki ilerlemeniz ve kapattığınız geri sayım şeridi tarayıcınızın yerel depolama alanında (localStorage, sessionStorage) tutulur. Bu bilgiler bize gönderilmez; tarayıcı verilerini sildiğinizde kaybolur.</p>
  <p><strong>İstatistik çerezleri:</strong> Google Tag Manager ve Google Analytics 4, ziyaretleri saymak için <code>_ga</code> ile başlayan çerezler kullanır. Bu çerezler yalnızca sayfanın altındaki çerez şeridinde “Kabul et” seçeneğini işaretlerseniz kullanılır; seçiminizi sayfa altındaki “Çerez tercihi” bağlantısından her zaman değiştirebilirsiniz. Ayrıca tarayıcınızın ayarlarından engelleyebilir, silebilir ya da Google'ın <a href="https://tools.google.com/dlpage/gaoptout?hl=tr" rel="noopener">Analytics devre dışı bırakma eklentisini</a> kullanabilirsiniz. Engellemeniz sitenin çalışmasını etkilemez.</p>
  <p><strong>Güvenlik çerezleri:</strong> Cloudflare, kötü amaçlı trafiği ayırt etmek için <code>__cf_bm</code> gibi kısa ömürlü teknik çerezler kullanabilir.</p>
 
- <h2>6. Aktarım ve yurt dışına aktarım</h2>
+ <h2>7. Aktarım ve yurt dışına aktarım</h2>
  <p>Site; GitHub, Inc. (GitHub Pages barındırma), Cloudflare, Inc. (içerik dağıtımı ve güvenlik) ve Google LLC ile Google Ireland Ltd. (Tag Manager ve Analytics) hizmetleriyle sunulur. Bu sağlayıcıların sunucuları başta Amerika Birleşik Devletleri ve Avrupa Birliği ülkeleri olmak üzere Türkiye dışında bulunduğundan, yukarıdaki işlem güvenliği ve kullanım verileri yurt dışına aktarılır. Aktarım KVKK m.9 hükümlerine uygun olarak sağlayıcıların standart sözleşme hükümleri ve gerektiğinde açık rızanız çerçevesinde yapılır.</p>
  <p>Kişisel veriler yalnızca yasal bir talep olması hâlinde yetkili kamu kurum ve kuruluşlarıyla paylaşılır. Veriler satılmaz, reklam amacıyla üçüncü kişilere verilmez.</p>
 
- <h2>7. Saklama süresi</h2>
+ <h2>8. Saklama süresi</h2>
  <p>Altyapı kayıtları sağlayıcıların belirlediği süreler boyunca, Google Analytics verileri en fazla 14 ay, e-postalar ise yanıtlandıktan sonra gerekli olduğu sürece saklanır ve bu sürenin sonunda silinir. Bekleyen veya reddedilen öneriler en fazla 90 gün tutulur; süre dolan kayıtlar servis kullanılırken temizlenir. Onaylanan öneride gönderen adı özel kayıttan da silinir. Yayın hatası bulunan kayıtlar sorunu çözmek için korunur. Onaylı içerik, GitHub sürüm geçmişi dahil kamuya açık yayının bir parçasıdır.</p>
 
- <h2>8. KVKK m.11 kapsamındaki haklarınız</h2>
+ <h2>9. KVKK m.11 kapsamındaki haklarınız</h2>
  <p>Kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini ve KVKK m.7 çerçevesinde silinmesini isteme, otomatik sistemlerle yapılan analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>
  <p>Başvurularınızı <a href={`mailto:${e}`}>{e}</a> adresine, kimliğinizi doğrulamaya yetecek bilgilerle gönderebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır. Yanıtı yeterli bulmazsanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.</p>
 
- <h2>9. Değişiklikler</h2>
+ <h2>10. Değişiklikler</h2>
  <p>Bu metin sitede kullanılan hizmetler değiştikçe güncellenir. Güncel sürüm her zaman bu adreste yayımlanır.</p>
 </KurumsalSayfa>
