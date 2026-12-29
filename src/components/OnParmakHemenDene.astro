@@ -1,20 +1,27 @@
 ---
+import arsiv from '../../public/veri/klavye-metinleri.json';
+
+// En son yayımlanan resmî sınav ilanının metinleri; arşive yeni ilan eklenince kendiliğinden değişir.
+const son = arsiv.gruplar.filter((g) => ['PGM', 'CTE', 'HSK'].includes(g.kurum)).sort((a, b) => b.tarih.localeCompare(a.tarih))[0];
+const sade = (m: string) => m.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
+const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, m: sade(arsiv.metinler[o.t]) })) };
 ---
 <section class="container hd" data-hd aria-labelledby="hd-baslik">
   <div class="panel" data-solid>
     <div class="op-ph">
-      <h2 id="hd-baslik" style="margin:0;font-size:1.05rem">Hemen dene: cümleye tıkla ve yaz</h2>
+      <h2 id="hd-baslik" style="margin:0;font-size:1.05rem">Hemen dene: 1 dakikalık test</h2>
       <div class="op-kb-row" role="group" aria-label="Klavye düzeni" style="margin:0 0 0 auto">
         <button type="button" class="op-kb-btn" data-hd-kb="q" aria-pressed="true">Q</button>
         <button type="button" class="op-kb-btn" data-hd-kb="f" aria-pressed="false">F</button>
       </div>
     </div>
     <div class="hd-govde">
+      <p class="hd-kaynak"><strong data-hd-kaynak></strong> <span data-hd-sure>60 sn</span></p>
       <label class="hd-metin">
-        <span data-hd-hedef></span>
+        <span class="hd-pencere" data-hd-hedef></span>
         <input data-hd-giris type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Gösterilen cümleyi yazın" />
       </label>
-      <p data-hd-durum role="status" class="hd-durum">Süre ilk tuşla başlar. Bilmeden yazmak serbest, amaç kendini görmek.</p>
+      <p data-hd-durum role="status" class="hd-durum">Süre ilk tuşla başlar ve 1 dakika sürer. Bilmeden yazmak serbest, amaç kendini görmek.</p>
       <div data-hd-sahne></div>
       <div data-hd-tekrar></div>
       <p class="hd-eylem" data-hd-eylem hidden>
@@ -25,6 +32,7 @@
     </div>
   </div>
 </section>
+<script type="application/json" data-hd-veri set:html={JSON.stringify(veri).replace(/</g, '\\u003c')} />
 
 <script>
   import { sahneOlustur } from '../lib/onparmak-sahne';
@@ -35,32 +43,51 @@
   let kok = document.querySelector<HTMLElement>('[data-hd]');
   try { if (kok && localStorage.getItem(BITTI)) { kok.remove(); kok = null; } } catch {}
   if (kok) {
-    const CUMLELER = [
-      'Her gün biraz yazan, kısa sürede daha hızlı yazar.',
-      'Sabah erken kalkıp bir bardak çay içtim ve işe koyuldum.',
-      'Güzel bir yazı, sabırla ve dikkatle ortaya çıkar.',
-    ];
-    const q = <T extends HTMLElement>(s: string) => kok.querySelector<T>(s)!;
-    const hedefEl = q('[data-hd-hedef]'), giris = q<HTMLInputElement>('[data-hd-giris]'), durum = q('[data-hd-durum]'), eylem = q('[data-hd-eylem]'), sahneKap = q('[data-hd-sahne]'), tekrarKap = q('[data-hd-tekrar]');
-    let duzen: 'q' | 'f' = 'q', sira = 0, basla = 0, kayit: Kare[] = [], vurus = 0, yanlis = 0;
+    const veri: { baslik: string; metinler: { ad: string; m: string }[] } = JSON.parse(document.querySelector('[data-hd-veri]')!.textContent!);
+    const SURE = 60_000;
+    const q = <T extends HTMLElement>(s: string) => kok!.querySelector<T>(s)!;
+    const hedefEl = q('[data-hd-hedef]'), giris = q<HTMLInputElement>('[data-hd-giris]'), durum = q('[data-hd-durum]'), eylem = q('[data-hd-eylem]'), sahneKap = q('[data-hd-sahne]'), tekrarKap = q('[data-hd-tekrar]'), sureEl = q('[data-hd-sure]');
+    let duzen: 'q' | 'f' = 'q', sira = Math.floor(Math.random() * veri.metinler.length), basla = 0, saat = 0, kayit: Kare[] = [], vurus = 0, yanlis = 0;
+    let harfler: HTMLSpanElement[] = [];
+    const hedefMetin = () => veri.metinler[sira].m;
     try { if (localStorage.getItem('657:onparmak:hemen-dene') === 'f') duzen = 'f'; } catch {}
     let sahne = sahneOlustur(sahneKap, duzen);
 
+    const metniKur = () => {
+      harfler = [...hedefMetin()].map((h) => { const s = document.createElement('span'); s.textContent = h; return s; });
+      hedefEl.replaceChildren(...harfler);
+      hedefEl.scrollTop = 0;
+      q('[data-hd-kaynak]').textContent = `${veri.baslik} · ${veri.metinler[sira].ad}`;
+    };
     const boya = () => {
-      const v = giris.value, hedef = CUMLELER[sira];
-      hedefEl.replaceChildren(...[...hedef].map((h, i) => {
-        const s = document.createElement('span');
-        s.textContent = h;
-        s.className = i < v.length ? (v[i] === h ? 'ok' : 'hata') : i === v.length ? 'sira' : '';
-        return s;
-      }));
+      const v = giris.value, hedef = hedefMetin();
+      harfler.forEach((s, i) => { s.className = i < v.length ? (v[i] === hedef[i] ? 'ok' : 'hata') : i === v.length ? 'sira' : ''; });
+      // Yazılan satır ikinci sırada kalsın.
+      const simdiki = harfler[Math.min(v.length, harfler.length - 1)];
+      if (simdiki) hedefEl.scrollTop = Math.max(0, simdiki.offsetTop - harfler[0].offsetTop - simdiki.offsetHeight * 1.4);
       sahne.goster(v.length < hedef.length ? hedef[v.length] : '');
     };
     const sifirla = () => {
-      giris.value = ''; giris.disabled = false; basla = 0; kayit = []; vurus = yanlis = 0;
+      window.clearInterval(saat);
+      giris.value = ''; giris.disabled = false; basla = 0; kayit = []; vurus = yanlis = 0; onceki = 0;
       eylem.hidden = true; tekrarKap.replaceChildren(); sahneKap.hidden = false;
-      durum.textContent = 'Süre ilk tuşla başlar. Bilmeden yazmak serbest, amaç kendini görmek.';
+      sureEl.textContent = '60 sn';
+      durum.textContent = 'Süre ilk tuşla başlar ve 1 dakika sürer. Bilmeden yazmak serbest, amaç kendini görmek.';
+      metniKur();
       boya();
+    };
+    const bitir = () => {
+      if (giris.disabled || !basla) return;
+      window.clearInterval(saat);
+      const v = giris.value, hedef = hedefMetin();
+      const gecen = Math.min(SURE, performance.now() - basla);
+      const dogru = [...v].filter((h, i) => h === hedef[i]).length;
+      const wpm = Math.round((dogru / 5) / (Math.max(1000, gecen) / 60000));
+      const dogruluk = Math.max(0, Math.round(100 * (1 - yanlis / Math.max(1, vurus))));
+      giris.disabled = true; sahneKap.hidden = true; eylem.hidden = false;
+      try { localStorage.setItem(BITTI, '1'); } catch {}
+      durum.textContent = `Dakikada ${wpm} kelime, %${dogruluk} doğruluk.`;
+      tekrarBolumu(tekrarKap, { kayit, hedef, duzen, wpm, dogruluk });
     };
     const duzenSec = (d: 'q' | 'f') => {
       duzen = d;
@@ -71,25 +98,28 @@
     };
     let onceki = 0;
     giris.addEventListener('input', () => {
-      const hedef = CUMLELER[sira];
+      const hedef = hedefMetin();
       if (giris.value.length > hedef.length) giris.value = giris.value.slice(0, hedef.length);
       const v = giris.value;
-      if (!basla) basla = performance.now();
+      if (!basla) {
+        if (!v) return;
+        basla = performance.now();
+        saat = window.setInterval(() => {
+          const kalan = SURE - (performance.now() - basla);
+          sureEl.textContent = `${Math.max(0, Math.ceil(kalan / 1000))} sn`;
+          if (kalan <= 0) bitir();
+        }, 200);
+      }
       const t = performance.now() - basla;
+      if (t > SURE) { bitir(); return; }
       kayit.push({ t, v });
       if (v.length > onceki) { vurus++; if (v[v.length - 1] !== hedef[v.length - 1]) yanlis++; }
       onceki = v.length;
       boya();
-      if (v.length < hedef.length) return;
-      const wpm = Math.round((v.length / 5) / (Math.max(1000, t) / 60000));
-      const dogruluk = Math.max(0, Math.round(100 * (1 - yanlis / Math.max(1, vurus))));
-      giris.disabled = true; sahneKap.hidden = true; eylem.hidden = false;
-      try { localStorage.setItem(BITTI, '1'); } catch {}
-      durum.textContent = `Dakikada ${wpm} kelime, %${dogruluk} doğruluk.`;
-      tekrarBolumu(tekrarKap, { kayit, hedef, duzen, wpm, dogruluk });
+      if (v.length >= hedef.length) bitir();
     });
     kok.querySelectorAll<HTMLElement>('[data-hd-kb]').forEach(b => b.addEventListener('click', () => duzenSec(b.dataset.hdKb as 'q' | 'f')));
-    q('[data-hd-yeni]').addEventListener('click', () => { sira = (sira + 1) % CUMLELER.length; onceki = 0; sifirla(); giris.focus(); });
+    q('[data-hd-yeni]').addEventListener('click', () => { sira = (sira + 1) % veri.metinler.length; sifirla(); giris.focus(); });
     duzenSec(duzen);
   }
 </script>
@@ -99,6 +129,9 @@
   .hd-govde { padding: 16px 20px; }
   .hd-metin { display: block; position: relative; cursor: text; font: 500 1.45rem/1.7 Consolas, 'Cascadia Mono', monospace; padding: 14px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--op-bg); color: var(--op-muted); white-space: pre-wrap; }
   .hd-metin:focus-within { border-color: var(--op-accent); }
+  .hd-pencere { display: block; position: relative; max-height: 5.1em; overflow: hidden; }
+  .hd-kaynak { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font-size: .9rem; color: var(--op-muted); }
+  .hd-kaynak span { font-weight: 700; color: var(--op-accent); white-space: nowrap; }
   .hd-metin input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
   .hd-metin :global(.ok) { color: var(--op-good); }
   .hd-metin :global(.hata) { color: var(--op-accent); text-decoration: underline wavy; background: var(--op-tint); }
