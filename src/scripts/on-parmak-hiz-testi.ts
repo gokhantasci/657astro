@@ -6,9 +6,6 @@ import { gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
 import { metinHazirla, type YazimModu } from '../lib/klavye-degerlendirme';
 import { beklenenHarf, dogruVurusSay } from '../lib/klavye-dogru-vurus';
 import {
-  KLAVYE_E,
-  KLAVYE_F,
-  KLAVYE_Q,
   PARMAK_ADLARI,
   type KlavyeDuzeni,
   type TusVurusu,
@@ -76,6 +73,9 @@ const esc = (v: unknown) =>
 
 import { sinavAyari } from '../lib/onparmak-sinav-ayari';
 import { elRehberi } from './on-parmak-eller';
+import { sahneOlustur } from '../lib/onparmak-sahne';
+import { tekrarBolumu, type Kare } from '../lib/onparmak-tekrar-video';
+import { metinAlaniAyarla } from '../lib/onparmak-metin-alani';
 const root = document.querySelector<HTMLElement>('[data-op-hiz-root]');
 if (root) {
   let arsivVeri: { metinler: string[]; gruplar: { id: string; baslik: string; ogeler: { ad: string; t: number; k: number }[] }[] } | null = null;
@@ -124,6 +124,7 @@ if (root) {
     hataliKelimeler: new Map<string, number>(),
     hataliTuslar: new Map<string, number>(),
     vuruslar: [] as TusVurusu[],
+    kayit: [] as Kare[],
     sonVurusMs: 0,
     secBuckets: {} as Record<number, number>,
     composing: false,
@@ -162,25 +163,6 @@ if (root) {
   }
   function effectiveStyle(): WritingStyle {
     return state.mode === 'free' ? 'zen' : state.style;
-  }
-
-  function vkHTML(kb: KlavyeDuzeni, highlight = '') {
-    const rows = kb === 'q' ? KLAVYE_Q : kb === 'e' ? KLAVYE_E : KLAVYE_F;
-    const hit = highlight.toLocaleLowerCase('tr-TR');
-    let finger = '';
-    for (const r of rows) for (const k of r) if (k.ch === hit) finger = PARMAK_ADLARI[k.parmak] || '';
-    return `
-      <div class="op-kb" style="border:1px solid var(--op-line);border-radius:8px;margin-top:14px;background:var(--op-panel)">
-        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--op-muted);margin-bottom:4px">
-          <span><strong>${kb.toUpperCase()} Klavye</strong> parmak rehberi</span>
-          <span>${finger ? `Sıradaki parmak: <strong>${esc(finger)}</strong>` : 'Parmak bölgeleri'}</span>
-        </div>
-        ${rows.map((r) => `<div class="op-kb__row">${r.map((k) => {
-          const isNext = hit && k.ch === hit;
-          const cls = ['op-kb__key', `op-kb__p${k.parmak}`, k.ch === ' ' ? 'op-kb__key--space' : (k.genis ? 'op-kb__key--wide' : ''), isNext ? 'is-next' : ''].filter(Boolean).join(' ');
-          return `<span class="${cls}" title="${esc(PARMAK_ADLARI[k.parmak])}">${esc(k.ch === ' ' ? 'Boşluk' : (k.label === 'Backspace' ? '⌫' : k.ch.toLocaleUpperCase('tr-TR')))}</span>`;
-        }).join('')}</div>`).join('')}
-      </div>`;
   }
 
   function beep(ok: boolean, tur: 'normal' | 'bosluk' | 'sil' = 'normal') {
@@ -494,6 +476,7 @@ if (root) {
     run.hataliKelimeler.clear();
     run.hataliTuslar.clear();
     run.vuruslar = [];
+    run.kayit = [];
     run.sonVurusMs = 0;
     run.secBuckets = {};
     run.result = null;
@@ -531,6 +514,15 @@ if (root) {
     for (const kelime of etkilenenKelimeler) {
       if (kelime && kelime.length <= 40) run.hataliKelimeler.set(kelime, (run.hataliKelimeler.get(kelime) ?? 0) + 1);
     }
+  }
+
+  let sahne: ReturnType<typeof sahneOlustur> | null = null;
+
+  /** Tekrar oynatma için o ana kadar yazılan metin ve zamanı. */
+  function kareEkle() {
+    const input = root!.querySelector<HTMLInputElement>('#htInput,#htCapture');
+    const v = run.wordsState ? [...run.wordsState.typedWords, input?.value ?? ''].join(' ') : run.typed;
+    if (run.started && v !== (run.kayit.at(-1)?.v ?? '') && run.kayit.length < 6000) run.kayit.push({ t: performance.now() - run.started, v });
   }
 
   function renderStage() {
@@ -608,7 +600,7 @@ if (root) {
           </div>
           <div style="padding:18px 20px">
             ${stageBody}
-            <div id="htVk">${showVK ? vkHTML(state.kb, run.target[run.typed.length] || '') : ''}</div>
+            <div id="htVk"></div>
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px">
@@ -623,6 +615,11 @@ if (root) {
     const input = (document.getElementById('htInput') || document.getElementById('htCapture')) as HTMLInputElement | HTMLTextAreaElement | null;
     if (!input) return;
     input.value = run.typed;
+    const vkKap = document.getElementById('htVk')!;
+    sahne = showVK ? sahneOlustur(vkKap, state.kb) : null;
+    sahne?.goster(run.target[run.typed.length] || '');
+    const metinKutusu = root!.querySelector<HTMLElement>('#htSource,#htInlineStage,#htWordStream,#htScrollTrack,#htFocusMain');
+    if (metinKutusu) metinAlaniAyarla(vkKap.closest<HTMLElement>('.panel')!, [metinKutusu]);
     root!.querySelector('[data-ht-vk-toggle]')?.after(eller.dugme);
     eller.yenile();
     if (st === 'satirici') {
@@ -867,12 +864,12 @@ if (root) {
         updatePaceCaret();
       }
     }
-    const vk = document.getElementById('htVk');
     const ws = run.wordsState;
     const hedef = ws ? (ws.words[ws.idx] || '')+' ' : run.target;
     const sonraki = hedef[run.typed.length] || '';
     eller.goster(sonraki,state.kb);
-    if (vk && vk.children.length) vk.innerHTML = vkHTML(state.kb, sonraki);
+    sahne?.goster(sonraki);
+    kareEkle();
     paintLive();
   }
 
@@ -1021,6 +1018,7 @@ if (root) {
               ${hataliTuslar.length ? `<a class="op-kb-btn" href="${esc(egzersizUrl)}">Zayıf Tuşları Çalış</a>` : ''}
             </div>
           </section>` : ''}
+          <section data-ht-tekrar></section>
           ${donemKart}
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="op-btn-primary" data-ht-retry>Tekrarla</button>
@@ -1030,6 +1028,13 @@ if (root) {
         </div>
       </div>`;
     root!.querySelector<HTMLElement>('[data-ht-result-heading]')?.focus();
+    tekrarBolumu(root!.querySelector<HTMLElement>('[data-ht-tekrar]')!, {
+      kayit: run.kayit,
+      hedef: st === 'zen' ? '' : run.wordsState ? run.wordsState.words.join(' ') : run.target,
+      duzen: state.kb,
+      wpm: m.wpm,
+      dogruluk: m.acc,
+    });
   }
 
   function tercihSenkronla() {

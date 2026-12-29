@@ -107,6 +107,20 @@ class KlavyeYarisTest(unittest.TestCase):
             y = self.post('yaris/basla', t0 + 600, metinIdx=0).get_json()
             self.assertEqual(self.post('yaris/bitir', t0 + 606, id=y['id'], yazilan=tam, sure=6).status_code, 409)
 
+    def test_ilk_on_tekrari_izlenir_ve_yanlis_harf_saklanmaz(self):
+        metin = self.client.application.config['KLAVYE_METINLERI'][0]
+        yazilan = metin[:200]
+        oturum = self.post('yaris/basla', 1000, metinIdx=0).get_json()['id']
+        tuslar = 'Ş\b' + yazilan  # ilk harf yanlış basılıp silinir
+        akis = {'k': tuslar, 'd': ','.join(['2s'] * len(tuslar)), 'duzen': 'q'}
+        self.assertTrue(self.post('yaris/bitir', 1180, id=oturum, yazilan=yazilan, sure=180, tekrar=akis).get_json()['listede'])
+        with patch('klavye_yaris.time.time', return_value=1200):
+            lider = self.client.get('/api/klavye/metin-liderlik?metinIdx=0').get_json()['donemler']['tum'][0]
+        kayit = self.client.get('/api/klavye/tekrar?id=' + lider['tekrar']).get_json()
+        self.assertEqual(kayit['k'], '·\b' + yazilan)
+        self.assertNotIn('kimlik', kayit)
+        self.assertEqual(self.client.get('/api/klavye/tekrar?id=yok').status_code, 404)
+
     def test_active_count_expires(self):
         self.assertEqual(self.post('nabiz', 1_800_000_000).get_json()['aktif'], 1)
         with patch('klavye_yaris.time.time', return_value=1_800_000_200):

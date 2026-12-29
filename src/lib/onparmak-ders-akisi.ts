@@ -38,7 +38,7 @@ const temelTuslar = {
 
 export function dersAsamasi(ders: Ders) {
   const no = Number(ders.id.split('-')[1]);
-  if (no >= 1 && no <= 8) return 'Temel';
+  if (ders.id.includes('-adim-') || (no >= 1 && no <= 8)) return 'Temel';
   if (no >= 17 || ders.id.includes('-ileri-') || ders.id.includes('-sinav-') || ders.id.startsWith('f-hedef-')) return 'İleri';
   return 'Uygulama';
 }

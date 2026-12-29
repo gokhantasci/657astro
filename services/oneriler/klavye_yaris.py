@@ -129,6 +129,31 @@ def donem_baslangici(donem, simdi):
     return gun.timestamp()
 
 
+def tekrar_kur(veri, hedef):
+    """Tuş akışını doğrular. Yanlış basılan harf saklanmaz, yerine '·' konur: herkese açık kayda serbest yazı giremez."""
+    if not isinstance(veri, dict) or veri.get('duzen') not in ('f', 'q', 'e'):
+        return None
+    tuslar, sureler = veri.get('k'), veri.get('d')
+    if not isinstance(tuslar, str) or not isinstance(sureler, str) or not 10 <= len(tuslar) <= 6000:
+        return None
+    parcalar = sureler.split(',')
+    if len(parcalar) != len(tuslar) or not all(re.fullmatch(r'[0-9a-z]{1,4}', p) for p in parcalar):
+        return None
+    if sum(int(p, 36) for p in parcalar) > (SURE + GEC_PAY) * 1000:
+        return None
+    temiz, yazilan = [], []
+    for harf in tuslar:
+        if harf == '\b':
+            if yazilan:
+                yazilan.pop()
+        else:
+            i = len(yazilan)
+            harf = harf if i < len(hedef) and hedef[i] == harf else '·'
+            yazilan.append(harf)
+        temiz.append(harf)
+    return {'k': ''.join(temiz), 'd': sureler, 'duzen': veri['duzen']}, ''.join(yazilan)
+
+
 def register_klavye_yaris(app, db, limited):
     burasi = Path(__file__).resolve()
     adaylar = [os.getenv('ONERI_KLAVYE_METINLERI'), burasi.parent / 'klavye-metinleri.json']
@@ -162,6 +187,9 @@ def register_klavye_yaris(app, db, limited):
             CREATE TABLE IF NOT EXISTS klavye_metin_skor (kod TEXT NOT NULL, kimlik TEXT NOT NULL,
                 dogru INTEGER NOT NULL, yanlis INTEGER NOT NULL, t REAL NOT NULL);
             CREATE INDEX IF NOT EXISTS klavye_metin_skor_kod ON klavye_metin_skor(kod, t, kimlik);
+            CREATE TABLE IF NOT EXISTS klavye_tekrar (id TEXT PRIMARY KEY, kod TEXT NOT NULL, kimlik TEXT NOT NULL,
+                dogru INTEGER NOT NULL, yanlis INTEGER NOT NULL, veri TEXT NOT NULL);
+            CREATE INDEX IF NOT EXISTS klavye_tekrar_kisi ON klavye_tekrar(kod, kimlik, dogru, yanlis);
             CREATE TABLE IF NOT EXISTS klavye_ad (kimlik TEXT PRIMARY KEY, sifat TEXT NOT NULL, isim TEXT NOT NULL,
                 numara TEXT NOT NULL, t REAL NOT NULL, UNIQUE (sifat, isim, numara));''')
 
@@ -287,7 +315,14 @@ def register_klavye_yaris(app, db, limited):
                     for sira, kisi in enumerate(metin_liderleri(conn, kod, donem, simdi), 1):
                         if kisi['kimlik'] == kimlik and kisi['puan'] == puan:
                             ilk10.append({'donem': donem, 'sira': sira})
-            elif listede:
+            tekrar = tekrar_kur(veri.get('tekrar'), satir['metin']) if ilk10 else None
+            # Akış, puanlanan yazıyla tutarlı olmalı; uydurma ya da yarım kayıt izletilmez.
+            if tekrar and abs(len(tekrar[1]) - len(veri['yazilan'])) <= 20:
+                paket = dict(tekrar[0], hedef=satir['metin'][:len(tekrar[1]) + 120])
+                conn.execute('INSERT OR REPLACE INTO klavye_tekrar VALUES (?, ?, ?, ?, ?, ?)',
+                             (secrets.token_urlsafe(12), kayit['kod'], kimlik, dogru, yanlis,
+                              json.dumps(paket, ensure_ascii=False)))
+            if listede and not kayit:
                 conn.execute('INSERT INTO klavye_skor VALUES (?, ?, ?, ?)', (kimlik, dogru, yanlis, simdi))
             ad = gorunen_adlar(conn, [kimlik])[kimlik]
         return jsonify(dogru=dogru, yanlis=yanlis, listede=listede, ad=ad, ilk10=ilk10)
@@ -300,10 +335,25 @@ def register_klavye_yaris(app, db, limited):
         with db() as conn:
             liderler = {donem: metin_liderleri(conn, kod, donem, simdi)[:3] for donem in donemler}
             adlar = gorunen_adlar(conn, [r['kimlik'] for liste in liderler.values() for r in liste])
-        return jsonify(donemler={
-            donem: [{'ad': adlar[r['kimlik']], 'dogru': (r['puan'] + 999999) // 1000000} for r in liste]
-            for donem, liste in liderler.items()
-        })
+
+            def satir(r):
+                dogru = (r['puan'] + 999999) // 1000000
+                kayit = conn.execute(
+                    'SELECT id FROM klavye_tekrar WHERE kod = ? AND kimlik = ? AND dogru = ? AND yanlis = ?',
+                    (kod, r['kimlik'], dogru, dogru * 1000000 - r['puan'])).fetchone()
+                return {'ad': adlar[r['kimlik']], 'dogru': dogru, **({'tekrar': kayit['id']} if kayit else {})}
+            donem_listeleri = {donem: [satir(r) for r in liste] for donem, liste in liderler.items()}
+        return jsonify(donemler=donem_listeleri)
+
+    @app.route('/api/klavye/tekrar', methods=['GET'])
+    def klavye_tekrar():
+        limited('klavye-tekrar', 120, 60)
+        with db() as conn:
+            kayit = conn.execute('SELECT dogru, yanlis, veri FROM klavye_tekrar WHERE id = ?',
+                                 (request.args.get('id', ''),)).fetchone()
+        if not kayit:
+            abort(404)
+        return jsonify(dogru=kayit['dogru'], yanlis=kayit['yanlis'], **json.loads(kayit['veri']))
 
     @app.route('/api/klavye/metin-liderlik/ben', methods=['POST'])
     def klavye_metin_siram():

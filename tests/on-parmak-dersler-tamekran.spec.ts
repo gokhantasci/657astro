@@ -24,7 +24,7 @@ for (const viewport of [
     const btn = page.locator('[data-d-tamekran]');
     const giris = page.locator('[data-d-giris]');
     const kbToggle = page.locator('[data-d-kb-toggle]');
-    const kb = page.locator('[data-d-kb]');
+    const kb = page.locator('[data-d-sahne-kb]');
 
     await expect(btn).toBeVisible();
     await expect(btn).toHaveAttribute('aria-pressed', 'false');
@@ -45,7 +45,7 @@ for (const viewport of [
         const header = stage.querySelector('.dr-sahne__ust')!.getBoundingClientRect();
         const hedef = stage.querySelector('[data-d-hedef]')!.getBoundingClientRect();
         const inp = stage.querySelector('[data-d-giris]')!.getBoundingClientRect();
-        const kbd = stage.querySelector('[data-d-kb]') as HTMLElement;
+        const kbd = stage.querySelector('[data-d-sahne-kb]') as HTMLElement;
         const kbdRect = kbd.hidden ? null : kbd.getBoundingClientRect();
         return {
           fillsHeight: s.height >= window.innerHeight - 2,

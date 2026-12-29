@@ -47,6 +47,7 @@ export async function siralamaDenemesiGonder(
   gecenSn: number,
   /** Metin birden çok kez yazıldıysa yalnız ilk tur. */
   ilkTur?: string,
+  tekrar?: { k: string; d: string; duzen: string },
 ): Promise<SiralamaSonucu | null> {
   const acik = await deneme.acildi;
   if (!acik) return null;
@@ -56,7 +57,10 @@ export async function siralamaDenemesiGonder(
     if (kalan > 0) await new Promise((r) => setTimeout(r, kalan));
   }
   try {
-    return await gonder('bitir', { id: acik.id, yazilan: acik.tekrar ? yazilan : ilkTur ?? yazilan, sure: gecenSn });
+    const govde = { id: acik.id, yazilan: acik.tekrar ? yazilan : ilkTur ?? yazilan, sure: gecenSn };
+    // Sunucu 16 KB üstünü reddeder; sığmayan akış gönderilmez, puan yine işlenir.
+    const akis = tekrar && new Blob([JSON.stringify({ ...govde, tekrar })]).size < 15000 ? tekrar : undefined;
+    return await gonder('bitir', { ...govde, tekrar: akis });
   } catch {
     return null;
   }

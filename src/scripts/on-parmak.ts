@@ -1954,6 +1954,26 @@ if (root) {
   // Metin sıralaması: normal 3 dakikalık arşiv metni çalışması kendiliğinden işlenir.
   let siralamaDenemesi: SiralamaDenemesi | null = null;
   let siralamaNotu = '';
+  // Sıralamada izletilecek tuş akışı: yalnız ilk tur.
+  let akisTuslari = '';
+  let akisSureleri: string[] = [];
+  let akisOnceki = '';
+  let akisAni = 0;
+  function akisSifirla() { akisTuslari = ''; akisSureleri = []; akisOnceki = ''; akisAni = 0; }
+  elGiris.addEventListener('input', () => {
+    if (!siralamaDenemesi || durum !== 'calisiyor' || tur !== 1) return;
+    const yeni = elGiris.value;
+    let ortak = 0;
+    while (ortak < akisOnceki.length && ortak < yeni.length && akisOnceki[ortak] === yeni[ortak]) ortak++;
+    const ek = '\b'.repeat(akisOnceki.length - ortak) + yeni.slice(ortak);
+    akisOnceki = yeni;
+    const an = performance.now();
+    for (const harf of ek) {
+      akisTuslari += harf;
+      akisSureleri.push(Math.round(akisAni ? an - akisAni : 0).toString(36));
+      akisAni = an;
+    }
+  });
 
   function siralamaUygunlugu(): number | string {
     const oge = siralanabilirMetin();
@@ -1978,7 +1998,8 @@ if (root) {
       return;
     }
     alan.textContent = 'Sonucunuz sıralamaya işleniyor…';
-    void siralamaDenemesiGonder(deneme, yazilan, gecenSn, ilkTur || undefined).then((s) => {
+    const akis = { k: akisTuslari, d: akisSureleri.join(','), duzen: klavyeDuzeni };
+    void siralamaDenemesiGonder(deneme, yazilan, gecenSn, ilkTur || undefined, akis).then((s) => {
       if (!s) {
         alan.textContent = 'Sonuç sıralamaya gönderilemedi. Bağlantınızı kontrol edip yeniden çalışabilirsiniz.';
         return;
@@ -2004,6 +2025,7 @@ if (root) {
     else {
       const uygun = siralamaUygunlugu();
       siralamaDenemesi = typeof uygun === 'number' ? siralamaDenemesiAc(uygun) : null;
+      akisSifirla();
       siralamaNotu = typeof uygun === 'string' ? uygun : '';
     }
     elGiris.disabled = false;

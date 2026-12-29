@@ -7,6 +7,7 @@ import { arsivYolu } from '../lib/onparmak-arsiv-sayfalari';
 const sonIlan = klavyeOzet.gruplar.find(g => arsivYolu(g.id));
 import { CALISMA_METNI, SINAV_METNI } from '../lib/onparmak-metin-sayilari';
 import OnParmakAktif from './OnParmakAktif.astro';
+import OnParmakHemenDene from './OnParmakHemenDene.astro';
 import { ayarlar } from '../lib/settings';
 import { hizmetAnahtarKelimeleri } from '../lib/seo-strateji';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
@@ -73,6 +74,8 @@ const jsonLd = [
       </div>
     </div>
   </header>
+
+  <OnParmakHemenDene />
 
   <div class="container page" data-op-ana>
     {sonIlan && <a class="op-son-ilan panel" href={arsivYolu(sonIlan.id)}>

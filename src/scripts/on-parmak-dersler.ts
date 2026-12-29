@@ -1,3 +1,6 @@
+import { adimDersleri } from '../lib/onparmak-adim-dersleri';
+import { sahneOlustur } from '../lib/onparmak-sahne';
+import { metinAlaniAyarla } from '../lib/onparmak-metin-alani';
 import { sinavDersleri } from '../lib/onparmak-sinav-dersleri';
 import { aracKullanildi } from './hesaplama-sayaci';
 import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
@@ -602,6 +605,8 @@ if (root) {
   const elAciklama = root.querySelector<HTMLElement>('[data-d-aciklama]')!;
   const elSeviyeler = root.querySelector<HTMLElement>('[data-d-seviyeler]')!;
   const elHedef = root.querySelector<HTMLElement>('[data-d-hedef]')!;
+  const metinKutusu = elHedef.closest<HTMLElement>('[data-d-sahne]')!;
+  metinAlaniAyarla(metinKutusu, [elHedef]);
   const elGiris = root.querySelector<HTMLInputElement>('[data-d-giris]')!;
   const elIlerleme = root.querySelector<HTMLElement>('[data-d-ilerleme]')!;
   const elTur = root.querySelector<HTMLElement>('[data-d-tur]')!;
@@ -616,6 +621,9 @@ if (root) {
   const elParmakIsaretleri = [...elElRehberi.querySelectorAll<HTMLElement>('[data-parmak]')];
   const elKb = root.querySelector<HTMLElement>('[data-d-kb]')!;
   const elSonuc = root.querySelector<HTMLElement>('[data-d-sonuc]')!;
+  const elKbSahne = root.querySelector<HTMLElement>('[data-d-sahne-kb]')!;
+  let sahne: ReturnType<typeof sahneOlustur> | null = null;
+  let sahneDuzen = '';
   const elSifirla = root.querySelector<HTMLButtonElement>('[data-d-sifirla]')!;
   const elBastanBasla = root.querySelector<HTMLButtonElement>('[data-d-bastan-basla]');
   const elAnalizDuzen = root.querySelector<HTMLElement>('[data-d-analiz-duzen]');
@@ -667,7 +675,7 @@ if (root) {
 
   function dersKlavyeDurumuUygula(acik: boolean) {
     sanalKlavyeAcik = acik;
-    elKb.hidden = !acik;
+    elKbSahne.hidden = !acik;
     elElRehberi.hidden = !acik;
     if (elKbToggle) {
       elKbToggle.setAttribute('aria-pressed', String(acik));
@@ -722,9 +730,11 @@ if (root) {
         tuslar: egzersiz.ad, seviyeler: egzersiz.seviyeler.map((seviye) => ({ ...seviye })) });
     }
   }
+  // F klavyede önce tuş tuş öğreten adımlar gelir.
+  const adimlar = adimDersleri();
   for (const d of ['q', 'e'] as const) dersler[d].push(...ileriDersler(d, dersler[d].length + 1));
   for (const d of ['f', 'q', 'e'] as const) dersler[d].push(...sinavDersleri(d, dersler[d].length + 1));
-  const dersListesiAl = (d: KlavyeDuzeni): Ders[] => dersler[d];
+  const dersListesiAl = (d: KlavyeDuzeni): Ders[] => (d === 'f' ? [...adimlar, ...dersler.f] : dersler[d]);
   let aktifFiltre: 'tumu' | 'tamam' | 'eksik' = 'tumu';
   let aktifDers: Ders = dersListesiAl(duzen)[0];
   let aktifSeviyeIdx = 0;
@@ -1072,6 +1082,12 @@ if (root) {
     elKb.querySelectorAll('.is-next, .is-modifier').forEach((e) => e.classList.remove('is-next', 'is-modifier'));
     const ch = aktifMetin[konum];
     eller.goster(ch || '',duzen);
+    if (!sahne || sahneDuzen !== duzen) {
+      elKbSahne.innerHTML = '';
+      sahne = sahneOlustur(elKbSahne, duzen);
+      sahneDuzen = duzen;
+    }
+    sahne?.goster(ch || '');
     elParmakIsaretleri.forEach((isaret) => isaret.classList.remove('is-aktif', 'is-yardimci'));
     elElRehberi.hidden = !ch || !sanalKlavyeAcik;
     if (!ch) return;
@@ -1096,6 +1112,8 @@ if (root) {
       frag.append(span);
     }
     elHedef.replaceChildren(frag);
+    const imlec = elHedef.querySelector<HTMLElement>('.dr-ch--cur');
+    if (imlec) elHedef.scrollTop = imlec.offsetTop - imlec.offsetHeight;
     const oran = aktifMetin.length ? Math.round((konum / aktifMetin.length) * 100) : 0;
     elIlerleme.style.width = `${oran}%`;
     elIlerleme.parentElement?.setAttribute('aria-valuenow', String(oran));

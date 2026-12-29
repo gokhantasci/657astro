@@ -73,7 +73,7 @@ const jsonLd = [
         <div>
           <div class="op-eyebrow">ON PARMAK EĞİTİMİ</div>
           <h1>{genelDers ? 'Klavye dersleri' : `${baslangicDuzen.toUpperCase()} klavye dersleri`}</h1>
-          <p>Doğru parmakla kısa turlar yaz. İki turda %95 doğruluğa ulaşarak seviyeyi pekiştir.</p>
+          <p>Ekrana bak, yaz. Eller hangi parmağı kullanacağını gösterir.</p>
         </div>
         <div class="dr-duzen" role="group" aria-label="Klavye düzeni seçimi">
           <button type="button" class={`op-kb-btn ${baslangicDuzen === 'f' ? '' : 'btn--quiet'}`} data-d-duzen="f" aria-pressed={baslangicDuzen === 'f' ? 'true' : 'false'}>F Klavye</button>
@@ -182,11 +182,13 @@ const jsonLd = [
 
         <div class="dr-sonuc" data-d-sonuc hidden></div>
 
-        <div class="op-kb" data-d-kb aria-hidden="true"></div>
+        <div class="dr-klavye-sahne" data-d-sahne-kb aria-hidden="true"></div>
+        <div class="op-kb" data-d-kb aria-hidden="true" hidden></div>
       </section>
 
       <!-- Birikmiş Parmak & Tuş Gelişim Analizi (Geniş Perspektif) -->
-      <section class="panel dr-analiz" data-d-analiz data-solid aria-label="Parmak ve tuş gelişim analizi">
+      <details class="panel dr-analiz" data-d-analiz data-solid>
+        <summary>Gelişimim: parmak ve tuş analizi</summary>
         <div class="op-ph">
           <span>📊 Geniş Perspektif: Parmak &amp; Tuş Gelişim Analizi</span>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -210,7 +212,7 @@ const jsonLd = [
             </div>
           </div>
         </div>
-      </section>
+      </details>
       </div>
     </div>
 
@@ -373,4 +375,18 @@ const jsonLd = [
 
 @media(max-width:960px){.dr-grid{grid-template-columns:minmax(0,1fr);}.dr-liste{max-height:220px;}}
 @media(max-width:640px){.dr-hedef{font-size:1.15rem;padding:16px 14px;}.dr-giris-kap{padding:0 14px 12px;}.dr-kontroller{padding:10px 14px;}.dr-el-rehberi{margin-inline:14px;}.dr-tur{padding-inline:14px;}}
+/* Yalın görünüm: yazı alanı önde, yardımcı her şey geride. */
+.dr-grid{grid-template-columns:minmax(200px,240px) minmax(0,1fr);}
+.dr-sag{order:0;}
+.dr-ozet__meta,.dr-bastan-btn,.dr-filtre,.dr-metrik__sayac,.dr-tur p:first-child,.dr-el-rehberi .dr-eller{display:none;}
+.dr-liste{max-height:560px;}
+[data-d-saat-toggle],.dr-tur{display:none !important;}
+.dr-sahne.is-tamekran .dr-klavye-sahne,.dr-sahne:fullscreen .dr-klavye-sahne{max-width:min(600px,62vh);flex:0 1 auto;min-height:0;}
+.dr-klavye-sahne{max-width:600px;}
+.dr-sayfa .dr-hedef{max-height:6.4em;overflow-y:auto;position:relative;}
+.dr-hedef{font-size:clamp(20px,2.4vw,28px);line-height:1.7;}
+.dr-klavye-sahne{padding:0 12px 12px;max-width:760px;margin:0 auto;width:100%;}
+.dr-klavye-sahne :global(canvas){width:100%;height:auto;display:block;}
+.dr-analiz>summary{cursor:pointer;padding:12px 16px;font-weight:650;color:var(--op-heading);}
+@media (max-width:860px){.dr-grid{grid-template-columns:minmax(0,1fr);}.dr-sag{order:-1;}}
 </style>
