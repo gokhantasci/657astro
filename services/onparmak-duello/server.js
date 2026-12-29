@@ -15,6 +15,7 @@ const ALLOWED_ORIGINS = [
 ];
 
 const app = express();
+const token = () => require('node:crypto').randomBytes(24).toString('hex');
 if (process.env.DUELLO_YEREL === '1') ALLOWED_ORIGINS.push('http://127.0.0.1:48127','http://localhost:48127');
 app.use(express.json({ limit: '64kb' }));
 
@@ -23,7 +24,7 @@ app.use((req, res, next) => {
   if (origin && ALLOWED_ORIGINS.includes(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Room-Token');
   }
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
@@ -110,7 +111,7 @@ function makeCode() {
 
 function parseMaxPlayers(val) {
   const n = Number(val);
-  if (n === 0) return 0; // 0 = Sınırsız
+  if (n === 0) return 200;
   return Math.max(2, Math.min(200, n || 6));
 }
 
@@ -169,15 +170,17 @@ function serializeRoom(r) {
       botTier: p.botTier || null,
       team: p.team || null,
       ready: Boolean(p.ready),
-      progress: p.progress || 0,
-      wpm: p.wpm || 0,
-      rawWpm: p.rawWpm || 0,
-      acc: p.acc ?? 100,
-      errors: p.errors || 0,
-      words: p.words || 0,
-      wrongWords: p.wrongWords ?? null,
-      finishedAt: p.finishedAt || null,
-      timeline: r.status === 'finished' ? (p.timeline || []) : undefined,
+      ...(r.settings.showLive === false && r.status !== 'finished' ? {} : {
+        progress: p.progress || 0,
+        wpm: p.wpm || 0,
+        rawWpm: p.rawWpm || 0,
+        acc: p.acc ?? 100,
+        errors: p.errors || 0,
+        words: p.words || 0,
+        wrongWords: p.wrongWords ?? null,
+        finishedAt: p.finishedAt || null,
+        timeline: r.status === 'finished' ? (p.timeline || []) : undefined,
+      }),
     })),
     chat: r.chat.slice(-60),
   };
@@ -211,7 +214,7 @@ function startCountdown(r) {
   if (r.status !== 'waiting') return;
   if (r.closeTimer) { clearTimeout(r.closeTimer); r.closeTimer = null; }
   r.status = 'countdown';
-  r.countdownLeft = Math.max(3, Math.min(180, Number(r.settings.waitSec) || 15));
+  r.countdownLeft = r.settings.startAt ? Math.max(1, Math.ceil((r.settings.startAt - Date.now()) / 1000)) : Math.max(3, Math.min(180, Number(r.settings.waitSec) || 15));
   emitRoom(r);
 
   if (r.countdownTimer) clearInterval(r.countdownTimer);
@@ -260,7 +263,7 @@ function startRace(r) {
       if (pct >= 100) p.finishedAt = Date.now();
     }
 
-    io.to(r.code).emit('room:tick', {
+    if (r.settings.showLive !== false) io.to(r.code).emit('room:tick', {
       elapsedSec,
       players: Array.from(r.players.values()).map((p) => ({
         id: p.id, progress: p.progress, wpm: p.wpm, rawWpm: p.rawWpm, acc: p.acc, errors: p.errors, words: p.words, wrongWords: p.wrongWords ?? null, finishedAt: p.finishedAt,
@@ -297,6 +300,9 @@ app.get('/api/rooms', (_req, res) => {
 app.post('/api/rooms', (req, res) => {
   try {
     const body = req.body || {};
+    if (rooms.size >= 200) return res.status(503).json({ok:false,error:'Oda sınırına ulaşıldı.'});
+    res.set('Cache-Control','no-store');
+    const memberToken = token();
     const p = oyuncu(body.bilet);
     const code = body.hedef ? makeCode() : clean(body.code, 10).toUpperCase() || makeCode();
     if (rooms.has(code)) return res.status(409).json({error:'Oda kodu kullanımda.'});
@@ -334,7 +340,7 @@ app.post('/api/rooms', (req, res) => {
       },
       players: new Map([
         ['rest_' + code, {
-          id: 'rest_' + code,
+          id: 'rest_' + code, memberToken,
           clientId: clean(body.clientId || '', 40) || null,
           name: p?.ad || clean(body.hostName || 'Kurucu', 28) || 'Kurucu',
           avatar: clean(body.hostAvatar || '⌨️', 16) || '⌨️',
@@ -363,10 +369,22 @@ app.post('/api/rooms', (req, res) => {
       // Yarış planlanan saatte başlasın diye geri sayım bekleme süresi kadar önce açılır.
       setTimeout(() => { if (rooms.get(code) === room) startCountdown(room); }, Math.max(0, planMs - room.settings.waitSec * 1000)).unref();
     }
-    res.json({ ok: true, code, playerId: 'rest_' + code, room: serializeRoom(room) });
+    res.json({ ok: true, code, playerId: 'rest_' + code, memberToken, room: serializeRoom(room) });
   } catch {
     res.status(400).json({ ok: false, error: 'Oda kaydedilemedi.' });
   }
+});
+
+app.use('/api/rooms/:code', (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  if (req.method === 'POST' && req.path === '/join') return next();
+  const room = rooms.get(clean(req.params.code, 10).toUpperCase());
+  if (!room) return next();
+  const id = req.method === 'GET' ? req.query.playerId : req.body?.playerId;
+  const member = room.players.get(id);
+  if (!member?.memberToken || member.memberToken !== (req.get('X-Room-Token') || req.body?.memberToken))
+    return res.status(403).json({ok:false, error:'Oda üyeliği doğrulanamadı.'});
+  next();
 });
 
 app.get('/api/rooms/:code', (req, res) => {
@@ -393,35 +411,23 @@ app.post('/api/rooms/:code/join', (req, res) => {
   const avatar = clean(req.body?.avatar || '👨🏻‍💼', 16) || '👨🏻‍💼';
   const color = clean(req.body?.color || '#1389B8', 16) || '#1389B8';
 
-  // Aynı tarayıcı/clientId zaten odadaysa çift kayıt oluşturma, mevcut kaydı güncelle!
-  if (clientId) {
-    for (const [existingId, ep] of room.players.entries()) {
-      if (!ep.isBot && ep.clientId && ep.clientId === clientId) {
-        ep.name = name;
-        ep.avatar = avatar;
-        ep.color = color;
-        ep.lastSeen = Date.now();
-        emitRoom(room);
-        return res.json({ ok: true, code, playerId: existingId, room: serializeRoom(room), rejoined: true });
-      }
-    }
-  }
-
   if (room.status === 'racing' || room.status === 'finished') return res.status(409).json({ ok: false, error: 'Bu düello zaten başladı.' });
   if (isRoomFull(room)) return res.status(409).json({ ok: false, error: 'Oda dolu.' });
 
-  const playerId = 'p_' + Math.random().toString(36).slice(2, 10);
+  const memberToken = token();
+  const playerId = 'p_' + token().slice(0, 24);
   meydan.ayril(kisi);
   room.players.set(playerId, {
-    id: playerId, clientId, name, avatar, color,
+    id: playerId, memberToken, clientId, name, avatar, color,
     isBot: false, ready: true, lastSeen: Date.now(), team: takimSec(room),
     progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0,
     timeline: [],
   });
   room.chat.push({ id: Date.now() + Math.random(), name: 'Sistem', avatar: '👋', text: `${name} odaya katıldı.`, at: Date.now() });
   if (room.chat.length > 80) room.chat.shift();
-  emitRoom(room);
-  res.json({ ok: true, code, playerId, room: serializeRoom(room) });
+  if (room.settings.autoStart && !room.settings.startAt && isRoomFull(room)) startCountdown(room);
+  else emitRoom(room);
+  res.json({ ok: true, code, playerId, memberToken, room: serializeRoom(room) });
 });
 
 app.post('/api/rooms/:code/leave', (req, res) => {
@@ -496,7 +502,8 @@ app.post('/api/rooms/:code/bot', (req, res) => {
     progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0,
     timeline: [],
   });
-  emitRoom(room);
+  if (room.settings.autoStart && !room.settings.startAt && isRoomFull(room)) startCountdown(room);
+  else emitRoom(room);
   res.json({ ok: true, room: serializeRoom(room) });
 });
 
@@ -545,23 +552,34 @@ app.post('/api/rooms/:code/start', (req, res) => {
   res.json({ ok: true, room: serializeRoom(room) });
 });
 
+// İstemci metni göndermez. Sayımlar beyana bağlıdır, hız ve süre sunucuda hesaplanır.
+function updateProgress(room, p, data) {
+  const { chars, errors, words, wrongWords } = data || {};
+  const now = Date.now();
+  const ms = now - room.startedAt;
+  const length = room.settings.text.length;
+  if (now >= room.endsAt || ![chars, errors, words, wrongWords].every(n => Number.isSafeInteger(n) && n >= 0)
+      || chars > length || errors > chars || words > Math.ceil(chars / 2) || wrongWords > words
+      || chars > 5 + ms / 40 || (chars < length && now - (p.lastSample || 0) < 200)) return false;
+  p.lastSample = now;
+  p.progress = Math.floor(chars * 100 / length);
+  p.rawWpm = Math.round(chars * 12000 / Math.max(3000, ms));
+  p.wpm = Math.round((chars - errors) * 12000 / Math.max(3000, ms));
+  p.acc = chars ? Math.round((chars - errors) * 1000 / chars) / 10 : 100;
+  Object.assign(p, { errors, words, wrongWords });
+  if (p.timeline.length >= 600) p.timeline.shift();
+  p.timeline.push({ t: Math.round(ms / 100) / 10, pos: p.progress, wpm: p.wpm, err: errors, acc: p.acc });
+  if (chars === length) p.finishedAt = now;
+  return true;
+}
+
 app.post('/api/rooms/:code/progress', (req, res) => {
   const code = clean(req.params.code, 10).toUpperCase();
   const room = rooms.get(code);
   if (!room || room.status !== 'racing') return res.json({ ok: false });
   const p = room.players.get(clean(req.body?.playerId, 40));
   if (!p || p.finishedAt) return res.json({ ok: false });
-  const elapsedSec = Math.max(0.1, (Date.now() - room.startedAt) / 1000);
-  p.progress = Math.max(0, Math.min(100, Number(req.body?.progress) || 0));
-  p.wpm = Math.max(0, Math.min(300, Number(req.body?.wpm) || 0));
-  p.rawWpm = Math.max(0, Math.min(300, Number(req.body?.rawWpm) || 0));
-  p.acc = Math.max(0, Math.min(100, Number(req.body?.acc) || 0));
-  p.errors = Math.max(0, Number(req.body?.errors) || 0);
-  p.words = Math.max(0, Number(req.body?.words) || 0);
-  p.wrongWords = req.body?.wrongWords == null ? null : Math.min(p.words, Math.max(0, Number(req.body.wrongWords) || 0));
-  p.timeline.push({ t: Math.round(elapsedSec * 10) / 10, pos: p.progress, wpm: p.wpm, err: p.errors, acc: p.acc });
-  if (p.progress >= 100) p.finishedAt = Date.now();
-  res.json({ ok: true });
+  res.json({ ok: updateProgress(room, p, req.body) });
 });
 
 io.on('connection', (socket) => {
@@ -569,9 +587,12 @@ io.on('connection', (socket) => {
 
   socket.on('room:create', (payload, cb) => {
     try {
+      if (activeCode || rooms.size >= 200) return cb?.({ok:false});
       const code = makeCode();
       const s = payload?.settings || {};
-      const text = clean(s.text, 5000);
+      const punct = Boolean(s.punctuation);
+      const rawText = clean(s.text, 5000);
+      const text = punct ? rawText : normalizeImlasiz(rawText);
       if (text.length < 30) return cb?.({ ok: false, error: 'Lütfen en az 30 karakterlik bir metin seçin.' });
 
       const room = {
@@ -623,6 +644,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('room:join', (payload, cb) => {
+    if (activeCode) return cb?.({ok:false});
     const code = clean(payload?.code, 10).toUpperCase();
     const room = rooms.get(code);
     if (!room) return cb?.({ ok: false, error: 'Oda bulunamadı veya kapatıldı.' });
@@ -644,7 +666,7 @@ io.on('connection', (socket) => {
     cb?.({ ok: true, code, room: serializeRoom(room) });
     emitRoom(room);
 
-    if (room.settings.autoStart && room.settings.maxPlayers > 0 && room.players.size >= room.settings.maxPlayers) {
+    if (room.settings.autoStart && !room.settings.startAt && room.settings.maxPlayers > 0 && room.players.size >= room.settings.maxPlayers) {
       startCountdown(room);
     }
   });
@@ -671,7 +693,7 @@ io.on('connection', (socket) => {
     });
     emitRoom(room);
     cb?.({ ok: true });
-    if (room.settings.autoStart && room.settings.maxPlayers > 0 && room.players.size >= room.settings.maxPlayers) startCountdown(room);
+    if (room.settings.autoStart && !room.settings.startAt && room.settings.maxPlayers > 0 && room.players.size >= room.settings.maxPlayers) startCountdown(room);
   });
 
   socket.on('room:removeBot', (payload) => {
@@ -730,16 +752,7 @@ io.on('connection', (socket) => {
     if (!room || room.status !== 'racing') return;
     const p = room.players.get(socket.id);
     if (!p || p.finishedAt) return;
-    const elapsedSec = Math.max(0.1, (Date.now() - room.startedAt) / 1000);
-    p.progress = Math.max(0, Math.min(100, Number(payload?.progress) || 0));
-    p.wpm = Math.max(0, Math.min(300, Number(payload?.wpm) || 0));
-    p.rawWpm = Math.max(0, Math.min(300, Number(payload?.rawWpm) || 0));
-    p.acc = Math.max(0, Math.min(100, Number(payload?.acc) || 0));
-    p.errors = Math.max(0, Number(payload?.errors) || 0);
-    p.words = Math.max(0, Number(payload?.words) || 0);
-    p.wrongWords = payload?.wrongWords == null ? null : Math.min(p.words, Math.max(0, Number(payload.wrongWords) || 0));
-    p.timeline.push({ t: Math.round(elapsedSec * 10) / 10, pos: p.progress, wpm: p.wpm, err: p.errors, acc: p.acc });
-    if (p.progress >= 100) p.finishedAt = Date.now();
+    updateProgress(room, p, payload);
   });
 
   socket.on('disconnect', () => {

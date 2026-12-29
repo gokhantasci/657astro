@@ -20,7 +20,7 @@ jobs:
       - name: Uygulama kaynaklarının inceleme sürümüyle eşitliği
         run: |
           git rev-parse HEAD
-          git diff --exit-code 7d163f1772f7efc8727c67ec762398deccd004b6 HEAD -- . ':(exclude)op-review' ':(exclude).github/workflows/onparmak-inceleme.yml'
+          git diff --exit-code e1d392da1bc72efac69c8740a8886a66df60ef06 HEAD -- . ':(exclude)op-review' ':(exclude).github/workflows/onparmak-inceleme.yml'
       - uses: actions/setup-node@v4
         with:
           node-version: 22

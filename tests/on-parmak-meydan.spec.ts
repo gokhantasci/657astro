@@ -8,6 +8,8 @@ test('iki yerel oyuncu aynı adla sohbet eder, daveti reddeder veya kabul eder',
     for(const p of [a,b]){
       await p.addInitScript(()=>localStorage.setItem('657:onparmak:kimlik',crypto.randomUUID()));
       await p.goto(baseURL+'/duello/');
+      await expect(p.locator('[data-du-izin]')).not.toBeChecked();
+      await p.locator('[data-du-izin]').check();
       await expect(p.locator('#duName')).toHaveAttribute('readonly','');
       await expect(p.locator('[data-op-ad-btn] span')).toHaveText(await p.locator('#duName').inputValue());
     }

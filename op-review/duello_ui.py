@@ -37,6 +37,9 @@ def check(dist,client,port):
             page.add_init_script("localStorage.setItem('657:onparmak:kimlik','deneme-kimlik-000000%d')"%n)
             page.goto(origin+'/duello/')
             expect(page.locator('[data-op-ad-btn] span')).to_have_text('Usta Serçe '+str(n))
+            expect(page.locator('[data-du-izin]')).not_to_be_checked()
+            page.locator('[data-du-izin]').check()
+            expect(page.locator('[data-op-izin]')).to_be_checked()
             return page
         a=user(1)
         b=user(2)

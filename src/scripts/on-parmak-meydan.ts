@@ -1,6 +1,6 @@
 const yerel = ['127.0.0.1','localhost'].includes(location.hostname);
 const api = yerel ? 'http://127.0.0.1:3025' : 'https://duello.657.com.tr';
-const ayar = '657:onparmak:davet-kapali';
+const ayar = '657:onparmak:davet-kapali-v2';
 let bilet = '';
 export const adBileti = () => bilet;
 type Kisi = { ad:string; kod:string };
@@ -9,10 +9,10 @@ type Liste = { oyuncular:Kisi[]; davet?:{ ad:string; code:string; sure:number } 
 export function meydaniBaslat() {
   const lobi = document.getElementById('duLobbyView');
   const liste = document.getElementById('duOnline');
-  const izin = document.querySelector<HTMLInputElement>('[data-du-izin]');
+  const izinler = document.querySelectorAll<HTMLInputElement>('[data-du-izin], [data-op-izin]');
   const bildirim = document.querySelector<HTMLElement>('[data-op-davet]')!;
-  let kapali = false;
-  try { kapali = localStorage.getItem(ayar) === '1'; } catch {}
+  let kapali = true;
+  try { kapali = localStorage.getItem(ayar) !== '0'; } catch {}
   let kod = '', imza = '', yenileme = 0, son = 0;
   function ciz(veri:Liste) {
     kod = veri.davet?.code ?? '';
@@ -60,18 +60,26 @@ export function meydaniBaslat() {
       bildirim.hidden = true;
     }
   }
-  if (izin) {
-    izin.checked = !kapali;
-    izin.addEventListener('change',()=>{
-      kapali = !izin.checked;
-      try { localStorage.setItem(ayar,kapali?'1':'0'); } catch {}
-      bildirim.hidden = true;
-      imza = '';
-      if (liste) liste.textContent = kapali ? 'Davetler kapalı. Listede görünmüyorsunuz.' : 'Liste yenileniyor…';
-      void yokla('',kapali);
-    });
-    if (kapali && liste) liste.textContent = 'Davetler kapalı. Listede görünmüyorsunuz.';
+  function tercih(kapat: boolean) {
+    kapali = kapat;
+    izinler.forEach(i => { i.checked = !kapali; });
+    bildirim.hidden = true;
+    imza = kod = '';
+    ++yenileme;
+    if (liste) liste.textContent = kapali ? 'Davetler kapalı. Listede görünmüyorsunuz.' : 'Liste yenileniyor…';
+    void yokla('',kapali);
   }
+  izinler.forEach(izin => {
+    izin.checked = !kapali;
+    izin.addEventListener('change', () => {
+      try { localStorage.setItem(ayar, izin.checked ? '0' : '1'); } catch {}
+      tercih(!izin.checked);
+    });
+  });
+  if (kapali && liste) liste.textContent = 'Davetler kapalı. Listede görünmüyorsunuz.';
+  window.addEventListener('storage', e => {
+    if (e.key === ayar || e.key === null) tercih(e.newValue !== '0');
+  });
   bildirim.querySelector('[data-ret]')!.addEventListener('click',()=>{
     bildirim.hidden = true;
     void yokla(kod);
