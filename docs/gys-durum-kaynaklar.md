@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 29.12.2026 · Adalet atama 015–026 etkinleştirilmedi. Paket 18.065 etkin soruda kaldı.
+
 - 29.12.2026 · Memur Sınav, Atama ve Nakil Yönetmeliği aktarımında etkinleştirme yapılmadı. Paket 18.065 etkin soruda kaldı.
 
 - 29.12.2026 · CTE 5275 aktarımında etkinleştirme yapılmadı. Paket 18.065 etkin soru içeriyor.
@@ -138,6 +140,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 29.12.2026 · [Adalet atama · 015–026](gys-daimi/2026-12-29-adalet-atama-015-026.md) için 21 arşiv sorusu puanlandı. 11 uyarlama ve bir özgün vaka pasif.
+
 - 29.12.2026 · [Adalet atama · 001–014](gys-daimi/2026-12-29-adalet-atama-001-014.md) için 30 arşiv kaydı puanlandı. 29 kaynaktan 13 uyarlama ve bir özgün soru pasif.
 
 - 29.12.2026 · [CTE 5275 · 038–051](gys-daimi/2026-12-29-cte-5275-038-051.md) için 31 eski soru puanlandı. 12 uyarlama ve iki özgün soru pasif. KS 85065–85189 bağlantıları tamamlandı.
@@ -260,6 +264,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 29.12.2026 · KS 85241–85260 aralığında 85243 hariç 19 kaynak incelenecek. 015–026 farklı sağlayıcının doğrulamasını bekliyor.
 
 - 29.12.2026 · KS 85220–85239 sırada. KS 85212 boy ve kilo farkındaki çelişki nedeniyle aktarılmadı. 001–014 farklı sağlayıcının doğrulamasını bekliyor.
 
@@ -390,6 +396,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 29.12.2026 · Adalet atama 015–026 için 7 bağımsız kontrol ve 86 test geçti. 845 kapsam ihlali ve genel doğrulama hataları değişmedi.
 
 - 29.12.2026 · Adalet atama için 7 bağımsız kontrol ve 86 test geçti. 845 kapsam ihlali ve genel doğrulama hataları değişmedi.
 

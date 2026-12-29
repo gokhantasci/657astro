@@ -575,5 +575,480 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-015",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Lise mezunu iki adaydan biri kaloriferci, diğeri sağlık teknisyen yardımcısı kadrosuna başvurmuştur. Her biri kendi branşında geçerli bir sertifika sunmuş, ayrıca kurs bitirme belgesi vermemiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre öğrenim ve meslek belgesi açısından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Her iki aday için de lise diploması ve ilgili branş sertifikası yeterlidir."
+  ],
+  "yanlis": [
+   "Kaloriferci adayının ayrıca halk eğitim müdürlüğünün kursunu bitirmesi gerekir.",
+   "Sağlık teknisyen yardımcısı adayının ayrıca resmî bir kursu bitirmesi gerekir.",
+   "Her iki adayın da branş sertifikasına ek olarak ön lisans diploması sunması gerekir.",
+   "Kaloriferci adayının sertifikası ancak meslek lisesi mezunuysa geçerlidir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 9 ve 12. bentlerinde iki adayın lise diploması da öğrenim koşulunu karşılar. İlgili branşta sertifika, kurs mezuniyetine alternatif olarak kabul edilir. Aynı adaydan iki belgeyi birden istemek bu ayrımı gözden kaçırır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "9) Kaloriferci (Değişik ibare:RG-8/12/2020-31328) kadrosuna atanabilmek için; a) En az (Değişik ibare:RG-9/10/2010-27724) lise veya dengi okul mezunu olmak, b) Halk eğitim müdürlüklerinin veya diğer resmî kurum veya kuruluşların düzenlediği kurslardan mezun olmak veya ilgili branşta sertifika sahibi olmak, 12) Teknisyen yardımcısı, otopsi teknisyen yardımcısı, lâborant yardımcısı ve sağlık teknisyen yardımcısı kadrolarına atanabilmek için; a) En az (Değişik ibare:RG-9/10/2010-27724) lise veya dengi okul mezunu olmak, b) Atanılacak kadronun özelliğine göre resmî kurum veya kuruluşlarca düzenlenmiş kurslardan mezun olmak veya ilgili branşta sertifika sahibi olmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85220",
+   "KS:85221",
+   "KS:85224"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-016",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Aşçı kadrosuna başvuran Deniz ortaöğretimde aşçılık bölümünü bitirmiştir. Genel lise mezunu Ekin ise halk eğitimi müdürlüğünün kursundan aldığı ve Millî Eğitim Bakanlığının aşçılık ölçütlerini karşılayan sertifikayı sunmuştur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre iki dosyanın özel şartlar yönünden değerlendirilmesi nasıl olmalıdır?**",
+  "dogru": [
+   "Deniz aşçılık bölümü mezunu, Ekin uygun sertifika sahibi olarak yeterlidir."
+  ],
+  "yanlis": [
+   "Deniz ayrıca ustalık belgesi almalı, Ekin ise sunduğu belgelerle kabul edilmelidir.",
+   "Deniz bölüm mezuniyetiyle şartı sağlar, Ekin ayrıca ustalık belgesi sunmalıdır.",
+   "Deniz aşçılık ön lisansını tamamlamalı, Ekin de aşçılık bölümünden mezun olmalıdır.",
+   "İki aday da mezuniyet belgeleriyle birlikte ustalık belgesi sunmalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 9/A bendinde aşçılık bölümünü ortaöğretimde bitirmek bir yeterlilik yoludur. Ekin ise lise diplomasını uygun kurs sertifikasıyla tamamlar. Ustalık belgesi bu sertifikanın yanında istenecek ek bir belge değildir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "9/A) (Ek:RG-8/12/2020-31328) Aşçı kadrosuna atanabilmek için; a) Ortaöğretim veya yükseköğrenim kurumlarının aşçılık veya dengi bölümü mezunu olmak. b) En az lise veya dengi okul mezunu olup, halk eğitim müdürlükleri ile diğer resmî kurum veya kuruluşlarca düzenlenen kurslardan verilen Milli Eğitim Bakanlığının aşçılık mesleği için belirlediği kriterlere uygun aşçılık sertifikası, ustalık belgesi veya dengi sertifikaya sahip olmak.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85222",
+   "KS:85223"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-017",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Gemi adamı kadrosu için üç dosya incelenmektedir.\nI. Lise diploması ve kaptanlık belgesi\nII. Ortaokul diploması ve gemi adamı belgesi\nIII. Lise diploması ve sürücü belgesi\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre öğrenim ve meslek belgesi koşullarını birlikte hangi dosya veya dosyalar karşılar?**",
+  "dogru": [
+   "Yalnız I"
+  ],
+  "yanlis": [
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "Yalnız II"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 13. bendine göre ilk dosyadaki kaptanlık belgesi kabul edilir ve lise diploması yeterlidir. İkinci dosyada meslek belgesi geçerlidir ancak ortaokul diploması yetersizdir. Üçüncü dosyadaki sürücü belgesi denizcilikle ilgili iki belgeden birinin yerini tutmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "13) Gemi adamı kadrosuna atanabilmek için; a) En az (Değişik ibare:RG-9/10/2010-27724) lise veya dengi okul mezunu olmak, b) Kaptan veya gemi adamı olduğuna dair belge sahibi olmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85225"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-018",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "İdare memurluğuna başvuran adayın yurt dışındaki dört yıllık lisans programından aldığı diplomanın denkliğini Yükseköğretim Kurulu kabul etmiştir. Aday merkezî sınav yılının 1 Ocak gününde 34 yaşındadır ve sınavdan önce 35 yaşını doldurmuştur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre adayın öğrenim ve yaş şartları bakımından durumu nedir?**",
+  "dogru": [
+   "Yükseköğretim Kurulunca kabul edilen denklik ve yaş uygundur."
+  ],
+  "yanlis": [
+   "Denklik kabul edilir ancak sınav gününde yaş sınırı aşılmıştır.",
+   "Yaşı uygundur ancak yurt içinde lisans tamamlaması gerekir.",
+   "Denklik kabul edilir ancak sınav yılında 35 yaşını doldurması engeldir.",
+   "Yaşı uygundur ancak denkliği Adalet Bakanlığı onaylamalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 16. bendinde yabancı diploma için denklik yetkisi Yükseköğretim Kurulundadır. Yaş hesabında merkezî sınavın yapıldığı yılın ilk günü esas alınır. O gün henüz 35 yaşını bitirmeyen adayın sınav öncesindeki doğum günü sonucu değiştirmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "16) İdare memuru kadrosuna atanabilmek için; a) (Değişik:RG-2/4/2013-28606) En az dört yıllık lisans eğitimi veren fakülte ve yüksekokullardan veya bunlara denkliği Yükseköğretim Kurulunca kabul edilen yabancı fakülte veya yüksekokullardan mezun olmak. b) Merkezi (Değişik ibare:RG-6/5/2014-28992) sınavın yapıldığı yılın ocak ayının birinci günü itibariyle 35 yaşını bitirmemiş olmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85226",
+   "KS:85227"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-019",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Öğretmen adayı, ilan tarihinde geçerli çizelgede alanı için gösterilen bir yükseköğretim programını bitirmiştir. Eğitim fakültesi mezunu olmayan adayın pedagojik formasyon belgesi ve sınıf öğretmenliği sertifikası yoktur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre hangi ek öğrenim bilgisi adayın bu özel şartı karşılamasını sağlar?**",
+  "dogru": [
+   "Alanıyla ilgili ortaöğretim tezsiz yüksek lisansını tamamlaması"
+  ],
+  "yanlis": [
+   "Alanıyla ilgili ortaöğretim tezsiz yüksek lisansına kayıt yaptırması",
+   "Alanıyla ilgili bir öğretmenlik seminerine katılım belgesi alması",
+   "Başka bir alandaki ortaöğretim tezsiz yüksek lisansını tamamlaması",
+   "Alanıyla ilgili ikinci bir lisans programına devam etmesi"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 17. bendinde çizelgeye uygun bölüm mezuniyetinin yanında üç yoldan biri aranır. Adayın kendi alanında ortaöğretim tezsiz yüksek lisansını bitirmesi bu yollardan biridir. Programa kayıt olmak veya başka bir alanda mezuniyet yeterli olmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "17) (Değişik ibare:RG-30/5/2025-32915) Öğretmen kadrosuna atanabilmek için; a) Milli Eğitim Bakanlığınca, Milli Eğitim Bakanlığına bağlı eğitim kurumlarına öğretmen olarak atanacakların atamalarına esas olan alanlar ile mezun oldukları yüksek öğretim programları ve aylık karşılığı okutacakları derslere ilişkin ilân tarihindeki çizelgede sayılan yüksek öğretim programından mezun olanlardan eğitim fakültesi mezunları dışındaki bölümler için sınıf öğretmenliği sertifikası veya pedagojik formasyon belgesi bulunmak veya alanı ile ilgili ortaöğretim tezsiz yüksek lisans programını bitirmiş olmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85228"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-020",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 7",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "7"
+   }
+  ],
+  "soru": "2802 sayılı Kanun’un 114. maddesi dışında kalan ve sınavla girilen bir Bakanlık merkez kadrosuna ilk defa memur alınacaktır. Merkezî sınava giren adaylar için uygulamalı sınava gerek görülmemiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre sınav ve atama süreci nasıl tamamlanır?**",
+  "dogru": [
+   "Sözlü sınavı sınav kurulu yapar, Bakanlık doğrudan atar."
+  ],
+  "yanlis": [
+   "Sözlü sınavı adalet komisyonu yapar, Bakanlık doğrudan atar.",
+   "Sınav kurulu sözlü sınav yapar, adalet komisyonu atamayı gerçekleştirir.",
+   "Bakanlık merkezî sınav puan sırasına göre sözlü sınav yapmadan atamayı tamamlar.",
+   "Sınav kurulu uygulamalı sınav yapar, sözlü sınavın yerine bu puanı kullanır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 7. maddesi uyarınca merkezî sınava girmek aday havuzuna katılmayı sağlar. Uygulama aşamasından vazgeçilse bile sınav kurulunun sözlü değerlendirmesi gerekir. Merkez kadrosunda atamayı Bakanlık yapar.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 7 – (Değişik birinci fıkra:RG-14/7/2012-28353) 2802 sayılı Kanunun 114 üncü maddesi kapsamı dışında kalan personelin ilk defa Devlet memurluğuna atanmaları, merkezi sınava girmiş olanlar arasından sınav kurulu tarafından yapılacak sözlü ve gerektiğinde uygulamalı sınav sonucuna göre Bakanlıkça ya da bağlı kuruluşça doğrudan gerçekleştirilir. Atama yapılacak kadroların yeri, sınıfı, unvanı, derecesi ve sayısı ilgisine göre Bakanlıkça veya bağlı kuruluşça belirlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85229"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-021",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 7",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "7"
+   }
+  ],
+  "soru": "Sınavsız girilebilen bir memuriyet için Bakanlık merkezi ile taşra teşkilâtı aynı gün başvuru alacaktır. Merkez ilanı ülke genelinde yayımlanan bir günlük gazetede bir kez, taşra ilanı ise mutat vasıtalarla yapılacaktır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu yöntemler kullanıldığında başvuru gününden __en az__ kaç gün önce ilan yapılmalıdır?**",
+  "dogru": [
+   "Merkezde 15, taşrada 15 gün"
+  ],
+  "yanlis": [
+   "Merkezde 15, taşrada 10 gün",
+   "Merkezde 10, taşrada 15 gün",
+   "Merkezde 20, taşrada 15 gün",
+   "Merkezde 15, taşrada 20 gün"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 7. maddesi ilan aracını teşkilâta göre farklılaştırır. Taşrada mutat vasıtaların kullanılabilmesi süreyi kısaltmaz. Her iki ilan için de başvuru gününden geriye doğru en az 15 gün ayrılmalıdır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Sınavsız girilebilecek memuriyetler için müracaat gününden en az onbeş gün önce merkez ve bağlı kuruluşta Türkiye genelinde yayınlanan günlük gazetelerden en az birinde bir defa, taşra teşkilâtında ise Cumhuriyet başsavcılıklarınca uygun görülen yerlerde ve varsa mahallî gazetelerin en az birinde bir defa veya mutat vasıtalarla ilân yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85230",
+   "KS:85231"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-022",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 7",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "7"
+   }
+  ],
+  "soru": "Sınavsız girilebilen dört kadroya on iki kişi başvurmuştur. İlanda başvuru fazlası olursa yarışma sınavı yapılacağı duyurulmuştur. Kurum sınavın hazırlanması için dışarıdan destek almayı düşünmektedir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre yarışma sınavı gerektiğinde kime yaptırılabilir ve ilan hazırlanırken hangi alternatif yöntem seçilebilirdi?**",
+  "dogru": [
+   "Konusunda uzman resmî kuruluşa, merkezî sınav puanlarına göre seçim"
+  ],
+  "yanlis": [
+   "Konusunda uzman özel eğitim şirketine, merkezî sınav puanlarına göre seçim",
+   "Konusunda uzman resmî kuruluşa, noter huzurunda kura çekme",
+   "Konusunda uzman resmî kuruluşa, başvuru tarihine göre sıralama yapma",
+   "Konusunda uzman özel eğitim şirketine, hizmet süresini esas alma"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 7. maddesi ihtiyaçtan fazla başvuru olduğunda yarışma sınavı ile merkezî sınav puanına göre seçim arasında tercih yapılmasına izin verir. Tercih ilanda belirtilir. Yarışma sınavı dışarıya yaptırılacaksa uzmanlık yanında resmî kurum veya kuruluş niteliği de aranır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Bu ilân sonunda ihtiyaç sayısından fazla istekli çıkması hâlinde yarışma sınavı yapılabileceği gibi ilk defa Devlet memurluğuna girebilmek için merkezî sınavlarda alınan puanlar da esas alınabilir. Yapılacak ilânlarda bu husus belirtilir. Yarışma sınavı yapılması kararlaştırılmış ise bu sınav gerektiğinde konusunda uzman resmî kurum ve kuruluşlara yaptırılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85232",
+   "KS:85233"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-023",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 8",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "8"
+   }
+  ],
+  "soru": "Bakanlık merkezinde uzman üye eklenmeden oluşturulacak beş kişilik sınav kurulu için dört birimden hâkim sınıfına mensup üyeler önerilmiştir. Listede Teftiş Kurulu Başkanlığı, Ceza ve Tevkifevleri Genel Müdürlüğü, Hukuk İşleri Genel Müdürlüğü ve Mevzuat Genel Müdürlüğü vardır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre hangi birim değişikliği yapılmalı ve başkanlık kime verilmelidir?**",
+  "dogru": [
+   "Mevzuat yerine Personel Genel Müdürlüğü, ilgili birimin genel müdür yardımcılarından biri"
+  ],
+  "yanlis": [
+   "Hukuk İşleri yerine Personel Genel Müdürlüğü, ilgili birimin genel müdür yardımcılarından biri",
+   "Mevzuat yerine Personel Genel Müdürlüğü, Teftiş Kurulu Başkanlığında görevli bir hâkim",
+   "Teftiş Kurulu yerine Personel Genel Müdürlüğü, ilgili birimin genel müdür yardımcılarından biri",
+   "Mevzuat yerine Bilgi İşlem Genel Müdürlüğü, Hukuk İşleri Genel Müdürlüğünde görevli bir hâkim"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 8. maddesinin ilk fıkrası üyelerin görev yaptığı birimler arasında Personel Genel Müdürlüğünü sayar. Taslaktaki Mevzuat Genel Müdürlüğü bu listede bulunmaz. Kurula ilgili birimden bir genel müdür yardımcısı başkanlık eder, Teftiş Kurulundan gelen hâkim ise üye olarak katılır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Bakanlık merkezinde, ilgili birimin Genel Müdür Yardımcılarından birinin başkanlığında, Teftiş Kurulu Başkanlığı, Ceza ve Tevkifevleri Genel Müdürlüğü, Hukuk İşleri Genel Müdürlüğü ve Personel Genel Müdürlüğünde görevli hâkim sınıfına dâhil beş üyeden oluşur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85234",
+   "KS:85235",
+   "KS:85236"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-024",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 8",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "8"
+   }
+  ],
+  "soru": "Adli Tıp Kurumu Başkanı, teknik uzmanlık gerektiren bir kadronun sınavında başkan yardımcısını kurul başkanı olarak görevlendirmiştir. Kurula ayrıca iki uzman üye eklenmiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre başkanlık görevlendirmesi ve kurulun son üye sayısı bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Başkan yardımcısı görev alabilir, kurul beş kişiye ulaşır."
+  ],
+  "yanlis": [
+   "Başkan yardımcısı görev alabilir, kurul dört kişiye ulaşır.",
+   "Başkan yardımcısı görev alabilir, kurul yedi kişiye ulaşır.",
+   "Kurum Başkanı bizzat başkanlık etmelidir, kurul beş kişiye ulaşır.",
+   "Kurum Başkanı bizzat başkanlık etmelidir, kurul dört kişiye ulaşır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 8. maddesine göre Kurum Başkanı bir başkan yardımcısına başkanlık görevi verebilir. Başkan üç kişilik kurulun içindedir. İki uzmanın eklenmesiyle sayı beşe çıkar. Bakanlık merkezindeki üye sayısını başlangıç almak yedi sonucuna götürür.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik ikinci fıkra:RG-30/5/2025-32915) Adli Tıp Kurumunda, kurum başkanının veya kurum başkanınca görevlendirilecek bir başkan yardımcısının başkanlığında; ihtisas kurulu başkanları, ihtisas kurulu üyeleri, daire başkanları, ihtisas dairesi başkanları, grup başkanları ve hukuk müşavirleri arasından seçilecek üç kişilik sınav kurulu oluşturulur. Atama yapılacak kadronun teknik bilgi ve uzmanlık gerektirmesi halinde, sınav kuruluna konusunda uzman ilave iki üye görevlendirilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85237",
+   "KS:85238",
+   "KS:85239"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-025",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 8",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "8"
+   }
+  ],
+  "soru": "Bir sınav kurulunun üç üyesinden birincisinin üçüncü derece kan hısmı, ikincisinin ikinci derece kayın hısmı, üçüncüsünün ise üçüncü derece kayın hısmı sınava katılacaktır. Başka bir görev engeli yoktur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre hangi üyelerin yerine yedek üye görevlendirilmelidir?**",
+  "dogru": [
+   "Birinci ve ikinci üyelerin"
+  ],
+  "yanlis": [
+   "Birinci ve üçüncü üyelerin",
+   "İkinci ve üçüncü üyelerin",
+   "Yalnızca birinci üyenin",
+   "Birinci, ikinci ve üçüncü üyelerin"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 8. maddesinde kan hısımlığında üçüncü, kayın hısımlığında ikinci derece sınıra dahildir. Bu yüzden ilk iki üye görevini yedeklere bırakır. Üçüncü üyenin kayın hısmı ise engel oluşturan derecelerin dışında kalır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Sınav kurulunun başkan ve üyeleri; eşlerinin, üçüncü dereceye kadar (bu derece dahil) kan ve ikinci dereceye kadar (bu derece dahil) kayın hısımlarının katıldıkları sınavlarda görev alamazlar. Bu durumda olan üyelerin yerine yedek üye görevlendirilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85240"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-026",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 8",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "8"
+   }
+  ],
+  "soru": "Adli Tıp Kurumunda teknik uzmanlık gerektirmeyen bir kadro için sınav kurulu oluşturulmaktadır. Önerilen ihtisas kurulu üyesinin eşi sınava katılacaktır. Diğer aday üyelerin sınava katılanlarla hısımlığı yoktur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu üyenin yerine hangi görevdeki kişi yedek üye olarak görevlendirilebilir?**",
+  "dogru": [
+   "Kurumda görevli bir hukuk müşaviri"
+  ],
+  "yanlis": [
+   "Kurumda görevli bir yazı işleri müdürü",
+   "Kurumda görevli bir personel şefi",
+   "Kurumda görevli bir laboratuvar teknikeri",
+   "Kurumda görevli bir idare memuru"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 8. maddesi, eşi sınava katılan üyenin yerine yedek görevlendirilmesini gerektirir. Adli Tıp Kurumu için seçim yapılabilecek görevler arasında hukuk müşavirliği de vardır. Kurumda çalışmak tek başına üyelik için yeterli değildir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik ikinci fıkra:RG-30/5/2025-32915) Adli Tıp Kurumunda, kurum başkanının veya kurum başkanınca görevlendirilecek bir başkan yardımcısının başkanlığında; ihtisas kurulu başkanları, ihtisas kurulu üyeleri, daire başkanları, ihtisas dairesi başkanları, grup başkanları ve hukuk müşavirleri arasından seçilecek üç kişilik sınav kurulu oluşturulur. Sınav kurulunun başkan ve üyeleri; eşlerinin, üçüncü dereceye kadar (bu derece dahil) kan ve ikinci dereceye kadar (bu derece dahil) kayın hısımlarının katıldıkları sınavlarda görev alamazlar. Bu durumda olan üyelerin yerine yedek üye görevlendirilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "mevzuatDegisiklikTarihi": "2025-05-30"
  }
 ]
