@@ -130,6 +130,9 @@ export const turkceGunAyTarihi = (gunStr, ayStr, ipucu = '', simdi = new Date())
   const yil = yilEs && yilli(yilEs[1]) <= sinir ? Number(yilEs[1]) : (ay > buAy + 1 ? buYil - 1 : buYil);
   return `${yil}-${String(ay).padStart(2, '0')}-${gMatch[0].padStart(2, '0')}`;
 };
+// Yayın tarihi ileri bir gün olamaz: eskiden sınav yılıyla saklanmış kayıtlar bir yıl geri alınır.
+export const ileriYiliDuzelt = (h, simdi = new Date()) => h.date > new Date(simdi.getTime() + 2 * 864e5).toISOString().slice(0, 10)
+  ? { ...h, date: `${Number(h.date.slice(0, 4)) - 1}${h.date.slice(4)}` } : h;
 export const tarihOku = s => {
   const t = temiz(s);
   const iso = t.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
@@ -315,7 +318,7 @@ async function main() {
     if (an && !h.createdAt) sonuc.set(url, { ...h, ilkGorulme: an });
   }
   const sirali = haberTekillestir(
-    [...sonuc.values()].filter(h => (h.source==='Personel'||!yayinDisi(h.title)) && h.date >= sinirTarih),
+    [...sonuc.values()].map(h => ileriYiliDuzelt(h)).filter(h => (h.source==='Personel'||!yayinDisi(h.title)) && h.date >= sinirTarih),
   );
   const sayac = new Map();
   const liste = sirali
