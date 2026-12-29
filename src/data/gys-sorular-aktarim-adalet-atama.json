@@ -1,0 +1,579 @@
+[
+ {
+  "id": "akt-adalet-atama-001",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 4",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "4"
+   }
+  ],
+  "soru": "Bir personel formunda Bakanlık, personelin teşkilâtı ve bağlı kuruluş için üç ayrı alan vardır. Formu dolduran memur, Adalet Bakanlığının merkez teşkilâtı kadrosunda çalışmaktadır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu üç alana __sırasıyla__ hangi bilgiler yazılmalıdır?**",
+  "dogru": [
+   "Adalet Bakanlığı, merkez teşkilâtı personeli, Adlî Tıp Kurumu"
+  ],
+  "yanlis": [
+   "Adalet Bakanlığı, taşra teşkilâtı personeli, Adlî Tıp Kurumu",
+   "Adalet Bakanlığı, merkez teşkilâtı personeli, Türkiye Adalet Akademisi",
+   "Adalet Bakanlığı, taşra teşkilâtı personeli, Ceza ve Tevkifevleri Genel Müdürlüğü",
+   "Hâkimler ve Savcılar Kurulu, merkez teşkilâtı personeli, Adlî Tıp Kurumu"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 4. maddesinde Bakanlık adı Adalet Bakanlığını, bağlı kuruluş ise Adlî Tıp Kurumunu gösterir. Personelin hangi teşkilâta ait olduğunu çalıştığı kadro belirler. Bu nedenle merkez kadrosundaki memur taşra personeli olarak kaydedilemez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "a) Bakanlık: Adalet Bakanlığını, b) Merkez teşkilâtı personeli: Merkez teşkilâtı kadrolarında çalışanları, c) Taşra teşkilâtı personeli: Taşra teşkilâtı kadrolarında çalışanları, d) Bağlı kuruluş: Adlî Tıp Kurumunu,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85190",
+   "KS:85191",
+   "KS:85192"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-002",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 4",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "4"
+   }
+  ],
+  "soru": "Bir aday önce Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik kapsamındaki sınava girer. Sonra bir konuyu kavrama ve ifade yeteneği ölçülür. Son aşamada adaydan mesleğinin gerektirdiği bir işi yapması istenir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu üç değerlendirme __sırasıyla__ hangi sınav türlerine karşılık gelir?**",
+  "dogru": [
+   "Merkezî sınav, sözlü sınav, uygulamalı sınav"
+  ],
+  "yanlis": [
+   "Merkezî sınav, uygulamalı sınav, sözlü sınav",
+   "Sözlü sınav, merkezî sınav, uygulamalı sınav",
+   "Uygulamalı sınav, sözlü sınav, merkezî sınav",
+   "Sözlü sınav, uygulamalı sınav, merkezî sınav"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 4. maddesi ilk sınavı dayandığı genel yönetmelik üzerinden tanımlar. Konuyu anlayıp anlatma sözlü sınavda değerlendirilir. Bir işi yaparak beceriyi gösterme ise uygulamalı sınavın konusudur.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "e) (Değişik ibare:RG-9/5/2006-26163) Merkezi sınav: Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik uyarınca yapılacak sınavı, f) (Değişik:RG-16/4/2008-26849) Sözlü sınav: İlgilinin atanacağı kadronun gerektirdiği mesleki bilgisi, genel kültürü ve bir konuyu kavrama ve ifade yeteneğinin değerlendirilmesini, g) (Değişik:RG-9/5/2006-26163) Uygulamalı sınav: İlgilinin atanacağı kadronun gerektirdiği meslekî becerinin değerlendirilmesini,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85193",
+   "KS:85194",
+   "KS:85195"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-003",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 4",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "4"
+   }
+  ],
+  "soru": "Bir adalet komisyonunun sınav işlemleriyle ilgili kaydına, komisyonun Yönetmelikteki sıfatı ve adalet hizmetlerinin elektronik ortamda yürütüldüğü sistemin tam adı yazılacaktır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre hangi eşleştirme doğrudur?**",
+  "dogru": [
+   "Sınav birimi — Ulusal Yargı Ağı Bilişim Sistemi"
+  ],
+  "yanlis": [
+   "Sınav kurulu — Ulusal Yargı Ağı Bilişim Sistemi",
+   "Sınav birimi — Ulusal Yargı Arşiv Bilgi Sistemi",
+   "Sınav kurulu — Ulusal Yargı Ağı Başvuru Sistemi",
+   "Sınav birimi — Ulusal Yargı Atama Bilgi Sistemi"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 4. maddesi adalet komisyonlarını sınav birimleri arasında sayar. Sınav kurulu tanımı ise Bakanlık merkezinde ve bağlı kuruluşta oluşturulan kurulları kapsar. UYAP, Ulusal Yargı Ağı Bilişim Sistemi adının kısaltmasıdır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "h) (Değişik:RG-8/12/2020-31328) Sınav Kurulu: Bakanlık merkezi ile bağlı kuruluşta oluşturulacak kurulları, ı) (Ek:RG-14/7/2012-28353) Sınav Birimi: Bakanlık, bağlı kuruluş veya adalet komisyonlarını, i) (Ek:RG-8/12/2020-31328) Ulusal Yargı Ağı Bilişim Sistemi (UYAP): Adalet hizmetlerinin elektronik ortamda yürütülmesi amacıyla oluşturulan yargı bilişim sistemini,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85196"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-004",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 4, 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "4"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "İlgili bölümden mezun bir mütercim adayı, yabancı dil sınavındaki B düzeyine denk bir puan sunmuştur. Avukat adayı ise hukuk diplomasını sunmuş ancak henüz ruhsat almamıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre denkliği kabul edecek kurum ile avukat adayının eksik belgesi hangi seçenekte birlikte verilmiştir?**",
+  "dogru": [
+   "Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı — avukatlık ruhsatı"
+  ],
+  "yanlis": [
+   "Yükseköğretim Kurulu Başkanlığı — avukatlık ruhsatı",
+   "Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı — avukatlık staj bitim belgesi",
+   "Adalet Bakanlığı Personel Genel Müdürlüğü — avukatlık ruhsatı",
+   "Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı — meslekî kıdem belgesi"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 4. maddesinde yabancı dil sınavını yapan kurum ÖSYM olarak belirtilir. 6. maddeye göre mütercim adayının sunduğu eşdeğer puanı da ÖSYM kabul etmelidir. Avukat adayı için hukuk diploması tek başına yeterli olmaz, ruhsat aranır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "j) (Ek:RG-8/12/2020-31328) Yabancı Dil Bilgisi Seviye Tespit Sınavı: Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı tarafından yapılan yabancı dil bilgisi seviye tespit sınavını, 2) (Değişik:RG-8/12/2020-31328) Mütercim kadrosuna atanabilmek için, fakülte veya yüksekokulların ilgili bölümlerinden mezun olmak ve ayrıca, Yabancı Dil Bilgisi Seviye Tespit Sınavından en az (B) düzeyinde başarılı olmak veya Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı tarafından kabul edilen buna denk puana sahip olmak; avukat kadrosuna atanabilmek için avukatlık ruhsatına sahip olmak; biyolog, sosyal çalışmacı, sosyal hizmet uzmanı, sosyolog, uzman tabip, rehberlik uzmanı, çocuk gelişimcisi, mimar, istatistikçi, pedagog, antropolog, psikolog, kimyager, fizikçi, eczacı, doktor, cezaevi tabibi, daire tabibi, diş tabibi, veteriner, diyetisyen, çocuk eğitimcisi, eğitim uzmanı, (Değişik ibare:RG-30/5/2025-32915) kütüphaneci, şehir plancısı ve fizyoterapist kadrolarına atanabilmek için, fakülte veya yüksekokulların ilgili bölümlerinden mezun olmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85197",
+   "KS:85200",
+   "KS:85201"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-005",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 5, 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "5"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Koruma ve güvenlik görevlisi adayının dosyasında genel sağlık şartı incelenmiştir. Görevini devamlı yapmasına engel olabilecek bir akıl hastalığı bulunmadığı belirlenmiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre lise mezunu bu aday için kadroya özgü hangi iki husus ayrıca kontrol edilmelidir?**",
+  "dogru": [
+   "Görevi sürekli yapmayı önleyen bedensel engel bulunmaması ve 5188 sayılı Kanunun şartları"
+  ],
+  "yanlis": [
+   "Görevi sürekli yapmayı önleyen bedensel engel bulunmaması ve infaz ve koruma memuru boy sınırları",
+   "Özel güvenlik alanında iki yıl çalışmış olmak ve 5188 sayılı Kanunun şartları",
+   "Görevi sürekli yapmayı önleyen bedensel engel bulunmaması ve en az ön lisans mezuniyeti",
+   "İnfaz ve koruma memurları için öngörülen boy ve kilo farkına uygunluk ve 5188 sayılı Kanunun şartları"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 5. maddesindeki genel sağlık koşulu incelenirken 657 sayılı Kanun’un 53. maddesi saklıdır. Yönetmeliğin 6. maddesinin 5/A bendinde ayrıca görevin sürdürülmesini önleyen bedensel bir engelin bulunup bulunmadığı ve 5188 sayılı Kanun’daki şartlar değerlendirilir. İnfaz ve koruma memuruna ait boy ölçüleri bu bentte yer almaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "ç) 657 sayılı Devlet Memurları Kanununun 53 üncü maddesi hükümleri saklı kalmak kaydı ile görevini devamlı yapmasına engel olabilecek akıl hastalığı (Mülga ibare:RG-6/5/2014-28992) (…) bulunmamak, 5/A) (Ek:RG-30/5/2025-32915) Koruma ve güvenlik görevlisi kadrosuna atanabilmek için; a) En az lise veya dengi okul mezunu olmak, b) Görevini devamlı yapmasına engel olabilecek akıl hastalığı veya bedensel engeli bulunmamak, c) 10/6/2004 tarihli ve 5188 sayılı Özel Güvenlik Hizmetlerine Dair Kanunda belirtilen şartları taşımak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85198",
+   "KS:85214"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-006",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Lise mezunu bir aday veznedar, mübaşir, hizmetli, bekçi, infaz ve koruma memuru ve zabıt kâtibi kadrolarının öğrenim koşullarını karşılaştırıyor.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu kadroların kaçında adayın diploması __asgari__ öğrenim şartını karşılar?**",
+  "dogru": [
+   "6 kadroda"
+  ],
+  "yanlis": [
+   "2 kadroda",
+   "3 kadroda",
+   "4 kadroda",
+   "5 kadroda"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinde veznedar ile mübaşir ayrı bentlerde yer alsa da ikisinde de lise diploması yeterlidir. Hizmetli ve bekçi ile infaz ve koruma memuru ve zabıt kâtibinde de aynı öğrenim eşiği geçerlidir. Böylece altı kadro da sayılır, diğer özel koşullar ayrıca incelenir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "1) Memur, ambar memuru, sekreter, satınalma memuru, emanet memuru, tebligat memuru, veznedar, tahsildar, silah muayene memuru ve santral memuru kadrolarına atanabilmek için, en az lise veya dengi okul mezunu olmak, 5) (Değişik ibare:RG-30/5/2025-32915) İnfaz ve koruma memuru kadrosuna atanabilmek için; a) En az lise veya dengi okul mezunu olmak, 6) (Değişik:RG-30/5/2025-32915) Zabıt kâtibi, cezaevi kâtibi ve daktilograf kadrolarına atanabilmek için; a) En az lise veya dengi okul mezunu olmak, 14) Mübaşir kadrosuna atanabilmek için, en az lise veya dengi okul mezunu olmak, 15) (Değişik:RG-30/5/2025-32915) Hizmetli ve bekçi kadrolarına atanabilmek için en az lise veya dengi okul mezunu olmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85199",
+   "KS:85204",
+   "KS:85209",
+   "KS:85215"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-007",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Bir ilanın teknik kadrolar bölümünde mühendis ve teknisyen için aynı öğrenim şartı yazılmıştır. İnceleme sırasında iki kadronun koşullarının ayrı gösterilmesi istenir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre mühendis için eğitim şartı ve teknisyen için başvurulacak hüküm __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "İlgili alanda en az dört yıllık lisans, 3795 sayılı Kanunun teknisyen hükmü"
+  ],
+  "yanlis": [
+   "İlgili alanda en az dört yıllık lisans, 3795 sayılı Kanunun yüksek tekniker hükmü",
+   "İlgili alanda iki yıllık ön lisans, 3795 sayılı Kanunun teknisyen hükmü",
+   "İlgili alanda en az dört yıllık lisans, 3795 sayılı Kanunun tekniker hükmü",
+   "İlgili alanda iki yıllık ön lisans, 3795 sayılı Kanunun yüksek tekniker hükmü"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 11. bendinde mühendis için ilgili fakülte bölümünde en az dört yıllık lisans eğitimi aranır. Teknisyenin öğrenim koşulu ise 3795 sayılı Kanunda bu unvan için belirlenir. Aynı kanunda tekniker için yazılan koşul teknisyene aktarılamaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "11) (Değişik:RG-30/5/2025-32915) Mühendis kadrolarına atanabilmek için, en az dört yıllık lisans eğitimi veren fakültelerin ilgili bölümlerinden mezun olmak; tekniker kadrolarına atanabilmek için 29/4/1992 tarihli ve 3795 sayılı Bazı Lise, Okul ve Fakülte Mezunlarına Unvan Verilmesi Hakkında Kanunda tekniker ve yüksek tekniker için belirtilen öğrenim şartını taşımak; teknisyen kadrolarına atanabilmek için aynı Kanunda teknisyen için belirtilen öğrenim şartını taşımak; teknik ressam kadrolarına atanabilmek için en az meslek liseleri veya teknik liselerin ilgili bölümlerinden mezun olmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85202",
+   "KS:85203"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-008",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "İşaret dili tercümanlığına başvuran iki lise mezunundan Ece, Millî Eğitim Bakanlığının geçerli kabul ettiği Türk İşaret Dili Yeterlilik Sınavından 70 puan almıştır. Ali aynı sınavdan 68 puan almış ve Türk İşaret Dili Tercümanlık Sertifikasını sunmuştur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu iki adayın öğrenim ve yeterlilik şartları nasıl değerlendirilir?**",
+  "dogru": [
+   "Ece 70 puanla, Ali sertifikayla şartları karşılar."
+  ],
+  "yanlis": [
+   "Ece şartları karşılar, Ali puanını en az 70’e yükseltmelidir.",
+   "Ali şartları karşılar, Ece ayrıca kurs bitirme belgesi sunmalıdır.",
+   "Ece ve Ali için ön lisans diploması da aranmalıdır.",
+   "Ali şartları karşılar, Ece sınavdan 70’in üzerinde puan almalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 2/A bendinde lise diploması öğrenim için yeterlidir. Ece tam 70 puanla eşiğe ulaşır. Ali’nin sertifikası ayrı bir yeterlilik yolu olduğundan düşük sınav puanı bu belgeyi geçersiz kılmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "2/A) (Ek:RG-30/5/2025-32915) İşaret dili tercümanı kadrosuna atanabilmek için; a) En az lise veya dengi okul mezunu olmak, b) Millî Eğitim Bakanlığı tarafından geçerliliği kabul edilmiş olan Türk İşaret Dili Yeterlilik Sınavından en az 70 puan almış olmak veya Millî Eğitim Bakanlığı izinli kurslar ile Millî Eğitim Bakanlığı tarafından düzenlenen işaret dili öğretici ve tercüman eğitimi programlarına katılarak kurs bitirme belgesi almış olmak veya Türk İşaret Dili Tercümanlık Sertifikasına sahip olmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85205",
+   "KS:85206"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-009",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Bilgisayar eğitimi veren iki yıllık bir yüksekokuldan mezun olan programcı yardımcısı adayı bir programlama dili bilmekte ve bir işletim sistemi kullanabilmektedir. Meslekî İngilizcesi başlangıç düzeyindedir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre adayın belirtilen özel şartları tamamlaması için hangi değişiklik yeterlidir?**",
+  "dogru": [
+   "Meslekî İngilizcesini orta düzeye çıkarması"
+  ],
+  "yanlis": [
+   "İkinci bir programlama dilinde uygulama yapabilmesi",
+   "İki farklı işletim sistemini kullanabilir hâle gelmesi",
+   "Bilgisayar alanında lisans diploması alması",
+   "İleri düzeyde ikinci bir yabancı dil öğrenmesi"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 3. bendinde adayın iki yıllık bilgisayar eğitimi ile bildiği bir programlama dili ve işletim sistemi yeterlidir. Eksik koşul meslekî İngilizcenin en az orta düzeyde olmasıdır. İkinci bir programlama dili bu eksikliği gidermez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "3) Programcı yardımcısı kadrosuna atanabilmek için; a) Fakülte veya bilgisayar eğitimi veren en az iki yıllık yüksek okul mezunu olmak, b) En az bir programlama dili bilmek, c) En az orta derecede meslekî İngilizce bilmek, ç) En az bir işletim sisteminin kullanılmasını bilmek,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85207",
+   "KS:85208"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-010",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Merkezî sınavın yapıldığı yılın ilk günü 29 yaşında olan bir kadın ve bir erkek aday, son başvuru tarihinde 30 yaşını doldurmuştur. İnfaz ve koruma memurluğuna başvuran adayların boyları kadın aday için 160 cm, erkek aday için 170 cm’dir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre yaş ve boy şartları bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Erkeklerde 170 cm, kadınlarda 160 cm yeterlidir. İki aday da yaş şartını taşır."
+  ],
+  "yanlis": [
+   "Erkeklerde 170 cm, kadınlarda 160 cm yeterlidir. İki aday da yaş sınırını aşmıştır.",
+   "Erkeklerde 170 cm, kadınlarda 165 cm aranır. İki aday da yaş şartını taşır.",
+   "Erkeklerde 175 cm, kadınlarda 160 cm aranır. İki aday da yaş şartını taşır.",
+   "Erkeklerde 175 cm, kadınlarda 165 cm aranır. İki aday da son başvuru günü yaş sınırını aşmıştır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 5. bendinde otuz yaş sınırı merkezî sınav yılının başında kontrol edilir. Son başvuru günü on sekiz yaşın tamamlanması için esas alınır. Adaylar kendi gruplarında kabul edilen en kısa boyda olduklarından ikisi de bu iki koşulu sağlar.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "5) (Değişik ibare:RG-30/5/2025-32915) İnfaz ve koruma memuru kadrosuna atanabilmek için; c) (Değişik:RG-8/12/2020-31328) Yapılacak sınavın son başvuru tarihi itibarıyla 18 yaşını doldurmuş, merkezi sınavın yapıldığı yılın ocak ayının birinci günü itibarıyla 30 yaşını bitirmemiş olmak, ç) Erkeklerde 170 cm, kadınlarda 160 cm’den kısa boylu olmamak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85210",
+   "KS:85211",
+   "KS:85213"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-011",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Zabıt kâtipliği uygulamasında iki aday üçer dakikada tekrar yapmadan 120’şer kelime yazmıştır. Her birinin 90 kelimesi doğru, 30 kelimesi yanlıştır. İlk aday 21, ikinci aday 22 kelime atlamıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre yanlış oranı ve atlanan kelime sayısı için belirlenen sayısal eşikler hangi adayın metnini anlam bütünlüğü yönünden doğrudan eler?**",
+  "dogru": [
+   "İkinci adayın metnini, atlanan kelime sayısı nedeniyle"
+  ],
+  "yanlis": [
+   "İlk adayın metnini, atlanan kelime sayısı nedeniyle",
+   "Her iki adayın metnini, yanlış kelime oranı nedeniyle",
+   "Her iki adayın metnini, atlanan kelime sayısı nedeniyle",
+   "İkinci adayın metnini, doğru kelime sayısının yetersizliği nedeniyle"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 6. bendinde yanlış oranının yüzde 25’i aşması gerekir. İki adayda da oran tam yüzde 25’tir. Atlamada ise 22 eşik değere dahildir ve ikinci aday bu sınıra ulaşır. İlk adayın sayısal sınırları aşmaması diğer değerlendirmelerden geçtiğini göstermez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "6) (Değişik:RG-30/5/2025-32915) Zabıt kâtibi, cezaevi kâtibi ve daktilograf kadrolarına atanabilmek için; b) Uygulamalı sınavdan en az bir hafta önce Bakanlık internet sitesinde ilan edilecek yazılı metinler arasından, sınav sırasında her bir grup için ilgisine göre sınav kurulu veya Adalet komisyonu tarafından kura yöntemiyle belirlenerek adaylara verilen ya da uygulamalı sınav programı üzerinden otomatik olarak seçilen bir metinden bilgisayar ile üç dakikada yanlışsız ve tekrarsız en az doksan kelime yazmak, (Bu bende göre yapılacak uygulamalı sınavda başarılı sayılabilmek için; verilen metne sadık kalınıp kalınmadığına, yanlış yazılan kelime sayısı, yazı içerisindeki kelime ve cümle tekrarları ile kelime atlama nedeniyle metnin anlam bütünlüğünün bozulup bozulmadığına dikkat edilir. Bu işlem yapılırken yanlış yazılan kelime sayısının toplam yazılan kelime sayısına oranının yüzde yirmi beşten fazla olması veya toplam 22 ve üzeri kelime atlanması halinde yazılan metnin anlam bütünlüğü şartını taşımadığı kabul edilir. Uygulama birliğini sağlamak üzere Bakanlıkça değerlendirmeye ilişkin kriterler belirlenebilir.)",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85216"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-012",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Fen lisesinden mezun olan bir veri hazırlama ve kontrol işletmeni adayı, başvuru tarihinde kamu kurumunun düzenlediği kurs sonunda aldığı bilgisayar sertifikasına sahiptir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre öğrenim ve sertifika yönünden hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Lise diploması ve kamu kurumunun kurs sertifikası yeterlidir."
+  ],
+  "yanlis": [
+   "Sertifikanın yanında adalet meslek lisesi diploması da gerekir.",
+   "Kamu kurumunun belgesine ayrıca Millî Eğitim Bakanlığı onayı gerekir.",
+   "Başvuru için bilgisayar bölümünde ön lisans tamamlanmalıdır.",
+   "Sertifika ancak ticaret lisesinden mezun olanlar için geçerlidir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 7. bendinde belirli bölümlerden mezuniyet dışında sertifikayla başvuru yolu da vardır. Adayın lise diplomasına başvuru günü mevcut kamu kursu belgesi eşlik eder. Kamu kurumunun düzenlediği bu kurs için ayrıca Bakanlık onayı aranmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "7) Bilgisayar işletmeni, veri hazırlama ve kontrol işletmeni kadrolarına atanabilmek için, a) Fakülte veya yüksek okulların bilgisayar bölümü, adalet yüksekokulu, meslek yüksekokullarının adalet bölümü, adalet meslek lisesi veya diğer lise ve dengi okulların ticaret veya bilgisayar bölümlerinden mezun olmak, b) En az lise veya dengi okul mezunu olup, başvuru tarihinde Milli Eğitim Bakanlığınca onaylı veya kamu kurumu ve kuruluşlarınca düzenlenen kurslar sonucu verilen bilgisayar sertifikasına sahip bulunmak.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85217"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-013",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Şoför kadrosu için iki lise mezununun dosyası incelenmektedir. İlk dosya için 1 Ocak 2016 öncesine, ikinci dosya için bu tarihin sonrasına ilişkin ölçüt esas alınacaktır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre öğrenim şartını sağlayan bu adayların belgelerinde aranacak __asgari__ sınıflar __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "B sınıfı ve D1 sınıfı"
+  ],
+  "yanlis": [
+   "C sınıfı ve D1 sınıfı",
+   "B sınıfı ve D sınıfı",
+   "D1 sınıfı ve B sınıfı",
+   "C sınıfı ve D sınıfı"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 8. bendinde lise mezuniyeti iki dönem için de yeterlidir. Belge sınıfında ayrım 1 Ocak 2016 tarihine göre yapılır. İlk dönem için B sınıfı yeterliyken sonraki dönemin alt sınırı D1 olur.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "8) Şoför kadrosuna atanabilmek için; a) En az (Değişik ibare:RG-9/10/2010-27724) lise veya dengi okul mezunu olmak, b) (Değişik:RG-30/5/2025-32915) Hizmetin özelliğine göre 1 Ocak 2016 tarihi öncesi itibarıyla en az (B) sınıfı, 1 Ocak 2016 tarihi sonrası itibarıyla ise en az (D1) sınıfı sürücü belgesine sahip olmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85218",
+   "KS:85219"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-014",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 4, 6",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "4"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "6"
+   }
+  ],
+  "soru": "Cezaevi kâtipliği uygulamalı sınavında metnin her grup için sınav programı üzerinden otomatik seçilmesi planlanmaktadır. Metinler sınavdan yedi gün önce Bakanlığın internet sitesinde ilan edilmiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu plan hakkında hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "İlan süresi yeterlidir ve programın otomatik seçim yapmasına izin verilir."
+  ],
+  "yanlis": [
+   "İlan süresi yeterlidir ancak adalet komisyonu her grup için kura çekmelidir.",
+   "Otomatik seçim yapılabilir ancak metinler en az on gün önce ilan edilmelidir.",
+   "İlan süresi yeterlidir ancak her grubun metnini sınav kurulu önceden seçmelidir.",
+   "Programla seçim yapılabilmesi için metinlerin iki hafta önce ilanı gerekir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 6. maddesinin 6. bendinde bir haftalık ilan süresi yeterlidir. 4. maddede tanımlanan sınav kurulunun veya ilgili adalet komisyonunun kura çekmesi bir seçenektir. Program üzerinden otomatik seçim yapıldığında ayrıca kura çekilmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "h) (Değişik:RG-8/12/2020-31328) Sınav Kurulu: Bakanlık merkezi ile bağlı kuruluşta oluşturulacak kurulları, ı) (Ek:RG-14/7/2012-28353) Sınav Birimi: Bakanlık, bağlı kuruluş veya adalet komisyonlarını, 6) (Değişik:RG-30/5/2025-32915) Zabıt kâtibi, cezaevi kâtibi ve daktilograf kadrolarına atanabilmek için; b) Uygulamalı sınavdan en az bir hafta önce Bakanlık internet sitesinde ilan edilecek yazılı metinler arasından, sınav sırasında her bir grup için ilgisine göre sınav kurulu veya Adalet komisyonu tarafından kura yöntemiyle belirlenerek adaylara verilen ya da uygulamalı sınav programı üzerinden otomatik olarak seçilen bir metinden bilgisayar ile üç dakikada yanlışsız ve tekrarsız en az doksan kelime yazmak, (Bu bende göre yapılacak uygulamalı sınavda başarılı sayılabilmek için; verilen metne sadık kalınıp kalınmadığına, yanlış yazılan kelime sayısı, yazı içerisindeki kelime ve cümle tekrarları ile kelime atlama nedeniyle metnin anlam bütünlüğünün bozulup bozulmadığına dikkat edilir. Bu işlem yapılırken yanlış yazılan kelime sayısının toplam yazılan kelime sayısına oranının yüzde yirmi beşten fazla olması veya toplam 22 ve üzeri kelime atlanması halinde yazılan metnin anlam bütünlüğü şartını taşımadığı kabul edilir. Uygulama birliğini sağlamak üzere Bakanlıkça değerlendirmeye ilişkin kriterler belirlenebilir.)",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ }
+]
