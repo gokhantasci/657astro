@@ -18,9 +18,28 @@ export function metinAlaniAyarla(panel: HTMLElement, metinler: HTMLElement[]) {
   tutamac.textContent = '⠿ Taşı';
   tutamac.title = 'Sürükleyip taşıyın · çift tıklayınca sıfırlanır · metnin üstünde tekerlek boyutu değiştirir';
   tutamac.style.cssText = 'cursor:move;touch-action:none;margin-left:auto';
-  baslik.append(tutamac);
+  const geri = document.createElement('button');
+  geri.type = 'button';
+  geri.className = 'op-kb-btn';
+  geri.textContent = '↺ Yerine al';
+  geri.style.marginLeft = '6px';
+  baslik.append(tutamac, geri);
+
+  // Panel ekran dışında kalamaz: yatayda tamamen görünür, dikeyde başlığı erişilebilir. Eski kayıtlar da düzelir.
+  const icineAl = () => {
+    if (!panel.isConnected) return;
+    const r = panel.getBoundingClientRect();
+    if (!r.width) return;
+    const sol = r.left - (parseFloat(panel.style.left) || 0);
+    const ust = r.top + window.scrollY - (parseFloat(panel.style.top) || 0);
+    const bos = document.documentElement.clientWidth - r.width;
+    ayar.x = sinirla(ayar.x, Math.min(-sol, bos - sol), Math.max(-sol, bos - sol));
+    ayar.y = sinirla(ayar.y, Math.max(-120, 72 - ust), 240);
+  };
 
   const uygula = () => {
+    icineAl();
+    geri.hidden = !ayar.x && !ayar.y && ayar.olcek === 1;
     for (const el of metinler) el.style.zoom = String(ayar.olcek);
     panel.style.position = 'relative';
     panel.style.zIndex = ayar.x || ayar.y ? '5' : '';
@@ -42,13 +61,14 @@ export function metinAlaniAyarla(panel: HTMLElement, metinler: HTMLElement[]) {
     const bas = { px: e.clientX, py: e.clientY, x: ayar.x, y: ayar.y };
     tutamac.setPointerCapture(e.pointerId);
     const tasi = (m: PointerEvent) => {
-      const yarim = window.innerWidth / 2;
-      ayar.x = sinirla(bas.x + m.clientX - bas.px, -yarim, yarim);
-      ayar.y = sinirla(bas.y + m.clientY - bas.py, -200, 400);
+      ayar.x = bas.x + m.clientX - bas.px;
+      ayar.y = bas.y + m.clientY - bas.py;
       uygula();
     };
     tutamac.addEventListener('pointermove', tasi);
     tutamac.addEventListener('pointerup', () => { tutamac.removeEventListener('pointermove', tasi); kaydet(); }, { once: true });
   });
-  tutamac.addEventListener('dblclick', () => { Object.assign(ayar, VARSAYILAN); uygula(); kaydet(); });
+  const sifirla = () => { Object.assign(ayar, VARSAYILAN); uygula(); kaydet(); };
+  tutamac.addEventListener('dblclick', sifirla);
+  geri.addEventListener('click', sifirla);
 }

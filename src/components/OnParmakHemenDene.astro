@@ -30,7 +30,10 @@
   import { sahneOlustur } from '../lib/onparmak-sahne';
   import { tekrarBolumu, type Kare } from '../lib/onparmak-tekrar-video';
 
-  const kok = document.querySelector<HTMLElement>('[data-hd]');
+  // Yalnız bir kez: cümle bitirildikten sonraki açılışlarda bölüm gösterilmez.
+  const BITTI = '657:onparmak:hemen-dene-bitti';
+  let kok = document.querySelector<HTMLElement>('[data-hd]');
+  try { if (kok && localStorage.getItem(BITTI)) { kok.remove(); kok = null; } } catch {}
   if (kok) {
     const CUMLELER = [
       'Her gün biraz yazan, kısa sürede daha hızlı yazar.',
@@ -81,6 +84,7 @@
       const wpm = Math.round((v.length / 5) / (Math.max(1000, t) / 60000));
       const dogruluk = Math.max(0, Math.round(100 * (1 - yanlis / Math.max(1, vurus))));
       giris.disabled = true; sahneKap.hidden = true; eylem.hidden = false;
+      try { localStorage.setItem(BITTI, '1'); } catch {}
       durum.textContent = `Dakikada ${wpm} kelime, %${dogruluk} doğruluk.`;
       tekrarBolumu(tekrarKap, { kayit, hedef, duzen, wpm, dogruluk });
     });
