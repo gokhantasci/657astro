@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-30 (Adalet, 2577 sayılı Kanun)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 30.12.2026 · Birleşmeyle gelen 361 etkin Adalet sorusu pakete yansıdı. Etkin toplam 18.414. Bu turda etkinleştirme yapılmadı.
+
 - 30.12.2026 · KS 85927–85946 incelemesinden sonra etkin sayı 18.053 olarak kaldı.
 
 - 29.12.2026 · KS 85907–85926 incelemesinden sonra etkin sayı 18.053 olarak kaldı.
@@ -204,6 +206,8 @@ Son güncelleme: 2026-12-30 (Adalet, 2577 sayılı Kanun)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 30.12.2026 · [KS 85947–85966 incelemesi](gys-daimi/2026-12-30-2577-85947-85966.md) tamamlandı. Beş uyarlama ve üç özgün vaka pasif eklendi. Altı arşiv kimliği mevcut sorulara bağlandı.
+
 - 30.12.2026 · [KS 85927–85946 incelemesi](gys-daimi/2026-12-30-2577-85927-85946.md) tamamlandı. Dört uyarlama ve dört özgün vaka pasif eklendi. KS 85927 mevcut pasif akt-hat-2577-0006 ile eşleştirildi.
 
 - 29.12.2026 · [KS 85907–85926 incelemesi](gys-daimi/2026-12-29-2577-85907-85926.md) tamamlandı. Üç bağlantı korundu. Üç kaynak mevcut pasif sorulara bağlandı. Dokuz uyarlama ve iki özgün vaka pasif.
@@ -392,6 +396,8 @@ Son güncelleme: 2026-12-30 (Adalet, 2577 sayılı Kanun)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 30.12.2026 · KS 85967 ile devam et. akt-2577-iyuk-0085–0092 farklı sağlayıcı incelemesi bekliyor.
 
 - 30.12.2026 · KS 85947 ile devam et. akt-2577-iyuk-0077–0084 farklı sağlayıcı incelemesi bekliyor.
 
@@ -588,6 +594,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 30.12.2026 · Birleşmeden sonra paket ve iki durum dosyası yeniden üretildi. İkinci üretimde üç dosyanın da içeriği değişmedi. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları tur başıyla aynı. Merkezi denetime erişilemedi.
 
 - 30.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları değişmedi. Yerel kurallar.mjs eksik olduğu için ortak biçim motoru doğrudan çalıştırıldı. Merkezi denetime erişilemedi.
 

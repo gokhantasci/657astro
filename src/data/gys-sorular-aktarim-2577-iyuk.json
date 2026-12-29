@@ -121,7 +121,8 @@
    "kamusinav_sorular.txt"
   ],
   "kaynakSoruIds": [
-   "KS:19876"
+   "KS:19876",
+   "KS:85953"
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": false,
@@ -291,7 +292,8 @@
    "kamusinav_sorular.txt"
   ],
   "kaynakSoruIds": [
-   "KS:65742"
+   "KS:65742",
+   "KS:85948"
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": false,
@@ -376,7 +378,9 @@
   ],
   "kaynakSoruIds": [
    "KS:65746",
-   "KS:65749"
+   "KS:65749",
+   "KS:85952",
+   "KS:85955"
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": false,
@@ -418,7 +422,8 @@
    "kamusinav_sorular.txt"
   ],
   "kaynakSoruIds": [
-   "KS:65752"
+   "KS:65752",
+   "KS:85958"
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": false,
@@ -3397,6 +3402,316 @@
   "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "2. (Değişik: 10/6/1994-4001/5 md.) Otuz gün içinde bir cevap verilmezse istek reddedilmiş sayılır. İlgililer otuz günün bittiği tarihten itibaren dava açma süresi içinde, konusuna göre Danıştaya, idare ve vergi mahkemelerine dava açabilirler. Otuz günlük süre içinde idarece verilen cevap kesin değilse ilgili bu cevabı, isteminin reddi sayarak dava açabileceği gibi, kesin cevabı da bekleyebilir. Bu takdirde dava açma süresi işlemez. Ancak, bekleme süresi başvuru tarihinden itibaren dört ayı geçemez. Dava açılmaması veya davanın süreden reddi hallerinde, otuz günlük sürenin bitmesinden sonra yetkili idari makamlarca cevap verilirse, cevabın tebliğinden itibaren altmış gün içinde dava açabilirler.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0085",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 14",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "14"
+   }
+  ],
+  "soru": "Bir üye, ilk inceleme sırasında dava konusu işlemin kesin ve yürütülmesi gereken bir işlem olduğunu belirlemiştir. Kontrol çizelgesinde sıradaki iki satır boştur.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre üye bu satırlara hangi hususları sırasıyla yazmalıdır?**",
+  "dogru": [
+   "Süre aşımı ve husumet"
+  ],
+  "yanlis": [
+   "Ehliyet ve süre aşımı",
+   "Husumet ve süre aşımı",
+   "Zamanaşımı ve ehliyet",
+   "İdari merci tecavüzü ve husumet"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 14. maddesinin üçüncü fıkrasında işlem niteliğinin denetimini, davanın süresinde açılıp açılmadığının incelenmesi izler. Bundan sonra hasmın doğru gösterilip gösterilmediğine bakılır. Zamanaşımı bu sırada süre aşımının yerine geçmez.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "3. (Değişik: 5/4/1990-3622/5 md.) Dilekçeler, Danıştayda daire başkanının görevlendireceği bir tetkik hakimi, idare ve vergi mahkemelerinde ise mahkeme başkanı veya görevlendireceği bir üye tarafından: a) Görev ve yetki, b) İdari merci tecavüzü, c) Ehliyet, d) İdari davaya konu olacak kesin ve yürütülmesi gereken bir işlem olup olmadığı, e) Süre aşımı, f) Husumet, g) 3 ve 5 inci maddelere uygun olup olmadıkları, Yönlerinden sırasıyla incelenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85954"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0086",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 14",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "14"
+   }
+  ],
+  "soru": "Biri Danıştaya, diğeri vergi mahkemesine sunulan iki dilekçenin kaydı tamamlanmıştır. İlk dilekçe görevli daireye, ikincisi ilgili mahkemeye havale edilecektir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre havale işlemlerini sırasıyla hangi birimler yapar?**",
+  "dogru": [
+   "Genel Sekreterlik ve evrak bürosu"
+  ],
+  "yanlis": [
+   "Evrak Müdürlüğü ve evrak bürosu",
+   "Genel Sekreterlik ve yazı işleri müdürlüğü",
+   "Evrak Müdürlüğü ve mahkeme başkanlığı",
+   "Daire başkanlığı ve tevzi bürosu"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 14. maddesi Danıştayda kaydı Evrak Müdürlüğüne, havaleyi Genel Sekreterliğe verir. Vergi mahkemesinde ise evrak bürosu her iki işi de yürütür. İlk dilekçenin kaydını yapan birim onu görevli daireye havale etmez.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 14 – 1. Dilekçeler Danıştayda Evrak Müdürlüğünce kaydedilir ve Genel Sekreterlikçe görevli dairelere havale olunur. 2. (Değişik: 2/7/2012-6352/53 md.) Bölge idare, idare ve vergi mahkemelerinde dilekçeler, evrak bürosunca kaydedilerek ilgili mahkemelere havale olunur. Dilekçe sahibine evrakın tarih ve sayısını gösterir ücretsiz bir alındı kâğıdı verilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85956"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0087",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 14, 15",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "14"
+   },
+   {
+    "kanun": "2577",
+    "madde": "15"
+   }
+  ],
+  "soru": "İdare mahkemesi, ilk dosyada adli yargının görevli olduğunu, ikinci dosyada ise uyuşmazlığın başka bir idare mahkemesinin yetki alanına girdiğini belirlemiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre ret kararlarından sonra mahkeme dosyaların gönderilmesi konusunda nasıl işlem yapar?**",
+  "dogru": [
+   "İkinci dosyayı gönderir, ilkini göndermez."
+  ],
+  "yanlis": [
+   "İlk dosyayı gönderir, ikinciyi göndermez.",
+   "İki dosyayı da görevli veya yetkili mahkemeye gönderir.",
+   "İki dosyayı da uyuşmazlığı çıkaran idareye gönderir.",
+   "İkinci dosyayı bölge idare mahkemesine gönderir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 14. maddesi uyarınca görev ve yetki ilk sırada incelenir. Kanunun 15. maddesine göre adli yargının görevli olduğu ilk davada retle yetinilir. İkinci uyuşmazlık idari yargı içinde kaldığından yetki yönünden ret kararına dosyanın gönderilmesi de eşlik eder.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "3. (Değişik: 5/4/1990-3622/5 md.) Dilekçeler, Danıştayda daire başkanının görevlendireceği bir tetkik hakimi, idare ve vergi mahkemelerinde ise mahkeme başkanı veya görevlendireceği bir üye tarafından: a) Görev ve yetki, Madde 15 – 1. (Değişik: 5/4/1990-3622/6 md.) Danıştay veya idare ve vergi mahkemelerince yukarıdaki maddenin 3 üncü fıkrasında yazılı hususlarda kanuna aykırılık görülürse, 14 üncü maddenin; a) 3/a bendine göre adli (…) yargının görevli olduğu konularda açılan davaların reddine; idari yargının görevli olduğu konularda ise görevli veya yetkili olmayan mahkemeye açılan davanın görev veya yetki yönünden reddedilerek dava dosyasının görevli veya yetkili mahkemeye gönderilmesine, Karar verilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85960"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0088",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 14, 15",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "14"
+   },
+   {
+    "kanun": "2577",
+    "madde": "15"
+   }
+  ],
+  "soru": "İlk incelemede üç ayrı dosyada birer sorun saptanmıştır. İlkinde dava geç açılmış, ikincisinde yanlış hasım gösterilmiş, üçüncüsünde ise iptali istenen işlemin kesin ve yürütülmesi gereken bir işlem olmadığı anlaşılmıştır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre hangi dosyalarda davanın reddine karar verilir?**",
+  "dogru": [
+   "Birinci ve üçüncü dosyalarda"
+  ],
+  "yanlis": [
+   "Birinci dosyada",
+   "İkinci ve üçüncü dosyalarda",
+   "Birinci ve ikinci dosyalarda",
+   "Birinci, ikinci ve üçüncü dosyalarda"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 14. maddesindeki süre ve işlem niteliği denetimleri ilk ve üçüncü dosyalarda olumsuz sonuçlanmıştır. Kanunun 15. maddesi bu iki durumda davanın reddini öngörür. İkinci dosyada mahkeme gerçek hasmı belirleyip dilekçeyi ona tebliğ eder.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "3. (Değişik: 5/4/1990-3622/5 md.) Dilekçeler, Danıştayda daire başkanının görevlendireceği bir tetkik hakimi, idare ve vergi mahkemelerinde ise mahkeme başkanı veya görevlendireceği bir üye tarafından: a) Görev ve yetki, b) İdari merci tecavüzü, c) Ehliyet, d) İdari davaya konu olacak kesin ve yürütülmesi gereken bir işlem olup olmadığı, e) Süre aşımı, f) Husumet, g) 3 ve 5 inci maddelere uygun olup olmadıkları, Yönlerinden sırasıyla incelenir. Madde 15 – 1. (Değişik: 5/4/1990-3622/6 md.) Danıştay veya idare ve vergi mahkemelerince yukarıdaki maddenin 3 üncü fıkrasında yazılı hususlarda kanuna aykırılık görülürse, 14 üncü maddenin; b) 3/c, 3/d ve 3/e bentlerinde yazılı hallerde davanın reddine, c) 3/f bendine göre, davanın hasım gösterilmeden veya yanlış hasım gösterilerek açılması halinde, dava dilekçesinin tespit edilecek gerçek hasma tebliğine, d) 3/g bendinde yazılı halde otuzgün içinde 3 ve 5 inci maddelere uygun şekilde yeniden düzenlenmek veya noksanları tamamlanmak yahut (c) bendinde yazılı hallerde, ehliyetli olan şahsın avukat olmayan vekili tarafından dava açılmış ise otuzgün içinde bizzat veya bir avukat vasıtasıyla dava açılmak üzere dilekçelerin reddine, Karar verilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85961"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0089",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 14, 15",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "14"
+   },
+   {
+    "kanun": "2577",
+    "madde": "15"
+   }
+  ],
+  "soru": "Bir mahkeme, dilekçeler karşılıklı verildikten sonra davacının zorunlu idari başvuruyu atladığını fark etmiştir. İlk incelemede gözden kaçan bu durumun idari merci tecavüzü oluşturduğu kesindir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre mahkeme bu aşamada ne yapmalıdır?**",
+  "dogru": [
+   "Dilekçeyi görevli idari makama tevdi etmelidir."
+  ],
+  "yanlis": [
+   "İlk inceleme bittiği için esası karara bağlamalıdır.",
+   "Davayı idari başvuru yapılmadığı için reddetmelidir.",
+   "Dilekçeyi yenilemesi için davacıya geri vermelidir.",
+   "Dosyayı yetkili idare mahkemesine göndermelidir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 14. maddesinin son fıkrası ilk incelemede atlanan hususların yargılama boyunca dikkate alınmasını sağlar. Kanunun 15. maddesi uyarınca dilekçe görevli idari mercie iletilir. Davacıdan başvuruyu tekrarlaması istenmez ve mahkemeye başvurduğu tarih korunur.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "3. (Değişik: 5/4/1990-3622/5 md.) Dilekçeler, Danıştayda daire başkanının görevlendireceği bir tetkik hakimi, idare ve vergi mahkemelerinde ise mahkeme başkanı veya görevlendireceği bir üye tarafından: a) Görev ve yetki, b) İdari merci tecavüzü, 6. Yukarıdaki hususların ilk incelemeden sonra tespit edilmesi halinde de davanın her safhasında 15 nci madde hükmü uygulanır. Madde 15 – 1. (Değişik: 5/4/1990-3622/6 md.) Danıştay veya idare ve vergi mahkemelerince yukarıdaki maddenin 3 üncü fıkrasında yazılı hususlarda kanuna aykırılık görülürse, 14 üncü maddenin; e) 3/b bendinde yazılı halde dilekçelerin görevli idare merciine tevdiine, Karar verilir. 2. Dilekçelerin görevli mercie tevdii halinde, Danıştaya veya ilgili mahkemeye başvurma tarihi, merciine başvurma tarihi olarak kabul edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85963"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0090",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 14, 15",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "14"
+   },
+   {
+    "kanun": "2577",
+    "madde": "15"
+   }
+  ],
+  "soru": "Tek hâkimle görülecek bir davada hâkim, ilk inceleme sırasında dava açma süresinin geçirildiğini saptamıştır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre hâkim süre aşımı konusunda nasıl bir usul izlemelidir?**",
+  "dogru": [
+   "Rapor düzenlemeden davayı reddetmelidir."
+  ],
+  "yanlis": [
+   "Rapor hazırlayıp heyetin kararını beklemelidir.",
+   "Rapor düzenleyip dosyayı başkana sunmalıdır.",
+   "Rapor hazırlamadan dilekçeyi iade etmelidir.",
+   "Raporu davalıya tebliğ edip yanıt istemelidir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 14. maddesi tek hâkimle çözülecek dosyaları rapor düzenleme yükümlülüğünden ayırır. Hâkim, 15. maddedeki sonucu kendisi uygular. Süre aşımı dilekçe yenilenerek giderilemeyeceği için davayı reddeder.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "3. (Değişik: 5/4/1990-3622/5 md.) Dilekçeler, Danıştayda daire başkanının görevlendireceği bir tetkik hakimi, idare ve vergi mahkemelerinde ise mahkeme başkanı veya görevlendireceği bir üye tarafından: a) Görev ve yetki, b) İdari merci tecavüzü, c) Ehliyet, d) İdari davaya konu olacak kesin ve yürütülmesi gereken bir işlem olup olmadığı, e) Süre aşımı, 4. (Değişik: 5/4/1990-3622/5 md.) Dilekçeler bu yönlerden kanuna aykırı görülürse durum; görevli daire veya mahkemeye bir rapor ile bildirilir. Tek hakimle çözümlenecek dava dilekçeleri için rapor düzenlenmez ve 15 inci madde hükümleri ilgili hakim tarafından uygulanır. 3 üncü fıkraya göre yapılacak inceleme ve bu fıkra ile 5 inci fıkraya göre yapılacak işlemler dilekçenin alındığı tarihten itibaren en geç onbeş gün içinde sonuçlandırılır. Madde 15 – 1. (Değişik: 5/4/1990-3622/6 md.) Danıştay veya idare ve vergi mahkemelerince yukarıdaki maddenin 3 üncü fıkrasında yazılı hususlarda kanuna aykırılık görülürse, 14 üncü maddenin; b) 3/c, 3/d ve 3/e bentlerinde yazılı hallerde davanın reddine, Karar verilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0091",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 16",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "16"
+   }
+  ],
+  "soru": "Davalının ikinci savunması davacıya tebliğ edilmiştir. Mahkeme dosyayı incelerken bu savunmadaki yeni bir maddi iddiayı davacının cevaplandırması gerektiği sonucuna varmıştır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre mahkeme bu tespitin ardından hangi işlemi yapar?**",
+  "dogru": [
+   "Davacıya yanıt vermesi için süre verir."
+  ],
+  "yanlis": [
+   "İkinci savunmayı dosyadan çıkarır.",
+   "İddiayı ayrı bir dava konusu yapar.",
+   "Davacıdan dava dilekçesini yenilemesini ister.",
+   "Davalıya ilk savunmasını düzeltmesi için süre verir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 16. maddesi ikinci savunmanın tebliğiyle davacıya kendiliğinden yeni bir cevap hakkı tanımaz. Burada mahkeme, yeni iddianın yanıtlanmasını gerekli bulmuştur. Bu tespit üzerine davacıya süre verilmesi gerekir.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 16 – 1. Dava dilekçelerinin ve eklerinin birer örneği davalıya, davalının vereceği savunma davacıya tebliğ olunur. 2. Davacının ikinci dilekçesi davalıya, davalının vereceği ikinci savunma da davacıya tebliğ edilir. Buna karşı davacı cevap veremez. Ancak, davalının ikinci savunmasında, davacının cevaplandırmasını gerektiren hususlar bulunduğu, davanın görülmesi sırasında anlaşılırsa, davacıya cevap vermesi için bir süre verilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0092",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 16",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "16"
+   }
+  ],
+  "soru": "Mahkeme davalının süresinde yaptığı ilk başvuru üzerine savunma süresini on gün uzatmıştır. Davalı, ek süre dolmadan yeni bir haklı sebep göstererek yirmi gün daha istemiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre mahkeme ikinci talep hakkında nasıl karar vermelidir?**",
+  "dogru": [
+   "Bir kez uzatma yapıldığı için talebi reddetmelidir."
+  ],
+  "yanlis": [
+   "Toplam ek süre otuz günü aşmadığı için talebi kabul etmelidir.",
+   "Yeni bir sebep gösterildiği için süreyi yeniden uzatmalıdır.",
+   "İlk uzatma kadar ek süre tanımalıdır.",
+   "Davacının onayıyla yirmi gün daha vermelidir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 16. maddesinin üçüncü fıkrası hem ek sürenin uzunluğunu hem de uzatma sayısını sınırlar. Mahkeme ilk kararıyla uzatma yetkisini kullanmıştır. İlk uzatmanın on günle sınırlı kalması ikinci bir uzatma hakkı doğurmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "3. Taraflar, yapılacak tebliğlere karşı, tebliğ tarihinden itibaren otuz gün içinde cevap verebilirler. Bu süre, ancak haklı sebeplerin bulunması halinde, taraflardan birinin isteği üzerine görevli mahkeme kararı ile otuz günü geçmemek ve bir defaya mahsus olmak üzere uzatılabilir. Sürenin geçmesinden sonra yapılan uzatma talepleri kabul edilmez.",
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,
