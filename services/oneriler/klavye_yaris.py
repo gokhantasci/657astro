@@ -367,7 +367,18 @@ def register_klavye_yaris(app, db, limited):
                     f'SELECT COALESCE(SUM(puan > ?), 0), COUNT(*) FROM ({en_iyiler})',
                     [dogru * 1000000 - yanlis, *degerler, sure, donem_baslangici('gun', simdi), kimlik]).fetchone()
                 gun_sira = {'sira': once + 1, 'toplam': digerleri + 1}
-        return jsonify(dogru=dogru, yanlis=yanlis, listede=listede, ad=ad, ilk10=ilk10, gunSira=gun_sira, sure=sure)
+            # Aynı süreyi son 24 saatte deneyen herkes (hangi metin olursa olsun): sıra ve ortalama.
+            genel = None
+            if kayit:
+                en_iyiler = ('SELECT MAX(dogru * 1000000 - yanlis) AS puan, MAX(dogru) AS d FROM klavye_metin_skor '
+                             'WHERE sure = ? AND t >= ? AND kimlik != ? GROUP BY kimlik')
+                once, digerleri, toplam = conn.execute(
+                    f'SELECT COALESCE(SUM(puan > ?), 0), COUNT(*), COALESCE(SUM(d), 0) FROM ({en_iyiler})',
+                    [dogru * 1000000 - yanlis, sure, donem_baslangici('gun', simdi), kimlik]).fetchone()
+                kisi = digerleri + (1 if listede else 0)
+                genel = {'sira': once + 1 if listede else None, 'toplam': kisi,
+                         'ortalama': round((toplam + (dogru if listede else 0)) * 60 / sure / kisi) if kisi else 0}
+        return jsonify(dogru=dogru, yanlis=yanlis, listede=listede, ad=ad, ilk10=ilk10, gunSira=gun_sira, sure=sure, genel=genel)
 
     @app.route('/api/klavye/metin-liderlik', methods=['GET'])
     def klavye_metin_liderlik():

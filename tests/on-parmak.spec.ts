@@ -339,3 +339,22 @@ test('geçmişteki özet kartı karekodla telefona taşınır', async ({ page })
   await expect(page.locator('[data-paylas] canvas')).toHaveAttribute('aria-label', /toplam 97 kelime/);
   await expect(page.getByRole('link', { name: 'Görseli indir' })).toBeVisible();
 });
+
+test('hemen dene: ses, imla ve klavye seçimi; bitince sıra, ortalama ve öneriler', async ({ page }) => {
+  await page.route('**/_657-servis/api/**', route => route.fulfill({ json: route.request().url().endsWith('yaris/basla')
+    ? { id: 'x' }
+    : { ad: 'Sakin Kumru 41', genel: { sira: 3, toplam: 12, ortalama: 24 } } }));
+  await page.goto('/on-parmak-app/');
+  const kutu = page.locator('[data-hd]');
+  await expect(kutu.locator('[data-hd-kb="f"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(kutu.locator('[data-hd-kb="e"]')).toBeVisible();
+  await expect(kutu.getByLabel('Tuş sesi')).toBeChecked();
+  await expect(kutu.getByLabel('Sayaç sesi')).toBeChecked();
+  await kutu.locator('[data-hd-mod="imlasiz"]').click();
+  const hedef = await kutu.locator('[data-hd-hedef]').textContent();
+  expect(hedef).toBe(hedef!.toLocaleLowerCase('tr-TR'));
+  await kutu.locator('[data-hd-giris]').fill(hedef!);
+  await expect(kutu.locator('[data-hd-sira]')).toContainText('12 kişi içinde 3. sıradasınız', { timeout: 70_000 });
+  await expect(kutu.locator('[data-hd-sira]')).toContainText('dakikada 24 doğru kelime');
+  await expect(kutu.getByRole('heading', { name: 'Sizin için çalışma önerileri' })).toBeVisible();
+});

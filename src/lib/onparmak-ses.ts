@@ -104,8 +104,45 @@ export function kronometreSesiCal({
   }
 }
 
-export type SesProfili = 'kapali' | 'klasik' | 'mekanik' | 'daktilo' | 'yumusak' | 'rastgele';
-const RASTGELE_HAVUZ = ['klasik', 'mekanik', 'daktilo', 'yumusak'] as const;
+/** Seçim listeleri bu sırayla doldurulur; "rastgele" her yeni yazıda bunlardan birini seçer. */
+export const SES_SECENEKLERI = [
+  ['klasik', 'Klasik Yumuşak'],
+  ['mekanik', 'Mavi Switch (tıkırtılı)'],
+  ['kahve', 'Kahverengi Switch (dokunsal)'],
+  ['kirmizi', 'Kırmızı Switch (düz, sakin)'],
+  ['tok', 'Tok Mekanik (thock)'],
+  ['daktilo', 'Daktilo (retro)'],
+  ['retro', 'Eski Bilgisayar (yaylı)'],
+  ['yumusak', 'Sessiz Membran'],
+  ['ahsap', 'Ahşap'],
+  ['damla', 'Su Damlası'],
+] as const;
+
+export type SesProfili = 'kapali' | 'rastgele' | (typeof SES_SECENEKLERI)[number][0];
+
+let yaziSesi: (typeof SES_SECENEKLERI)[number][0] | null = null;
+/** Yeni bir yazıya geçilirken çağrılır: rastgele seçiliyse o yazının sesi yeniden belirlenir. */
+export function yeniYaziSesi(): void {
+  const digerleri = SES_SECENEKLERI.map(([id]) => id).filter((id) => id !== yaziSesi);
+  yaziSesi = digerleri[Math.floor(Math.random() * digerleri.length)];
+}
+
+/** Kısa gürültü vuruşu: tuşun "tık" ya da "tok" dokusu. */
+function gurultuCal(ctx: AudioContext, tip: BiquadFilterType, frekans: number, sureSn: number, seviye: number, gecikmeSn = 0) {
+  const t0 = ctx.currentTime + gecikmeSn;
+  const tampon = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * sureSn), ctx.sampleRate);
+  const veri = tampon.getChannelData(0);
+  for (let i = 0; i < veri.length; i++) veri[i] = (Math.random() * 2 - 1) * (1 - i / veri.length) ** 3;
+  const kaynak = ctx.createBufferSource(), suzgec = ctx.createBiquadFilter(), gain = ctx.createGain();
+  kaynak.buffer = tampon;
+  suzgec.type = tip;
+  suzgec.frequency.value = frekans;
+  gain.gain.value = seviye;
+  kaynak.connect(suzgec);
+  suzgec.connect(gain);
+  gain.connect(ctx.destination);
+  kaynak.start(t0);
+}
 
 export const SES_PROFIL_KEY = '657:onparmak:ses-profili';
 
@@ -113,7 +150,7 @@ export function sesProfiliOku(): SesProfili {
   if (typeof localStorage === 'undefined') return 'klasik';
   try {
     const v = localStorage.getItem(SES_PROFIL_KEY);
-    if (v === 'kapali' || v === 'klasik' || v === 'mekanik' || v === 'daktilo' || v === 'yumusak' || v === 'rastgele') return v;
+    if (v === 'kapali' || v === 'rastgele' || SES_SECENEKLERI.some(([id]) => id === v)) return v as SesProfili;
   } catch {}
   return 'klasik';
 }
@@ -141,7 +178,10 @@ export function tusVurusSesiCal(
       tonCal(ctx, 185, 0.075, 0.06, 0, 'sawtooth');
       return;
     }
-    if (profil === 'rastgele') profil = RASTGELE_HAVUZ[Math.floor(Math.random() * RASTGELE_HAVUZ.length)];
+    if (profil === 'rastgele') {
+      if (!yaziSesi) yeniYaziSesi();
+      profil = yaziSesi!;
+    }
     const pitchMul = tur === 'bosluk' ? 0.62 : tur === 'sil' ? 0.8 : 1;
     const jitter = (Math.random() - 0.5) * 40;
     if (profil === 'mekanik') {
@@ -153,6 +193,24 @@ export function tusVurusSesiCal(
     } else if (profil === 'yumusak') {
       tonCal(ctx, (340 + jitter * 0.3) * pitchMul, 0.03, 0.042, 0, 'sine');
       tonCal(ctx, (680 + jitter * 0.3) * pitchMul, 0.014, 0.018, 0, 'triangle');
+    } else if (profil === 'kahve') {
+      gurultuCal(ctx, 'bandpass', (1900 + jitter * 4) * pitchMul, 0.03, 0.16);
+      tonCal(ctx, (260 + jitter * 0.3) * pitchMul, 0.026, 0.03, 0.003, 'triangle');
+    } else if (profil === 'kirmizi') {
+      gurultuCal(ctx, 'lowpass', (1100 + jitter * 3) * pitchMul, 0.035, 0.2);
+    } else if (profil === 'tok') {
+      gurultuCal(ctx, 'lowpass', 600 * pitchMul, 0.045, 0.3);
+      tonCal(ctx, (150 + jitter * 0.2) * pitchMul, 0.05, 0.07, 0, 'sine');
+    } else if (profil === 'retro') {
+      gurultuCal(ctx, 'highpass', 2600, 0.018, 0.14);
+      tonCal(ctx, (2900 + jitter) * pitchMul, 0.05, 0.012, 0.004, 'sine');
+      tonCal(ctx, (520 + jitter * 0.3) * pitchMul, 0.024, 0.035, 0.006, 'square');
+    } else if (profil === 'ahsap') {
+      tonCal(ctx, (900 + jitter) * pitchMul, 0.035, 0.05, 0, 'sine');
+      gurultuCal(ctx, 'bandpass', 900 * pitchMul, 0.02, 0.12);
+    } else if (profil === 'damla') {
+      tonCal(ctx, (620 + jitter * 2) * pitchMul, 0.03, 0.035, 0, 'sine');
+      tonCal(ctx, (1240 + jitter * 2) * pitchMul, 0.045, 0.035, 0.018, 'sine');
     } else {
       tonCal(ctx, (760 + jitter) * pitchMul, 0.022, 0.028, 0, 'triangle');
     }

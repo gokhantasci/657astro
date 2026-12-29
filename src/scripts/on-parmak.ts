@@ -17,6 +17,7 @@ import {
   metronomOlustur,
   sesProfiliKaydet,
   sesProfiliOku,
+  yeniYaziSesi,
   tusVurusSesiCal,
   type SesProfili,
 } from '../lib/onparmak-ses';
@@ -2130,6 +2131,7 @@ if (root) {
   }
 
   function sifirla(odakla = true) {
+    yeniYaziSesi();
     if (zamanlayici) window.clearInterval(zamanlayici);
     if (geriSayimId) window.clearInterval(geriSayimId);
     zamanlayici = null;

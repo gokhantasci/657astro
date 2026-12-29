@@ -1,4 +1,5 @@
 ---
+import { SES_SECENEKLERI } from '../lib/onparmak-ses';
 import OnParmakEller from './OnParmakEller.astro';
 import OnParmakMetinLiderlik from './OnParmakMetinLiderlik.astro';
 import Layout from '../layouts/Layout.astro';
@@ -358,11 +359,8 @@ const jsonLd = [
                 <div class="op-modal-blok">
                   <label class="op-modal-etiket" for="op-ses-profil">Klavye Ses Profili</label>
                   <select id="op-ses-profil" class="op-modal-select" data-op-ses-profil>
-                    <option value="klasik">Klasik Yumuşak</option>
-                    <option value="mekanik">Mekanik Switch (Clicky)</option>
-                    <option value="daktilo">Daktilo (Retro)</option>
-                    <option value="yumusak">Sessiz Membran</option>
-                    <option value="rastgele">Rastgele (her tuşta farklı)</option>
+                    {SES_SECENEKLERI.map(([id, ad]) => <option value={id}>{ad}</option>)}
+                    <option value="rastgele">Rastgele (her yazıda başka ses)</option>
                   </select>
                 </div>
               </div>

@@ -4,26 +4,38 @@ import arsiv from '../../public/veri/klavye-metinleri.json';
 // En son yayımlanan resmî sınav ilanının metinleri; arşive yeni ilan eklenince kendiliğinden değişir.
 const son = arsiv.gruplar.filter((g) => ['PGM', 'CTE', 'HSK'].includes(g.kurum)).sort((a, b) => b.tarih.localeCompare(a.tarih))[0];
 const sade = (m: string) => m.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
-const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, m: sade(arsiv.metinler[o.t]) })) };
+const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, t: o.t, m: sade(arsiv.metinler[o.t]) })) };
 ---
 <section class="container hd" data-hd aria-labelledby="hd-baslik">
   <div class="panel" data-solid>
     <div class="op-ph">
       <h2 id="hd-baslik" style="margin:0;font-size:1.05rem">Hemen dene: 1 dakikalık test</h2>
       <div class="op-kb-row" role="group" aria-label="Klavye düzeni" style="margin:0 0 0 auto">
-        <button type="button" class="op-kb-btn" data-hd-kb="q" aria-pressed="true">Q</button>
-        <button type="button" class="op-kb-btn" data-hd-kb="f" aria-pressed="false">F</button>
+        <button type="button" class="op-kb-btn" data-hd-kb="f" aria-pressed="true">F</button>
+        <button type="button" class="op-kb-btn" data-hd-kb="q" aria-pressed="false">Q</button>
+        <button type="button" class="op-kb-btn" data-hd-kb="e" aria-pressed="false">E</button>
       </div>
     </div>
     <div class="hd-govde">
+      <div class="hd-ayar">
+        <div class="op-kb-row" role="group" aria-label="Yazım biçimi" style="margin:0">
+          <button type="button" class="op-kb-btn" data-hd-mod="imlali" aria-pressed="true">İmlalı</button>
+          <button type="button" class="op-kb-btn" data-hd-mod="imlasiz" aria-pressed="false">İmlasız</button>
+        </div>
+        <label><input type="checkbox" data-hd-ses checked /> Tuş sesi</label>
+        <label><input type="checkbox" data-hd-sayac checked /> Sayaç sesi</label>
+      </div>
       <p class="hd-kaynak"><strong data-hd-kaynak></strong> <span data-hd-sure>60 sn</span></p>
       <label class="hd-metin">
         <span class="hd-pencere" data-hd-hedef></span>
         <input data-hd-giris type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Gösterilen cümleyi yazın" />
       </label>
       <p data-hd-durum role="status" class="hd-durum">Süre ilk tuşla başlar ve 1 dakika sürer. Bilmeden yazmak serbest, amaç kendini görmek.</p>
+      <p data-hd-sira role="status" class="hd-sira" hidden></p>
+      <div data-hd-oneri class="hd-oneri" hidden></div>
       <div data-hd-sahne></div>
       <div data-hd-tekrar></div>
+      <p class="hd-not">Süre dolunca yazdığınız, sıranızın hesaplanması için sunucuya gönderilir; sıralamada metin değil, sıralama adınız ve kelime sayınız görünür.</p>
       <p class="hd-eylem" data-hd-eylem hidden>
         <button type="button" class="op-btn-primary" data-hd-yeni>Yeniden dene</button>
         <a class="op-kb-btn" href="/dersler/">Sıfırdan derslere başla</a>
@@ -37,20 +49,35 @@ const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, 
 <script>
   import { sahneOlustur } from '../lib/onparmak-sahne';
   import { hizala, tekrarBolumu, type Kare } from '../lib/onparmak-tekrar-video';
+  import { metinHazirla } from '../lib/klavye-degerlendirme';
+  import { kronometreSesiCal, sesProfiliKaydet, sesProfiliOku, tusVurusSesiCal, yeniYaziSesi } from '../lib/onparmak-ses';
+  import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
+  import { siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
 
   // Yalnız ilk girişte: testi bitiren ya da daha önce çalışmış olan kişiye gösterilmez.
   const BITTI = '657:onparmak:hemen-dene-bitti';
   let kok = document.querySelector<HTMLElement>('[data-hd]');
   try { if (kok && (localStorage.getItem(BITTI) || (localStorage.getItem('657:onparmak:gecmis') ?? '[]') !== '[]')) { kok.remove(); kok = null; } } catch {}
   if (kok) {
-    const veri: { baslik: string; metinler: { ad: string; m: string }[] } = JSON.parse(document.querySelector('[data-hd-veri]')!.textContent!);
+    const veri: { grup: string; baslik: string; metinler: { ad: string; t: number; m: string }[] } = JSON.parse(document.querySelector('[data-hd-veri]')!.textContent!);
     const SURE = 60_000;
     const q = <T extends HTMLElement>(s: string) => kok!.querySelector<T>(s)!;
     const hedefEl = q('[data-hd-hedef]'), giris = q<HTMLInputElement>('[data-hd-giris]'), durum = q('[data-hd-durum]'), eylem = q('[data-hd-eylem]'), sahneKap = q('[data-hd-sahne]'), tekrarKap = q('[data-hd-tekrar]'), sureEl = q('[data-hd-sure]');
-    let duzen: 'q' | 'f' = 'q', sira = Math.floor(Math.random() * veri.metinler.length), basla = 0, saat = 0, kayit: Kare[] = [], vurus = 0, yanlis = 0;
+    let duzen: 'f' | 'q' | 'e' = 'f', mod: 'imlali' | 'imlasiz' = 'imlali', deneme: SiralamaDenemesi | null = null, tur = 0, sonSaniye = 0;
+    const hataliHarf: Record<string, number> = {};
+    const siraEl = q('[data-hd-sira]'), oneriEl = q('[data-hd-oneri]');
+    const sesKutu = q<HTMLInputElement>('[data-hd-ses]'), sayacKutu = q<HTMLInputElement>('[data-hd-sayac]');
+    let sesProfili = sesProfiliOku();
+    sesKutu.checked = sesProfili !== 'kapali';
+    sayacKutu.checked = tercihOku().kronometreSesi;
+    let sira = Math.floor(Math.random() * veri.metinler.length), basla = 0, saat = 0, kayit: Kare[] = [], vurus = 0, yanlis = 0;
     let harfler: HTMLSpanElement[] = [];
-    const hedefMetin = () => veri.metinler[sira].m;
-    try { if (localStorage.getItem('657:onparmak:hemen-dene') === 'f') duzen = 'f'; } catch {}
+    const hedefMetin = () => metinHazirla(veri.metinler[sira].m, mod);
+    try {
+      const d = localStorage.getItem('657:onparmak:hemen-dene');
+      if (d === 'q' || d === 'e') duzen = d;
+      if (localStorage.getItem('657:onparmak:hemen-dene-mod') === 'imlasiz') mod = 'imlasiz';
+    } catch {}
     let sahne = sahneOlustur(sahneKap, duzen);
 
     const metniKur = () => {
@@ -71,7 +98,10 @@ const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, 
     const sifirla = () => {
       window.clearInterval(saat);
       giris.value = ''; giris.disabled = false; basla = 0; kayit = []; vurus = yanlis = 0; onceki = 0;
+      yeniYaziSesi();
       eylem.hidden = true; tekrarKap.replaceChildren(); sahneKap.hidden = false;
+      siraEl.hidden = oneriEl.hidden = true; deneme = null; sonSaniye = 0; tur++;
+      for (const h in hataliHarf) delete hataliHarf[h];
       sureEl.textContent = '60 sn';
       durum.textContent = 'Süre ilk tuşla başlar ve 1 dakika sürer. Bilmeden yazmak serbest, amaç kendini görmek.';
       metniKur();
@@ -87,15 +117,60 @@ const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, 
       const dogruluk = Math.max(0, Math.round(100 * (1 - yanlis / Math.max(1, vurus))));
       giris.disabled = true; sahneKap.hidden = true; eylem.hidden = false;
       try { localStorage.setItem(BITTI, '1'); } catch {}
-      durum.textContent = `Dakikada ${wpm} kelime, %${dogruluk} doğruluk. Son 24 saat sıralamasındaki yerinizi süreli çalışmada görürsünüz.`;
+      durum.textContent = `Dakikada ${wpm} kelime, %${dogruluk} doğruluk.`;
+      siraGoster(v, gecen / 1000);
+      onerileriGoster(wpm, dogruluk);
       const son = giris.value;
       tekrarBolumu(tekrarKap, { kayit: kayit.slice(), hedef, duzen, wpm, dogruluk }, { ekran: {
+        sessiz: () => !sesKutu.checked,
         ac: () => { sahneKap.hidden = false; hedefEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
         ciz: (kare) => { giris.value = kare.v; boya(); },
         kapat: () => { giris.value = son; boya(); sahneKap.hidden = true; },
       } });
     };
-    const duzenSec = (d: 'q' | 'f') => {
+    const siraGoster = (yazilan: string, gecenSn: number) => {
+      const bu = tur;
+      siraEl.hidden = false;
+      siraEl.textContent = 'Sıranız hesaplanıyor…';
+      const yok = () => { siraEl.textContent = 'Sıralama şu anda alınamadı.'; };
+      if (!deneme) { yok(); return; }
+      void siralamaDenemesiGonder(deneme, yazilan, gecenSn).then((s) => {
+        if (bu !== tur) return;
+        const g = s?.genel;
+        if (!g) { yok(); return; }
+        const yer = g.sira
+          ? `Son 24 saatte bu 1 dakikalık testi deneyen ${g.toplam} kişi içinde ${g.sira}. sıradasınız (${s.ad}).`
+          : `Sıraya girmek için en az 3 doğru kelime ve en çok %25 yanlış gerekir. Son 24 saatte ${g.toplam} kişi denedi.`;
+        siraEl.textContent = g.toplam ? `${yer} Günlük ortalama: dakikada ${g.ortalama} doğru kelime.` : yer;
+      });
+    };
+    // Sonuca göre sitedeki çalışmalara yönlendirir.
+    const onerileriGoster = (wpm: number, dogruluk: number) => {
+      const harf = Object.entries(hataliHarf).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([h]) => h.toLocaleUpperCase('tr-TR'));
+      const ilk = dogruluk < 92
+        ? ['Önce doğruluk: derslerde yavaş ve yanlışsız yazın', '/dersler/']
+        : wpm < 30
+          ? ['Hız için parmak yerlerini derslerde pekiştirin', '/dersler/']
+          : ['Hızınız iyi: kör yazma ve kelime akışıyla zorlayın', '/hiz-testi/'];
+      const liste: string[][] = [ilk];
+      if (harf.length) liste.push([`En çok takıldığınız harfler: ${harf.join(', ')}. Bu harflerin derslerini tekrarlayın`, '/dersler/']);
+      liste.push(
+        ['Sınav barajı dakikada 30 doğru kelime: bu metinle 3 dakikalık sınav çalışması yapın', `/sinav/?grup=${encodeURIComponent(veri.grup)}&metin=${sira}&sure=180&mod=${mod}&klavye=${duzen}`],
+        ['Oyunlarla tuşları eğlenerek pekiştirin', '/oyunlar/'],
+      );
+      const on = location.pathname.startsWith('/on-parmak-app') ? '/on-parmak-app' : '';
+      const baslik = document.createElement('h3'), ul = document.createElement('ul');
+      baslik.textContent = 'Sizin için çalışma önerileri';
+      ul.append(...liste.map(([yazi, yol]) => {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = on + yol; a.textContent = `${yazi} →`;
+        li.append(a);
+        return li;
+      }));
+      oneriEl.replaceChildren(baslik, ul);
+      oneriEl.hidden = false;
+    };
+    const duzenSec = (d: 'f' | 'q' | 'e') => {
       duzen = d;
       try { localStorage.setItem('657:onparmak:hemen-dene', d); } catch {}
       kok.querySelectorAll<HTMLElement>('[data-hd-kb]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hdKb === d)));
@@ -110,8 +185,14 @@ const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, 
       if (!basla) {
         if (!v) return;
         basla = performance.now();
+        deneme = siralamaDenemesiAc(veri.metinler[sira].t, SURE / 1000);
         saat = window.setInterval(() => {
           const kalan = SURE - (performance.now() - basla);
+          const gecenSn = Math.floor((SURE - kalan) / 1000);
+          if (sayacKutu.checked && gecenSn > sonSaniye) {
+            sonSaniye = gecenSn;
+            kronometreSesiCal({ kalanSn: Math.max(0, SURE / 1000 - gecenSn), toplamSn: SURE / 1000, gecenSn });
+          }
           sureEl.textContent = `${Math.max(0, Math.ceil(kalan / 1000))} sn`;
           if (kalan <= 0) bitir();
         }, 200);
@@ -124,14 +205,34 @@ const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, 
         const yazilan = v.split(' '), beklenen = hedef.split(' ');
         // Boşlukta biten kelimenin tamamı, yazarken o anki harf denetlenir.
         const son = yazilan.length - (v.endsWith(' ') ? 2 : 1), kelime = yazilan[son] ?? '';
-        if (v.endsWith(' ') ? kelime !== beklenen[son] : kelime.at(-1) !== beklenen[son]?.[kelime.length - 1]) yanlis++;
+        const hatali = v.endsWith(' ') ? kelime !== beklenen[son] : kelime.at(-1) !== beklenen[son]?.[kelime.length - 1];
+        if (hatali) {
+          yanlis++;
+          const olmasiGereken = v.endsWith(' ') ? undefined : beklenen[son]?.[kelime.length - 1];
+          if (olmasiGereken && /\p{L}/u.test(olmasiGereken)) hataliHarf[olmasiGereken] = (hataliHarf[olmasiGereken] ?? 0) + 1;
+        }
+        if (sesKutu.checked) tusVurusSesiCal(!hatali, sesProfili === 'kapali' ? 'klasik' : sesProfili, v.endsWith(' ') ? 'bosluk' : 'normal');
       }
       onceki = v.length;
       boya();
       if (hizala(hedef, v).imlec >= hedef.length) bitir();
     });
-    kok.querySelectorAll<HTMLElement>('[data-hd-kb]').forEach(b => b.addEventListener('click', () => duzenSec(b.dataset.hdKb as 'q' | 'f')));
+    kok.querySelectorAll<HTMLElement>('[data-hd-kb]').forEach(b => b.addEventListener('click', () => duzenSec(b.dataset.hdKb as 'f' | 'q' | 'e')));
+    const modSec = (m: 'imlali' | 'imlasiz') => {
+      mod = m;
+      try { localStorage.setItem('657:onparmak:hemen-dene-mod', m); } catch {}
+      kok.querySelectorAll<HTMLElement>('[data-hd-mod]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hdMod === m)));
+      sifirla();
+    };
+    kok.querySelectorAll<HTMLElement>('[data-hd-mod]').forEach(b => b.addEventListener('click', () => modSec(b.dataset.hdMod as 'imlali' | 'imlasiz')));
+    // Ses tercihi sitenin geri kalanıyla ortaktır; açınca daha önce seçilen profil korunur.
+    sesKutu.addEventListener('change', () => {
+      if (!sesKutu.checked) sesProfiliKaydet('kapali');
+      else { sesProfili = sesProfili === 'kapali' ? 'klasik' : sesProfili; sesProfiliKaydet(sesProfili); }
+    });
+    sayacKutu.addEventListener('change', () => tercihKaydet({ kronometreSesi: sayacKutu.checked }));
     q('[data-hd-yeni]').addEventListener('click', () => { sira = (sira + 1) % veri.metinler.length; sifirla(); giris.focus(); });
+    modSec(mod);
     duzenSec(duzen);
   }
 </script>
@@ -151,4 +252,11 @@ const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, 
   .hd-durum { margin: 8px 0 0; font-size: .9rem; color: var(--op-muted); }
   .hd-eylem { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 12px 0 0; }
   .hd-eylem[hidden] { display: none; }
+  .hd-ayar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0 0 10px; font-size: .9rem; }
+  .hd-ayar label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .hd-sira { margin: 8px 0 0; font-weight: 700; color: var(--op-heading); }
+  .hd-oneri :global(h3) { margin: 12px 0 6px; font-size: 1rem; }
+  .hd-oneri :global(ul) { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+  .hd-oneri :global(a) { color: var(--op-accent); font-weight: 600; }
+  .hd-not { margin: 10px 0 0; font-size: .75rem; color: var(--op-muted); }
 </style>

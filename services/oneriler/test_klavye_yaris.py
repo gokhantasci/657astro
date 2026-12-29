@@ -91,6 +91,13 @@ class KlavyeYarisTest(unittest.TestCase):
         self.assertEqual([x['dogru'] for x in self.liste(1_800_000_200)], [40])
         self.assertEqual(self.post('yaris/basla', 1_800_000_300, sure=45).status_code, 400)
 
+    def test_text_runs_get_an_overall_daily_rank_and_average(self):
+        for kimlik, idx, adet in (('a' * 32, 0, 30), ('b' * 32, 1, 20)):
+            yaris = self.post('yaris/basla', 1_800_000_000, kimlik=kimlik, sure=60, metinIdx=idx).get_json()
+            yazilan = ' '.join(yaris['metin'].split()[:adet])
+            sonuc = self.post('yaris/bitir', 1_800_000_060, kimlik=kimlik, id=yaris['id'], yazilan=yazilan).get_json()
+        self.assertEqual(sonuc['genel'], {'sira': 2, 'toplam': 2, 'ortalama': 25})
+
     def test_early_finish_replay_and_foreign_origin_are_rejected(self):
         yaris = self.post('yaris/basla', 1_800_000_000).get_json()
         metin = ' '.join(yaris['metin'].split()[:20])

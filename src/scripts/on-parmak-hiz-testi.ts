@@ -25,6 +25,8 @@ import {
   metronomOlustur,
   sesProfiliKaydet,
   sesProfiliOku,
+  SES_SECENEKLERI,
+  yeniYaziSesi,
   tusVurusSesiCal,
   type SesProfili,
 } from '../lib/onparmak-ses';
@@ -419,11 +421,8 @@ if (root) {
                 <div class="op-alan">
                   <label for="htSoundProfile">Klavye ses profili</label>
                   <select id="htSoundProfile" data-ht-set="soundProfile">
-                    <option value="klasik" ${state.soundProfile==='klasik'?'selected':''}>Klasik Yumuşak</option>
-                    <option value="mekanik" ${state.soundProfile==='mekanik'?'selected':''}>Mekanik Switch (Clicky)</option>
-                    <option value="daktilo" ${state.soundProfile==='daktilo'?'selected':''}>Daktilo (Retro)</option>
-                    <option value="yumusak" ${state.soundProfile==='yumusak'?'selected':''}>Sessiz Membran</option>
-                    <option value="rastgele" ${state.soundProfile==='rastgele'?'selected':''}>Rastgele (her tuşta farklı)</option>
+                    ${SES_SECENEKLERI.map(([id, ad]) => `<option value="${id}" ${state.soundProfile === id ? 'selected' : ''}>${ad}</option>`).join('')}
+                    <option value="rastgele" ${state.soundProfile==='rastgele'?'selected':''}>Rastgele (her yazıda başka ses)</option>
                   </select>
                 </div>
                 <div class="op-alan">
@@ -460,6 +459,7 @@ if (root) {
   }
 
   function startRun(keep = false, tekrarMetni = '') {
+    if (!keep) yeniYaziSesi();
     eller.sifirla();
     if (run.timer) window.clearInterval(run.timer);
     metronom.durdur();

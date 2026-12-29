@@ -9,7 +9,7 @@ import { gunlukTusSay } from '../lib/onparmak-gunluk';
 import { elRehberi } from './on-parmak-eller';
 import { tercihKaydet, tercihOku, zayifTuslarV2Kaydet } from '../lib/onparmak-depo';
 import { hataliCalismaKaydet } from '../lib/klavye-hatali-kelimeler';
-import { kronometreSesiCal, sesProfiliOku, tusVurusSesiCal } from '../lib/onparmak-ses';
+import { kronometreSesiCal, sesProfiliOku, tusVurusSesiCal, yeniYaziSesi } from '../lib/onparmak-ses';
 import { telemetriVuruslariKaydet } from '../lib/onparmak-telemetri';
 import type { TusVurusu } from '../lib/klavye-analiz';
 import { HEDEF_EGZERSIZLER } from '../lib/klavye-calisma-modlari';
@@ -1271,6 +1271,7 @@ if (root) {
     elDks.textContent = '0';
     elDogruluk.textContent = '%100';
     elHata.textContent = '0';
+    yeniYaziSesi();
     elSonuc.hidden = true;
     elGiris.value = '';
     elGiris.disabled = false;
@@ -1517,6 +1518,7 @@ if (root) {
     elDks.textContent = '0';
     elDogruluk.textContent = '%100';
     elHata.textContent = '0';
+    yeniYaziSesi();
     elSonuc.hidden = true;
     elGiris.value = '';
     elGiris.disabled = false;

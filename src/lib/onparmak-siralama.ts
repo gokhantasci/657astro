@@ -28,6 +28,8 @@ export type SiralamaSonucu = {
   ad: string;
   /** Bu denemenin son 24 saatteki yeri; eski sunucu göndermez. */
   gunSira?: { sira: number; toplam: number } | null;
+  /** Aynı süreyi son 24 saatte deneyen herkes; ortalama dakikada doğru kelime. */
+  genel?: { sira: number | null; toplam: number; ortalama: number } | null;
   ilk10: { donem: 'gun' | 'hafta' | 'ay' | 'tum'; sira: number }[];
 };
 
