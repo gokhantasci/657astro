@@ -6356,33 +6356,33 @@
   "kaynak": "https://www.tcmb.gov.tr/kurlar/today.xml"
  },
  "hava": {
-  "guncelleme": "2026-12-29T00:08:44.870Z",
+  "guncelleme": "2026-12-29T00:36:10.359Z",
   "kaynak": "https://open-meteo.com/",
   "iller": [
    {
     "ad": "Sakarya",
-    "time": "2026-12-29T03:00",
+    "time": "2026-12-29T03:30",
     "interval": 900,
     "temperature_2m": 6.4,
-    "weather_code": 61
+    "weather_code": 3
    },
    {
     "ad": "İstanbul",
-    "time": "2026-12-29T03:00",
+    "time": "2026-12-29T03:30",
     "interval": 900,
-    "temperature_2m": 5.4,
+    "temperature_2m": 5.5,
     "weather_code": 3
    },
    {
     "ad": "Ankara",
-    "time": "2026-12-29T03:00",
+    "time": "2026-12-29T03:30",
     "interval": 900,
     "temperature_2m": 4.6,
     "weather_code": 3
    },
    {
     "ad": "İzmir",
-    "time": "2026-12-29T03:00",
+    "time": "2026-12-29T03:30",
     "interval": 900,
     "temperature_2m": 5.8,
     "weather_code": 3
@@ -6390,7 +6390,7 @@
   ]
  },
  "piyasa": {
-  "guncelleme": "2026-12-29T00:08:44.870Z",
+  "guncelleme": "2026-12-29T00:36:10.359Z",
   "kaynaklar": [
    "https://www.tcmb.gov.tr/kurlar/today.xml",
    "https://finance.yahoo.com/",
@@ -6407,23 +6407,23 @@
    {
     "id": "dolar",
     "ad": "Dolar",
-    "deger": 51.6571,
+    "deger": 51.6579,
     "birim": "₺",
     "degisim": 0.02
    },
    {
     "id": "euro",
     "ad": "Euro",
-    "deger": 55.1687,
+    "deger": 55.1677,
     "birim": "₺",
     "degisim": -0.21
    },
    {
     "id": "altin",
     "ad": "Altın",
-    "deger": 6006.34,
+    "deger": 6005.43,
     "birim": "₺",
-    "degisim": -0.83
+    "degisim": -0.84
    },
    {
     "id": "petrol",
@@ -6442,23 +6442,23 @@
    {
     "id": "btc",
     "ad": "BTC",
-    "deger": 48903,
+    "deger": 49008,
     "birim": "$",
-    "degisim": -0.68
+    "degisim": -0.47
    },
    {
     "id": "sol",
     "ad": "SOL/USDT",
-    "deger": 59.84,
+    "deger": 59.86,
     "birim": "$",
-    "degisim": 0.16
+    "degisim": 0.19
    },
    {
     "id": "xrp",
     "ad": "XRP/USDT",
-    "deger": 0.7687,
+    "deger": 0.7706,
     "birim": "$",
-    "degisim": -2.6
+    "degisim": -2.36
    }
   ]
  },
