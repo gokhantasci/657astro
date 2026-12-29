@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 29.12.2026 · CTE 5275 dosyasında 019–026 etkinleştirilmedi. Paket 18.065 etkin soru içeriyor.
+
 - 29.12.2026 · CTE 5275 aktarımında etkinleştirme yapılmadı. Genel paket 18.065 etkin soruda kaldı.
 
 - 29.12.2026 · CTE ödüllendirme aktarımında etkinleştirme yapılmadı. Genel paket 18.065 etkin soruda kaldı.
@@ -130,6 +132,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 29.12.2026 · [CTE 5275 · 019–026](gys-daimi/2026-12-29-cte-5275-019-026.md) kapsamında 12 eski soru puanlandı. Yedi uyarlama ve bir özgün vaka pasif.
+
 - 29.12.2026 · [5275 sayılı Kanun 008–018](gys-daimi/2026-12-29-cte-5275-008-018.md) için dokuz uyarlama ve iki özgün vaka pasif. 18 KS kaydı puanlandı ve eşleştirildi.
 
 - 29.12.2026 · [Ödüllendirme 046–064](gys-daimi/2026-12-29-cte-odul-046-064.md) için 18 uyarlama ve bir özgün soru pasif. 244 ST bağlantısı eklendi, 14 eski KS sorusu puanlandı.
@@ -244,6 +248,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 29.12.2026 · 5275 m. 1–17 için 85066–85141 aralığındaki eşleşmemiş kaynaklar ve 019–026 için bağımsız doğrulama bekliyor.
 
 - 29.12.2026 · 5275 m. 1–22 için sayısal ve önekli kimliklerin karşılaştırılması ve 008–018 için farklı sağlayıcının doğrulaması bekliyor. Ödüllendirmede 38 eksik metnin tam eşine rastlanmadı.
 
@@ -366,6 +372,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 29.12.2026 · CTE 5275 için 7 bağımsız kontrol ve 86 test geçti. 845 kapsam ihlali ve genel doğrulama hataları değişmedi.
 
 - 29.12.2026 · 5275 için paket ve durum doğrulaması, yedi bağımsız kontrol ve 86 test geçti. 845 kapsam ihlali ve genel doğrulama hataları değişmedi. Merkezi API erişilemedi.
 
