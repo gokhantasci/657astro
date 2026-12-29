@@ -91,44 +91,41 @@
   "id": "akt-anayasa-0003",
   "kanun": "anayasa",
   "bolum": "anayasa:temel",
-  "seviye": "kolay",
-  "tur": "madde",
-  "surum": "2026-12-25",
-  "madde": "2709 m. 46",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 46",
   "maddeler": [
    {
     "kanun": "2709",
     "madde": "46"
    }
   ],
-  "soru": "Anayasa uyarınca kanunun kamulaştırma bedelinde taksitle ödemeyi öngörebileceği hâllerde taksitlendirme süresi en çok ne kadar olabilir?",
+  "soru": "Büyük bir sulama projesinde bir şirkete ait arazi kamulaştırılmıştır. Kanun, bedelin taksitle ödenmesine izin vermektedir. İdare, ilk taksiti diğerlerinden yüksek tutarak ödemeyi altı yıla yaymayı planlamaktadır.\n\n**Türkiye Cumhuriyeti Anayasasına göre ödeme planı hangi iki koşulu birlikte sağlamalıdır?**",
   "dogru": [
-   "Beş yıl"
+   "Taksitler eşit olmalı, süre beş yılı aşmamalıdır."
   ],
   "yanlis": [
-   "İki yıl",
-   "Üç yıl",
-   "Dört yıl",
-   "Yedi yıl",
-   "On yıl",
-   "On beş yıl"
+   "Taksitler eşit olmalı, süre altı yılı aşmamalıdır.",
+   "İlk taksit daha yüksek olmalı, süre beş yılı aşmamalıdır.",
+   "Taksitler yıllar içinde artmalı, süre dört yılı aşmamalıdır.",
+   "Son taksit daha yüksek olmalı, süre üç yılı aşmamalıdır."
   ],
-  "aciklama": "Anayasa m. 46'ya göre tarım reformu, büyük enerji ve sulama projeleri gibi hâllerde kanun taksitle ödemeyi öngörebilir; süre beş yılı aşamaz ve taksitler eşit ödenir. Bunun dışında bedel nakden ve peşin ödenir.",
-  "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 46. maddesi büyük sulama projelerinde kanunun taksitli ödemeye izin verebilmesini öngörür. Beş yıllık sınır ile tutarların eşitliği birlikte aranır. Süreyi kısaltmak, ilk ödemeyi daha yüksek tutma sorununu çözmez. Arazi şirkete ait olduğundan toprağını kendisi işleyen küçük çiftçinin peşin ödeme güvencesi burada uygulanmaz.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
-  "mevzuatAlinti": "taksitlendirme süresi beş yılı aşamaz; bu takdirde taksitler eşit olarak ödenir",
-  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/2709.json",
+  "mevzuatAlinti": "Kamulaştırma bedeli ile kesin hükme bağlanan artırım bedeli nakden ve peşin olarak ödenir. Ancak, tarım reformunun uygulanması, büyük enerji ve sulama projeleri ile iskân projelerinin gerçekleştirilmesi, yeni ormanların yetiştirilmesi, kıyıların korunması ve turizm amacıyla kamulaştırılan toprakların bedellerinin ödenme şekli kanunla gösterilir. Kanunun taksitle ödemeyi öngörebileceği bu hallerde, taksitlendirme süresi beş yılı aşamaz; bu takdirde taksitler eşit olarak ödenir. Kamulaştırılan topraktan, o toprağı doğrudan doğruya işleten küçük çiftçiye ait olanlarının bedeli, her halde peşin ödenir.",
   "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:19677",
+   "KS:86268"
+  ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
-  ],
-  "kaynakSoruIds": [
-   "KS:19677"
-  ],
-  "uretenModel": "claude-sonnet-5-6",
-  "pasif": true,
-  "pasifNeden": "guven-esigi-altinda",
-  "guven": 82
+  ]
  },
  {
   "id": "akt-anayasa-0004",
@@ -996,6 +993,199 @@
   "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "İdarenin hukuka uygunluğunun, düzenli ve verimli şekilde yürütülmesinin ve geliştirilmesinin sağlanması amacıyla, Cumhurbaşkanlığına bağlı olarak kurulan Devlet Denetleme Kurulu, Cumhurbaşkanının isteği üzerine, tüm kamu kurum ve kuruluşlarında ve sermayesinin yarısından fazlasına bu kurum ve kuruluşların katıldığı her türlü kuruluşta, kamu kurumu niteliğinde olan meslek kuruluşlarında, her düzeydeki işçi ve işveren meslek kuruluşlarında, kamuya yararlı derneklerle vakıflarda, her türlü idari soruşturma, inceleme, araştırma ve denetlemeleri yapar. (…) yargı organları, Devlet Denetleme Kurulunun görev alanı dışındadır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0025",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 13, 23",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "13"
+   },
+   {
+    "kanun": "2709",
+    "madde": "23"
+   }
+  ],
+  "soru": "Bir kanun, suç işlenmesini önlemek amacıyla valiye Türk vatandaşlarının yurt dışına çıkışını sınırlama yetkisi vermektedir. Vali, hakkında soruşturma veya kovuşturma bulunmayan bir vatandaşın çıkışını bu kanuna dayanarak engellemiştir.\n\n**Türkiye Cumhuriyeti Anayasasına göre işlemde hangi iki koşul eksiktir?**",
+  "dogru": [
+   "Suç soruşturması veya kovuşturması ile hâkim kararı"
+  ],
+  "yanlis": [
+   "Suç işlenmesi tehlikesi ile Cumhuriyet savcısının yazılı emri",
+   "Kamu düzeninin bozulması ile idare mahkemesinin onayı",
+   "Suç soruşturması veya kovuşturması ile mülki amirin onayı",
+   "Suçun önlenmesi amacı ile İçişleri Bakanlığının izni"
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 13. maddesi kanuni dayanağın yanında ilgili hakkın özel sınırlama sebeplerine uyulmasını da arar. 23. maddede seyahat için öngörülen genel önleme amacı, vatandaşın ülke dışına çıkışını engellemeye yetmez. Bir ceza soruşturması veya kovuşturması bulunmalı ve sınırlamaya hâkim karar vermelidir.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Temel hak ve hürriyetler, özlerine dokunulmaksızın yalnızca Anayasanın ilgili maddelerinde belirtilen sebeplere bağlı olarak ve ancak kanunla sınırlanabilir. Bu sınırlamalar, Anayasanın sözüne ve ruhuna, demokratik toplum düzeninin ve lâik Cumhuriyetin gereklerine ve ölçülülük ilkesine aykırı olamaz. Seyahat hürriyeti, suç soruşturma ve kovuşturması sebebiyle ve suç işlenmesini önlemek; Amaçlarıyla kanunla sınırlanabilir. (Değişik fıkra: 7/5/2010-5982/3 md.) Vatandaşın yurt dışına çıkma hürriyeti, ancak suç soruşturması veya kovuşturması sebebiyle hâkim kararına bağlı olarak sınırlanabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86257"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0026",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 74",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "74"
+   }
+  ],
+  "soru": "Bir raporda Kamu Denetçiliği Kurumunun bağlı olduğu makam ile Kamu Başdenetçisini seçen organ aynı gösterilmiştir.\n\n**Türkiye Cumhuriyeti Anayasasına göre rapor düzeltilirken bu iki yere __sırasıyla__ hangileri yazılmalıdır?**",
+  "dogru": [
+   "Türkiye Büyük Millet Meclisi Başkanlığı ve Türkiye Büyük Millet Meclisi"
+  ],
+  "yanlis": [
+   "Türkiye Büyük Millet Meclisi ve Türkiye Büyük Millet Meclisi Başkanlık Divanı",
+   "Türkiye Büyük Millet Meclisi Başkanlık Divanı ve Türkiye Büyük Millet Meclisi",
+   "Cumhurbaşkanlığı ve Türkiye Büyük Millet Meclisi",
+   "Türkiye Büyük Millet Meclisi Başkanlığı ve Cumhurbaşkanı"
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 74. maddesi Kurumu Meclis Başkanlığına bağlar. Başdenetçiyi ise milletvekilleri gizli oyla dört yıllığına seçer. Kurumun idari bağı, seçim yetkisini Meclis Başkanlığına vermez.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek fıkra: 7/5/2010-5982/8 md.) Türkiye Büyük Millet Meclisi Başkanlığına bağlı olarak kurulan Kamu Denetçiliği Kurumu idarenin işleyişiyle ilgili şikâyetleri inceler. (Ek fıkra: 7/5/2010-5982/8 md.) Kamu Başdenetçisi Türkiye Büyük Millet Meclisi tarafından gizli oyla dört yıl için seçilir. İlk iki oylamada üye tamsayısının üçte iki ve üçüncü oylamada üye tamsayısının salt çoğunluğu aranır. Üçüncü oylamada salt çoğunluk sağlanamazsa, bu oylamada en çok oy alan iki aday için dördüncü oylama yapılır; dördüncü oylamada en fazla oy alan aday seçilmiş olur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86258"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0027",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 159",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "159"
+   }
+  ],
+  "soru": "Hâkimler ve Savcılar Kurulu Başkanı, yetkilerinin bir bölümünü devretmek ve ardından bir dairenin çalışmalarına katılmak istemektedir.\n\n**Türkiye Cumhuriyeti Anayasasına göre bu iki işlem hakkında hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Başkanvekiline kısmi devir yapabilir, daire çalışmalarına katılamaz."
+  ],
+  "yanlis": [
+   "Her daire başkanına kısmi devir yapabilir, daire çalışmalarına katılamaz.",
+   "Başkanvekiline kısmi devir yaparsa daire çalışmalarına katılabilir.",
+   "Genel Sekretere kısmi devir yapabilir, daire çalışmalarına katılamaz.",
+   "Kurulun seçtiği herhangi bir üyeye yetki devrederek daire çalışmalarına katılabilir."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 159. maddesi devrin muhatabı olarak başkanvekilini belirler. Daire başkanları arasından bu göreve seçilmiş olmak önemlidir. Başkanın bazı yetkilerini devretmesi, daire çalışmalarına katılma yasağını kaldırmaz.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Kurulun yönetimi ve temsili Kurul Başkanına aittir. Kurul Başkanı dairelerin çalışmalarına katılamaz. Kurul, kendi üyeleri arasından daire başkanlarını ve daire başkanlarından birini de başkanvekili olarak seçer. Başkan, yetkilerinden bir kısmını başkanvekiline devredebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86262"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0028",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 90",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "90"
+   }
+  ],
+  "soru": "On ay süreli bir teknik iş birliği andlaşması Devlet Maliyesine yük getirmemekte, kişi hâllerine ve Türklerin yurt dışındaki mülkiyet haklarına dokunmamaktadır. Ancak bir hükmü yürürlükteki bir Türk kanununu değiştirmektedir.\n\n**Türkiye Cumhuriyeti Anayasasına göre andlaşmanın onaylanması için hangi işlem gerekir?**",
+  "dogru": [
+   "TBMM’nin onaylamayı kanunla uygun bulması"
+  ],
+  "yanlis": [
+   "Andlaşmanın yayımlanıp iki ay içinde TBMM’ye bilgi verilmesi",
+   "TBMM Başkanlığının yayımdan önce yazılı onay vermesi",
+   "Yetkili komisyonun onaylamayı kararla uygun bulması",
+   "Andlaşmanın yayımdan önce TBMM’nin bilgisine sunulması"
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 90. maddesi kısa süreli teknik andlaşmalar için belirli koşullarla yayım yolunu açar. Türk kanunlarını değiştiren bir hüküm varsa aynı madde genel onay usulüne dönülmesini emreder. On aylık süre bu sonucu değiştirmez ve Meclise bilgi vermek kanun yerine geçmez.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Türkiye Cumhuriyeti adına yabancı devletlerle ve milletlerarası kuruluşlarla yapılacak andlaşmaların onaylanması, Türkiye Büyük Millet Meclisinin onaylamayı bir kanunla uygun bulmasına bağlıdır. Ekonomik, ticarî veya teknik ilişkileri düzenleyen ve süresi bir yılı aşmayan andlaşmalar, Devlet Maliyesi bakımından bir yüklenme getirmemek, kişi hallerine ve Türklerin yabancı memleketlerdeki mülkiyet haklarına dokunmamak şartıyla, yayımlanma ile yürürlüğe konabilir. Bu takdirde bu andlaşmalar, yayımlarından başlayarak iki ay içinde Türkiye Büyük Millet Meclisinin bilgisine sunulur. Türk kanunlarına değişiklik getiren her türlü andlaşmaların yapılmasında birinci fıkra hükmü uygulanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86266"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0029",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 155",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "155"
+   }
+  ],
+  "soru": "Cumhurbaşkanınca Danıştay üyeliğine seçilmiş bir üye daha sonra Danıştay Başsavcısı olmuştur. Dört yıllık görev süresi dolarken aynı göreve yeniden aday olmak istemektedir.\n\n**Türkiye Cumhuriyeti Anayasasına göre yeniden seçilmesi hangi usulle mümkündür?**",
+  "dogru": [
+   "Danıştay Genel Kurulunda üye tamsayısının salt çoğunluğu ve gizli oyla"
+  ],
+  "yanlis": [
+   "Danıştay Genel Kurulunda toplantıya katılanların salt çoğunluğu ve açık oyla",
+   "Danıştay Genel Kurulunda üye tamsayısının üçte iki çoğunluğu ve gizli oyla",
+   "Hâkimler ve Savcılar Kurulunda üye tamsayısının salt çoğunluğu ve gizli oyla",
+   "Danıştay Genel Kurulunun teklif ettiği üç üye arasından Cumhurbaşkanının seçimiyle"
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 155. maddesi Başsavcının görev süresi bitince yeniden seçilmesine izin verir. Üyeliğe ilk seçimi Cumhurbaşkanının yapmış olması Başsavcılık seçiminde ona yetki kazandırmaz. Genel Kurul gizli oylama yapar ve çoğunluğu hesaplarken tüm üyeleri esas alır.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Danıştay üyelerinin dörtte üçü, birinci sınıf idari yargı hakim ve savcıları ile bu meslekten sayılanlar arasından Hakimler ve Savcılar (…) Kurulu; dörtte biri, nitelikleri kanunda belirtilen görevliler arasından Cumhurbaşkanı; tarafından seçilir. Danıştay Başkanı, Başsavcı, başkanvekilleri ve daire başkanları, kendi üyeleri arasından Danıştay Genel Kurulunca üye tamsayısının salt çoğunluğu ve gizli oyla dört yıl için seçilirler. Süresi bitenler yeniden seçilebilirler.",
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,

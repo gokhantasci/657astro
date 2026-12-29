@@ -2641,7 +2641,13 @@
     "aciklama": "İlgili madde: Anayasa m.36.\nHükmün özü: Herkes meşru vasıta ve yollardan yararlanarak yargı mercileri önünde davacı veya davalı olarak iddia ve savunma ile adil yargılanma hakkına sahiptir.\nNeden doğru: A seçeneği hak arama hürriyeti ve adil yargılanma hakkını doğru ifade etmektedir.\nNerede karışır: Hak arama hürriyeti sadece davacı olmayı değil, davalı olarak savunma ve adil yargılanma hakkını da kapsar.\nAklında kalsın: Hak arama: iddia + savunma + adil yargılanma.",
     "guven": 81,
     "pasif": true,
-    "pasifNeden": "guven-esigi-altinda"
+    "pasifNeden": "guven-esigi-altinda",
+    "kaynakSoruIds": [
+      "86259"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-04744",
@@ -2870,7 +2876,8 @@
     "aciklama": "İlgili madde: Anayasa m.42.\nHükmün özü: Kimse eğitim ve öğrenim hakkından yoksun bırakılamaz. Eğitim ve öğretim, Atatürk ilkeleri ve inkılapları doğrultusunda, devletin gözetim ve denetimi altında yapılır. İlköğretim kız ve erkek bütün vatandaşlar için zorunludur ve devlet okullarında parasızdır.\nNeden doğru: B seçeneği eğitim ve öğrenim hakkının temel anayasal güvencesini doğru ifade eder.\nNerede karışır: Eğitim hakkı yalnız yükseköğretime veya yalnız belirli gruplara özgülenmiş değildir.\nAklında kalsın: Eğitim hakkı engellenemez; ilköğretim zorunlu ve devlet okullarında parasızdır.",
     "guven": 85,
     "kaynakSoruIds": [
-      "86247"
+      "86247",
+      "86267"
     ],
     "kaynakHavuzlari": [
       "kamusinav_sorular.txt"
@@ -3362,7 +3369,13 @@
       "I, II ve III"
     ],
     "aciklama": "İlgili madde: Anayasa m.74.\nHükmün özü: Vatandaşlar ve karşılıklılık esası gözetilmek kaydıyla Türkiye’de ikamet eden yabancılar dilek ve şikâyetleri hakkında yetkili makamlara ve TBMM’ye yazı ile başvurma hakkına sahiptir. Herkes bilgi edinme ve kamu denetçisine başvurma hakkına sahiptir.\nNeden doğru: C seçeneği doğru öncülleri seçmektedir; üçüncü öncül yanlıştır.\nNerede karışır: Dilekçe hakkı, hak arama hürriyetindeki dava hakkıyla aynı şey değildir; idari ve parlamenter başvuru boyutu vardır.\nAklında kalsın: Dilekçe hakkı yazılı başvuru; bilgi edinme ve kamu denetçisi ise herkes için başvuru güvencesidir.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSoruIds": [
+      "86265"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-04766",
@@ -7267,7 +7280,11 @@
       "77187"
     ],
     "kaynakHavuzlari": [
-      "sorular.txt"
+      "sorular.txt",
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "86261"
     ]
   },
   {
@@ -13467,7 +13484,13 @@
       "Bu hakkın kullanılmasına ilişkin usul ve esaslar yalnızca Cumhurbaşkanlığı kararnamesi ile belirlenir."
     ],
     "aciklama": "İlgili madde: Madde 32 - Düzeltme ve cevap hakkı\nHükmün özü: Düzeltme ve cevap yayımlanmazsa, yayımlanmasının gerekip gerekmediğine hakim tarafından ilgilinin müracaat tarihinden itibaren en geç yedi gün içerisinde karar verilir.\nNeden doğru: Anayasanın 32.\nmaddesi, düzeltme ve cevap hakkının (tekzip) kullanılmasında hızlı bir yargısal denetim mekanizması öngörmüştür.\nBasın organı tekzibi yayınlamazsa, kişi doğrudan \"hâkime\" başvurur.\nHâkim, bu müracaat tarihinden itibaren \"en geç yedi gün\" içerisinde tekzibin yayınlanıp yayınlanmayacağına dair kararını vermek zorundadır.\nMahkeme heyetine değil tek hâkime (A) ve 15/30 gün gibi uzun sürelere değil 7 günlük (A) çok kısa bir hak düşürücü/karar süresine bağlanmıştır.\nNerede karışır: Hukuk sistemimizde olağanüstü hal ve yakalama/tutuklama süreleri genelde 24-48 saat (D seçeneği) üzerinden, idari itiraz süreleri ise genelde 15-30 gün (B seçeneği) üzerinden yürür.\n7 günlük süre Anayasada çok az rastlanan spesifik bir süredir ve adaylar süreyi veya kararı verecek mercii (Savcı mı Hâkim mi?) karıştırabilir.\nAklında kalsın: Tekzip (Düzeltme ve cevap hakkı) yayınlanmazsa gidilecek yer \"Hâkim\", hâkimin karar verme süresi tam \"7 Gün\"dür.",
-    "guven": 93
+    "guven": 93,
+    "kaynakSoruIds": [
+      "86263"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-06709",
@@ -19370,7 +19393,13 @@
       "Üyelerin dörtte üçü Cumhurbaşkanı, dörtte biri HSK tarafından seçilir."
     ],
     "aciklama": "İlgili Madde: Madde 155 – Danıştay.\nMini Ders: Danıştay, idari yargının en üst merciidir.\nKarma bir üye yapısına sahiptir.\nÜyelerin büyük çoğunluğu (3/4'ü) meslekten gelen idari yargı hakim ve savcılarıdır.\nKalan azınlık (1/4'ü) ise kanunda belirtilen üst düzey görevliler arasından seçilir.\nNeden Bu Şık Doğru? (C): Anayasa 155/3 uyarınca; \"Danıştay üyelerinin dörtte üçü, birinci sınıf idarî yargı hâkim ve savcıları (...) arasından Hâkimler ve Savcılar Kurulu; dörtte biri, nitelikleri kanunda belirtilen görevliler arasından Cumhurbaşkanı tarafından seçilir.\".\nSınav Stratejisi & Kritik Not: 3/4 (HSK) ve 1/4 (CB) dağılımını \"idari yargının özelliği\" olarak kodla.\nYargıtay'da Cumhurbaşkanının üye seçme yetkisi yokken, Danıştay'da bu yetki (1/4 oranında) mevcuttur.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSoruIds": [
+      "86260"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-06896",
@@ -19408,7 +19437,11 @@
       "78787"
     ],
     "kaynakHavuzlari": [
-      "sorular.txt"
+      "sorular.txt",
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "86264"
     ]
   },
   {
