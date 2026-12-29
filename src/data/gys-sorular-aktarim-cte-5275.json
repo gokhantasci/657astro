@@ -1091,5 +1091,485 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cte-5275-027",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 16/3",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "16",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Adalet Bakanlığının belirlediği tam teşekküllü bir hastanenin sağlık kurulu, hastalık nedeniyle infazın geri bırakılmasına esas olacak raporu düzenlemiştir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre raporu onaylayacak kurum ve geri bırakma kararını verecek merci __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Adlî Tıp Kurumu ve infazın yapıldığı yer Cumhuriyet Başsavcılığı"
+  ],
+  "yanlis": [
+   "Adalet Bakanlığı ve tedavinin yapıldığı yer Cumhuriyet Başsavcılığı",
+   "Adlî Tıp Kurumu ve hükmü veren mahkemenin bulunduğu yer infaz hâkimliği",
+   "Sağlık Bakanlığı ve infazın yapıldığı yer Cumhuriyet Başsavcılığı",
+   "Adalet Bakanlığı ve infazın yapıldığı yer infaz hâkimliği"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 16. maddesinin üçüncü fıkrası, hastane kurulunun hazırladığı rapor için Adlî Tıp Kurumunun onayını arar. Adalet Bakanlığının görevi hastaneyi belirlemektir. Onaydan sonra geri bırakma hakkında infaz yerindeki başsavcılık karar verir.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Yukarıdaki fıkralarda belirtilen geri bırakma kararı, Adlî Tıp Kurumunca düzenlenen ya da Adalet Bakanlığınca belirlenen tam teşekküllü hastanelerin sağlık kurullarınca düzenlenip Adlî Tıp Kurumunca onaylanan rapor üzerine, infazın yapıldığı yer Cumhuriyet Başsavcılığınca verilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85110",
+   "KS:85113"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-028",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 16/1, 16/2",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "16",
+    "fikra": "1"
+   },
+   {
+    "kanun": "5275",
+    "madde": "16",
+    "fikra": "2"
+   }
+  ],
+  "soru": "Akıl hastalığına tutulan bir hükümlü koruma ve tedavi altına alınmıştır. Başka bir hükümlünün bedensel hastalığı ise resmî sağlık kuruluşunun mahkûmlara ayrılan bölümünde bile infazı hayatı açısından kesin tehlikeli kılmaktadır.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre bu iki hükümlünün infazı bakımından ortak sonuç hangisidir?**",
+  "dogru": [
+   "Her ikisinin de infazı iyileşinceye kadar geri bırakılır."
+  ],
+  "yanlis": [
+   "Her ikisinin de infazı sağlık kuruluşunda kesintisiz sürdürülür.",
+   "Her ikisinin de infazı bir yıllık sürenin sonunda yeniden başlar.",
+   "Her ikisinin de infazı koşullu salıverilme gününe kadar ertelenir.",
+   "Her ikisinin de infazına altı ay ara verilir."
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 16. maddesi her iki olayda da iyileşmeyi esas alır. Bedensel hastalıkta normalde hastanede infaz sürer, ancak burada hastane koşullarında bile kesin hayati tehlike vardır. İlk hükümlünün tedavide geçirdiği günlerin cezasına sayılması da geri bırakma kararını değiştirmez.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 16- (1) Akıl hastalığına tutulan hükümlünün cezasının infazı geriye bırakılır ve hükümlü, iyileşinceye kadar Türk Ceza Kanununun 57 nci maddesinde belirtilen sağlık kurumunda koruma ve tedavi altına alınır. Sağlık kurumunda geçen süreler cezaevinde geçmiş sayılır. (2) Diğer hastalıklarda cezanın infazına, resmî sağlık kuruluşlarının mahkûmlara ayrılan bölümlerinde devam olunur. Ancak bu durumda bile hapis cezasının infazı, mahkûmun hayatı için kesin bir tehlike teşkil ediyorsa mahkûmun cezasının infazı iyileşinceye kadar geri bırakılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85114"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-029",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 16/3",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "16",
+    "fikra": "3"
+   }
+  ],
+  "soru": "İnfazın geri bırakılmasına Ankara Cumhuriyet Başsavcılığı karar vermiştir. Raporda kontrol süresi yoktur. Ankara’nın istemi üzerine incelemeyi hükümlünün tedavi gördüğü İzmir’deki Cumhuriyet Başsavcılığı yaptıracaktır.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre sağlık incelemesinin dönemi ve geri bırakmanın devamına karar verecek makam hangisidir?**",
+  "dogru": [
+   "Birer yıllık dönemler, Ankara Cumhuriyet Başsavcılığı"
+  ],
+  "yanlis": [
+   "Altışar aylık dönemler, Ankara Cumhuriyet Başsavcılığı",
+   "Birer yıllık dönemler, İzmir Cumhuriyet Başsavcılığı",
+   "Üçer aylık dönemler, İzmir Cumhuriyet Başsavcılığı",
+   "Altışar aylık dönemler, İzmir Cumhuriyet Başsavcılığı"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 16. maddesine göre raporda süre yoksa sağlık kontrolü yılda bir yaptırılır. İzmir’deki başsavcılığın incelemeyi yaptırması karar yetkisini ona geçirmez. Devamı değerlendirecek makam ilk kararı veren Ankara Cumhuriyet Başsavcılığıdır.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Mahkûmun sağlık durumu, geri bırakma kararını veren Cumhuriyet Başsavcılığınca veya onun istemi üzerine, bulunduğu veya tedavisinin yapıldığı yer Cumhuriyet Başsavcılığınca, sağlık raporunda belirtilen sürelere, bir süre bulunmadığı takdirde birer yıllık dönemlere göre bu fıkrada yazılı usule uygun olarak incelettirilir. İnceleme sonuçlarına göre geri bırakma kararını veren Cumhuriyet Başsavcılığınca, geri bırakmanın devam edip etmeyeceğine karar verilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85122"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-030",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 16/3",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "16",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Hastalık nedeniyle infazı geri bırakılan hükümlünün kendisine tebliğ edilen yükümlülükleri ihlal ettiğini kolluk saptamıştır.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre geri bırakma kararını kaldıracak merci ile kaldırma kararına karşı başvurulacak merci __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "İlk kararı veren Cumhuriyet Başsavcılığı ve infaz hâkimliği"
+  ],
+  "yanlis": [
+   "Tedavi yerindeki infaz hâkimliği ve ağır ceza mahkemesi",
+   "İlk kararı veren Cumhuriyet Başsavcılığı ve sulh ceza hâkimliği",
+   "İzlemeyi yapan kolluk birimi ve infaz yerindeki Cumhuriyet Başsavcılığı",
+   "İnfaz hâkimliği ve hükmü veren mahkeme"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 16. maddesi uyarınca kolluk hükümlüyü izler. Yükümlülük ihlalinde geri bırakmayı ilk kararı veren başsavcılık kaldırır. Kaldırma kararının denetimi infaz hâkimliğine aittir. Bu nedenle infaz hâkimi ilk aşamada kararı kaldıran makam olarak gösterilemez.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Geri bırakma kararını veren Cumhuriyet Başsavcılığının istemi üzerine, mahkûmun izlenmesine yönelik tedbirler, bildirimin yapıldığı yerde bulunan kolluk makam ve memurlarınca yerine getirilir. Bu fıkrada yazılı yükümlülüklere aykırı hareket edilmesi hâlinde geri bırakma kararı, kararı veren Cumhuriyet Başsavcılığınca kaldırılır. Bu karara karşı infaz hâkimliğine başvurulabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85116"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-031",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 16/4, 16/5",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "16",
+    "fikra": "4"
+   },
+   {
+    "kanun": "5275",
+    "madde": "16",
+    "fikra": "5"
+   }
+  ],
+  "soru": "Kapalı ceza infaz kurumuna girmeden önce gebe kalan bir hükümlünün çocuğu doğumdan üç hafta sonra başka birine verilmiştir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre hapis cezasının infazı için hangi sürenin dolması beklenir?**",
+  "dogru": [
+   "Doğum tarihinden itibaren iki ayın"
+  ],
+  "yanlis": [
+   "Çocuğun verildiği tarihten itibaren iki ayın",
+   "Doğumdan itibaren on sekiz ayın",
+   "Çocuğun verildiği tarihten itibaren altı ayın",
+   "Doğumdan itibaren altı ayın"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 16. maddesinin dördüncü fıkrasında çocuğun başka birine verilmesi genel bekleme süresini kısaltır. İki aylık süre çocuğun verildiği gün yeniden başlamaz. Doğumdan sonra geçen üç hafta da hesaba katılır.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(4) Hapis cezasının infazı, gebe olan veya doğurduğu tarihten itibaren bir yıl altı ay geçmemiş bulunan kadınlar hakkında geri bırakılır. Çocuk ölmüş veya anasından başka birine verilmiş olursa, doğumdan itibaren iki ay geçince ceza infaz olunur. (5) (Ek: 24/1/2013-6411/3 md.) Kapalı ceza infaz kurumuna girdikten sonra gebe kalanlardan koşullu salıverilmesine altı yıldan fazla süre kalanlar ile eylem ve tutumları nedeniyle tehlikeli sayılanlar hakkında dördüncü fıkra hükümleri uygulanmaz. Bu kişilerin cezasının dördüncü fıkrada öngörülen kısmı, ceza infaz kurumlarında kendileri için düzenlenen uygun yerlerde infaz olunur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85118"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-032",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 16/2, 16/6",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "16",
+    "fikra": "2"
+   },
+   {
+    "kanun": "5275",
+    "madde": "16",
+    "fikra": "6"
+   }
+  ],
+  "soru": "Ağır hastalığı nedeniyle kurumda tek başına yaşamını sürdüremeyen hükümlü toplum güvenliği bakımından ağır ve somut tehlike oluşturmamaktadır. Resmî sağlık kuruluşunda infazın hayatı için kesin tehlike yaratmadığı belirlenmiştir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre bu koşullarda hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "İnfazın iyileşinceye kadar geri bırakılması mümkündür."
+  ],
+  "yanlis": [
+   "İnfazın iyileşinceye kadar geri bırakılması zorunludur.",
+   "Geri bırakma için ayrıca kesin hayati tehlike bulunmalıdır.",
+   "Geri bırakma süresi ilk kararda altı ayla sınırlıdır.",
+   "Başvurunun kabulü için engellilik de bulunmalıdır."
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 16. maddesinin altıncı fıkrası, tek başına yaşamını sürdüremeyen ağır hasta bakımından güvenlik değerlendirmesi de uygunsa geri bırakmaya izin verir. Kesin hayati tehlike ikinci fıkradaki zorunlu geri bırakmanın ölçütüdür. Bu olayda karar verme yetkisi vardır ancak kabul zorunlu değildir.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Diğer hastalıklarda cezanın infazına, resmî sağlık kuruluşlarının mahkûmlara ayrılan bölümlerinde devam olunur. Ancak bu durumda bile hapis cezasının infazı, mahkûmun hayatı için kesin bir tehlike teşkil ediyorsa mahkûmun cezasının infazı iyileşinceye kadar geri bırakılır. (6) (Ek: 24/1/2013-6411/3 md.) Maruz kaldığı ağır bir hastalık veya engellilik nedeniyle ceza infaz kurumu koşullarında hayatını yalnız idame ettiremeyen ve toplum güvenliği bakımından ağır ve somut tehlike oluşturmayacağı değerlendirilen mahkûmun cezasının infazı üçüncü fıkrada belirlenen usule göre iyileşinceye kadar geri bırakılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85123"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-033",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 16/A/1",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "16/A",
+    "fikra": "1"
+   }
+  ],
+  "soru": "Çocuğunun ağır hastalığı nedeniyle cezasının infazı ertelenen kadın hükümlüye Cumhuriyet savcısı düzenli başvuru yükümlülüğü getirmiştir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre seçilen bu yükümlülüğün yanında savcı hangi yükümlülüğü __ayrıca__ koymak zorundadır?**",
+  "dogru": [
+   "Yurt dışına çıkmamak"
+  ],
+  "yanlis": [
+   "Belirli bir bölgeyi terk etmemek",
+   "Belirlenen güvenceyi yatırmak",
+   "Konutu terk etmemek",
+   "Belirli yerlere gitmemek"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 16/A maddesi üç seçenekten en az birinin uygulanmasını öngörür. Düzenli başvuru bu koşulu karşıladığından ayrıca güvence istenmesi şart değildir. Yurt dışına çıkma yasağı ise seçeneklerin dışında tutulmuş ve her durumda zorunlu kılınmıştır.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Hükümlü, Cumhuriyet savcısı tarafından erteleme süresi içinde; a) Belirli bir yerleşim bölgesini terk etmemek, b) Belirlenen yerlere, belirtilen süreler içinde düzenli olarak başvurmak, c) Ekonomik durumu göz önünde bulundurularak belirlenen güvence miktarını yatırmak, yükümlülüklerinden en az birine tâbi tutulur. Hükümlü hakkında ayrıca Cumhuriyet savcısı tarafından yurt dışına çıkamama yükümlülüğü konulur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85125"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-034",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 17/1, 17/6",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "17",
+    "fikra": "1"
+   },
+   {
+    "kanun": "5275",
+    "madde": "17",
+    "fikra": "6"
+   }
+  ],
+  "soru": "Çağrı üzerine gelen beş hükümlü, infaza başlanmadan önce kendi istekleriyle erteleme talep etmiştir. Her birinin tek mahkûmiyeti vardır ve belirtilenler dışında ertelemeye engel bir durum yoktur.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre hangi hükümlünün talebi ceza süresi ve infaz rejimi yönünden kabul edilebilir?**",
+  "dogru": [
+   "Taksirle işlediği suçtan beş yıl hapse mahkûm edilenin"
+  ],
+  "yanlis": [
+   "Kasten işlediği suçtan üç yıl bir ay hapse mahkûm edilenin",
+   "Örgüt faaliyeti çerçevesinde işlediği suçtan iki yıl hapis alanın",
+   "Taksirle işlediği suçtan beş yıl bir ay hapis alanın",
+   "İki yıl hapis cezası için mükerrirlere özgü infaz rejimi uygulananın"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 17. maddesi taksirli suçlarda beş yılı, kasıtlı suçlarda üç yılı da sınırın içine alır. Bir ay fazlası her iki durumda da sınırı aşar. Örgüt faaliyeti kapsamındaki suç ve mükerrirlere özgü rejim ise kısa süreli cezalarda bile bu ertelemeyi engeller.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Kasten işlenen suçlarda üç yıl, taksirle işlenen suçlarda ise beş yıl veya daha az süreli hapis cezalarının infazı, çağrı üzerine gelen hükümlünün istemi üzerine, Cumhuriyet Başsavcılığınca ertelenebilir. (6) Bu madde hükümleri; a) Terör suçları, örgüt faaliyetleri çerçevesinde işlenen suçlar ve cinsel dokunulmazlığa karşı işlenen suçlardan mahkûm olanlar, b) Mükerrirlere özgü infaz rejimi uygulanmasına karar verilenler, c) Disiplin veya tazyik hapsine mahkûm olanlar, hakkında uygulanmaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85131",
+   "KS:85133",
+   "KS:85138",
+   "KS:85141"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-035",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 17/1, 17/2, 17/5",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "17",
+    "fikra": "1"
+   },
+   {
+    "kanun": "5275",
+    "madde": "17",
+    "fikra": "2"
+   },
+   {
+    "kanun": "5275",
+    "madde": "17",
+    "fikra": "5"
+   }
+  ],
+  "soru": "Çağrıya uyan hükümlü, kasten işlediği ve erteleme kapsamındaki bir suçtan aldığı iki yıllık hapis cezası için ilk kez erteleme istemiştir. Başvuruda on sekiz aylık tek bir erteleme talep etmektedir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre hangi işlem mümkündür?**",
+  "dogru": [
+   "Cumhuriyet Başsavcılığının güvence karşılığında bir yıl erteleme vermesi"
+  ],
+  "yanlis": [
+   "Cumhuriyet Başsavcılığının güvence karşılığında tek seferde on sekiz ay erteleme vermesi",
+   "İnfaz hâkimliğinin güvence gösterilmesi şartıyla bir yıl erteleme vermesi",
+   "Hükmü veren mahkemenin tek kararla iki yıl erteleme vermesi",
+   "İnfaz hâkimliğinin güvence aramadan on sekiz ay erteleme vermesi"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 17. maddesine göre başsavcılık, talebin kabulünü güvenceye bağlayabilir. Her karar en çok bir yılı kapsar. İki kez erteleme olanağı, ilk kararla on sekiz ay verilmesine izin vermez.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Kasten işlenen suçlarda üç yıl, taksirle işlenen suçlarda ise beş yıl veya daha az süreli hapis cezalarının infazı, çağrı üzerine gelen hükümlünün istemi üzerine, Cumhuriyet Başsavcılığınca ertelenebilir. (2) Erteleme, her defasında bir yılı geçmemek üzere en fazla iki kez uygulanabilir. (5) Erteleme isteminin kabulü, güvence gösterilmesine veya diğer bir şarta bağlanabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85134",
+   "KS:85136"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-036",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 17/1, 17/4",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "17",
+    "fikra": "1"
+   },
+   {
+    "kanun": "5275",
+    "madde": "17",
+    "fikra": "4"
+   }
+  ],
+  "soru": "İki yıllık hapis cezasının infazına bir kez ara verilen hükümlü, zorunlu ve çok ivedi bir nedenle yeniden başvuracaktır. Hakkında bu yola engel bir durum yoktur.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre hangi seçenekte hem ölümü açıkça belirtilen bir yakın hem de kalan ara verme sayısının üst sınırı doğru gösterilmiştir?**",
+  "dogru": [
+   "Eşinin ölümü nedeniyle bir kez"
+  ],
+  "yanlis": [
+   "Kardeşinin ölümü üzerine bir kez",
+   "Babasının ölümü üzerine iki kez",
+   "Çocuğunun ölümü üzerine iki kez",
+   "Annesinin ölümü üzerine üç kez"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 17. maddesinin dördüncü fıkrasında eş, anne, baba ve çocuk açıkça anılır. Kardeşin listede bulunmaması, diğer zorunlu nedenlerin değerlendirilmesini engellemez. Daha önce bir kez ara verildiği için başsavcılık en fazla bir kez daha ara verebilir.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Kasten işlenen suçlarda üç yıl, taksirle işlenen suçlarda ise beş yıl veya daha az süreli hapis cezalarının infazı, çağrı üzerine gelen hükümlünün istemi üzerine, Cumhuriyet Başsavcılığınca ertelenebilir. (4) Birinci fıkrada belirtilen hapis cezalarının infazına başlanmış olsa bile, hükümlünün yükseköğrenimini bitirebilmesi, ana, baba, eş veya çocuklarının ölümü veya bu kişilerin sürekli hastalık veya malullükleri nedeniyle ailenin ticari faaliyetlerinin yürütülebilmesinin veya tarım topraklarının işlenebilmesinin imkânsız hâle gelmesi veya hükümlünün eş veya çocuklarının sürekli hastalık veya malullükleri nedeniyle bakıma muhtaç olmaları ya da hükümlünün hastalığının sürekli bir tedaviyi gerektirmesi gibi zorunlu ve çok ivedi hâllerde, Cumhuriyet Başsavcılığınca bir yılı geçmeyen sürelerle hapis cezasının infazına ara verilebilir. Ancak bu ara verme iki defadan fazla olamaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85137",
+   "KS:85140"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-037",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 16/A/1, 17/3",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "16/A",
+    "fikra": "1"
+   },
+   {
+    "kanun": "5275",
+    "madde": "17",
+    "fikra": "3"
+   }
+  ],
+  "soru": "Bir hükümlünün cezası kendi istemiyle, bir kadın hükümlünün cezası ise çocuğunun ağır hastalığı nedeniyle ertelenmiştir. Erteleme devam ederken ikisi hakkında da kasten işlenen bir suçtan kamu davası açılmıştır.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre her iki dosyada da nasıl işlem yapılır?**",
+  "dogru": [
+   "Erteleme kaldırılır ve cezanın infazına derhâl geçilir."
+  ],
+  "yanlis": [
+   "Mahkûmiyet hükmünün kesinleşmesine kadar erteleme sürer.",
+   "Erteleme süresi yeni davanın sonuna kadar uzatılır.",
+   "Erteleme kaldırılmadan önce tutuklama kararı beklenir.",
+   "Yeni dava sonuçlanana kadar erteleme süresi durdurulur."
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 16/A ve 17. maddelerinde erteleme nedenleri farklı olsa da kaldırma için aynı aşama esas alınır. Kasıtlı bir suçtan kamu davasının açılması yeterlidir. Yeni dosyada mahkûmiyet veya tutuklama kararı beklenmeden önceki ceza infaz edilir.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Erteleme süresi içinde; hükümlünün ertelemenin amacına veya yükümlülüklere aykırı davrandığının denetimli serbestlik müdürlüğü veya kolluk birimlerince tespit edilmesi, hükümlü hakkında kasten işlenen bir suçtan dolayı kamu davası açılması veya çocuğun iyileşmesi hâlinde, erteleme kararı kaldırılarak ceza derhâl infaz olunur. (3) Erteleme süresi içinde, hükümlü hakkında kasten işlenen bir suçtan dolayı kamu davası açılması hâlinde, erteleme kararı kaldırılarak ceza derhal infaz olunur.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
