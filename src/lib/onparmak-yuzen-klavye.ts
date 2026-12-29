@@ -1,4 +1,5 @@
 // Canlı klavye: sürüklenip ekranda her yere taşınır, büyütülüp küçültülür; yeri cihazda kalır.
+import { ellerAcik, ELLER_AYAR } from './onparmak-sahne';
 const ANAHTAR = '657:onparmak:klavye-konum';
 interface Ayar { x: number | null; y: number | null; w: number | null }
 const EN_AZ = 280, EN_COK = 1400, ADIM = 80;
@@ -31,6 +32,19 @@ export function yuzenKlavye(kap: HTMLElement) {
     arac.append(b);
     return b;
   };
+  const gorunum = document.createElement('select');
+  gorunum.setAttribute('aria-label', 'Klavye görünümü');
+  gorunum.append(new Option('Klavye + eller', '1'), new Option('Yalnız klavye', '0'));
+  gorunum.style.cssText = 'min-height:30px;padding:0 6px;margin-right:auto;border:1px solid var(--color-rule);border-radius:8px;background:var(--color-paper);color:var(--color-ink);font:inherit;font-size:var(--text-sm)';
+  const gorunumYaz = () => { gorunum.value = ellerAcik() ? '1' : '0'; };
+  gorunumYaz();
+  gorunum.addEventListener('change', () => {
+    try { localStorage.setItem(ELLER_AYAR, gorunum.value); } catch { /* gizli pencere */ }
+    document.dispatchEvent(new CustomEvent('op:eller'));
+  });
+  // Üstteki "Eller" düğmesiyle aynı ayar; ikisi birlikte güncellenir.
+  document.addEventListener('op:eller', gorunumYaz);
+  arac.append(gorunum);
   const tasi = dugme('⠿ Taşı', 'Klavyeyi sürükleyip taşıyın (çift tıklayınca yerine döner)');
   tasi.style.cursor = 'move';
   tasi.style.touchAction = 'none';

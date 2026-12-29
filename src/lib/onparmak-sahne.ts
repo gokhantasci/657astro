@@ -268,8 +268,9 @@ export function sahneOlustur(kap: HTMLElement, duzen: KlavyeDuzeni) {
   let ch = '', poz = hedefPoz(duzen, ''), istek = 0, yalnizTus = false;
   function ciz() {
     const w = tuval.clientWidth || 640, dpr = Math.min(2, window.devicePixelRatio || 1);
-    const h = w / SAHNE_ORANI;
-    if (tuval.width !== Math.round(w * dpr)) { tuval.width = Math.round(w * dpr); tuval.height = Math.round(h * dpr); }
+    // Eller kapalıyken tuval klavyenin bittiği yerde biter; altında boşluk kalmaz.
+    const h = ellerAcik() ? w / SAHNE_ORANI : (w / (GENISLIK + 0.5)) * 5.45;
+    if (tuval.width !== Math.round(w * dpr) || tuval.height !== Math.round(h * dpr)) { tuval.width = Math.round(w * dpr); tuval.height = Math.round(h * dpr); }
     const c = tuval.getContext('2d')!;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);

@@ -305,3 +305,19 @@ test('Klavye paneli taşınır, küçülür ve yeri yenilemede korunur', async (
   await klavye.getByRole('button', { name: /yerine ve eski/ }).click();
   await expect(klavye).toHaveCSS('position', 'static');
 });
+
+test('Klavye görünümü yalnız klavye seçilince kısalır ve hatırlanır', async ({ page }) => {
+  await page.goto('/on-parmak-app/sinav/?id=hsk-2027-7&sure=60&mod=imlasiz&klavye=q');
+  await page.locator('[data-op-giris]').focus();
+  const kal = page.locator('[data-op-modal-calisma-btn]');
+  if (await kal.isVisible()) await kal.click();
+  const tuval = page.locator('[data-op-klavye] canvas');
+  const elli = (await tuval.boundingBox())!.height;
+  const secim = page.getByRole('combobox', { name: 'Klavye görünümü' });
+  await secim.selectOption({ label: 'Yalnız klavye' });
+  await expect.poll(async () => (await tuval.boundingBox())!.height).toBeLessThan(elli * 0.75);
+  await page.reload();
+  await expect(secim).toHaveValue('0');
+  await secim.selectOption({ label: 'Klavye + eller' });
+  await expect.poll(async () => (await tuval.boundingBox())!.height).toBeGreaterThan(elli * 0.95);
+});
