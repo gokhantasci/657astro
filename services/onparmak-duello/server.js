@@ -133,6 +133,9 @@ function normalizeImlasiz(s) {
 
 const renk = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : '#1389B8';
 
+// Oyuncu adı serbest yazılamaz: ya sitenin imzalı sıralama adı (bilet) ya da sunucunun verdiği misafir adı.
+const misafirAdi = () => 'Misafir Kâtip ' + (100 + Math.floor(Math.random() * 900));
+
 function clean(s, max = 80) {
   return String(typeof s === 'string' || typeof s === 'number' ? s : '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
 }
@@ -344,7 +347,7 @@ app.post('/api/rooms', (req, res) => {
         ['rest_' + code, {
           id: 'rest_' + code, memberToken,
           clientId: clean(body.clientId || '', 40) || null,
-          name: p?.ad || clean(body.hostName || 'Kurucu', 28) || 'Kurucu',
+          name: p?.ad || misafirAdi(),
           avatar: clean(body.hostAvatar || '⌨️', 16) || '⌨️',
           color: renk(body.hostColor),
           isBot: false,
@@ -409,7 +412,7 @@ app.post('/api/rooms/:code/join', (req, res) => {
   const clientId = clean(req.body?.clientId || '', 40) || null;
   const kisi = oyuncu(req.body?.bilet);
   if (room.meydan && !meydan.katil(kisi,room)) return res.status(403).json({error:'Bu davet geçerli değil veya süresi doldu.'});
-  const name = kisi?.ad || clean(req.body?.name || 'Misafir Kâtip', 28) || 'Misafir Kâtip';
+  const name = kisi?.ad || misafirAdi();
   const avatar = clean(req.body?.avatar || '👨🏻‍💼', 16) || '👨🏻‍💼';
   const color = renk(req.body?.color);
 
@@ -468,7 +471,7 @@ app.post('/api/rooms/:code/chat', (req, res) => {
   if (!text) return res.status(400).json({ ok: false });
   room.chat.push({
     id: Date.now() + Math.random(),
-    name: p?.name || clean(req.body?.name || 'Oyuncu', 28),
+    name: p?.name || 'Oyuncu',
     avatar: p?.avatar || clean(req.body?.avatar || '👤', 16),
     color: renk(p?.color),
     text,
@@ -634,7 +637,7 @@ io.on('connection', (socket) => {
       };
       room.players.set(socket.id, {
         id: socket.id,
-        name: clean(payload?.player?.name || 'Oyuncu', 28) || 'Oyuncu',
+        name: misafirAdi(),
         avatar: clean(payload?.player?.avatar || '⌨️', 4) || '⌨️',
         isBot: false,
         ready: true,
@@ -663,7 +666,7 @@ io.on('connection', (socket) => {
 
     room.players.set(socket.id, {
       id: socket.id,
-      name: clean(payload?.player?.name || 'Oyuncu', 28) || 'Oyuncu',
+      name: misafirAdi(),
       avatar: clean(payload?.player?.avatar || '👤', 4) || '👤',
       isBot: false,
       ready: false,

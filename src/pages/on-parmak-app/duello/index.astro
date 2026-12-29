@@ -45,7 +45,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
           <div class="du-row2">
             <div class="op-alan du-field">
               <label for="duName">Görünen İsim</label>
-              <input id="duName" type="text" maxlength="24" placeholder="Adınız veya rumuz" />
+              <input id="duName" type="text" readonly placeholder="Sıralama adınız" />
+              <button type="button" class="btn btn--quiet btn--kucuk" data-ml-ad-ac>Sıralama adımı seç</button>
             </div>
             <div class="op-alan du-field">
               <label>Avatar ve Renk</label>
@@ -627,23 +628,20 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   let myAvatar = savedProfile.avatar || AVATARS[Math.floor(Math.random() * AVATARS.length)];
   let myColor = savedProfile.color || AV_COLORS[Math.floor(Math.random() * AV_COLORS.length)];
   const nameEl = document.getElementById('duName') as HTMLInputElement;
-  const initialName = (!savedProfile.name || savedProfile.name === 'Misafir Kâtip')
-    ? makeGuestName()
-    : savedProfile.name;
-  if (nameEl) nameEl.value = initialName;
+  // Ad elle yazılmaz: sitenin sıralama adı gelene kadar geçici misafir adı görünür.
+  if (nameEl) nameEl.value = makeGuestName();
 
   const saveProfile = () => localStorage.setItem('657:duello:profil', JSON.stringify({ name: nameEl.value.trim(), avatar: myAvatar, color: myColor }));
   saveProfile();
   function siteAdi(ad:string) {
     nameEl.value = ad;
-    nameEl.readOnly = true;
-    nameEl.title = 'Adınızı üst menüden değiştirebilirsiniz.';
+    saveProfile();
   }
   try {
     const ad = sessionStorage.getItem('657:op-siralama-adi');
     if (ad) siteAdi(ad);
   } catch {}
-  document.addEventListener('op:oyuncu', e => siteAdi((e as CustomEvent<string>).detail));
+  for (const olay of ['op:oyuncu', 'op:siralama-adi']) document.addEventListener(olay, e => siteAdi((e as CustomEvent<string>).detail));
 
   const avHost = document.getElementById('duAvatars')!;
   const colHost = document.getElementById('duColors')!;
