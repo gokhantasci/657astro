@@ -3569,7 +3569,8 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
-   "KS:85644"
+   "KS:85644",
+   "KS:85651"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -3636,6 +3637,553 @@
   "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
   "mevzuatAlinti": "(1) Yatırım ve Finans Ofisinin hizmet birimleri ve görevleri şunlardır: e) Yurtdışı Faaliyetler Dairesi Başkanlığı: 3) (Değişik:RG-28/3/2025-32855-CK-183/15 md.) Ofis ile uluslararası kuruluşlar ve diğer ülkelerin ilgili kurumları arasında bilgi alışverişi sağlamak, ikili ya da çok taraflı işbirliği faaliyetleri gerçekleştirmek, bu kapsamda ilgili mevzuatı çerçevesinde protokoller hazırlamak ve yürütmek. 4) (Ek:RG-28/3/2025-32855-CK-183/15 md.) Uluslararası kuruluşların çalışmalarına katılmak, alınan kararların uygulanmasını takip etmek ve gerekli koordinasyonu sağlamak. 5) (Ek:RG-28/3/2025-32855-CK-183/15 md.) Ofisin görev ve sorumluluk alanına giren konulardaki uluslararası anlaşma, sözleşme ve diğer hukuki metinlerin imzalanması ve/veya onaylanmasına yönelik süreci ilgili kamu kurum ve kuruluşları nezdinde takip etmek. g) Hukuk Müşavirliği: 1) 26/9/2011 tarihli ve 659 sayılı Kanun Hükmünde Kararname hükümlerine göre hukuk birimlerine verilen görevleri yapmak.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cbk-devlet-089",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 31, 28",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "31"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "28"
+   }
+  ],
+  "soru": "Tarihî bir kent için iki çalışma planlanmaktadır. İlkinde kültürel mirastan yararlanılarak kentleşme ve etkin çevre yönetimi stratejileri önerilecek, ikincisinde ise tarihî mirasın korunması ve kültür turizminin geliştirilmesi ele alınacaktır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu çalışmalar __sırasıyla__ hangi politika kurullarının görev alanındadır?**",
+  "dogru": [
+   "Yerel Yönetim ve Afet ile Kültür ve Sanat"
+  ],
+  "yanlis": [
+   "Kültür ve Sanat ile Yerel Yönetim ve Afet",
+   "Yerel Yönetim ve Afet ile Sosyal ve Gençlik",
+   "Tarım ve Gıda ile Kültür ve Sanat",
+   "Kültür ve Sanat ile Eğitim ve Öğretim"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 31. maddesi kültürel mirası kentleşmeye yön vermek için kullanan çalışmayı Yerel Yönetim ve Afet Politikaları Kuruluna bırakır. 28. maddede ise mirasın korunması ve turizm için değerlendirilmesi Kültür ve Sanat Politikaları Kuruluna verilmiştir. Aynı tarihî alanı konu alan iki dosyayı çalışmanın amacı ayırır.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 31 – (1) Yerel Yönetim ve Afet Politikaları Kurulunun görev ve yetkileri şunlardır: g) Türkiye’nin kültürel mirasından beslenerek kentleşme politika önerileri geliştirmek, ı) Etkin bir çevre yönetiminin sağlanması için politika ve strateji önerileri geliştirmek. Madde 28 – (1) Kültür ve Sanat Politikaları Kurulunun görev ve yetkileri şunlardır: a) Kültür ve sanatın toplumun her kesimine yayılması, kültürel ve tarihi mirasımızın korunması ve kültür turizminin geliştirilmesi amacıyla politika önerileri oluşturmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85650",
+   "KS:85661"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-090",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 527/G",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "527/G"
+   }
+  ],
+  "soru": "Yatırım ve Finans Ofisinde üniversiteler ve özel sektörle katılım finans konusunda farkındalık çalışması yapılacaktır. Aynı dönemde Ofisin tanıtım ve destek faaliyetlerinde izleyeceği stratejiler belirlenecektir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu iki işi __sırasıyla__ hangi daire başkanlıkları yürütür?**",
+  "dogru": [
+   "Finans ve Strateji"
+  ],
+  "yanlis": [
+   "Strateji ve Finans",
+   "Finans ve İletişim",
+   "İletişim ve Strateji",
+   "Yurtdışı Faaliyetler ve Finans"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 527/G maddesinin (d) bendi katılım finans alanındaki iş birliğini Finans Dairesine verir. Aynı maddenin (c) bendinde Ofisin tanıtım ve destek stratejilerini belirleme görevi Strateji Dairesine aittir. İlk işin bir farkındalık çalışması olması onu kurumsal iletişim görevine dönüştürmez.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Yatırım ve Finans Ofisinin hizmet birimleri ve görevleri şunlardır: c) Strateji Dairesi Başkanlığı: 2) Ofisin tanıtım ve destek faaliyetlerinde izleyeceği stratejileri belirlemek. d) (Ek:RG-28/3/2025-32855-CK-183/15 md.) Finans Dairesi Başkanlığı: 3) Yeni finansal araçların sisteme kazandırılması, finansal ürün geliştirilmesi ve çeşitliliğin artırılması yönünde çalışmalar yapmak. 6) Katılım finansın geliştirilmesi ve katılım finansa yönelik farkındalığın artırılması amacıyla kamu kurum ve kuruluşları, özel sektör, üniversiteler ve sivil toplum kuruluşları arasında işbirliğini artırmak, bu alanda koordinasyonu sağlamak, ulusal ve uluslararası faaliyetler gerçekleştirmek, bu tür faaliyetlerde yer almak ve bu faaliyetleri desteklemek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85652",
+   "KS:85663"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-091",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 511",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "511"
+   }
+  ],
+  "soru": "Bir birim Türkiye’yi uluslararası bir kuruluşta temsil ederek bu kuruluşla ilişkileri geliştirmektedir. Bir diğeri bulunduğu ülkede vatandaşların haklarını korumakta ve bu haklarla ilgili idari, ticari ve hukuki işlemleri yürütmektedir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu görevler __sırasıyla__ hangi birimlere verilmiştir?**",
+  "dogru": [
+   "Daimi temsilcilikler ve temsilcilikler, konsolosluklar"
+  ],
+  "yanlis": [
+   "Elçilik niteliğindeki dış temsilcilikler, konsolosluklar",
+   "Daimi temsilcilikler ve temsilcilikler, ihtisas birimleri",
+   "Konsolosluklar, elçilik niteliğindeki dış temsilcilikler",
+   "İhtisas birimleri, daimi temsilcilikler ve temsilcilikler"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 511. maddesinin (b) bendi milletlerarası kuruluşlarla ilişkileri daimi temsilciliklere ve temsilciliklere verir. Elçilikler de vatandaşların haklarını korur. İkinci görevde idari, ticari ve hukuki işlemlerin birlikte belirtilmesi (c) bendindeki konsoloslukları gösterir.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 511 – (1) Yurtdışı teşkilatından; a) Elçilik niteliğindeki dış temsilciliklerin görevleri şunlardır: 1) Kuruldukları veya akredite edildikleri Devlet nezdinde Türkiye Cumhuriyetini temsil etmek, 2) Türkiye Cumhuriyetinin ve vatandaşlarının, hak ve menfaatlerini korumak ve takip etmek, b) Daimi temsilciliklerin ve temsilciliklerin görevleri şunlardır: 1) Milletlerarası kuruluşlarda Türkiye Cumhuriyetini temsil etmek, Devletin menfaatlerini korumak ve takip etmek, 2) Bu kuruluşlar ile temas ve görüşmeler yapmak, kuruluşlardaki gelişme ve eğilimler hakkında bilgi toplamak, değerlendirmek ve sonuçları ile birlikte merkeze iletmek, 3) Kuruluşlar ile Türkiye Cumhuriyeti arasındaki münasebetleri geliştirmek, c) Konsolosluklar, bulundukları ülkelerde Türkiye Cumhuriyetinin ve vatandaşlarının hak ve menfaatlerini korurlar ve bunlarla ilgili idari, ticari ve hukuki işlemleri yürütürler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85653",
+   "KS:85665"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-092",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 527/F",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "527/F"
+   }
+  ],
+  "soru": "Yatırım ve Finans Ofisine kendi görev alanında düzenlenecek uluslararası bir seminer için teknik destek ve maddi katkı talebi gelmiştir. Ofisin bu tür toplantılara ne tür katkılar sunabileceği tartışılmaktadır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre Ofisin yetkisini hangi ifade doğru açıklar?**",
+  "dogru": [
+   "Teknik ve maddi katkı sağlayabilir, seminer de düzenleyebilir."
+  ],
+  "yanlis": [
+   "Teknik katkı sağlayabilir ancak maddi destek için yetkisi yoktur.",
+   "Maddi katkı sağlayabilir ancak toplantının düzenlenmesini üstlenemez.",
+   "Ulusal seminerleri düzenleyebilir, uluslararası olanlara katılamaz.",
+   "Toplantıya katılabilir ancak düzenleyicilere destek veremez."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 527/F maddesinin (f) bendi Ofise görev alanındaki toplantıları düzenleme, destekleme ve bunlara katılma yetkisi tanır. Katkı hem teknik hem mali olabilir. Seminerin uluslararası olması bu imkânları daraltmaz.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Yatırım ve Finans Ofisinin görevleri şunlardır: f) Görev alanına giren konularda ulusal ve uluslararası kongre, seminer ve benzeri toplantılara teknik ve maddi katkı sağlamak, desteklemek, düzenlemek ve bunlara katılmak.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85654"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-093",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 527/G",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "527/G"
+   }
+  ],
+  "soru": "Yatırım ve Finans Ofisinde desteklenen bir yatırımın kamu kurumlarındaki işlemleri izlenecektir. Ayrı bir dosyada özelleştirme programındaki bir proje için yardım isteyen yatırımcının destek süreci yönetilecektir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre dosyalar __sırasıyla__ hangi daire başkanlıklarına aittir?**",
+  "dogru": [
+   "Yatırımcı Hizmetleri ve Kamu-Özel Sektör İşbirliği"
+  ],
+  "yanlis": [
+   "Kamu-Özel Sektör İşbirliği ve Yatırımcı Hizmetleri",
+   "Yatırımcı Hizmetleri ve Yurtdışı Faaliyetler",
+   "Yönetim Hizmetleri ve Kamu-Özel Sektör İşbirliği",
+   "Kamu-Özel Sektör İşbirliği ve Yurtdışı Faaliyetler"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 527/G maddesinin (ç) bendi desteklenen projelerin kamu kurumlarında takibini Yatırımcı Hizmetlerine verir. Özelleştirme kapsamındaki projeler için yatırımcı desteğini ise (b) bendine göre Kamu-Özel Sektör İşbirliği Dairesi yönetir. İkinci dosyada belirleyici olan projenin özelleştirme programına alınmasıdır.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Yatırım ve Finans Ofisinin hizmet birimleri ve görevleri şunlardır: b) Kamu-Özel Sektör İşbirliği Dairesi Başkanlığı: 2) Kamu-özel sektör işbirliği projeleri ile özelleştirme programı kapsamındaki projeler için destek talebinde bulunan yatırımcıların destek süreçlerini yönetmek. ç) Yatırımcı Hizmetleri Dairesi Başkanlığı: 2) Ofis tarafından desteklenen yatırım projelerini ilgili kamu kurum ve kuruluşları nezdinde takip etmek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85655",
+   "KS:85667"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-094",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 10, 8, 7, 9",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "10"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "8"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "7"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "9"
+   }
+  ],
+  "soru": "Cumhurbaşkanlığında 5018 ve 5436 sayılı kanunlar uyarınca mali hizmetleri yürüten genel müdürlük, bir bina kiralanması ve donanım satın alınması işlemlerini de üstlenmiştir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre hangi iş aynı genel müdürlüğe verilmiştir?**",
+  "dogru": [
+   "Merkez teşkilatının taşınır ve taşınmaz işlemlerini yürütmek"
+  ],
+  "yanlis": [
+   "Üst kademe yöneticilerinin sicil özetlerini ve biyografilerini tutmak",
+   "Bakanlıkların mevzuat taslaklarını Cumhurbaşkanı Programı yönünden incelemek",
+   "Olağanüstü hâl ilanına dayanak oluşturan konularda bilgi derlemek",
+   "Milletlerarası anlaşmaların Meclise gönderilmesi için işlem yapmak"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 10. maddesi satın alma, kiralama ve mali işleri aynı genel müdürlüğe verir. Aynı maddenin (c) bendine göre merkez teşkilatının mal kayıtlarını da Destek ve Mali Hizmetler birimi tutar. 8. maddede düzenlenen yönetici sicilleri ise mal kayıtlarından ayrı bir personel görevidir.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 10 – (1) Destek ve Mali Hizmetler Genel Müdürlüğünün görevleri şunlardır: a) 5018 sayılı Kanun hükümleri çerçevesinde, Cumhurbaşkanlığının kiralama ve satın alma işlerini yürütmek, temizlik, aydınlatma, ısıtma, onarım, taşıma ve benzeri hizmetleri yapmak veya yaptırmak, b) 5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu, 22/12/2005 tarihli ve 5436 sayılı Kanunun 15 inci maddesi ve diğer mevzuatla strateji geliştirme ve malî hizmetler birimlerine verilen görevleri yapmak, c) Cumhurbaşkanlığı Merkez Teşkilatı taşınır ve taşınmazlarına ilişkin işlemleri ilgili mevzuat çerçevesinde yürütmek, Madde 8 – (1) Personel ve Prensipler Genel Müdürlüğünün görevleri şunlardır: f) Devletin sevk ve idaresinde görevli üst kademe yöneticileri hakkında (…), sicil özetlerini ve biyografilerini tutmak, Madde 7 – (1) Hukuk ve Mevzuat Genel Müdürlüğünün görevleri şunlardır: e) Bakanlıklar ile kamu kurum ve kuruluşlarınca hazırlanan mevzuat taslaklarını; Anayasaya, kanunlara, Cumhurbaşkanlığı kararnamelerine, genel hukuk kurallarına, Cumhurbaşkanı Programına uygunluğu açısından incelemek, Madde 9 – (1) Güvenlik İşleri Genel Müdürlüğünün görevleri şunlardır: b) Olağanüstü hâl ilan edilen bölgelerde, olağanüstü hâl ilanına esas olan konularda bilgileri derlemek, değerlendirmek ve bu hususlarda koordinasyonu sağlamak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85656",
+   "KS:85662",
+   "KS:85666"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-095",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 28, 30",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "28"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "30"
+   }
+  ],
+  "soru": "Yurt dışında yaşayan Türk vatandaşlarının sorunlarını saptayan bir çalışma ekibi, soydaş ve akraba topluluklarla ilişkilerin geliştirilmesi için strateji hazırlığına da katkıda bulunacaktır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu iki çalışmanın birlikte yürütülmesi hangi politika kurulunun görevleri arasındadır?**",
+  "dogru": [
+   "Kültür ve Sanat Politikaları Kurulu"
+  ],
+  "yanlis": [
+   "Güvenlik ve Dış Politikalar Kurulu",
+   "Sosyal ve Gençlik Politikaları Kurulu",
+   "Yerel Yönetim ve Afet Politikaları Kurulu",
+   "Eğitim ve Öğretim Politikaları Kurulu"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 28. maddesi yurt dışındaki vatandaşların sorunlarının tespitiyle soydaş topluluklarla ilişkileri aynı kurula verir. Bu kurul Kültür ve Sanat Politikaları Kuruludur. 30. maddede Sosyal ve Gençlik Politikaları Kuruluna verilen göçmen sorunları göreviyle bu özel çalışma karıştırılmamalıdır.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 28 – (1) Kültür ve Sanat Politikaları Kurulunun görev ve yetkileri şunlardır: a) Kültür ve sanatın toplumun her kesimine yayılması, kültürel ve tarihi mirasımızın korunması ve kültür turizminin geliştirilmesi amacıyla politika önerileri oluşturmak, b) Yurtdışında yaşayan Türk vatandaşlarının sorunlarının tespiti, soydaş ve akraba topluluklarla sosyal, kültürel, iktisadî ve diğer alanlarda ilişkilerin korunup geliştirilmesine yönelik stratejilerin belirlenmesine yardımcı olmak. Madde 30 – (1) Sosyal ve Gençlik Politikaları Kurulunun görev ve yetkileri şunlardır: h) Göç ve göçmen sorunlarının çözümüne ilişkin politika önerileri geliştirmek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85657"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-096",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 7, 27",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "7"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "27"
+   }
+  ],
+  "soru": "Bir bakanlığın hazırladığı düzenleme taslağı hem üst hukuk kurallarına hem Cumhurbaşkanı Programına uygunluk bakımından incelenecektir. Ayrıca bir milletlerarası anlaşmanın kanunla uygun bulunması için TBMM Başkanlığına gönderilmesine yönelik işlemler yapılacaktır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre Genel Sekreterlikte her iki dosyayı hangi birim yürütür?**",
+  "dogru": [
+   "Hukuk ve Mevzuat Genel Müdürlüğü"
+  ],
+  "yanlis": [
+   "Personel ve Prensipler Genel Müdürlüğü",
+   "Destek ve Mali Hizmetler Genel Müdürlüğü",
+   "Güvenlik İşleri Genel Müdürlüğü",
+   "Koruma Hizmetleri Genel Müdürlüğü"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 7. maddesinin (d) ve (e) bentleri anlaşmanın Meclise iletilmesiyle taslağın uygunluk incelemesini Hukuk ve Mevzuat birimine verir. Burada somut bir metin üzerinde işlem yapılır. 27. maddede hukuk sistemine ilişkin reform önermek ise politika kurulunun görevidir.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 7 – (1) Hukuk ve Mevzuat Genel Müdürlüğünün görevleri şunlardır: d) Milletlerarası anlaşmaların kanunla uygun bulunması için TBMM Başkanlığına gönderilmesine ilişkin işlemleri yapmak, e) Bakanlıklar ile kamu kurum ve kuruluşlarınca hazırlanan mevzuat taslaklarını; Anayasaya, kanunlara, Cumhurbaşkanlığı kararnamelerine, genel hukuk kurallarına, Cumhurbaşkanı Programına uygunluğu açısından incelemek, Madde 27 – (1) Hukuk Politikaları Kurulunun görev ve yetkileri şunlardır: c) Ulusal ihtiyaçlar ve evrensel ilkeler gözönünde tutularak hukuk sisteminin iyileştirilmesi ve mevzuatın güncellenmesine yönelik reform önerilerinde bulunmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85658",
+   "KS:85668"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-097",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 23",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "23"
+   }
+  ],
+  "soru": "Sanayinin ithalata bağımlılığını azaltacak programlar üzerinde çalışan bir politika kurulundan endüstri bölgelerinin kurulacağı alanlara ilişkin çalışma da istenmiştir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu kurulun sanayi ürünleriyle ilgili diğer görevi hangisidir?**",
+  "dogru": [
+   "Güvenlik ve denetim politikasına yönelik çalışma yapmak"
+  ],
+  "yanlis": [
+   "Piyasaya sunulacak ürünlerin teknik uygunluğunu belgelendirmek",
+   "Ürün güvenliğine ilişkin idari para cezalarını karara bağlamak",
+   "Üretici firmaların ithalat izinlerini sonuçlandırmak",
+   "Sanayi tesislerine faaliyet ruhsatı düzenlemek"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 23. maddesinin (ğ) bendi, sanayide rekabet gücü ve endüstri bölgeleriyle ilgili çalışmaları Bilim, Teknoloji ve Yenilik Kuruluna verir. Kurul ürün güvenliği ve denetimi konusunda politika hazırlığı yapar. Belirli bir ürünün uygunluğunu belgelendirme yetkisi bu görevden çıkmaz.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 23 – (1) Bilim, Teknoloji ve Yenilik Politikaları Kurulunun görev ve yetkileri şunlardır: ğ) Sanayimizin ithalat bağımlılığını azaltacak, rekabet gücünü artıracak programların hayata geçirilmesi ile sanayi ürünleri güvenliği ve denetimi politikasının ve endüstri bölgeleri kurulacak alanların belirlenmesi amacıyla çalışmalar yürütmek,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85659"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-098",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 8, 10, 7, 9",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "8"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "10"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "7"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "9"
+   }
+  ],
+  "soru": "Cumhurbaşkanlığı Genel Sekreterliğinde üst kademe yöneticilerinin biyografileri ve sicil özetleri derlenecektir. Aynı yöneticilerin hizmet içi eğitim işlemleri için de bir dosya açılmıştır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre dosyaların görevli genel müdürlüklere dağılımı nasıl olmalıdır?**",
+  "dogru": [
+   "İki dosya da Personel ve Prensipler Genel Müdürlüğüne gider."
+  ],
+  "yanlis": [
+   "Sicil dosyası Personel ve Prensiplere, eğitim dosyası Destek ve Mali Hizmetlere gider.",
+   "İki dosya da Destek ve Mali Hizmetler Genel Müdürlüğüne gider.",
+   "Sicil dosyası Hukuk ve Mevzuata, eğitim dosyası Personel ve Prensiplere gider.",
+   "İki dosya da Güvenlik İşleri Genel Müdürlüğüne gider."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 8. maddesinin (f) bendi yönetici kayıtlarını, (g) bendi ise aynı yöneticilerin hizmet içi eğitimini düzenler. İki işi de Personel ve Prensipler birimi yürütür. Merkez teşkilatına ait taşınmazların kaydı 10. madde kapsamında ayrı bir idari iştir.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 8 – (1) Personel ve Prensipler Genel Müdürlüğünün görevleri şunlardır: f) Devletin sevk ve idaresinde görevli üst kademe yöneticileri hakkında (…), sicil özetlerini ve biyografilerini tutmak, g) Üst kademe yöneticilerinin hizmet içi eğitimiyle ilgili işlemleri yapmak, Madde 10 – (1) Destek ve Mali Hizmetler Genel Müdürlüğünün görevleri şunlardır: c) Cumhurbaşkanlığı Merkez Teşkilatı taşınır ve taşınmazlarına ilişkin işlemleri ilgili mevzuat çerçevesinde yürütmek, Madde 7 – (1) Hukuk ve Mevzuat Genel Müdürlüğünün görevleri şunlardır: d) Milletlerarası anlaşmaların kanunla uygun bulunması için TBMM Başkanlığına gönderilmesine ilişkin işlemleri yapmak, Madde 9 – (1) Güvenlik İşleri Genel Müdürlüğünün görevleri şunlardır: b) Olağanüstü hâl ilan edilen bölgelerde, olağanüstü hâl ilanına esas olan konularda bilgileri derlemek, değerlendirmek ve bu hususlarda koordinasyonu sağlamak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85660"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-099",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 27, 7",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "27"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "7"
+   }
+  ],
+  "soru": "Hukuk sistemini iyileştirmek ve mevzuatı güncellemek üzere reform önerileri geliştiren kurul, yeni araştırma programına bir konu daha ekleyecektir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre hangi araştırma bu kurulun görevleri arasında açıkça sayılmıştır?**",
+  "dogru": [
+   "Suç oranlarını azaltmaya yönelik araştırmalar"
+  ],
+  "yanlis": [
+   "Afet riski taşıyan yapıların dönüşümüyle ilgili araştırmalar",
+   "Gençlerin sosyal gelişimini destekleyen araştırmalar",
+   "Kamu yönetimini geliştirecek tedbirlere ilişkin araştırmalar",
+   "Akıllı şehircilik stratejilerine yönelik araştırmalar"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 27. maddesi Hukuk Politikaları Kuruluna reform önerileri geliştirme ve suç oranlarının düşürülmesini araştırma görevlerini verir. Bu çalışma belirli bir taslağın hukuka uygunluğunu incelemekten farklıdır. Bakanlık taslaklarının somut incelemesi 7. madde kapsamında Hukuk ve Mevzuat birimindedir.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 27 – (1) Hukuk Politikaları Kurulunun görev ve yetkileri şunlardır: c) Ulusal ihtiyaçlar ve evrensel ilkeler gözönünde tutularak hukuk sisteminin iyileştirilmesi ve mevzuatın güncellenmesine yönelik reform önerilerinde bulunmak, ç) Haklar ve hak ihlalleri ile ilgili araştırmalarda bulunmak ve ihlallerin önlenmesine yönelik çözüm yolları aramak ve önerilerde bulunmak. d) Suç oranlarının azaltılmasına yönelik araştırmalar yapmak, Madde 7 – (1) Hukuk ve Mevzuat Genel Müdürlüğünün görevleri şunlardır: e) Bakanlıklar ile kamu kurum ve kuruluşlarınca hazırlanan mevzuat taslaklarını; Anayasaya, kanunlara, Cumhurbaşkanlığı kararnamelerine, genel hukuk kurallarına, Cumhurbaşkanı Programına uygunluğu açısından incelemek,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85664",
+   "KS:85669"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-100",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 31, 23",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "31"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "23"
+   }
+  ],
+  "soru": "Bir politika kurulu, akıllı şehircilik üzerine araştırma yaparken afet riski taşıyan yapıların dönüştürülmesi konusunda da strateji önerileri geliştirecektir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu çalışmalar ile endüstri bölgelerinin kurulacağı alanları belirlemeye yönelik çalışmalar __sırasıyla__ hangi politika kurullarına aittir?**",
+  "dogru": [
+   "Yerel Yönetim ve Afet ile Bilim, Teknoloji ve Yenilik"
+  ],
+  "yanlis": [
+   "Bilim, Teknoloji ve Yenilik ile Yerel Yönetim ve Afet",
+   "Yerel Yönetim ve Afet ile Ekonomi",
+   "Bilim, Teknoloji ve Yenilik ile Ekonomi",
+   "Güvenlik ve Dış Politikalar ile Bilim, Teknoloji ve Yenilik"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 31. maddesinin (e) ve (ğ) bentleri dönüşüm ve akıllı şehircilik araştırmalarını Yerel Yönetim ve Afet Politikaları Kurulunda birleştirir. Şehircilikte teknoloji kullanılması tek başına görevli kurulu belirlemez. 23. madde endüstri bölgesi için yer seçme çalışmalarını Bilim, Teknoloji ve Yenilik Kuruluna verir.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 31 – (1) Yerel Yönetim ve Afet Politikaları Kurulunun görev ve yetkileri şunlardır: e) (Ek:RG-28/3/2025-32855-CK-183/7 md.) Afet riski altındaki yapıların ve alanların dönüştürülmesi hakkında araştırmalar yaparak strateji önerilerinde bulunmak, ğ) Akıllı şehircilikle ilgili araştırmalar yaparak strateji önerilerinde bulunmak, Madde 23 – (1) Bilim, Teknoloji ve Yenilik Politikaları Kurulunun görev ve yetkileri şunlardır: ğ) Sanayimizin ithalat bağımlılığını azaltacak, rekabet gücünü artıracak programların hayata geçirilmesi ile sanayi ürünleri güvenliği ve denetimi politikasının ve endüstri bölgeleri kurulacak alanların belirlenmesi amacıyla çalışmalar yürütmek,",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cbk-devlet-101",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 527/G",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "527/G"
+   }
+  ],
+  "soru": "Yatırım ve Finans Ofisinde yeni finansal araçlar üzerinde çalışan ekip, sektör verilerini farklı dönemler için incelemiş ve sektörün genel durumuna ilişkin rapor hazırlamıştır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre Finans Dairesi Başkanlığının bu raporu kime sunulmak üzere hazırlaması öngörülür?**",
+  "dogru": [
+   "Cumhurbaşkanına"
+  ],
+  "yanlis": [
+   "Ofis Başkanına",
+   "Hazine ve Maliye Bakanına",
+   "Cumhurbaşkanı yardımcısına",
+   "Strateji ve Bütçe Başkanına"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 527/G maddesinin (d) bendi dönemsel sektör analizlerinden hazırlanan raporun Cumhurbaşkanına sunulmasını öngörür. Raporu hazırlayan dairenin Ofis içinde yer alması, belirtilen muhatabı Ofis Başkanı olarak değiştirmez.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Yatırım ve Finans Ofisinin hizmet birimleri ve görevleri şunlardır: c) Strateji Dairesi Başkanlığı: 2) Ofisin tanıtım ve destek faaliyetlerinde izleyeceği stratejileri belirlemek. d) (Ek:RG-28/3/2025-32855-CK-183/15 md.) Finans Dairesi Başkanlığı: 1) Finansal sektör verilerini temin etmek ve bu verileri farklı periyotlar için analiz ederek finansal sektörün genel durumu ile ilgili Cumhurbaşkanına sunulmak üzere raporlar hazırlamak. 3) Yeni finansal araçların sisteme kazandırılması, finansal ürün geliştirilmesi ve çeşitliliğin artırılması yönünde çalışmalar yapmak. 4) Finansal teknolojiler alanının geliştirilmesi yönünde stratejiler belirlemek, bu stratejiler kapsamında alınan kararların ilgili kamu kurum ve kuruluşları nezdinde uygulanmasını takip etmek ve sonuçlarını Cumhurbaşkanına sunulmak üzere raporlamak.",
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,
