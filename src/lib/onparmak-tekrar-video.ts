@@ -87,7 +87,7 @@ function grafikCiz(c: CanvasRenderingContext2D, o: Ozet, tema: ReturnType<typeof
   c.stroke(yol);
   c.fillStyle = tema.vurgu; c.shadowColor = tema.vurgu; c.shadowBlur = 18;
   c.beginPath(); c.arc(px(yer), py(simdi), 12, 0, Math.PI * 2); c.fill();
-  c.shadowBlur = 0; c.fillStyle = tema.yazi; c.font = '700 28px "Segoe UI", system-ui, sans-serif';
+  c.shadowBlur = 0; c.fillStyle = tema.yazi; c.font = '700 28px "Red Hat Text", system-ui, sans-serif';
   c.textAlign = px(yer) > x + w - 130 ? 'right' : px(yer) < x + 130 ? 'left' : 'center';
   c.fillText(`${Math.round(simdi)} karakter/dk`, px(yer), py(simdi) - 22);
   c.restore();
@@ -99,11 +99,11 @@ function sonucCiz(c: CanvasRenderingContext2D, d: Tekrar, o: Ozet, tema: ReturnT
   c.globalAlpha = giris;
   c.translate(540, 1100); c.scale(0.85 + 0.15 * giris, 0.85 + 0.15 * giris); c.translate(-540, -1100);
   c.textAlign = 'center';
-  c.fillStyle = tema.soluk; c.font = '700 40px "Segoe UI", system-ui, sans-serif';
+  c.fillStyle = tema.soluk; c.font = '700 40px "Red Hat Text", system-ui, sans-serif';
   c.fillText('SONUÇ', 540, 700);
-  c.fillStyle = tema.vurgu; c.font = '800 260px "Segoe UI", system-ui, sans-serif';
+  c.fillStyle = tema.vurgu; c.font = '800 260px "Red Hat Text", system-ui, sans-serif';
   c.fillText(String(d.wpm), 540, 960);
-  c.fillStyle = tema.yazi; c.font = '600 46px "Segoe UI", system-ui, sans-serif';
+  c.fillStyle = tema.yazi; c.font = '600 46px "Red Hat Text", system-ui, sans-serif';
   c.fillText('kelime/dk', 540, 1030);
   const sn = Math.round(o.sure / 1000);
   const satir: [string, string][] = [
@@ -114,8 +114,8 @@ function sonucCiz(c: CanvasRenderingContext2D, d: Tekrar, o: Ozet, tema: ReturnT
   ];
   satir.forEach(([ad, deger], n) => {
     const y = 1180 + n * 100;
-    c.textAlign = 'left'; c.fillStyle = tema.soluk; c.font = '600 44px "Segoe UI", system-ui, sans-serif'; c.fillText(ad, 150, y);
-    c.textAlign = 'right'; c.fillStyle = tema.yazi; c.font = '800 48px "Segoe UI", system-ui, sans-serif'; c.fillText(deger, 930, y);
+    c.textAlign = 'left'; c.fillStyle = tema.soluk; c.font = '600 44px "Red Hat Text", system-ui, sans-serif'; c.fillText(ad, 150, y);
+    c.textAlign = 'right'; c.fillStyle = tema.yazi; c.font = '800 48px "Red Hat Text", system-ui, sans-serif'; c.fillText(deger, 930, y);
   });
   c.restore();
 }
@@ -184,9 +184,9 @@ export function tekrarCizici(tuval: HTMLCanvasElement, d: Tekrar, reels = false)
 
     c.fillStyle = tema.kagit; c.fillRect(0, 0, 1080, 1920);
     c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-    c.fillStyle = tema.vurgu; c.font = '800 54px "Segoe UI", system-ui, sans-serif';
+    c.fillStyle = tema.vurgu; c.font = '800 54px "Red Hat Text", system-ui, sans-serif';
     c.fillText('OnParmak', 70, 150);
-    c.fillStyle = tema.soluk; c.font = '600 34px "Segoe UI", system-ui, sans-serif';
+    c.fillStyle = tema.soluk; c.font = '600 34px "Red Hat Text", system-ui, sans-serif';
     c.textAlign = 'right';
     c.fillText(`${d.duzen.toLocaleUpperCase('tr-TR')} klavye`, 1010, 150);
 
@@ -196,8 +196,8 @@ export function tekrarCizici(tuval: HTMLCanvasElement, d: Tekrar, reels = false)
     const dogruluk = bitti && d.dogruluk !== null ? d.dogruluk : anlik;
     c.textAlign = 'center';
     [[String(karakter), 'karakter', 270], [`%${dogruluk}`, 'doğruluk', 810]].forEach(([deger, ad, x]) => {
-      c.fillStyle = tema.yazi; c.font = '800 140px "Segoe UI", system-ui, sans-serif'; c.fillText(String(deger), Number(x), 360);
-      c.fillStyle = tema.soluk; c.font = '600 36px "Segoe UI", system-ui, sans-serif'; c.fillText(String(ad), Number(x), 420);
+      c.fillStyle = tema.yazi; c.font = '800 140px "Red Hat Text", system-ui, sans-serif'; c.fillText(String(deger), Number(x), 360);
+      c.fillStyle = tema.soluk; c.font = '600 36px "Red Hat Text", system-ui, sans-serif'; c.fillText(String(ad), Number(x), 420);
     });
 
     grafikCiz(c, o, tema, 70, 440, 940, 130, t);
@@ -235,16 +235,16 @@ export function tekrarCizici(tuval: HTMLCanvasElement, d: Tekrar, reels = false)
           c.globalAlpha = 0.35 + 0.65 * ((n + Math.floor(sarma * 9)) % 3) / 2;
           c.beginPath(); c.moveTo(x, 960); c.lineTo(x + 90, 1030); c.lineTo(x, 1100); c.closePath(); c.fill();
         }
-        c.globalAlpha = 1; c.font = '700 48px "Segoe UI", system-ui, sans-serif'; c.fillText('sona sarılıyor', 540, 1210);
+        c.globalAlpha = 1; c.font = '700 48px "Red Hat Text", system-ui, sans-serif'; c.fillText('sona sarılıyor', 540, 1210);
         if (sarma > 0.8) { c.globalAlpha = (sarma - 0.8) * 5; c.fillStyle = '#fff'; c.fillRect(0, 0, 1080, 1920); }
         c.restore();
       }
     }
 
     c.textAlign = 'center'; c.fillStyle = tema.kagit; c.fillRect(0, 1700, 1080, 220);
-    c.fillStyle = tema.yazi; c.font = '700 44px "Segoe UI", system-ui, sans-serif';
+    c.fillStyle = tema.yazi; c.font = '700 44px "Red Hat Text", system-ui, sans-serif';
     c.fillText(bitti ? 'Sen kaç yazarsın?' : '', 540, 1760);
-    c.fillStyle = tema.vurgu; c.font = '700 40px "Segoe UI", system-ui, sans-serif';
+    c.fillStyle = tema.vurgu; c.font = '700 40px "Red Hat Text", system-ui, sans-serif';
     c.fillText('onparmak.657.com.tr', 540, 1830);
   };
 }
@@ -296,13 +296,13 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?
     <h3 style="margin:0 0 8px">Tekrarını izle</h3>
     <canvas style="display:block;width:100%;max-width:320px;margin:0 auto;border:1px solid var(--op-line);border-radius:12px" role="img" aria-label="Denemenin klavye üzerinde tekrarı"></canvas>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
-      <button type="button" class="op-btn-primary" data-tk="ekranda" hidden>▶ Yazdığımı ekranda oynat</button>
-      <button type="button" class="op-btn-primary" data-tk="oynat">▶ Oynat</button>
-      <button type="button" class="op-kb-btn" data-tk="ses" aria-pressed="true">Ses: Açık</button>
-      <button type="button" class="op-kb-btn" data-tk="video">30 sn Reels videosu hazırla</button>
-      <button type="button" class="op-kb-btn" data-tk="paylas" hidden>Paylaş (Instagram Reels vb.)</button>
-      <a class="op-kb-btn" data-tk="indir" hidden style="text-decoration:none">Videoyu indir</a>
-      <button type="button" class="op-kb-btn" data-tk="telefon" aria-expanded="false" hidden>📱 Telefondan paylaş</button>
+      <button type="button" class="btn btn--kucuk" data-tk="ekranda" hidden>▶ Yazdığımı ekranda oynat</button>
+      <button type="button" class="btn btn--kucuk" data-tk="oynat">▶ Oynat</button>
+      <button type="button" class="btn btn--quiet btn--kucuk" data-tk="ses" aria-pressed="true">Ses: Açık</button>
+      <button type="button" class="btn btn--quiet btn--kucuk" data-tk="video">30 sn Reels videosu hazırla</button>
+      <button type="button" class="btn btn--quiet btn--kucuk" data-tk="paylas" hidden>Paylaş (Instagram Reels vb.)</button>
+      <a class="btn btn--quiet btn--kucuk" data-tk="indir" hidden style="text-decoration:none">Videoyu indir</a>
+      <button type="button" class="btn btn--quiet btn--kucuk" data-tk="telefon" aria-expanded="false" hidden>📱 Telefondan paylaş</button>
     </div>
     <div data-tk="karekod" hidden style="text-align:center;margin-top:10px"></div>
     <p data-tk="durum" role="status" style="text-align:center;font-size:13px;color:var(--op-muted);margin:8px 0 0">Video cihazınızda hazırlanır; siz paylaşmadıkça hiçbir yere gönderilmez.</p>`;
@@ -374,7 +374,7 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?
     ekranda.hidden = false;
     // Yanında video önizlemesi de durduğundan onun düğmesi adını söyler.
     oynatDug.textContent = '▶ Video önizle';
-    oynatDug.className = 'op-kb-btn';
+    oynatDug.className = 'btn btn--quiet btn--kucuk';
     let bitir: (() => void) | null = null;
     // Sayfada başka bir düğmeye, seçime ya da tuşa dokunmak oynatmayı önce durdurur ve ekranı eski hâline
     // getirir; yakalama aşamasında olduğundan o işlem temiz ekran üzerinde çalışır.
@@ -391,7 +391,7 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?
     yuzen.type = 'button';
     yuzen.textContent = '⏹ Oynatmayı durdur';
     yuzen.dataset.tk = 'yuzen';
-    yuzen.className = 'op-btn-primary';
+    yuzen.className = 'btn btn--kucuk';
     yuzen.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.3)';
     ekranda.onclick = () => {
       if (bitir) { bitir(); return; }

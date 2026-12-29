@@ -227,17 +227,30 @@ function klavyeCiz(ctx: CanvasRenderingContext2D, u: number, duzen: KlavyeDuzeni
 export const ELLER_AYAR = '657:onparmak:eller';
 export function ellerAcik() { try { return localStorage.getItem(ELLER_AYAR) !== '0'; } catch { return true; } }
 
-export function sahneCiz(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, o: { duzen: KlavyeDuzeni; ch: string; poz: Poz; tema: Tema; hatali?: boolean; elsiz?: boolean }) {
+// Her parmağın sabit rengi (sol ve sağ aynı). Koyu temada mavi kullanılmaz.
+const PARMAK_RENGI: Record<string, [string, string]> = {
+  serce: ['#7b3fbf', '#b58cf0'], yuzuk: ['#c2610f', '#f0a054'], orta: ['#1d7a52', '#79e0ac'],
+  isaret: ['#a51236', '#e0506e'], bas: ['#6f6863', '#a8a19b'],
+};
+export function parmakTemasi(tema: Tema, parmak: number): Tema {
+  const ad = ['', 'serce', 'yuzuk', 'orta', 'isaret', 'bas', 'isaret', 'orta', 'yuzuk', 'serce'][parmak];
+  if (!ad) return tema;
+  const vurgu = PARMAK_RENGI[ad][tema === TEMA_KOYU ? 1 : 0];
+  return { ...tema, vurgu, vurguAcik: vurgu + '55' };
+}
+
+export function sahneCiz(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, o: { duzen: KlavyeDuzeni; ch: string; poz: Poz; tema: Tema; hatali?: boolean; elsiz?: boolean; yalnizTus?: boolean }) {
   const u = w / (GENISLIK + 0.5);
   const aktif = o.ch ? tusBul(o.duzen, o.ch) : undefined;
   ctx.save();
   ctx.translate(x + u * 0.25, y + u * 0.2);
   ctx.beginPath(); ctx.rect(-u * 0.25, -u * 0.2, w, u * (YUKSEKLIK + 0.3)); ctx.clip();
-  klavyeCiz(ctx, u, o.duzen, aktif, o.tema, !!o.hatali);
-  const parmak = aktif ? aktif.parmak : 0;
+  const tema = parmakTemasi(o.tema, aktif?.parmak ?? 0);
+  klavyeCiz(ctx, u, o.duzen, aktif, tema, !!o.hatali);
+  const parmak = aktif && !o.yalnizTus ? aktif.parmak : 0;
   if (!o.elsiz) {
-    elCiz(ctx, u, o.poz, false, parmak, o.tema, !!o.hatali);
-    elCiz(ctx, u, o.poz, true, parmak, o.tema, !!o.hatali);
+    elCiz(ctx, u, o.poz, false, parmak, tema, !!o.hatali);
+    elCiz(ctx, u, o.poz, true, parmak, tema, !!o.hatali);
   }
   ctx.restore();
 }
@@ -250,7 +263,7 @@ export function sahneOlustur(kap: HTMLElement, duzen: KlavyeDuzeni) {
   tuval.dataset.elTuval = '';
   kap.replaceChildren(tuval);
   requestAnimationFrame(() => document.dispatchEvent(new CustomEvent('op:eller'))); // Eller düğmesi görünsün.
-  let ch = '', poz = hedefPoz(duzen, ''), istek = 0;
+  let ch = '', poz = hedefPoz(duzen, ''), istek = 0, yalnizTus = false;
   function ciz() {
     const w = tuval.clientWidth || 640, dpr = Math.min(2, window.devicePixelRatio || 1);
     const h = w / SAHNE_ORANI;
@@ -258,11 +271,11 @@ export function sahneOlustur(kap: HTMLElement, duzen: KlavyeDuzeni) {
     const c = tuval.getContext('2d')!;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);
-    sahneCiz(c, 0, 0, w, { duzen, ch, poz, tema: temaSec(), elsiz: !ellerAcik() });
+    sahneCiz(c, 0, 0, w, { duzen, ch, poz, tema: temaSec(), elsiz: !ellerAcik(), yalnizTus });
   }
   document.addEventListener('op:eller', () => { if (tuval.isConnected) ciz(); });
   function adim() {
-    const hedef = hedefPoz(duzen, ch);
+    const hedef = hedefPoz(duzen, yalnizTus ? '' : ch);
     const az = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     poz = pozKaydir(poz, hedef, az ? 1 : 0.45);
     ciz();
@@ -270,8 +283,9 @@ export function sahneOlustur(kap: HTMLElement, duzen: KlavyeDuzeni) {
     istek = uzak ? requestAnimationFrame(adim) : 0;
   }
   return {
-    goster(yeni: string) {
+    goster(yeni: string, parmaksiz = false) {
       ch = yeni;
+      yalnizTus = parmaksiz;
       if (!istek) istek = requestAnimationFrame(adim);
     },
   };

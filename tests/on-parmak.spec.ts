@@ -271,3 +271,16 @@ test.describe('On Parmak Klavye Sınavı arayüzü ve entegrasyonu', () => {
     }
   }
 });
+
+test('Yardım "Bekleyince" seçilince ipucu önce gizlenir, duraksayınca gelir', async ({ page }) => {
+  await page.goto('/on-parmak-app/sinav/?id=hsk-2027-7&sure=60&mod=imlasiz&klavye=q');
+  await page.locator('[data-op-giris]').focus();
+  const kal = page.locator('[data-op-modal-calisma-btn]');
+  if (await kal.isVisible()) await kal.click();
+  const ipucu = page.locator('[data-op-parmak-ipucu]');
+  await page.locator('[data-op-alt-yardim]').selectOption('bekleyince');
+  await expect(ipucu).toHaveText('Duraksarsanız tuş ve parmak gösterilir.');
+  await expect(ipucu).toContainText('Parmak:', { timeout: 5000 });
+  await page.locator('[data-op-alt-yardim]').selectOption('kapali');
+  await expect(ipucu).toHaveText('Yardım kapalı.');
+});

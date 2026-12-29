@@ -355,6 +355,9 @@ if (root) {
   const elSinavTamEkranSec = elTamEkranOnay?.querySelector<HTMLSelectElement>('[data-op-sinav-tamekran-sec]');
   const elSanalKlavye = root.querySelector<HTMLElement>('[data-op-klavye]')!;
   let sahne: ReturnType<typeof sahneOlustur> | null = null;
+  const YARDIM_AYAR = '657:onparmak:yardim';
+  let yardim = (() => { try { return localStorage.getItem(YARDIM_AYAR) || 'surekli'; } catch { return 'surekli'; } })();
+  let yardimZamanlayici: number[] = [];
   const elParmakIpucu = root.querySelector<HTMLElement>('[data-op-parmak-ipucu]')!;
   const VARSAYILAN_PLACEHOLDER = elGiris.placeholder;
 
@@ -885,14 +888,31 @@ if (root) {
         nextChar = ' ';
       }
     }
-    eller.goster(nextChar, klavyeDuzeni);
-    sahne?.goster(nextChar);
-    if (!nextChar || elSanalKlavye.hidden) return;
-    const satirlar = klavyeDuzeni === 'q' ? KLAVYE_Q : klavyeDuzeni === 'e' ? KLAVYE_E : KLAVYE_F;
-    const tanim = satirlar.flat().find((x) => x.ch === nextChar);
-    if (tanim && elParmakIpucu) {
-      elParmakIpucu.textContent = `Sıradaki tuş: "${nextChar === ' ' ? 'BOŞLUK' : nextChar.toLocaleUpperCase('tr-TR')}" · Parmak: ${PARMAK_ADLARI[tanim.parmak]}`;
+    yardimZamanlayici.forEach((z) => window.clearTimeout(z));
+    yardimZamanlayici = [];
+    // Aşama 0: ipucu yok, 1: yalnız tuş, 2: tuş ve parmak.
+    const goster = (asama: 0 | 1 | 2) => {
+      eller.goster(asama === 2 ? nextChar : '', klavyeDuzeni);
+      sahne?.goster(asama ? nextChar : '', asama === 1);
+      if (!elParmakIpucu || !nextChar || elSanalKlavye.hidden) return;
+      const satirlar = klavyeDuzeni === 'q' ? KLAVYE_Q : klavyeDuzeni === 'e' ? KLAVYE_E : KLAVYE_F;
+      const tanim = satirlar.flat().find((x) => x.ch === nextChar);
+      const tus = `Sıradaki tuş: "${nextChar === ' ' ? 'BOŞLUK' : nextChar.toLocaleUpperCase('tr-TR')}"`;
+      if (!asama) elParmakIpucu.textContent = yardim === 'kapali' ? 'Yardım kapalı.' : 'Duraksarsanız tuş ve parmak gösterilir.';
+      else if (tanim) elParmakIpucu.textContent = asama === 1 ? tus : `${tus} · Parmak: ${PARMAK_ADLARI[tanim.parmak]}`;
+    };
+    if (yardim !== 'bekleyince') {
+      goster(yardim === 'kapali' ? 0 : 2);
+      return;
     }
+    goster(0);
+    // Eşik kişinin kendi hızından gelir; hızlı yazanda titreşmesin diye alt sınır var.
+    const sureler = tusVuruslari.slice(-40).map((v) => v.dtMs).filter(Boolean).sort((a, b) => a - b);
+    const orta = sureler[sureler.length >> 1] ?? 400;
+    yardimZamanlayici = [
+      window.setTimeout(() => goster(1), Math.max(800, orta * 1.5)),
+      window.setTimeout(() => goster(2), Math.max(1800, orta * 3)),
+    ];
   }
 
   function bilgiBadgeGuncelle(mesaj?: string) {
@@ -3439,6 +3459,13 @@ if (root) {
   }
   if (elAltKlavye) elAltKlavye.value = klavyeDuzeni;
   elAltKlavye?.addEventListener('change', () => elHizliKlavyeBtns.find((b) => b.dataset.opHizliKlavye === elAltKlavye.value)?.click());
+  const elAltYardim = root.querySelector<HTMLSelectElement>('[data-op-alt-yardim]');
+  if (elAltYardim) elAltYardim.value = yardim;
+  elAltYardim?.addEventListener('change', () => {
+    yardim = elAltYardim.value;
+    try { localStorage.setItem(YARDIM_AYAR, yardim); } catch { /* gizli pencerede saklanamaz */ }
+    siradakiTusuVurgula();
+  });
   root.querySelector('[data-op-alt-rastgele]')?.addEventListener('click', () => elBaskaMetin?.click());
 
   elHizliBaslat?.addEventListener('click', () => {
