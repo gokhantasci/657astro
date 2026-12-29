@@ -4,9 +4,11 @@
 
 Bu dosya, bir ajanın yarım bıraktığı GYS işini başka bir ajanın kaldığı yerden sürdürebilmesi için tutulur.
 Sayılar için önce `docs/gys-durum.md` (otomatik üretilir), ayrıntı ve karar için bu dosya okunur.
-Son güncelleme: 2026-12-30 (Adalet, temel haklar ve yargı)
+Son güncelleme: 2026-12-30 (Adalet, basın ve anayasa yargısı)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. 21.019 soru pasif.
 
 - 30.12.2026 · Etkin toplam 18.414 olarak kaldı. 21.013 soru pasif.
 
@@ -226,6 +228,8 @@ Son güncelleme: 2026-12-30 (Adalet, temel haklar ve yargı)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 30.12.2026 · [KS 86269–86280](gys-daimi/2026-12-30-anayasa-86269-86280.md) aralığında 12 arşiv sorusu puanlandı. Yedi mevcut soruya kaynak eklendi, beş uyarlama ve bir özgün vaka üretildi.
+
 - 30.12.2026 · [KS 86257–86268](gys-daimi/2026-12-30-anayasa-86257-86268.md) aralığında 12 arşiv sorusu puanlandı. Yedi mevcut soruya kaynak eklendi, dört uyarlama ve bir özgün vaka üretildi. Kamulaştırma sorusu aynı kimlikle yenilendi.
 
 - 30.12.2026 · [KS 86245–86256](gys-daimi/2026-12-30-anayasa-86245-86256.md) aralığında 12 arşiv sorusu puanlandı. Sekiz bağlantı, dört uyarlama ve bir özgün vaka eklendi.
@@ -436,6 +440,8 @@ Son güncelleme: 2026-12-30 (Adalet, temel haklar ve yargı)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 30.12.2026 · KS 86281 ile ispat hakkından devam et. akt-anayasa-0030–0035 farklı sağlayıcı incelemesi bekliyor.
 
 - 30.12.2026 · KS 86269 ile Cumhurbaşkanının cezai sorumluluğundan devam et. akt-anayasa-0003 ve 0025–0029 farklı sağlayıcı incelemesi bekliyor.
 
@@ -654,6 +660,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve gys-dogrula hata çıktısı önceki turla aynı. Merkezi denetime erişilemedi.
 
 - 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve gys-dogrula hata çıktısı önceki turla aynı. Merkezi denetime erişilemedi.
 

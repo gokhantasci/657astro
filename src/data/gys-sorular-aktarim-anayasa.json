@@ -1190,5 +1190,249 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-anayasa-0030",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 105",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "105"
+   }
+  ],
+  "soru": "Cumhurbaşkanının suç işlediği iddiasıyla gerekli imza sayısını taşıyan bir önerge verilmiştir. Meclis önergeyi üçüncü haftada görüşmüş, gizli oylamada üye tamsayısının beşte üçü soruşturma açılması yönünde oy kullanmıştır.\n\n**Türkiye Cumhuriyeti Anayasasına göre soruşturma ve Cumhurbaşkanının seçim kararı alma yetkisi bakımından sonuç nedir?**",
+  "dogru": [
+   "Soruşturma açılmıştır, Cumhurbaşkanı seçim kararı alamaz."
+  ],
+  "yanlis": [
+   "Soruşturma açılmıştır, seçim kararı alma yetkisi Yüce Divana sevkle sona erer.",
+   "Görüşme için öngörülen iki hafta aşıldığından soruşturma açılamamıştır.",
+   "Üçte iki çoğunluk sağlanmadığından soruşturma açılamamıştır.",
+   "Soruşturma açılmıştır, seçim kararı alma yetkisi raporun dağıtımıyla askıya alınır."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 105. maddesi önergenin görüşülmesi için bir ay tanır. Üçüncü haftadaki gizli oylamada beşte üç eşiğine ulaşıldığından soruşturma açılmıştır. Seçim kararı alma yasağı bu aşamada başlar. Üçte iki eşiği ise sonraki aşamada, Yüce Divana gönderme oylamasında aranır.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Cumhurbaşkanı hakkında, bir suç işlediği iddiasıyla Türkiye Büyük Millet Meclisi üye tamsayısının salt çoğunluğunun vereceği önergeyle soruşturma açılması istenebilir. Meclis, önergeyi en geç bir ay içinde görüşür ve üye tamsayısının beşte üçünün gizli oyuyla soruşturma açılmasına karar verebilir. Rapor Başkanlığa verildiği tarihten itibaren on gün içinde dağıtılır, dağıtımından itibaren on gün içinde Genel Kurulda görüşülür. Türkiye Büyük Millet Meclisi, üye tamsayısının üçte ikisinin gizli oyuyla Yüce Divana sevk kararı alabilir. Yüce Divan yargılaması üç ay içinde tamamlanır, bu sürede tamamlanamazsa bir defaya mahsus olmak üzere üç aylık ek süre verilir, yargılama bu sürede kesin olarak tamamlanır. Hakkında soruşturma açılmasına karar verilen Cumhurbaşkanı, seçim kararı alamaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86269"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0031",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 28, 30",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "28"
+   },
+   {
+    "kanun": "2709",
+    "madde": "30"
+   }
+  ],
+  "soru": "Bir suç soruşturmasında derginin basılı nüshaları ile basımında kullanılan makine hakkında zapt ve müsadere talep edilmiştir. Makine, kanuna uygun olarak kurulmuş bir basın işletmesine aittir. Makine için gösterilen gerekçe suç aleti olarak kullanılmasıdır.\n\n**Türkiye Cumhuriyeti Anayasasına göre bu talep hangi kurallara göre değerlendirilir?**",
+  "dogru": [
+   "Nüshalara genel hükümler uygulanır, makine bu gerekçeyle müsadere edilemez."
+  ],
+  "yanlis": [
+   "Nüshalara ve makineye suç aleti sayıldıkları için aynı genel hükümler uygulanır.",
+   "Nüshalar basın aracı olarak korunur, makineye ise genel hükümler uygulanır.",
+   "Nüshalara genel hükümler uygulanır, makine suç aleti sayılarak zapt edilebilir.",
+   "Nüshalar ile makine basın işletmesine ait olduklarından aynı korumadan yararlanır."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 28. maddesi soruşturma konusu yayının zaptı ve müsaderesini genel kurallara bırakır. 30. madde ise hukuka uygun kurulmuş işletmenin basın araçlarını suç aleti gerekçesine karşı korur. Derginin o makinede basılması, basılı nüshaları da bu özel korumaya sokmaz.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Süreli veya süresiz yayınların suç soruşturma veya kovuşturması sebebiyle zapt ve müsaderesinde genel hükümler uygulanır. Kanuna uygun şekilde basın işletmesi olarak kurulan basımevi ve eklentileri ile basın araçları, suç aleti olduğu gerekçesiyle zapt ve müsadere edilemez veya işletilmekten alıkonulamaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86270"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0032",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 69",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "69"
+   }
+  ],
+  "soru": "Bir siyasi parti uluslararası bir kuruluştan maddi yardım almıştır. Parti yönetimi, bu yardım nedeniyle kapatma kararı çıkarsa aynı partiyi yeni bir adla kurmayı planlamaktadır.\n\n**Türkiye Cumhuriyeti Anayasasına göre yardımın sonucu ve yönetimin planı hakkında hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Parti temelli kapatılır ve başka bir adla yeniden kurulamaz."
+  ],
+  "yanlis": [
+   "Parti temelli kapatılır ve adını değiştirerek yeniden kurulabilir.",
+   "Parti geçici olarak kapatılır ve süre sonunda aynı adla çalışabilir.",
+   "Parti yardım tutarını iade edince aynı adla faaliyetini sürdürebilir.",
+   "Parti beş yıl kapalı kaldıktan sonra farklı adla yeniden kurulabilir."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 69. maddesi uluslararası kuruluşlardan gelen maddi yardımı temelli kapatma sebebi sayar. Kapatılan partinin kimliğini koruyup adını değiştirmesi yasağı aşmaya yetmez. Bazı parti üyeleri için öngörülen beş yıllık süre, partinin yeniden kuruluşuna izin vermez.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Temelli kapatılan bir parti bir başka ad altında kurulamaz. Bir siyasî partinin temelli kapatılmasına beyan veya faaliyetleriyle sebep olan kurucuları dahil üyeleri, Anayasa Mahkemesinin temelli kapatmaya ilişkin kesin kararının Resmî Gazetede gerekçeli olarak yayımlanmasından başlayarak beş yıl süreyle bir başka partinin kurucusu, üyesi, yöneticisi ve deneticisi olamazlar. Yabancı devletlerden, uluslararası kuruluşlardan ve Türk uyrukluğunda olmayan gerçek ve tüzelkişilerden maddî yardım alan siyasî partiler temelli olarak kapatılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86273"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0033",
+  "kanun": "anayasa",
+  "bolum": "anayasa:organlar",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 148, 150, 151",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "148"
+   },
+   {
+    "kanun": "2709",
+    "madde": "150"
+   },
+   {
+    "kanun": "2709",
+    "madde": "151"
+   }
+  ],
+  "soru": "Cumhurbaşkanı, olağan bir kanunun Resmî Gazete’de yayımlanmasının üzerinden yirmi gün geçince iptal davası açmak istemektedir. İddialardan biri son oylamada gerekli çoğunluğun sağlanmadığı, diğeri ise kanunun içeriğinin Anayasaya aykırı olduğu yönündedir.\n\n**Türkiye Cumhuriyeti Anayasasına göre süre bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Şekil bakımından dava açılamaz, esas bakımından açılabilir."
+  ],
+  "yanlis": [
+   "Şekil yönünden süre devam etmekte, esas yönünden dolmuş bulunmaktadır.",
+   "Her iki iddia için de altmış günlük dava süresi devam etmektedir.",
+   "Her iki iddia için de on günlük dava açma süresi dolmuştur.",
+   "Şekil yönünden süre dolmuş, esas yönünden süre henüz başlamamıştır."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 148. maddesi son oylamadaki çoğunluk itirazını şekil denetimine bağlar ve on günle sınırlar. 150. madde Cumhurbaşkanına doğrudan dava hakkı tanır. 151. maddedeki altmış günlük genel süre yirminci günde içerik itirazı için hâlâ açıktır. Genel süreyi son oylama itirazına da uygulamak özel sınırı gözden kaçırır.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Kanunların şekil bakımından denetlenmesi, son oylamanın, öngörülen çoğunlukla yapılıp yapılmadığı; Anayasa değişikliklerinde ise, teklif ve oylama çoğunluğuna ve ivedilikle görüşülemeyeceği şartına uyulup uyulmadığı hususları ile sınırlıdır. Şekil bakımından denetleme, Cumhurbaşkanınca veya Türkiye Büyük Millet Meclisi üyelerinin beşte biri tarafından istenebilir. Kanunun yayımlandığı tarihten itibaren on gün geçtikten sonra, şekil bozukluğuna dayalı iptal davası açılamaz; def’i yoluyla da ileri sürülemez. Kanunların, Cumhurbaşkanlığı kararnamelerinin, Türkiye Büyük Millet Meclisi İçtüzüğünün veya bunların belirli madde ve hükümlerinin şekil ve esas bakımından Anayasaya aykırılığı iddiasıyla Anayasa Mahkemesinde doğrudan doğruya iptal davası açabilme hakkı, Cumhurbaşkanına, Türkiye Büyük Millet Meclisinde en fazla üyeye sahip iki siyasi parti grubuna ve üye tamsayısının en az beşte biri tutarındaki üyelere aittir. (Mülga son cümle: 21/1/2017-6771/16 md.) (…) Anayasa Mahkemesinde doğrudan doğruya iptal davası açma hakkı, iptali istenen kanun, Cumhurbaşkanlığı kararnamesi veya içtüzüğün Resmî Gazetede yayımlanmasından başlayarak altmış gün sonra düşer.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86278"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0034",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 46, 47",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "46"
+   },
+   {
+    "kanun": "2709",
+    "madde": "47"
+   }
+  ],
+  "soru": "Kamu yararının zorunlu kıldığı bir durumda kamu hizmeti niteliğindeki özel bir teşebbüs devletleştirilecektir. Ayrı bir işlemle özel mülkiyetteki taşınmaz kamulaştırılacak, bir kamu işletmesi de özelleştirilecektir.\n\n**Türkiye Cumhuriyeti Anayasasına göre bu işlemlerin hangilerinde gerçek karşılık ölçütü Anayasa metninde açıkça yer alır?**",
+  "dogru": [
+   "Devletleştirme ve kamulaştırmada"
+  ],
+  "yanlis": [
+   "Devletleştirme ve özelleştirmede",
+   "Kamulaştırma ve özelleştirmede",
+   "Devletleştirme, kamulaştırma ve özelleştirmede",
+   "Yalnız devletleştirmede"
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 46. maddesi taşınmazın kamulaştırılmasında gerçek karşılığı esas alır. 47. madde aynı ölçütü özel teşebbüsün devletleştirilmesi için getirir. Özelleştirmede ise esas ve usulleri kanuna bıraktığından bu maddeden üç işlemin de aynı fiyat kuralına bağlı olduğu sonucu çıkmaz.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Devlet ve kamu tüzel kişileri; kamu yararının gerektirdiği hallerde, gerçek karşılıklarını peşin ödemek şartıyla, özel mülkiyette bulunan taşınmaz malların tamamını veya bir kısmını, kanunla gösterilen esas ve usullere göre, kamulaştırmaya ve bunlar üzerinde idarî irtifaklar kurmaya yetkilidir. Kamu hizmeti niteliği taşıyan özel teşebbüsler, kamu yararının zorunlu kıldığı hallerde devletleştirilebilir. Devletleştirme gerçek karşılığı üzerinden yapılır. Gerçek karşılığın hesaplanma tarzı ve usulleri kanunla düzenlenir. (Ek fıkra: 13/8/1999-4446/1 md.) Devletin, kamu iktisadî teşebbüslerinin ve diğer kamu tüzelkişilerinin mülkiyetinde bulunan işletme ve varlıkların özelleştirilmesine ilişkin esas ve usuller kanunla gösterilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86279"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-anayasa-0035",
+  "kanun": "anayasa",
+  "bolum": "anayasa:temel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2709 sayılı Türkiye Cumhuriyeti Anayasası m. 28",
+  "maddeler": [
+   {
+    "kanun": "2709",
+    "madde": "28"
+   }
+  ],
+  "soru": "Kamu düzenini korumak için gecikmesinde sakınca bulunan bir durumda kanunun açıkça yetkilendirdiği merci, bir süreli yayının toplatılmasını emretmiştir. Kararı yirmi saat sonra yetkili hâkime bildirmiştir. Bildirimin üzerinden elli saat geçtiği hâlde hâkim kararı onaylamamıştır.\n\n**Türkiye Cumhuriyeti Anayasasına göre bildirim süresi ve toplatma kararının durumu hakkında hangi sonuç doğar?**",
+  "dogru": [
+   "Bildirim süresindedir, toplatma kararı hükümsüz sayılır."
+  ],
+  "yanlis": [
+   "Bildirim süresindedir, toplatma kararı hâkimin ret kararına kadar geçerlidir.",
+   "Bildirim süresindedir, toplatma kararı kendiliğinden kesinleşir.",
+   "Bildirim süresi aşılmıştır, karar hâkim onayına kadar geçerlidir.",
+   "Bildirim süresi aşılmıştır, kararın uygulanması savcının onayına bağlıdır."
+  ],
+  "aciklama": "Türkiye Cumhuriyeti Anayasasının 28. maddesi yetkili mercie bildirim için yirmi dört saat verir. Yirminci saatteki bildirim zamanındadır. Hâkimin onayı için öngörülen kırk sekiz saat de geçtiğinden karar kendiliğinden hükümsüz kalır. Bunun için ayrıca ret kararı aranmaz.",
+  "kaynak": "2709 sayılı Türkiye Cumhuriyeti Anayasası",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Süreli veya süresiz yayınlar, kanunun gösterdiği suçların soruşturma veya kovuşturmasına geçilmiş olması hallerinde hâkim kararıyla; Devletin ülkesi ve milletiyle bölünmez bütünlüğünün, millî güvenliğin, kamu düzeninin, genel ahlâkın korunması ve suçların önlenmesi bakımından gecikmesinde sakınca bulunan hallerde de kanunun açıkça yetkili kıldığı merciin emriyle toplatılabilir. Toplatma kararı veren yetkili merci, bu kararını en geç yirmidört saat içinde yetkili hâkime bildirir; hâkim bu kararı en geç kırksekiz saat içinde onaylamazsa, toplatma kararı hükümsüz sayılır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
