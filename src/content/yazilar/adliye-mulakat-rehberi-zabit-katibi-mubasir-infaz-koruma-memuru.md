@@ -1,11 +1,11 @@
 ---
-title: "Adliye mülakat rehberi: Zabıt kâtibi, mübaşir ve infaz koruma memuru mülakatında ne sorulur?"
+title: "Adliye mülakat rehberi: Zabıt ve icra kâtibi, mübaşir, İKM mülakatında ne sorulur?"
 description: "Zabıt kâtibi, mübaşir ve İKM sözlü sınavı: süreç, şartlar, puan dağılımı, 2026 takvimi, maaş örnekleri ve unvana göre cevaplı mülakat soruları."
 date: "2026-12-30"
 kategori: ["Haberler", "Sınav", "Personel Alımı"]
 odakAnahtar: "zabıt kâtipliği mülakat soruları"
 hedefAnahtarlar: ["mübaşirlik mülakat soruları", "infaz koruma memuru mülakat soruları", "adliye mülakatında ne sorulur"]
-etiketler: ["zabıt katibi", "mübaşir", "infaz ve koruma memuru", "mülakat soruları", "sözleşmeli personel"]
+etiketler: ["zabıt katibi", "icra katibi", "cezaevi katibi", "VHKİ", "katiplik metinleri", "mübaşir", "infaz ve koruma memuru", "mülakat soruları", "sözleşmeli personel"]
 kaynak: "https://pgm.adalet.gov.tr/Home/SayfaDetay/2026sozlesmelitasra"
 gorsel: "./gorseller/adliye-mulakat-rehberi.webp"
 gorselAlt: "Zabıt kâtibi, mübaşir ve infaz koruma memuru sözlü sınav rehberi: 40, 20, 20, 20 puan dağılımı"
@@ -47,6 +47,49 @@ Nihai başarı puanı, KPSS puanı ile sözlü sınav puanının aritmetik ortal
 | Ayrıntılı şartlar | [Zabıt kâtibi şartları](/2026-yili-zabit-katibi-olarak-atanmak-icin-sartlar-nelerdir/) | [Mübaşir şartları](/2026-yili-adalet-bakanligi-mubasir-olarak-atanmak-icin-sartlar-nelerdir/) | [İKM şartları](/2026-yili-infaz-ve-koruma-memuru-ikm-atanmak-icin-sartlar-nelerdir/) |
 
 Yaş, boy, kontenjan ve belge koşulları için her zaman kendi ilanınızı esas alın.
+
+## Diğer kâtiplik yolları: icra, cezaevi, Yargıtay, Danıştay, HSK
+
+Zabıt kâtipliğine hazırlanan aday aşağıdaki alımlara da aynı klavye çalışmasıyla girebilir. Şartlar birbirine yakındır ama aynı değildir; çağrı sayısı, yaş ve puanlama her ilanda ayrıca yazılır.
+
+| Unvan | Klavye uygulaması | Çağrı sayısı | Son bilinen alım |
+|---|---|---|---|
+| İcra kâtibi | 3 dakikada yanlışsız en az 90 kelime | Uygulamaya 10 katı, sözlüye 3 katı | 2026, 900 pozisyon |
+| Cezaevi (ceza infaz kurumu) kâtibi | 3 dakikada en az 90 net kelime | Uygulamaya 10 katı, sözlüye 3 katı | 2026, 316 pozisyon |
+| Yargıtay zabıt kâtibi | 3 dakikada en az 90 kelime | Sözlüye 5 katı | 2025 |
+| Danıştay kâtibi | Kendi ilanında belirlenir | Kendi ilanında belirlenir | Duyuruyu izleyin |
+| HSK veri hazırlama ve kontrol işletmeni (VHKİ) | Belirlenen metni hatasız ve hızlı yazma | Aday listesi ilan edilir | 2026 ilanı, 7 kadro (4/A) |
+
+**İcra kâtibi.** 2026 ilanında KPSS 2024 (P3, P93, P94) esas alındı ve 1 Ocak 2024 itibarıyla 35 yaşını doldurmamış olmak arandı. Sözlüde alan bilgisi 40; genel yetenek ve genel kültür, kavrama ve ifade, görünüm ve liyakat 20'şer puandır. Kaynak: [Resmî Gazete'deki 2026 icra kâtipliği ilanı](https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/06/20260605-4-1.pdf).
+
+**Cezaevi kâtibi.** Hata oranı yüzde 25'i geçmemeli, atlanan kelime 22'den az olmalı. Ayrıntılar: [ceza infaz kurumu kâtibi şartları](/2026-yili-ceza-infaz-kurumu-katibi-cte-buro-personeli-atanmak-icin-sartlar-nelerdir/).
+
+**Yargıtay zabıt kâtibi.** 2025 ilanında 35 yaşını bitirmemiş olmak arandı; nihai puan KPSS'nin yüzde 35'i, uygulamanın yüzde 35'i ve sözlünün yüzde 30'u ile hesaplandı. Sözlüde mesleki bilgi 30, inkılâp tarihi 15, genel kültür 15, kavrama ve ifade 20, özgüven ve tutum 20 puandır.
+
+**HSK VHKİ.** Başvurular 14–18 Aralık 2026'da alındı; uygulama sınavı 9 Ocak 2027, sözlü sınav 28 Ocak 2027'de yapılacak. Ayrıntılar: [HSK alım ilanı](/hsk-2026-yili-8-kadrolu-personel-alimi-vhki-ve-istatistikci/) ve [sınav metinleri ile aday listeleri](/hsk-2027-vhki-klavye-sinav-metinleri-ve-aday-listeleri/).
+
+## İnfaz ve koruma memurunda boy ve kilo şartı
+
+| Aday | En az boy | Kilo kuralı |
+|---|---:|---|
+| Erkek | 170 cm | Boyun son iki rakamından en çok 13 fazla, en çok 17 eksik |
+| Kadın | 160 cm | Aynı kural |
+
+Örnek: 170 cm boyundaki aday 53 ile 83 kg arasında olmalıdır. Kendi ölçünüzü [İKM boy-kilo hesaplama aracında](/infaz-ve-koruma-memuru-boy-kilo-hesaplama/) hemen deneyin.
+
+## Kâtiplik sınavında en çok tekrar eden metinler
+
+2019–2026 arasında yayımlanan 246 benzersiz resmî metnin 106'sı (yüzde 43,1) birden fazla sınavda yer aldı. 2023 ve 2026 adliye ve ceza infaz havuzlarının 30 metni birebir aynıydı.
+
+| Metnin başlangıcı | Konu | Kaç sınavda |
+|---|---|---:|
+| "yasal temsil dava ehliyeti olmayan kişiler için öngörülmüş temsildir…" | Medeni usul, ehliyet | 6 |
+| "ayırt etme gücüne sahip ve ergin olup kısıtlı olmayan kişiler tam ehliyetli…" | Medeni hukuk, ehliyet | 6 |
+| "suç toplumda oluşan düzenin devamını sağlamak…" | Ceza hukuku | 5 |
+| "failin gerçekleştirmiş olduğu fiille…" | Ceza hukuku | 5 |
+| "haksız tahrik failin kendi kusuru olmaksızın…" | Ceza hukuku | 5 |
+
+Bu metinleri [onparmak metin arşivinde](https://onparmak.657.com.tr/arsiv/) seçip süreli olarak yazabilirsiniz. Klavyeye yeni başlıyorsanız [on parmak derslerinden](https://onparmak.657.com.tr/dersler/) başlayın. Tekrar oranlarının tamamı [kâtiplik metinleri istatistik analizinde](/katiplik-sinav-metinleri-istatistik-analizi-2019-2026/).
 
 ## Son alımda takvim ve sonuçlar ne oldu?
 
