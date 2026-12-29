@@ -2918,5 +2918,519 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5302-075",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 38",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "38"
+   }
+  ],
+  "soru": "İl özel idaresine bağlı bir işletmenin denetim programında iç denetime yer verilmiş, inceleme alanı olarak da mali denetim ve hukuka uygunluk denetimi yazılmıştır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre programdaki eksik denetim türü ile eksik inceleme alanı sırasıyla hangileridir?**",
+  "dogru": [
+   "Dış denetim ve performans denetimi"
+  ],
+  "yanlis": [
+   "Dış denetim ve yerindelik denetimi",
+   "İdari denetim ve performans denetimi",
+   "Performans denetimi ve dış denetim",
+   "Mali denetim ve yerindelik denetimi"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 38. maddesi bağlı işletmelerde de iç denetimin yanında dış denetimi öngörür. Programda sayılan iki inceleme alanına performans eklenmelidir. Performans, iç ve dış ayrımının üçüncü bir türü değildir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 38 – İl özel idarelerinde iç ve dış denetim yapılır. Denetim, iş ve işlemlerin hukuka uygunluk, malî ve performans denetimini kapsar. İç ve dış denetim 5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu hükümlerine göre yapılır. İl özel idarelerine bağlı kuruluş ve işletmeleri yukarıdaki esaslara göre denetlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85866",
+   "KS:85867"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-076",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 38",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "38"
+   }
+  ],
+  "soru": "Valinin görevlendirdiği bir ekip, il özel idaresinin mali işlem niteliği taşımayan idari işlemlerini kalkınma planına uygunluk yönünden incelemiştir. Raporun valilik arşivinde tutulması önerilmektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre ekibin yetkisi ve sonuçların duyurulması bakımından hangi işlem uygundur?**",
+  "dogru": [
+   "Ekip yetkilidir, sonuçlar halka açıklanır ve meclise sunulur."
+  ],
+  "yanlis": [
+   "Ekip yetkilidir, sonuçlar encümen onayından sonra valiye sunulur.",
+   "Ekip yetkilidir, sonuçlar meclis onayından sonra arşivlenir.",
+   "İncelemeyi il encümeni üstlenir, sonuçlar halka ve valiye bildirilir.",
+   "İncelemeyi meclis başkanı üstlenir, sonuçlar encümene bildirilir."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 38. maddesi mali alan dışındaki bu incelemeyi valinin görevlendirdiği kişilerin de yapmasına izin verir. Sonuçlar kamuoyuyla paylaşılır ve meclis bilgilendirilir. Meclise sunuş bir onay aşaması değildir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Ayrıca, il özel idaresinin malî işlemler dışında kalan diğer idarî işlemleri, idarenin bütünlüğüne ve kalkınma plânı ve stratejilerine uygunluğu açısından İçişleri Bakanlığı, vali veya görevlendireceği elemanlar tarafından da denetlenir. Denetime ilişkin sonuçlar kamuoyuna açıklanır ve meclisin bilgisine sunulur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85868"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-077",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 39",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "39"
+   }
+  ],
+  "soru": "Stratejik plandaki yol bakım hedefi 120 kilometredir. Yıl sonunda aynı ölçüte göre 90 kilometrelik bakım yapıldığı görülmüş, valinin hazırladığı faaliyet raporuna bu iki değer yazılmıştır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre hedef karşılaştırmasını tamamlamak için rapora ne eklenmeli ve rapor hangi ayın meclis toplantısında sunulmalıdır?**",
+  "dogru": [
+   "Sapmanın nedenleri, mart"
+  ],
+  "yanlis": [
+   "Sapmanın nedenleri, nisan",
+   "Yeni hedefin maliyeti, mart",
+   "Encümenin onay tarihi, şubat",
+   "Yeni hedefin maliyeti, nisan"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 39. maddesi hedefe ne ölçüde ulaşıldığının yanı sıra farkın nedenlerinin de açıklanmasını ister. Otuz kilometrelik açığı belirtmek, neden oluştuğunu açıklamaya yetmez. Vali veya genel sekreter raporu mart toplantısında sunar.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 39 – Vali, Kamu Malî Yönetimi ve Kontrol Kanununun 41 inci maddesinin dördüncü fıkrasında belirtilen biçimde; stratejik plân ve performans hedeflerine göre yürütülen faaliyetleri, belirlenmiş performans ölçütlerine göre hedef ve gerçekleşme durumu ile meydana gelen sapmaların nedenlerini açıklayan faaliyet raporunu hazırlar. Faaliyet raporu mart ayı toplantısında vali veya genel sekreter tarafından meclise sunulur. Raporun bir örneği İçişleri Bakanlığına gönderilir ve kamuoyuna da açıklanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85869",
+   "KS:85870"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-078",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 40",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "40"
+   }
+  ],
+  "soru": "Köylerin içme suyu hizmetindeki ciddi aksamanın halk sağlığını hayati derecede etkilediğini yetkili hâkim belirlemiştir. İçişleri Bakanlığının il özel idaresine verdiği makul süre dolmuş, aksama sürmüştür.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre Bakanlık hizmetin yerine getirilmesini kimden ister ve öncelikle hangi kaynaklar kullanılır?**",
+  "dogru": [
+   "Validen, il özel idaresinin kaynakları"
+  ],
+  "yanlis": [
+   "Validen, diğer kamu kurumlarının kaynakları",
+   "Kaymakamdan, il özel idaresinin kaynakları",
+   "İl encümeninden, belediyenin kaynakları",
+   "Belediye başkanından, valiliğin kaynakları"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 40. maddesi verilen süre sonuçsuz kalınca Bakanlığın o ilin valisine başvurmasını öngörür. Vali önce özel idarenin personel ve donanımını kullanır. Başka kamu kurumlarının imkânlarına ancak bu yolla aksama giderilemiyorsa başvurabilir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 40 – İl özel idaresi hizmetlerinin ciddî bir biçimde aksatıldığının ve bu durumun halkın sağlık, huzur ve esenliğini hayatî derecede olumsuz etkilediğinin ilgili bakanlığın talebi üzerine yetkili sulh hukuk hâkimi tarafından belirlenmesi durumunda, İçişleri Bakanlığı; a) Hizmetlerde meydana gelen aksamanın giderilmesini, hizmetin özelliğine göre makul bir süre vererek il özel idaresinden ister. b) Aksama giderilemezse, söz konusu hizmetin yerine getirilmesini o ilin valisinden ister. Bu durumda, vali, aksaklığı öncelikle il özel idaresinin araç, gereç, personel ve diğer kaynaklarıyla giderir. Mümkün olmadığı takdirde diğer kamu kurum ve kuruluşlarının imkânlarını da kullanabilir. Bu nedenle ortaya çıkacak maliyet vali tarafından İller Bankasına bildirilir ve İller Bankasınca o il özel idaresinin müteakip ay genel bütçe vergi gelirleri tahsilâtı toplamı üzerinden il özel idaresine ayrılan paydan valilik emrine gönderilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85872"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-079",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 42, 43",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "42"
+   },
+   {
+    "kanun": "5302",
+    "madde": "43"
+   }
+  ],
+  "soru": "İl özel idaresi bir taşınmazından kira, sunduğu bir hizmetten de tarifeye göre ücret tahsil etmiştir. Gecikmiş hizmet bedellerinin takibi için ayrıca ödeme yapmıştır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre kira tahsilatı, hizmet ücreti ve takip masrafı sırasıyla nasıl sınıflandırılır?**",
+  "dogru": [
+   "Gelir, gelir, gider"
+  ],
+  "yanlis": [
+   "Gelir, gider, gider",
+   "Gider, gelir, gider",
+   "Gelir, gelir, gelir",
+   "Gider, gider, gelir"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 42. maddesi idarenin elde ettiği kirayı ve meclis tarifesine dayalı hizmet bedelini gelir sayar. Alacakların takibi için idarenin ödediği tutar ise 43. madde kapsamında giderdir. Tahsil edilen bedelle onu toplamak için harcanan para ayrı kaydedilir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 42 – İl özel idaresinin gelirleri şunlardır: d) Taşınır ve taşınmaz malların kira, satış ve başka suretle değerlendirilmesinden elde edilecek gelirler. e) İl genel meclisi tarafından belirlenecek tarifelere göre tahsil edilecek hizmet karşılığı ücretler. g) Bağışlar. Madde 43 – İl özel idaresinin giderleri şunlardır: d) Vergi, resim, harç, katılma payı, hizmet karşılığı alınacak ücretler ve diğer gelirlerin takip ve tahsili için yapılacak giderler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85873",
+   "KS:85875"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-080",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 42, 43",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "42"
+   },
+   {
+    "kanun": "5302",
+    "madde": "43"
+   }
+  ],
+  "soru": "İl özel idaresi kuruluşuna katıldığı bir şirkete ortaklık payı ödemiş, daha sonra bu iştirakten gelir elde etmiştir. Ayrıca köylerin kurduğu bir birliğe meclisin belirlediği ilkeler uyarınca yardım yapmış ve bir bağış almıştır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre hangi iki işlem il özel idaresinin gideridir?**",
+  "dogru": [
+   "Ortaklık payı ödemesi ve birliğe yapılan yardım"
+  ],
+  "yanlis": [
+   "Ortaklık payı ödemesi ve iştirak kazancının tahsili",
+   "Birliğe yapılan yardım ve alınan bağış",
+   "İştirak kazancının tahsili ve alınan bağış",
+   "Alınan bağış ve şirkete yapılan ortaklık payı ödemesi"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 42. maddesi iştirak kazancını ve alınan bağışı gelirler arasında düzenler. 43. maddeye göre şirkete ödenen ortaklık payı ile köy birliğine aktarılan yardım giderdir. Şirkete para yatırılmasıyla şirketten kazanç sağlanması ters yönlü işlemlerdir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 42 – İl özel idaresinin gelirleri şunlardır: c) Genel ve özel bütçeli idarelerden yapılacak ödemeler. g) Bağışlar. h) Her türlü girişim, iştirak ve faaliyetler karşılığı sağlanacak gelirler. Madde 43 – İl özel idaresinin giderleri şunlardır: e) İl genel meclisince belirlenecek ilkeler çerçevesinde köylere veya köylerin aralarında kurdukları birliklere yapılacak yardımlar. f) İl özel idaresinin kuruluşuna katıldığı şirket, kuruluş ve birliklerle ilgili ortaklık payı, üyelik aidatı giderleri.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85874",
+   "KS:85876"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-081",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 42, 43",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "42"
+   },
+   {
+    "kanun": "5302",
+    "madde": "43"
+   }
+  ],
+  "soru": "Bir inceleme dosyasında personele ödenen yolluk, idarenin mevduattan elde ettiği faiz, borç için ödediği faiz ile hizmet memnuniyeti araştırması ve afet müdahalesi için yapılan ödemeler yer almaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre bu işlemlerden hangisi gelir olarak kaydedilir?**",
+  "dogru": [
+   "Mevduat faizi"
+  ],
+  "yanlis": [
+   "Borçlanma faizi",
+   "Personele ödenen görev yolluğu",
+   "Hizmet araştırmasına ödenen bedel",
+   "Afet müdahalesi için ödenen tutar"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 42. maddesi idarenin tahsil ettiği faizi gelir sayar. 43. madde kapsamında borcun faizi, personel yolluğu, afet müdahalesi ve hizmet araştırması için yapılan ödemeler giderdir. Faizin sınıfını belirlerken parayı hangi tarafın ödediğine bakılır.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 42 – İl özel idaresinin gelirleri şunlardır: f) Faiz ve ceza gelirleri. Madde 43 – İl özel idaresinin giderleri şunlardır: b) İl özel idaresinin personeline ve seçilmiş organlarının üyelerine ödenen maaş, ücret, ödenek, huzur hakkı, yolluklar, hizmete ilişkin eğitim harcamaları ile diğer giderler. f) İl özel idaresinin kuruluşuna katıldığı şirket, kuruluş ve birliklerle ilgili ortaklık payı, üyelik aidatı giderleri. g) Faiz, borçlanmaya ilişkin diğer ödemeler ve sigorta giderleri. n) Özel idare hizmetleriyle ilgili olarak yapılan kamuoyu yoklaması ve araştırması giderleri. o) Doğal afet giderleri.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85877",
+   "KS:85878"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-082",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 44",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "44"
+   }
+  ],
+  "soru": "İl özel idaresinin 2027 mali yılı bütçesi hazırlanırken tahmin tablolarının 2027 sonunda bitirilmesi ve belediyenin stratejik planının esas alınması önerilmiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre hangi plan esas alınmalı ve tahmin tablosunun son yılı ne olmalıdır?**",
+  "dogru": [
+   "İlin stratejik planı, 2029"
+  ],
+  "yanlis": [
+   "İlin stratejik planı, 2028",
+   "Belediyenin stratejik planı, 2029",
+   "İl çevre düzeni planı, 2027",
+   "İlin stratejik planı, 2030"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 44. maddesi bütçeyi ilin stratejik planına bağlar. Tahminler bütçenin ait olduğu 2027 yılına ek olarak 2028 ve 2029 yıllarını da gösterir. Bütçe yılının devlet mali yılıyla örtüşmesi tahmin dönemini tek yıla indirmez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 44 – İlin stratejik plânına uygun olarak hazırlanan bütçe, il özel idaresinin malî yıl ve izleyen iki yıl içindeki gelir ve gider tahminlerini gösterir, gelirlerin toplanmasına ve harcamaların yapılmasına izin verir. Bütçe yılı Devlet malî yılı ile aynıdır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85879",
+   "KS:85881"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-083",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 44",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "44"
+   }
+  ],
+  "soru": "Bütçe dosyasına ayrıntılı harcama programları konulmuştur. Diğer programın yerine encümen kararlarının eklenmesi ve ödenek kullanımı sorumluluğunun valiye bırakılması önerilmektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre eksik programlar hangileridir ve valiyle birlikte kimler ödeneklerin yerinde kullanılmasından sorumludur?**",
+  "dogru": [
+   "Finansman programları ve harcama yetkilileri"
+  ],
+  "yanlis": [
+   "Finansman programları ve il genel meclisinin bütün üyeleri",
+   "Yıllık yatırım programları ve harcama yetkilileri",
+   "Yıllık çalışma programları ve denetim komisyonunun üyeleri",
+   "Finansman programları ve encümenin seçimle gelen üyeleri"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 44. maddesi ayrıntılı harcama programlarının yanına finansman programlarının da eklenmesini ister. Ödeneklerin kullanımından valiyle birlikte harcama yetkisi taşıyan görevliler sorumludur. Encümene seçilmiş olmak tek başına bu sorumluluğun ölçütü değildir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Bütçeye ayrıntılı harcama programları ile finansman programları eklenir. Bütçe dışı harcama yapılamaz. Vali ve harcama yetkisi verilen diğer görevliler, bütçe ödeneklerinin verimli, tutumlu ve yerinde harcanmasından sorumludur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85880"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-084",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 45",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "45"
+   }
+  ],
+  "soru": "İl özel idaresinin bütçe tasarısı yasal sürede kesinleşmemiştir. İçişleri Bakanlığına yapılacak bildirim ve Bakanın kesin kararı için bir takip çizelgesi düzenlenmektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre durumu kendi görüşüyle birlikte kim bildirir ve Bakan kaç gün içinde karar verir?**",
+  "dogru": [
+   "Vali, otuz gün"
+  ],
+  "yanlis": [
+   "İl encümeni, otuz gün",
+   "Vali, on beş gün",
+   "Meclis başkanı, otuz gün",
+   "Vali, kırk beş gün"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 45. maddesi süresinde kesinleşmeyen tasarıyı bildirme görevini valiye verir. Vali kendi görüşünü ekler ve İçişleri Bakanı otuz gün içinde kesin kararı verir. Tasarıyı olağan süreçte inceleyen encümen bu bildirimin muhatabı ya da göndericisi değildir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek fıkra: 12/11/2012-6360/24 md.) Bütçe tasarısının süresi içerisinde kesinleşmemesi hâlinde vali, görüşüyle birlikte durumu İçişleri Bakanlığına bildirir. İçişleri Bakanının otuz gün içinde vereceği karar kesindir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85883",
+   "KS:85884"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-085",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 46",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "46"
+   }
+  ],
+  "soru": "Bir ilçeye gönderilen ödeneği il özel idaresinin mali kontrol yetkilisi vize etmiştir. İlçedeki birim, ödeneği kullanmadan önce harcama yetkilisini ve ek kontrol gerekip gerekmediğini belirleyecektir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre harcama yetkisini kim kullanır ve ayrıca harcama öncesi kontrol yapılır mı?**",
+  "dogru": [
+   "Kaymakam kullanır, yapılmaz."
+  ],
+  "yanlis": [
+   "Kaymakam kullanır, yapılır.",
+   "Mali kontrol yetkilisi kullanır, yapılmaz.",
+   "Vali kullanır, yapılır.",
+   "İlçe özel idare müdürü kullanır, yapılır."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 46. maddesi ilçede harcama yetkisini kaymakama verir. Ödeneğe vize veren görevli bu sebeple harcama yetkilisi olmaz. Vize yeterli olduğundan harcama sırasında ikinci bir ön kontrol aranmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 46 – İl özel idaresi bütçesiyle ödenek tahsis edilen her bir harcama biriminin en üst yöneticisi harcama yetkilisidir. İlçelerde bu yetki kaymakam tarafından kullanılır. İlçelere gönderilecek ödeneklerin, il özel idaresi malî kontrol yetkilisi tarafından vize edilmesi yeterlidir. Bu ödeneklerin harcanması sırasında ayrıca harcama öncesi kontrol işlemi yapılmaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85886"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-086",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 40",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "40"
+   }
+  ],
+  "soru": "Hizmet aksamasını gidermek üzere görevlendirilen vali, kullanılan kaynakların maliyetini hesaplamıştır. Tutarın hangi kuruma bildirileceği ve hangi dönemin payından karşılanacağı belirlenmektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre vali maliyeti nereye bildirir ve ödeme il özel idaresinin hangi aya ait genel bütçe vergi gelirleri payından yapılır?**",
+  "dogru": [
+   "İller Bankasına, izleyen ayın payından"
+  ],
+  "yanlis": [
+   "İller Bankasına, içinde bulunulan ayın payından",
+   "İçişleri Bakanlığına, izleyen ayın payından",
+   "İller Bankasına, önceki ayın payından",
+   "Hazine ve Maliye Bakanlığına, cari ayın payından"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 40. maddesi maliyet hesabının vali tarafından İller Bankasına iletilmesini öngörür. Banka tutarı bir sonraki ayın payından karşılayarak valilik emrine gönderir. Hizmeti valinin üstlenmesini isteyen Bakanlık maliyet bildiriminin adresi değildir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "b) Aksama giderilemezse, söz konusu hizmetin yerine getirilmesini o ilin valisinden ister. Bu durumda, vali, aksaklığı öncelikle il özel idaresinin araç, gereç, personel ve diğer kaynaklarıyla giderir. Mümkün olmadığı takdirde diğer kamu kurum ve kuruluşlarının imkânlarını da kullanabilir. Bu nedenle ortaya çıkacak maliyet vali tarafından İller Bankasına bildirilir ve İller Bankasınca o il özel idaresinin müteakip ay genel bütçe vergi gelirleri tahsilâtı toplamı üzerinden il özel idaresine ayrılan paydan valilik emrine gönderilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5302-087",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 45",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "45"
+   }
+  ],
+  "soru": "İl encümeni bütçe tasarısını ekim ayının son gününde görüşüyle birlikte il genel meclisine sunmuştur. Mecliste bütçe denkliğini bozacak biçimde giderlerin artırılması ve gelirlerin azaltılması önerilmiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre sunum zamanı ve önerilen değişiklik birlikte nasıl değerlendirilir?**",
+  "dogru": [
+   "Sunum süresindedir, değişiklik yapılamaz."
+  ],
+  "yanlis": [
+   "Sunum gecikmiştir, değişiklik yapılabilir.",
+   "Sunum süresindedir, değişiklik yapılabilir.",
+   "Sunum gecikmiştir, değişiklik yapılamaz.",
+   "Sunum erkendir, değişiklik yapılabilir."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 45. maddesi encümenin tasarıyı kasımın ilk gününden önce meclise iletmesini ister. Ekim sonundaki sunum bu koşulu karşılar. Meclis tasarıyı değiştirebilse de gelir ve gider dengesini bozan öneriyi kabul edemez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 45 – Vali tarafından hazırlanan bütçe tasarısı eylül ayı başında il encümenine sunulur. Encümen, bütçeyi inceleyerek görüşüyle birlikte kasım ayının birinci gününden önce il genel meclisine sunar. İl genel meclisi bütçe tasarısını yıl başından önce aynen veya değiştirerek kabul eder. Ancak, meclis bütçe denkliğini bozacak biçimde gider artırıcı ve gelir azaltıcı değişiklikler yapamaz.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
