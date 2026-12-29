@@ -272,5 +272,226 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5393-008",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 23",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "23"
+   }
+  ],
+  "soru": "Belediye meclisi, başkanın iade ettiği kararda üye tam sayısının salt çoğunluğuyla ısrar etmiştir. Yazı işleri birimi kararın gönderilmesiyle başkanın başvuru hakkını ayrı ayrı takvime işleyecektir.\n\n**5393 sayılı Belediye Kanunu’na göre kesinleşen kararın mahallin en büyük mülkî idare amirine gönderilmesi için __azami__ süre ile belediye başkanının başvurabileceği yargı kolu ve başvuru süresi hangisidir?**",
+  "dogru": [
+   "Yedi gün, idarî yargı, on gün"
+  ],
+  "yanlis": [
+   "On beş gün, idarî yargı, on gün",
+   "On gün, idarî yargı, yedi gün",
+   "Yedi gün, adli yargı, on gün",
+   "On gün, adli yargı, yedi gün"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 23. maddesi meclisin ısrarıyla kesinleşen karar için iki ayrı süre öngörür. Karar, kesinleşmeden itibaren yedi günü geçirmeden yetkili mülkî makama iletilir. Belediye başkanı ise karara karşı on gün içinde idarî yargı yoluna gidebilir.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Yeniden görüşülmesi istenilmeyen kararlar ile yeniden görüşülmesi istenip de belediye meclisi üye tam sayısının salt çoğunluğuyla ısrar edilen kararlar kesinleşir. Belediye başkanı, meclisin ısrarı ile kesinleşen kararlar aleyhine on gün içinde idarî yargıya başvurabilir. Kararlar kesinleştiği tarihten itibaren en geç yedi gün içinde mahallin en büyük mülkî idare amirine gönderilir. Mülkî idare amirine gönderilmeyen kararlar yürürlüğe girmez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85569",
+   "KS:85570"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-009",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 24",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "24"
+   }
+  ],
+  "soru": "Bir ilçe belediye meclisi, kendi üyelerinden bir kültür komisyonu kuracaktır. Kuruluş kararında hem üye sayısı hem de görev süresi gösterilecektir.\n\n**5393 sayılı Belediye Kanunu’na göre üye sayısı ve süre bakımından hangi teklif kabul edilebilir?**",
+  "dogru": [
+   "Beş üye, on iki ay"
+  ],
+  "yanlis": [
+   "İki üye, altı ay",
+   "Dört üye, on üç ay",
+   "Altı üye, dokuz ay",
+   "Üç üye, on sekiz ay"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 24. maddesi ihtisas komisyonları için üç ila beş üye ve en çok bir yıllık süre öngörür. Beş üyeli komisyonun on iki ay çalışması iki üst sınıra da uyar. Üç ya da dört üyeli teklifler ise bir yılı aşmaktadır.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 24 – Belediye meclisi, üyeleri arasından en az üç en fazla beş kişiden oluşan ihtisas komisyonları kurabilir. Komisyonların bir yılı geçmemek üzere ne kadar süre için kurulacağı aynı meclis kararında belirtilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85571",
+   "KS:85573",
+   "KS:85576"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-010",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 25",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "25"
+   }
+  ],
+  "soru": "Bir ilçe belediyesinde önceki yılın gelir ve giderlerini inceleyecek denetim komisyonu için seçim yapılacaktır. Meclis, üyeleri arasından gizli oyla seçim yapmayı kararlaştırmıştır.\n\n**5393 sayılı Belediye Kanunu’na göre toplantı ayı ve seçilecek üye sayısı hangi seçenekte birlikte uygundur?**",
+  "dogru": [
+   "Ocak ayında üç üye"
+  ],
+  "yanlis": [
+   "Ocak ayında iki üye",
+   "Şubat ayında beş üye",
+   "Ocak ayında altı üye",
+   "Mart ayında dört üye"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 25. maddesi denetim komisyonunun her yıl ocak toplantısında oluşturulmasını ister. Komisyona üç, dört veya beş üye seçilebilir. Şubat ve mart seçeneklerinde üye sayısı uygun olsa da seçim ayı yanlıştır.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 25 – İl ve ilçe belediyeleri ile nüfusu 10.000'in üzerindeki belediyelerde, belediye meclisi, her ocak ayı toplantısında belediyenin bir önceki yıl gelir ve giderleri ile bunlara ilişkin hesap kayıt ve işlemlerinin denetimi için kendi üyeleri arasından gizli oyla ve üye sayısı üçten az beşten çok olmamak üzere bir denetim komisyonu oluşturur. Komisyon, her siyasî parti grubunun ve bağımsız üyelerin meclisteki üye sayısının meclis üye tam sayısına oranlanması suretiyle oluşur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85580",
+   "KS:85581",
+   "KS:85582"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-011",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 24",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "24"
+   }
+  ],
+  "soru": "Belediye meclisinin imar komisyonuna gönderdiği bir dosyada toplantıyı izleyen on iş günü dolmuştur. Komisyon henüz raporunu meclise sunmamıştır.\n\n**5393 sayılı Belediye Kanunu’na göre dosya hakkında hangi işlem yapılır?**",
+  "dogru": [
+   "Meclis başkanı konuyu doğrudan gündeme alır."
+  ],
+  "yanlis": [
+   "Belediye encümeni dosyayı karara bağlar.",
+   "Meclis başkanı komisyona beş iş günü ek süre verir.",
+   "Meclis konuyu plan ve bütçe komisyonuna gönderir.",
+   "Komisyon başkanı dosyayı işlemden kaldırır."
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 24. maddesi imar komisyonuna rapor için en çok on iş günü tanır. Süre rapor sunulmadan dolunca meclis başkanı konuyu gündeme taşır. Diğer komisyonlara tanınan beş iş günü burada ek süre olarak kullanılamaz.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Meclis toplantısını müteakip imar komisyonu en fazla on iş günü, diğer komisyonlar ise beş iş günü içinde kendilerine havale edilen işleri sonuçlandırır. Komisyonlar kendilerine havale edilen işlerle ilgili raporlarını bu sürenin sonunda meclise sunmadıkları takdirde, konu meclis başkanı tarafından doğrudan gündeme alınır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5393-012",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 24",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "24"
+   }
+  ],
+  "soru": "Bir mahalle muhtarı, mahallesindeki yollarla ilgili ve görev alanına giren bir konunun görüşüleceği belediye ihtisas komisyonu toplantısına katılmak istemektedir.\n\n**5393 sayılı Belediye Kanunu’na göre muhtar toplantıda hangi yetkiyi kullanabilir?**",
+  "dogru": [
+   "Görüş bildirebilir ancak oy kullanamaz."
+  ],
+  "yanlis": [
+   "Görüş bildirebilir ve açık oylamaya katılabilir.",
+   "Görüşünü yazılı sunabilir ancak toplantıya katılamaz.",
+   "Oylar eşitse belirleyici oy kullanabilir.",
+   "Komisyon üyesi yerine vekâleten oy verebilir."
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 24. maddesi muhtara görev alanıyla ilgili konularda toplantıya katılıp düşüncesini açıklama imkânı verir. Bu katılım oy hakkı sağlamaz. Oylamanın açık yapılması da sonucu değiştirmez.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Mahalle muhtarları ve ildeki kamu kuruluşlarının amirleri ile ildeki kamu kurumu niteliğindeki meslek kuruluşları, üniversiteler, sendikalar ve gündemdeki konularla ilgili sivil toplum örgütlerinin temsilcileri, oy hakkı olmaksızın kendi görev ve faaliyet alanlarına giren konuların görüşüldüğü ihtisas komisyonu toplantılarına katılabilir ve görüş bildirebilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5393-013",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 25",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "25"
+   }
+  ],
+  "soru": "Belediye denetim komisyonu, hesapları incelerken suç teşkil eden bir işlem belirlemiştir. Komisyona çalışma yerini tahsis eden makamın suç duyurusunu da yapacağı ileri sürülmüştür.\n\n**5393 sayılı Belediye Kanunu’na göre belediye binasındaki çalışma yerini kim belirler ve yetkili mercilere suç duyurusunu kim yapar?**",
+  "dogru": [
+   "Belediye başkanı ve meclis başkanlığı"
+  ],
+  "yanlis": [
+   "Belediye meclisi ve denetim komisyonu",
+   "Belediye başkanı ve belediye encümeni",
+   "Meclis başkanlığı ve belediye başkanı",
+   "Belediye encümeni ve komisyon başkanı"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 25. maddesi çalışma yerinin seçimini belediye başkanına bırakır. Denetimde suç niteliğinde bir husus ortaya çıkarsa yetkili makamlara bildirim görevini meclis başkanlığı üstlenir. Komisyonun tespiti bu iki görevi birleştirmez.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Komisyon, belediye başkanı tarafından belediye binası içinde belirlenen yerde çalışır ve çalışmalarında kamu personelinden ve gerektiğinde diğer uzman kişilerden yararlanabilir. Konusu suç teşkil eden hususlarla ilgili olarak meclis başkanlığı tarafından yetkili mercilere suç duyurusunda bulunulur.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

@@ -2,9 +2,9 @@
   "tarih": "2026-12-29",
   "testNotu": null,
   "toplam": {
-    "toplam": 38765,
+    "toplam": 38772,
     "aktif": 18053,
-    "pasif": 20712,
+    "pasif": 20719,
     "ajanKuyruk": 0,
     "benzersizAktif": 18053
   },
@@ -14,10 +14,10 @@
     "paketSha256": "ffa53b4864df53325e4e10602c5a50ebd87a8d2bb9afe4c852f828c3288fa811"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1111,
-    "(belirtilmemiş)": 1594,
+    "guven-esigi-altinda": 1112,
+    "(belirtilmemiş)": 1593,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 1224,
+    "puanlama-bekliyor": 1231,
     "sistemde-tekrar": 418,
     "kapsam-disi": 167,
     "yeniden-inceleme-bekliyor": 588,
@@ -184,12 +184,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-5393.json",
-      "toplam": 7,
+      "toplam": 13,
       "aktif": 0,
-      "pasif": 7,
+      "pasif": 13,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 7
+        "puanlama-bekliyor": 13
       }
     },
     {
@@ -396,6 +396,16 @@
       "pasif": 0,
       "ajanKuyruk": 0,
       "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-aktarim-segbis-hukuk.json",
+      "toplam": 1,
+      "aktif": 0,
+      "pasif": 1,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 1
+      }
     },
     {
       "dosya": "gys-sorular-amator-telsiz.json",
@@ -930,8 +940,9 @@
       "pasif": 1049,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 926,
+        "(belirtilmemiş)": 925,
         "kapsam-disi": 115,
+        "guven-esigi-altinda": 1,
         "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8
       }
     },

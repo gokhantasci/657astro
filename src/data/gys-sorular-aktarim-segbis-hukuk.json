@@ -1,0 +1,43 @@
+[
+ {
+  "id": "akt-segbis-hukuk-001",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 3",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "3"
+   }
+  ],
+  "soru": "Bir hukuk davasında vekil, duruşmaya bulunduğu yerden sesli ve görüntülü olarak katılır. Mahkeme, yargılamanın zorunlu kıldığı gerekçesiyle oturumun kaydedilip belirli süre saklanmasına karar verir.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre canlı bağlantıyı sağlayan sistem, bu sistemin entegre olduğu bilişim ağı ve kaydın saklandığı sistem sırasıyla hangileridir?**",
+  "dogru": [
+   "e-Duruşma Sistemi, UYAP, Merkezi Kayıt Sistemi"
+  ],
+  "yanlis": [
+   "UYAP, e-Duruşma Sistemi, Merkezi Kayıt Sistemi",
+   "Merkezi Kayıt Sistemi, UYAP, e-Duruşma Sistemi",
+   "e-Duruşma Sistemi, Merkezi Kayıt Sistemi, UYAP",
+   "UYAP, Merkezi Kayıt Sistemi, e-Duruşma Sistemi"
+  ],
+  "aciklama": "Yönetmeliğin 3. maddesi canlı oturumu yürüten e-Duruşma Sistemini, bağlı olduğu Ulusal Yargı Ağı Bilişim Sisteminden (UYAP) ayırır. Mahkemenin gerekli gördüğü kaydı saklama işlevi ise Merkezi Kayıt Sistemine aittir.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 3 – (1) Bu Yönetmelikte geçen; a) Bakanlık: Adalet Bakanlığını, b) e-Duruşma: Hukuk yargılamalarında aynı anda ses ve görüntü nakledilmesi yoluyla bulundukları yerden, tarafın veya vekilinin duruşmaya katılmalarını ve usul işlemleri yapabilmelerini; tanığın, bilirkişinin, uzmanın ve diğer ilgililerin dinlenilmelerini, c) e-Duruşma Sistemi: Aynı anda ses ve görüntü nakledilmesi yoluyla duruşma işlemlerini yürütmek amacıyla Bakanlık tarafından Ulusal Yargı Ağı Bilişim Sistemine entegre olarak kurulan ve güvenliği sağlanan sistemi, ç) Kanun: 12/1/2011 tarihli ve 6100 sayılı Hukuk Muhakemeleri Kanununu, d) Merkezi Kayıt Sistemi: Mahkemece yargılamanın zorunlu kıldığı hâllerde e-Duruşmanın kaydedilip belirli süre ile saklandığı sistemi, e) UYAP: Ulusal Yargı Ağı Bilişim Sistemini, ifade eder.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85584",
+   "KS:85588",
+   "KS:85589"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ }
+]
