@@ -87,7 +87,7 @@ const veri = { baslik: son.baslik, metinler: son.ogeler.map((o) => ({ ad: o.ad, 
       const dogruluk = Math.max(0, Math.round(100 * (1 - yanlis / Math.max(1, vurus))));
       giris.disabled = true; sahneKap.hidden = true; eylem.hidden = false;
       try { localStorage.setItem(BITTI, '1'); } catch {}
-      durum.textContent = `Dakikada ${wpm} kelime, %${dogruluk} doğruluk. Son 24 saat sıralamasındaki yerinizi 3 dakikalık çalışmada görürsünüz.`;
+      durum.textContent = `Dakikada ${wpm} kelime, %${dogruluk} doğruluk. Son 24 saat sıralamasındaki yerinizi süreli çalışmada görürsünüz.`;
       const son = giris.value;
       tekrarBolumu(tekrarKap, { kayit: kayit.slice(), hedef, duzen, wpm, dogruluk }, { ekran: {
         ac: () => { sahneKap.hidden = false; hedefEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); },

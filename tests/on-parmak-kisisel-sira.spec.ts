@@ -38,7 +38,7 @@ test('kişi ilk üçün dışında kalan sırasını seçili dönemle birlikte g
   await expect(dialog).toBeHidden();
 });
 
-test('3 dakikadan kısa çalışma sıralamaya işlenmez', async ({ page }) => {
+test('kısa süreli çalışma kendi süresinin sıralamasını açar', async ({ page }) => {
   await page.route('**/_657-servis/api/**', route => route.fulfill({ json: {
     donemler: {}, ad: 'Sakin Kumru 41', siralar: { gun: null, hafta: null, ay: null, tum: null },
   } }));
@@ -66,5 +66,6 @@ test('3 dakikadan kısa çalışma sıralamaya işlenmez', async ({ page }) => {
   const dialog = page.getByRole('dialog', { name: 'Metin sıralaması' });
   // Ayrı bir sıralama denemesi yoktur; normal çalışma kendiliğinden işlenir.
   await expect(dialog.getByRole('button', { name: /sıralama denemesini başlat/ })).toHaveCount(0);
-  await expect(dialog).toContainText('kendiliğinden sıralamaya işlenir');
+  await expect(dialog).toContainText('Her süre kendi içinde sıralanır');
+  await expect(dialog.getByLabel('Süre')).toHaveValue('30');
 });

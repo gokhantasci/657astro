@@ -321,3 +321,21 @@ test('Klavye görünümü yalnız klavye seçilince kısalır ve hatırlanır', 
   await secim.selectOption({ label: 'Klavye + eller' });
   await expect.poll(async () => (await tuval.boundingBox())!.height).toBeGreaterThan(elli * 0.95);
 });
+
+test('geçmişteki özet kartı karekodla telefona taşınır', async ({ page }) => {
+  await page.goto('/on-parmak-app/gecmis/');
+  await page.evaluate(() => localStorage.setItem('657:onparmak:gecmis', JSON.stringify([
+    { tarih: new Date().toISOString(), grup: 'g', metin: 'm', sure: 180, net: 90, dogru: 95, hatali: 2, atlanan: 0, dks: 31, dogruluk: 98, basarili: true, klavye: 'f' },
+  ])));
+  await page.reload();
+  await page.locator('[data-recap-telefon]').click();
+  await expect(page.locator('[data-recap-karekod] canvas')).toBeVisible();
+  const paket = await page.evaluate(async () => {
+    const yol = '/src/lib/onparmak-kart.ts';
+    const { kartPaketle } = await import(/* @vite-ignore */ yol);
+    return kartPaketle({ net: false, filtre: 'F Klavye', kb: { k: 'f', ad: 'Klavye tercihim' }, toplam: 97, uc: [97, 97, 97], ortHiz: 31, adet: 1, aktif: 1, ilk: Date.now(), son: Date.now(), seri: [31] }, 'gonderi');
+  });
+  await page.goto('/on-parmak-app/paylas/#k=' + paket);
+  await expect(page.locator('[data-paylas] canvas')).toHaveAttribute('aria-label', /toplam 97 kelime/);
+  await expect(page.getByRole('link', { name: 'Görseli indir' })).toBeVisible();
+});

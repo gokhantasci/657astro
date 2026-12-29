@@ -21,6 +21,8 @@ from pathlib import Path
 from flask import abort, jsonify, request
 
 SURE = 180
+# Her süre kendi sıralama kategorisidir.
+SURELER = (30, 60, 120, 180, 240, 300, 600)
 ERKEN_PAY = 3
 GEC_PAY = 30
 AZAMI_HIZ = 15  # saniyedeki karakter; dünya düzeyi yazım bunun altında kalır
@@ -141,7 +143,7 @@ def tekrar_kur(veri, hedef):
     parcalar = sureler.split(',')
     if len(parcalar) != len(tuslar) or not all(re.fullmatch(r'[0-9a-z]{1,4}', p) for p in parcalar):
         return None
-    if sum(int(p, 36) for p in parcalar) > (SURE + GEC_PAY) * 1000:
+    if sum(int(p, 36) for p in parcalar) > (max(SURELER) + GEC_PAY) * 1000:
         return None
     temiz, yazilan, ham = [], [], []
     for harf in tuslar:
@@ -193,6 +195,13 @@ def register_klavye_yaris(app, db, limited):
 
     donemler = ('gun', 'hafta', 'ay', 'tum')
 
+    def istenen_sure(deger):
+        if deger is None:
+            return SURE
+        if type(deger) is not int or deger not in SURELER:
+            abort(400)
+        return deger
+
     with db() as conn:
         conn.executescript('''
             CREATE TABLE IF NOT EXISTS klavye_nabiz (kimlik TEXT PRIMARY KEY, ag TEXT NOT NULL, t REAL NOT NULL);
@@ -208,6 +217,10 @@ def register_klavye_yaris(app, db, limited):
             CREATE INDEX IF NOT EXISTS klavye_tekrar_kisi ON klavye_tekrar(kod, kimlik, dogru, yanlis);
             CREATE TABLE IF NOT EXISTS klavye_ad (kimlik TEXT PRIMARY KEY, sifat TEXT NOT NULL, isim TEXT NOT NULL,
                 numara TEXT NOT NULL, t REAL NOT NULL, UNIQUE (sifat, isim, numara));''')
+        # Süre sütunundan önceki kayıtların tümü 3 dakikalıktır.
+        for tablo in ('klavye_yaris', 'klavye_skor', 'klavye_metin_skor', 'klavye_tekrar'):
+            if 'sure' not in [r[1] for r in conn.execute(f'PRAGMA table_info({tablo})')]:
+                conn.execute(f'ALTER TABLE {tablo} ADD COLUMN sure INTEGER NOT NULL DEFAULT 180')
 
     def gorunen_adlar(conn, kimlikler):
         """Seçilmiş ad varsa o, yoksa kimlikten türetilen otomatik ad."""
@@ -216,12 +229,12 @@ def register_klavye_yaris(app, db, limited):
             f"SELECT * FROM klavye_ad WHERE kimlik IN ({','.join('?' * len(kimlikler))})", kimlikler)}
         return {k: secilen.get(k) or takma_ad(k) for k in kimlikler}
 
-    def metin_liderleri(conn, kod, donem, simdi):
+    def metin_liderleri(conn, kod, donem, simdi, sure):
         return conn.execute('''
             SELECT kimlik, MAX(dogru * 1000000 - yanlis) AS puan
-            FROM klavye_metin_skor WHERE kod = ? AND t >= ?
+            FROM klavye_metin_skor WHERE kod = ? AND sure = ? AND t >= ?
             GROUP BY kimlik ORDER BY puan DESC, kimlik LIMIT 10
-        ''', (kod, donem_baslangici(donem, simdi))).fetchall()
+        ''', (kod, sure, donem_baslangici(donem, simdi))).fetchall()
 
     def ozet(deger):
         return hmac.new(app.secret_key.encode(), deger.encode(), hashlib.sha256).hexdigest()
@@ -260,6 +273,7 @@ def register_klavye_yaris(app, db, limited):
         limited('klavye-basla', 120, 600)
         if not metinler:
             abort(503)
+        sure = istenen_sure(veri.get('sure'))
         kod = None
         if 'metinIdx' in veri:
             metin = secili_metin(veri['metinIdx'])
@@ -268,18 +282,18 @@ def register_klavye_yaris(app, db, limited):
             metin = ''
             for parca in random.sample(metinler, len(metinler)):
                 metin = f'{metin} {parca}'.strip()
-                if len(metin) >= AZAMI_HIZ * SURE:
+                if len(metin) >= AZAMI_HIZ * sure:
                     break
         yaris = secrets.token_urlsafe(24)
         simdi = time.time()
         with db() as conn:
-            conn.execute('DELETE FROM klavye_yaris WHERE t0 < ? OR kimlik = ?', (simdi - SURE - GEC_PAY, kimlik))
+            conn.execute('DELETE FROM klavye_yaris WHERE t0 < ? OR kimlik = ?', (simdi - max(SURELER) - GEC_PAY, kimlik))
             conn.execute('DELETE FROM klavye_metin_oturum WHERE id NOT IN (SELECT id FROM klavye_yaris)')
-            conn.execute('INSERT INTO klavye_yaris VALUES (?, ?, ?, ?)', (yaris, kimlik, simdi, metin))
+            conn.execute('INSERT INTO klavye_yaris VALUES (?, ?, ?, ?, ?)', (yaris, kimlik, simdi, metin, sure))
             if kod:
                 conn.execute('INSERT INTO klavye_metin_oturum VALUES (?, ?)', (yaris, kod))
             ad = gorunen_adlar(conn, [kimlik])[kimlik]
-        return jsonify(id=yaris, metin=metin, sure=SURE, ad=ad, tekrar=True)
+        return jsonify(id=yaris, metin=metin, sure=sure, ad=ad, tekrar=True)
 
     @app.route('/api/klavye/yaris/bitir', methods=['POST', 'OPTIONS'])
     def klavye_bitir():
@@ -288,14 +302,15 @@ def register_klavye_yaris(app, db, limited):
         veri, kimlik = govde()
         limited('klavye-bitir', 120, 600)
         yazilan = veri.get('yazilan')
-        if not isinstance(yazilan, str) or len(yazilan) > AZAMI_HIZ * SURE:
+        if not isinstance(yazilan, str) or len(yazilan) > AZAMI_HIZ * max(SURELER):
             abort(400)
         simdi = time.time()
         with db() as conn:
             conn.execute('BEGIN IMMEDIATE')
-            satir = conn.execute('SELECT t0, metin FROM klavye_yaris WHERE id = ? AND kimlik = ?',
+            satir = conn.execute('SELECT t0, metin, sure FROM klavye_yaris WHERE id = ? AND kimlik = ?',
                                  (str(veri.get('id', '')), kimlik)).fetchone()
-            if not satir or simdi - satir['t0'] > SURE + GEC_PAY:
+            sure = satir['sure'] if satir else SURE
+            if not satir or simdi - satir['t0'] > sure + GEC_PAY or len(yazilan) > AZAMI_HIZ * sure:
                 return jsonify(hata='Yarış süresi doğrulanamadı.'), 409
             kayit = conn.execute('SELECT kod FROM klavye_metin_oturum WHERE id = ?', (veri['id'],)).fetchone()
             gecen = simdi - satir['t0']
@@ -303,13 +318,13 @@ def register_klavye_yaris(app, db, limited):
             if kayit:
                 # Metin sıralaması resmî biçimde karşılaştırılır; yazım modu sonucu bozmaz.
                 hedef, yazilan = duz(hedef), duz(yazilan)
-            erken = gecen < SURE - ERKEN_PAY
+            erken = gecen < sure - ERKEN_PAY
             if erken:
-                # Metnin tamamı 3 dakikadan önce bittiyse kabul edilir. İstemcinin bildirdiği süre
+                # Metnin tamamı süre dolmadan bittiyse kabul edilir. İstemcinin bildirdiği süre
                 # yalnız uzatmak için kullanılır; puanı hiçbir zaman yükseltemez.
                 bildirilen = veri.get('sure')
                 if type(bildirilen) in (int, float):
-                    gecen = max(gecen, min(bildirilen, SURE))
+                    gecen = max(gecen, min(bildirilen, sure))
                 if (not kayit or gecen < 5 or len(yazilan.split()) < len(hedef.split())
                         or len(yazilan) > AZAMI_HIZ * gecen):
                     return jsonify(hata='Yarış süresi doğrulanamadı.'), 409
@@ -317,29 +332,29 @@ def register_klavye_yaris(app, db, limited):
             conn.execute('DELETE FROM klavye_metin_oturum WHERE id = ?', (veri['id'],))
             dogru, yanlis = puanla(hedef, yazilan)
             # Kâtiplik ölçütündeki gibi yanlış oranı %25'i geçen sonuç listeye girmez.
-            listede = dogru >= 10 and yanlis * 4 <= dogru + yanlis
+            listede = dogru >= min(10, max(3, round(sure / 18))) and yanlis * 4 <= dogru + yanlis
             if erken:
-                # Erken biten metin 3 dakikalık eşdeğerine çevrilir.
-                dogru, yanlis = round(dogru * SURE / gecen), round(yanlis * SURE / gecen)
+                # Erken biten metin kendi süre kategorisinin eşdeğerine çevrilir.
+                dogru, yanlis = round(dogru * sure / gecen), round(yanlis * sure / gecen)
             conn.execute('DELETE FROM klavye_skor WHERE t < ?', (simdi - 62 * 86400,))
             ilk10 = []
             if listede and kayit:
                 kod = kayit['kod']
                 puan = dogru * 1000000 - yanlis
-                conn.execute('INSERT INTO klavye_metin_skor VALUES (?, ?, ?, ?, ?)', (kod, kimlik, dogru, yanlis, simdi))
+                conn.execute('INSERT INTO klavye_metin_skor VALUES (?, ?, ?, ?, ?, ?)', (kod, kimlik, dogru, yanlis, simdi, sure))
                 for donem in donemler:
-                    for sira, kisi in enumerate(metin_liderleri(conn, kod, donem, simdi), 1):
+                    for sira, kisi in enumerate(metin_liderleri(conn, kod, donem, simdi, sure), 1):
                         if kisi['kimlik'] == kimlik and kisi['puan'] == puan:
                             ilk10.append({'donem': donem, 'sira': sira})
             tekrar = tekrar_kur(veri.get('tekrar'), satir['metin']) if ilk10 else None
             # Akış, puanlanan yazıyla tutarlı olmalı; uydurma ya da yarım kayıt izletilmez.
             if tekrar and akis_tutarli((tekrar[0], tekrar[2]), veri['yazilan'], simdi - satir['t0']):
                 paket = dict(tekrar[0], hedef=satir['metin'][:len(tekrar[1]) + 120])
-                conn.execute('INSERT OR REPLACE INTO klavye_tekrar VALUES (?, ?, ?, ?, ?, ?)',
+                conn.execute('INSERT OR REPLACE INTO klavye_tekrar VALUES (?, ?, ?, ?, ?, ?, ?)',
                              (secrets.token_urlsafe(12), kayit['kod'], kimlik, dogru, yanlis,
-                              json.dumps(paket, ensure_ascii=False)))
+                              json.dumps(paket, ensure_ascii=False), sure))
             if listede and not kayit:
-                conn.execute('INSERT INTO klavye_skor VALUES (?, ?, ?, ?)', (kimlik, dogru, yanlis, simdi))
+                conn.execute('INSERT INTO klavye_skor VALUES (?, ?, ?, ?, ?)', (kimlik, dogru, yanlis, simdi, sure))
             ad = gorunen_adlar(conn, [kimlik])[kimlik]
             # Bu denemenin son 24 saatteki yeri; ilk 10 dışında kalan da görür.
             gun_sira = None
@@ -347,27 +362,28 @@ def register_klavye_yaris(app, db, limited):
                 tablo, kosul, degerler = (('klavye_metin_skor', 'kod = ? AND ', [kayit['kod']]) if kayit
                                           else ('klavye_skor', '', []))
                 en_iyiler = (f'SELECT MAX(dogru * 1000000 - yanlis) AS puan FROM {tablo} '
-                             f'WHERE {kosul}t >= ? AND kimlik != ? GROUP BY kimlik')
+                             f'WHERE {kosul}sure = ? AND t >= ? AND kimlik != ? GROUP BY kimlik')
                 once, digerleri = conn.execute(
                     f'SELECT COALESCE(SUM(puan > ?), 0), COUNT(*) FROM ({en_iyiler})',
-                    [dogru * 1000000 - yanlis, *degerler, donem_baslangici('gun', simdi), kimlik]).fetchone()
+                    [dogru * 1000000 - yanlis, *degerler, sure, donem_baslangici('gun', simdi), kimlik]).fetchone()
                 gun_sira = {'sira': once + 1, 'toplam': digerleri + 1}
-        return jsonify(dogru=dogru, yanlis=yanlis, listede=listede, ad=ad, ilk10=ilk10, gunSira=gun_sira)
+        return jsonify(dogru=dogru, yanlis=yanlis, listede=listede, ad=ad, ilk10=ilk10, gunSira=gun_sira, sure=sure)
 
     @app.route('/api/klavye/metin-liderlik', methods=['GET'])
     def klavye_metin_liderlik():
         limited('klavye-metin-liderlik', 120, 60)
         kod = metin_kodu(secili_metin(request.args.get('metinIdx', type=int)))
+        sure = istenen_sure(request.args.get('sure', SURE, type=int))
         simdi = time.time()
         with db() as conn:
-            liderler = {donem: metin_liderleri(conn, kod, donem, simdi)[:3] for donem in donemler}
+            liderler = {donem: metin_liderleri(conn, kod, donem, simdi, sure)[:3] for donem in donemler}
             adlar = gorunen_adlar(conn, [r['kimlik'] for liste in liderler.values() for r in liste])
 
             def satir(r):
                 dogru = (r['puan'] + 999999) // 1000000
                 kayit = conn.execute(
-                    'SELECT id FROM klavye_tekrar WHERE kod = ? AND kimlik = ? AND dogru = ? AND yanlis = ?',
-                    (kod, r['kimlik'], dogru, dogru * 1000000 - r['puan'])).fetchone()
+                    'SELECT id FROM klavye_tekrar WHERE kod = ? AND kimlik = ? AND dogru = ? AND yanlis = ? AND sure = ?',
+                    (kod, r['kimlik'], dogru, dogru * 1000000 - r['puan'], sure)).fetchone()
                 return {'ad': adlar[r['kimlik']], 'dogru': dogru, **({'tekrar': kayit['id']} if kayit else {})}
             donem_listeleri = {donem: [satir(r) for r in liste] for donem, liste in liderler.items()}
         return jsonify(donemler=donem_listeleri)
@@ -387,6 +403,7 @@ def register_klavye_yaris(app, db, limited):
         veri, kimlik = govde()
         limited('klavye-metin-siram', 120, 60)
         kod = metin_kodu(secili_metin(veri.get('metinIdx')))
+        sure = istenen_sure(veri.get('sure'))
         simdi = time.time()
         siralar = {}
         with db() as conn:
@@ -394,18 +411,18 @@ def register_klavye_yaris(app, db, limited):
                 t0 = donem_baslangici(donem, simdi)
                 puan = conn.execute('''
                     SELECT MAX(dogru * 1000000 - yanlis) FROM klavye_metin_skor
-                    WHERE kod = ? AND t >= ? AND kimlik = ?
-                ''', (kod, t0, kimlik)).fetchone()[0]
+                    WHERE kod = ? AND sure = ? AND t >= ? AND kimlik = ?
+                ''', (kod, sure, t0, kimlik)).fetchone()[0]
                 if puan is None:
                     siralar[donem] = None
                     continue
                 onceki = conn.execute('''
                     SELECT COUNT(*) FROM (
                         SELECT kimlik, MAX(dogru * 1000000 - yanlis) AS puan
-                        FROM klavye_metin_skor WHERE kod = ? AND t >= ?
+                        FROM klavye_metin_skor WHERE kod = ? AND sure = ? AND t >= ?
                         GROUP BY kimlik HAVING puan > ? OR (puan = ? AND kimlik < ?)
                     )
-                ''', (kod, t0, puan, puan, kimlik)).fetchone()[0]
+                ''', (kod, sure, t0, puan, puan, kimlik)).fetchone()[0]
                 siralar[donem] = {'sira': onceki + 1, 'dogru': (puan + 999999) // 1000000}
             ad = gorunen_adlar(conn, [kimlik])[kimlik]
         yanit = jsonify(ad=ad, siralar=siralar, adSecilir=True)
@@ -456,12 +473,13 @@ def register_klavye_yaris(app, db, limited):
         donem = request.args.get('donem', 'gun')
         if donem not in ('gun', 'hafta', 'ay'):
             abort(400)
+        sure = istenen_sure(request.args.get('sure', SURE, type=int))
         with db() as conn:
             # MAX(dogru * 1000000 - yanlis): kişinin en iyi denemesi (çok doğru, sonra az yanlış).
             satirlar = conn.execute(
                 'SELECT kimlik, MAX(dogru * 1000000 - yanlis) AS s, dogru, yanlis FROM klavye_skor '
-                'WHERE t >= ? GROUP BY kimlik ORDER BY s DESC LIMIT 20',
-                (donem_baslangici(donem, time.time()),)).fetchall()
+                'WHERE sure = ? AND t >= ? GROUP BY kimlik ORDER BY s DESC LIMIT 20',
+                (sure, donem_baslangici(donem, time.time()))).fetchall()
             adlar = gorunen_adlar(conn, [r['kimlik'] for r in satirlar])
         return jsonify(donem=donem, liste=[
             {'ad': adlar[r['kimlik']], 'dogru': r['dogru'], 'yanlis': r['yanlis']} for r in satirlar])

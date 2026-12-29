@@ -423,6 +423,7 @@ if (root) {
                     <option value="mekanik" ${state.soundProfile==='mekanik'?'selected':''}>Mekanik Switch (Clicky)</option>
                     <option value="daktilo" ${state.soundProfile==='daktilo'?'selected':''}>Daktilo (Retro)</option>
                     <option value="yumusak" ${state.soundProfile==='yumusak'?'selected':''}>Sessiz Membran</option>
+                    <option value="rastgele" ${state.soundProfile==='rastgele'?'selected':''}>Rastgele (her tuşta farklı)</option>
                   </select>
                 </div>
                 <div class="op-alan">
@@ -484,6 +485,14 @@ if (root) {
       ? { words: run.target.split(/\s+/), statuses: [], idx: 0, pageStart: 0, typedWords: [] }
       : null;
     renderStage();
+    // Metin, yazı kutusu ve klavye tek ekranda: yazma kartı üst şeridin hemen altına gelir.
+    // Klavye çizilip sayfa uzadıktan sonra kaydırılır; yoksa kaydırma yarım kalır.
+    window.setTimeout(() => {
+      const kart = root!.querySelector<HTMLElement>('.panel:not(.op-ayarlar)');
+      if (!kart) return;
+      const ust = (document.querySelector<HTMLElement>('header.sub-bar')?.offsetHeight ?? 0) + 18;
+      window.scrollTo({ top: kart.getBoundingClientRect().top + window.scrollY - ust });
+    }, 150);
   }
 
   /** Süre varken metin biterse aynı metin baştan eklenir; yazı kesilmez. */
@@ -526,7 +535,7 @@ if (root) {
 
   function renderStage() {
     const st = effectiveStyle();
-    const showVK = state.vk === 'always' || (state.vk === 'auto' && st === 'rehberli');
+    const showVK = state.vk !== 'off';
     let stageBody = '';
     if (st === 'satirici') {
       stageBody = `
@@ -561,8 +570,8 @@ if (root) {
         <textarea id="htInput" rows="6" spellcheck="false" autocomplete="off" style="width:100%;font-size:1.15rem" placeholder="Serbestçe yazmaya başlayın…"></textarea>`;
     } else {
       stageBody = `
-        <div id="htSource" style="max-height:200px;overflow-y:auto;padding:15px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-bg);font-size:1.2rem;line-height:1.85;margin-bottom:12px"></div>
-        <textarea id="htInput" rows="5" spellcheck="false" autocomplete="off" style="width:100%;font-size:1.15rem" placeholder="Yazmaya başlayınız…"></textarea>`;
+        <div id="htSource" style="max-height:min(200px,17vh);overflow-y:auto;padding:15px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-bg);font-size:1.2rem;line-height:1.85;margin-bottom:12px"></div>
+        <textarea id="htInput" rows="5" spellcheck="false" autocomplete="off" style="width:100%;font-size:1.15rem;height:min(190px,13vh);min-height:64px" placeholder="Yazmaya başlayınız…"></textarea>`;
     }
 
     const timed = hasTimeLimit();
@@ -1096,7 +1105,7 @@ if (root) {
       tercihSenkronla();
       startRun(true);
     } else if (btn.hasAttribute('data-ht-vk-toggle')) {
-      const suAnAcik = state.vk === 'always' || (state.vk === 'auto' && effectiveStyle() === 'rehberli');
+      const suAnAcik = state.vk !== 'off';
       state.vk = suAnAcik ? 'off' : 'always';
       tercihKaydet({ sanalKlavye: !suAnAcik, hizVk: state.vk });
       renderStage();

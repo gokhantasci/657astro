@@ -1,14 +1,22 @@
 import { klavyeKimligi, KLAVYE_SERVIS } from './klavye-kimlik';
 
 /**
- * Normal 3 dakikalık çalışmayı metin sıralamasına kendiliğinden işler.
+ * Normal süreli çalışmayı, kendi süre kategorisinin metin sıralamasına kendiliğinden işler.
  * Çalışma başlarken sunucuda deneme açılır (süreyi sunucu tutar), bitince yazılan gönderilir
  * ve puanı sunucu hesaplar. Kullanıcının ayrıca bir şey yapması gerekmez.
  */
-export const SIRALAMA_SURESI = 180;
+export const SIRALAMA_SURELERI = [30, 60, 120, 180, 240, 300, 600];
+export const sureAdi = (sn: number) => (sn < 60 ? `${sn} saniye` : `${sn / 60} dakika`);
+/** Sayfada seçili süre; sıralama listeleri bu kategoriyi gösterir. */
+export function siralamaSuresiniSec(sn: number) {
+  if (!SIRALAMA_SURELERI.includes(sn) || document.documentElement.dataset.siralamaSure === String(sn)) return;
+  document.documentElement.dataset.siralamaSure = String(sn);
+  document.dispatchEvent(new CustomEvent('op:siralama-sure', { detail: sn }));
+}
 
 export type SiralamaDenemesi = {
   idx: number;
+  sure: number;
   /** Sunucu yanıtının geldiği an; sunucudaki başlangıç bundan önce olamaz. */
   acildi: Promise<{ id: string; alindi: number; tekrar: boolean } | null>;
 };
@@ -33,10 +41,11 @@ async function gonder(yol: string, veri: object) {
   return yanit.json();
 }
 
-export function siralamaDenemesiAc(idx: number): SiralamaDenemesi {
+export function siralamaDenemesiAc(idx: number, sure: number): SiralamaDenemesi {
   return {
     idx,
-    acildi: gonder('basla', { metinIdx: idx }).then(
+    sure,
+    acildi: gonder('basla', { metinIdx: idx, sure }).then(
       (y: { id: string; tekrar?: boolean }) => ({ id: y.id, alindi: performance.now(), tekrar: y.tekrar === true }),
       () => null,
     ),
@@ -54,8 +63,8 @@ export async function siralamaDenemesiGonder(
   const acik = await deneme.acildi;
   if (!acik) return null;
   // Süre dolunca gönderirken sunucu 177 saniyeden kısa süreyi reddeder; yavaş bağlantıda kısa bir süre beklenir.
-  if (gecenSn >= SIRALAMA_SURESI) {
-    const kalan = acik.alindi + (SIRALAMA_SURESI - 3) * 1000 - performance.now();
+  if (gecenSn >= deneme.sure) {
+    const kalan = acik.alindi + (deneme.sure - 3) * 1000 - performance.now();
     if (kalan > 0) await new Promise((r) => setTimeout(r, kalan));
   }
   try {

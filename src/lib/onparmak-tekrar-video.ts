@@ -353,21 +353,14 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?
   telefon.hidden = !!secenek.karekodsuz || matchMedia('(pointer: coarse)').matches || typeof CompressionStream === 'undefined';
   telefon.onclick = async () => {
     if (!alan.hidden) { alan.hidden = true; telefon.setAttribute('aria-expanded', 'false'); return; }
-    const [{ paketle, PAYLAS_ADRESI }, { karekod }] = await Promise.all([import('./onparmak-aktarim'), import('./onparmak-karekod')]);
+    const [{ paketle, PAYLAS_ADRESI }, { karekod, karekodCiz }] = await Promise.all([import('./onparmak-aktarim'), import('./onparmak-karekod')]);
     const adres = `${PAYLAS_ADRESI}#${await paketle(d)}`;
     const m = adres.length <= 1500 ? karekod(adres) : null;
     alan.hidden = false;
     telefon.setAttribute('aria-expanded', 'true');
     if (!m) { alan.textContent = 'Bu deneme karekoda sığmayacak kadar uzun. Videoyu hazırlayıp indirin ya da 1 dakikalık bir deneme yapın.'; return; }
-    const kare = 4, n = m.length + 8;
     alan.innerHTML = '<canvas role="img" aria-label="Telefonla okutulacak karekod"></canvas><p style="font-size:13px;margin:6px 0 0">Telefonun kamerasıyla okutun; video telefonda hazırlanır, oradan Instagram’da paylaşırsınız.</p>';
-    const k = alan.querySelector('canvas')!, c = k.getContext('2d')!;
-    k.width = k.height = n * kare;
-    // Modül başına tam sayı piksel: kesirli küçültme karekodu okunmaz yapar.
-    k.style.cssText = `width:${n * Math.max(2, Math.floor(420 / n))}px;max-width:100%;height:auto;image-rendering:pixelated`;
-    c.fillStyle = '#fff'; c.fillRect(0, 0, k.width, k.height);
-    c.fillStyle = '#000';
-    m.forEach((satir, y) => satir.forEach((koyu, x) => { if (koyu) c.fillRect((x + 4) * kare, (y + 4) * kare, kare, kare); }));
+    karekodCiz(alan.querySelector('canvas')!, m);
   };
   const ekranda = q<HTMLButtonElement>('ekranda'), ekran = secenek.ekran;
   if (ekran) {

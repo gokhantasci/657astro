@@ -59,7 +59,7 @@ export function yuzenKlavye(kap: HTMLElement) {
     const genislik = ayar.w === null ? null : Math.min(ayar.w, document.documentElement.clientWidth);
     geri.hidden = !yuzer && genislik === null;
     // Satır içi !important, tam ekrandaki üst sınırı da aşar.
-    if (genislik === null) tuval.style.setProperty('max-width', '780px');
+    if (genislik === null) tuval.style.setProperty('max-width', 'min(780px, 72vh)');
     else tuval.style.setProperty('max-width', 'none', 'important');
     tuval.style.width = genislik === null ? '100%' : genislik + 'px';
     kap.toggleAttribute('data-yuzen', yuzer);

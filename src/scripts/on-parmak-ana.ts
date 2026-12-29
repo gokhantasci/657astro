@@ -26,6 +26,7 @@ interface VeriPaketi {
 const OZEL_METIN_SESSION_KEY = '657:onparmak:ozel-metin';
 
 import { sinavAyari } from '../lib/onparmak-sinav-ayari';
+import { siralamaSuresiniSec } from '../lib/onparmak-siralama';
 const root = document.querySelector<HTMLElement>('[data-op-ana]');
 if (root) {
   const elGrup = root.querySelector<HTMLSelectElement>('[data-ana-grup]')!;
@@ -112,10 +113,12 @@ if (root) {
       elTekrar.textContent = tekrarYazisi(aktifGrupId, aktifMetinIdx + 1);
       elTekrar.hidden = !elTekrar.textContent;
     }
+    siralamaSuresiniSec(Number(elSure.value));
     const oge = veri?.gruplar.find(g => g.id === aktifGrupId)?.ogeler[aktifMetinIdx];
     if (oge) document.dispatchEvent(new CustomEvent('op:liderlik-onizleme', { detail: oge.t }));
   }
 
+  elSure.addEventListener('change', () => siralamaSuresiniSec(Number(elSure.value)));
   root.querySelector('[data-op-liderlik-ac]')?.addEventListener('click', () => {
     const oge = veri?.gruplar.find(g => g.id === aktifGrupId)?.ogeler[aktifMetinIdx];
     document.dispatchEvent(new CustomEvent('op:metin-liderlik', {

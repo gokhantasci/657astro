@@ -104,7 +104,8 @@ export function kronometreSesiCal({
   }
 }
 
-export type SesProfili = 'kapali' | 'klasik' | 'mekanik' | 'daktilo' | 'yumusak';
+export type SesProfili = 'kapali' | 'klasik' | 'mekanik' | 'daktilo' | 'yumusak' | 'rastgele';
+const RASTGELE_HAVUZ = ['klasik', 'mekanik', 'daktilo', 'yumusak'] as const;
 
 export const SES_PROFIL_KEY = '657:onparmak:ses-profili';
 
@@ -112,7 +113,7 @@ export function sesProfiliOku(): SesProfili {
   if (typeof localStorage === 'undefined') return 'klasik';
   try {
     const v = localStorage.getItem(SES_PROFIL_KEY);
-    if (v === 'kapali' || v === 'klasik' || v === 'mekanik' || v === 'daktilo' || v === 'yumusak') return v;
+    if (v === 'kapali' || v === 'klasik' || v === 'mekanik' || v === 'daktilo' || v === 'yumusak' || v === 'rastgele') return v;
   } catch {}
   return 'klasik';
 }
@@ -140,6 +141,7 @@ export function tusVurusSesiCal(
       tonCal(ctx, 185, 0.075, 0.06, 0, 'sawtooth');
       return;
     }
+    if (profil === 'rastgele') profil = RASTGELE_HAVUZ[Math.floor(Math.random() * RASTGELE_HAVUZ.length)];
     const pitchMul = tur === 'bosluk' ? 0.62 : tur === 'sil' ? 0.8 : 1;
     const jitter = (Math.random() - 0.5) * 40;
     if (profil === 'mekanik') {

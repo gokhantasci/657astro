@@ -1,9 +1,9 @@
 import type { GecmisKayit } from '../lib/onparmak-gecmis-yedek';
-import { KLAVYE_E, KLAVYE_F, KLAVYE_Q } from '../lib/klavye-analiz';
+import { kartCiz, kartPaketle, type KartVeri } from '../lib/onparmak-kart';
+import { PAYLAS_ADRESI } from '../lib/onparmak-aktarim';
+import { karekod, karekodCiz } from '../lib/onparmak-karekod';
 import { TERCIH_KEY } from '../lib/onparmak-depo';
 
-const sayi = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 });
-const tarih = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Istanbul' });
 const gun = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' });
 const ort = (d: number[]) => d.reduce((a,b) => a+b, 0) / d.length;
 
@@ -23,105 +23,22 @@ function kartKlavyesi(liste: GecmisKayit[]): { k:'f'|'q'|'e'; ad:string } | null
   return k.length === 1 ? { k:k[0], ad:'En çok kullandığım' } : null;
 }
 
-function kartCiz(kart: HTMLCanvasElement, liste: GecmisKayit[], net: boolean, filtre: string) {
-  const c = kart.getContext('2d')!;
-  const kb = kartKlavyesi(liste);
+function kartVerisi(liste: GecmisKayit[], net: boolean, filtre: string): KartVeri {
   const kelime = liste.map(r => net ? r.net : r.yazilanKelime ?? r.dogru + r.hatali);
-  const toplam = sayi.format(kelime.reduce((a,b) => a+b, 0));
-  const birim = net ? 'net kelime' : 'kelime';
-  const degerler = [Math.min(...kelime), ort(kelime), Math.max(...kelime)].map(n => sayi.format(n));
   const hizlar = liste.map(r => r.dks);
-  const ilk = tarih.format(new Date(liste[0].tarih));
-  const son = tarih.format(new Date(liste[liste.length-1].tarih));
-  const aralik = ilk === son ? ilk : ilk + ' – ' + son;
-  const aktif = new Set(liste.map(r => gun.format(new Date(r.tarih)))).size;
-  const tercih = kb ? kb.k.toUpperCase() + ' klavye' : '';
-  const ozet = (kb ? kb.ad+' '+tercih+'. ' : '') + aralik + ' · ' + filtre + '. ' + liste.length + ' çalışmada toplam ' + toplam + ' ' + birim +
-    '. En az ' + degerler[0] + ', ortalama ' + degerler[1] + ', en fazla ' + degerler[2] +
-    '. Ortalama hız ' + sayi.format(ort(hizlar)) + ' kelime/dk.';
-  kart.setAttribute('aria-label', ozet);
-  const bordo='#911539', kagit='#fffaf1', koyu='#251e28', gri='#685b61', mercan='#ffb49e';
-  function yazi(metin:string,x:number,y:number,px:number,agirlik=600,renk=koyu,hiza:CanvasTextAlign='left',en=940) {
-    c.fillStyle=renk;
-    c.font=agirlik+' '+px+'px "Segoe UI", Arial, sans-serif';
-    c.textAlign=hiza;
-    c.fillText(metin,x,y,en);
-  }
-  function kutu(x:number,y:number,w:number,h:number,renk:string,r=0) {
-    c.fillStyle=renk;
-    c.beginPath();
-    c.roundRect(x,y,w,h,r);
-    c.fill();
-  }
-  const bosluk = (kart.height-1350)/2;
-  c.save();
-  kutu(0,0,1080,kart.height,koyu);
-  kutu(0,0,1080,bosluk+1,bordo);
-  c.translate(0,bosluk);
-  kutu(0,0,1080,1350,kagit);
-  kutu(0,0,1080,492,bordo);
-  kutu(70,59,97,57,kagit,12);
-  yazi('657',118,100,37,800,bordo,'center');
-  yazi('onparmak',184,101,40,700,kagit);
-  if (!kb) yazi('Çalışma özetim',1010,100,34,500,kagit,'right');
-  if (kb) {
-    yazi(kb.ad,806,98,28,600,kagit,'right',215);
-    kutu(826,57,184,62,kagit,12);
-    yazi(tercih,918,100,35,800,bordo,'center',164);
-  }
-  kutu(70,153,940,2,'#ba5167');
-  yazi(aralik,70,213,34,600,kagit);
-  yazi(toplam,64,362,150,800,kagit,'left',610);
-  yazi(net ? 'toplam net kelime' : 'kelime yazdım',72,432,46,600,mercan);
-  // Klavyedeki çapraz tuş sıraları
-  c.save();
-  c.translate(738,271);
-  c.rotate(-0.15);
-  const tuslar = { f:KLAVYE_F, q:KLAVYE_Q, e:KLAVYE_E }[kb?.k ?? 'q'];
-  tuslar.slice(2,4).forEach((s,j) => s.slice(0,4).forEach(({ch},i) => {
-    const x=i*68+j*29, y=j*70;
-    const vurgu = i===1 && !j;
-    kutu(x,y,60,60,vurgu?mercan:'#ad3856',11);
-    yazi(ch.toLocaleUpperCase('tr-TR'),x+30,y+41,31,700,vurgu?bordo:kagit,'center');
-  }));
-  kutu(61,141,239,40,'#ad3856',10);
-  c.restore();
-  yazi('Çalışma başına ' + birim,70,563,37,700);
-  ['En az','Ortalama','En fazla'].forEach((ad,i)=>{
-    const x=70+325*i;
-    yazi(ad,x,632,32,500,gri);
-    yazi(degerler[i],x,710,70,700,i===1?bordo:koyu,'left',275);
-  });
-  kutu(70,754,940,2,'#d2c8bf');
-  yazi('Yazma hızım',70,824,39,700);
-  yazi('Ort. ' + sayi.format(ort(hizlar)) + ' kelime/dk',1010,824,32,600,bordo,'right',550);
   // Tüm kayıtları sırayla, uzun serileri en çok 40 eşit aralığın ortalamasıyla çiz.
   const n = Math.min(40,hizlar.length);
-  const seri = Array.from({length:n},(_,i) => ort(hizlar.slice(Math.floor(i*hizlar.length/n),Math.floor((i+1)*hizlar.length/n))));
-  const tavan = Math.max(10, Math.ceil(Math.max(...seri)/10)*10);
-  for(let i=0;i<=2;i++){
-    const y=888+i*91;
-    kutu(151,y,858,2,'#e4d8cf');
-    yazi(String(tavan*(2-i)/2),131,y+9,26,600,gri,'right',65);
-  }
-  const nokta = seri.map((v,i)=>({x:n===1?580:164+832*i/(n-1),y:1070-182*v/tavan}));
-  c.lineWidth=7;
-  c.strokeStyle=bordo;
-  c.lineJoin='round';
-  c.beginPath();
-  nokta.forEach(({x,y})=>c.lineTo(x,y));
-  c.stroke();
-  for(const {x,y} of nokta) {
-    kutu(x-8,y-8,16,16,bordo,8);
-  }
-  yazi(n===1?'Tek çalışma':n<hizlar.length?'İlk çalışmadan son çalışmaya · 40 grup ortalaması':'İlk çalışmadan son çalışmaya',151,1120,26,500,gri);
-  yazi(aktif+' gün  ·  '+liste.length+' çalışma',70,1206,35,700,koyu,'left',490);
-  yazi(filtre,1010,1206,31,600,gri,'right',430);
-  kutu(0,1252,1080,98,koyu);
-  yazi('onparmak.657.com.tr',70,1315,34,700,kagit);
-  yazi('Sen de hızını ölç',1010,1315,31,600,mercan,'right');
-  c.restore();
-  return ozet;
+  return {
+    net, filtre, kb: kartKlavyesi(liste),
+    toplam: kelime.reduce((a,b) => a+b, 0),
+    uc: [Math.min(...kelime), ort(kelime), Math.max(...kelime)],
+    ortHiz: ort(hizlar),
+    adet: liste.length,
+    aktif: new Set(liste.map(r => gun.format(new Date(r.tarih)))).size,
+    ilk: Date.parse(liste[0].tarih),
+    son: Date.parse(liste[liste.length-1].tarih),
+    seri: Array.from({length:n},(_,i) => ort(hizlar.slice(Math.floor(i*hizlar.length/n),Math.floor((i+1)*hizlar.length/n)))),
+  };
 }
 
 export function calismaOzeti(root: HTMLElement) {
@@ -141,12 +58,18 @@ export function calismaOzeti(root: HTMLElement) {
   let filtre = '';
   let dosya: File | undefined;
   let surum = 0;
+  let veri: KartVeri | undefined;
+  const telefon = panel.querySelector<HTMLButtonElement>('[data-recap-telefon]')!;
+  const alan = panel.querySelector<HTMLElement>('[data-recap-karekod]')!;
+  const telefonVar = !matchMedia('(pointer: coarse)').matches && typeof CompressionStream !== 'undefined';
   function yenile() {
     const s = ++surum;
     dosya = undefined;
     paylas.disabled = indir.disabled = true;
     durum.textContent = '';
     kart.hidden = true;
+    telefon.hidden = alan.hidden = true;
+    telefon.setAttribute('aria-expanded', 'false');
     if (!panel.open) return;
     basla.hidden = !ilkCalisma;
     if (ilkCalisma) {
@@ -170,8 +93,10 @@ export function calismaOzeti(root: HTMLElement) {
     }
     const hikaye = bicim.value==='hikaye';
     kart.height = hikaye ? 1920 : 1350;
-    bilgi.textContent = kartCiz(kart,liste,olcu.value==='net',filtre);
+    veri = kartVerisi(liste,olcu.value==='net',filtre);
+    bilgi.textContent = kartCiz(kart,veri);
     kart.hidden = false;
+    telefon.hidden = !telefonVar;
     kart.toBlob(blob=>{
       if(s!==surum) return;
       if(!blob){durum.textContent='Görsel hazırlanamadı. Tekrar deneyin.';return}
@@ -184,6 +109,19 @@ export function calismaOzeti(root: HTMLElement) {
   }
   panel.addEventListener('toggle',yenile);
   panel.addEventListener('change',yenile);
+  telefon.addEventListener('click',async()=>{
+    if(!alan.hidden){alan.hidden=true;telefon.setAttribute('aria-expanded','false');return}
+    if(!veri)return;
+    const s=surum;
+    const m=karekod(PAYLAS_ADRESI+'#k='+await kartPaketle(veri,bicim.value));
+    if(s!==surum)return;
+    alan.hidden=false;
+    telefon.setAttribute('aria-expanded','true');
+    if(!m){alan.textContent='Karekod hazırlanamadı. PNG olarak indirip telefonunuza gönderin.';return}
+    alan.innerHTML='<canvas role="img" aria-label="Telefonla okutulacak karekod"></canvas><p>Telefonun kamerasıyla okutun, açılan sayfada Paylaş’a basıp Instagram’ı seçin.</p>';
+    karekodCiz(alan.querySelector('canvas')!,m);
+    alan.scrollIntoView({block:'nearest'});
+  });
   indir.addEventListener('click',()=>{
     if(!dosya)return;
     const a=document.createElement('a');

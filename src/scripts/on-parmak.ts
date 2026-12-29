@@ -10,7 +10,7 @@ import { gunlukKelimeSay, gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk'
 import { konus, sus, sesSeciciKur } from '../lib/onparmak-dikte-ses';
 import { sahneOlustur } from '../lib/onparmak-sahne';
 import { tekrarBolumu, type Ekran, type Kare } from '../lib/onparmak-tekrar-video';
-import { SIRALAMA_SURESI, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
+import { SIRALAMA_SURELERI, siralamaSuresiniSec, sureAdi, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
 import { platformSayacYenile } from './platform-sayac';
 import {
   kronometreSesiCal,
@@ -652,6 +652,7 @@ if (root) {
     const etkinImla = etkinYazimModu();
     if (elOzetMod) elOzetMod.textContent = mAd[etkinImla] ?? etkinImla;
     if (elHizliSure) elHizliSure.value = String(sureSaniye);
+    siralamaSuresiniSec(sureSaniye);
     const altSure = root!.querySelector<HTMLSelectElement>('[data-op-alt-sure]');
     const altMod = root!.querySelector<HTMLSelectElement>('[data-op-alt-mod]');
     const altKlavye = root!.querySelector<HTMLSelectElement>('[data-op-alt-klavye]');
@@ -1951,7 +1952,7 @@ if (root) {
     }
   }
 
-  // Metin sıralaması: normal 3 dakikalık arşiv metni çalışması kendiliğinden işlenir.
+  // Metin sıralaması: normal süreli arşiv metni çalışması (her süre ayrı kategori) kendiliğinden işlenir.
   let siralamaDenemesi: SiralamaDenemesi | null = null;
   let siralamaNotu = '';
   // Sıralamada izletilecek tuş akışı: yalnız ilk tur.
@@ -1999,7 +2000,7 @@ if (root) {
   function siralamaUygunlugu(): number | string {
     const oge = siralanabilirMetin();
     if (!oge) return 'Sıralama yalnızca arşiv metinlerinde tutulur.';
-    if (sureSaniye !== SIRALAMA_SURESI) return 'Sıralama 3 dakikalık çalışmalarda tutulur.';
+    if (!SIRALAMA_SURELERI.includes(sureSaniye)) return 'Bu süre için sıralama tutulmuyor.';
     if (calismaYontemi !== 'standart' || hedefMetin !== tamKaynakMetin) return 'Sıralama standart yöntemde tutulur.';
     return oge.t;
   }
@@ -2014,8 +2015,8 @@ if (root) {
       return;
     }
     const kelimeSayisi = (s: string) => s.split(/\s+/).filter(Boolean).length;
-    if (gecenSn < SIRALAMA_SURESI && kelimeSayisi(yazilan) < kelimeSayisi(turMetni || hedefMetin)) {
-      alan.textContent = 'Sıralamaya işlenmesi için 3 dakikayı tamamlayın ya da metni bitirin.';
+    if (gecenSn < deneme.sure && kelimeSayisi(yazilan) < kelimeSayisi(turMetni || hedefMetin)) {
+      alan.textContent = 'Sıralamaya işlenmesi için süreyi tamamlayın ya da metni bitirin.';
       return;
     }
     alan.textContent = 'Sonucunuz sıralamaya işleniyor…';
@@ -2029,10 +2030,10 @@ if (root) {
       const donemAdlari = { gun: 'Son 24 saat', hafta: 'Bu hafta', ay: 'Bu ay', tum: 'Tüm zamanlar' };
       const siralar = s.ilk10.map((x) => `${donemAdlari[x.donem]} ${x.sira}. sıra`);
       alan.textContent = !s.listede
-        ? 'Sıralamaya en az 10 doğru kelime ve en çok %25 yanlışla girilir.'
+        ? `Sıralamaya en az ${Math.min(10, Math.max(3, Math.round(deneme.sure / 18)))} doğru kelime ve en çok %25 yanlışla girilir.`
         : siralar.length
-          ? `Sıralamaya işlendi (${s.ad}).${yer} İlk 10’dasınız: ${siralar.join(', ')}.`
-          : `Sıralamaya işlendi (${s.ad}).${yer} En iyi sonucunuz sıralamada tutulur.`;
+          ? `${sureAdi(deneme.sure)} sıralamasına işlendi (${s.ad}).${yer} İlk 10’dasınız: ${siralar.join(', ')}.`
+          : `${sureAdi(deneme.sure)} sıralamasına işlendi (${s.ad}).${yer} En iyi sonucunuz sıralamada tutulur.`;
       document.dispatchEvent(new CustomEvent('op:siralama-sonucu', { detail: { idx: deneme.idx, ilk10: siralar.length > 0 } }));
     });
   }
@@ -2046,7 +2047,7 @@ if (root) {
     if (duraklatmadanDonus) sonVurusZamani = 0;
     else {
       const uygun = siralamaUygunlugu();
-      siralamaDenemesi = typeof uygun === 'number' ? siralamaDenemesiAc(uygun) : null;
+      siralamaDenemesi = typeof uygun === 'number' ? siralamaDenemesiAc(uygun, sureSaniye) : null;
       akisSifirla();
       siralamaNotu = typeof uygun === 'string' ? uygun : '';
     }
@@ -3285,6 +3286,8 @@ if (root) {
       if (oturumModu === 'sinav') return;
       kullaniciAyarDegistirdi = true;
       calismaYontemiUygula((btn.dataset.opYontem as CalismaYontemi) || 'standart');
+      // Dikte ayarları listenin altında açılır; fark edilsin diye oraya kaydırılır.
+      if (btn.dataset.opYontem === 'dikte') window.setTimeout(() => root!.querySelector('[data-op-dikte-kap]')?.scrollIntoView({ block: 'nearest' }), 50);
     })
   );
 

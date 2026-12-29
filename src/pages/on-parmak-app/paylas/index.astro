@@ -3,8 +3,8 @@ import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
 ---
 <SubdomainLayout
-  title="Tekrar videonu paylaş | onparmak"
-  description="Bilgisayarda yaptığın denemenin tekrar videosunu telefonda hazırlayıp paylaş."
+  title="Sonucunu paylaş | onparmak"
+  description="Bilgisayardaki deneme videonu ya da çalışma özeti kartını telefondan paylaş."
   canonical="https://onparmak.657.com.tr/paylas/"
   brand="On Parmak Klavye"
   brandTag="KLAVYE · 657"
@@ -16,8 +16,8 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
 >
   <div class="container page">
     <section class="panel" style="padding:18px;max-width:480px;margin:0 auto">
-      <h1 style="font-size:1.3rem;margin:0 0 6px;text-align:center">Denemeni paylaş</h1>
-      <p style="text-align:center;color:var(--op-muted);margin:0 0 14px">Önce videoyu hazırla, sonra Paylaş'a basıp Instagram'ı seç.</p>
+      <h1 style="font-size:1.3rem;margin:0 0 6px;text-align:center" data-paylas-baslik>Denemeni paylaş</h1>
+      <p data-paylas-aciklama style="text-align:center;color:var(--op-muted);margin:0 0 14px">Önce videoyu hazırla, sonra Paylaş'a basıp Instagram'ı seç.</p>
       <div data-paylas><p style="text-align:center">Deneme yükleniyor…</p></div>
     </section>
   </div>
@@ -25,10 +25,35 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
 
 <script>
   import { paketiAc } from '../../../lib/onparmak-aktarim';
+  import { kartAc, kartCiz } from '../../../lib/onparmak-kart';
   import { tekrarBolumu } from '../../../lib/onparmak-tekrar-video';
+
+  async function ozetKur(kap: HTMLElement, paket: string) {
+    const acik = await kartAc(paket);
+    if (!acik) {
+      kap.innerHTML = '<p style="text-align:center">Bu bağlantıdaki özet okunamadı. Bilgisayardaki karekodu yeniden okutun.</p>';
+      return;
+    }
+    kap.innerHTML = '<canvas width="1080" style="display:block;width:100%;height:auto;border-radius:8px"></canvas><div style="display:flex;gap:8px;justify-content:center;margin-top:12px"><button class="btn" type="button" data-kart-paylas hidden>Paylaş</button><a class="btn btn--quiet" data-kart-indir download="onparmak-ozet.png">Görseli indir</a></div>';
+    const kart = kap.querySelector('canvas')!;
+    kart.height = acik.hikaye ? 1920 : 1350;
+    kart.setAttribute('role', 'img');
+    kart.setAttribute('aria-label', kartCiz(kart, acik.veri));
+    const blob = await new Promise<Blob | null>((r) => kart.toBlob(r));
+    if (!blob) return;
+    const dosya = new File([blob], 'onparmak-ozet.png', { type: 'image/png' });
+    kap.querySelector<HTMLAnchorElement>('[data-kart-indir]')!.href = URL.createObjectURL(blob);
+    const paylas = kap.querySelector<HTMLButtonElement>('[data-kart-paylas]')!;
+    paylas.hidden = !navigator.canShare?.({ files: [dosya] });
+    paylas.onclick = () => void navigator.share({ files: [dosya] }).catch(() => {});
+  }
 
   async function kur() {
     const kap = document.querySelector<HTMLElement>('[data-paylas]')!;
+    const ozetMi = location.hash.startsWith('#k=');
+    document.querySelector('[data-paylas-baslik]')!.textContent = ozetMi ? 'Özetini paylaş' : 'Denemeni paylaş';
+    document.querySelector('[data-paylas-aciklama]')!.textContent = ozetMi ? "Paylaş'a basıp Instagram'ı seç." : "Önce videoyu hazırla, sonra Paylaş'a basıp Instagram'ı seç.";
+    if (ozetMi) return ozetKur(kap, location.hash.slice(3));
     const d = await paketiAc(location.hash.slice(1));
     if (!d) {
       kap.innerHTML = '<p style="text-align:center">Bu bağlantıda deneme yok. Bilgisayarda denemeni bitirip <b>Telefondan paylaş</b> karekodunu okut.</p><p style="text-align:center"><a class="op-btn-primary" href="/">Deneme yap</a></p>';

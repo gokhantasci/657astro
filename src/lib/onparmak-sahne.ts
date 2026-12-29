@@ -259,7 +259,7 @@ export function sahneCiz(ctx: CanvasRenderingContext2D, x: number, y: number, w:
 /** Canlı yazım sırasında gösterilen klavye; parmak sıradaki tuşa süzülür. */
 export function sahneOlustur(kap: HTMLElement, duzen: KlavyeDuzeni) {
   const tuval = document.createElement('canvas');
-  tuval.style.cssText = 'display:block;width:100%;max-width:780px;margin:12px auto 0';
+  tuval.style.cssText = 'display:block;width:100%;max-width:min(780px,72vh);margin:12px auto 0';
   tuval.setAttribute('aria-hidden', 'true');
   tuval.dataset.elTuval = '';
   kap.replaceChildren(tuval);

@@ -24,7 +24,12 @@ if (dialog) {
   let onizlemeIdx: number | undefined;
   let onizlemeIstek: AbortController | undefined;
 
-  const puanYazisi = (dogru: number) => `${Math.round(dogru / 3)} DBK · ${dogru} doğru kelime`;
+  // Her süre ayrı kategori: sayfadaki seçim izlenir, pencereden de değiştirilebilir.
+  let sure = Number(document.documentElement.dataset.siralamaSure) || 180;
+  const sureSec = bul<HTMLSelectElement>('[data-ml-sure]');
+  sureSec.value = String(sure);
+  const hizi = (dogru: number) => Math.round(dogru / (sure / 60));
+  const puanYazisi = (dogru: number) => `${hizi(dogru)} DBK · ${dogru} doğru kelime`;
 
   function kartlariCiz(donemler?: Partial<Record<Donem, Lider[]>>, mesaj = 'Henüz sonuç yok.', hedef: HTMLElement = modal) {
     for (const donem of Object.keys(donemAdlari) as Donem[]) {
@@ -41,7 +46,7 @@ if (dialog) {
         hiz.className = 'ml-hiz';
         ad.textContent = lider.ad;
         kelime.textContent = `${lider.dogru} doğru kelime`;
-        hiz.textContent = `${Math.round(lider.dogru / 3)} DBK`;
+        hiz.textContent = `${hizi(lider.dogru)} DBK`;
         hiz.title = 'Dakika başına doğru kelime';
         satir.append(ad, kelime, hiz);
         if (lider.tekrar) {
@@ -129,7 +134,7 @@ if (dialog) {
   async function kisiselVeri(metinIdx: number): Promise<KisiselSiralama> {
     const yanit = await fetch(`${KLAVYE_SERVIS}/metin-liderlik/ben`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ kimlik: klavyeKimligi(), metinIdx }),
+      body: JSON.stringify({ kimlik: klavyeKimligi(), metinIdx, sure }),
     });
     if (!yanit.ok) throw new Error();
     const sonuc: KisiselSiralama = await yanit.json();
@@ -166,7 +171,7 @@ if (dialog) {
     onizlemeIstek = istek;
     kartlariCiz(undefined, 'Yükleniyor…', onizleme);
     try {
-      const yanit = await fetch(`${KLAVYE_SERVIS}/metin-liderlik?metinIdx=${yeni}`, { signal: istek.signal });
+      const yanit = await fetch(`${KLAVYE_SERVIS}/metin-liderlik?metinIdx=${yeni}&sure=${sure}`, { signal: istek.signal });
       if (!yanit.ok) throw new Error();
       const sonuc = await yanit.json();
       if (onizlemeIstek === istek) kartlariCiz(sonuc.donemler, undefined, onizleme);
@@ -181,7 +186,7 @@ if (dialog) {
   async function yenile(oAn: number) {
     if (idx === undefined) return;
     try {
-      const yanit = await fetch(`${KLAVYE_SERVIS}/metin-liderlik?metinIdx=${idx}`);
+      const yanit = await fetch(`${KLAVYE_SERVIS}/metin-liderlik?metinIdx=${idx}&sure=${sure}`);
       if (!yanit.ok) throw new Error();
       const sonuc = await yanit.json();
       if (oAn === nesil && modal.open) {
@@ -226,6 +231,27 @@ if (dialog) {
     void yenile(oAn);
     void kisiselSiraYukle(oAn);
   });
+
+  function sureDegisti(yeni: number) {
+    if (yeni === sure) return;
+    sure = yeni;
+    sureSec.value = String(yeni);
+    kisiselSonuc = undefined;
+    if (onizleme && onizlemeIdx !== undefined) {
+      const acik = onizlemeIdx;
+      onizlemeIdx = undefined;
+      document.dispatchEvent(new CustomEvent('op:liderlik-onizleme', { detail: acik }));
+    }
+    if (modal.open) {
+      const oAn = ++nesil;
+      kartlariCiz(undefined, 'Yükleniyor…');
+      kisisel.textContent = idx === undefined ? '' : 'Kişisel sıra yükleniyor…';
+      void yenile(oAn);
+      void kisiselSiraYukle(oAn);
+    }
+  }
+  sureSec.addEventListener('change', () => sureDegisti(Number(sureSec.value)));
+  document.addEventListener('op:siralama-sure', event => sureDegisti((event as CustomEvent<number>).detail));
 
   bul('[data-ml-kapat]').addEventListener('click', () => modal.close());
   modal.addEventListener('close', () => {

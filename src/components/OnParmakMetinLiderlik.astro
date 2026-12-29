@@ -8,7 +8,13 @@ const donemler = [['gun', 'Son 24 saat'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay']
   </header>
   <p class="op-liderlik-ad" data-ml-metin></p>
   <div class="op-liderlik-kisisel"><span class="op-liderlik-kisisel-etiket">Sıralama adınız</span><div class="op-liderlik-rumuz"><strong data-ml-rumuz>Yükleniyor…</strong><button type="button" class="btn btn--quiet" data-ml-ad-ac hidden>Adı değiştir</button></div><p data-ml-kisisel role="status"></p></div>
-  <p class="op-liderlik-ad">Bu metinde yaptığınız 3 dakikalık çalışmalar kendiliğinden sıralamaya işlenir; en iyi sonucunuz tutulur. Yazdıklarınız puanlama için sunucuya gönderilir, doğru ve yanlış kelime sayısı sıralama adınızla saklanır. İlk 10’a giren çalışmanın tuş akışı herkese izletilir; yanlış bastığınız harfler saklanmaz. Duraklatılan çalışma sayılmaz.</p>
+  <label class="op-liderlik-sure">Süre
+    <select data-ml-sure>
+      <option value="30">30 saniye</option><option value="60">1 dakika</option><option value="120">2 dakika</option>
+      <option value="180" selected>3 dakika</option><option value="240">4 dakika</option><option value="300">5 dakika</option><option value="600">10 dakika</option>
+    </select>
+  </label>
+  <p class="op-liderlik-ad">Her süre kendi içinde sıralanır. Bu metinde yaptığınız süreli çalışmalar kendiliğinden o sürenin sıralamasına işlenir; en iyi sonucunuz tutulur. Yazdıklarınız puanlama için sunucuya gönderilir, doğru ve yanlış kelime sayısı sıralama adınızla saklanır. İlk 10’a giren çalışmanın tuş akışı herkese izletilir; yanlış bastığınız harfler saklanmaz. Duraklatılan çalışma sayılmaz.</p>
   <div class="op-liderlik-sekmeler" role="group" aria-label="Dönem">
     {donemler.map(([id, ad]) => (
       <button type="button" data-ml-sekme={id} aria-pressed={id === 'tum' ? 'true' : 'false'}>{ad}</button>
@@ -24,6 +30,8 @@ const donemler = [['gun', 'Son 24 saat'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay']
 </dialog>
 <script>import '../scripts/on-parmak-metin-liderlik';</script>
 <style is:global>
+  .op-liderlik-sure { display: flex; gap: 8px; align-items: center; margin-block: 8px; font-size: var(--text-sm); font-weight: 600; }
+  .op-liderlik-sure select { min-height: 36px; padding: 4px 8px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 8px; background: var(--color-paper); color: var(--color-ink); font: inherit; }
   .op-liderlik .ml-izle { border: 1px solid var(--op-line, var(--color-rule)); border-radius: 7px; background: transparent; color: var(--op-accent, var(--color-ink)); font: inherit; font-size: var(--text-xs); padding: 2px 8px; margin-inline-start: 8px; cursor: pointer; grid-column: 2 / -1; justify-self: start; white-space: nowrap; }
   .op-tekrar-pencere { width: min(420px, 94vw); max-height: 94vh; overflow: auto; }
   .op-tekrar-pencere canvas { max-width: 100%; max-height: 66vh; }

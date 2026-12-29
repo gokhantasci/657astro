@@ -3,7 +3,7 @@ import { ozetle, REELS_BASLANGIC, type Kare, type Tekrar } from './onparmak-tekr
 
 export const PAYLAS_ADRESI = 'https://onparmak.657.com.tr/paylas/';
 
-const akit = async (veri: Uint8Array<ArrayBuffer>, donustur: CompressionStream | DecompressionStream) =>
+export const akit = async (veri: Uint8Array<ArrayBuffer>, donustur: CompressionStream | DecompressionStream) =>
   new Uint8Array(await new Response(new Blob([veri]).stream().pipeThrough(donustur)).arrayBuffer());
 
 // Karekod seyrek kalsın diye her işlem iki karakterdir: yazılan harf (ya da silme) ve öncesindeki bekleme.

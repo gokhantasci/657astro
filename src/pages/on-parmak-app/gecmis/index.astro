@@ -108,7 +108,9 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
           <div class="op-recap-islem">
             <button class="btn" type="button" data-recap-paylas disabled>Paylaş</button>
             <button class="btn btn--quiet" type="button" data-recap-indir disabled>PNG indir</button>
+            <button class="btn btn--quiet" type="button" data-recap-telefon aria-expanded="false" hidden>📱 Telefondan Instagram’da paylaş</button>
           </div>
+          <div class="op-recap-karekod" data-recap-karekod hidden></div>
           <small role="status" data-recap-durum></small>
           <small>Görsel cihazınızda hazırlanır. Sıralama adınız ve çalıştığınız metinler paylaşılmaz.</small>
         </div>
@@ -330,4 +332,6 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 @media(max-width:768px){
   .op-g-ozet,:global(.op-g-grid),  :global(.op-hm-key){min-width:34px;padding:4px 3px;}
 }
+  .op-recap :global(.op-recap-karekod canvas){background:#fff;border-radius:8px;}
+  .op-recap-karekod[hidden]{display:none;}
 </style>

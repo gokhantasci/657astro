@@ -121,3 +121,13 @@ export function karekod(metin: string): boolean[][] | null {
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!sabit[y][x] && (x + y) % 2 === 0) m[y][x] = !m[y][x];
   return m;
 }
+
+/** Modül başına tam sayı piksel: kesirli küçültme karekodu okunmaz yapar. */
+export function karekodCiz(k: HTMLCanvasElement, m: boolean[][]) {
+  const kare = 4, n = m.length + 8, c = k.getContext('2d')!;
+  k.width = k.height = n * kare;
+  k.style.cssText = `width:${n * Math.max(2, Math.floor(420 / n))}px;max-width:100%;height:auto;image-rendering:pixelated`;
+  c.fillStyle = '#fff'; c.fillRect(0, 0, k.width, k.height);
+  c.fillStyle = '#000';
+  m.forEach((satir, y) => satir.forEach((koyu, x) => { if (koyu) c.fillRect((x + 4) * kare, (y + 4) * kare, kare, kare); }));
+}
