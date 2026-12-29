@@ -5,16 +5,15 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import TweetOnizleme from '../../components/TweetOnizleme.astro';
 import { haberArsivleri, haberArsivYolu, haberKaynaklari, xKaynagiMi } from '../../lib/kurum-haberleri';
-import { kurumHaberiYazilari } from '../../lib/kurum-haberi-yazilari';
+
 import { kaynakSinifi } from '../../lib/personel-etiket';
 import { gun, tarihSaat } from '../../lib/bicim';
 import akis from '../../data/haber-akisi.json';
 
 export async function getStaticPaths() {
-  const yaziyiBul = await kurumHaberiYazilari();
   return haberArsivleri.map((a) => ({
     params: { yol: a.path.slice('/kurum-haberleri/'.length).replace(/\/$/, '') || undefined },
-    props: { a: { ...a, haberler: a.haberler.map(h => ({ ...h, yazi: yaziyiBul(h.url) })) } },
+    props: { a },
   }));
 }
 
@@ -37,8 +36,8 @@ const jsonLd = [
       itemListElement: a.haberler.map((h, i) => ({
         '@type': 'ListItem',
         position: (a.sayfa - 1) * 30 + i + 1,
-        name: h.yazi?.title ?? h.title,
-        url: new URL(h.yazi?.url ?? h.url, Astro.site).href,
+        name: h.title,
+        url: new URL(h.url, Astro.site).href,
       })),
     },
   },
@@ -124,13 +123,13 @@ const jsonLd = [
       <ul class="haber-liste">
         {a.haberler.map((h) => {
           if (xArsivi) return <li><XKart h={h} /></li>;
-            const tw = !h.yazi && xKaynagiMi(h.source);
+            const tw = xKaynagiMi(h.source);
           return (
             <li>
               <a
-                href={h.yazi?.url ?? h.url}
-                target={h.yazi ? undefined : "_blank"}
-                rel={h.yazi ? undefined : "noopener noreferrer"}
+                href={h.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 {...(tw ? {
                   interestfor: 'tweet-onizleme',
                   'aria-describedby': 'tweet-onizleme',
@@ -151,8 +150,8 @@ const jsonLd = [
                     <span class="haber-satir__tag">{t}</span>
                   ))}
                 </span>
-                <span class="haber-satir__baslik">{h.yazi?.title ?? h.title}</span>
-                {!h.yazi && <span class="visually-hidden"> (resmî kaynak, yeni sekmede açılır)</span>}
+                <span class="haber-satir__baslik">{h.title}</span>
+                <span class="visually-hidden"> (resmî kaynak, yeni sekmede açılır)</span>
               </a>
             </li>
           );
