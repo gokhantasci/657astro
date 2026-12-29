@@ -141,29 +141,31 @@ def tekrar_kur(veri, hedef):
         return None
     if sum(int(p, 36) for p in parcalar) > (SURE + GEC_PAY) * 1000:
         return None
-    temiz, yazilan = [], []
+    temiz, yazilan, ham = [], [], []
     for harf in tuslar:
         if harf == '\b':
             if yazilan:
                 yazilan.pop()
+                ham.pop()
         else:
             i = len(yazilan)
+            ham.append(harf)
             harf = harf if i < len(hedef) and hedef[i] == harf else '·'
             yazilan.append(harf)
         temiz.append(harf)
-    return {'k': ''.join(temiz), 'd': sureler, 'duzen': veri['duzen']}, ''.join(yazilan)
+    # Ham metin yalnız doğrulamada kullanılır; saklanan akış maskelidir.
+    return {'k': ''.join(temiz), 'd': sureler, 'duzen': veri['duzen']}, ''.join(yazilan), ''.join(ham)
 
 
-def akis_tutarli(tekrar, yazilan, hedef, gecen):
+def akis_tutarli(tekrar, yazilan, gecen):
     """Akış puanlanan yazıyı üretmeli ve sunucunun ölçtüğü süreye, hız sınırına uymalı."""
-    akis, son = tekrar
-    maskeli = ''.join(h if i < len(hedef) and hedef[i] == h else '·' for i, h in enumerate(yazilan))
+    akis, ham = tekrar
     sure = sum(int(p, 36) for p in akis['d'].split(',')) / 1000
     if not len(akis['k']) / AZAMI_HIZ <= sure <= gecen + 5:
         return False
-    a, b = ' '.join(son.split()), ' '.join(maskeli.split())
-    # İlk turdan sonrası ve son anda basılan birkaç tuş akışta olmayabilir.
-    return abs(len(a) - len(b)) <= 20 and SequenceMatcher(None, a, b, autojunk=False).ratio() >= 0.97
+    a, b = ' '.join(ham.split()), ' '.join(yazilan.split())
+    # Maskesiz metin, doğrusal karşılaştırma. İlk turdan sonrası ve son anda basılan tuşlar akışta olmayabilir.
+    return abs(len(a) - len(b)) <= 20 and sum(x != y for x, y in zip(a, b)) <= min(len(a), len(b)) * 0.03
 
 
 def register_klavye_yaris(app, db, limited):
@@ -329,7 +331,7 @@ def register_klavye_yaris(app, db, limited):
                             ilk10.append({'donem': donem, 'sira': sira})
             tekrar = tekrar_kur(veri.get('tekrar'), satir['metin']) if ilk10 else None
             # Akış, puanlanan yazıyla tutarlı olmalı; uydurma ya da yarım kayıt izletilmez.
-            if tekrar and akis_tutarli(tekrar, veri['yazilan'], satir['metin'], simdi - satir['t0']):
+            if tekrar and akis_tutarli((tekrar[0], tekrar[2]), veri['yazilan'], simdi - satir['t0']):
                 paket = dict(tekrar[0], hedef=satir['metin'][:len(tekrar[1]) + 120])
                 conn.execute('INSERT OR REPLACE INTO klavye_tekrar VALUES (?, ?, ?, ?, ?, ?)',
                              (secrets.token_urlsafe(12), kayit['kod'], kimlik, dogru, yanlis,

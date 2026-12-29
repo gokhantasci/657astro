@@ -124,7 +124,7 @@ class KlavyeYarisTest(unittest.TestCase):
     def test_puanlanan_yaziyla_uyusmayan_akis_izletilmez(self):
         metin = self.client.application.config['KLAVYE_METINLERI'][0]
         yazilan = metin[:200]
-        for tuslar, sure in (('x' * 200, '2s'), (yazilan, '0'), (yazilan, 'zzz')):
+        for tuslar, sure in (('x' * 200, '2s'), (yazilan, '0'), (yazilan, 'zzz'), ('·' * 200, '2s')):
             oturum = self.post('yaris/basla', 1000, metinIdx=0).get_json()['id']
             akis = {'k': tuslar, 'd': ','.join([sure] * len(tuslar)), 'duzen': 'q'}
             self.post('yaris/bitir', 1180, id=oturum, yazilan=yazilan, sure=180, tekrar=akis)
