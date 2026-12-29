@@ -69,7 +69,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
             <div class="op-alan">
               <label for="duMax">Kişi Sayısı</label>
               <select id="duMax">
-                <option value="0" selected>Sınırsız (∞)</option>
+                <option value="200" selected>200 kişi</option>
                 <option value="2">2 kişi</option>
                 <option value="4">4 kişi</option>
                 <option value="6">6 kişi</option>
@@ -161,7 +161,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       <!-- Sağ: Koda Göre Katıl + Açık Düello Davetleri -->
       <div class="du-side">
         <section class="panel du-card" aria-label="Çevrimiçi oyuncular">
-          <div class="op-ph"><span>Çevrimiçi oyuncular</span><label><input type="checkbox" data-du-izin checked /> Davet al</label></div>
+          <div class="op-ph"><span>Çevrimiçi oyuncular</span><label><input type="checkbox" data-du-izin /> Listede görün ve davet al</label></div>
           <div class="du-body">
             <div id="duOnline">Çevrimiçi listeye bağlanılıyor…</div>
             <small class="du-muted">Seçtiğiniz metin ve süreyle iki kişilik düello başlatın. Davet 60 saniye geçerli.</small>
@@ -845,6 +845,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   // Canlı sunucu yoksa yerel bot düello modu sorunsuz çalışır!
   let mode: 'local' | 'remote' = 'local';
   let myPlayerId = 'me';
+  let memberToken = '';
   let isRemoteRoom = false;
   let syncTimer: number | null = null;
   let lastProgressSent = 0;
@@ -866,7 +867,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     if (room && isRemoteRoom && myPlayerId && myPlayerId !== 'me') {
       try {
         const url = `${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/leave`;
-        const blob = new Blob([JSON.stringify({ playerId: myPlayerId })], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ memberToken, playerId: myPlayerId })], { type: 'application/json' });
         navigator.sendBeacon(url, blob);
       } catch {}
     }
@@ -922,7 +923,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     syncTimer = window.setInterval(async () => {
       if (!room || !isRemoteRoom) { stopSync(); return; }
       try {
-        const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(code)}?playerId=${encodeURIComponent(myPlayerId)}`, { signal: AbortSignal.timeout(2000) });
+        const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(code)}?playerId=${encodeURIComponent(myPlayerId)}`, { headers: { 'X-Room-Token': memberToken }, signal: AbortSignal.timeout(2000) });
         if (!r.ok) {
           if (r.status === 404) {
             stopSync();
@@ -994,6 +995,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         return;
       }
       myPlayerId = data.playerId;
+      memberToken = data.memberToken;
       isRemoteRoom = true;
       room = hydrateRoom(data.room);
       syncLiveSettingsInputs();
@@ -1181,7 +1183,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   document.getElementById('rmTrack')?.addEventListener('click', async (e) => {
     if (!(e.target as HTMLElement).closest('[data-du-takim]') || !room) return;
     try {
-      const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/team`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ playerId: myPlayerId }) });
+      const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/team`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ memberToken, playerId: myPlayerId }) });
       const data = await r.json();
       if (r.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); }
     } catch { /* sıradaki eşitlemede güncellenir */ }
@@ -1275,6 +1277,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       const data = await r.json();
       if (r.ok && data.ok && data.room) {
         myPlayerId = data.playerId;
+        memberToken = data.memberToken;
         isRemoteRoom = true;
         room = hydrateRoom(data.room);
         syncLiveSettingsInputs();
@@ -1343,7 +1346,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         if (room.hostId !== myPlayerId) return;
         try {
           const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/bot`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier, playerId: myPlayerId }),
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier, memberToken, playerId: myPlayerId }),
           });
           const data = await r.json();
           if (data.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); return; }
@@ -1369,7 +1372,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       try {
         const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/chat`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ playerId: myPlayerId, name: nameEl.value.trim(), avatar: myAvatar, text }),
+          body: JSON.stringify({ memberToken, playerId: myPlayerId, name: nameEl.value.trim(), avatar: myAvatar, text }),
         });
         const data = await r.json();
         if (data.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); return; }
@@ -1397,7 +1400,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       if (room.hostId !== myPlayerId) return;
       try {
         const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/settings`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings, playerId: myPlayerId }),
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings, memberToken, playerId: myPlayerId }),
         });
         const data = await r.json();
         if (data.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); return; }
@@ -1425,7 +1428,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       if (room.hostId !== myPlayerId) return;
       try {
         const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/start`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ waitSec: waitTotal, playerId: myPlayerId }),
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ waitSec: waitTotal, memberToken, playerId: myPlayerId }),
         });
         const data = await r.json();
         if (data.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); return; }
@@ -1538,7 +1541,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       lastProgressSent = Date.now();
       fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/progress`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ playerId: myPlayerId, progress: me.progress, wpm: me.wpm, rawWpm: me.rawWpm, acc: me.acc, errors: me.errors, words: me.words, wrongWords: me.wrongWords }),
+        body: JSON.stringify({ memberToken, playerId: myPlayerId, chars: val.length, errors: me.errors, words: me.words, wrongWords: me.wrongWords }),
       }).catch(() => {});
     }
     if (!isRemoteRoom && me.progress >= 100) finishLocalRace();
@@ -1719,7 +1722,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     stopSync();
     if (room && isRemoteRoom) {
       fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/leave`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ playerId: myPlayerId }),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ memberToken, playerId: myPlayerId }),
       }).catch(() => {});
     }
     isRemoteRoom = false;
