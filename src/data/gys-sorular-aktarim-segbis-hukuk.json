@@ -416,7 +416,8 @@
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
    "KS:85608",
-   "KS:85609"
+   "KS:85609",
+   "KS:85611"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -490,6 +491,95 @@
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85614"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-segbis-hukuk-013",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 15",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "15"
+   }
+  ],
+  "soru": "Mahkeme, e-Duruşma kaydını dosyasında saklamak üzere bir veri depolama aygıtına aktarmıştır. Bir görevli, merkezdeki kopyanın dava kesinleşinceye kadar erişilebilir kalacağını düşünmektedir.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre Merkezi Kayıt Sistemindeki kopyaya hangi işlem uygulanır?**",
+  "dogru": [
+   "İki hafta sonunda geri döndürülemeyecek şekilde silinir."
+  ],
+  "yanlis": [
+   "İki hafta sonunda mahkemenin silme kararı vermesi beklenir.",
+   "Bir ay sonunda geri döndürülemeyecek şekilde silinir.",
+   "Hüküm kesinleşinceye kadar erişime kapalı olarak saklanır.",
+   "Dosyaya aktarım tamamlandığı anda sistemden silinir."
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 15. maddesinin ikinci fıkrası merkezdeki kayıt için iki haftalık süre koyar. Bu sürenin bitiminde sistemdeki veri kalıcı olarak silinir. Dosyaya aktarılan kopya ile merkezde tutulan kopyanın saklama koşulları farklıdır.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) e-Duruşma Sistemi ile elde edilen kayıtlar, mahkemece e-Duruşmanın yönetildiği bilgisayarda veya veri depolayabilen aygıta aktarılarak dosyasında saklanmak üzere Merkezi Kayıt Sisteminde iki hafta süre ile muhafaza edilir. Süre sonunda Merkezi Kayıt Sistemindeki bu veriler geri döndürülemeyecek şekilde silinir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85610"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-segbis-hukuk-014",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 3, 16",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "3"
+   },
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "16"
+   }
+  ],
+  "soru": "e-Duruşma Sisteminin geliştirilmesinde özel bir kuruluşla iş birliği yapılması planlanmaktadır. Proje ekibi cihazların teknik kriterlerine ilişkin usul ve esasların da bu kuruluşça belirlenmesini önermiştir.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre sistemin güvenliğini sağlamak ve teknik kriterlere ilişkin usul ve esasları belirlemek hangi makamın görevidir?**",
+  "dogru": [
+   "Adalet Bakanlığı"
+  ],
+  "yanlis": [
+   "Adalet komisyonu",
+   "Cumhuriyet başsavcılığı",
+   "İş birliği yapılan özel kuruluş",
+   "Duruşmayı yöneten mahkeme"
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 16. maddesi hem sistem güvenliğini hem teknik ölçütlerin düzenlenmesini Bakanlığa verir. 3. maddeye göre bu makam Adalet Bakanlığıdır. Geliştirme aşamasında özel kuruluşla çalışılması düzenleme yetkisini o kuruluşa geçirmez.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "a) Bakanlık: Adalet Bakanlığını, Madde 16 – (1) Bakanlık, e-Duruşma Sistemini kurar, geliştirir, sistemin güvenliğini, bakım ve idamesini sağlar. (2) e-Duruşma Sisteminin etkin, verimli ve güvenli bir şekilde yürütülmesi için kullanılacak sistemler ve cihazlar hakkındaki teknik kriterlere ilişkin usul ve esaslar Bakanlık tarafından belirlenir. (4) Bakanlık, e-Duruşma Sisteminin kurulması, idamesi ve geliştirilmesinde kamu veya özel kurum ya da kuruluşlarla iş birliği yapabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85612",
+   "KS:85613"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
  }
 ]
