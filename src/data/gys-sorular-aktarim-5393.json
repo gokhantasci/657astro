@@ -760,5 +760,474 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5393-021",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 29, 30",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "29"
+   },
+   {
+    "kanun": "5393",
+    "madde": "30"
+   }
+  ],
+  "soru": "İki ayrı dosyadan biri seçilme yeterliğini kaybeden bir meclis üyesine, diğeri belediyenin görev alanı dışında siyasi karar alan bir meclise ilişkindir.\n\n**5393 sayılı Belediye Kanunu’na göre ilk dosyada üyeliğin düşmesi için bildirimi kim yapar, ikinci dosyada meclisin feshine kim karar verir?**",
+  "dogru": [
+   "Vali ve Danıştay"
+  ],
+  "yanlis": [
+   "Vali ve İçişleri Bakanlığı",
+   "İçişleri Bakanlığı ve Danıştay",
+   "Belediye başkanı ve vali",
+   "Belediye meclisi ve Danıştay"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 29. maddesinde tek üyenin yeterlik kaybını Danıştaya bildirme görevi valiye verilir. 30. maddede meclisin feshi için bildirimi İçişleri Bakanlığı yapar. Bakanlık süreci başlatır, fesih kararını ise Danıştay verir.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Belediye meclisi üyeliğine seçilme yeterliğinin kaybedilmesi durumunda, valinin bildirmesi üzerine Danıştay tarafından üyeliğin düşmesine karar verilir. Madde 30 – Belediye meclisi; b) Belediyeye verilen görevlerle ilgisi olmayan siyasî konularda karar alırsa, İçişleri Bakanlığının bildirimi üzerine Danıştayın kararı ile feshedilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85761",
+   "KS:85767"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-022",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 29",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "29"
+   }
+  ],
+  "soru": "Üye tam sayısı 21 olan belediye meclisinde bir üyenin özürsüz ve izinsiz devamsızlığı yıl içindeki toplantıların yarısına ulaşmamıştır. Bu nedenle ardışık devamsızlık kayıtları incelenmektedir. Savunması alınan üyenin durumu 16 üyenin katıldığı toplantıda görüşülmektedir.\n\n**5393 sayılı Belediye Kanunu’na göre üyeliğin düşmesi için gereken en az ardışık birleşim günü ve kabul oyu sayıları sırasıyla kaçtır?**",
+  "dogru": [
+   "3 gün ve 11 oy"
+  ],
+  "yanlis": [
+   "3 gün ve 9 oy",
+   "2 gün ve 11 oy",
+   "4 gün ve 11 oy",
+   "3 gün ve 14 oy"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 29. maddesi ardışık üç birleşim günündeki devamsızlığı yıllık orandan bağımsız bir sebep sayar. Kararda yirmi bir kişilik meclisin salt çoğunluğu aranır. Dokuz oy katılanların yarısını aşsa da gereken on bir oya ulaşmaz.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Özürsüz veya izinsiz olarak arka arkaya üç birleşim günü veya bir yıl içinde yapılan toplantıların yarısına katılmayan üyenin üyeliğinin düşmesine, savunması alındıktan sonra üye tam sayısının salt çoğunluğuyla karar verilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85762"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-023",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 30",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "30"
+   }
+  ],
+  "soru": "İçişleri Bakanlığı bir belediye meclisinin feshi için bildirimde bulunurken karar çıkana kadar toplantıların da ertelenmesini istemiştir. Yazı işleri personeli erteleme talebi için ayrı bir takip kaydı açacaktır.\n\n**5393 sayılı Belediye Kanunu’na göre erteleme talebini hangi merci en geç ne kadar sürede karara bağlar?**",
+  "dogru": [
+   "Danıştay, bir ay"
+  ],
+  "yanlis": [
+   "Danıştay, on beş gün",
+   "İdare mahkemesi, bir ay",
+   "İçişleri Bakanlığı, on gün",
+   "Danıştay, iki ay"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 30. maddesi toplantıların ertelenmesi talebini karara bağlaması için Danıştaya bir ay tanır. Süre, geçici önlem olarak istenen ertelemeye ilişkindir. Talebi ileten Bakanlık bu önlem hakkında kendisi karar veremez.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İçişleri Bakanlığının bildirimi üzerine Danıştayın kararı ile feshedilir. İçişleri Bakanlığı gerekli gördüğü takdirde meclisin feshine dair bildirim ile birlikte, karar verilinceye kadar meclis toplantılarının ertelenmesini de ister. Danıştay, bu hususu en geç bir ay içinde karara bağlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85765"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-024",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 30, 31",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "30"
+   },
+   {
+    "kanun": "5393",
+    "madde": "31"
+   }
+  ],
+  "soru": "Feshedilen belediye meclisinin olağan görev döneminin bitmesine on dört ay kala yeni meclis seçilmiştir. Seçim öncesinde meclis görevini geçici olarak yürütenlerin yetkisinin bir sonraki olağan seçime kadar süreceği ileri sürülmüştür.\n\n**5393 sayılı Belediye Kanunu’na göre geçici görev hangi olayla biter ve yeni meclis ne kadar süre görev yapar?**",
+  "dogru": [
+   "Yeni meclisin seçimiyle, on dört ay"
+  ],
+  "yanlis": [
+   "Yeni meclisin seçimiyle, beş yıl",
+   "Olağan seçim tarihinin gelmesiyle, beş yıl",
+   "Yeni başkanın göreve başlamasıyla, on dört ay",
+   "Yeni meclisin seçimiyle, bir yıl"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 31. maddesi fesih sonrasındaki geçici görevi yeni meclisin seçimine kadar sürdürür. 30. madde yeni meclise önceki dönemden artan süreyi bırakır. Bu nedenle seçimle birlikte beş yıllık yeni bir dönem başlamaz, on dört aylık süre tamamlanır.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Bu şekilde feshedilen meclisin yerine seçilen meclis, kalan süreyi tamamlar. Madde 31 – Belediye meclisinin; a) Danıştay tarafından feshi veya meclis toplantılarının ertelenmesi, Hâllerinde, meclis çalışabilir duruma gelinceye veya yeni meclis seçimi yapılıncaya kadar meclis görevi, belediye encümeninin memur üyeleri tarafından yürütülür.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85766"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-025",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 31",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "31"
+   }
+  ],
+  "soru": "Üye tam sayısı 25 olan belediye meclisinde boşalan yerlere bütün yedekler getirildiğinde görev yapabilecek üye sayısı 12’de kalmıştır. Encümenin seçilmiş üyeleri de geçici göreve katılmak istemektedir.\n\n**5393 sayılı Belediye Kanunu’na göre meclis yeniden çalışabilir duruma gelinceye veya yeni seçim yapılıncaya kadar meclis görevini kim yürütür?**",
+  "dogru": [
+   "Encümenin memur üyeleri"
+  ],
+  "yanlis": [
+   "Encümenin seçilmiş üyeleri",
+   "Belediye encümeninin tamamı",
+   "Mecliste kalan on iki üye",
+   "İl idare kurulunun üyeleri"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 31. maddesi uyarınca önce boş yerlere yedekler çağrılır. Buna rağmen kalan on iki üye, yirmi beş kişilik meclisin yarısını bulmaz. Bu aşamada meclisin işlerini encümende memur sıfatıyla bulunanlar üstlenir. Seçimle gelen encümen üyeleri bu göreve katılmaz.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 31 – Belediye meclisinin; c) Yedek üyelerin getirilmesinden sonra da meclis üye tam sayısının yarısından aşağı düşmesi, Hâllerinde, meclis çalışabilir duruma gelinceye veya yeni meclis seçimi yapılıncaya kadar meclis görevi, belediye encümeninin memur üyeleri tarafından yürütülür.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85768"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-026",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 32",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "32"
+   }
+  ],
+  "soru": "Belediye başkanının aylık brüt ödeneğinin bir günlük karşılığı 3.600 TL’dir. Meclis huzur hakkını kanuni üst sınırdan belirlemiştir. Ödeme yapılabilecek gün sınırını doldurmayan bir üye aynı gün hem meclis hem komisyon toplantısına katılmıştır.\n\n**5393 sayılı Belediye Kanunu’na göre üyeye o gün için toplam kaç lira huzur hakkı ödenir?**",
+  "dogru": [
+   "1.200 TL"
+  ],
+  "yanlis": [
+   "1.800 TL",
+   "2.400 TL",
+   "3.600 TL",
+   "600 TL"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 32. maddesi günlük brüt tutarın üçte birini ödeme tavanı olarak belirler. Meclis bu tavanı seçtiği için 3.600 liranın üçte biri olan 1.200 lira ödenir. İki toplantı aynı güne rastladığından tutar 2.400 liraya çıkmaz.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 32 – Meclis başkan ve üyelerine, meclis ve komisyon toplantılarına katıldıkları her gün için, 39 uncu madde uyarınca belediye başkanına ödenmekte olan aylık brüt ödeneğin günlük tutarının üçte birini geçmemek üzere meclis tarafından belirlenecek miktarda huzur hakkı ödenir. Huzur hakkı ödenecek gün sayısı, 20, 24 ve 25 inci maddelerde belirtilen toplantı günü sayısından fazla olamaz ve meclis üyelerine aynı gün için birden fazla huzur hakkı ödenemez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85770",
+   "KS:85772"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-027",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 32",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "32"
+   }
+  ],
+  "soru": "Bir belediye meclisinin yıllık toplantı süresi 40 gündür. Hastalık dışında bir mazereti bulunan üye aynı yıl içinde daha önce 12 gün mazeret izni kullanmış ve 10 gün daha izin istemiştir.\n\n**5393 sayılı Belediye Kanunu’na göre meclis bu yeni talebin en çok kaç gününü kabul edebilir?**",
+  "dogru": [
+   "8 gün"
+  ],
+  "yanlis": [
+   "6 gün",
+   "10 gün",
+   "12 gün",
+   "20 gün"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 32. maddesi istek üzerine verilebilen mazeret iznini yıllık toplantı süresinin yarısıyla sınırlar. Kırk günlük programda toplam izin yirmi güne ulaşabilir. Önceden kullanılan on iki gün düşüldüğünde yeni talebin sekiz günü karşılanabilir.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Meclis üyeleri hastalıkları süresince izinli sayılır. Ayrıca mazeretleri durumunda, bir yıl içindeki toplantı süresinin yarısını aşmamak şartıyla istekleri üzerine meclis tarafından izin verilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85771"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-028",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 33",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "33"
+   }
+  ],
+  "soru": "Nüfusu 85.000 olan bir il belediyesi ile nüfusu tam 100.000 olan bir ilçe belediyesi encümenlerini oluşturacaktır. Her iki belediye de genel Belediye Kanunu hükümlerine tabidir.\n\n**5393 sayılı Belediye Kanunu’na göre başkanlar dâhil encümenler sırasıyla kaç kişiden oluşur?**",
+  "dogru": [
+   "Yedi ve beş"
+  ],
+  "yanlis": [
+   "Beş ve yedi",
+   "Yedi ve yedi",
+   "Beş ve beş",
+   "Altı ve beş"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 33. maddesi il belediyelerini nüfuslarına bakmadan yedi kişilik gruba alır. İlçede aynı sayıya ulaşılması için yüz binin aşılması gerekir. Eşiğe eşit nüfus bu koşulu sağlamadığı için ikinci encümen beş kişiliktir.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 33 – Belediye encümeni, belediye başkanının başkanlığında; a) İl belediyelerinde ve nüfusu 100.000'in üzerindeki belediyelerde, belediye meclisinin her yıl kendi üyeleri arasından bir yıl için gizli oyla seçeceği üç üye, malî hizmetler birim amiri ve belediye başkanının birim amirleri arasından bir yıl için seçeceği iki üye olmak üzere yedi kişiden, b) Diğer belediyelerde, belediye meclisinin her yıl kendi üyeleri arasından bir yıl için gizli oyla seçeceği iki üye, malî hizmetler birim amiri ve belediye başkanının birim amirleri arasından bir yıl için seçeceği bir üye olmak üzere beş kişiden, Oluşur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85774",
+   "KS:85776"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-029",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 33",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "33"
+   }
+  ],
+  "soru": "Belediye başkanı ilk encümen toplantısına katılmış, ikinci toplantıya katılamayacağı için meclisin seçtiği bir encümen üyesini başkanlık etmek üzere görevlendirmiştir. En kıdemli başkan yardımcısı ikinci toplantıda önceliğin kendisinde olduğunu savunmaktadır.\n\n**5393 sayılı Belediye Kanunu’na göre iki toplantıya sırasıyla kim başkanlık eder?**",
+  "dogru": [
+   "Belediye başkanı ve görevlendirilen encümen üyesi"
+  ],
+  "yanlis": [
+   "Belediye başkanı ve en kıdemli başkan yardımcısı",
+   "Belediye başkanı ve mali hizmetler birim amiri",
+   "Meclis başkan vekili ve görevlendirilen encümen üyesi",
+   "Belediye başkan yardımcısı ve en kıdemli encümen üyesi"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 33. maddesi encümenin başkanlığını belediye başkanına verir. Başkan katılamazsa yardımcısını ya da encümen üyelerinden birini bu iş için seçebilir. İkinci toplantıda belirleyici olan kıdem değil, üyeye verilen görevdir.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 33 – Belediye encümeni, belediye başkanının başkanlığında; Belediye başkanının katılamadığı toplantılarda, belediye başkanının görevlendireceği başkan yardımcısı veya encümen üyesi, encümene başkanlık eder.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85775",
+   "KS:85777"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-030",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 33",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "33"
+   }
+  ],
+  "soru": "İki ilçe belediyesinden birinin nüfusu 130.000, diğerinin 70.000’dir. Encümen listelerinde mali hizmetler birim amiri her iki belediye için ayrı satırda gösterilmiştir.\n\n**5393 sayılı Belediye Kanunu’na göre ilk belediyede meclis kendi içinden kaç üye seçer, ikincisinde başkan birim amirleri arasından kaç üye seçer?**",
+  "dogru": [
+   "Üç ve bir"
+  ],
+  "yanlis": [
+   "İki ve bir",
+   "Üç ve iki",
+   "İki ve iki",
+   "Bir ve üç"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 33. maddesi büyük ilçedeki meclise kendi içinden üç kişiyi gizli oyla seçme görevi verir. Küçük ilçede başkanın seçimi bir birim amiriyle sınırlıdır. Mali hizmetler birim amiri görevi gereği encümende bulunduğundan başkanın seçtiği kişi sayısına eklenmez.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 33 – Belediye encümeni, belediye başkanının başkanlığında; a) İl belediyelerinde ve nüfusu 100.000'in üzerindeki belediyelerde, belediye meclisinin her yıl kendi üyeleri arasından bir yıl için gizli oyla seçeceği üç üye, malî hizmetler birim amiri ve belediye başkanının birim amirleri arasından bir yıl için seçeceği iki üye olmak üzere yedi kişiden, b) Diğer belediyelerde, belediye meclisinin her yıl kendi üyeleri arasından bir yıl için gizli oyla seçeceği iki üye, malî hizmetler birim amiri ve belediye başkanının birim amirleri arasından bir yıl için seçeceği bir üye olmak üzere beş kişiden, Oluşur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85778",
+   "KS:85779"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-031",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 29",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "29"
+   }
+  ],
+  "soru": "Belediye meclisinin bir üyesi istifa dilekçesini belediye başkanlığına teslim etmiştir. Başkan, devamsızlık dosyalarında olduğu gibi istifayı da üyeliğin düşmesi için oylamaya sunmayı düşünmektedir.\n\n**5393 sayılı Belediye Kanunu’na göre başkan istifa dilekçesiyle ilgili hangi işlemi yapmalıdır?**",
+  "dogru": [
+   "İstifayı meclisin bilgisine sunmalıdır."
+  ],
+  "yanlis": [
+   "İstifayı meclisin kabul oyuna sunmalıdır.",
+   "Dilekçeyi karar için encümene iletmelidir.",
+   "Üyenin savunmasını alıp oylama yapmalıdır.",
+   "İstifayı valinin onayına göndermelidir."
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 29. maddesi istifayla üyeliğin kendiliğinden bitmesini öngörür. Başkanın görevi meclise istifayı duyurmaktır. Savunma alınarak karar verilmesi ise devamsızlık nedeniyle üyeliğin düşürülmesinde uygulanır.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 29 – Meclis üyeliği, ölüm ve istifa durumunda kendiliğinden sona erer. Meclis üyeliğinden istifa dilekçesi belediye başkanlığına verilir ve başkan tarafından meclisin bilgisine sunulur. Özürsüz veya izinsiz olarak arka arkaya üç birleşim günü veya bir yıl içinde yapılan toplantıların yarısına katılmayan üyenin üyeliğinin düşmesine, savunması alındıktan sonra üye tam sayısının salt çoğunluğuyla karar verilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5393-032",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 33",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "33"
+   }
+  ],
+  "soru": "Encümen üyesi olmayan birim amirinin gündemdeki teknik bir konuda bilgi vermesine ihtiyaç duyulmuştur. Amir, görüşü alınacak konuya ilişkin oylamaya da katılmak istemektedir.\n\n**5393 sayılı Belediye Kanunu’na göre bu amiri toplantıya kim çağırabilir ve amir hangi yetkiyi kullanabilir?**",
+  "dogru": [
+   "Belediye başkanı çağırır, görüş bildirir."
+  ],
+  "yanlis": [
+   "Belediye başkanı çağırır, görüş bildirip oy verir.",
+   "Encümen üyeleri çağırır, görüş bildirir.",
+   "Meclis başkan vekili çağırır, görüş bildirip oy verir.",
+   "Mali hizmetler birim amiri çağırır, oy verir."
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 33. maddesi belediye başkanına gündemle ilgili birim amirini dinlemek için toplantıya çağırma yetkisi tanır. Davet edilen amir teknik görüşünü açıklayabilir. Toplantıya davet edilmesi kendisine üyelik veya oy yetkisi kazandırmaz.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "b) Diğer belediyelerde, belediye meclisinin her yıl kendi üyeleri arasından bir yıl için gizli oyla seçeceği iki üye, malî hizmetler birim amiri ve belediye başkanının birim amirleri arasından bir yıl için seçeceği bir üye olmak üzere beş kişiden, Encümen toplantılarına gündemdeki konularla ilgili olarak ilgili birim amirleri, belediye başkanı tarafından oy hakkı olmaksızın görüşleri alınmak üzere çağrılabilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

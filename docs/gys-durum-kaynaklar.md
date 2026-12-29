@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 29.12.2026 · KS 85760–85779 incelemesinden sonra etkin sayı 18.053 olarak kaldı.
+
 - 29.12.2026 · KS 85740–85759 incelemesi sonunda etkin sayı 18.053. Encümen kaydındaki hatalı KS 85755 bağı kaldırıldı.
 
 - 29.12.2026 · KS 85720–85739 incelemesinden sonra etkin sayı 18.053 olarak kaldı.
@@ -186,6 +188,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 29.12.2026 · [KS 85760–85779 incelemesi](gys-daimi/2026-12-29-5393-85760-85779.md) tamamlandı. Beş bağlantı korundu. On beş kaynaktan on uyarlama ve ayrıca iki özgün vaka pasif.
+
 - 29.12.2026 · [KS 85740–85759 incelemesi](gys-daimi/2026-12-29-cbk-5393-85740-85759.md) tamamlandı. Altı kaynak mevcut pasif vakalara bağlandı. Altı uyarlama ve iki özgün vaka pasif.
 
 - 29.12.2026 · [KS 85720–85739 incelemesi](gys-daimi/2026-12-29-cbk-85720-85739.md) tamamlandı. Üç kaynak mevcut pasif sorulara bağlandı. 11 uyarlama ve 2 özgün vaka pasif.
@@ -356,6 +360,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 29.12.2026 · KS 85780–85799 ile devam et. akt-5393-021–032 farklı sağlayıcı incelemesi bekliyor.
 
 - 29.12.2026 · KS 85760–85779 ile devam et. akt-cbk-devlet-146 ve akt-5393-014–020 farklı sağlayıcı incelemesi bekliyor.
 
@@ -534,6 +540,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 29.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları değişmedi. Yerel kurallar.mjs eksik olduğu için ortak biçim motoru doğrudan çalıştırıldı. Merkezi denetime erişilemedi.
 
 - 29.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları değişmedi. Yerel kurallar.mjs eksik olduğu için ortak biçim motoru doğrudan çalıştırıldı. Merkezi denetime erişilemedi.
 
