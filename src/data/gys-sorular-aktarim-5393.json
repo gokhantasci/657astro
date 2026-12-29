@@ -1229,5 +1229,317 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5393-033",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 34, 18",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "34"
+   },
+   {
+    "kanun": "5393",
+    "madde": "18"
+   }
+  ],
+  "soru": "Belediye, kendisine ait iki dükkândan birini üç yıllığına, diğerini dört yıllığına kiraya vermek istemektedir. Karar dosyaları kira sürelerine göre ayrılacaktır.\n\n**5393 sayılı Belediye Kanunu’na göre kiraya verme kararlarını sırasıyla hangi organlar alır?**",
+  "dogru": [
+   "Encümen ve meclis"
+  ],
+  "yanlis": [
+   "Meclis ve encümen",
+   "Encümen ve encümen",
+   "Meclis ve meclis",
+   "Belediye başkanı ve meclis"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 34. maddesi uyarınca encümenin kiralama yetkisi üç yıllık sözleşmeyi de kapsar. İkinci dükkânda bu sınır aşılır ve 18. madde gereğince kararı meclis verir. Üç yılın dolmasıyla üç yılın aşılması farklı sonuç doğurur.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 34 – Belediye encümeninin görev ve yetkileri şunlardır: g) Taşınmaz mal satımına, trampasına ve tahsisine ilişkin meclis kararlarını uygulamak; süresi üç yılı geçmemek üzere kiralanmasına karar vermek. Madde 18 – Belediye meclisinin görev ve yetkileri şunlardır: e) Taşınmaz mal alımına, satımına, takasına, tahsisine, tahsis şeklinin değiştirilmesine veya tahsisli bir taşınmazın kamu hizmetinde ihtiyaç duyulmaması hâlinde tahsisin kaldırılmasına; üç yıldan fazla kiralanmasına ve süresi otuz yılı geçmemek kaydıyla bunlar üzerinde sınırlı aynî hak tesisine karar vermek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85780"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-034",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 38, 18",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "38"
+   },
+   {
+    "kanun": "5393",
+    "madde": "18"
+   }
+  ],
+  "soru": "Bir kişi belediyeye kullanım koşulu koymadan para bağışlıyor. Başka bir kişi ise bağışının mahalle kütüphanesinde kullanılması şartını getiriyor. Her iki teklif de encümene gönderilmiş.\n\n**5393 sayılı Belediye Kanunu’na göre bağışları kabul etme yetkisi sırasıyla kimdedir?**",
+  "dogru": [
+   "Belediye başkanı ve meclis"
+  ],
+  "yanlis": [
+   "Belediye başkanı ve encümen",
+   "Belediye meclisi ve başkan",
+   "Belediye encümeni ve meclis",
+   "Belediye encümeni ve başkan"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 38. maddeye göre koşulsuz teklifi belediye başkanı kabul edebilir. İkinci bağışın kullanım amacı bağlayıcı olduğundan 18. madde uyarınca meclisin kararı gerekir. Dosyaların encümene iletilmesi kabul yetkisini değiştirmez.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 38 – Belediye başkanının görev ve yetkileri şunlardır: l) Şartsız bağışları kabul etmek. Madde 18 – Belediye meclisinin görev ve yetkileri şunlardır: g) Şartlı bağışları kabul etmek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85781"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-035",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 35",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "35"
+   }
+  ],
+  "soru": "Yedi üyeli bir belediye encümeni ihale komisyonu sıfatıyla toplanacaktır. Toplantıya başkan dâhil beş kişi gelmiştir.\n\n**5393 sayılı Belediye Kanunu’na göre toplantı için gereken en az üye sayısı ile bu beş katılımcının karar alması için gereken en az aynı yöndeki oy sayısı sırasıyla kaçtır?**",
+  "dogru": [
+   "4 üye ve 3 oy"
+  ],
+  "yanlis": [
+   "4 üye ve 4 oy",
+   "3 üye ve 3 oy",
+   "5 üye ve 3 oy",
+   "5 üye ve 4 oy"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 35. maddesi ihale komisyonu olarak çalışan encümende de iki ayrı çoğunluk hesabı öngörür. Yedi kişilik kurulun toplanmasına dört kişi yeter. Karar aşamasında beş katılımcı esas alındığından dört yerine üç oy yeterlidir.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Encümen üye tam sayısının salt çoğunluğuyla toplanır ve katılanların salt çoğunluğuyla karar verir. Encümenin 2886 sayılı Devlet İhale Kanunu uyarınca ihale komisyonu olarak yapacağı toplantılarda da bu hüküm geçerlidir. Oyların eşitliği durumunda başkanın bulunduğu taraf çoğunluk sayılır. Çekimser oy kullanılamaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85783",
+   "KS:85785"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-036",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 35",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "35"
+   }
+  ],
+  "soru": "Belediye encümeni için ayda bir olağan toplantı yapılması ve gündemin yazı işleri müdürünce belirlenmesi önerilmiştir. Takvim ile görev dağılımı birlikte gözden geçirilecektir.\n\n**5393 sayılı Belediye Kanunu’na göre olağan toplantıların asgari sıklığı ve gündemi hazırlayacak kişi hangi seçenekte doğru verilmiştir?**",
+  "dogru": [
+   "Haftada bir, belediye başkanı"
+  ],
+  "yanlis": [
+   "Ayda bir, belediye başkanı",
+   "Haftada bir, yazı işleri müdürü",
+   "İki haftada bir, belediye başkanı",
+   "Haftada iki, encümen başkan vekili"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 35. maddesi encümenin her hafta en az bir kez toplanmasını gerektirir. Gündemi hazırlamak belediye başkanına düşer. Üyelerin uygun görüşle madde önerebilmesi gündemi belirleme yetkisini onlara vermez.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 35 – Belediye encümeni, haftada birden az olmamak üzere önceden belirlenen gün ve saatte toplanır. Belediye başkanı acil durumlarda encümeni toplantıya çağırabilir. Encümen gündemi belediye başkanı tarafından hazırlanır. Encümen üyeleri, başkanının uygun görüşü ile gündem maddesi teklif edebilir. Belediye başkanı tarafından havale edilmeyen konular encümende görüşülemez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85784",
+   "KS:85786"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-037",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 36",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "36"
+   }
+  ],
+  "soru": "Bir ilçenin nüfusu 50.000’den 50.001’e çıkmıştır. Encümenin seçilmiş bir üyesine ait iki ödenek hesabı, her birinde ilgili nüfus esas alınarak karşılaştırılmaktadır.\n\n**5393 sayılı Belediye Kanunu’na göre aylık katsayıyla çarpılacak gösterge ilk ve ikinci hesapta sırasıyla kaçtır?**",
+  "dogru": [
+   "4.500 ve 6.000"
+  ],
+  "yanlis": [
+   "3.500 ve 4.500",
+   "4.500 ve 4.500",
+   "6.000 ve 7.500",
+   "6.000 ve 6.000"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 36. maddesi uyarınca elli bin kişi alt dilimin son nüfus değeridir ve gösterge 4.500 olur. Bir kişi daha eklendiğinde 6.000 göstergeli dilime geçilir. Üye seçimle geldiği için memur üyeye uygulanan indirim hesaba katılmaz.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 36 – Belediye encümeni başkan ve üyelerine, nüfusu 10.000'e kadar olan belediyelerde (3.500), nüfusu 10.001-50.000'e kadar olan belediyelerde (4.500), 50.001-200.000'e kadar olan belediyelerde (6.000) ve 200.001'in üzerinde olan belediyelerde ise (7.500) gösterge rakamının Devlet memurları için belirlenen aylık katsayı ile çarpımı sonucu bulunacak tutarda aylık brüt ödenek verilir. Encümenin memur üyelerine bu tutarların yarısı ödenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85789",
+   "KS:85792"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-038",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 36",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "36"
+   }
+  ],
+  "soru": "Nüfusu 10.000 olan bir belediyenin seçilmiş encümen üyesi ile nüfusu 250.000 olan başka bir belediyenin memur encümen üyesi için aylık brüt ödenek hesaplanacaktır. İki belediyede de aylık katsayı aynıdır.\n\n**5393 sayılı Belediye Kanunu’na göre üyelere ödenecek tutarlar sırasıyla aylık katsayının kaç katıdır?**",
+  "dogru": [
+   "3.500 ve 3.750"
+  ],
+  "yanlis": [
+   "3.500 ve 7.500",
+   "4.500 ve 3.750",
+   "1.750 ve 3.750",
+   "1.750 ve 7.500"
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 36. maddesinde ilk belediyenin nüfusu 3.500 göstergeli dilime girer. İkinci belediyede hesap 7.500 üzerinden başlar ancak memur üyeye hesaplanan tutarın yarısı verilir. Bu nedenle ikinci ödeme katsayının 3.750 katına iner.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 36 – Belediye encümeni başkan ve üyelerine, nüfusu 10.000'e kadar olan belediyelerde (3.500), nüfusu 10.001-50.000'e kadar olan belediyelerde (4.500), 50.001-200.000'e kadar olan belediyelerde (6.000) ve 200.001'in üzerinde olan belediyelerde ise (7.500) gösterge rakamının Devlet memurları için belirlenen aylık katsayı ile çarpımı sonucu bulunacak tutarda aylık brüt ödenek verilir. Encümenin memur üyelerine bu tutarların yarısı ödenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85790",
+   "KS:85791"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5393-039",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 35",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "35"
+   }
+  ],
+  "soru": "Beş üyeli encümenin dört kişiyle yaptığı toplantıda başkanın desteklediği öneri iki kabul ve iki ret oyu almıştır. Karşı oy veren bir üye, kararı imzalamadan toplantıdan ayrılmak istemektedir.\n\n**5393 sayılı Belediye Kanunu’na göre önerinin sonucu ve karşı oy veren üyenin yükümlülüğü nedir?**",
+  "dogru": [
+   "Kabul edilir, üye imzalar ve gerekçesini açıklar."
+  ],
+  "yanlis": [
+   "Reddedilir, üye imzalar ve gerekçesini açıklar.",
+   "Kabul edilir, üye imza yerine ayrı bir dilekçe sunar.",
+   "Yeniden oylanır, üye ikinci oylamanın sonucunu imzalar.",
+   "Reddedilir, üye gerekçe bildirmeden kararı imzalar."
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 35. maddesi eşitlikte başkanın oy verdiği tarafa üstünlük tanır. Başkan öneriyi desteklediğinden karar kabul yönünde çıkar. Karara katılmayan üye de imza atar ve itirazının gerekçesini belirtir.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Encümen üye tam sayısının salt çoğunluğuyla toplanır ve katılanların salt çoğunluğuyla karar verir. Encümenin 2886 sayılı Devlet İhale Kanunu uyarınca ihale komisyonu olarak yapacağı toplantılarda da bu hüküm geçerlidir. Oyların eşitliği durumunda başkanın bulunduğu taraf çoğunluk sayılır. Çekimser oy kullanılamaz. Alınan kararlar başkan ve toplantıya katılan üyeler tarafından imzalanır. Karara muhalif kalanlar gerekçelerini de açıklar.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5393-040",
+  "kanun": "ortak",
+  "bolum": "ortak:5393-belediye",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5393 sayılı Belediye Kanunu m. 34",
+  "maddeler": [
+   {
+    "kanun": "5393",
+    "madde": "34"
+   }
+  ],
+  "soru": "Encümene bir yandan gelecek yılın çalışma programı taslağı, diğer yandan yürürlükteki yıllık programda yer alan bir yol işi için kamulaştırma dosyası gönderilmiştir.\n\n**5393 sayılı Belediye Kanunu’na göre encümen sırasıyla hangi işlemleri yapar?**",
+  "dogru": [
+   "Meclise görüş bildirir, kamulaştırmayı karara bağlar ve uygular."
+  ],
+  "yanlis": [
+   "Programı onaylar, kamulaştırma için meclise görüş bildirir.",
+   "Meclise görüş bildirir, kamulaştırma kararını belediye başkanına bırakır.",
+   "Programı onaylar, kamulaştırma kararını meclisin onayına sunar.",
+   "Meclise görüş bildirir, kamulaştırma için de meclise görüş sunar."
+  ],
+  "aciklama": "5393 sayılı Belediye Kanunu’nun 34. maddesi taslak program bakımından encümene inceleme ve görüş sunma görevi verir. Programa girmiş yol işinde ise encümen kamulaştırma kararı alıp bunu uygular. İkinci dosyada da görüş sunmakla yetinmek bu yetkiyi gözden kaçırır.",
+  "kaynak": "5393 sayılı Belediye Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5393&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 34 – Belediye encümeninin görev ve yetkileri şunlardır: a) Stratejik plân ve yıllık çalışma programı ile bütçe ve kesinhesabı inceleyip belediye meclisine görüş bildirmek. b) Yıllık çalışma programına alınan işlerle ilgili kamulaştırma kararlarını almak ve uygulamak.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

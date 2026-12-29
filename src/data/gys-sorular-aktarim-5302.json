@@ -983,5 +983,231 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5302-026",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 16",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "16"
+   }
+  ],
+  "soru": "İl genel meclisi, çevre ve sağlık komisyonu için üye sayısı aralığını ve plan ve bütçe komisyonu için üst sınırı belirleyecektir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre çevre ve sağlık komisyonunun en az ve en çok üye sayıları ile plan ve bütçe komisyonunun en çok üye sayısı sırasıyla kaçtır?**",
+  "dogru": [
+   "3, 5 ve 7"
+  ],
+  "yanlis": [
+   "3, 7 ve 7",
+   "3, 5 ve 5",
+   "5, 7 ve 9",
+   "3, 7 ve 9"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 16. maddesi çevre ve sağlık komisyonu için üç ile beş üye arasındaki genel kuralı geçerli kılar. Plan ve bütçe komisyonunda ise sayı yediye çıkabilir. Bu özel üst sınırdan yararlanan diğer komisyon imar ve bayındırlık komisyonudur.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 16 – (Değişik birinci cümle: 3/7/2005-5393/85 md.) İl genel meclisi, bir yıl görev yapmak üzere üyeleri arasından en az üç, en fazla beş kişiden oluşan ihtisas komisyonları kurabilir. Plân ve Bütçe ile İmar ve Bayındırlık komisyonları en çok yedi kişiden meydana gelir. İhtisas komisyonları, her siyasî parti grubunun ve bağımsız üyelerin il genel meclisindeki üye sayısının meclis üye tam sayısına oranlanması suretiyle oluşturulur. Eğitim, kültür ve sosyal hizmetler komisyonu, imar ve bayındırlık komisyonu, çevre ve sağlık komisyonu ile plân ve bütçe komisyonu kurulması zorunludur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85794",
+   "KS:85795",
+   "KS:85796"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-027",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 16",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "16"
+   }
+  ],
+  "soru": "Üye tam sayısı 30 olan il genel meclisinde bir siyasi parti grubunun 18, diğerinin 6 üyesi vardır. Kalan 6 üye bağımsızdır. Beş kişilik bir ihtisas komisyonu oluşturulacaktır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre sandalye dağılımı ilk grup, ikinci grup ve bağımsızlar için sırasıyla nasıl olmalıdır?**",
+  "dogru": [
+   "3, 1 ve 1"
+  ],
+  "yanlis": [
+   "4, 1 ve 0",
+   "3, 2 ve 0",
+   "2, 2 ve 1",
+   "2, 1 ve 2"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 16. maddesi temsil payını hesaplarken bağımsızları da meclisin tam kadrosu içinde dikkate alır. Beş koltuğun her biri altı meclis üyesine karşılık gelir. İlk gruba üç koltuk düşer, diğer grup ve bağımsızlar birer koltuk alır.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 16 – (Değişik birinci cümle: 3/7/2005-5393/85 md.) İl genel meclisi, bir yıl görev yapmak üzere üyeleri arasından en az üç, en fazla beş kişiden oluşan ihtisas komisyonları kurabilir. Plân ve Bütçe ile İmar ve Bayındırlık komisyonları en çok yedi kişiden meydana gelir. İhtisas komisyonları, her siyasî parti grubunun ve bağımsız üyelerin il genel meclisindeki üye sayısının meclis üye tam sayısına oranlanması suretiyle oluşturulur. Eğitim, kültür ve sosyal hizmetler komisyonu, imar ve bayındırlık komisyonu, çevre ve sağlık komisyonu ile plân ve bütçe komisyonu kurulması zorunludur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85797"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-028",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 16",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "16"
+   }
+  ],
+  "soru": "İl genel meclisi imar ve bayındırlık, plan ve bütçe, çevre ve sağlık komisyonlarını kurmuştur. Ayrıca insan hakları komisyonu oluşturduğu için zorunlu komisyonların tamamlandığı ileri sürülmektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre zorunlu listeyi tamamlamak için hangi komisyon kurulmalıdır?**",
+  "dogru": [
+   "Eğitim, kültür ve sosyal hizmetler"
+  ],
+  "yanlis": [
+   "Gençlik, spor ve kültürel etkinlikler",
+   "Köy yolları ve ulaşım hizmetleri",
+   "Tarım, hayvancılık ve kırsal kalkınma",
+   "Turizm ve kültür varlıklarını koruma"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 16. maddesi zorunlu dört komisyondan birini eğitim, kültür ve sosyal hizmetlere ayırır. Kurulan ilk üç komisyon listededir. İnsan hakları komisyonunun kurulması eksik kalan komisyonun yerini tutmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İhtisas komisyonları, her siyasî parti grubunun ve bağımsız üyelerin il genel meclisindeki üye sayısının meclis üye tam sayısına oranlanması suretiyle oluşturulur. Eğitim, kültür ve sosyal hizmetler komisyonu, imar ve bayındırlık komisyonu, çevre ve sağlık komisyonu ile plân ve bütçe komisyonu kurulması zorunludur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85798"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-029",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 16",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "16"
+   }
+  ],
+  "soru": "İl genel meclisi toplantısının ardından imar ve bayındırlık komisyonu ile plan ve bütçe komisyonuna birer iş havale edilmiştir. İki komisyonun da yedi üyeli olması nedeniyle çalışma takvimlerinin aynı olacağı düşünülmektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre bu işleri sonuçlandırmak üzere komisyonlar sırasıyla en fazla kaç iş günü toplanabilir?**",
+  "dogru": [
+   "10 ve 5 iş günü"
+  ],
+  "yanlis": [
+   "10 ve 10 iş günü",
+   "5 ve 10 iş günü",
+   "7 ve 7 iş günü",
+   "10 ve 7 iş günü"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 16. maddesindeki yedi üyelik ortak sınır, çalışma sürelerini eşitlemez. Meclisin toplantı süresine bağlı genel kuralın istisnası imar ve bayındırlık komisyonudur. Havale sonrasında bu komisyona on, plan ve bütçe komisyonuna beş iş günü tanınır.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 16 – (Değişik birinci cümle: 3/7/2005-5393/85 md.) İl genel meclisi, bir yıl görev yapmak üzere üyeleri arasından en az üç, en fazla beş kişiden oluşan ihtisas komisyonları kurabilir. Plân ve Bütçe ile İmar ve Bayındırlık komisyonları en çok yedi kişiden meydana gelir. İmar ve bayındırlık komisyonu dışındaki komisyonların çalışma süreleri meclisin toplantı süresiyle sınırlıdır. Meclis toplantısını müteakip imar ve bayındırlık komisyonu en fazla on iş günü, diğer komisyonlar ise beş iş günü toplanarak kendisine havale edilen işleri sonuçlandırır. Rapor bu sürenin sonunda meclise sunulmadığı takdirde, konu meclis başkanı tarafından doğrudan gündeme alınır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85799",
+   "KS:85800",
+   "KS:85801"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-030",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 16",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "16"
+   }
+  ],
+  "soru": "İl genel meclisinin çevre ve sağlık komisyonu kendisine gönderilen dosyayı incelemiş ancak süresi bittiği hâlde raporunu meclise sunmamıştır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre bu aşamada konuyu gündeme almak için hangi işlem yapılır?**",
+  "dogru": [
+   "Meclis başkanı konuyu doğrudan gündeme alır."
+  ],
+  "yanlis": [
+   "Komisyon başkanı konuyu doğrudan gündeme alır.",
+   "Vali dosyayı gündeme alınmak üzere encümene iletir.",
+   "Meclis başkanı yeni rapor için ek süre verir.",
+   "Komisyon başkanı dosyayı başkanlık divanına devreder."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 16. maddesi raporun süresinde gelmemesi hâlinde gündem işlemini il genel meclisi başkanına bırakır. Başkan yeni rapor ya da ek süre beklemeden konuyu gündeme taşır. Komisyon başkanının bu aşamada meclis gündemini belirleme yetkisi yoktur.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İmar ve bayındırlık komisyonu dışındaki komisyonların çalışma süreleri meclisin toplantı süresiyle sınırlıdır. Meclis toplantısını müteakip imar ve bayındırlık komisyonu en fazla on iş günü, diğer komisyonlar ise beş iş günü toplanarak kendisine havale edilen işleri sonuçlandırır. Rapor bu sürenin sonunda meclise sunulmadığı takdirde, konu meclis başkanı tarafından doğrudan gündeme alınır. İhtisas komisyonlarının görev alanına giren işler bu komisyonlarda görüşüldükten sonra il genel meclisinde karara bağlanır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5302-031",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 16",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "16"
+   }
+  ],
+  "soru": "Bir köyün içme suyu şebekesine ilişkin dosya il genel meclisinin ihtisas komisyonunda görüşülecektir. İlgili köyün muhtarı toplantıya katılmak ve dosyanın karara bağlanmasında rol almak istemektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre muhtarın toplantıdaki yetkisi ve işi karara bağlayacak organ hangi seçenekte doğru gösterilmiştir?**",
+  "dogru": [
+   "Oy vermeden görüş bildirir, il genel meclisi karar verir."
+  ],
+  "yanlis": [
+   "Görüş bildirip oy verir, il genel meclisi karar verir.",
+   "Oy vermeden görüş bildirir, ihtisas komisyonu karar verir.",
+   "Görüş bildirip oy verir, ihtisas komisyonu karar verir.",
+   "Oy vermeden görüş bildirir, il encümeni kesin karar verir."
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 16. maddesi konuyla ilgili köy muhtarına komisyonda söz hakkı tanır. Muhtarın görüş sunması oylamaya katılacağı anlamına gelmez. Komisyon dosyayı görüştükten sonra karar yetkisini il genel meclisi kullanır.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Kaymakamlar ve ildeki kamu kuruluşlarının amirleri ve ildeki kamu kurumu niteliğindeki meslek kuruluşları, üniversite ve sendikalar ile gündemdeki konularla ilgili köy ve mahalle muhtarları ile sivil toplum örgütlerinin temsilcileri, oy hakkı olmaksızın kendi görev ve faaliyet alanlarına giren konuların görüşüldüğü ihtisas komisyonu toplantılarına katılabilir ve görüş bildirebilir. İhtisas komisyonlarının görev alanına giren işler bu komisyonlarda görüşüldükten sonra il genel meclisinde karara bağlanır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

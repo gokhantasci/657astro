@@ -6,10 +6,10 @@ Son üretim: 2026-12-29
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38884**
+- Toplam kayıt (dosyalar arası kopya dahil): **38898**
 - Benzersiz etkin soru kimliği: **18053**
 - Aktif (`pasif` değil): **18053**
-- Pasif (karantina/bekleyen dâhil): **20831**
+- Pasif (karantina/bekleyen dâhil): **20845**
 - `durum: ajan_kuyruk` olan: **0**
 - Yerel yayın paketindeki 18053 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
@@ -19,7 +19,7 @@ Son üretim: 2026-12-29
 |---|---|
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14270 |
 | `(belirtilmemiş)` | 1593 |
-| `puanlama-bekliyor` | 1343 |
+| `puanlama-bekliyor` | 1357 |
 | `guven-esigi-altinda` | 1112 |
 | `yeniden-inceleme-bekliyor` | 588 |
 | `sistemde-tekrar` | 418 |
@@ -119,8 +119,8 @@ Son üretim: 2026-12-29
 | `gys-sorular-aktarim-4734.json` | 94 | 78 | 16 | 0 |
 | `gys-sorular-aktarim-4982-3071.json` | 13 | 8 | 5 | 0 |
 | `gys-sorular-aktarim-5271-cmk.json` | 5 | 0 | 5 | 0 |
-| `gys-sorular-aktarim-5302.json` | 25 | 0 | 25 | 0 |
-| `gys-sorular-aktarim-5393.json` | 32 | 0 | 32 | 0 |
+| `gys-sorular-aktarim-5302.json` | 31 | 0 | 31 | 0 |
+| `gys-sorular-aktarim-5393.json` | 40 | 0 | 40 | 0 |
 | `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
 | `gys-sorular-aktarim-657.json` | 2 | 0 | 2 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
