@@ -74,10 +74,13 @@ const esc = (v: unknown) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c)
   );
 
+import { sinavAyari } from '../lib/onparmak-sinav-ayari';
+import { elRehberi } from './on-parmak-eller';
 const root = document.querySelector<HTMLElement>('[data-op-hiz-root]');
 if (root) {
   let arsivVeri: { metinler: string[]; gruplar: { id: string; baslik: string; ogeler: { ad: string; t: number; k: number }[] }[] } | null = null;
   const kayitli = tercihOku();
+  const eller = elRehberi(root.parentElement!,()=>root.querySelector<HTMLInputElement|HTMLTextAreaElement>('#htInput,#htCapture'));
   const metronom = metronomOlustur();
   const kayitliSesProfili = sesProfiliOku();
   let state = {
@@ -247,7 +250,16 @@ if (root) {
     ['imlali', 'İmlalı (Yargıtay / Danıştay / HSK)'],
   ];
 
+  let sonSecim = '';
   function renderSetup() {
+    eller.yenile();
+    const secim = state.mode==='text' ? state.groupId+':'+state.textIdx : '';
+    const ayar = secim && sinavAyari(state.groupId);
+    if (ayar && secim!==sonSecim) {
+      state.durSelect=String(ayar.sure);
+      state.imla=ayar.imla;
+    }
+    sonSecim=secim;
     const m = state.mode;
     const showWordOpts = m === 'time' || m === 'count';
     const tema = aktifTemaOku();
@@ -466,6 +478,7 @@ if (root) {
   }
 
   function startRun(keep = false, tekrarMetni = '') {
+    eller.sifirla();
     if (run.timer) window.clearInterval(run.timer);
     metronom.durdur();
     run.active = true;
@@ -609,6 +622,8 @@ if (root) {
     const input = (document.getElementById('htInput') || document.getElementById('htCapture')) as HTMLInputElement | HTMLTextAreaElement | null;
     if (!input) return;
     input.value = run.typed;
+    root!.querySelector('[data-ht-vk-toggle]')?.after(eller.dugme);
+    eller.yenile();
     if (st === 'satirici') {
       document.getElementById('htInlineStage')?.addEventListener('click', () => input.focus());
     }
@@ -619,6 +634,7 @@ if (root) {
       const kelime = run.wordsState?.words[run.wordsState.idx];
       return kelime === undefined ? run.target : kelime + ' ';
     }, (tus, sinif) => {
+      eller.say(tus,sinif,state.kb);
       const simdi = performance.now();
       const dtMs = run.sonVurusMs > 0 ? simdi - run.sonVurusMs : 0;
       const sn = run.started ? Math.floor((simdi - run.started) / 1000) : 0;
@@ -851,11 +867,16 @@ if (root) {
       }
     }
     const vk = document.getElementById('htVk');
-    if (vk && vk.children.length) vk.innerHTML = vkHTML(state.kb, run.target[run.typed.length] || '');
+    const ws = run.wordsState;
+    const hedef = ws ? (ws.words[ws.idx] || '')+' ' : run.target;
+    const sonraki = hedef[run.typed.length] || '';
+    eller.goster(sonraki,state.kb);
+    if (vk && vk.children.length) vk.innerHTML = vkHTML(state.kb, sonraki);
     paintLive();
   }
 
   function finishRun() {
+    eller.yenile();
     if (!run.active) return;
     if (run.timer) window.clearInterval(run.timer);
     metronom.durdur();

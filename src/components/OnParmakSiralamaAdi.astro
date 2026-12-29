@@ -18,10 +18,17 @@
       <button type="submit" class="btn">Kaydet</button>
     </div>
   </form>
+  <label><input type="checkbox" data-op-izin /> Çevrimiçi listesinde görün ve düello daveti al. Bu tercih hemen uygulanır.</label>
 </dialog>
+<aside data-op-davet hidden aria-live="polite">
+  <strong></strong>
+  <button type="button" class="btn btn--kucuk" data-kabul>Kabul et</button>
+  <button type="button" class="btn btn--quiet btn--kucuk" data-ret>Reddet</button>
+</aside>
 <script>
   import '../scripts/on-parmak-siralama-adi';
-  import { klavyeKimligi, KLAVYE_SERVIS } from '../lib/klavye-kimlik';
+  import { meydaniBaslat } from '../scripts/on-parmak-meydan';
+  import { ilkZiyaret, klavyeKimligi, KLAVYE_SERVIS } from '../lib/klavye-kimlik';
 
   // Üst çubuktaki düğmede kişinin kendi sıralama adı yazar; ad oturumda bir kez sorulur.
   const dugme = document.querySelector<HTMLButtonElement>('[data-op-ad-btn]');
@@ -38,14 +45,31 @@
   let bilinen = '';
   try { bilinen = sessionStorage.getItem(ANAHTAR) ?? ''; } catch {}
   if (bilinen) yaz(bilinen);
-  else if (dugme) {
+  if (dugme) {
+    const meydan = meydaniBaslat();
+    const yenile = () =>
     fetch(`${KLAVYE_SERVIS}/ad`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kimlik: klavyeKimligi() }) })
       .then((y) => (y.ok ? y.json() : undefined))
-      .then((veri) => { if (typeof veri?.ad === 'string') yaz(veri.ad); })
+      .then((veri) => {
+        if (!veri?.ad) return;
+        yaz(veri.ad);
+        meydan(veri);
+        if (!['/', '/on-parmak-app/'].includes(location.pathname) || bilinen || !ilkZiyaret() || !veri.sifatlar?.length || !veri.isimler?.length ||
+            new URLSearchParams(location.search).get('baslat') === '1' ||
+            new URLSearchParams(location.search).get('egzersiz') === '1' ||
+            document.querySelector('dialog[open]') || document.fullscreenElement ||
+            document.activeElement !== document.body) return;
+        document.dispatchEvent(new CustomEvent('op:ilk-ad', { detail: veri }));
+      })
       .catch(() => {});
+    void yenile().finally(()=>{bilinen = yazi?.textContent || '';});
+    document.addEventListener('op:ad-yenile', () => void yenile());
+    document.addEventListener('op:ad-kaydedildi', e => meydan((e as CustomEvent).detail));
   }
 </script>
 <style is:global>
+  [data-op-davet]:not([hidden]) {position:fixed;z-index:1010;bottom:16px;right:16px;width:min(390px,calc(100% - 32px));padding:16px;border-radius:8px;border:1px solid var(--op-line);background:var(--op-panel);color:var(--op-fg);box-shadow:0 4px 24px #0003;}
+  [data-op-davet] strong {display:block;margin-bottom:10px;overflow-wrap:anywhere;}
   .sub-bar .op-ad-btn { display:inline-flex;align-items:center;gap:6px;min-width:0;white-space:nowrap; }
   .sub-bar .op-ad-btn svg { flex:none; }
   .sub-bar .op-ad-btn span { max-width:16rem;overflow:hidden;text-overflow:ellipsis; }

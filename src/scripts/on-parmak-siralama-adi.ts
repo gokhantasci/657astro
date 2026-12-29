@@ -38,15 +38,18 @@ if (pencere) {
     return el;
   }
 
-  async function ac() {
+  async function ac(oneri?: AdYaniti) {
+    if (pencere!.open) return;
+    pencere!.querySelector('[data-ml-ad-vazgec]')!.textContent = oneri ? 'Şimdilik geç' : 'Vazgeç';
     hata.textContent = '';
     onizleme.textContent = 'Yükleniyor…';
     kaydet.disabled = true;
     pencere!.showModal();
     try {
-      const veri = await iste();
+      const veri = oneri ?? await iste();
+      if (!pencere!.open) return;
       sifat.replaceChildren(...secenekler(veri.sifatlar));
-      isim.replaceChildren(grup('Kamu görevleri', veri.unvanlar), grup('Hayvanlar', veri.isimler));
+      isim.replaceChildren(grup('Kamu görevleri', veri.unvanlar ?? []), grup('Hayvanlar', veri.isimler));
       // "Usta Uğur Böceği 82": ilk sözcük sıfat, sondaki rakamlar numara, kalanı isim.
       const parca = /^(\S+) (.+?)(?: ([0-9]{1,6}))?$/.exec(veri.ad);
       if (parca) [sifat.value, isim.value, numara.value] = [parca[1], parca[2], parca[3] ?? ''];
@@ -59,6 +62,7 @@ if (pencere) {
     }
   }
 
+  document.addEventListener('op:ilk-ad', e => void ac((e as CustomEvent<AdYaniti>).detail), { once: true });
   document.addEventListener('click', (e) => {
     if ((e.target as Element).closest?.('[data-ml-ad-ac]')) void ac();
   });
@@ -79,8 +83,10 @@ if (pencere) {
     kaydet.disabled = true;
     hata.textContent = '';
     try {
-      const { ad } = await iste({ sifat: sifat.value, isim: isim.value, numara: numara.value });
+      const cevap = await iste({ sifat: sifat.value, isim: isim.value, numara: numara.value });
+      const { ad } = cevap;
       pencere.close();
+      document.dispatchEvent(new CustomEvent('op:ad-kaydedildi', { detail: cevap }));
       document.dispatchEvent(new CustomEvent('op:siralama-adi', { detail: ad }));
     } catch (err) {
       hata.textContent = err instanceof TypeError ? 'Bağlantı kurulamadı. Yeniden deneyin.' : (err as Error).message;
