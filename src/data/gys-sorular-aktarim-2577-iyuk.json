@@ -35,7 +35,8 @@
    "kamusinav_sorular.txt"
   ],
   "kaynakSoruIds": [
-   "KS:19694"
+   "KS:19694",
+   "KS:85298"
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": false,
@@ -1507,5 +1508,215 @@
   "uretenModel": "claude-sonnet-5-6",
   "pasif": false,
   "guven": 88
+ },
+ {
+  "id": "akt-2577-iyuk-0037",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 32, 33",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "32"
+   },
+   {
+    "kanun": "2577",
+    "madde": "33"
+   }
+  ],
+  "soru": "Ankara’daki bir bakanlık, Erzurum’da görev yapan bir memuru Bursa’ya nakletmiştir. Memur nakil işleminin iptalini isteyecektir. Özel bir kanunda bu dava için başka bir yetki kuralı yoktur.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre yetkili idare mahkemelerinin __tamamı__ hangi seçenekte verilmiştir?**",
+  "dogru": [
+   "Erzurum ve Bursa"
+  ],
+  "yanlis": [
+   "Ankara ve Erzurum",
+   "Ankara ve Bursa",
+   "Ankara, Erzurum ve Bursa",
+   "Ankara"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 32. maddesindeki genel yetki kuralı, kanunda belirli bir mahkeme gösterilmediğinde uygulanır. Nakil için 33. madde eski ve yeni görev yerlerini yetkili kılar. İşlemi yapan bakanlığın merkezi üçüncü bir seçenek oluşturmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 32 – 1. Göreve ilişkin hükümler saklı kalmak şartıyla bu Kanunda veya özel kanunlarda yetkili idare mahkemesinin gösterilmemiş olması halinde, yetkili idare mahkemesi, dava konusu olan idari işlemi veya idari sözleşmeyi yapan idari merciin bulunduğu yerdeki idare mahkemesidir. Madde 33 – 1. (Değişik: 5/4/1990-3622/12 md.) Kamu görevlilerinin atanması ve nakilleri ile ilgili davalarda yetkili mahkeme, kamu görevlilerinin yeni veya eski görev yeri idare mahkemesidir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85292",
+   "KS:85293"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0038",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 36",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "36"
+   }
+  ],
+  "soru": "İdari sözleşmeden kaynaklanmayan iki tam yargı davasında zararı doğuran bir idari uyuşmazlık için önceden belirlenebilen yetkili mahkeme yoktur. İlk zarar bir kamu hizmetinin yürütülmesinden doğmuştur. İkinci olay hizmet veya eylem kapsamına da girmeyen diğer hâllerdendir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre yetki __sırasıyla__ hangi yerlere göre belirlenir?**",
+  "dogru": [
+   "Hizmetin görüldüğü yer ve davacının ikametgâhı"
+  ],
+  "yanlis": [
+   "Hizmetin görüldüğü yer ve davalı idarenin merkezi",
+   "Davacının ikametgâhı ve davalı idarenin merkezi",
+   "İdarenin merkezinin bulunduğu yer ve davacının nüfusa kayıtlı olduğu yer",
+   "Davacının nüfusa kayıtlı olduğu yer ve hizmetin görüldüğü yer"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 36. maddesi yetki ölçütlerini sıraya bağlar. İlk basamak uygulanamıyorsa hizmetten doğan zararda hizmetin görüldüğü yere bakılır. Diğer hâllerde davacının ikametgâhı esas alınır. Nüfus kaydı ile ikametgâh farklı olabilir.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 36 – İdari sözleşmelerden doğanlar dışında kalan tam yargı davalarında yetkili mahkeme, sırasıyla: a) Zararı doğuran idari uyuşmazlığı çözümlemeye yetkili, b) Zarar, bayındırlık ve ulaştırma gibi bir hizmetten veya idarenin herhangi bir eyleminden doğmuş ise, hizmetin görüldüğü veya eylemin yapıldığı yer, c) Diğer hallerde davacının ikametgahının bulunduğu yer. İdari mahkemesidir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85300",
+   "KS:85301"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0039",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 37",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "37"
+   }
+  ],
+  "soru": "Bir vergi dairesi Ankara’da vergiyi tarh ve tahakkuk ettirmiştir. Tahsil aşamasında Eskişehir’deki bir başka daire ödeme emri düzenlemiştir. Mükellef Bursa’da oturmaktadır. Verginin tarhına ve ödeme emrine karşı ayrı davalar açılacaktır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre bu davalarda __sırasıyla__ hangi yerlerin vergi mahkemeleri yetkilidir?**",
+  "dogru": [
+   "Ankara ve Eskişehir"
+  ],
+  "yanlis": [
+   "Eskişehir ve Ankara",
+   "Ankara ve Bursa",
+   "Eskişehir ve Eskişehir",
+   "Bursa ve Eskişehir",
+   "Ankara ve Ankara"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 37. maddesinde tarh işlemine karşı davada vergiyi tarh ve tahakkuk ettiren dairenin yeri esas alınır. Tahsil aşamasındaki davada ise ödeme emrini düzenleyen daire belirleyicidir. Mükellefin Bursa’da oturması bu iki yetki kuralını değiştirmez.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 37 – Bu Kanununa göre vergi uyuşmazlıklarında yetkili mahkeme: a) Uyuşmazlık konusu vergi, resim, harç ve benzeri mali yükümleri tarh ve tahakkuk ettiren, zam ve cezaları kesen, c) Amme Alacaklarının Tahsil Usulu Kanunun uygulanmasında, ödeme emrini düzenleyen, d) Diğer uyuşmazlıklarda dava konusu işlemi yapan, Dairenin bulunduğu yerdeki vergi mahkemesidir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85302"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0040",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 38, 40",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "38"
+   },
+   {
+    "kanun": "2577",
+    "madde": "40"
+   }
+  ],
+  "soru": "Aynı bölge idare mahkemesinin yargı çevresindeki iki idare mahkemesinde görülen davalar arasında bağlantı saptanmıştır. Dosyalar incelemeye gönderilecek ve inceleme sonunda bağlantı kabul edilecektir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre dosyaları hangi merci inceler ve yetkili mahkemeyi kim belirler?**",
+  "dogru": [
+   "Her iki işlemi de o yer bölge idare mahkemesi yapar."
+  ],
+  "yanlis": [
+   "O yer bölge idare mahkemesi inceler, yetkili mahkemeyi Danıştay belirler.",
+   "Danıştay inceler, yetkili mahkemeyi ilk davanın açıldığı mahkeme belirler.",
+   "Her iki işlemi de ilk davanın açıldığı idare mahkemesi yapar.",
+   "Danıştay inceler, yetkili mahkemeyi o yer bölge idare mahkemesi belirler."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 38. maddesi aynı yargı çevresindeki dosyaları o yer bölge idare mahkemesine yönlendirir. 40. maddeye göre bağlantıyı kabul eden bölge idare mahkemesi kararında yetkili mahkemeyi de gösterir. Bunun için Danıştaya ayrıca başvurulmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "5. Bağlantılı davalar aynı bölge idare mahkemesinin yargı çerçevesindeki mahkemelerde bulunduğu takdirde dosyalar o yer bölge idare mahkemesine gönderilir. Madde 40 – 1.Bölge idare mahkemesi bağlantılı dava dosyalarını öncelikle ve ivedilikle inceler ve kararını verir. Bölge idare mahkemesince verilen karar, bağlantının bulunduğu yolunda ise, yetkili mahkeme kararda belirtilmek suretiyle dosyalar yetkili mahkemeye gönderilir. Durum ayrıca diğer mahkemeye de duyurulur. Yetkili kılınan mahkeme durumu ilgililere bildirir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85306"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0041",
+  "kanun": "2577",
+  "bolum": "2577:ikinci-ucuncu-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 38, 39",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "38"
+   },
+   {
+    "kanun": "2577",
+    "madde": "39"
+   }
+  ],
+  "soru": "Ayrı bölge idare mahkemelerinin yargı çevrelerindeki iki idare mahkemesine açılan davaların ikisi de ilk derece idare mahkemelerinin görevine girmektedir. Danıştay dosyaları inceleyerek bağlantı bulunduğuna karar vermiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre yetkili mahkemeyi belirleme ve durumu ilgililere duyurma görevleri __sırasıyla__ hangi mercilere aittir?**",
+  "dogru": [
+   "Danıştayın ilgili dairesi ve yetkili kılınan mahkeme"
+  ],
+  "yanlis": [
+   "İlk davanın açıldığı mahkeme ve Danıştayın ilgili dairesi",
+   "Danıştayın ilgili dairesi ve ilk davanın açıldığı yerin bölge idare mahkemesi",
+   "İlk dosyanın bağlı olduğu bölge idare mahkemesi ve Danıştayın ilgili dairesi",
+   "İkinci davanın açıldığı mahkeme ve o yer bölge idare mahkemesi"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 38. maddesi farklı yargı çevrelerindeki dosyaların Danıştaya gönderilmesini öngörür. 39. madde uyarınca ilgili daire yetkili mahkemeyi belirler ve diğer mahkemeye durumu bildirir. İlgililere duyuruyu ise yetkili kılınan mahkeme yapar.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "4. Bağlantılı davalar, değişik bölge idare mahkemesinin yargı çevrelerindeki mahkemelerde bulunduğu takdirde dosyalar Danıştaya gönderilir. 2. Danıştay bağlantının bulunduğuna karar verdiği takdirde: b) Davaların çözümlenmesi, ayrı bölge idare mahkemesinin yargı çevresindeki idare veya vergi mahkemelerinin görevlerine giren uyuşmazlıklarla ilgili ise Danıştayın ilgili dairesi yetkili mahkemeyi kararında belirtir ve dosyaları bu mahkemeye göndererek diğer mahkemeye veya mahkemelere durumu bildirir. Yetkili mahkeme de durumu ilgililere duyurur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85308"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
  }
 ]
