@@ -1050,5 +1050,1165 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-027",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 9",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "9"
+   }
+  ],
+  "soru": "2802 sayılı Kanun’un 114. maddesi kapsamındaki ilk atamalar için bir adliyede kadro ihtiyacı doğmuştur. Sınav işlemlerinin başka bir adalet komisyonunca yürütülmesi de gündemdedir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre kadro yeri, sınıfı, unvanı, derecesi ve sayısına ilişkin teklifi kim yapar ve bu bilgileri kim belirler?**",
+  "dogru": [
+   "Adalet komisyonu teklif eder, Bakanlık belirler."
+  ],
+  "yanlis": [
+   "Bakanlık teklif eder, adalet komisyonu belirler.",
+   "Cumhuriyet başsavcılığı teklif eder, Bakanlık belirler.",
+   "Adalet komisyonu teklif eder, sınav kurulu belirler.",
+   "Sınav kurulu teklif eder, adalet komisyonu belirler."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 9. maddesi kadro teklifini adalet komisyonuna, son kararı Bakanlığa bırakır. Bakanlığın uygun gördüğü başka bir komisyon sınav işlemlerini yürütebilir. Bu görevlendirme kadroları belirleme yetkisini komisyona geçirmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 9 – Adalet komisyonlarının teklifi üzerine atama yapılacak kadroların; yeri, sınıfı, unvanı, derecesi ve sayısı Bakanlıkça belirlenir. (Ek dördüncü fıkra:RG-6/5/2014-28992) (Değişik dördüncü fıkra:RG-8/12/2020-31328) Adalet komisyonlarının ikinci fıkrada belirtilen sınav işlemleri Bakanlıkça uygun görülen diğer adalet komisyonlarına veya Bakanlık merkezinde oluşturulan sınav kurullarına da yaptırılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85241",
+   "KS:85242"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-028",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 9, 14",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "9"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "14"
+   }
+  ],
+  "soru": "Koruma ve güvenlik görevlisi adayı ile mübaşir adayı merkezî sınavdan 68’er puan almıştır. Diğer şartları taşıyanlardan puan eşiğini geçenlerin sıralamada sözlü sınava girebildiği varsayılmaktadır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre merkezî sınav şartını kim karşılar ve sözlü sınavda başarılı olmak için __en az__ kaç puan gerekir?**",
+  "dogru": [
+   "Yalnız koruma ve güvenlik görevlisi adayı, 70 puan"
+  ],
+  "yanlis": [
+   "Yalnız koruma ve güvenlik görevlisi adayı, 60 puan",
+   "Koruma ve güvenlik görevlisi ile mübaşir adayı, 70 puan",
+   "Yalnızca mübaşirlik kadrosuna başvuran aday, 70 puan",
+   "Koruma ve güvenlik görevlisi ile mübaşir adayı, 60 puan"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 9. maddesine göre 68 puan, koruma ve güvenlik görevliliği için aranan 60 puanı geçer ancak mübaşirlik için gereken 70 puana ulaşmaz. 14. madde sözlü aşamaya ayrı bir başarı sınırı koyar. Merkezî sınavdaki düşük eşik sözlüye taşınmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik ikinci fıkra:RG-30/5/2025-32915) Koruma ve güvenlik görevlisi kadrosuna ilk defa atanacaklar merkezi sınava girip en az 60 puan alanlar arasından, diğer kadrolara ilk defa atanacaklar ise merkezi sınava girip en az 70 puan alanlar arasından, adalet komisyonlarınca sözlü veya gerektiğinde uygulamalı ve sözlü sınav sonucuna göre seçilirler. Madde 14 – (Değişik:RG-30/5/2025-32915) Sözlü sınav bitirildikten sonra sınav kurulu veya adalet komisyonu üyelerince yapılan değerlendirme sonuçları EK 3-B Birleştirme Tutanağında gösterilir. İlgilinin sözlü sınavda başarılı sayılabilmesi için 100 tam puan üzerinden en az 70 puan alması gerekir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85244"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-029",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 9, 11, 15",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "9"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "11"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "15"
+   }
+  ],
+  "soru": "Kontenjan ayrılmayan mübaşir alımında bir aday lise diplomasını süresinde sunmuştur. Ayrıca hukuk fakültesi mezunu olduğunu gösteren belgeyi ilk kez başvuru süresi bittikten sonra vererek nihai listede öncelik istemiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre adayın hukuk diplomasına dayanan talebi nasıl değerlendirilir?**",
+  "dogru": [
+   "Belge süresinde sunulmadığı için bu mezuniyete dayalı öncelik tanınmaz."
+  ],
+  "yanlis": [
+   "Belge nihai listeden önce sunulduğu için hukuk mezununa öncelik tanınır.",
+   "Belge sözlü sınavdan önce sunulursa başvuru süresine bakılmadan öncelik tanınır.",
+   "Kontenjan ayrılmadığı için süresinde sunulan hukuk diploması da öncelik sağlamaz.",
+   "Hukuk diploması mübaşirlikte ancak puan eşitliği hâlinde öncelik sağlar."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 9 ve 15. maddeleri kontenjan ayrılmadığında hukuk mezunlarını mübaşirlikte öncelikli gruba alır. Ancak 11. madde bu mezuniyetin başvuru süresi içinde belgelenmesini ister. Lise diplomasını zamanında vermek sonradan sunulan hukuk diplomasına öncelik kazandırmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek beşinci fıkra:RG-30/5/2025-32915) Zabıt kâtibi, mübaşir ve cezaevi kâtibi kadroları için hukuk fakültesi, adalet meslek yüksekokulu veya meslek yüksekokullarının adalet, adalet ön lisans programı veya lise veya meslek liselerinin adalet alanı ve ilgili mevzuat uyarınca bunlara denkliği kabul edilen program veya alan mezunlarına; infaz ve koruma memuru kadroları için ceza infaz ve güvenlik hizmetleri program veya alanı ve ilgili mevzuat uyarınca buna denkliği kabul edilen program veya alan mezunlarına ilan edilen kadro sayısının yüzde ellisini aşmamak üzere kontenjan belirlenebilir. Kontenjan belirlenmemiş ise ikinci fıkra uyarınca seçim yapılırken bu fıkrada belirtilen kadro ve mezuniyetlere öncelik tanınır. (Ek beşinci fıkra:RG-30/5/2025-32915) Bu Yönetmeliğin 9 uncu maddesinde öncelik tanınan mezuniyeti bulunanların bu bölümlere ilişkin mezuniyet belgelerini başvuru süresi içerisinde ibraz etmeleri zorunludur. Başvuru süresi içerisinde ibraz edilmeyen mezuniyet belgesine istinaden hak iddia edilemez. Kontenjan belirlenmemiş ise yukarıdaki fıkralar uyarınca nihai başarı listesi düzenlenirken; zabıt kâtibi, mübaşir ve cezaevi kâtibi kadrolarına atanacaklar hukuk fakültesi, adalet meslek yüksekokulu veya meslek yüksekokullarının adalet, adalet ön lisans veya lise veya meslek liselerinin adalet alanı ve ilgili mevzuat uyarınca bunlara denkliği kabul edilen program veya alan mezunları; infaz ve koruma memuru kadrolarına atanacaklar ceza infaz ve güvenlik hizmetleri programı ve ilgili mevzuat uyarınca buna denkliği kabul edilen program mezunları en yüksek puan alan adaydan başlamak üzere sıralanır. Diğer adaylar ise bu sıralamayı takiben kendi aralarında en yüksek puandan başlayarak sıralanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85245",
+   "KS:85267"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-030",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 9, 15",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "9"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "15"
+   }
+  ],
+  "soru": "İnfaz ve koruma memurluğu için 35 kadro ilan edilecektir. Ceza infaz ve güvenlik hizmetleri programı mezunlarına kontenjan ayrılması ile hiç kontenjan ayrılmaması seçenekleri değerlendirilmektedir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu mezunlar için __en fazla__ kaç kadro ayrılabilir ve kontenjan ayrılmazsa nihai sıralama nasıl yapılır?**",
+  "dogru": [
+   "17 kadro ayrılabilir, ilgili program mezunları önce sıralanır."
+  ],
+  "yanlis": [
+   "18 kadro ayrılabilir, ilgili program mezunları önce sıralanır.",
+   "17 kadro ayrılabilir, bütün adaylar mezuniyet ayrımı olmadan sıralanır.",
+   "18 kadro ayrılabilir, öncelik yalnız puanlar eşitse uygulanır.",
+   "16 kadro ayrılabilir, hukuk fakültesi mezunları önce sıralanır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 9. maddesindeki yüzde 50 sınırı 35 kadroda 17,5 eder. On sekiz kadro bu sınırı aşar. Kontenjan yoksa 15. madde gereği ilgili program veya denk program mezunları önce kendi aralarında puana göre sıralanır. Diğer adaylar bu grubu izler.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek beşinci fıkra:RG-30/5/2025-32915) Zabıt kâtibi, mübaşir ve cezaevi kâtibi kadroları için hukuk fakültesi, adalet meslek yüksekokulu veya meslek yüksekokullarının adalet, adalet ön lisans programı veya lise veya meslek liselerinin adalet alanı ve ilgili mevzuat uyarınca bunlara denkliği kabul edilen program veya alan mezunlarına; infaz ve koruma memuru kadroları için ceza infaz ve güvenlik hizmetleri program veya alanı ve ilgili mevzuat uyarınca buna denkliği kabul edilen program veya alan mezunlarına ilan edilen kadro sayısının yüzde ellisini aşmamak üzere kontenjan belirlenebilir. Kontenjan belirlenmemiş ise ikinci fıkra uyarınca seçim yapılırken bu fıkrada belirtilen kadro ve mezuniyetlere öncelik tanınır. (Ek altıncı fıkra:RG-30/5/2025-32915)Kontenjan belirlenmesi durumunda; ilgili mezuniyetler, kadro unvanları ve kontenjan sayıları ilanda belirtilir. Kontenjan belirlenmemiş ise yukarıdaki fıkralar uyarınca nihai başarı listesi düzenlenirken; zabıt kâtibi, mübaşir ve cezaevi kâtibi kadrolarına atanacaklar hukuk fakültesi, adalet meslek yüksekokulu veya meslek yüksekokullarının adalet, adalet ön lisans veya lise veya meslek liselerinin adalet alanı ve ilgili mevzuat uyarınca bunlara denkliği kabul edilen program veya alan mezunları; infaz ve koruma memuru kadrolarına atanacaklar ceza infaz ve güvenlik hizmetleri programı ve ilgili mevzuat uyarınca buna denkliği kabul edilen program mezunları en yüksek puan alan adaydan başlamak üzere sıralanır. Diğer adaylar ise bu sıralamayı takiben kendi aralarında en yüksek puandan başlayarak sıralanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85246",
+   "KS:85268"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-031",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 9/A",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "9/A"
+   }
+  ],
+  "soru": "Bakanlık, adalet komisyonlarına ait bazı görevleri yürütmek üzere merkezde iki sınav kurulu oluşturacaktır. Teknik uzmanlık gerekmeyen bu sınavlarda ek üye görevlendirilmeyecektir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre her kurulda başkan dışında kaç hâkim sınıfı üye bulunur ve iki kurulda toplam kaç asıl üyelik vardır?**",
+  "dogru": [
+   "Her kurulda 2 hâkim, toplam 6 üyelik"
+  ],
+  "yanlis": [
+   "Her kurulda 3 hâkim, toplam 8 üyelik",
+   "Her kurulda 2 hâkim, toplam 4 üyelik",
+   "Her kurulda 4 hâkim, toplam 10 üyelik",
+   "Her kurulda 3 hâkim, toplam 6 üyelik"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 9/A maddesi gerektiğinde birden çok kurul oluşturulmasına imkân verir. Her kurul bir başkan ve hâkim sınıfından iki üyeyle tamamlanır. İki kurulda başkanlar dâhil altı asıl üyelik vardır, yedekler bu hesaba girmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "2802 sayılı Kanunun 114 üncü maddesinin birinci fıkrasının (a) bendinin (1) numaralı alt bendindeki görevlerin bir kısmı veya tamamını yerine getirmek üzere Bakanlıkça, Bakanlık merkezinde sınav kurulları oluşturulabilir. Sınav kurulu, ilgisine göre Bakanlık Personel Genel Müdürlüğü veya Bakanlık Ceza ve Tevkifevleri Genel Müdürlüğü genel müdür yardımcıları veya daire başkanlarından birinin başkanlığında, hâkim sınıfından iki üyenin katılımıyla toplam üç üyeden oluşur. Aynı usulle yedek üyeler de belirlenir. Gerektiğinde aynı usulle birden fazla sınav kurulu oluşturulabilir. Atama yapılacak kadronun teknik bilgi ve uzmanlık gerektirmesi halinde, sınav kuruluna konusunda uzman ilave iki üye görevlendirilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85247"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-032",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 10",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "10"
+   }
+  ],
+  "soru": "Bir sınav birimi, kontenjan ayrılan ilk atama kadrolarını başvuru süresinin bitiminden tam 15 gün önce gerekli bütün mecralarda ilan etmiştir. İlanda kadro ve kontenjan sayıları yer almakla birlikte kontenjana esas mezuniyetler yazılmamıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre ilanın süresi ve içeriği bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Süre yeterlidir, kontenjana ilişkin mezuniyetler de gösterilmelidir."
+  ],
+  "yanlis": [
+   "Süre yeterlidir, kontenjan sayısı yazıldığında mezuniyet bilgisi aranmaz.",
+   "Süre yetersizdir, başvurunun başlangıcından 15 gün önce ilan gerekir.",
+   "Süre yetersizdir, başvurunun bitiminden 30 gün önce ilan gerekir.",
+   "Süre yeterlidir, mezuniyetler sözlü sınav sonuçlarıyla açıklanmalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 10. maddesi ilan süresini başvurunun bittiği günden geriye doğru hesaplatır. Tam 15 gün bu süreyi karşılar. Kontenjanın kaç kişilik olduğu hangi mezunlara ayrıldığını göstermediğinden ilanda mezuniyet de belirtilmelidir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 10 – (Değişik birinci fıkra:RG-30/5/2025-32915) Bu Yönetmeliğin 7 nci ve 9 uncu maddelerine göre belirlenen kadrolar; ilgili sınav birimince başvuru süresinin bitiminden en az on beş gün önce olmak üzere Resmî Gazete ile Cumhurbaşkanınca belirlenen kurumun internet sitesi ve ilgisine göre Bakanlık veya bağlı kuruluş internet sitesinde ilan edilir. Bu ilânda; 1) (Değişik:RG-30/5/2025-32915) Atama yapılacak kadroların sınıfı, unvanı, derecesi, sayısı ve yeri, kontenjan belirlenmiş ise ilgili mezuniyet ve kadro ile kontenjan sayısı, 2) Başvurunun başlangıç ve bitiş tarihleri, 3) Başvuru yeri ve şekli, 4) Başvuruda aranacak şartlar, 5) Sınavın yeri ve zamanı, 6) Sınavın şekli, gösterilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85248",
+   "KS:85249"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-033",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 11",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "11"
+   }
+  ],
+  "soru": "Bir aday fiziki başvuruya izin veren ilandaki belgeleri son gün mesai bitiminden hemen önce mahallî Cumhuriyet başsavcılığına teslim etmiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre başvurunun süresi ve belgelerin sınav birimine iletilmesi hakkında hangi işlem doğrudur?**",
+  "dogru": [
+   "Başvuru süresindedir, evrak aynı gün masrafı adaydan alınarak acele postayla gönderilir."
+  ],
+  "yanlis": [
+   "Başvuru süresindedir, evrak izleyen iş günü masrafı adaydan alınarak acele postayla gönderilir.",
+   "Başvuru süresindedir, evrak aynı gün masrafı başsavcılıkça karşılanarak acele postayla gönderilir.",
+   "Başvuru geçtir, evrakın son gün mesai bitiminde sınav birimine ulaşmış olması gerekir.",
+   "Başvuru süresindedir, evrak aynı gün masrafı adaydan alınarak normal postayla gönderilir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 11. maddesi adaya son gün mesai bitimine kadar mahallî başsavcılığa başvurma imkânı verir. Başsavcılık masrafı başvurandan alır ve evrakı o gün acele posta servisine verir. Sınav birimine aynı gün ulaşma koşulu ile aynı gün gönderme yükümlülüğü karıştırılmamalıdır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik birinci fıkra:RG-8/12/2020-31328) Adaylar, bu Yönetmelik hükümlerine göre yapılacak olan sözlü sınav ve gerektiğinde uygulamalı sınava, adalet komisyonu başkanlıklarından veya Bakanlık ya da bağlı kuruluş internet sitesinden temin edecekleri EK-1 Başvuru Formunu doldurup, öğrenim belgesi ve sınav sonuç belgesinin aslı veya bilgisayar çıktısı ya da ilgili sınav birimince onaylı örneği ile birlikte en son başvuru günü mesai bitimine kadar sınav birimine veya mahalli Cumhuriyet başsavcılıklarına başvururlar. Başvuru evrakı, masrafı ilgilisinden alınmak suretiyle mahallî Cumhuriyet başsavcılıklarınca aynı gün acele posta servisi ile sınav birimine gönderilir. Başvurular sınav ilânında belirlenecek usûl ve esaslara göre elektronik ortamda da yapılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85250",
+   "KS:85251"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-034",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 11, 12",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "11"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "12"
+   }
+  ],
+  "soru": "Bir aday başvuruda kullandığı formun bir örneğini saklamıştır. Başvurusu uygun bulununca bu formun sınava giriş için de yeterli olduğunu düşünmektedir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre aday hangi belgeyi nereden ve __en geç__ ne zaman almalıdır?**",
+  "dogru": [
+   "EK-2 Sınava Giriş Belgesini sınav biriminden sınavdan bir gün önce"
+  ],
+  "yanlis": [
+   "EK-1 Başvuru Formunu sınav biriminden sınavdan bir gün önce",
+   "EK-2 Sınava Giriş Belgesini mahallî Cumhuriyet başsavcılığından sınav sabahı",
+   "EK-2 Sınava Giriş Belgesini sınav biriminden sınavdan üç gün önce",
+   "EK-1 Başvuru Formunu adalet komisyonu başkanlığından sınavdan bir gün önce"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 11. maddesindeki EK-1 adayın başvurusunu iletmek için kullandığı formdur. 12. madde uyarınca uygun bulunan aday adına sınav birimi EK-2 düzenler. Aday bu belgeyi almak için sınav sabahını bekleyemez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik birinci fıkra:RG-8/12/2020-31328) Adaylar, bu Yönetmelik hükümlerine göre yapılacak olan sözlü sınav ve gerektiğinde uygulamalı sınava, adalet komisyonu başkanlıklarından veya Bakanlık ya da bağlı kuruluş internet sitesinden temin edecekleri EK-1 Başvuru Formunu doldurup, öğrenim belgesi ve sınav sonuç belgesinin aslı veya bilgisayar çıktısı ya da ilgili sınav birimince onaylı örneği ile birlikte en son başvuru günü mesai bitimine kadar sınav birimine veya mahalli Cumhuriyet başsavcılıklarına başvururlar. Başvurular sınav birimince incelenir. Başvurusu uygun görülenler için EK-2 Sınava Giriş Belgesi düzenlenir. Başvurusu uygun görülmeyenlere ilişkin karar ilgilisine bildirilir. Adaylar, sınava giriş belgesini sınavdan bir gün öncesine kadar sınav biriminden alırlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85252"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-035",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 14",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "14"
+   }
+  ],
+  "soru": "Mübaşir alımında tek bir öğrenim düzeyinde 4 ve 6 kişilik iki kontenjan grubu vardır. Birinci grupta merkezî sınav puanına göre 12. sıradaki adayla aynı puanda iki aday daha vardır. İkinci grupta sınır puanında eşitlik yoktur. Yeterli sayıda aday başvurmuştur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre birinci ve ikinci gruptan sözlü sınava __sırasıyla__ kaç aday çağrılır?**",
+  "dogru": [
+   "14 ve 18"
+  ],
+  "yanlis": [
+   "12 ve 18",
+   "14 ve 16",
+   "12 ve 20",
+   "16 ve 18"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 14. maddesine göre çağrı sayısı her grubun kendi kontenjanından hesaplanır. İlk grupta dört kadronun üç katı olan 12’ye eşit puanlı iki aday eklenir. İkinci grupta altı kadro için 18 aday çağrılır. İlk gruptaki eşitlik ikinci grubun sayısını azaltmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 14 – (Değişik:RG-30/5/2025-32915) Zabıt kâtibi, cezaevi kâtibi ve daktilograf kadrolarına yapılacak atamalar hariç, merkezi sınavda alınan puanlar esas olmak kaydıyla en yüksek puandan başlayarak her bir öğrenim düzeyi için ayrı ayrı olmak üzere, ilân edilen kadro sayısının üç katı aday sözlü sınava çağrılır. Son adayla aynı puana sahip olan adayların tamamı sözlü sınava alınır. Kontenjan belirlenmiş ise birinci, ikinci ve üçüncü fıkralar uyarınca uygulamalı ve/veya sözlü sınava çağrılacakların belirlenmesinde ilan edilen kontenjan sayıları esas alınır. Uygulamalı ve/veya sözlü sınava katılmaya hak kazananlar, her bir kontenjan grubu için ayrı ayrı sıralama yapılarak belirlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85253",
+   "KS:85257"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-036",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 14",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "14"
+   }
+  ],
+  "soru": "İki zabıt kâtibi kadrosu için tek öğrenim düzeyinde ve ayrı kontenjan belirlenmeden alım yapılmaktadır. Merkezî puan sıralamasında 20. adayla eşit puanlı bir aday daha vardır. Uygulamada başarılı olanlar doğru kelime sayısına göre sıralandığında 6. adayla aynı sayıda doğru kelime yazan iki aday daha bulunmaktadır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre uygulamalı ve sözlü sınava __sırasıyla__ kaç aday çağrılır?**",
+  "dogru": [
+   "21 ve 8"
+  ],
+  "yanlis": [
+   "20 ve 6",
+   "21 ve 6",
+   "20 ve 8",
+   "21 ve 7"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 14. maddesi uygulama için kadro sayısının on katını esas alır. Puan eşitliğiyle ilk liste 20’den 21’e çıkar. Sözlüye geçişte merkezî puanın yerini doğru kelime sayısı alır. İki kadronun üç katı olan altı kişiye aynı başarıyı gösteren iki kişi daha eklenir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 14 – (Değişik:RG-30/5/2025-32915) Zabıt kâtibi, cezaevi kâtibi ve daktilograf kadrolarına yapılacak atamalarda merkezi sınavda alınan puanlar esas olmak kaydıyla en yüksek puandan başlamak ve her bir öğrenim düzeyi için ayrı ayrı olmak üzere, ilan edilen kadro sayısının on katı aday uygulamalı sınava çağrılır. Son adayla aynı puana sahip olan adayların tamamı uygulamalı sınava alınır. Uygulamalı sınavda başarılı olanlar arasından doğru kelime sayısı esas alınmak kaydıyla en fazla doğru kelime yazan adaydan başlamak üzere ilan edilen kadro sayısının üç katı aday sözlü sınava çağrılır. Son adayla aynı sayıda doğru kelime yazan adayların tamamı sözlü sınava alınır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85254",
+   "KS:85255"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-037",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 14",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "14"
+   }
+  ],
+  "soru": "Boy ve kilo koşulu aranan bir unvanda tek öğrenim düzeyi için 5 kadro ilan edilmiştir. Kontenjan ayrılmamış ve puan eşitliği oluşmamıştır. Merkezî puana göre ilk 15 kişinin 3’ü ölçü şartlarını taşımamaktadır. Sonraki 3 kişi ise şartları sağlamaktadır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu sıralamada kaç aday sözlü sınava katılmaya hak kazanır?**",
+  "dogru": [
+   "12 aday"
+  ],
+  "yanlis": [
+   "15 aday",
+   "18 aday",
+   "10 aday",
+   "13 aday"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 14. maddesinin üçüncü fıkrası önce puan sırasındaki ilk 15 kişiyi esas alır. Bu grubun içinden ölçü şartını karşılayan 12 kişi sözlüye hak kazanır. Daha düşük puanlı üç adayla listeyi yeniden 15 kişiye tamamlama öngörülmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 14 – (Değişik:RG-30/5/2025-32915) Boy ve kilo şartı aranan unvanlarda; merkezi sınavda alınan puanlar esas olmak kaydıyla, en yüksek puandan başlamak ve her bir öğrenim düzeyi için ayrı ayrı olmak üzere, ilan edilen kadro sayısının üç katı aday içerisinden boy ve kilo şartını taşıyanlar sözlü sınava katılmaya hak kazanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85256"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-038",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 14",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "14"
+   }
+  ],
+  "soru": "Bir aday sözlü sınavda Atatürk İlkeleri ve İnkılâp Tarihinden 14, genel kültürden 15, kavrama ve ifade yeteneğinden 16 puan almıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre mesleki bilgiden alabileceği __en yüksek__ puan ile başarılı olabilmek için bu alandan alması gereken __en düşük__ puan __sırasıyla__ kaçtır?**",
+  "dogru": [
+   "40 ve 25"
+  ],
+  "yanlis": [
+   "40 ve 30",
+   "60 ve 25",
+   "40 ve 35",
+   "60 ve 30"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 14. maddesi mesleki bilgiye 40 puan ayırır. Diğer üç alanın toplam kapasitesi 60 olsa da aday bu alanlardan 45 puan toplamıştır. Başarı eşiği olan 70’e ulaşması için mesleki bilgiden 25 puan yeterlidir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 14 – (Değişik:RG-30/5/2025-32915) Sözlü sınav; 1) İlgilinin atanacağı kadronun gerektirdiği mesleki bilgi (40), 2) Atatürk İlkeleri ve İnkılâp Tarihi (20), 3) Genel kültür (20), 4) Bir konuyu kavrama ve ifade yeteneği (20), puan olmak üzere toplam 100 puan üzerinden yapılır. Sözlü sınav bitirildikten sonra sınav kurulu veya adalet komisyonu üyelerince yapılan değerlendirme sonuçları EK 3-B Birleştirme Tutanağında gösterilir. İlgilinin sözlü sınavda başarılı sayılabilmesi için 100 tam puan üzerinden en az 70 puan alması gerekir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85258",
+   "KS:85259"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-039",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 14",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "14"
+   }
+  ],
+  "soru": "Bir sınav kurulu, mübaşir adayları ile infaz ve koruma memuru adayları için ortak bir mesleki bilgi konusu seçmek istemektedir. Şoför adayları için de değerlendirme yöntemi belirlenecektir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre iki kadroya ortak konu ile şoför adayının değerlendirilme yöntemi hangi seçenekte doğru verilmiştir?**",
+  "dogru": [
+   "Genel hukuk bilgisi ve araç başında kullanma becerisinin ölçülmesi"
+  ],
+  "yanlis": [
+   "Kalem mevzuatı ve araç başında kullanma becerisinin ölçülmesi",
+   "Genel hukuk bilgisi ve sürüş yerine yazılı trafik testi uygulanması",
+   "Ceza infaz kurumu idaresi ve araç başında kullanma becerisinin ölçülmesi",
+   "İnfaz mevzuatı ve sürüş yerine araç tekniğinin sözlü olarak sorulması"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 14. maddesinde genel hukuk iki kadro için de yer alır. Kalem mevzuatı mübaşirle, infaz mevzuatı ise infaz ve koruma memuruyla ilgilidir. Şoförün araç kullanışı da gözlenmelidir, yazılı trafik testi bu değerlendirmeyi karşılamaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 14 – (Değişik:RG-30/5/2025-32915) İlgilinin atanacağı kadronun gerektirdiği mesleki bilgi tespit edilirken; 1) Zabıt kâtibi ve mübaşir kadrosuna atanacaklara genel hukuk bilgisi ve kalem mevzuatına, 2) İnfaz ve koruma memuru kadrosuna atanacaklara genel hukuk, infaz mevzuatı ve ceza infaz kurumu idaresine, 3) Diğer kadrolara atanacaklara ise atanacağı kadronun gerektirdiği teknik bilgiye, ilişkin konuların bir veya birkaçından soru sorulur. Şoför kadrosuna atanacaklar için bu tespit araç başında ve kullanma becerisi de ölçülmek suretiyle yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85260",
+   "KS:85261",
+   "KS:85262"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-040",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 14",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "14"
+   }
+  ],
+  "soru": "Sözlü sınavda kurul üyeleri kendi değerlendirmelerini ayrı ayrı kaydetmiştir. Sekreterya önce üye sonuçlarını birleştirecek, ardından sözlü sınav sonucunu nihai listeye aktaracaktır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre ilk bireysel kayıttan son aktarıma kadar belgeler hangi sırayla kullanılır?**",
+  "dogru": [
+   "EK 3-A, EK 3-B, EK 3-C"
+  ],
+  "yanlis": [
+   "EK 3-B, EK 3-A, EK 3-C",
+   "EK 3-A, EK 3-C, EK 3-B",
+   "EK 3-C, EK 3-B, EK 3-A",
+   "EK 3-B, EK 3-C, EK 3-A"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 14. maddesinde her üyenin verdiği puanlar EK 3-A formunda ayrı tutulur. Bunları bir araya getiren EK 3-B bir tutanaktır. Adayın sözlü sonucu ise son aşamada EK 3-C listesindeki ilgili alana geçirilir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 14 – (Değişik:RG-30/5/2025-32915) Yapılan değerlendirme, sınav kurulu veya adalet komisyonu üyelerinin her biri tarafından ayrı ayrı EK 3-A Aday Değerlendirme Formuna işlenir. Sözlü sınav bitirildikten sonra sınav kurulu veya adalet komisyonu üyelerince yapılan değerlendirme sonuçları EK 3-B Birleştirme Tutanağında gösterilir. İlgilinin sözlü sınavda başarılı sayılabilmesi için 100 tam puan üzerinden en az 70 puan alması gerekir. Sözlü sınav sonuçları EK 3-C Nihai Başarı Listesinin ilgili hanesine işlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85263"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-041",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 15",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "15"
+   }
+  ],
+  "soru": "Uygulama sınavı yapılmayan bir alımda aynı kontenjan grubundaki Ayşe merkezî sınavdan 86, sözlüden 74 puan almıştır. Bora’nın puanları aynı sırayla 78 ve 82’dir. Başka bir kontenjan grubundaki Ceren’in ortalaması 90’dır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu adayların nihai başarı listesindeki yeri nasıl belirlenir?**",
+  "dogru": [
+   "Ayşe kendi grubunda Bora’nın önüne geçer, Ceren ayrı listede yer alır."
+  ],
+  "yanlis": [
+   "Bora kendi grubunda Ayşe’nin önüne geçer, Ceren ayrı listede yer alır.",
+   "Ceren ortak listenin başına geçer, ardından Ayşe ve Bora sıralanır.",
+   "Ayşe ile Bora’nın sırası diploma notuna göre belirlenir, Ceren ayrı listede yer alır.",
+   "Ceren ortak listenin başına geçer, ardından Bora ve Ayşe sıralanır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 15. maddesine göre Ayşe ile Bora’nın aritmetik ortalamaları 80’dir. Eşitliği ilk çözen ölçüt merkezî puandır, bu nedenle Ayşe öne geçer. Sözlü puanın yüksekliği Bora’ya bu aşamada üstünlük sağlamaz. Ceren farklı kontenjan grubunda olduğundan ayrı sıralanır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 15 – (Değişik:RG-30/5/2025-32915) Nihai başarı listesi, adayların merkezi ve sözlü veya merkezi veya uygulamalı ve sözlü sınavda aldıkları puanların aritmetik ortalamasına göre en yüksek puandan başlayarak sıralanması suretiyle düzenlenir. Kontenjan belirlenmiş ise her bir kontenjan grubu için ayrı nihai başarı listesi düzenlenir. Bu maddeye göre belirlenen nihaî başarı listesinde puanların eşit olması halinde; sırasıyla merkezi sınav puanı, sözlü sınav puanı ve diploma notu yüksek olan aday sıralamada üstte yer alır. Kontenjan belirlenmiş ise nihai başarı listesi yukarıdaki fıkralar uyarınca düzenlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85264",
+   "KS:85265",
+   "KS:85266"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-042",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 9, 11, 15",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "9"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "11"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "15"
+   }
+  ],
+  "soru": "Kontenjan ayrılmayan cezaevi kâtipliği alımında üç aday da sınavları geçmiştir. Adalet ön lisans mezunu İlke’nin başarı puanı 81, hukuk fakültesi mezunu Efe’nin 84, öncelik sağlayan bir mezuniyeti bulunmayan Oya’nın 92’dir. Mezuniyet belgeleri süresinde sunulmuştur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre nihai listede ilk sıradan başlanarak hangi sıralama yapılır?**",
+  "dogru": [
+   "Efe, İlke, Oya"
+  ],
+  "yanlis": [
+   "Oya, Efe, İlke",
+   "İlke, Efe, Oya",
+   "Efe, Oya, İlke",
+   "Oya, İlke, Efe"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 9 ve 11. maddeler uyarınca Efe ile İlke öncelik sağlayan mezuniyetlerini zamanında belgelemiştir. 15. madde gereği önce bu iki aday kendi puanlarına göre sıralanır. Efe 84 puanla İlke’nin önündedir. Oya daha yüksek puan alsa da öncelikli grubun ardından gelir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek beşinci fıkra:RG-30/5/2025-32915) Zabıt kâtibi, mübaşir ve cezaevi kâtibi kadroları için hukuk fakültesi, adalet meslek yüksekokulu veya meslek yüksekokullarının adalet, adalet ön lisans programı veya lise veya meslek liselerinin adalet alanı ve ilgili mevzuat uyarınca bunlara denkliği kabul edilen program veya alan mezunlarına; infaz ve koruma memuru kadroları için ceza infaz ve güvenlik hizmetleri program veya alanı ve ilgili mevzuat uyarınca buna denkliği kabul edilen program veya alan mezunlarına ilan edilen kadro sayısının yüzde ellisini aşmamak üzere kontenjan belirlenebilir. Kontenjan belirlenmemiş ise ikinci fıkra uyarınca seçim yapılırken bu fıkrada belirtilen kadro ve mezuniyetlere öncelik tanınır. (Ek beşinci fıkra:RG-30/5/2025-32915) Bu Yönetmeliğin 9 uncu maddesinde öncelik tanınan mezuniyeti bulunanların bu bölümlere ilişkin mezuniyet belgelerini başvuru süresi içerisinde ibraz etmeleri zorunludur. Başvuru süresi içerisinde ibraz edilmeyen mezuniyet belgesine istinaden hak iddia edilemez. Kontenjan belirlenmemiş ise yukarıdaki fıkralar uyarınca nihai başarı listesi düzenlenirken; zabıt kâtibi, mübaşir ve cezaevi kâtibi kadrolarına atanacaklar hukuk fakültesi, adalet meslek yüksekokulu veya meslek yüksekokullarının adalet, adalet ön lisans veya lise veya meslek liselerinin adalet alanı ve ilgili mevzuat uyarınca bunlara denkliği kabul edilen program veya alan mezunları; infaz ve koruma memuru kadrolarına atanacaklar ceza infaz ve güvenlik hizmetleri programı ve ilgili mevzuat uyarınca buna denkliği kabul edilen program mezunları en yüksek puan alan adaydan başlamak üzere sıralanır. Diğer adaylar ise bu sıralamayı takiben kendi aralarında en yüksek puandan başlayarak sıralanır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-043",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 16, 17",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "16"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "17"
+   }
+  ],
+  "soru": "Sınav sonuçlarının internet sitesinde ilanından birkaç gün sonra kazananlara atama belgelerini teslim etmeleri için tebligat yapılmıştır. Bir aday sonuca itiraz etmek, diğeri belgelerini sunmak istemektedir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre itiraz süresi, itirazın karara bağlanma süresi ve belgelerle başvuru süresi __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "İlandan itibaren 5 iş günü, 10 iş günü, tebliğden itibaren 15 gün"
+  ],
+  "yanlis": [
+   "Tebliğden itibaren 5 iş günü, 10 iş günü, ilandan itibaren 15 gün",
+   "İlandan itibaren 5 iş günü, 10 gün, tebliğden itibaren 15 iş günü",
+   "Tebliğden itibaren 10 iş günü, 5 iş günü, ilandan itibaren 15 gün",
+   "İlandan itibaren 10 gün, 5 iş günü, tebliğden itibaren 15 gün"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 17. maddesinde ilanla başlayan itiraz süresi beş iş günüdür. Kurul veya komisyon itirazı on iş gününde kesin karara bağlar. 16. madde ise belgelerle başvuru için kişisel tebliği esas alır ve süreyi iş günü olarak değil, on beş gün olarak belirler.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 16 – (Değişik birinci fıkra:RG-8/12/2020-31328) Sınav sonuçları, ilgili sınav kurulu veya adalet komisyonlarınca internet sitesinde ilân edilir. (Değişik ikinci fıkra:RG-14/7/2012-28353) Sınavı kazananlara, atamada istenecek belgelerle birlikte, tebliğ tarihinden itibaren onbeş gün içinde sınav birimine başvurmaları gerektiği tebliğ edilir. Sınav sonuçlarının ilanından itibaren beş iş günü içerisinde ilgili sınav kuruluna veya adalet komisyonlarına itiraz edilebilir. İtiraz başvuruları on iş günü içerisinde ilgili sınav kurulu veya adalet komisyonlarınca incelenerek kesin olarak karara bağlanır ve sonuçları itiraz sahiplerine bildirilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85269",
+   "KS:85270",
+   "KS:85271"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-044",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 16, 18",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "16"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "18"
+   }
+  ],
+  "soru": "Sınavı kazanan Ece, atama belgelerini süresinde sunmamıştır. Belgelerini zamanında sunan ve ataması yapılan Can ise süresinde görevine başlamamıştır. İkisinin de geçerli bir mazereti yoktur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre iki aday hakkında hangi işlem yapılır?**",
+  "dogru": [
+   "Ece’nin ataması yapılmaz, Can’ın ataması iptal edilir."
+  ],
+  "yanlis": [
+   "Ece’nin ataması ertelenir, Can’ın ataması iptal edilir.",
+   "Ece’nin ataması yapılmaz, Can’ın göreve başlama süresi uzatılır.",
+   "Ece’ye yeniden süre verilir, Can’ın ataması ertelenir.",
+   "Ece ve Can’ın atamaları bir sonraki sınava kadar bekletilir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 16. maddesi uyarınca Ece belgelerini süresinde vermediği için atama aşamasına geçemez. Can bakımından ise atama işlemi tamamlanmıştır. 18. madde, mazeretsiz olarak işe başlamayan Can’ın mevcut atamasının iptalini gerektirir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Kanunî bir mazereti olmaksızın süresinde başvurmayanlar veya istenilen belgeleri süresinde ibraz etmeyenlerin atamaları yapılmaz. Ataması yapılanlardan, geçerli bir mazereti olmaksızın süresi içerisinde görevine başlamayanların veya atanma hakkından vazgeçenlerin ataması iptal edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85272"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-045",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 20",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "20"
+   }
+  ],
+  "soru": "Yurt dışında öğrenim gören bir aday atama dosyasına yabancı diplomasının aslını, sınav sonuç belgesinin bilgisayar çıktısını, iki vesikalık fotoğrafını ve mal bildirimini koymuştur. Sağlık beyanı da dosyadadır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre öğrenim ve sınav belgeleri yönünden eksikliği gidermek için ne yapılmalıdır?**",
+  "dogru": [
+   "Yetkili kurumun denklik belgesinin aslı veya sınav birimince onaylı örneği eklenmelidir."
+  ],
+  "yanlis": [
+   "Diploma aslı bulunduğundan yalnız sınav sonuç belgesinin kurum onaylı örneği eklenmelidir.",
+   "Denklik belgesi yerine yabancı öğretim kurumundan alınan onaylı not çizelgesi eklenmelidir.",
+   "Sınav sonuç belgesinin aslı verilmeli, denklik için adayın yazılı beyanı alınmalıdır.",
+   "Yabancı diploma sınav birimince onaylanmalı, ayrıca sınav sonuç belgesinin aslı sunulmalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 20. maddesine göre yabancı diplomanın aslı, denkliğin kabul edildiğini tek başına göstermez. Yetkili kurumun onaylı denklik belgesi veya bunun sınav birimince onaylanmış örneği gerekir. Sınav sonucunun bilgisayar çıktısı ise kabul edildiğinden yeniden asıl belge istenmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Devlet memurluğuna atanacakların; b) (Değişik:RG-14/7/2012-28353) Diploma yabancı ülkelerden alınmış ise aslı veya sınav birimince onaylı örneği ile birlikte denkliğinin kabul edildiğine dair yetkili kurumca verilecek onaylı belgenin aslı veya sınav birimince onaylı örneği, ç) İki adet vesikalık fotoğraf, d) Mal bildirimi, e) (Değişik:RG-14/7/2012-28353) Sınav sonuç belgesinin aslı veya bilgisayar çıktısı ya da sınav birimince onaylı örneği, vermeleri gerekir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85273"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-046",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 22",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "22"
+   }
+  ],
+  "soru": "Genel iki yıllık nakil koşuluna tabi bir memur aynı adalet komisyonunun yetki alanında 28 ay geçirmiştir. Bu sürenin çakışmayan 2 ayında aylıksız izin kullanmış, 5 ayında hastalık raporu almıştır. Hesap dışı başka süresi yoktur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre hizmet hesabına kaç ay girer ve süre koşulu sağlanır mı?**",
+  "dogru": [
+   "24 ay girer, koşul sağlanır."
+  ],
+  "yanlis": [
+   "21 ay girer, koşul sağlanmaz.",
+   "23 ay girer, koşul sağlanmaz.",
+   "25 ay girer, koşul sağlanır.",
+   "26 ay girer, koşul sağlanır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 22. maddesine göre aylıksız izinde geçen iki ayın tamamı düşülür. Hastalık raporunun ise ilk üç ayı hesaba katılır ve yalnız iki aylık fazlası çıkarılır. Böylece 28 aydan dört ay düşüldüğünde iki yıllık eşik tam olarak karşılanır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Bu Yönetmelik kapsamındaki memurların unvan ve sınıf değişikliği olmaksızın naklen atanabilmeleri için; a) Görev yaptıkları adalet komisyonları yetki alanı içerisinde en az iki yıl hizmet etmiş olmaları, Askerlikte, açıkta ve aylıksız izinde geçirilen süreler ile hastalık raporlarının üç aydan fazlası birinci fıkrada belirtilen iki yıllık sürenin hesabında dikkate alınmaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85274",
+   "KS:85275"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-047",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 22",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "22"
+   }
+  ],
+  "soru": "Denetimli serbestlik müdürlüğünde çalışan bir memurun son iki sicilinden biri orta, diğeri iyidir. Son beş yıllık ortalaması 82 olup bu dönemde toplam iki orta notu vardır. Olumsuz sicili ve zayıf denetim raporu yoktur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre nakil için aranan ek sicil şartı bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "İki orta not bulunduğundan 82 puanlık ortalama yeterli olmaz."
+  ],
+  "yanlis": [
+   "Ortalama 80’i geçtiğinden orta notların sayısı sonucu etkilemez.",
+   "Olumsuz not bulunmadığından beş yılda iki orta not kabul edilir.",
+   "Son sicillerden birinin iyi olması iki yıllık koşulu sağlar.",
+   "Zayıf denetim raporu bulunmaması sicil koşulunu tek başına karşılar."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 22. maddesinin üçüncü fıkrasındaki ilk yol, son iki sicilin de iyi olmasını gerektirir. Ortalama üzerinden değerlendirmede ise en çok bir orta nota izin verilir. Memurun 82 puan alması ikinci orta notu telafi etmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Ceza infaz kurumları ve tutukevleri ile denetimli serbestlik (Mülga ibare:RG-2/4/2013-28606) (…) müdürlükleri personeli için birinci fıkrada belirtilenlere ilâve olarak; a) (Değişik:RG-9/10/2010-27724) Son iki yıllık sicil raporlarının iyi olması veya son beş yıla kadar olan sicil raporları ortalamasının, olumsuz notu bulunmamak ve en fazla bir orta notu bulunmak şartıyla en az 80 puan olması ve varsa son beş yıl içerisinde denetim elemanlarınca düzenlenen raporların zayıf olmaması, (Değişik ibare:RG-30/6/2018-30464) şartı da aranır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85276"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-048",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 22, 22/C",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "22"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "22/C"
+   }
+  ],
+  "soru": "Ataması adalet komisyonunca teklif edilmeyen bir ceza infaz kurumu personeli ile adliyede çalışan bir yazı işleri müdürü nakil istemiştir. İlk dosyada olağan toplu atama takvimi, ikincisinde isteğe bağlı yer değiştirme usulü uygulanacaktır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre ilk dosyanın olağan işlem ayı ile ikinci dosyanın değerlendirilme sıklığı ve ölçütleri hangileridir?**",
+  "dogru": [
+   "Haziran, yılda en az bir kez, hizmet puanı, iş ve kadro durumu"
+  ],
+  "yanlis": [
+   "Haziran, iki yılda bir kez, hizmet puanı ile iş ve kadro durumu",
+   "Temmuz, yılda en az bir kez, hizmet puanı ile iş ve kadro durumu",
+   "Haziran, yılda en az iki kez, toplam kıdem ile son sicil ortalaması",
+   "Mayıs, yılda en az bir kez, toplam kıdem ile son sicil ortalaması"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 22. maddesinde ilk dosya için olağan toplu atama ayı hazirandır. Gerektiğinde başka zamanda da atama yapılabilir. Adliyedeki müdür için 22/C maddesi yıllık en az bir işlem dönemi öngörür. Değerlendirmede hizmet puanıyla birlikte iş yükü ve kadro durumu da dikkate alınır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik dördüncü fıkra:RG-9/10/2010-27724) Atamaları adalet komisyonlarınca teklif edilenler dışındaki ceza infaz kurumları ve tutukevleri personelinin naklen atamaları her yılın Haziran ayında toplu olarak yapılır. Ancak gerek görülmesi durumunda bu personelin ataması her zaman yapılabilir. (Değişik birinci fıkra:RG-30/5/2025-32915) Ceza infaz kurumları ve tutukevleri personeli hariç yazı işleri müdürleri ve idari işler müdürleri ile atamaları adalet komisyonlarınca teklif edilen personelin isteğe bağlı yer değiştirme işlemleri yılda en az bir defa olmak üzere gerçekleştirilir. Birinci fıkrada belirtilen personelin isteğe bağlı yer değiştirme talepleri hizmet puanı, iş ve kadro durumu esas alınarak değerlendirilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85277",
+   "KS:85280",
+   "KS:85281"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-049",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 22, 24",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "22"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "24"
+   }
+  ],
+  "soru": "Görevde yükselerek yeni yerine atanan bir memur iki yıldır burada çalışmaktadır. Önce mazeretsiz nakil istemiş, ardından bu yere atanmadan önce de var olan aile birliği mazeretini belgelemiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre iki talep bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Üç yıl dolmamıştır ve atama öncesindeki mazeret nakle dayanak olamaz."
+  ],
+  "yanlis": [
+   "İki yıl yeterlidir ve önceki mazeret de belgelenince nakle dayanak olur.",
+   "Üç yıl dolmamıştır ancak önceki mazeret belgelenince süre şartı kalkar.",
+   "İki yıl yeterlidir ancak aile birliği mazereti için üç yıl beklenmelidir.",
+   "Üç yıl dolunca atamadan önceki mazeret de kendiliğinden geçerlilik kazanır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 22. maddesinin son fıkrası görevde yükselme sonrası olağan talep için üç yıl çalışma arar. 24. madde aile birliğini mazeret sayar ancak görev yerine atanmadan önceki duruma dayanılmasına izin vermez. Belge sunulması mazeretin ortaya çıkış tarihini değiştirmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek altıncı fıkra:RG-19/6/2025-32931) 25/3/2004 tarihli ve 25413 sayılı Resmî Gazete’de yayımlanan Adalet Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği hükümleri uyarınca görevde yükselme ve unvan değişikliği suretiyle atananlar, atandıkları unvan ve mahalden başka unvan veya mahallere, bu Yönetmelikte sayılan mazeretlere ilişkin atamalar dışında üç yıl görev yapmaları halinde atanma talebinde bulunabilirler. Atanma tarihinden önceki mazerete dayanılarak naklen atanma talebinde bulunulamaz. Madde 24 – (Değişik birinci fıkra:RG-30/5/2025-32915) Bu Yönetmelik kapsamındaki personel; sağlık, aile birliği ve can güvenliği mazeretlerini belgelendirmeleri halinde 22 nci ve 22/C maddelerindeki şartlar aranmaksızın istekleri üzerine naklen atanabilirler. (Ek üçüncü fıkra:RG-9/10/2010-27724) Görev yapılan yere atanmadan önce var olan bir mazerete dayalı olarak nakil talebinde bulunulamaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85278",
+   "KS:85284"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-06-19"
+ },
+ {
+  "id": "akt-adalet-atama-050",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 22/C",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "22/C"
+   }
+  ],
+  "soru": "Adli yargıda görevli iki idari işler müdüründen birinin son görev yeri beşinci, diğerinin birinci bölgededir. Bakanlık hizmet sürelerini kısaltmamıştır. İkisi de son görev yerlerinde üç yılını tamamlamıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre isteğe bağlı yer değiştirme için bu iki bölgedeki __asgari__ süreler __sırasıyla__ kaç yıldır ve kim süre koşulunu karşılar?**",
+  "dogru": [
+   "2 ve 5 yıl, yalnız beşinci bölgedeki müdür"
+  ],
+  "yanlis": [
+   "3 ve 4 yıl, yalnız beşinci bölgedeki müdür",
+   "2 ve 3 yıl, her iki bölgedeki müdür",
+   "5 ve 2 yıl, yalnız birinci bölgedeki müdür",
+   "4 ve 3 yıl, yalnız birinci bölgedeki müdür"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 22/C maddesi adli ve idari yargı için beş bölgeli ayrımı kullanır. Beşinci bölgede iki yıllık süre dolmuştur. Birinci bölge için beş yıl gerektiğinden üç yıllık hizmet burada yeterli değildir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik birinci fıkra:RG-30/5/2025-32915) Ceza infaz kurumları ve tutukevleri personeli hariç yazı işleri müdürleri ve idari işler müdürleri ile atamaları adalet komisyonlarınca teklif edilen personelin isteğe bağlı yer değiştirme işlemleri yılda en az bir defa olmak üzere gerçekleştirilir. Görev yerleri, adli ve idari yargıda görev yapan personel bakımından 19/02/1988 tarihli ve 19730 sayılı Resmî Gazete’de yayımlanan Hâkimler ve Cumhuriyet Savcıları Hakkında Uygulanacak Atama ve Nakil Yönetmeliğinde belirtilen beş bölgeye ayrılır. Hizmet puanı, adli ve idari yargıda görev yapan personelin bu beş bölgede geçen hizmet süreleri esas alınmak suretiyle Bakanlıkça belirlenecek ilkeler doğrultusunda hesaplanır. Bakanlık üçüncü fıkrada belirtilen bölgeleri gerekli gördüğü takdirde alt kısımlara ayırmaya yetkilidir. Bu madde kapsamındaki personelin isteğe bağlı yer değiştirme taleplerinde bu Yönetmeliğin 22 nci maddesinin birinci fıkrasının (a) bendinde yer alan hizmet süreleri son görev yeri; beşinci ve dördüncü bölge olan personel için en az iki, üçüncü bölge olan personel için en az üç, ikinci bölge olan personel için en az dört, birinci bölge olan personel için en az beş yıl olarak uygulanır. Bakanlık bu süreleri kısaltmaya yetkilidir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85279",
+   "KS:85282",
+   "KS:85283"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-051",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 24",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "24"
+   }
+  ],
+  "soru": "Aile birliği mazeretinde toplu atama usulü uygulanmaktadır. Bir memur bu usulle, diğeri sağlık mazeretiyle yer değiştirmiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre aile birliğine ilişkin toplu işlem sayısı, iki memurun mazeretin devamını belgeleyeceği ay ve sağlık naklinin döneme bağlılığı hangi seçenekte doğrudur?**",
+  "dogru": [
+   "Yılda iki kez, ocak ayında, sağlık nakli döneme bağlı değildir."
+  ],
+  "yanlis": [
+   "Yılda iki kez, haziran ayında, sağlık nakli döneme bağlı değildir.",
+   "Yılda bir kez, ocak ayında, sağlık nakli döneme bağlı değildir.",
+   "Yılda iki kez, ocak ayında, sağlık nakli haziran dönemine bağlıdır.",
+   "Yılda bir kez, haziran ayında, sağlık nakli haziran dönemine bağlıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 24. maddesi aile birliğinde toplu usul seçilirse yıl içinde iki işlem yapılmasını öngörür. Her iki memur da ocakta alacağı belgeyle mazeretinin sürdüğünü gösterir. Belgeleme ayı sağlık nakli için bir atama dönemi oluşturmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek dördüncü fıkra:RG-9/10/2010-27724) (Değişik fıkra:RG-21/11/2015-29539) Bu madde kapsamındaki aile birliği mazeretine dayalı naklen atamalarda, 22 nci maddenin beşinci fıkrasındaki toplu atama usulü de uygulanabilir. (Ek cümle:RG-30/6/2018-30464) Toplu atama usulü uygulanması durumunda aile birliği mazeretine dayalı naklen atama işlemleri yılda iki kez gerçekleştirilir. (Ek beşinci fıkra:RG-21/11/2015-29539) Sağlık ve aile birliği mazeretlerine dayalı olarak yer değiştirmeye tabi tutulan memur, mazeretinin devam ettiğini her yıl Ocak ayında alacağı belgeyle belgelendirmek zorundadır. (Ek altıncı fıkra:RG-21/11/2015-29539) Sağlık ve can güvenliği mazeretlerine dayalı olarak yapılacak yer değiştirme suretiyle atamalar, atanma dönemine tabi değildir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85285",
+   "KS:85286",
+   "KS:85287"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-052",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 24, 25",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "24"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "25"
+   }
+  ],
+  "soru": "Bir memur, görev yerine atandıktan sonra hastalanan kardeşine mahkeme kararıyla vasi tayin edilmiştir. Kardeşinin burada tedavi edilemediğini belirterek sağlık mazeretiyle nakil istemektedir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre hangi belge ve zamanlama bu talebe uygundur?**",
+  "dogru": [
+   "Üniversite hastanesinin sağlık kurulu raporuyla atama dönemi beklenmeden başvuru"
+  ],
+  "yanlis": [
+   "Eğitim ve araştırma hastanesinin tek hekim raporuyla atama dönemi beklenmeden başvuru",
+   "Üniversite hastanesinin sağlık kurulu raporuyla haziran dönemini bekleme zorunluluğu",
+   "Vasilik kararı ve aile hekiminin raporuyla atama dönemi beklenmeden başvuru",
+   "Eğitim ve araştırma hastanesinin sağlık kurulu raporuyla toplu atama dönemini bekleme zorunluluğu"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 25. maddesi yargı kararıyla vasi olunan kardeşi kapsar. Tedavi imkânsızlığı üniversite veya eğitim ve araştırma hastanesinin sağlık kurulunca belgelenmelidir. Vasilik kararı tek hekim raporunu yeterli kılmaz. 24. madde sağlık naklini dönem sınırlamasından çıkarır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 24 – (Değişik birinci fıkra:RG-30/5/2025-32915) Bu Yönetmelik kapsamındaki personel; sağlık, aile birliği ve can güvenliği mazeretlerini belgelendirmeleri halinde 22 nci ve 22/C maddelerindeki şartlar aranmaksızın istekleri üzerine naklen atanabilirler. (Ek üçüncü fıkra:RG-9/10/2010-27724) Görev yapılan yere atanmadan önce var olan bir mazerete dayalı olarak nakil talebinde bulunulamaz. (Ek altıncı fıkra:RG-21/11/2015-29539) Sağlık ve can güvenliği mazeretlerine dayalı olarak yapılacak yer değiştirme suretiyle atamalar, atanma dönemine tabi değildir. Kendisinin, eşinin, annesinin, babasının, bakmakla yükümlü olduğu çocukları ve yargı kararı ile vasi tayin edildiği kardeşinin hastalığının, görev yaptığı yerde tedavisinin mümkün olmadığını veya mevcut görev yerinin, söz konusu kişilerin sağlık durumunu tehlikeye düşüreceğini eğitim ve araştırma hastanesi veya üniversite hastanesinden alınacak sağlık kurulu raporu ile belgelendirenler, sağlık mazeretine dayanarak mazeretinin karşılanabileceği bir yere naklen atanabilirler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85288"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-053",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 18",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "18"
+   }
+  ],
+  "soru": "Başarı sıralaması kesinleştikten iki ay sonra bir atama, aday mazeretsiz olarak göreve başlamadığı için iptal edilmiştir. Aynı unvanın sonraki sınavı sekizinci ayda duyurulmuştur. Dokuzuncu ayda eski listedeki sıradaki aday boş kadroya atanmayı istemiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu talep önceki başarı listesine dayanılarak nasıl değerlendirilir?**",
+  "dogru": [
+   "Yeni sınav duyurulduğundan eski listeden atama süresi sona ermiştir."
+  ],
+  "yanlis": [
+   "Bir yıl dolmadığından yeni sınav duyurulsa da eski listeden atama yapılabilir.",
+   "İptalden itibaren bir yıl dolmadığından sıradaki adayın atanması zorunludur.",
+   "Yeni sınavın sonuçları açıklanana kadar eski listeden atama yapılabilir.",
+   "Yeni sınavın başvuru süresi bitene kadar eski liste geçerliliğini korur."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 18. maddesinde bir yıllık üst sınır başarı sıralamasının kesinleşmesiyle başlar. Aynı unvandaki sonraki sınav daha erken duyurulursa önceki listeyi kullanma imkânı o gün biter. Dokuzuncu ayda yapılan başvuru bu yüzden geç kalmıştır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Ataması yapılanlardan, geçerli bir mazereti olmaksızın süresi içerisinde görevine başlamayanların veya atanma hakkından vazgeçenlerin ataması iptal edilir. (Değişik beşinci fıkra:RG-8/12/2020-31328) İlan edilen kadrolardan; bu maddede yer alan nedenlerle atamaların iptal edilmesi, ölüm, memurluktan çekilme veya çıkarılma, başka unvanlı kadro veya pozisyonlara ya da başka bir kuruma naklen atanma sebepleriyle boş kalan veya boşalanlara, başarı sıralamasının kesinleştiği tarihten itibaren bir yıllık süreyi aşmamak üzere aynı unvanlı kadrolar için yapılacak müteakip sınava ilişkin duyuruya kadar başarı listesindeki sıralamaya göre atama yapılabilir. Bunlar dışında kalanlar herhangi bir hak iddiasında bulunamazlar.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-atama-054",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 24",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "24"
+   }
+  ],
+  "soru": "Can güvenliği mazeretiyle başka yere atanan bir memurun mazereti altı ay sonra ortadan kalkmıştır. Önceki görev yerinde durumuna uygun boş kadro vardır ancak hizmet ihtiyacı bulunmadığı belirlenmiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre önceki yere dönüşe ilişkin özel hüküm bakımından hangi sonuç doğar?**",
+  "dogru": [
+   "Süre şartına bakılmaz ancak ihtiyaç bulunmadığından atama yapılamaz."
+  ],
+  "yanlis": [
+   "Süre şartı aranmaz ve uygun kadronun bulunması önceki yere dönüş için yeterlidir.",
+   "Mazeretin kalkmasıyla önceki yere atama yapılması zorunlu hâle gelir.",
+   "İki yılın sonunda hizmet ihtiyacı aranmadan önceki yere dönüş hakkı doğar.",
+   "Üç yılın sonunda uygun kadro bulunmasa da önceki görev yerine atama yapılabilir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 24. maddesinin ikinci fıkrası, mazeret kalktığında önceki yere dönüş için bekleme süresini kaldırır. Buna karşılık boş kadronun yanında kurumun personele ihtiyaç duyması da gerekir. Altı aylık süre engel oluşturmaz, eksik olan hizmet ihtiyacıdır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek ikinci fıkra:RG-9/5/2006-26163) (Değişik:RG-14/5/2016-29712) Bu şekilde atananlar mazeretlerinin herhangi bir nedenle ortadan kalkması durumunda, süre şartına bakılmaksızın uygun bir kadro ve ihtiyaç bulunması halinde önceki görev yerlerine atanabilirler.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
