@@ -131,8 +131,10 @@ function normalizeImlasiz(s) {
     .trim();
 }
 
+const renk = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : '#1389B8';
+
 function clean(s, max = 80) {
-  return String(s ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
+  return String(typeof s === 'string' || typeof s === 'number' ? s : '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
 }
 
 function publicRoomSummary(r) {
@@ -165,7 +167,7 @@ function serializeRoom(r) {
       id: p.id,
       name: p.name,
       avatar: p.avatar,
-      color: p.color || '#1389B8',
+      color: renk(p.color),
       isBot: Boolean(p.isBot),
       botTier: p.botTier || null,
       team: p.team || null,
@@ -344,7 +346,7 @@ app.post('/api/rooms', (req, res) => {
           clientId: clean(body.clientId || '', 40) || null,
           name: p?.ad || clean(body.hostName || 'Kurucu', 28) || 'Kurucu',
           avatar: clean(body.hostAvatar || '⌨️', 16) || '⌨️',
-          color: clean(body.hostColor || '#1389B8', 16) || '#1389B8',
+          color: renk(body.hostColor),
           isBot: false,
           ready: true,
           lastSeen: Date.now(),
@@ -409,7 +411,7 @@ app.post('/api/rooms/:code/join', (req, res) => {
   if (room.meydan && !meydan.katil(kisi,room)) return res.status(403).json({error:'Bu davet geçerli değil veya süresi doldu.'});
   const name = kisi?.ad || clean(req.body?.name || 'Misafir Kâtip', 28) || 'Misafir Kâtip';
   const avatar = clean(req.body?.avatar || '👨🏻‍💼', 16) || '👨🏻‍💼';
-  const color = clean(req.body?.color || '#1389B8', 16) || '#1389B8';
+  const color = renk(req.body?.color);
 
   if (room.status === 'racing' || room.status === 'finished') return res.status(409).json({ ok: false, error: 'Bu düello zaten başladı.' });
   if (isRoomFull(room)) return res.status(409).json({ ok: false, error: 'Oda dolu.' });
@@ -468,7 +470,7 @@ app.post('/api/rooms/:code/chat', (req, res) => {
     id: Date.now() + Math.random(),
     name: p?.name || clean(req.body?.name || 'Oyuncu', 28),
     avatar: p?.avatar || clean(req.body?.avatar || '👤', 16),
-    color: p?.color || '#1389B8',
+    color: renk(p?.color),
     text,
     at: Date.now(),
   });
@@ -583,6 +585,12 @@ app.post('/api/rooms/:code/progress', (req, res) => {
 });
 
 io.on('connection', (socket) => {
+  // Bozuk istemci verisi süreci düşürmesin: geri çağrı yalnız fonksiyonsa geçer, hata yakalanır.
+  const dinle = socket.on.bind(socket);
+  socket.on = (olay, isle) => dinle(olay, (...args) => {
+    if (args.length > 1 && typeof args[1] !== 'function') args[1] = undefined;
+    try { isle(...args); } catch (e) { console.error('soket hatası', olay, e.message); }
+  });
   let activeCode = null;
 
   socket.on('room:create', (payload, cb) => {
