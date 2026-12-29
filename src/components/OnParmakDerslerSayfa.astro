@@ -19,14 +19,14 @@ const {
 const dersAnahtarlari = hizmetAnahtarKelimeleri('onparmak-dersler');
 
 const baslikHarita = {
-  f: 'On Parmak F Klavye Dersleri (TS 2117)',
-  q: 'On Parmak Q Klavye Dersleri (Türkçe Q)',
-  e: 'On Parmak E Klavye Dersleri (TSE TS 13771)',
+  f: 'F Klavye Çalışma: On Parmak F Klavye Dersleri',
+  q: 'Q Klavye Dersleri: 10 Parmak Q Klavye Çalışma',
+  e: 'E Klavye Dersleri: On Parmak E Klavye Çalışma',
 };
 
 const title =
   baslangicDuzen === 'f' && canonical === 'https://onparmak.657.com.tr/dersler/'
-    ? 'On Parmak F, Q ve E Klavye Dersleri (Temel Sıra, Üst ve Alt Sıra) | onparmak.657.com.tr'
+    ? 'On Parmak Klavye Dersleri: F, Q ve E Klavye Çalışma | onparmak.657.com.tr'
     : `${baslikHarita[baslangicDuzen]} | onparmak.657.com.tr`;
 
 const genelDers = canonical === 'https://onparmak.657.com.tr/dersler/';

@@ -14,10 +14,23 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
 
 const site = ayarlar.site.url;
 const onparmakAnahtarlari = hizmetAnahtarKelimeleri('onparmak');
-const title = '10 Parmak Klavye Çalışması ve Kâtiplik Sınavı (F, Q, E) | onparmak.657.com.tr';
+const title = 'On Parmak Klavye Çalışma ve Hız Testi: F ve Q Klavye, Kâtiplik | onparmak';
 const description = `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2027 tüm katiplik metinleri (${SINAV_METNI} sınav, ${CALISMA_METNI} çalışma metni), F/Q/E on parmak çalışma dersleri ve hız testi.`;
 
+// Arama önerilerinde en sık çıkan sorular; hem sayfada görünür hem yapılandırılmış veride yer alır.
+const sorular = [
+  ['On parmak klavye çalışmasına nereden başlanır?', 'Elleri temel sıraya koyup tuş tuş ilerleyin. Derslerde her adım yeni bir tuş ekler ve öncekileri tekrar ettirir.', '/dersler/', 'On parmak dersleri'],
+  ['F klavye mi, Q klavye mi çalışmalıyım?', 'F klavye Türkçe harf sıklığına göre dizilmiştir; alışkanlığınız Q ise sınavda Q klavye de seçebilirsiniz. İkisini karıştırmadan birini sürdürün.', '/dersler/f-klavye/', 'F klavye dersleri'],
+  ['Kâtiplik klavye sınavında kaç kelime yazmak gerekir?', 'Adalet Bakanlığı zabıt kâtipliği uygulamalı sınavında 3 dakikada yanlışsız ve tekrarsız en az 90 kelime istenir; kendi ilanınızı esas alın.', '/sinav/', '3 dakikalık sınav denemesi'],
+  ['Klavye hız testinde dakikada kelime nasıl ölçülür?', 'Belirli sürede doğru yazılan kelime sayısı süreye bölünür; yanlışlar ayrıca gösterilir.', '/hiz-testi/', 'Klavye hız testi'],
+];
+
 const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: sorular.map(([soru, cevap]) => ({ '@type': 'Question', name: soru, acceptedAnswer: { '@type': 'Answer', text: cevap } })),
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -63,7 +76,7 @@ const jsonLd = [
       <div class="op-hero">
         <div>
           <div class="op-eyebrow">ÜCRETSİZ, ÜYELİKSİZ</div>
-          <h1>On Parmak Klavye</h1>
+          <h1>On Parmak Klavye Çalışma</h1>
           <p>F, Q ve E klavyede on parmak öğrenin, resmî metinlerle kâtiplik sınavına çalışın.</p>
         </div>
         <div class="op-hero__tiles" aria-label="Klavye dersleri hızlı erişim">
@@ -354,6 +367,16 @@ const jsonLd = [
 
   </div>
 
+  <section class="container op-sss" aria-labelledby="op-sss-baslik">
+    <h2 id="op-sss-baslik">On parmak klavye, F ve Q klavye ve kâtiplik sınavı hakkında</h2>
+    {sorular.map(([soru, cevap, yol, bag]) => (
+      <details>
+        <summary>{soru}</summary>
+        <p>{cevap} <a href={yol}>{bag} →</a></p>
+      </details>
+    ))}
+  </section>
+
   <script>import '../scripts/on-parmak-ana';</script>
   <script>import '../scripts/on-parmak-cevrimdisi';</script>
   <OnParmakMetinLiderlik />
@@ -592,6 +615,11 @@ const jsonLd = [
   .op-hm-legend { display: inline-flex; align-items: center; gap: 4px; }
   .op-hm-legend .op-hm-cell { width: 10px; height: 10px; pointer-events: none; }
   .op-hm-hoverinfo { min-height: 16px; color: var(--op-ink); font-weight: 550; }
+  .op-sss { margin-block: 24px; }
+  .op-sss h2 { font-size: var(--text-lg, 1.15rem); margin-bottom: 8px; }
+  .op-sss details { border-top: 1px solid var(--op-line, var(--color-rule)); padding: 10px 0; }
+  .op-sss summary { cursor: pointer; font-weight: 600; }
+  .op-sss p { margin: 8px 0 0; color: var(--op-muted); }
 </style>
 
 <script is:inline>
