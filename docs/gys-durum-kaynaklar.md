@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 29.12.2026 · Devlet teşkilatı aktarımı sonrası etkin soru sayısı 18.065 olarak kaldı.
+
 - 29.12.2026 · Devlet teşkilatı aktarımında etkinleştirme yapılmadı. Pakette 18.065 etkin soru var.
 
 - 29.12.2026 · Devlet teşkilatı aktarımında etkin paket 18.065 soruda kaldı.
@@ -154,6 +156,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 29.12.2026 · [KS 85428–85447 incelemesi](gys-daimi/2026-12-29-cbk-85428-85447.md) tamamlandı. 18 kaynak 11 uyarlamada birleşti. 031 ve 035 birer kaynak aldı. Özgün 058 dâhil 12 yeni aday pasif.
+
 - 29.12.2026 · [KS 85388–85407](gys-daimi/2026-12-29-cbk-85388-85407.md) ve [KS 85408–85427](gys-daimi/2026-12-29-cbk-85408-85427.md) incelendi. 34 kaynak 22 uyarlamaya, 6 kaynak mevcut sorulara bağlandı. İki özgün soruyla birlikte akt-cbk-devlet-023–046 pasif.
 
 - 29.12.2026 · [KS 85368–85387](gys-daimi/2026-12-29-cbk-85368-85387.md) için 20 arşiv kaydı puanlandı. On uyarlama ve bir özgün vaka pasif. Üç kaynak mevcut adaylara bağlandı.
@@ -292,6 +296,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 29.12.2026 · KS 85448–85467 ile devam et. akt-cbk-devlet-047–058 farklı modelin incelemesini bekliyor.
 
 - 29.12.2026 · KS 85428–85447 ile devam et. 023–046 farklı modelin incelemesini bekliyor.
 
@@ -438,6 +444,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 29.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula çıktıları önceki turla aynı kaldı.
 
 - 29.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula başarısız. İki çıktının da SHA-256 özeti işlem öncesiyle aynı.
 
