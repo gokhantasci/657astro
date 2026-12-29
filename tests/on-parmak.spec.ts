@@ -284,3 +284,24 @@ test('Yardım "Bekleyince" seçilince ipucu önce gizlenir, duraksayınca gelir'
   await page.locator('[data-op-alt-yardim]').selectOption('kapali');
   await expect(ipucu).toHaveText('Yardım kapalı.');
 });
+
+test('Klavye paneli taşınır, küçülür ve yeri yenilemede korunur', async ({ page }) => {
+  await page.goto('/on-parmak-app/sinav/?id=hsk-2027-7&sure=60&mod=imlasiz&klavye=q');
+  await page.locator('[data-op-giris]').focus();
+  const kal = page.locator('[data-op-modal-calisma-btn]');
+  if (await kal.isVisible()) await kal.click();
+  const klavye = page.locator('[data-op-klavye]');
+  await klavye.getByRole('button', { name: 'Klavyeyi küçült' }).click();
+  const tutamac = (await klavye.getByRole('button', { name: /sürükleyip taşıyın/ }).boundingBox())!;
+  await page.mouse.move(tutamac.x + 10, tutamac.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(60, 120, { steps: 4 });
+  await page.mouse.up();
+  await expect(klavye).toHaveCSS('position', 'fixed');
+  const once = await klavye.boundingBox();
+  await page.reload();
+  await expect(klavye).toHaveCSS('position', 'fixed');
+  expect(await klavye.boundingBox()).toEqual(once);
+  await klavye.getByRole('button', { name: /yerine ve eski/ }).click();
+  await expect(klavye).toHaveCSS('position', 'static');
+});

@@ -1,4 +1,5 @@
 // Özgün el + klavye çizimi. Canlı yazım, tekrar oynatma ve video aynı çizimi kullanır.
+import { yuzenKlavye } from './onparmak-yuzen-klavye';
 import { KLAVYE_E, KLAVYE_F, KLAVYE_Q, type KlavyeDuzeni } from './klavye-analiz';
 
 export interface Tema { kagit: string; tus: string; cizgi: string; yazi: string; vurgu: string; vurguAcik: string; el: string; el2: string; kontur: string; dogru: string; yanlis: string; yanlisAcik: string; soluk: string }
@@ -262,6 +263,7 @@ export function sahneOlustur(kap: HTMLElement, duzen: KlavyeDuzeni) {
   tuval.setAttribute('aria-hidden', 'true');
   tuval.dataset.elTuval = '';
   kap.replaceChildren(tuval);
+  yuzenKlavye(kap);
   requestAnimationFrame(() => document.dispatchEvent(new CustomEvent('op:eller'))); // Eller düğmesi görünsün.
   let ch = '', poz = hedefPoz(duzen, ''), istek = 0, yalnizTus = false;
   function ciz() {
@@ -273,7 +275,8 @@ export function sahneOlustur(kap: HTMLElement, duzen: KlavyeDuzeni) {
     c.clearRect(0, 0, w, h);
     sahneCiz(c, 0, 0, w, { duzen, ch, poz, tema: temaSec(), elsiz: !ellerAcik(), yalnizTus });
   }
-  document.addEventListener('op:eller', () => { if (tuval.isConnected) ciz(); });
+  const yeniden = () => { if (tuval.isConnected) ciz(); else document.removeEventListener('op:eller', yeniden); };
+  document.addEventListener('op:eller', yeniden);
   function adim() {
     const hedef = hedefPoz(duzen, yalnizTus ? '' : ch);
     const az = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

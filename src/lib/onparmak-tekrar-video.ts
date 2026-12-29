@@ -381,6 +381,8 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?
     const kes = (olay: Event) => {
       const hedef = olay.target instanceof Element ? olay.target : null;
       // Durdur düğmesinin kendisine tıklama ve Enter/Boşluk, onun kendi işlevine bırakılır.
+      // Klavyeyi taşımak ya da boyutlamak oynatmayı kesmez.
+      if (hedef?.closest('[data-yuzen-arac]')) return;
       if (hedef && ekranda.contains(hedef) && (!(olay instanceof KeyboardEvent) || /^(Enter| |Tab)$/.test(olay.key))) return;
       if (olay instanceof KeyboardEvent ? /^(Shift|Control|Alt|Meta|Arrow|Page|Home|End)/.test(olay.key)
         : !hedef?.closest('button,a,input,select,textarea,summary,label,[role="button"]')) return;

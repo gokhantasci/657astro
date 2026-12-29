@@ -7,6 +7,7 @@ import { yerindeListe } from './arama-konumu';
 import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
 import { canliSinavBagla } from './canli-sinav';
 import { gunlukKelimeSay, gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
+import { konus, sus, sesSeciciKur } from '../lib/onparmak-dikte-ses';
 import { sahneOlustur } from '../lib/onparmak-sahne';
 import { tekrarBolumu, type Ekran, type Kare } from '../lib/onparmak-tekrar-video';
 import { SIRALAMA_SURESI, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
@@ -968,18 +969,10 @@ if (root) {
       dikteOkunanIdx = 0;
       dikteSonParcaBaslangic = 0;
     }
-    try {
-      window.speechSynthesis?.cancel();
-    } catch {
-      /* ses motoru yoksa geç */
-    }
+    sus();
   }
 
   function dikteSonrakiParcaOku(baslangicIdx?: number) {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-      bilgiBadgeGuncelle('Tarayıcı sesli okuma desteklemiyor');
-      return;
-    }
     if (!hedefKelimeler.length) return;
     if (dikteBeklemeId !== null) {
       window.clearTimeout(dikteBeklemeId);
@@ -999,15 +992,7 @@ if (root) {
     dikteOkunanIdx = parca.sonrakiIdx;
     dikteKonusuyor = true;
 
-    try {
-      window.speechSynthesis.cancel();
-    } catch {
-      /* geç */
-    }
-    const utt = new SpeechSynthesisUtterance(parca.metin);
-    utt.lang = 'tr-TR';
-    utt.rate = tempo.sesHizi;
-    utt.onend = () => {
+    const bitti = () => {
       if (gecerliOturum !== dikteOturumNo) return;
       dikteKonusuyor = false;
       if (durum !== 'calisiyor' || calismaYontemi !== 'dikte' || oturumModu === 'sinav') return;
@@ -1029,16 +1014,16 @@ if (root) {
         bilgiBadgeGuncelle(`Sesli Dikte · ${dikteAyar.tempo} DBK (yetişmeniz bekleniyor)`);
       }
     };
-    utt.onerror = () => {
-      if (gecerliOturum !== dikteOturumNo) return;
-      dikteKonusuyor = false;
-    };
     bilgiBadgeGuncelle(
       dikteAyar.tempo === 'otomatik'
         ? `Sesli Dikte · Kişiye Uyarlı (${tempo.hedefDbk} DBK)`
         : `Sesli Dikte · ${dikteAyar.tempo} DBK (${tempo.sesHizi}×)`
     );
-    window.speechSynthesis.speak(utt);
+    konus(parca.metin, tempo.sesHizi, {
+      bitti,
+      hata: () => { if (gecerliOturum === dikteOturumNo) dikteKonusuyor = false; },
+      durum: bilgiBadgeGuncelle,
+    });
   }
 
   function dikteIlerlemeyiKontrolEt() {
@@ -1054,13 +1039,8 @@ if (root) {
       const okunacak = metinIcerik.trim();
       if (!okunacak) return;
       const geciciKelimeler = okunacak.split(/\s+/).slice(0, 6).join(' ');
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
-        dikteDurdur(false);
-        const utt = new SpeechSynthesisUtterance(geciciKelimeler);
-        utt.lang = 'tr-TR';
-        utt.rate = dikteAyar.sesHizi;
-        window.speechSynthesis.speak(utt);
-      }
+      dikteDurdur(false);
+      konus(geciciKelimeler, dikteAyar.sesHizi);
       return;
     }
     const mevcutKelime = yazilanKelimeSayisiAl();
@@ -3459,6 +3439,9 @@ if (root) {
   }
   if (elAltKlavye) elAltKlavye.value = klavyeDuzeni;
   elAltKlavye?.addEventListener('change', () => elHizliKlavyeBtns.find((b) => b.dataset.opHizliKlavye === elAltKlavye.value)?.click());
+  const elDikteSes = root.querySelector<HTMLSelectElement>('[data-op-dikte-ses]');
+  const elDikteDene = root.querySelector<HTMLButtonElement>('[data-op-dikte-dene]');
+  if (elDikteSes && elDikteDene) sesSeciciKur(elDikteSes, elDikteDene, () => Number(elDikteSesHizSec?.value) || dikteAyar.sesHizi);
   const elAltYardim = root.querySelector<HTMLSelectElement>('[data-op-alt-yardim]');
   if (elAltYardim) elAltYardim.value = yardim;
   elAltYardim?.addEventListener('change', () => {

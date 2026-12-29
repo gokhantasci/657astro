@@ -29,10 +29,10 @@ const yerelWasm = (async () => {
 })();
 
 let session: Promise<TtsSession> | undefined;
-self.onmessage = async (e: MessageEvent<{text: string}>) => {
+self.onmessage = async (e: MessageEvent<{text: string; id?: number}>) => {
   try {
-    session ??= TtsSession.create({voiceId: 'tr_TR-fahrettin-medium', wasmPaths: await yerelWasm, progress: (p: {loaded: number; total: number}) => self.postMessage({type: 'progress', value: p.total ? Math.min(100, Math.round(p.loaded / p.total * 100)) : 0})});
+    session ??= TtsSession.create({voiceId: 'tr_TR-fahrettin-medium', wasmPaths: await yerelWasm, progress: (p: {loaded: number; total: number}) => self.postMessage({type: 'progress', id: e.data.id, value: p.total ? Math.min(100, Math.round(p.loaded / p.total * 100)) : 0})});
     const wav = await (await session).predict(e.data.text);
-    self.postMessage({type: 'audio', wav});
-  } catch (err) { session = undefined; self.postMessage({type: 'error', message: (err as Error).message}); }
+    self.postMessage({type: 'audio', id: e.data.id, wav});
+  } catch (err) { session = undefined; self.postMessage({type: 'error', id: e.data.id, message: (err as Error).message}); }
 };
