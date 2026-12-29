@@ -268,5 +268,290 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adli-yazi-bam-0008",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 84",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "84"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi adalet komisyonunun gündemi dağıtıldıktan sonra ivedi ve süreli bir iş ortaya çıkmıştır. Bir üye bu işin gündeme alınmasını istemiştir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre ilk gündemi belirleme ve yeni işi gündeme ekleme yetkileri __sırasıyla__ kime aittir?**",
+  "dogru": [
+   "Komisyon başkanına ve komisyona"
+  ],
+  "yanlis": [
+   "Komisyona ve komisyon başkanına",
+   "Komisyon başkanına ve istemde bulunan üyeye",
+   "Yazı işleri müdürüne ve komisyon başkanına",
+   "Cumhuriyet başsavcısına ve yazı işleri müdürüne"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 84. maddesi işlerin önemini, ivediliğini ve süreli oluşunu değerlendirerek gündemi belirleme görevini başkana verir. Dağıtılmış gündemi değiştirmek için komisyon kararı gerekir. Üyenin öneride bulunabilmesi ona işi doğrudan gündeme ekleme yetkisi vermez.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 84 – (1) Toplantı gündemi, toplantıdan en az bir gün önce üyelere dağıtılır. (2) Gündem, başkan tarafından işin önemine, ivedi veya süreli oluşuna göre belirlenir. (3) Gündem, toplantının yapılacağı gün ve saati, görüşülecek işleri ve sırasını gösterir. (4) Gündemde olup tamamlanmayan işler, bir sonraki gündemin kendi bölümünde ilk sırada yer alır. (5) Gündemde değişiklik yapılması komisyon kararı ile olur. Gündemin düzenlenmesinden sonra ortaya çıkan ivedi ve süreli işlerin gündeme alınması, işlerden birinin sırasından önce veya sonra görüşülmesi, ertelenmesi ya da gündemden çıkarılması başkan veya üyelerce istenebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86057",
+   "KS:86059",
+   "KS:86060"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0009",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 84, 85",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "84"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "85"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi adalet komisyonunun eksiksiz toplandığı son oturumun üzerinden beş gün geçmiştir. Bir üye yeni bir toplantı önermiş, başkan da üç gün sonrası için çağrı yapmıştır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre gündemin dağıtılması ve toplantının yapılması bakımından hangi işlem uygundur?**",
+  "dogru": [
+   "Gündemi bugün dağıtıp çağrıda belirtilen gün toplanmak"
+  ],
+  "yanlis": [
+   "Gündemi toplantı başlarken dağıtıp aynı gün görüşmelere geçmek",
+   "Gündemi bugün dağıtıp on beş günlük aranın dolmasını zorunlu tutmak",
+   "Gündemi toplantı bittiğinde dağıtıp görüşülen işleri bildirmek",
+   "Gündemin dağıtımını üyenin çağrı yapmasına kadar ertelemek"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 85. maddesindeki on beş gün toplantılar arasında beklenmesi gereken asgari süre değildir. İhtiyaç doğduğunda başkan, üyeden gelen öneriyi değerlendirerek komisyonu daha erken toplantıya çağırabilir. Gündemin üç gün önceden dağıtılması 84. maddedeki bir günlük alt sınırı karşılar.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 84 – (1) Toplantı gündemi, toplantıdan en az bir gün önce üyelere dağıtılır. (3) Gündem, toplantının yapılacağı gün ve saati, görüşülecek işleri ve sırasını gösterir. Madde 85 – (1) Komisyon eksiksiz olarak en az 15 günde bir defa başkan tarafından belirlenecek gün ve saatte toplanır. Ancak, ihtiyaç duyulduğunda başkan veya üyelerden birinin önerisiyle ve başkanın çağrısı üzerine her zaman toplanabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86058",
+   "KS:86061"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0010",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 87",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "87"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi adalet komisyonunda hem usul hem esas yönünden görüşmeler tamamlanmıştır. Üye hâkim, usule ilişkin önerisi benimsenmezse esas hakkında oy kullanmayacağını bildirmiştir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre başkan oylamayı nasıl yürütmelidir?**",
+  "dogru": [
+   "Önce usulü oylatmalı, üye hâkimin esas hakkındaki oyunu da almalıdır."
+  ],
+  "yanlis": [
+   "Önce esası oylatmalı, üye hâkimin usul hakkındaki oyunu sonra almalıdır.",
+   "Önce usulü oylatmalı, azınlıkta kalan üyenin yerine yedek üyeyi çağırmalıdır.",
+   "Önce usulü oylatmalı, esas oylamasını usulde çoğunlukta kalanlarla yapmalıdır.",
+   "Önce esası oylatmalı, usulü başkanın belirleyici oyuna bırakmalıdır."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 87. maddesi oylamada usule öncelik tanır. Usul önerisi kabul edilmeyen üye de esas hakkındaki oylamada oy vermekle yükümlüdür. Görüş ayrılığı yedek üyenin katılmasını gerektirmez.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 87 – (1) Konular üzerinde görüşmeler tamamlandıktan sonra oylamaya başlanır. (2) Oylama açık yapılır. (3) Önce usule ilişkin hususlar oylanır. Usul konularında azınlıkta kalanlar esas hakkında oylamaya katılmak zorundadırlar. (4) Başkan, önce üye hâkimin oyundan başlayarak oyları toplar ve son olarak kendi oyunu açıklar. (5) Komisyon oy çokluğuyla karar verir. (6) Komisyon kararları, UYAP ortamında üyeler ve başkan tarafından imzalanıp karar kaydına işlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86062",
+   "KS:86063"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0011",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 88, 228",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "88"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "228"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi adalet komisyonu ile adlî yargı ilk derece mahkemesi adalet komisyonu aynı gün karar vermiştir. İki yazı işleri müdürü de yedinci günün sonunda kararları yazdırmış, tebliğe çıkarma işini ertesi güne bırakmıştır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre iki müdürlüğün uygulaması nasıl değerlendirilir?**",
+  "dogru": [
+   "Her iki komisyonda da tebliğe çıkarma süresi aşılmıştır."
+  ],
+  "yanlis": [
+   "İki komisyonda da kararın süresinde yazılması yeterlidir.",
+   "İlk derece komisyonunda tebliğe çıkarma süresi yazımdan sonra başlar.",
+   "Bölge adliye mahkemesi komisyonunda tebliğ için ayrıca yedi gün vardır.",
+   "Her iki komisyonda da tebliğe çıkarma süresi on beş gündür."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 88 ve 228. maddeleri iki komisyon için de kararın yazılmasıyla tebliğe çıkarılmasını aynı yedi günlük süreye bağlar. Yazımın son gün tamamlanması ikinci bir süre başlatmaz. Ölçüt, tebligatın muhataba ulaşması değil tebliğe çıkarılmasıdır.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Kararlar en geç yedi gün içinde yazılır ve ilgilisine tebliğe çıkarılır. (2) Kararlar en geç yedi gün içinde yazılır ve ilgilisine tebliğe çıkarılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86064"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0012",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 222",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "222"
+   }
+  ],
+  "soru": "Bir yerde birden fazla icra dairesi ve icra mahkemesi bulunmaktadır. Adlî yargı adalet komisyonu, bir icra dairesinin hangi icra mahkemesine bağlanacağını ve bir icra kâtibinin hizmet gereği başka yere atanmasını görüşmektedir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre komisyon bu iki konuda hangi işlemleri yapar?**",
+  "dogru": [
+   "Bağlı olunacak mahkemeyi belirler, kâtibin atanmasını teklif eder."
+  ],
+  "yanlis": [
+   "Bağlı olunacak mahkemeyi teklif eder, kâtibin atamasını yapar.",
+   "Bağlı olunacak mahkemeyi belirler, kâtibin hizmet gereği atamasını da yapar.",
+   "Bağlı olunacak mahkemeyi ve kâtibin atanmasını Bakanlığa teklif eder.",
+   "Mahkemenin belirlenmesini icra müdürüne bırakır, kâtibin atamasını yapar."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 222. maddesi birden çok daire ve mahkeme bulunan yerde bağlantıyı belirleme yetkisini komisyona tanır. İcra kâtibinin hizmet gereği atanmasında ise komisyon teklif sunar. Kâtibin hangi dairede çalışacağını belirleme yetkisiyle hizmet gereği atama yetkisi birbirinden ayrıdır.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(11) Birden fazla icra dairesi bulunan yerlerde icra müdür ve yardımcıları ile icra kâtiplerinin hangi dairede görev yapacağını belirlemek. (13) İcra müdürü, icra müdür yardımcısı ve icra kâtiplerinin hizmet gereği atanmalarını teklif etmek. (14) Birden fazla icra dairesi ve icra mahkemesi bulunan mahallerde icra dairesinin bağlı olacağı icra mahkemesini belirlemek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86070"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0013",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 82, 86, 87",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "82"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "86"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "87"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi adalet komisyonunda bir iş görüşülürken önce Cumhuriyet başsavcısı, ardından üye hâkim söz istemiştir. İkisi de konuyla ilgili oy kullanacaktır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre ilk söz hakkı ile ilk oy hakkı __sırasıyla__ kimlere aittir?**",
+  "dogru": [
+   "Cumhuriyet başsavcısı ve üye hâkim"
+  ],
+  "yanlis": [
+   "Üye hâkim ve Cumhuriyet başsavcısı",
+   "Cumhuriyet başsavcısı ve Cumhuriyet başsavcısı",
+   "Üye hâkim ve üye hâkim",
+   "Cumhuriyet başsavcısı ve komisyon başkanı"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 82. maddesinde sayılan komisyon üyelerine 86. madde uyarınca istem sırasıyla söz verilir. Başsavcı daha önce söz istemiştir. Oylamaya geçildiğinde 87. madde uyarınca başkan üye hâkimin oyunu alarak başlar ve kendi oyunu en sona bırakır.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 82 – (1) Komisyon, bölge adliye mahkemesi başkanının başkanlığında, Hâkimler ve Savcılar Yüksek Kurulunca daire başkanları arasından belirlenen bir asıl üye ile bölge adliye mahkemesi Cumhuriyet başsavcısından oluşur. Hâkimler ve Savcılar Yüksek Kurulu ayrıca daire başkan veya üyeleri arasından bir yedek üye belirler. Başkanın yokluğunda en kıdemli daire başkanı, Cumhuriyet başsavcısının yokluğunda Cumhuriyet başsavcıvekili ve asıl üyenin yokluğunda yedek üye komisyona katılır. Madde 86 – (1) Komisyon toplantısında işler, gündemdeki sıraya göre incelenir ve karara bağlanır. (2) Söz almak isteyenlere istem sırasına göre söz verilir. Madde 87 – (1) Konular üzerinde görüşmeler tamamlandıktan sonra oylamaya başlanır. (2) Oylama açık yapılır. (4) Başkan, önce üye hâkimin oyundan başlayarak oyları toplar ve son olarak kendi oyunu açıklar.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adli-yazi-bam-0014",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 82, 221",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "82"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "221"
+   }
+  ],
+  "soru": "Aynı gün toplanacak bölge adliye mahkemesi adalet komisyonu ile adlî yargı ilk derece mahkemesi adalet komisyonunda başkanlar hazırdır. Her iki yerde de Cumhuriyet başsavcısı toplantıya katılamamaktadır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre başsavcının yerine bölge adliye ve ilk derece komisyonlarına __sırasıyla__ kimler katılır?**",
+  "dogru": [
+   "Başsavcıvekili ve başsavcıya vekâlet eden Cumhuriyet savcısı"
+  ],
+  "yanlis": [
+   "Başsavcıya vekâlet eden Cumhuriyet savcısı ve başsavcıvekili",
+   "En kıdemli Cumhuriyet savcısı ve başsavcıya vekâlet eden Cumhuriyet savcısı",
+   "Başsavcıvekili ve en kıdemli Cumhuriyet savcısı",
+   "Yedek üye ve komisyon başkanının belirleyeceği Cumhuriyet savcısı"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 82. maddesi bölge adliye mahkemesinde Cumhuriyet başsavcıvekilini görevlendirir. İlk derece komisyonunda 221. maddeye göre katılacak savcıyı başsavcıya vekâlet görevi belirler. Salt kıdem bu görevi üstlenmek için yeterli değildir.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 82 – (1) Komisyon, bölge adliye mahkemesi başkanının başkanlığında, Hâkimler ve Savcılar Yüksek Kurulunca daire başkanları arasından belirlenen bir asıl üye ile bölge adliye mahkemesi Cumhuriyet başsavcısından oluşur. Hâkimler ve Savcılar Yüksek Kurulu ayrıca daire başkan veya üyeleri arasından bir yedek üye belirler. Başkanın yokluğunda en kıdemli daire başkanı, Cumhuriyet başsavcısının yokluğunda Cumhuriyet başsavcıvekili ve asıl üyenin yokluğunda yedek üye komisyona katılır. Madde 221 – (1) Komisyon, ağır ceza mahkemelerinin bulunduğu yerlerde; başkanı, bir asıl ve bir yedek üyesi Kurul tarafından belirlenecek hâkimler ile o yer Cumhuriyet başsavcısından oluşur. Başkanın yokluğunda komisyona asıl üye başkanlık eder. Asıl üyenin komisyona başkanlık etmesi veya yokluğunda yedek üye, Cumhuriyet başsavcısının yokluğunda ise kendisine vekâlet eden Cumhuriyet savcısı komisyona katılır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-30 (Adalet, bölge adliye mahkemesi adalet komisyonu)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. gys-sorular-eh-yazi-isleri.json içinde 11 mevcut soruya kaynak bağlantısı eklendi.
+
 - 30.12.2026 · Etkin toplam 18.414 olarak kaldı. gys-sorular-eh-yazi-isleri.json içinde 15 mevcut soruya kaynak bağlantısı eklendi.
 
 - 30.12.2026 · Etkin toplam 18.414 olarak kaldı. Dört mevcut İYUK sorusuna arşiv bağlantısı eklendi.
@@ -214,6 +216,8 @@ Son güncelleme: 2026-12-30 (Adalet, bölge adliye mahkemesi adalet komisyonu)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 30.12.2026 · [KS 86056–86075](gys-daimi/2026-12-30-adli-yazi-86056-86075.md) aralığındaki 20 arşiv kaydı puanlandı. gys-sorular-aktarim-adli-yazi.json içinde beş uyarlama ve iki özgün vaka pasif.
+
 - 30.12.2026 · [KS 86036–86055](gys-daimi/2026-12-30-adli-yazi-86036-86055.md) aralığındaki 20 arşiv kaydı puanlandı. gys-sorular-aktarim-adli-yazi.json içinde iki uyarlama ve beş özgün vaka pasif.
 
 - 30.12.2026 · [KS 86017–86035](gys-daimi/2026-12-30-2577-86017-86035.md) aralığındaki 19 arşiv kaydı puanlandı. Yedi uyarlama ve iki özgün vaka pasif.
@@ -412,6 +416,8 @@ Son güncelleme: 2026-12-30 (Adalet, bölge adliye mahkemesi adalet komisyonu)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 30.12.2026 · KS 86076 ile icra kâtipliği sınavlarından devam et. akt-adli-yazi-bam-0008–0014 farklı sağlayıcı incelemesi bekliyor.
 
 - 30.12.2026 · KS 86056 ile adalet komisyonunun görevlerinden devam et. akt-adli-yazi-bam-0001–0007 farklı sağlayıcı incelemesi bekliyor.
 
@@ -618,6 +624,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
 
 - 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
 
