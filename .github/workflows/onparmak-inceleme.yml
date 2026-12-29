@@ -1,0 +1,54 @@
+name: Onparmak bağımsız inceleme
+on:
+  push:
+    branches: [codex/onparmak-test-2912]
+permissions:
+  contents: read
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: Europe/Istanbul
+      BASE_PATH: /
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Uygulama kaynaklarının inceleme sürümüyle eşitliği
+        run: |
+          git rev-parse HEAD
+          git diff --exit-code 7d163f1772f7efc8727c67ec762398deccd004b6 HEAD -- . ':(exclude)op-review' ':(exclude).github/workflows/onparmak-inceleme.yml'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test ortamı
+        run: |
+          npm ci
+          npm ci --prefix services/onparmak-duello
+          python -m pip install -r services/oneriler/requirements.txt reportlab==5.1.0 playwright
+          npx playwright install --with-deps chromium webkit
+          python -m playwright install chromium
+      - name: Puanlama, arşiv, sıralama ve düello
+        run: |
+          node --test tests/on*parmak*.node.mjs
+          node --test services/onparmak-duello/*.test.js
+          (cd services/oneriler && python -m unittest test_klavye_yaris test_app)
+      - name: Tam site derlemesi
+        run: |
+          npm run build > "$RUNNER_TEMP/derleme.log" 2>&1 || { tail -60 "$RUNNER_TEMP/derleme.log"; exit 1; }
+          tail -6 "$RUNNER_TEMP/derleme.log"
+          sha256sum dist/on-parmak-app/{,sinav/,hiz-testi/,gecmis/,duello/}index.html
+      - name: HSK, parmak rehberi, özet, ad seçimi ve geçmiş aktarımı
+        run: python op-review/browser.py
+      - name: Chromium ve mobil WebKit ile 21 ve 22 kelime atlama
+        if: success() || failure()
+        run: node op-review/atlama.mjs dist
+      - name: İki yerel servis ve iki tarayıcı ile sohbet ve düello
+        if: success() || failure()
+        run: python op-review/services.py --browser
