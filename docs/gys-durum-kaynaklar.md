@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 29.12.2026 · KS 85720–85739 incelemesinden sonra etkin sayı 18.053 olarak kaldı.
+
 - 29.12.2026 · KS 85700–85719 incelemesinden sonra etkin sayı 18.053 olarak kaldı.
 
 - 29.12.2026 · Cumhurbaşkanlığı teşkilatı incelemesinden sonra etkin sayı 18.053 olarak kaldı.
@@ -182,6 +184,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 29.12.2026 · [KS 85720–85739 incelemesi](gys-daimi/2026-12-29-cbk-85720-85739.md) tamamlandı. Üç kaynak mevcut pasif sorulara bağlandı. 11 uyarlama ve 2 özgün vaka pasif.
+
 - 29.12.2026 · [KS 85700–85719 incelemesi](gys-daimi/2026-12-29-cbk-85700-85719.md) tamamlandı. Üç kaynak mevcut pasif sorulara bağlandı. 11 uyarlama ve 2 özgün vaka pasif.
 
 - 29.12.2026 · [KS 85670–85699 incelemesi](gys-daimi/2026-12-29-cbk-85670-85699.md) tamamlandı. Beş kaynak mevcut pasif sorulara bağlandı. 16 uyarlama ve 2 özgün vaka pasif.
@@ -348,6 +352,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 29.12.2026 · KS 85740–85759 ile devam et. akt-cbk-devlet-133–145 farklı model incelemesi bekliyor.
 
 - 29.12.2026 · KS 85720–85739 ile devam et. akt-cbk-devlet-120–132 ve dayanağı genişletilen 114 farklı model incelemesi bekliyor.
 
@@ -522,6 +528,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 29.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları değişmedi. Yerel kurallar.mjs eksik olduğundan ortak biçim motoru doğrudan çalıştırıldı. Merkezi denetim API’sine erişilemedi.
 
 - 29.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları değişmedi. Yerel kurallar.mjs eksik olduğundan ortak biçim motoru doğrudan çalıştırıldı. Merkezi denetim API’sine erişilemedi.
 

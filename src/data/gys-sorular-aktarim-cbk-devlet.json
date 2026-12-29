@@ -3071,7 +3071,8 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
-   "KS:85627"
+   "KS:85627",
+   "KS:85722"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -4170,7 +4171,13 @@
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,
-  "pasifNeden": "puanlama-bekliyor"
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85736"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
  },
  {
   "id": "akt-cbk-devlet-101",
@@ -4629,7 +4636,8 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
-   "KS:85684"
+   "KS:85684",
+   "KS:85739"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -5508,6 +5516,551 @@
   "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
   "mevzuatAlinti": "Madde 23 – (1) Bilim, Teknoloji ve Yenilik Politikaları Kurulunun görev ve yetkileri şunlardır: c) Bilgi toplumuna ilişkin hedef ve strateji tavsiyelerinde bulunmak, ç) Ar-Ge çalışmalarının özendirilmesi, teşvik edilmesi ve sonuçların ürünleştirilmesi için politika önerilerinde bulunmak, Madde 24 – (1) Eğitim ve Öğretim Politikaları Kurulunun görev ve yetkileri şunlardır: d) Üniversitelerde açılacak fakülte ve bölümlerle ilgili ihtiyaç analizi yaparak stratejik planlamayla ilgili öneriler sunmak,",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cbk-devlet-133",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 8, 22, 23",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "8"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "22"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "23"
+   }
+  ],
+  "soru": "Bir görev çizelgesinde Personel ve Prensipler Genel Müdürlüğünün işleri, politika kurullarının ortak görevleri ve belirli bir kurula özgü araştırmalar ayrı sütunlarda gösterilecektir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre hangi iş politika kurullarının ortak görevleri sütununa yazılmalıdır?**",
+  "dogru": [
+   "Cumhurbaşkanının alacağı kararlar için öneriler geliştirmek"
+  ],
+  "yanlis": [
+   "Stratejik öneme sahip teknoloji alanlarını belirlemek için araştırma yapmak",
+   "Milletvekillerinin dokunulmazlıklarının kaldırılmasıyla ilgili işlemleri yapmak",
+   "Meclis seçimlerinin yenilenmesine ilişkin işlemleri yürütmek",
+   "Bakanların atanmasına ve görevden alınmasına ilişkin işlemleri yapmak"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 22. maddesi Cumhurbaşkanının kararlarına yönelik öneri hazırlamayı kurulların genel görevleri arasında sayar. Stratejik teknoloji araştırması ise 23. maddede belirli bir kurula verilmiştir. Seçim, dokunulmazlık ve bakan atamasıyla ilgili idari işlemler 8. madde kapsamında Personel ve Prensipler birimine aittir.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 8 – (1) Personel ve Prensipler Genel Müdürlüğünün görevleri şunlardır: b) Cumhurbaşkanına vekâlet işlemlerini yapmak, c) Cumhurbaşkanı yardımcıları ile bakan atanmaları ve görevden alınma işlemleri ile vekâlet işlemlerini yapmak, ç) Türkiye Büyük Millet Meclisi üyelerinin dokunulmazlıklarının kaldırılmasına ait işlemleri yapmak, d) TBMM seçimlerinin yenilenmesine ilişkin işlemleri yürütmek, Madde 22 – (1) Kurulların genel görev ve yetkileri şunlardır: a) Cumhurbaşkanınca alınacak kararlar ve oluşturulacak politikalarla ilgili öneriler geliştirmek. Madde 23 – (1) Bilim, Teknoloji ve Yenilik Politikaları Kurulunun görev ve yetkileri şunlardır: e) Stratejik önemi haiz teknoloji alanlarını belirlemek için araştırmalar yapmak ve bu alanlara ilişkin öneriler oluşturmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85720",
+   "KS:85738"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-134",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 511",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "511"
+   }
+  ],
+  "soru": "Türkiye’nin bir devlete akredite ettiği birim, o devletin hükûmetiyle görüşmeler yapmakta ve iki ülke arasındaki bilimsel ve kültürel ilişkileri geliştirmek için çalışmaktadır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu görevler yurt dışı teşkilatında hangi birime aittir?**",
+  "dogru": [
+   "Elçilik niteliğindeki dış temsilciliğe"
+  ],
+  "yanlis": [
+   "Milletlerarası kuruluş nezdindeki daimi temsilciliğe",
+   "Dış temsilcilik niteliği taşımayan yurt dışı teşkilatına",
+   "Konsolosluğa",
+   "İhtisas birimine"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 511. maddesinin (a) bendinde elçiliğin muhatabı akredite olduğu devlettir. İki ülke arasında dostluk kurulması ve bilimsel ilişkilerin geliştirilmesi bu göreve girer. Daimi temsilciliğin (b) bendindeki ilişkileri ise uluslararası bir kuruluşla yürütülür.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 511 – (1) Yurtdışı teşkilatından; a) Elçilik niteliğindeki dış temsilciliklerin görevleri şunlardır: 1) Kuruldukları veya akredite edildikleri Devlet nezdinde Türkiye Cumhuriyetini temsil etmek, 3) Nezdinde bulundukları veya akredite edildikleri Devletlerin hükümetleri ve ilgili kuruluşları ile gerekli temas ve görüşmeleri yapmak, 5) Türkiye Cumhuriyeti ile nezdinde bulundukları veya akredite edildikleri Devlet arasında dostluk ilişkileri kurulmasına ve siyasi, askeri, ekonomik, kültürel, ilmi ve diğer alanlardaki ilişkilerin geliştirilmesine çalışmak, b) Daimi temsilciliklerin ve temsilciliklerin görevleri şunlardır: 1) Milletlerarası kuruluşlarda Türkiye Cumhuriyetini temsil etmek, Devletin menfaatlerini korumak ve takip etmek, 3) Kuruluşlar ile Türkiye Cumhuriyeti arasındaki münasebetleri geliştirmek, c) Konsolosluklar, bulundukları ülkelerde Türkiye Cumhuriyetinin ve vatandaşlarının hak ve menfaatlerini korurlar ve bunlarla ilgili idari, ticari ve hukuki işlemleri yürütürler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85721"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-135",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 23, 24",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "23"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "24"
+   }
+  ],
+  "soru": "Girişimcilik kültürünü yaygınlaştırmak için araştırma yapan kurula, araştırma altyapılarının önceliklerini değerlendirme görevi verilecektir. Ayrı bir kurul da yeni fakülte ve bölüm ihtiyacını inceleyecektir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu iki çalışma __sırasıyla__ hangi politika kurullarına aittir?**",
+  "dogru": [
+   "Bilim, Teknoloji ve Yenilik ile Eğitim ve Öğretim"
+  ],
+  "yanlis": [
+   "Eğitim ve Öğretim ile Bilim, Teknoloji ve Yenilik",
+   "Bilim, Teknoloji ve Yenilik ile Sosyal ve Gençlik",
+   "Ekonomi ile Eğitim ve Öğretim",
+   "Yerel Yönetim ve Afet ile Bilim, Teknoloji ve Yenilik"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 23. maddesinin (g) ve (ı) bentleri girişimcilik kültürüyle araştırma altyapılarını Bilim, Teknoloji ve Yenilik Kuruluna verir. 24. maddeye göre yükseköğretim stratejisi ve yeni fakülte ihtiyacı eğitim kuruluna aittir. Araştırma altyapılarının önceliklerini belirlemek, fakülte açma ihtiyacını değerlendirmekten farklıdır.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 23 – (1) Bilim, Teknoloji ve Yenilik Politikaları Kurulunun görev ve yetkileri şunlardır: g) Girişimcilik kültürünün yaygınlaştırılması için araştırmalar yapmak ve öneriler oluşturmak ı) Araştırma altyapılarıyla ilgili genel strateji çalışmaları yapmak ve bu konuda öncelikleri değerlendirmek, Madde 24 – (1) Eğitim ve Öğretim Politikaları Kurulunun görev ve yetkileri şunlardır: b) Yükseköğretim strateji ve amaçlarının belirlenmesi ve geliştirilmesi ile ilgili politika önerilerinde bulunmak, d) Üniversitelerde açılacak fakülte ve bölümlerle ilgili ihtiyaç analizi yaparak stratejik planlamayla ilgili öneriler sunmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85723",
+   "KS:85728"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-136",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 25, 30",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "25"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "30"
+   }
+  ],
+  "soru": "Ekonomik istikrarı izleyen kurulun çalışma programında beş başlık bulunmaktadır. Bir başlığın Sosyal ve Gençlik Politikaları Kuruluna aktarılması gerekmektedir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre hangi başlık aktarılmalıdır?**",
+  "dogru": [
+   "Dezavantajlı gruplar için politika önerileri hazırlamak"
+  ],
+  "yanlis": [
+   "Ekonomik savunmanın temel ilkelerini güncelleyecek öneriler geliştirmek",
+   "Ulusal kalkınmayla ilgili gelişmeleri izleyip değerlendirmek",
+   "Ekonomik güvenliğe ilişkin esaslar için öneri hazırlamak",
+   "Ekonomik istikrarın seyrini değerlendirmek"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 30. maddesinin (ğ) bendi dezavantajlı gruplara ilişkin önerileri Sosyal ve Gençlik Politikaları Kuruluna bırakır. 25. madde ise ekonomik güvenlik ve savunma ilkelerine ilişkin önerileri Ekonomi Politikaları Kuruluna verir. Bu nedenle güvenlik başlığı çalışma programında kalır.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 25 – (1) Ekonomi Politikaları Kurulunun görev ve yetkileri şunlardır: a) Ekonomik istikrarla ilgili gelişmeleri izlemek ve değerlendirmek, b) Ekonomik konularda araştırmalar yapmak, c) Küresel ve ulusal ekonomi ve kalkınma konuları ile ilgili gelişmeleri izlemek, değerlendirmek, gerektiğinde araştırmalar yapmak, ç) Ekonomik güvenlik ve ekonomik savunmaya ilişkin ilke ve esasların tespitine, güncelleştirilmesine yönelik politika önerileri oluşturmak, Madde 30 – (1) Sosyal ve Gençlik Politikaları Kurulunun görev ve yetkileri şunlardır: ğ) Dezavantajlı gruplara yönelik politika önerileri oluşturmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85724"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-137",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 26, 9, 8",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "26"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "9"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "8"
+   }
+  ],
+  "soru": "Sınır yönetiminde uluslararası iş birliğini artıracak güvenlik politikaları önerilecektir. Ardından belirlenen güvenlik politikalarının uygulanması kamu kurumlarıyla eşgüdüm içinde izlenip raporlanacaktır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre öneri hazırlama ve uygulamayı izleme görevleri __sırasıyla__ hangi birimlere aittir?**",
+  "dogru": [
+   "Güvenlik ve Dış Politikalar Kurulu ile Güvenlik İşleri Genel Müdürlüğü"
+  ],
+  "yanlis": [
+   "Güvenlik İşleri Genel Müdürlüğü ile Güvenlik ve Dış Politikalar Kurulu",
+   "Güvenlik ve Dış Politikalar Kurulu ile Personel ve Prensipler Genel Müdürlüğü",
+   "Yerel Yönetim ve Afet Politikaları Kurulu ile Güvenlik İşleri Genel Müdürlüğü",
+   "Hukuk Politikaları Kurulu ile Koruma Hizmetleri Genel Müdürlüğü"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 26. maddesi sınır yönetimi için politika önerilerini dış politika ve güvenlik alanındaki kurula verir. 9. madde uyarınca uygulamayı izleyen ve raporlayan birim Güvenlik İşleri Genel Müdürlüğüdür. Personel ve Prensipler biriminin istihdam planlaması bu koordinasyonu kapsamaz.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 26 – (1) Güvenlik ve Dış Politikalar Kurulunun görev ve yetkileri şunlardır: d) Değişen güvenlik ortamını analiz ederek, tehditlere, Türkiye Cumhuriyeti sınırlarının yasadışı faaliyetlere karşı korunması, güvenliğinin sağlanması, ülke içinde ve uluslararası alanda işbirliğinin geliştirilmesi ile sınır yönetimine ilişkin güvenlik politika önerileri geliştirmek, Madde 9 – (1) Güvenlik İşleri Genel Müdürlüğünün görevleri şunlardır: a) Devletin güvenlik politika ve stratejileri ile ilgili kamu kurum ve kuruluşları ile koordinasyonu sağlamak, belirlenen politikaların uygulamasını izlemek, değerlendirmek ve raporlamak, Madde 8 – (1) Personel ve Prensipler Genel Müdürlüğünün görevleri şunlardır: k) (Ek:RG-21/4/2021-31461-CK-73/1 md.) Kamu personel istihdam planlaması ile personel alım ve yerleştirilmesinde uygulanacak usul ve esasların belirlenmesine ilişkin iş ve işlemleri yürütmek, kamu kurum ve kuruluşlarındaki istihdam ilanlarının kamuoyu ile etkin ve şeffaf biçimde paylaşılmasını sağlamak, l) (Ek:RG-28/3/2025-32855-CK-183/1 md.) Kamuda insan kaynağı yönetim modellemelerinin hayata geçirilmesine ve insan kaynağının geliştirilmesini sağlamaya yönelik projeler geliştirmek, ihtiyaç duyulan alanlarda yetenek gelişim faaliyetlerini yürütmek,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85725",
+   "KS:85729",
+   "KS:85737"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-138",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 31, 25",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "31"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "25"
+   }
+  ],
+  "soru": "Akıllı şehircilik araştırmaları yapan ve kültürel mirasa dayalı kentleşme önerileri hazırlayan kurulun gündemine Boğaziçi imar uygulama programları da alınmıştır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu programlar kapsamında kurula hangi görev verilmiştir?**",
+  "dogru": [
+   "Kamu yatırımlarının planlanmasına ilişkin çalışmalar yapmak"
+  ],
+  "yanlis": [
+   "Kamu yatırımlarının ihale şartnamelerini hazırlayıp onaylamak",
+   "Yatırımcıların yapı ruhsatı başvurularını karara bağlamak",
+   "İmar uygulama programlarının ödeneklerini doğrudan dağıtmak",
+   "Bölgedeki özel yatırımların finansman koşullarını belirlemek"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 31. maddesinin (h) bendi Yerel Yönetim ve Afet Politikaları Kuruluna Boğaziçi imar programlarındaki kamu yatırımları için planlama çalışması verir. Çevre, kentleşme ve akıllı şehircilik önerileri de aynı kurula aittir. Planlamaya katkı görevi ruhsat veya ihale onayı yetkisi sağlamaz.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 31 – (1) Yerel Yönetim ve Afet Politikaları Kurulunun görev ve yetkileri şunlardır: f) Çevre, orman, su ve benzeri alanlarda koruyucu ve geliştirici politika önerileri geliştirmek, g) Türkiye’nin kültürel mirasından beslenerek kentleşme politika önerileri geliştirmek, ğ) Akıllı şehircilikle ilgili araştırmalar yaparak strateji önerilerinde bulunmak, h) Boğaziçi imar uygulama programları gereği kamu yatırımlarının planlanmasına ilişkin çalışmalar yapmak, Madde 25 – (1) Ekonomi Politikaları Kurulunun görev ve yetkileri şunlardır: f) Kamu ve özel sektör tarafından yapılan yatırımların süreçlerini hızlandırma amacıyla öneriler geliştirmek,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85726",
+   "KS:85731"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-139",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 24",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "24"
+   }
+  ],
+  "soru": "Yükseköğretimin stratejik amaçlarına ilişkin öneriler hazırlayan kurulun mesleki eğitim konusundaki yetkisinin okul binasıyla sınırlı olduğu ileri sürülmektedir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre işletmelerde yürütülen mesleki eğitim bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Kurul eğitimin planlanması ve değerlendirilmesi için politika önerebilir."
+  ],
+  "yanlis": [
+   "Kurul işletmelerdeki eğitim programlarının açılmasına doğrudan izin verir.",
+   "Kurul işletmelerdeki eğitimi planlayabilir ancak değerlendirme için öneri sunamaz.",
+   "Kurulun öneri yetkisi örgün eğitim kurumlarında verilen derslerle sınırlıdır.",
+   "Kurul işletmelerdeki eğitim sonunda verilecek belgeleri bizzat onaylar."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 24. maddesinin (b) bendi yükseköğretim stratejisini, (g) bendi ise mesleki eğitimi Eğitim ve Öğretim Politikaları Kuruluna verir. İşletmelerdeki eğitim de planlama, geliştirme ve değerlendirme yönünden bu kapsamdadır. Politika önerisi hazırlamak işletmeye izin verme yetkisi sağlamaz.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 24 – (1) Eğitim ve Öğretim Politikaları Kurulunun görev ve yetkileri şunlardır: b) Yükseköğretim strateji ve amaçlarının belirlenmesi ve geliştirilmesi ile ilgili politika önerilerinde bulunmak, e) Ülkenin işgücü planlamasını dikkate alarak eğitim ve öğretim konusunda politika önerileri oluşturmak, g) Mesleki ve teknik eğitim programlarının uygulandığı her tür ve derecedeki örgün, yaygın ve çıraklık eğitimi, mesleki ve teknik eğitim okul ve kurumları ile işletmelerde yapılacak mesleki eğitimin; planlanması, geliştirilmesi ve değerlendirilmesi konularında politika önerileri geliştirmek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85727",
+   "KS:85733"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-140",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 29, 30",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "29"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "30"
+   }
+  ],
+  "soru": "Sağlık Politikaları Kurulu, uluslararası sağlık teknolojilerindeki gelişmeleri raporlamış ve toplumda yaygınlaşan hastalıkları azaltmak için öneriler hazırlamıştır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre aynı maddede bu kurula verilen diğer görev hangisidir?**",
+  "dogru": [
+   "Bağımlılıkla mücadele için stratejiler geliştirmek"
+  ],
+  "yanlis": [
+   "Gençleri kötü alışkanlıklardan korumaya yönelik politikalar önermek",
+   "Gıda tüketim alışkanlıklarını iyileştirecek araştırmalar yapmak",
+   "Sağlık çalışanlarının atama ve nakil işlemlerini yürütmek",
+   "Tıbbi cihazların piyasaya giriş izinlerini karara bağlamak"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 29. maddesi bağımlılıkla mücadele stratejilerini sağlık kuruluna verir. 30. maddede gençlerin kötü alışkanlıklardan korunması ayrıca Sosyal ve Gençlik Politikaları Kuruluna bırakılmıştır. Soruda belirleyici olan, görevin gençlerle sınırlı olmadan bağımlılık başlığı altında tanımlanmasıdır.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Sağlık Politikaları Kurulunun görev ve yetkileri şunlardır: ç) Sağlık hizmetleri ve teknolojilerinde uluslararası gelişmeleri takip ederek sonuçları raporlamak, d) Toplumda artan hastalıkların önlenmesi ve azaltılmasına yönelik politika önerileri oluşturmak, e) Bağımlılıkla mücadele konusunda politika önerileri ve stratejiler geliştirmek. Madde 30 – (1) Sosyal ve Gençlik Politikaları Kurulunun görev ve yetkileri şunlardır: d) (Ek:RG-28/3/2025-32855-CK-183/5 md.) Gençlerin kötü alışkanlıklardan korunmasına yönelik politika önerileri geliştirmek,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85730"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-141",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 8, 10",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "8"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "10"
+   }
+  ],
+  "soru": "Kamu kurumlarının merkez, taşra ve yurt dışı birimleri elektronik ortamda tanımlanıp paylaşılacaktır. İkinci bir iş olarak Cumhurbaşkanlığı yerleşkelerinin bilişim altyapısı güncellenecektir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre ilk çalışmayı koordine edecek ve ikinci işi yürütecek genel müdürlükler __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Personel ve Prensipler ile Destek ve Mali Hizmetler"
+  ],
+  "yanlis": [
+   "Destek ve Mali Hizmetler ile Personel ve Prensipler",
+   "Personel ve Prensipler ile Hukuk ve Mevzuat",
+   "Her iki çalışma da Personel ve Prensipler Genel Müdürlüğüne aittir.",
+   "Her iki çalışma da Destek ve Mali Hizmetler Genel Müdürlüğüne aittir."
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 8. maddesinin (m) bendi teşkilat birimlerinin elektronik ortamda tanımlanmasına ilişkin koordinasyonu Personel ve Prensiplere verir. 10. maddeye göre Destek ve Mali Hizmetler birimi yerleşkelerin bilişim altyapısını günceller. İlk dosyada belirleyici olan devlet teşkilatına ait birim bilgilerinin paylaşılmasıdır.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 8 – (1) Personel ve Prensipler Genel Müdürlüğünün görevleri şunlardır: m) (Ek:RG-28/3/2025-32855-CK-183/1 md.) Devlet teşkilatı içerisinde yer alan kurum ve kuruluşların merkez, taşra ve yurtdışı teşkilat birimlerinin elektronik ortamda tanımlanmasına ve paylaşılmasına yönelik çalışmaları koordine etmek, Madde 10 – (1) Destek ve Mali Hizmetler Genel Müdürlüğünün görevleri şunlardır: d) Cumhurbaşkanlığı yerleşkelerinin bilişim altyapısının kurulumu, bakımı, ikmali, geliştirilmesi ve güncellenmesi ile ilgili işleri yapmak ve haberleşme güvenliğini sağlamak, f) Bilişim hizmetleriyle ilgili bilgileri toplamak ve veri tabanları oluşturmak,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85732"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-142",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 527/G",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "527/G"
+   }
+  ],
+  "soru": "Yatırım aşamasında bir işletmeye destek sağlayan Yatırım ve Finans Ofisi, yatırım tamamlandıktan sonra ortaya çıkan yeni ihtiyaçlar için de bir hizmet tasarlayacaktır.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre yatırımın her iki aşamasındaki destek hizmetlerini tasarlayıp yürütmek hangi birime aittir?**",
+  "dogru": [
+   "Yatırımcı Hizmetleri Dairesi Başkanlığı"
+  ],
+  "yanlis": [
+   "Kamu-Özel Sektör İşbirliği Dairesi Başkanlığı",
+   "Yönetim Hizmetleri Dairesi Başkanlığı",
+   "Yurtdışı Faaliyetler Dairesi Başkanlığı",
+   "Strateji Dairesi Başkanlığı"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 527/G maddesinin (ç) bendi Yatırımcı Hizmetlerinin görevini yatırım sonrasına da taşır. İşletmenin sonradan ihtiyaç duyduğu desteği de bu birim tasarlar. Strateji Dairesinin potansiyel yatırımlara ait verileri yönetmesi ayrı bir iştir.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Yatırım ve Finans Ofisinin hizmet birimleri ve görevleri şunlardır: c) Strateji Dairesi Başkanlığı: 5) Ofisin destekleyeceği yatırım projeleri ile potansiyel yatırımlar için gerekli bilgi ve verileri yönetmek. ç) Yatırımcı Hizmetleri Dairesi Başkanlığı: 1) Yatırımcıların yatırım aşamasında ve yatırımlarını yaptıktan sonra ihtiyaç duyabilecekleri destek hizmetlerini tasarlamak ve yürütmek. 2) Ofis tarafından desteklenen yatırım projelerini ilgili kamu kurum ve kuruluşları nezdinde takip etmek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85734"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-143",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 8, 7",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "8"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "7"
+   }
+  ],
+  "soru": "Bir üst kademe kamu yöneticisinin atama işlemi ile bir bakanlığın hazırladığı mevzuat taslağı hukuki inceleme için Genel Sekreterliğe gelmiştir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu dosyaları __sırasıyla__ hangi genel müdürlükler inceler?**",
+  "dogru": [
+   "Personel ve Prensipler ile Hukuk ve Mevzuat"
+  ],
+  "yanlis": [
+   "Hukuk ve Mevzuat ile Personel ve Prensipler",
+   "Personel ve Prensipler ile Destek ve Mali Hizmetler",
+   "Hukuk ve Mevzuat ile Güvenlik İşleri",
+   "Destek ve Mali Hizmetler ile Hukuk ve Mevzuat"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 8. maddesinin (e) bendi atamanın hukuka uygunluğunu inceleme görevini Personel ve Prensiplere verir. 7. maddede bakanlık taslaklarını değerlendiren birim Hukuk ve Mevzuattır. Her iki dosyada da hukuk kuralları ölçüt alınır, görevli birimi ise incelenen işlemin türü belirler.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 8 – (1) Personel ve Prensipler Genel Müdürlüğünün görevleri şunlardır: e) Üst kademe kamu yöneticilerinin atamaları ile Cumhurbaşkanınca yapılacak diğer atama ve seçme işlemlerini Anayasa, kanunlar, Cumhurbaşkanlığı kararnameleri ve hukukun genel ilkeleri açısından inceleyerek gerekli işlemleri yapmak, Madde 7 – (1) Hukuk ve Mevzuat Genel Müdürlüğünün görevleri şunlardır: e) Bakanlıklar ile kamu kurum ve kuruluşlarınca hazırlanan mevzuat taslaklarını; Anayasaya, kanunlara, Cumhurbaşkanlığı kararnamelerine, genel hukuk kurallarına, Cumhurbaşkanı Programına uygunluğu açısından incelemek,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85735"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cbk-devlet-144",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 8, 10",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "8"
+   },
+   {
+    "kanun": "1-cbk",
+    "madde": "10"
+   }
+  ],
+  "soru": "Kamu kurumlarında aynı unvan için farklı görev tanımları kullanıldığı görülmüştür. Kurumlar arasında iş analizlerini ve unvan standardizasyonunu koordine edecek birim aranıyor.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu görevin ait olduğu genel müdürlüğün diğer işi hangisidir?**",
+  "dogru": [
+   "Kamu personeli mevzuatı uygulamasındaki tereddütleri gidermek"
+  ],
+  "yanlis": [
+   "Bilişim hizmetleri için bilgi toplamak ve veri tabanları kurmak",
+   "Merkez teşkilatının taşınmazlarına ilişkin işlemleri yürütmek",
+   "Cumhurbaşkanlığının genel evrak ve arşiv düzenini oluşturmak",
+   "Bakanlıkların düzenleme taslaklarını üst hukuk kurallarına göre incelemek"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 8. maddesinin (ö) bendi iş analizleri ve unvan standardizasyonunu Personel ve Prensiplere verir. Aynı maddenin (j) bendine göre bu birim personel mevzuatında uygulama birliğini de sağlar. Bilişim verilerini derlemek ise 10. maddede başka bir birime bırakılmıştır.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 8 – (1) Personel ve Prensipler Genel Müdürlüğünün görevleri şunlardır: j) (Ek:RG-21/4/2021-31461-CK-73/1 md.) Memur ve diğer kamu görevlilerine ilişkin mevzuat hükümlerinin uygulanmasını izlemek, uygulama birliğini sağlayıcı tedbirleri almak, uygulamayı yönlendirmek ve ortaya çıkacak tereddütleri gidermek, ö) (Ek:RG-21/4/2021-31461-CK-73/1 md.) Kamu kurum ve kuruluşlarının kadro ve unvan standardizasyonu, iş analizleri ve görev tanımları ile ilgili çalışmalar yapmak ve bu konularda gerekli koordinasyonu sağlamak, Madde 10 – (1) Destek ve Mali Hizmetler Genel Müdürlüğünün görevleri şunlardır: f) Bilişim hizmetleriyle ilgili bilgileri toplamak ve veri tabanları oluşturmak,",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-cbk-devlet-145",
+  "kanun": "ortak",
+  "bolum": "ortak:1-cbk-devlet",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi m. 23",
+  "maddeler": [
+   {
+    "kanun": "1-cbk",
+    "madde": "23"
+   }
+  ],
+  "soru": "Bilim, Teknoloji ve Yenilik Politikaları Kurulunun eğitim ve ticareti de kapsayan bir çalışması için hedef seçilecektir.\n\n**1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’ne göre bu kurulun internet kullanımına ilişkin önerileri hangi amaca yönelmelidir?**",
+  "dogru": [
+   "İnternetin yaygın ve kolay erişilebilir kullanımını teşvik etmek"
+  ],
+  "yanlis": [
+   "Üniversitelerde uzaktan eğitim kontenjanlarını doğrudan belirlemek",
+   "İnternet üzerinden satış yapan işletmelere faaliyet izni vermek",
+   "Elektronik ticarette uygulanacak vergi oranlarını karara bağlamak",
+   "İnternet erişim tarifelerini ülke genelinde bağlayıcı biçimde saptamak"
+  ],
+  "aciklama": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi’nin 23. maddesinin (i) bendinde amaç internetten daha geniş kesimlerin etkin biçimde yararlanabilmesidir. Eğitim ve ticaret bu politikanın uygulama alanlarıdır. Kurulun strateji önerme görevi erişim tarifelerini belirleme yetkisi vermez.",
+  "kaynak": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1&MevzuatTur=19&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 23 – (1) Bilim, Teknoloji ve Yenilik Politikaları Kurulunun görev ve yetkileri şunlardır: i) İnternet ortamının ekonomik, ticari ve sosyal hayat ile bilim, eğitim ve kültür alanında etkin, yaygın, kolay erişilebilir olarak kullanımını teşvik edecek politika ve strateji önerileri hazırlamak.",
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,
