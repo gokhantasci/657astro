@@ -183,7 +183,10 @@ Tutarlar aile durumu, vergi dilimi ve ek ödemelere göre değişir; Ocak 2027'd
 | TBMM kaç milletvekilinden oluşur? | 600. |
 | Anayasa Mahkemesi kaç üyelidir? | 15. |
 
-Daha fazlası için [çıkmış mülakat soruları ve hatırlatma kartları](/cikmis-mulakat-sorulari/).
+### Mülakata bizimle hazırlanın
+
+- **[Çıkmış mülakat soruları ve hatırlatma kartları](/cikmis-mulakat-sorulari/):** Sorulmuş soruları cevaplarıyla görün, kartı çevirerek kendinizi sınayın.
+- **[657 Mülakat YouTube kanalı](https://www.youtube.com/@657Mulakat):** Mülakat hazırlığını videoyla da sürdürün; yeni videolar için kanala abone olun.
 
 ## Mülakat günü nelere dikkat edilmeli?
 
