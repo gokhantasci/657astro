@@ -154,6 +154,18 @@ def tekrar_kur(veri, hedef):
     return {'k': ''.join(temiz), 'd': sureler, 'duzen': veri['duzen']}, ''.join(yazilan)
 
 
+def akis_tutarli(tekrar, yazilan, hedef, gecen):
+    """Akış puanlanan yazıyı üretmeli ve sunucunun ölçtüğü süreye, hız sınırına uymalı."""
+    akis, son = tekrar
+    maskeli = ''.join(h if i < len(hedef) and hedef[i] == h else '·' for i, h in enumerate(yazilan))
+    sure = sum(int(p, 36) for p in akis['d'].split(',')) / 1000
+    if not len(akis['k']) / AZAMI_HIZ <= sure <= gecen + 5:
+        return False
+    a, b = ' '.join(son.split()), ' '.join(maskeli.split())
+    # İlk turdan sonrası ve son anda basılan birkaç tuş akışta olmayabilir.
+    return abs(len(a) - len(b)) <= 20 and SequenceMatcher(None, a, b, autojunk=False).ratio() >= 0.97
+
+
 def register_klavye_yaris(app, db, limited):
     burasi = Path(__file__).resolve()
     adaylar = [os.getenv('ONERI_KLAVYE_METINLERI'), burasi.parent / 'klavye-metinleri.json']
@@ -317,7 +329,7 @@ def register_klavye_yaris(app, db, limited):
                             ilk10.append({'donem': donem, 'sira': sira})
             tekrar = tekrar_kur(veri.get('tekrar'), satir['metin']) if ilk10 else None
             # Akış, puanlanan yazıyla tutarlı olmalı; uydurma ya da yarım kayıt izletilmez.
-            if tekrar and abs(len(tekrar[1]) - len(veri['yazilan'])) <= 20:
+            if tekrar and akis_tutarli(tekrar, veri['yazilan'], satir['metin'], simdi - satir['t0']):
                 paket = dict(tekrar[0], hedef=satir['metin'][:len(tekrar[1]) + 120])
                 conn.execute('INSERT OR REPLACE INTO klavye_tekrar VALUES (?, ?, ?, ?, ?, ?)',
                              (secrets.token_urlsafe(12), kayit['kod'], kimlik, dogru, yanlis,

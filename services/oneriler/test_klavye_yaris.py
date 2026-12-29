@@ -121,6 +121,17 @@ class KlavyeYarisTest(unittest.TestCase):
         self.assertNotIn('kimlik', kayit)
         self.assertEqual(self.client.get('/api/klavye/tekrar?id=yok').status_code, 404)
 
+    def test_puanlanan_yaziyla_uyusmayan_akis_izletilmez(self):
+        metin = self.client.application.config['KLAVYE_METINLERI'][0]
+        yazilan = metin[:200]
+        for tuslar, sure in (('x' * 200, '2s'), (yazilan, '0'), (yazilan, 'zzz')):
+            oturum = self.post('yaris/basla', 1000, metinIdx=0).get_json()['id']
+            akis = {'k': tuslar, 'd': ','.join([sure] * len(tuslar)), 'duzen': 'q'}
+            self.post('yaris/bitir', 1180, id=oturum, yazilan=yazilan, sure=180, tekrar=akis)
+        with patch('klavye_yaris.time.time', return_value=1200):
+            lider = self.client.get('/api/klavye/metin-liderlik?metinIdx=0').get_json()['donemler']['tum'][0]
+        self.assertNotIn('tekrar', lider)
+
     def test_active_count_expires(self):
         self.assertEqual(self.post('nabiz', 1_800_000_000).get_json()['aktif'], 1)
         with patch('klavye_yaris.time.time', return_value=1_800_000_200):
