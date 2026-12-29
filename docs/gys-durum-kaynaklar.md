@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-30 (Adalet, 2577 sayılı Kanun)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. Altı arşiv kaydı beş mevcut soruyla eşleştirildi.
+
 - 30.12.2026 · KS 85967–85995 sonrasında 18.414 etkin soru korundu. Mevcut sekiz soruya kaynak bağlantısı eklendi.
 
 - 30.12.2026 · Birleşmeyle gelen 361 etkin Adalet sorusu pakete yansıdı. Etkin toplam 18.414. Bu turda etkinleştirme yapılmadı.
@@ -208,6 +210,8 @@ Son güncelleme: 2026-12-30 (Adalet, 2577 sayılı Kanun)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 30.12.2026 · [KS 85996–86016](gys-daimi/2026-12-30-2577-85996-86016.md) aralığında 20 arşiv kaydı puanlandı. KS 86000 kaynakta yok. Altı uyarlama ve iki özgün vaka pasif.
+
 - 30.12.2026 · [KS 85967–85987](gys-daimi/2026-12-30-2577-85967-85987.md) ve [KS 85988–85995](gys-daimi/2026-12-30-2577-85988-85995.md) için 28 arşiv kaydı puanlandı. KS 85976 kaynakta yok. Sekiz uyarlama ve üç özgün vaka pasif.
 
 - 30.12.2026 · [KS 85947–85966 incelemesi](gys-daimi/2026-12-30-2577-85947-85966.md) tamamlandı. Beş uyarlama ve üç özgün vaka pasif eklendi. Altı arşiv kimliği mevcut sorulara bağlandı.
@@ -400,6 +404,8 @@ Son güncelleme: 2026-12-30 (Adalet, 2577 sayılı Kanun)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 30.12.2026 · KS 86017 ile devam et. akt-2577-iyuk-0104–0111 farklı sağlayıcı incelemesi bekliyor. 0104 için biçim motoru düşük sözcük eşleşmesi bildirdi. Sınıf bilgisi ve amire teslim m. 20/C f. 2–3 ile birlikte kontrol edilmeli.
 
 - 30.12.2026 · KS 85996 ile devam et. akt-2577-iyuk-0093–0103 farklı sağlayıcı incelemesi bekliyor.
 
@@ -600,6 +606,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
 
 - 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
 

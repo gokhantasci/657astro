@@ -592,7 +592,8 @@
    "kamusinav_sorular.txt"
   ],
   "kaynakSoruIds": [
-   "KS:65790"
+   "KS:65790",
+   "KS:85997"
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": false,
@@ -717,7 +718,8 @@
    "kamusinav_sorular.txt"
   ],
   "kaynakSoruIds": [
-   "KS:65801"
+   "KS:65801",
+   "KS:86010"
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": false,
@@ -759,7 +761,8 @@
    "kamusinav_sorular.txt"
   ],
   "kaynakSoruIds": [
-   "KS:65806"
+   "KS:65806",
+   "KS:86015"
   ],
   "uretenModel": "gpt-6.3-astra",
   "pasif": false,
@@ -4100,7 +4103,8 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
-   "KS:85991"
+   "KS:85991",
+   "KS:86004"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -4138,6 +4142,314 @@
   "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
   "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
   "mevzuatAlinti": "2. İvedi yargılama usulünde: j) Temyiz istemi en geç iki ay içinde karara bağlanır. Karar en geç bir ay içinde tebliğe çıkarılır. 1. Millî Eğitim Bakanlığı ile Ölçme, Seçme ve Yerleştirme Merkezi tarafından yapılan merkezî ve ortak sınavlar, bu sınavlara ilişkin iş ve işlemler ile sınav sonuçları hakkında açılan davalara ilişkin yargılama usulünde: ı) Temyiz istemi en geç on beş gün içinde karara bağlanır. Karar en geç yedi gün içinde tebliğe çıkarılır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0104",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 20/C",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20/C"
+   }
+  ],
+  "soru": "Askerlik hizmetini yapan bir yedek subay, askerî hizmetine ilişkin dava dilekçesini ilgili yargı merciine gönderilmek üzere en yakın amirine vermiştir. Genel bilgilerin yanında sicilini ve rütbesini yazmış, kayıtlı olduğu sınıfı belirtmemiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre dilekçenin teslimi ve içeriği nasıl değerlendirilir?**",
+  "dogru": [
+   "Teslim yeri uygundur, sınıf bilgisi eksiktir."
+  ],
+  "yanlis": [
+   "Teslim yeri uygundur, sicil ve rütbe yeterlidir.",
+   "Teslim yeri uygun değildir, sınıf bilgisi de eksiktir.",
+   "Teslim yeri uygun değildir, içerik tamdır.",
+   "Teslim yeri uygundur, sınıf yerine birlik adı gerekir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 20/C maddesi yedek subaya dilekçeyi yargı merciine iletilmek üzere en yakın amirine verme imkânı tanır. İlgilinin bir sınıfı bulunduğundan bu bilgiyi de göstermesi gerekir. Rütbenin belirtilmesi sınıf bilgisinin yerini tutmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 20/C – (Ek:24/6/2021-7329/16 md.) 1. Bu madde; Millî Savunma Bakanlığı kadrolarında çalışan kamu görevlileri ile 25/6/2019 tarihli ve 7179 sayılı Askeralma Kanunu kapsamında askerlik hizmetini yerine getiren yedek subaylar ve yedek astsubaylar ile erbaş ve erleri ilgilendiren ve askerî hizmete ilişkin idari işlem ve eylemlerden doğan uyuşmazlıklar hakkında uygulanır. (Ek cümle:30/6/2022-7415/8 md.) Bu uyuşmazlıkların çözümünde ilgilinin görev yaptığı yerin idari yargı yetkisi yönünden bağlı olduğu bölge idare mahkemesinin bulunduğu yerdeki idare mahkemesi yetkilidir. 2. Dava dilekçelerinde, 3 üncü maddenin ikinci fıkrasında sayılanlara ilaveten bu madde kapsamındakilerin sicili, varsa sınıfı ve rütbesi de gösterilir. 3. Dilekçeler ile davalara ilişkin her türlü evrak, 4 üncü maddede belirtilen yerlere ilaveten ilgili idari yargı merciine gönderilmek üzere en yakın amirlere verilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86009"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0105",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 20/C",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20/C"
+   }
+  ],
+  "soru": "Savaş hâli yoktur. Millî Savunma Bakanlığı kadrosunda çalışan ve olağanüstü hâl tedbirlerini uygulamakla görevlendirilen bir kamu görevlisi, askerî hizmetine ilişkin naklen atama işleminin iptalini ve yürütmesinin durdurulmasını istemiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre mahkeme bu talepler hakkında nasıl hareket etmelidir?**",
+  "dogru": [
+   "İptal davasını inceleyebilir, yürütmeyi durduramaz."
+  ],
+  "yanlis": [
+   "Savaş hâli bulunmadığı için yürütmeyi durdurabilir.",
+   "Görevlendirme sürdükçe iptal davasını da reddetmelidir.",
+   "İdarenin savunmasını aldıktan sonra yürütmeyi durdurabilir.",
+   "İptal davasını olağanüstü hâl sonuna kadar ertelemelidir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 20/C maddesi bu görevi üstlenenlerin naklen atanmasına ilişkin davalarda yürütmeyi durdurma kararı verilmesini engeller. Bu yasak savaş hâlinden bağımsızdır. İptal isteminin esastan incelenmesine engel oluşturmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 20/C – (Ek:24/6/2021-7329/16 md.) 1. Bu madde; Millî Savunma Bakanlığı kadrolarında çalışan kamu görevlileri ile 25/6/2019 tarihli ve 7179 sayılı Askeralma Kanunu kapsamında askerlik hizmetini yerine getiren yedek subaylar ve yedek astsubaylar ile erbaş ve erleri ilgilendiren ve askerî hizmete ilişkin idari işlem ve eylemlerden doğan uyuşmazlıklar hakkında uygulanır. (Ek cümle:30/6/2022-7415/8 md.) Bu uyuşmazlıkların çözümünde ilgilinin görev yaptığı yerin idari yargı yetkisi yönünden bağlı olduğu bölge idare mahkemesinin bulunduğu yerdeki idare mahkemesi yetkilidir. 4. Savaş hâlinde yürütmenin durdurulmasına karar verilemez. 5. Olağanüstü hâller sebebiyle alınan tedbirlerin uygulanmasında görevlendirilenlerin naklen atanmalarına ilişkin iptal davalarında, yürütmenin durdurulmasına karar verilemez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86011"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0106",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 20/C",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "20/C"
+   }
+  ],
+  "soru": "Yüksek Askerî Şûra bir subayı kadrosuzluk nedeniyle emekliye ayırmış, başka bir subayın ise disiplin gerekçesiyle meslekten çıkarılarak ilişiğinin kesilmesine karar vermiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre bu iki kararın yargısal denetimi hakkında hangisi doğrudur?**",
+  "dogru": [
+   "Disiplin nedeniyle ilişik kesme yargı denetimine açıktır."
+  ],
+  "yanlis": [
+   "Kadrosuzluk nedeniyle emeklilik yargı denetimine açıktır.",
+   "İki işlem de ilişik kestiği için yargı denetimine açıktır.",
+   "Şûra kararı olmaları iki işlemi de yargı denetimi dışında tutar.",
+   "Disiplin nedeniyle çıkarma terfi işlemleriyle aynı istisnaya girer."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 20/C maddesi Şûranın ilişik kesme kararlarının yargısal denetimine izin verirken kadrosuzluk nedeniyle emekliliği istisna tutar. Disiplin gerekçesiyle meslekten çıkarma bu istisnaya girmez. İki işlemin de hizmet ilişkisini sona erdirmesi aynı sonuca bağlanmalarını gerektirmez.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 20/C – (Ek:24/6/2021-7329/16 md.) 1. Bu madde; Millî Savunma Bakanlığı kadrolarında çalışan kamu görevlileri ile 25/6/2019 tarihli ve 7179 sayılı Askeralma Kanunu kapsamında askerlik hizmetini yerine getiren yedek subaylar ve yedek astsubaylar ile erbaş ve erleri ilgilendiren ve askerî hizmete ilişkin idari işlem ve eylemlerden doğan uyuşmazlıklar hakkında uygulanır. (Ek cümle:30/6/2022-7415/8 md.) Bu uyuşmazlıkların çözümünde ilgilinin görev yaptığı yerin idari yargı yetkisi yönünden bağlı olduğu bölge idare mahkemesinin bulunduğu yerdeki idare mahkemesi yetkilidir. 6. Yüksek Askerî Şûranın terfi işlemleri ile kadrosuzluk nedeniyle emekliye ayırma işlemleri hariç her türlü ilişik kesme kararlarına karşı yargı yolu açıktır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86012"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0107",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 23, 24",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "23"
+   },
+   {
+    "kanun": "2577",
+    "madde": "24"
+   }
+  ],
+  "soru": "Danıştayda bir dava görüşülürken düşünce veren savcının ve tetkik hâkiminin adları ile soyadları tutanağa yazılmıştır. Karar taslağında da kimlikleri yer almakta, ancak düşüncelerine yer verilmemektedir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre karar taslağında hangi düzeltme yapılmalıdır?**",
+  "dogru": [
+   "Savcı ile tetkik hâkiminin düşünceleri eklenmelidir."
+  ],
+  "yanlis": [
+   "Başkanın ve üyelerin kişisel görüşleri eklenmelidir.",
+   "Savcının düşüncesi eklenip tetkik hâkiminin adı çıkarılmalıdır.",
+   "Tetkik hâkiminin düşüncesi eklenip savcının adı silinmelidir.",
+   "Tutanaktaki isimlere atıf yapılarak iki isim de çıkarılmalıdır."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 23. maddesi görüşme tutanağında ilgili kişilerin kimliklerinin gösterilmesini öngörür. Kararın içeriğini düzenleyen 24. madde ise Danıştayda bu iki görevlinin düşüncelerinin de yazılmasını gerektirir. Tutanakta adlarının bulunması karardaki eksikliği gidermez.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 23 – Her dava dosyası için görüşmelere katılan başkan ve üyelerin, Danıştayda düşünce veren savcının, tetkik hakiminin ve tarafların ad ve soyadlarını, incelenen dosya numarasını, kısaca dava konusunu ve verilen kararın neticesini, çoğunlukta ve azınlıkta bulunanları gösteren bir tutanak düzenlenir. Bu tutanaklar görüşmelere katılanlar tarafından aynı toplantıda imzalanır ve dosyalarında saklanır. Madde 24 – Kararlarda: c) (Değişik: 10/6/1994-4001/11 md.) Danıştayda görülen davalarda tetkik hakimi ve savcının ad ve soyadları ile düşünceleri, h) Kararı veren mahkeme başkan ve üyelerinin veya hakiminin ad ve soyadları ve imzaları ve varsa karşı oyları, Belirtilir. (Ek cümle: 8/7/2021-7331/4 md.) Kararlar, verildiği tarihten itibaren otuz gün içinde yazılır ve imzalanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86013"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0108",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 24",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "24"
+   }
+  ],
+  "soru": "Bir iptal davasının duruşmasına davacı bizzat, davalı idare ise vekili aracılığıyla katılmıştır. Karar taslağının taraf bilgileri bölümü tamdır. Duruşma bölümünde ise tek başına “Duruşma yapıldı.” ifadesi yer almaktadır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre duruşmaya katılım bilgisini tamamlamak için kimlerin ad ve soyadları belirtilmelidir?**",
+  "dogru": [
+   "Hazır bulunan davacı ile davalı idarenin vekilinin"
+  ],
+  "yanlis": [
+   "Davacı ile davalı idare adına işlemi imzalayan görevlinin",
+   "Davacı ile duruşma tutanağını düzenleyen görevlinin",
+   "Davalı vekili ile davalı idarenin en üst amirinin",
+   "Davalı vekili ile dava dosyasını inceleyen hâkimin"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 24. maddesi duruşmanın yapıldığını kaydetmenin yanında kimlerin hazır bulunduğunun da gösterilmesini ister. Davacı kendi adına, vekil ise idare adına katılmıştır. İşlemi imzalamış olmak tek başına duruşmaya katılımı göstermez.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 24 – Kararlarda: a) Tarafların ve varsa vekillerinin veya temsilcilerinin ad ve soyadları yahut unvanları ve adresleri, d) Duruşmalı davalarda duruşma yapılıp yapılmadığı, yapılmış ise hazır bulunan taraflar ve vekil veya temsilcilerinin ad ve soyadları, g) Kararın tarihi ve oybirliği ile mi, oyçokluğu ile mi verildiği, h) Kararı veren mahkeme başkan ve üyelerinin veya hakiminin ad ve soyadları ve imzaları ve varsa karşı oyları, ı) Kararı veren dairenin veya mahkemenin adı ve dosyanın esas ve karar numarası, Belirtilir. (Ek cümle: 8/7/2021-7331/4 md.) Kararlar, verildiği tarihten itibaren otuz gün içinde yazılır ve imzalanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86014"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0109",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 25",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "25"
+   }
+  ],
+  "soru": "Bir idare mahkemesinde kararın imzalı asılları ile mahkeme mührünü ve başkanın imzasını taşıyan tasdikli örnekler hazırlanmıştır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre kalem hangi dağıtımı yapmalıdır?**",
+  "dogru": [
+   "Asılları karar ve dava dosyalarına koyup tasdikli örnekleri taraflara tebliğ etmelidir."
+  ],
+  "yanlis": [
+   "Asılları taraflara tebliğ edip tasdikli örnekleri karar ve dava dosyalarına koymalıdır.",
+   "Asılları karar dosyasında saklayıp tasdikli örnekleri dava dosyasına ve taraflara ayırmalıdır.",
+   "Bir aslı dava dosyasına koyup diğerini davacıya, tasdikli örneği davalıya göndermelidir.",
+   "İki aslı dava dosyasına koyup tasdikli örnekleri karar dosyasına ve taraflara ayırmalıdır."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 25. maddesi imzalı asılların iki ayrı dosyada saklanmasını öngörür. Karar dosyası ile dava dosyasına birer asıl ayrılır. Taraflara ulaşması gereken belgeler ise mahkemece tasdik edilmiş örneklerdir.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 25 – Kararın mahkeme başkanı ve üyeleri veya hakimi tarafından imzalı asıllarından biri, karar dosyasına, diğeri de dava dosyasına konur; mahkeme mührü ve başkan yahut hakim, Danıştayda daire veya kurul başkanı veya görevlendireceği bir üye imzasıyla tasdikli birer örneği de taraflara tebliğ edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86016"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0110",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 21",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "21"
+   }
+  ],
+  "soru": "Mahkeme, davacının daha önce sunmasına imkân bulunmayan iki belgeyi kabul etmiştir. İlk belge duruşmadan önce dosyaya girmiş, ikincisi duruşmada sunulmuştur. Davalı ikinci belgeye hemen cevap verebileceğini bildirmiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre belgelerin davalıya tebliği konusunda nasıl işlem yapılır?**",
+  "dogru": [
+   "İlk belge tebliğ edilir, ikinci belge ayrıca tebliğ edilmez."
+  ],
+  "yanlis": [
+   "İki belge de geç sunulduğu için ayrı ayrı tebliğ edilir.",
+   "İkinci belge tebliğ edilir, ilk belge dosyada tutulmakla yetinilir.",
+   "İki belge de kabul edildiğinden ayrıca tebligat yapılmaz.",
+   "İlk belge dosyada saklanır, ikinci belge karar ile birlikte tebliğ edilir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 21. maddesi sonradan kabul edilen belgenin karşı tarafa bildirilmesini kural olarak zorunlu tutar. Duruşmada sunulan ikinci belgeye hemen cevap verilebilmesi ayrıca tebliğ ihtiyacını kaldırır. Bu beyan duruşmadan önce sunulmuş ilk belgeyi kapsamaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 21 – Dilekçeler ve savunmalarla birlikte verilmeyen belgeler, bunların vaktinde ibraz edilmelerine imkan bulunmadığına mahkemece kanaat getirilirse, kabul ve diğer tarafa tebliğ edilir. Bu belgeler duruşmada ibraz edilir ve diğer taraf cevabını hemen verebileceğini beyan eder veya cevap vermeye lüzum görmezse, ayrıca tebliğ edilmez.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0111",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 23, 24",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "23"
+   },
+   {
+    "kanun": "2577",
+    "madde": "24"
+   }
+  ],
+  "soru": "Bir heyet davayı karara bağlamıştır. Başkan, görüşme tutanağının imzalanmasını gerekçeli kararın yazılacağı haftaya bırakmayı önermiştir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre tutanak ile kararın imzalanması için hangi takvim uygulanır?**",
+  "dogru": [
+   "Tutanak aynı toplantıda, karar verildiği tarihten itibaren otuz gün içinde imzalanır."
+  ],
+  "yanlis": [
+   "Tutanağın imzası da kararın imzası gibi otuz günlük süre dolana kadar ertelenebilir.",
+   "Tutanak izleyen toplantıda, karar verildiği tarihten itibaren otuz gün içinde imzalanır.",
+   "Karar aynı toplantıda, tutanak ise kararın tebliğinden itibaren on beş gün içinde imzalanır.",
+   "Tutanak ve karar birlikte, kararın verildiği toplantıda imzalanmak zorundadır."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 23. maddesi görüşmeye katılanların tutanağı toplantı sona ermeden imzalamasını gerektirir. Kanunun 24. maddesindeki otuz günlük süre kararın yazılıp imzalanması içindir. Bu süre tutanağı imzalamayı sonraki haftaya bırakma yetkisi vermez.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 23 – Her dava dosyası için görüşmelere katılan başkan ve üyelerin, Danıştayda düşünce veren savcının, tetkik hakiminin ve tarafların ad ve soyadlarını, incelenen dosya numarasını, kısaca dava konusunu ve verilen kararın neticesini, çoğunlukta ve azınlıkta bulunanları gösteren bir tutanak düzenlenir. Bu tutanaklar görüşmelere katılanlar tarafından aynı toplantıda imzalanır ve dosyalarında saklanır. Madde 24 – Kararlarda: Belirtilir. (Ek cümle: 8/7/2021-7331/4 md.) Kararlar, verildiği tarihten itibaren otuz gün içinde yazılır ve imzalanır.",
   "kaynakTuru": "ozgun-uretim",
   "uretenModel": "gpt-6-codex",
   "pasif": true,
