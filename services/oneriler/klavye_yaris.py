@@ -363,7 +363,14 @@ def register_klavye_yaris(app, db, limited):
                 return dolu
         with db() as conn:
             ad = gorunen_adlar(conn, [kimlik])[kimlik]
-        yanit = jsonify(ad=ad, sifatlar=SECILEN_SIFATLAR, isimler=SECILEN_ADLAR, unvanlar=SECILEN_UNVANLAR)
+        # Tarayıcı kimliği ve sıralama anahtarı düello servisine gönderilmez.
+        ek = {}
+        anahtar = os.getenv('DUELLO_AD_ANAHTARI', '')
+        if len(anahtar) >= 32:
+            oyuncu = hmac.new(anahtar.encode(), ('oyuncu:' + kimlik).encode(), hashlib.sha256).hexdigest()
+            bilet = json.dumps([oyuncu, ad, int(time.time()) + 900], separators=(',', ':'))
+            ek['duello'] = bilet + '.' + hmac.new(anahtar.encode(), bilet.encode(), hashlib.sha256).hexdigest()
+        yanit = jsonify(ad=ad, sifatlar=SECILEN_SIFATLAR, isimler=SECILEN_ADLAR, unvanlar=SECILEN_UNVANLAR, **ek)
         yanit.headers['Cache-Control'] = 'private, no-store'
         return yanit
 

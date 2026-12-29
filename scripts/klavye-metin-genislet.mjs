@@ -321,6 +321,9 @@ async function main() {
     })),
   });
 
+  // Çalışma setlerinin eklenme tarihi ilan tarihi değildir. Metin indekslerini koru.
+  const ilan = g => ['PGM', 'CTE', 'HSK'].includes(g.kurum) ? g.tarih || '' : '';
+  gruplar.sort((a, b) => ilan(b).localeCompare(ilan(a)));
   const toplamMetin = gruplar.reduce((a, g) => a + g.ogeler.length, 0);
   const ozet = {
     toplamMetin,

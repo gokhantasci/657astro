@@ -1,4 +1,5 @@
 ---
+import OnParmakEller from '../../../components/OnParmakEller.astro';
 import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
 import GenelSohbet from '../../../components/GenelSohbet.astro';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
@@ -159,6 +160,14 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 
       <!-- Sağ: Koda Göre Katıl + Açık Düello Davetleri -->
       <div class="du-side">
+        <section class="panel du-card" aria-label="Çevrimiçi oyuncular">
+          <div class="op-ph"><span>Çevrimiçi oyuncular</span><label><input type="checkbox" data-du-izin checked /> Davet al</label></div>
+          <div class="du-body">
+            <div id="duOnline">Çevrimiçi listeye bağlanılıyor…</div>
+            <small class="du-muted">Seçtiğiniz metin ve süreyle iki kişilik düello başlatın. Davet 60 saniye geçerli.</small>
+            <p class="du-err" id="duDavetHata" role="status" hidden></p>
+          </div>
+        </section>
         <div class="panel du-card">
           <div class="op-ph"><span>Davet Koduyla Katıl</span><small>🔒 PIN destekli</small></div>
           <div class="du-body">
@@ -333,6 +342,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
                       <option value="sinav" selected>Sınav Modu</option>
                       <option value="satirici">Satır İçi (Dar)</option>
                     </select>
+                    <OnParmakEller dugme="du-ph-btn" />
                     <button type="button" class="du-ph-btn" id="rmRaceSoundBtn" title="Geri sayım / klavye sesi">🔊</button>
                   </div>
                 </div>
@@ -574,6 +584,10 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   @keyframes duPop { 0% { transform: scale(1); } 25% { transform: scale(1.06); } 100% { transform: scale(1); } }
   @media (max-width: 900px) { .du-root .du-grid, .du-root .du-row2, .du-root .du-row3, .du-root .du-room-layout { grid-template-columns: 1fr; } }
   /* Genel sohbet görünür dursun: genişte sağ sütunda davetlerin altında, telefonda formun üstünde. */
+  .du-root #duOnline { max-height:260px;overflow:auto;font-size:14px; }
+  .du-root #duOnline > div { display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0; }
+  .du-root #duOnline strong { overflow-wrap:anywhere; }
+  .du-root #duOnline button { flex:none; }
   .du-root #duLobbyView { grid-template-rows: auto 1fr; }
   .du-root #duLobbyView > .du-card:first-child { grid-column: 1; grid-row: 1 / span 2; }
   .du-root #duLobbyView > .du-side { grid-column: 2; grid-row: 1; }
@@ -589,6 +603,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 <script>
   import { GECMIS_KAYIT_SINIRI } from '../../../lib/onparmak-gecmis-yedek';
   import { hataliCalismaKaydet } from '../../../lib/klavye-hatali-kelimeler';
+  import { elRehberi } from '../../../scripts/on-parmak-eller';
+  import { adBileti } from '../../../scripts/on-parmak-meydan';
   import { yanlisKelimeSayisi } from '../../../lib/klavye-kelime-gruplari';
   import { telemetriHataOzetKaydet } from '../../../lib/onparmak-telemetri';
 
@@ -618,6 +634,16 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 
   const saveProfile = () => localStorage.setItem('657:duello:profil', JSON.stringify({ name: nameEl.value.trim(), avatar: myAvatar, color: myColor }));
   saveProfile();
+  function siteAdi(ad:string) {
+    nameEl.value = ad;
+    nameEl.readOnly = true;
+    nameEl.title = 'Adınızı üst menüden değiştirebilirsiniz.';
+  }
+  try {
+    const ad = sessionStorage.getItem('657:op-siralama-adi');
+    if (ad) siteAdi(ad);
+  } catch {}
+  document.addEventListener('op:oyuncu', e => siteAdi((e as CustomEvent<string>).detail));
 
   const avHost = document.getElementById('duAvatars')!;
   const colHost = document.getElementById('duColors')!;
@@ -959,7 +985,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(code)}/join`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: nm, avatar: myAvatar, color: myColor, clientId: myClientId, pin: pin.trim() }),
+        body: JSON.stringify({ name: nm, avatar: myAvatar, color: myColor, clientId: myClientId, pin: pin.trim(), bilet:adBileti() }),
       });
       const data = await r.json();
       if (!r.ok || !data.ok) {
@@ -1126,6 +1152,17 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   // Düello Motoru (tam özellik: canlı oda, bot, sohbet, canlı pist, playback, analiz)
   interface Player { id: string; name: string; avatar: string; color?: string; isBot: boolean; botWpm?: number; progress: number; wpm: number; rawWpm: number; acc: number; errors: number; words: number; wrongWords?: number | null; team?: string | null; timeline: { t: number; pos: number; wpm: number; err: number; acc: number }[]; }
   let room: any = null;
+  const yarisGiris = document.querySelector<HTMLTextAreaElement>('#rmInput')!;
+  const eller = elRehberi(document.getElementById('rmRaceBox')!,yarisGiris);
+  function odaDuzeni(): 'q'|'e'|'f' {
+    const duzen = String(room?.layout).toLowerCase();
+    return duzen === 'e' || duzen === 'q' ? duzen : 'f';
+  }
+  yarisGiris.addEventListener('beforeinput',e=>{
+    const tus = (e as InputEvent).data;
+    if (!room || tus?.length!==1) return;
+    eller.say(tus,room.showColors===false ? undefined : room.text[yarisGiris.selectionStart]===tus,odaDuzeni());
+  });
   let tickTimer: number | null = null;
   let pbTimer: number | null = null;
 
@@ -1196,7 +1233,9 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     chatEl.scrollTop = chatEl.scrollHeight;
   }
 
-  document.getElementById('duCreateBtn')?.addEventListener('click', async () => {
+  const davetHata = document.getElementById('duDavetHata')!;
+  async function odaOlustur(hedef?:string) {
+    davetHata.hidden = true;
     const nm = nameEl.value.trim() || 'Kâtip';
     saveProfile();
     const isPunct = (document.getElementById('duPunct') as HTMLInputElement).checked;
@@ -1204,6 +1243,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     const text = isPunct ? rawText : normalizeImlasiz(rawText);
     if (text.length < 20) return alert('Lütfen geçerli bir metin girin.');
     const payload = {
+      hedef, bilet:adBileti(),
       title: (document.getElementById('duTitle') as HTMLInputElement).value.trim() || 'Düello',
       pin: (document.getElementById('duPin') as HTMLInputElement).value.trim(),
       hostName: nm,
@@ -1243,7 +1283,14 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         refreshRooms();
         return;
       }
-    } catch {}
+      if (hedef) throw Error(data.error || 'Davet gönderilemedi.');
+    } catch (e) {
+      if (hedef) {
+        davetHata.textContent = e instanceof Error && !(e instanceof TypeError) ? e.message : 'Davet gönderilemedi. Bağlantıyı kontrol edin.';
+        davetHata.hidden = false;
+        return;
+      }
+    }
 
     // Sunucu yoksa yerel bot modu
     isRemoteRoom = false;
@@ -1268,7 +1315,25 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     };
     syncLiveSettingsInputs();
     renderRoom();
+  }
+  document.getElementById('duCreateBtn')?.addEventListener('click', () => void odaOlustur());
+  document.getElementById('duOnline')?.addEventListener('click', async e => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-hedef]');
+    if (!btn?.dataset.hedef) return;
+    btn.disabled = true;
+    try { await odaOlustur(btn.dataset.hedef); } finally { btn.disabled = false; }
   });
+  document.addEventListener('op:davet-kabul', e => void joinRoomByCode((e as CustomEvent<string>).detail));
+  const kabul = new URLSearchParams(location.search).get('kabul');
+  if (kabul && /^[A-Z0-9]{4,10}$/.test(kabul)) {
+    const katil = () => {
+      if (!adBileti()) return;
+      history.replaceState(null,'',location.pathname);
+      void joinRoomByCode(kabul);
+    };
+    if (adBileti()) katil();
+    else document.addEventListener('op:oyuncu', katil, {once:true});
+  }
 
   document.querySelectorAll('[data-bot]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -1393,6 +1458,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   });
 
   function startLocalRace() {
+    eller.sifirla();
     if (!room) return;
     room.status = 'racing';
     room.startedAt = Date.now();
@@ -1428,6 +1494,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   }
 
   function renderPrompt(val: string) {
+    if (room) eller.goster(room.text[val.length] || '',odaDuzeni());
     if (!room) return;
     let html = '', err = 0;
     const showColors = room.showColors !== false;

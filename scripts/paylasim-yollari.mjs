@@ -1,4 +1,5 @@
 import { yerelOkunma } from './yerel-okunma.mjs';
+import { request as yerelIstek } from 'node:http';
 import {readFileSync, writeFileSync, existsSync, mkdirSync, statSync} from 'node:fs';
 import { gysAdaletYoluMu, gysEskiProfilHedefi, gysKisiselGirisMi } from '../src/lib/gys-profil-yolu.mjs';
 
@@ -50,6 +51,24 @@ function gysProfilOnizleme(req, res, next) {
 }
 
 export function devMiddlewareKur(server) {
+  // Astro statik sayfalarda sorguyu kaldırmadan önce oda kodunu koru.
+  function onparmakYerel(req, res, next) {
+    if (/^\/_657-servis\/api\/klavye\/ad\/?$/.test(req.url) && req.method === 'POST' && req.headers.host?.endsWith(':48127')) {
+      const istek = yerelIstek({ hostname:'127.0.0.1', port:48128, path:'/api/klavye/ad', method:'POST',
+        headers: { 'Content-Type':'application/json', Origin:req.headers.origin || '' }, timeout:3000 }, yanit => {
+        res.writeHead(yanit.statusCode, { 'Content-Type':'application/json', 'Cache-Control':'no-store' });
+        yanit.pipe(res);
+      });
+      istek.on('timeout', () => istek.destroy());
+      istek.on('error', () => { if (!res.headersSent) res.writeHead(503); res.end('{}'); });
+      req.pipe(istek);
+      return;
+    }
+    if (!/^\/duello\/?(?:\?|$)/.test(req.url || '')) return next();
+    res.writeHead(302, { Location: '/on-parmak-app/duello/' + new URL(req.url, 'http://localhost').search });
+    res.end();
+  }
+  server.middlewares.use(onparmakYerel);
   const yerelIstekler = new Set();
   const okunma = yerelOkunma();
   const yollar = paylasimYollari();
@@ -61,6 +80,7 @@ export function devMiddlewareKur(server) {
       server.middlewares.stack[origIdx].handle = function devTrailingSlashWrapper(req, res, next) {
         const rawUrl = req.url || '/';
         const [yol, sorgu] = rawUrl.split('?');
+        if (yol === '/_657-servis/api/klavye/ad' && req.method === 'POST' && req.headers.host?.endsWith(':48127')) return onparmakYerel(req,res,next);
         // Allow the original file and previously cached slash redirects in local previews.
         if (/^\/(?:gys-|onparmak-)?manifest\.webmanifest\/?$/.test(yol)) {
           req.url = rawUrl.replace(/\.webmanifest\/(?=\?|$)/, '.webmanifest');

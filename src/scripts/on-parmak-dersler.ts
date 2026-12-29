@@ -3,6 +3,7 @@ import { aracKullanildi } from './hesaplama-sayaci';
 import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
 import { platformSayacYenile } from './platform-sayac';
 import { gunlukTusSay } from '../lib/onparmak-gunluk';
+import { elRehberi } from './on-parmak-eller';
 import { tercihKaydet, tercihOku, zayifTuslarV2Kaydet } from '../lib/onparmak-depo';
 import { hataliCalismaKaydet } from '../lib/klavye-hatali-kelimeler';
 import { kronometreSesiCal, sesProfiliOku, tusVurusSesiCal } from '../lib/onparmak-ses';
@@ -627,6 +628,7 @@ if (root) {
   const elSesToggle = root.querySelector<HTMLButtonElement>('[data-d-ses-toggle]');
   const elSaatToggle = root.querySelector<HTMLButtonElement>('[data-d-saat-toggle]');
   const elSahne = root.querySelector<HTMLElement>('[data-d-sahne]')!;
+  const eller = elRehberi(elSahne,elGiris);
   const elTamEkranBtn = root.querySelector<HTMLButtonElement>('[data-d-tamekran]');
   let fallbackTamEkran = false;
   let tamEkranaGiren = false;
@@ -1069,6 +1071,7 @@ if (root) {
   function siradakiVurgula() {
     elKb.querySelectorAll('.is-next, .is-modifier').forEach((e) => e.classList.remove('is-next', 'is-modifier'));
     const ch = aktifMetin[konum];
+    eller.goster(ch || '',duzen);
     elParmakIsaretleri.forEach((isaret) => isaret.classList.remove('is-aktif', 'is-yardimci'));
     elElRehberi.hidden = !ch || !sanalKlavyeAcik;
     if (!ch) return;
@@ -1235,6 +1238,7 @@ if (root) {
     turUzantisi = kayit?.deneme ?? 0;
     ozelPratik = false;
     konum = 0;
+    eller.sifirla();
     hata = 0;
     hataliKonumlar.clear();
     baslangic = 0;
@@ -1290,6 +1294,7 @@ if (root) {
     sonVurusMs = simdiMs;
 
     const beklenen = aktifMetin[konum];
+    eller.say(son,beklenen === undefined ? undefined : son === beklenen,duzen);
     gunlukTusSay(localStorage, beklenen === undefined ? undefined : son === beklenen);
     if (gecikmeMs >= 15 && gecikmeMs <= 2000 && beklenen) {
       dersVuruslar.push({
@@ -1479,6 +1484,7 @@ if (root) {
     ozelPratik = true;
     aktifMetin = bloklar.join(' ');
     konum = 0;
+    eller.sifirla();
     hata = 0;
     hataliKonumlar.clear();
     baslangic = 0;
@@ -1539,6 +1545,7 @@ if (root) {
   function tamEkranArayuzGuncelle() {
     const aktif = tamEkranAktifMi();
     elSahne.classList.toggle('is-tamekran', fallbackTamEkran);
+    eller.yenile();
     if (elTamEkranBtn) {
       elTamEkranBtn.setAttribute('aria-pressed', String(aktif));
       elTamEkranBtn.classList.toggle('dr-tamekran-btn--aktif', aktif);

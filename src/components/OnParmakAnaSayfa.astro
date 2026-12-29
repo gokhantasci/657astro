@@ -3,6 +3,8 @@ import OnParmakMetinLiderlik from './OnParmakMetinLiderlik.astro';
 import OnParmakLiderlikKartlari from './OnParmakLiderlikKartlari.astro';
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import klavyeOzet from '../data/klavye-ozet.json';
+import { arsivYolu } from '../lib/onparmak-arsiv-sayfalari';
+const sonIlan = klavyeOzet.gruplar.find(g => arsivYolu(g.id));
 import { CALISMA_METNI, SINAV_METNI } from '../lib/onparmak-metin-sayilari';
 import OnParmakAktif from './OnParmakAktif.astro';
 import { ayarlar } from '../lib/settings';
@@ -12,7 +14,7 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../lib/onparmak-nav';
 const site = ayarlar.site.url;
 const onparmakAnahtarlari = hizmetAnahtarKelimeleri('onparmak');
 const title = '10 Parmak Klavye Çalışması ve Kâtiplik Sınavı (F, Q, E) | onparmak.657.com.tr';
-const description = `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2026 tüm katiplik metinleri (${SINAV_METNI} sınav, ${CALISMA_METNI} çalışma metni), F/Q/E on parmak çalışma dersleri ve hız testi.`;
+const description = `Adalet Bakanlığı zabıt katibi, icra katibi ve CTE on parmak klavye sınavı simülatörü. 2019–2027 tüm katiplik metinleri (${SINAV_METNI} sınav, ${CALISMA_METNI} çalışma metni), F/Q/E on parmak çalışma dersleri ve hız testi.`;
 
 const jsonLd = [
   {
@@ -73,6 +75,10 @@ const jsonLd = [
   </header>
 
   <div class="container page" data-op-ana>
+    {sonIlan && <a class="op-son-ilan panel" href={arsivYolu(sonIlan.id)}>
+      <strong>{sonIlan.baslik} <time data-sinav-kalan={sonIlan.id} hidden></time></strong>
+      <span>{sonIlan.adet} metinle çalış →</span>
+    </a>}
     <OnParmakAktif />
     <section class="panel op-plan" data-op-plan aria-labelledby="op-plan-baslik">
       <div class="op-ph">
@@ -289,7 +295,7 @@ const jsonLd = [
         <section class="panel" aria-label="Resmî sınav metinleri arşivi">
           <div class="op-ph">
             <span>Resmî sınav metinleri</span>
-            <small>2019–2026</small>
+            <small>2019–2027</small>
           </div>
           <div class="op-arsiv-card__body">
             <p>Adalet Bakanlığı PGM, CTE ve HSK’nın yayımladığı {SINAV_METNI} sınav metni ve {CALISMA_METNI} çalışma metni.</p>
@@ -352,6 +358,22 @@ const jsonLd = [
 </SubdomainLayout>
 
 <style>
+.op-son-ilan {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 16px;
+  padding:14px 18px;
+  margin-bottom:16px;
+  color:var(--accent, currentColor);
+  text-decoration:none;
+}
+.op-son-ilan span {font-weight:700}
+.op-son-ilan time {display:inline-block;margin-inline-start:.65rem;color:var(--op-accent);font-weight:600}
+.op-son-ilan time[hidden]{display:none}
+@media(max-width:640px){.op-son-ilan time{display:block;margin:.25rem 0 0}}
+.op-son-ilan:hover span, .op-son-ilan:focus-visible span {text-decoration:underline}
 .op-sayac-wrap {
   position: relative;
   margin-bottom: 18px;
