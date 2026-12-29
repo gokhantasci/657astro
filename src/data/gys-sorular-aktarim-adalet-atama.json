@@ -3072,5 +3072,571 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-atama-077",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 37",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "37"
+   }
+  ],
+  "soru": "Başka bir kurumdan nakil başvurularını inceleyen görevli, bütün adaylar için on yıl kamu hizmeti aramış ve aynı genel koşulları idare memurluğu ile infaz koruma memurluğuna da uygulamıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre genel nakil koşullarının kapsamı bakımından hangi düzeltme yapılmalıdır?**",
+  "dogru": [
+   "İdare ve infaz koruma memurları kapsam dışıdır, on yıl aranmaz."
+  ],
+  "yanlis": [
+   "On yıl şartı korunmalı, iki unvan da genel hükmün dışında tutulmalıdır.",
+   "On yıl şartı kaldırılmalı, iki unvan da genel nakil hükmüne alınmalıdır.",
+   "On yıl şartı korunmalı, idare memurluğu genel hükmün kapsamına alınmalıdır.",
+   "On yıl yerine beş yıl aranmalı, iki unvana da bu süre uygulanmalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 37. maddesi her aday için on yıllık kamu hizmeti şartı koymaz. İdare memurları ve infaz koruma memurları bu maddedeki genel düzenlemenin dışında kalır. Bu ayrım tek başına iki unvana bütün atama yollarının kapalı olduğunu göstermez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 37 – İdare memurları ile infaz koruma memurları hariç bu Yönetmelik kapsamındaki kadrolara başka kurumlardan naklen veya açıktan yeniden atanabilmek için, a) (Mülga:RG-9/5/2006-26163) b) Muvafakat alınmış olması, c) Bütün sicil raporları not ortalamasının iyi olması, d) (Mülga:RG-16/4/2008-26849) e) (Mülga:RG-9/5/2006-26163) f) (Mülga:RG-30/5/2025-32915) g) Bu Yönetmelikte belirtilen şartları taşıması, h) (Değişik:RG-9/5/2006-26163)Cezaevi öğretmenliği için bu Yönetmeliğin 6 ncı maddesinin birinci fıkrasının (17) numaralı bendinin (a) alt bendinde sayılan şartları taşıyor olması, gerekir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85489",
+   "KS:85491"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-078",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 37",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "37"
+   }
+  ],
+  "soru": "Önceden zabıt kâtipliği kadrosunda çalışmış bir lise mezunu aynı kadroya açıktan yeniden atanmak istemektedir. Görevli, öğrenim koşulunu ilk kez atanacak bir aday gibi incelemiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre eski zabıt kâtibi için hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Lise mezunu olması yeterlidir."
+  ],
+  "yanlis": [
+   "Ön lisans diploması sunması gerekir.",
+   "Lise mezuniyeti beş yıllık hizmetle birlikte yeterlidir.",
+   "Lisans diploması yoksa yeniden başvuru yapamaz.",
+   "Lise diploması ancak uygulamalı sınavı geçerse yeterlidir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 37. maddesinin son fıkrası, zabıt kâtipliği deneyimi bulunan adayın aynı kadroya açıktan dönüşünü düzenler. Aday liseyi bitirdiği için öğrenim koşulunu karşılar. Bu başvuruda 6. maddenin altıncı bendindeki şartlar yeniden aranmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Daha önce zabıt kâtipliği kadrosunda çalışmış olanların, zabıt kâtipliği kadrosuna açıktan yeniden atanabilmeleri için, bu Yönetmeliğin 6 ncı maddesinin 6 ncı bendindeki şartlar aranmadan, en az lise veya dengi okul mezunu olmaları yeterli kabul edilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85490"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-079",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 38",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "38"
+   }
+  ],
+  "soru": "Cezaevi muhasebe yetkilisi kadrosu için iki dosya inceleniyor. İlk aday 5018 sayılı Kanun kapsamında mesleki eğitimi başarmış ancak henüz sertifika almamıştır. İkinci aday başka bir kurumda saymandır ve ceza infaz kurumunda görev için aranan koşulları taşımaktadır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre eğitim yoluyla atama ile kurumlar arası nakil bakımından hangisi doğrudur?**",
+  "dogru": [
+   "İlk adayın sertifikası eksiktir, sayman naklen atanabilir."
+  ],
+  "yanlis": [
+   "Eğitimi başarmak ilk aday için yeterlidir, sayman naklen atanabilir.",
+   "İlk adayın sertifikası eksiktir, sayman ancak vekâleten atanabilir.",
+   "İlk adayın eğitimi yeterlidir, saymanın kurumundan ayrılması gerekir.",
+   "İlk aday sertifikasız atanabilir, başka kurumdan sayman nakli yapılamaz."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 38. maddesinin ilk fıkrasında eğitim başarısının sertifikayla belgelenmesi aranır. Üçüncü fıkra ise başka bir kurumda sayman olarak çalışan kişiye gerekli personel koşullarını taşıyorsa nakil imkânı verir. İlk dosyadaki sertifika eksikliği ikinci dosyayı engellemez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 38 – (Ek birinci fıkra:RG-9/5/2006-26163) 5018 sayılı Kamu Mali Yönetimi ve Kontrolü Kanununa göre Maliye Bakanlığınca görevin niteliği dikkate alınarak mesleki konularda eğitime tabi tutulan ve bu eğitimi başarı ile tamamlayıp sertifika alanlar arasından aynı kanunda belirtilen usul ve esaslar çerçevesinde atama yapılır. Bakanlık dışındaki kurumlarda çalışan saymanlar, bu Yönetmelikte belirtilen ceza infaz kurumları ile tutukevlerinde görev yapacak personelde aranacak şartları taşımaları kaydı ile cezaevi (Değişik ibare:RG-9/5/2006-26163) muhasebe yetkilisi kadrosuna naklen atanabilirler. Ceza infaz kurumları ile tutukevleri (Değişik ibare:RG-9/5/2006-26163) muhasebe yetkilisi kadrolarına, isteğiyle görevden ayrılanlar hariç, açıktan veya saymanlık dışında başka bir görevden naklen atama yapılamaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85492",
+   "KS:85493"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-080",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 38, 39",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "38"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "39"
+   }
+  ],
+  "soru": "Bir cezaevinde gerekli koşulları sağlayan ambar memurunun boş muhasebe yetkilisi kadrosuna vekâleten atanması planlanıyor. Müdürlük teşkilatı ve idare memuru bulunmayan başka bir cezaevinde ise idare memurluğuna vekâleten atama yapılacaktır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre ilk işlemde teklifi yapan ve ikinci işlemi onaylayan makamlar __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Cumhuriyet başsavcılığı ve Adalet Bakanlığı"
+  ],
+  "yanlis": [
+   "Cezaevi müdürü ve Cumhuriyet başsavcılığı",
+   "Adalet komisyonu ve Ceza ve Tevkifevleri Genel Müdürlüğü",
+   "Cumhuriyet başsavcılığı ve adalet komisyonu",
+   "Cezaevi müdürü ve Adalet Bakanlığı"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 38. maddesi muhasebe yetkilisine vekâlette cezaevi müdürüne görüş bildirme, Cumhuriyet başsavcılığına teklif yapma görevi verir. 39. madde uyarınca ikinci dosyayı Bakanlık onayı tamamlar. İlk dosyada müdürün görüş vermesi teklif yetkisini ona geçirmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik ibare: RG-19/6/2025-32931) 28/10/2005 tarihli ve 25980 sayılı Resmî Gazete’de yayımlanan Ceza ve Tevkifevleri Genel Müdürlüğü Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği uyarınca görevde yükselme eğitimine çağrılma şartlarını taşıyan cezaevi kâtibi, infaz ve koruma başmemuru, infaz ve koruma memuru veya ambar memurları; cezaevi müdürünün görüşü ve Cumhuriyet başsavcılığının teklifi ile 657 sayılı Devlet Memurları Kanununun 86 ve 175 inci maddeleri uyarınca, boş bulunan (Değişik ibare:RG-9/5/2006-26163) muhasebe yetkilisi kadrosuna Bakanlık tarafından vekâleten atanabilirler. Müdürlük teşkilâtı ve idare memuru bulunmayan ceza infaz kurumları ve tutukevlerine idare memurluğuna vekaleten atama işlemi Bakanlık onayı ile tamamlanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85494"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-06-19"
+ },
+ {
+  "id": "akt-adalet-atama-081",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 40, 45",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "40"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "45"
+   }
+  ],
+  "soru": "Ataması adalet komisyonunca teklif edilen bir memurun aynı düzeydeki başka bir unvana nakli için gereken şartlar sağlanmış ve ilgili komisyon uygun görüş vermiştir. İşlem görevde yükselme ve unvan değişikliği yönetmeliklerinin kapsamı dışındadır. İkinci dosya ise aynı yargı çevresinde unvan ve sınıf korunarak yapılan olağan nakle ilişkindir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre iki karar Bakanlığa hangi amaçlarla gönderilir?**",
+  "dogru": [
+   "İlk karar onay, ikinci karar kayıt için gönderilir."
+  ],
+  "yanlis": [
+   "İlk karar kayıt, ikinci karar onay için gönderilir.",
+   "İki karar da Bakanlık onayı alınmak üzere gönderilir.",
+   "İki karar da onay aranmadan kayıtlara işlenmek üzere gönderilir.",
+   "İlk karar görüş, ikinci karar onay için gönderilir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 40. maddesi aynı düzeyde olsa bile unvan değişikliğinde komisyonun uygun görüşünden sonra Bakanlık onayı arar. 45. madde kapsamındaki ikinci karar ise kayıt amacıyla gönderilir. Kararın Bakanlığa iletilmesi tek başına onay gerektiğini göstermez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Mülga ibare: RG-19/6/2025-32931) Adalet Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği ile (Mülga ibare: RG-19/6/2025-32931) Ceza ve Tevkifevleri Genel Müdürlüğü Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği kapsamı dışında kalan; memurluk ve zâbıt katipliği ile veri hazırlama ve kontrol işletmenliği, cezaevi kâtipliği ile ambar memurluğu gibi aynı düzey görev olarak kabul edilen unvanlar arası atamalarda, bu Yönetmelikte belirtilen şartların bulunması hâlinde, atamaları adalet komisyonlarınca teklif edilenler için ilgili komisyonun uygun görüşü üzerine Bakanlık onayıyla unvan değişikliği yapılmak suretiyle naklen atama yapılabilir. Madde 45 – Adalet komisyonlarınca yargı çevresi içinde unvan veya sınıf değişikliği olmadan yapılan naklen atama ve kademe ilerlemesi ve derece yükselmesine ilişkin verilen kararlar (Ek ibare:RG-9/5/2006-26163) izin ve aslî memurluğa atanmaya ilişkin kararlar Bakanlık onayına tâbi olmayıp Bakanlıktaki kayıtlara işlenmek üzere ilgilinin dilekçesi ve hizmet cetveli ile birlikte ilgisine göre Personel Genel Müdürlüğüne veya Ceza ve Tevkifevleri Genel Müdürlüğüne gönderilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85495",
+   "KS:85502"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-06-19"
+ },
+ {
+  "id": "akt-adalet-atama-082",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 41",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "41"
+   }
+  ],
+  "soru": "Denetimli serbestlik müdürlüğünde görevini başarıyla sürdüren bir memura bulunduğu yerde başka bir iş için ihtiyaç duyulmaktadır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu ihtiyacı karşılamak için hangi işlem yapılabilir?**",
+  "dogru": [
+   "Unvan, kadro, sınıf ve maaşı korunarak geçici görevlendirme yapılabilir."
+  ],
+  "yanlis": [
+   "Maaşı ve sınıfı korunup kadrosu değiştirilerek geçici görevlendirme yapılabilir.",
+   "Kadro ve maaşı korunup unvanı değiştirilerek geçici görevlendirme yapılabilir.",
+   "Mevcut unvan ve kadrosu korunarak maaşı yeni işe göre azaltılabilir.",
+   "Geçici görevlendirme için önce mevcut işinde başarısız olduğu saptanmalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 41. maddesinin ilk fıkrasında ihtiyaç duyulması başlı başına bir görevlendirme nedenidir. Başarılı memurun da aynı yerde başka bir işi geçici olarak yürütmesi mümkündür. Bu işlem unvanı, kadroyu, sınıfı veya maaşı değiştirme yetkisi vermez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Ceza infaz kurumları ve tutukevleri ile denetimli serbestlik (Mülga ibare:RG-2/4/2013-28606) (…) müdürlüklerinde çalışan memurların bulundukları görevde başarısız olmaları veya o görevi yapmalarında sakınca görülmesi veya ihtiyaç duyulması veya başarılı olup da diğer şartlardan birini veya birkaçını taşımamaları hâllerinde aynı unvan, kadro, sınıf ve maaşını muhafaza etmek kaydıyla bulundukları yerde başka bir görevi yürütmek üzere geçici görevlendirilmeleri veya başka bir yere bu maksatla atamaları yapılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85496"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-083",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 41",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "41"
+   }
+  ],
+  "soru": "Bir ceza infaz kurumu personeli geçici olarak adliyede, bir diğeri ise ihtiyaç nedeniyle mülhakat dışındaki başka bir ceza infaz kurumunda çalışacaktır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre Ceza ve Tevkifevleri Genel Müdürlüğünün bu işlemlerdeki rolü __sırasıyla__ nedir?**",
+  "dogru": [
+   "İlkinde uygun görüş verir, ikincisinde Bakanlık oluruna teklif sunar."
+  ],
+  "yanlis": [
+   "İlkinde Bakanlık oluruna teklif sunar, ikincisinde uygun görüş verir.",
+   "İki işlemde de uygun görüş verir ve ayrıca Bakanlık oluruna gerek kalmaz.",
+   "İlkinde komisyonun teklifini onaylar, ikincisinde Bakanlığa görüş bildirir.",
+   "İki işlemde de Cumhuriyet başsavcılığının teklifini onaylayarak işlemi tamamlar."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 41. maddesinin ikinci fıkrası adliyedeki geçici görev için Genel Müdürlüğün uygun görüşünü arar. Üçüncü fıkradaki mülhakat dışı görevde Genel Müdürlük teklif yapar ve Bakanlık olur verir. Bu nedenle ikinci dosyada uygun görüşle yetinilemez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Ceza infaz kurumları ve (Değişik ibare:RG-14/7/2012-28353) tutukevleri ile denetimli serbestlik (Mülga ibare:RG-2/4/2013-28606) (…) müdürlüklerinde görev yapan personel, Ceza ve Tevkifevleri Genel Müdürlüğü’nün uygun görüşü alındıktan sonra adliyelerde geçici olarak görevlendirilebilir. Ceza infaz kurumları ve tutukevleri personeli, Ceza ve Tevkifevleri Genel Müdürlüğü ve ihtiyaç duyulması hâlinde mülhakat dışı ceza infaz kurumları ile tutukevlerinde, Ceza ve Tevkifevleri Genel Müdürlüğünün teklifi ve Bakanlık oluru ile geçici olarak görevlendirilebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85497"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-084",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 42",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "42"
+   }
+  ],
+  "soru": "Bakanlık onayına sunulan kadro planında merkezden taşraya bir kadro ayrılması, bir taşra kadrosunun başka bir taşra birimine tahsisi ve bir taşra kadrosunun merkeze alınması öngörülmektedir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre planda hangi düzeltme yapılmalıdır?**",
+  "dogru": [
+   "Taşra için tahsis edilmiş kadro merkeze alınmamalıdır."
+  ],
+  "yanlis": [
+   "Merkez kadrosunun taşraya tahsisi plandan çıkarılmalıdır.",
+   "İki taşra birimi arasındaki tahsis plandan çıkarılmalıdır.",
+   "Merkezden taşraya ve taşradan başka bir taşra birimine tahsis çıkarılmalıdır.",
+   "Üç işlem de Bakanlık onayına sunulmak üzere planda tutulmalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 42. maddesi taşra için ayrılan kadroların merkeze aktarılmasını yasaklar. Bakanlık onayı merkezden taşraya veya taşradan başka bir taşra birimine tahsis için yeterlidir. Tahsisin yönü değiştiğinde onayın hukuki sonucu da değişir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 42 – Taşra için tahsis edilmiş kadrolar merkeze alınamaz. Merkezdeki kadroların taşra teşkilâtına tahsisi ve taşra teşkilâtı kadrolarının başka yerlere tahsisi Bakanlık onayı ile yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85498"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-085",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 43",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "43"
+   }
+  ],
+  "soru": "Askerliğini tamamlayan bir memur terhisinden 24 gün sonra kurumuna dönmek için başvurmuştur. Kurum, başvurudan 20 gün sonra memuru göreve başlatmıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre başvuru ve göreve başlatma süreleri bakımından hangisi doğrudur?**",
+  "dogru": [
+   "Başvuru ve göreve başlatma otuzar gün içinde yapılmıştır."
+  ],
+  "yanlis": [
+   "Başvuru süresindedir, göreve başlatma terhisten itibaren otuz günü aşmıştır ve geçtir.",
+   "Başvuru on beş günlük süreyi aşmıştır, göreve başlatma süresindedir.",
+   "Başvuru süresindedir, kurumun on beş günlük başlatma süresi aşılmıştır.",
+   "Her iki işlem için de terhisten başlayan yirmi günlük süre aşılmıştır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 43. maddesi memura terhisten başlayarak otuz gün verir. Kurumun otuz günlük süresi ise memurun başvurduğu gün başlar. Toplam 44 gün geçmiş olsa da ilk işlem 24, ikinci işlem 20 gün içinde yapıldığından iki süre de korunmuştur.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 43 – Bu Yönetmelik kapsamında bulunup askerlik hizmetini yapmak üzere silah altına alınanlardan, askerlik görevini tamamlayıp memuriyete dönmek isteyenlerin terhis tarihinden itibaren 30 gün içinde ilgisine göre Bakanlık merkez ve taşra teşkilâtı ile bağlı kuruluşlarına başvurmaları ve başvurma tarihinden itibaren azamî otuz gün içinde göreve başlatılmaları zorunludur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85499",
+   "KS:85500"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-086",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 44, 45",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "44"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "45"
+   }
+  ],
+  "soru": "Adalet komisyonu bir adayın adaylık süresi sonunda başarısız sayılmasına, başka bir adayın ise asli memurluğa atanmasına karar vermiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre hangi karar Bakanlık onayına tabidir ve diğer karar hangi belgelerle kayda gönderilir?**",
+  "dogru": [
+   "Başarısızlık kararı onaya tabidir, diğerine dilekçe ve hizmet cetveli eklenir."
+  ],
+  "yanlis": [
+   "Asli memurluğa atama kararı onaya tabidir, diğerine dilekçe ve hizmet cetveli eklenir.",
+   "Başarısızlık kararı onaya tabidir, diğerine sicil özeti ile sınav sonuç belgesi eklenir.",
+   "Asli memurluğa atama kararı onaya tabidir, diğerine sicil özeti ile dilekçe eklenir.",
+   "Başarısızlık kararı onaya tabidir, diğerine sağlık kurulu raporu ve sicil özeti eklenir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 44. maddesine göre adaylık sonunda başarısızlık kararı onay gerektirir. 45. madde asli memurluğa atama kararını onaydan muaf tutar. Kayıt için ikinci kararla birlikte ilgilinin dilekçesi ve hizmet cetveli gönderilir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 44 – Adalet komisyonlarının; a) (Değişik:RG-9/5/2006-26163) 657 sayılı Kanunun 56 ve 57 nci maddelerine göre; adaylık devresi içinde göreve son verme, adaylık süresinin sonunda başarısız sayılma kararları, onaylanmak üzere ilgisine göre, Personel Genel Müdürlüğüne veya Ceza ve Tevkifevleri Genel Müdürlüğüne gönderilir. Yukarıda sayılan adalet komisyonu kararları Bakanlıkça onaylanmadıkça ilgilinin görevi ile ilişkisi kesilmez ve yeni görevine başlatılamaz. Madde 45 – Adalet komisyonlarınca yargı çevresi içinde unvan veya sınıf değişikliği olmadan yapılan naklen atama ve kademe ilerlemesi ve derece yükselmesine ilişkin verilen kararlar (Ek ibare:RG-9/5/2006-26163) izin ve aslî memurluğa atanmaya ilişkin kararlar Bakanlık onayına tâbi olmayıp Bakanlıktaki kayıtlara işlenmek üzere ilgilinin dilekçesi ve hizmet cetveli ile birlikte ilgisine göre Personel Genel Müdürlüğüne veya Ceza ve Tevkifevleri Genel Müdürlüğüne gönderilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85501"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-087",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 46, 47",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "46"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "47"
+   }
+  ],
+  "soru": "Bir adli teşkilat kapatılmıştır. Personel için mevcut komisyonun merkez ve mülhakatı dışındaki görev yerleri değerlendirilmektedir. Hazırlanan listede kadro ve ihtiyaç bilgileri bulunmakta, sicil durumu yer almamaktadır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre resen atama yetkisi kimdedir ve listeye hangi ölçüt eklenmelidir?**",
+  "dogru": [
+   "Adalet Bakanlığı ve ilgilinin sicil durumu"
+  ],
+  "yanlis": [
+   "Adalet komisyonu ve ilgilinin sicil durumu",
+   "Adalet Bakanlığı ve ilgilinin nüfusa kayıtlı olduğu yer",
+   "Cumhuriyet başsavcılığı ve ilgilinin toplam kıdemi",
+   "Adalet komisyonu ve ilgilinin son görev yerindeki hizmet süresi"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 46. maddesi komisyon merkezi ve mülhakatı dışındaki nakil yetkisini Bakanlığa verir. Komisyonun teklif sunabilmesi atamayı onun yapacağı anlamına gelmez. 47. maddeye göre kapanma hâlinde Bakanlık kadro ve ihtiyacın yanında personelin sicilini de değerlendirir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 46 – 2802 sayılı Hâkimler ve Savcılar Kanununun 114 üncü maddesine göre personelin ilgili adalet komisyonlarının teklifi üzerine veya gerekli görülmesi hâlinde bulundukları komisyon merkez ve mülhakatı dışında bir göreve naklen atama yetkisi resen Adalet Bakanlığına aittir. Madde 47 – Adlî teşkilât veya ceza infaz kurumları ve tutukevlerinin kapatılması halinde bu yerlerde görevli personel, Bakanlıkça kadro, ihtiyaç ve ilgilinin sicil durumuna göre başka yerlere resen atanırlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85503",
+   "KS:85504"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-088",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği Ek Madde 1",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "Ek Madde 1"
+   }
+  ],
+  "soru": "Bir memur kendi engelliliğinin tedavisi için nakil talep etmiştir. Hizmet gereği atama ve bölge esasına ilişkin saklı hükümleri gerektiren bir durum yoktur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre yer seçiminde ve engellilik devam ederken sonraki yer değişikliğinde hangi esaslar uygulanır?**",
+  "dogru": [
+   "Yer engelliliğe uygun olmalı, memurun isteği dışında değiştirilmemelidir."
+  ],
+  "yanlis": [
+   "Yer engelliliğe uygun olmalı, ilk toplu atama döneminde memur resen nakledilmelidir.",
+   "Yer tedaviye uygun olmalı, bir yıl geçince memurun isteği aranmadan değiştirilebilmelidir.",
+   "Yer hizmet kıdemine göre belirlenmeli, engellilik devam ederken memurun isteği aranmalıdır.",
+   "Yer nüfus kaydına göre belirlenmeli, tedavi başlar başlamaz memur resen nakledilmelidir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin Ek Madde 1 hükmü tedavi amacıyla istenen görev yerinin engellilik durumuna uygunluğunu esas alır. Olayda 29, 33 ve 34. maddelerdeki saklı hâller yoktur. Engellilik sürdüğü sürece toplu atama döneminin gelmesi memurun iradesi dışında nakil için gerekçe oluşturmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Memurun kendisinin veya birlikte yaşadığı eşi ve bakmakla yükümlü olduğu çocuklarının engellilik durumunun tedavisi sebebiyle naklen atanmayı talep etmesi halinde, naklen atama yapılacak yerin, memurun ve bu fıkra kapsamındaki yakınlarının engellilik durumuna uygun olması esastır. Engellilik durumu devam ettiği sürece isteği dışında memurun yeri değiştirilmez. Engellilik durumu ortadan kalkan memurlar hakkında bu Yönetmelikte yer alan diğer hükümler uygulanır. Bu maddenin uygulanmasında bu Yönetmeliğin 29, 33 ve 34 üncü madde hükümleri saklıdır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85505",
+   "KS:85508"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-089",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği Ek Madde 1",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "Ek Madde 1"
+   }
+  ],
+  "soru": "Bir memurun kendi sağlık kurulu raporunda engellilik oranı yüzde kırk olarak belirtilmiştir. Başka bir memur ise eşinin ağır engelli raporuna dayanarak nakil istemektedir. İdare toplu atama usulünü seçmiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre rapor koşulu ve yıllık işlem sayısı bakımından hangisi doğrudur?**",
+  "dogru": [
+   "İki memur da talepte bulunabilir, işlemler yılda iki kez yapılır."
+  ],
+  "yanlis": [
+   "İlk memur yüzde kırkı aşmadığı için başvuramaz, işlemler yılda iki kez yapılır.",
+   "İki memur da talepte bulunabilir, işlemler yılda bir kez yapılır.",
+   "İkinci memur kendisi engelli olmadığı için başvuramaz, işlemler yılda iki kez yapılır.",
+   "İki memur da talepte bulunabilir, işlemler yılda üç kez yapılır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin Ek Madde 1 hükmünde memurun kendi raporu için yüzde kırk alt sınırdır. Eşi ağır engelli raporuna sahip memur da bu nedenle başvurabilir. Toplu usul seçildiğinde yılda iki kez işlem yapılır. Talep hakkı belirli bir kadroya atanma garantisi vermez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "İlgili mevzuatına göre alınan sağlık kurulu raporunda en az yüzde kırk oranında engelli olduğu belirtilen memurlar ile ağır engelli raporlu eşi veya bakmakla yükümlü olduğu birinci derece kan hısımları bulunan memurlar engellilik durumundan kaynaklanan gerekçelere dayalı olarak naklen atanma talebinde bulunabilir. Bu kapsamdaki talepler bu Yönetmelikte yer alan kısıtlayıcı hükümlere tabi olmaksızın kadro imkanları ve teşkilat yapısı dikkate alınarak karşılanır. (Ek üçüncü fıkra:RG-30/6/2018-30464) Bu madde kapsamındaki naklen atamalarda 22 nci maddenin beşinci fıkrasındaki toplu atama usulü de uygulanabilir. Toplu atama usulü uygulanması durumunda naklen atama işlemleri yılda iki kez gerçekleştirilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85506",
+   "KS:85507"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-090",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 48",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "48"
+   }
+  ],
+  "soru": "Bakanlık kayıtlarıyla karşılaştırılacak yıllık listeye personelin unvanı, öğrenimi ve kadrosu yazılmış ancak boş kadrolar eklenmemiştir. Birimde ayrıca görev yeri değişikliklerini yıllık listede göstermekle yetinme önerisi gündemdedir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre listenin kapsamı ve personel bilgi sistemi için hangi işlem uygundur?**",
+  "dogru": [
+   "Boş kadrolar listeye eklenmeli, görev yeri değişiklikleri UYAP’a işlenmelidir."
+  ],
+  "yanlis": [
+   "Boş kadrolar listeden çıkarılmalı, görev yeri değişiklikleri UYAP’a işlenmelidir.",
+   "Boş kadrolar listeye eklenmeli, görev yeri değişiklikleri için yıllık liste yeterli görülmelidir.",
+   "Boş kadrolar ayrı bir çizelgede tutulmalı, UYAP’a personelin ilk görev yeri yazılmalıdır.",
+   "Liste dolu kadrolarla sınırlandırılmalı, değişiklikler personelin özlük dosyasında tutulmalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 48. maddesi şubat sonunda bildirilen listede ilgili yerdeki münhal kadroların da gösterilmesini ister. Personelin görev yeri ve birimindeki değişiklikler ayrıca UYAP personel bilgi sistemine kaydedilir. Yıllık liste bu kayıt yükümlülüğünü karşılamaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 48 – Adalet komisyonları ile Adlî Tıp Kurumu Başkanlığına bağlı olarak çalışan personelin görev yaptığı yer, adı soyadı, unvanı, tahsili, kadrosu, kazanılmış hak aylık derecesi ile o yerdeki münhal kadroları gösterir liste, bağlı olduğu Cumhuriyet başsavcılığı, bölge idare mahkemesi başkanlığı veya Adlî Tıp Kurumu Başkanlığınca Bakanlık kayıtlarıyla karşılaştırılmak üzere her yıl (Değişik ibare:RG-9/5/2006-26163) Şubat ayı sonunda ilgisine göre Personel Genel Müdürlüğüne veya Ceza ve Tevkifevleri Genel Müdürlüğüne bildirilir. (Ek cümle:RG-14/7/2012-28353) Ayrıca, personelin görev yaptığı yer ve birimi ile tüm özlük bilgileri Ulusal Yargı Ağı Projesinde (UYAP) tutulan personel bilgi sistemine ilgisine göre Bakanlık, bağlı kuruluş veya adalet komisyonlarınca girilir ve bu bilgilerdeki değişiklikler sisteme işlenir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

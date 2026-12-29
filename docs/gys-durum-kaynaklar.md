@@ -10,6 +10,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 - 29.12.2026 · Atama ve nakil çalışması sonrasında etkin sayı 18.065 olarak kaldı.
 
+- 29.12.2026 · Atama ve nakil çalışması sonrasında etkin sayı 18.065 olarak kaldı.
+
 - 29.12.2026 · Devlet teşkilatı ve hizmet gereği atama çalışmasında etkin sayı 18.065 olarak kaldı.
 
 - 29.12.2026 · Devlet teşkilatı aktarımı sonrası etkin soru sayısı 18.065 olarak kaldı.
@@ -160,6 +162,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 29.12.2026 · [KS 85489–85508 incelemesi](gys-daimi/2026-12-29-atama-85489-85508.md) tamamlandı. 20 kaynak 13 uyarlamada birleşti. Özgün 090 dahil 14 yeni aday pasif.
+
 - 29.12.2026 · [KS 85468–85488 incelemesi](gys-daimi/2026-12-29-atama-85468-85488.md) tamamlandı. KS 85479 kaynakta yok. 20 kaynak 13 uyarlamada birleşti. Özgün 076 dahil 14 yeni aday pasif.
 
 - 29.12.2026 · [KS 85448–85467 incelemesi](gys-daimi/2026-12-29-cbk-atama-85448-85467.md) tamamlandı. 17 kaynak 11 uyarlamada birleşti. Üçü mevcut sorularla eşleşti. Özgün soru dahil 12 yeni aday pasif.
@@ -304,6 +308,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 29.12.2026 · KS 85509–85528 ile devam et. akt-adalet-atama-077–090 bağımsız inceleme bekliyor. eh-adl-01633–01644 ek madde bağlantılarını ayrıca kontrol et.
 
 - 29.12.2026 · KS 85489–85508 ile devam et. akt-adalet-atama-063–076 farklı modelin incelemesini bekliyor.
 
@@ -456,6 +462,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 29.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula çıktıları önceki turla aynı kaldı.
 
 - 29.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula çıktıları önceki turla aynı kaldı.
 
