@@ -7,9 +7,13 @@ def check(dist,client,port):
     def serve(route):
         req=route.request
         url=urlsplit(req.url)
-        if url.netloc=='duello.657.com.tr' and url.path.startswith('/api/'):
+        if url.scheme=='https' and url.netloc=='duello.657.com.tr' and url.path.startswith('/api/'):
             dest=f'http://127.0.0.1:{port}'+url.path+'?'+url.query
-            resp=route.fetch(url=dest,headers={'Origin':origin,'Content-Type':'application/json'},max_redirects=0)
+            headers={'Origin':origin,'Content-Type':'application/json'}
+            token=req.header_value('x-room-token')
+            if token and url.path.startswith('/api/rooms/'):
+                headers['X-Room-Token']=token
+            resp=route.fetch(url=dest,headers=headers,max_redirects=0)
             if resp.status>=400: print('duello',url.path.split('/')[2],resp.status)
             return route.fulfill(response=resp)
         if url.netloc!='onparmak.657.com.tr':
@@ -59,5 +63,6 @@ def check(dist,client,port):
         assert len(code)==6 and code!='------'
         expect(b.locator('#rmCode')).to_have_text(code)
         expect(a.locator('#rmPlayersBadge')).to_contain_text('2 /',timeout=10000)
+        expect(b.locator('#rmPlayersBadge')).to_contain_text('2 /',timeout=10000)
         print('PASS browser challenge, accept and join same room')
         browser.close()
