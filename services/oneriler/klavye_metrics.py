@@ -6,7 +6,14 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from flask import request, jsonify, abort
 
-METIN_ID_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{1,32}:[0-9]{1,4}$')
+METIN_ID_RE = re.compile(
+    r'(?:[a-z0-9][a-z0-9_-]{1,32}:[0-9]{1,4}'
+    r'|oyun-(?:yagmur|jet|refleks|yaris|ngram|seviye):[fqe]'
+    r'|hiz-odak-tekrari:[fqe]'
+    r'|hiz-metin:[a-z0-9][a-z0-9_-]{1,32}:[0-9]{1,4}'
+    r'|hiz-grup:(?:hukuk|iller|yazim|uzun|zor|sik|ingilizce):(?:[0-9]{1,4}|custom)'
+    r'|hiz-(?:time|count|custom|free):custom)'
+)
 
 
 def register_klavye_metrics(app, db, limited):
@@ -31,7 +38,7 @@ def register_klavye_metrics(app, db, limited):
         year_start = today.replace(month=1, day=1).isoformat()
         return today.isoformat(), week_start, month_start, year_start
 
-    @app.route('/api/klavye-istatistik', methods=['GET', 'POST', 'OPTIONS'])
+    @app.route('/api/klavye-istatistik', strict_slashes=False, methods=['GET', 'POST', 'OPTIONS'])
     def klavye_stats():
         if request.method != 'GET' and request.headers.get('Origin') not in app.config['ORIGINS']:
             abort(403)
@@ -51,11 +58,13 @@ def register_klavye_metrics(app, db, limited):
             except (ValueError, TypeError, AttributeError):
                 abort(400)
             metin_id = data.get('metinId', '')
-            if not isinstance(metin_id, str) or not METIN_ID_RE.match(metin_id):
+            if not isinstance(metin_id, str) or not METIN_ID_RE.fullmatch(metin_id):
                 abort(400)
             hata_orani = data.get('hataOrani', 0)
             net = data.get('net', 0)
-            basarili = bool(data.get('basarili', False))
+            basarili = data.get('basarili', False)
+            if type(basarili) is not bool:
+                abort(400)
             if not isinstance(hata_orani, (int, float)) or isinstance(hata_orani, bool) or not 0 <= hata_orani <= 100:
                 abort(400)
             if type(net) is not int or not 0 <= net <= 2000:
@@ -125,5 +134,12 @@ def register_klavye_metrics(app, db, limited):
             enZorMetinler=en_zor[:15],
             toplamYazim=sum(x['toplam'] for x in en_zor),
             metinler=metinler if request.args.get('tum') == '1' else None,
+            donem={
+                'bugun': sum(x['bugun'] for x in en_zor),
+                'buHafta': sum(x['buHafta'] for x in en_zor),
+                'buAy': sum(x['buAy'] for x in en_zor),
+                'buYil': sum(x['buYil'] for x in en_zor),
+                'toplam': sum(x['toplam'] for x in en_zor),
+            },
             saatDilimi='Europe/Istanbul',
         )

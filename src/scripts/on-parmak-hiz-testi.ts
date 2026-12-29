@@ -488,6 +488,7 @@ if (root) {
     }
     run.target = run.turMetni;
     run.typed = '';
+    run.istekId = null;
     run.started = 0;
     run.backspaces = 0;
     run.hataliKelimeler.clear();
@@ -883,6 +884,10 @@ if (root) {
     run.active = false;
     const m = metrics();
     const yazilanKelime = m.typedText.split(/\s+/).filter(Boolean).length;
+    if (!yazilanKelime) {
+      renderSetup();
+      return;
+    }
     if (yazilanKelime > 0) void aracKullanildi('on-parmak-hiz-testi');
     // Kelime akışı stilinde her kelime boşlukla onaylanır; onaylananlar kendi sonucuyla sayılır.
     const yanlisKelime = m.acc === null ? null : run.wordsState

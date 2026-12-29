@@ -7,7 +7,7 @@ import { tercihKaydet, tercihOku, zayifTuslarV2Oku } from '../lib/onparmak-depo'
 import { hataliCalismaKaydet } from '../lib/klavye-hatali-kelimeler';
 import { telemetriHataOzetKaydet } from '../lib/onparmak-telemetri';
 import { platformSayacYenile } from './platform-sayac';
-import { yazmaBaslangicKaydet } from '../lib/onparmak-istatistik';
+import { yazmaBaslangicKaydet, yazmaSonucGuncelle } from '../lib/onparmak-istatistik';
 
 type OyunTuru = 'yagmur' | 'jet' | 'refleks' | 'yaris' | 'ngram' | 'seviye';
 type HavuzTuru = 'katiplik' | 'sik-turkce' | 'zor-turkce';
@@ -229,6 +229,8 @@ if (root) {
     }
   }
 
+  let oyunIstekId: string | null = null;
+  let oyunMetinId = '';
   function oyunuBitir(baslik = 'Oyun Tamamlandı!') {
     eller.goster('',duzen);
     if (calisiyor && dogruAdet + yanlisAdet > 0) void aracKullanildi('on-parmak-oyunlar');
@@ -255,6 +257,14 @@ if (root) {
 
     const gecenSn = Math.max(1, Math.round((performance.now() - (oyunBaslangicMs || performance.now())) / 1000));
     const oyunDks = Math.round((dogruAdet / gecenSn) * 60);
+    const net = Math.max(0, dogruAdet - yanlisAdet);
+    const basarili = aktifOyun === 'seviye' ? seviyeGecildi : dogrulukPct >= 85 && dogruAdet >= 5;
+    if (toplam > 0 && oyunIstekId) {
+      yazmaSonucGuncelle(oyunIstekId, oyunMetinId, {
+        net, basarili, dks: oyunDks, dogruluk: dogrulukPct, hataOrani: 100 - dogrulukPct,
+      });
+    }
+    oyunIstekId = null;
     const zayifTuslar = [...oyunHataliTuslar.entries()].map(([tus, hataSayisi]) => ({ tus, hata: hataSayisi }));
     try {
       if (oyunDetay.length || zayifTuslar.length) {
@@ -282,13 +292,13 @@ if (root) {
           grup: 'Klavye Oyunları',
           metin: oyunAdlari[aktifOyun],
           sure: gecenSn,
-          net: Math.max(0, dogruAdet - yanlisAdet),
+          net,
           dogru: dogruAdet,
           hatali: yanlisAdet,
           atlanan: 0,
           dks: oyunDks,
           dogruluk: dogrulukPct,
-          basarili: aktifOyun === 'seviye' ? seviyeGecildi : dogrulukPct >= 85 && dogruAdet >= 5,
+          basarili,
           klavye: duzen,
           stil: 'klasik',
           tur: 'oyun',
@@ -521,7 +531,8 @@ if (root) {
     queueMicrotask(parmakGoster);
     donguyuDurdur();
     calisiyor = true;
-    yazmaBaslangicKaydet(`oyun-${aktifOyun}:${duzen}`);
+    oyunMetinId = `oyun-${aktifOyun}:${duzen}`;
+    oyunIstekId = yazmaBaslangicKaydet(oyunMetinId);
     puan = 0;
     kombo = 0;
     enYuksekKombo = 0;
