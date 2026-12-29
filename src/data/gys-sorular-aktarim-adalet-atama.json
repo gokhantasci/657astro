@@ -2512,5 +2512,565 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adalet-atama-063",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 30, 31",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "30"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "31"
+   }
+  ],
+  "soru": "Atamaları adalet komisyonunca teklif edilen iki memurdan biri mazeret bildirmeden unvan ve sınıfını koruyarak, diğeri sağlık mazeretiyle nakil istiyor. Görevli, sağlık kurulu raporu ile komisyonun muvafakat kararını hangi dosyalarda arayacağını inceliyor.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu iki belgenin dağılımı nasıl olmalıdır?**",
+  "dogru": [
+   "Rapor sağlık dosyasında, muvafakat kararı iki dosyada aranır."
+  ],
+  "yanlis": [
+   "Rapor iki dosyada, muvafakat kararı sağlık dosyasında aranır.",
+   "Rapor ve muvafakat kararı her iki nakil dosyasında da aranır.",
+   "Rapor sağlık dosyasında, muvafakat kararı mazeretsiz nakil dosyasında aranır.",
+   "Rapor mazeretsiz nakil dosyasında, muvafakat kararı iki dosyada aranır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 30. maddesi komisyonun teklif ettiği memur için muvafakat kararı ister. Sağlık nedeniyle nakli düzenleyen 31. maddenin (a) bendinde bu karara sağlık kurulu raporu eklenir. Sağlık raporunu mazeretsiz naklin de şartı saymak iki ayrı belge listesini karıştırır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 30 – Unvan ve sınıf değişikliği olmadan yapılan nakil taleplerinde istenecek belgeler: 1- Dilekçe, 2- Atamaları adalet komisyonlarınca teklif edilen memurlar için ilgili adalet komisyonunun muvafakat kararı, 3- Önceki atama kararlarıyla birlikte hizmet cetveli, 4- Adlî ve idarî soruşturma ve cezalar ile sair bilgileri kapsayan sicil özeti, 5- Ceza infaz kurumları ve tutukevleri (Ek ibare:RG-9/5/2006-26163) ile denetimli serbestlik (Mülga ibare:RG-2/4/2013-28606) (…) müdürlükleri personeli için son beş yıl, diğerleri için son üç yıla ait sicil ve denetim elemanı raporları, 6- Varsa disiplin cezalarına dair karar, iddianame veya kesinleşme şerhini içeren mahkeme kararı örnekleri, 7- Son iki yıl içerisindeki askerlik, aylıksız izin, raporlu ve açıkta geçen süreleri gösteren belge, istenir. Madde 31 – Ataması adalet komisyonlarınca teklif edilen memurların sağlık, (Değişik ibare:RG-21/11/2015-29539) aile birliği, can güvenliği ve hizmet gereği sebepleriyle yapılacak naklen atamalarında aşağıdaki belgeler istenir. a) Sağlık durumu nedeniyle naklen atamalarda istenecek belgeler; 1- Dilekçe, 2- Bağlı olduğu adalet komisyonunun muvafakat kararı, 3- Sağlık kurulu raporu, 4- Hizmet cetveli, 5- Adlî ve idarî soruşturma ve cezalar ile sair bilgileri kapsayan sicil özeti, 6- (Mülga:RG-2/4/2013-28606) 7- Varsa disiplin cezalarına dair karar, iddianame veya kesinleşme şerhini içeren mahkeme kararı örnekleri, 8- Son iki yıl içerisindeki askerlik, aylıksız izin, raporlu ve açıkta geçen süreleri gösteren belge,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85468",
+   "KS:85469"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-064",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 30, 31",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "30"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "31"
+   }
+  ],
+  "soru": "Ataması adalet komisyonunca teklif edilen bir memur aile birliği nedeniyle nakil istemiştir. Dosyada hizmet cetveli vardır. Görevli, önceki atama kararının eklenmediğini ve aile nüfus kayıt örneğinin bulunmadığını saptamıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre aile birliği için öngörülen belge listesine göre görevli hangi işlemi yapmalıdır?**",
+  "dogru": [
+   "Aile nüfus kayıt örneğini istemelidir."
+  ],
+  "yanlis": [
+   "Önceki atama kararını istemelidir.",
+   "Her iki belgeyi de dosyaya ekletmelidir.",
+   "Hizmet cetvelini yeterli görüp dosyayı tamam saymalıdır.",
+   "Hizmet cetveli yerine önceki atama kararını almalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 31. maddesinin (b) bendi aile nüfus kayıt örneği ile hizmet cetvelini ayrı belgeler olarak sayar. Hizmet cetveli dosyada olduğundan eksik olan nüfus kayıt örneğidir. Önceki atama kararlarını cetvele ekleme şartı 30. maddedeki genel listede yer alır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 30 – Unvan ve sınıf değişikliği olmadan yapılan nakil taleplerinde istenecek belgeler: 1- Dilekçe, 2- Atamaları adalet komisyonlarınca teklif edilen memurlar için ilgili adalet komisyonunun muvafakat kararı, 3- Önceki atama kararlarıyla birlikte hizmet cetveli, Madde 31 – Ataması adalet komisyonlarınca teklif edilen memurların sağlık, (Değişik ibare:RG-21/11/2015-29539) aile birliği, can güvenliği ve hizmet gereği sebepleriyle yapılacak naklen atamalarında aşağıdaki belgeler istenir. b) (Değişik ibare:RG-21/11/2015-29539) Aile birliği nedeniyle naklen atamalarda istenecek belgeler; 1- Dilekçe, 2- Bağlı olduğu adalet komisyonunun muvafakat kararı, 3- (Değişik:RG-21/11/2015-29539) Eşine ait görev belgesi ile eşinin çalıştığı meslek veya kurum itibariyle kendisinin bulunduğu yere veya yakınındaki bir bölgeye atanmasına imkân bulunmadığına dair belge; kamu personeli olmayan eş için ise, talep edilen yerde başvuru tarihi itibarıyla son iki yıl içinde 360 gün sosyal güvenlik priminin ödendiğine dair belge, 4- Aile nüfus kayıt örneği, 5- Hizmet cetveli, 6- Adlî ve idarî soruşturma ve cezalar ile sair bilgileri kapsayan sicil özeti,",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85470"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-065",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 33",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "33"
+   }
+  ],
+  "soru": "Bir sayman ve bir zabıt kâtibi nüfusa kayıtlı oldukları ilçeye nakil istemektedir. İlçenin toplam nüfusu bir milyonu aşmaktadır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bölge esasına bağlı nüfus kaydı yasağı bu talepleri nasıl etkiler?**",
+  "dogru": [
+   "Sayman için yasak sürer, zabıt kâtibine bölge esası uygulanmaz."
+  ],
+  "yanlis": [
+   "Nüfus bir milyonu aştığı için iki memur da kayıtlı oldukları ilçeye bu yasak yönünden atanabilir.",
+   "İki memur da aynı ilçeye kayıtlı oldukları için bölge yasağına tabidir.",
+   "Zabıt kâtibi için yasak sürer, saymana bölge esası uygulanmaz.",
+   "Sayman nüfus istisnasından yararlanır, zabıt kâtibi ise bölge yasağına tabidir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 33. maddesi saymanları bölge esasına tabi tutar, zabıt kâtiplerini bu gruba almaz. Nüfusun bir milyonu aşması saymanın nüfusa kayıtlı olduğu ilçedeki engeli kaldırmaz. Zabıt kâtibi açısından bu yasağın uygulanmaması kendiliğinden atanma hakkı doğurmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 33 – (Değişik birinci fıkra:RG-2/4/2013-28606) Ceza infaz kurumları ve tutukevleri müdürleri, denetimli serbestlik müdürleri, müdür yardımcıları, saymanlar ile infaz ve koruma başmemurları Ek-4’te gösterilen birinci, ikinci ve üçüncü bölgelerdeki müdürlük teşkilâtı olan ceza infaz kurumları ve denetimli serbestlik müdürlüklerine naklen atanarak bölge esasına göre çalışırlar. İnfaz ve koruma başmemurları, müdürlük teşkilâtı olmayan ceza infaz kurumlarında da çalışabilirler. Yukarıda sayılanlar dışındaki memurların naklen atanmalarında bölge esası uygulanmaz. Bölge esasına göre atamaya tâbi olanlar; a) Kendisinin (Mülga ibare:RG-9/5/2006-26163) (…) nüfusa kayıtlı olduğu il ve bu ile bağlı ilçelere, b) Nüfusa kayıtlı olmamakla birlikte, en az onbeş yıl müddetle devamlı olarak ikamet ettikleri veya hizmetini olumsuz yönde etkileyecek maddî ilişkisinin bulunduğu il veya ilçe ile ilçenin bağlı olduğu il ve ilçelerine, atanamazlar. Ancak (Değişik ibare:RG-21/11/2015-29539) nüfusa kayıtlı olduğu ilçe hariç olmak üzere toplam nüfusu bir milyonu aşan yerler bu hükmün dışındadır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85471",
+   "KS:85472"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-066",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 34",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "34"
+   }
+  ],
+  "soru": "Bir ceza infaz kurumu müdürü üçüncü bölgede beş yıl hizmet verdikten sonra ikinci bölgeye geçmiştir. Bir denetimli serbestlik müdürü de ikinci bölgede göreve başlamış, önceki bölgeden indirilecek fazla hizmeti bulunmamıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre ikinci bölgedeki zorunlu hizmeti tamamlamak için bu müdürler __sırasıyla__ kaç yıl çalışmalıdır?**",
+  "dogru": [
+   "Beş ve altı yıl"
+  ],
+  "yanlis": [
+   "Dört ve altı yıl",
+   "Altı ve altı yıl",
+   "Beş ve sekiz yıl",
+   "Dört ve beş yıl"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 34. maddesi üçüncü bölge için dört, ikinci bölge için altı yıl öngörür. İlk müdürün üçüncü bölgede fazladan çalıştığı bir yıl, ikinci bölgenin altı yılından düşülür. İkinci müdürün indirimi olmadığı için altı yılın tamamını çalışması gerekir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 34 – (Değişik birinci fıkra:RG-2/4/2013-28606) Ceza infaz kurumları ve tutukevleri müdürleri, denetimli serbestlik müdürleri, müdür yardımcıları, saymanlar ile infaz ve koruma başmemurları için en az hizmet süreleri; üçüncü bölgede dört, ikinci bölgede altı, birinci bölgede sekiz yıldır. İnfaz ve koruma başmemurlarının müdürlük teşkilatı bulunmayan ceza infaz kurumlarındaki görev süresi, üçüncü bölgedeki hizmet süresinden sayılır. Bölgelerde hizmet süresini bitirenler, sicilleri ile denetim elemanları raporlarının olumlu olması halinde, üst bölgelere atanmaya hak kazanırlar. Bulunduğu bölgedeki hizmet süresinden fazla geçen süreler, bir üst bölgedeki zorunlu hizmet süresinden indirilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85473",
+   "KS:85474"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-067",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 34",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "34"
+   }
+  ],
+  "soru": "Birinci bölgede görev yapan bir sayman ile bir infaz ve koruma başmemurunun göreve başlamasından bu yana sekiz yıl geçmiştir. Sayman bu dönemde altı ay aylıksız izin kullanmıştır. Başmemurun hizmetinde kesinti yoktur. İkisinin de önceki bölgelerden devreden fazla hizmeti bulunmamaktadır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre birinci bölgenin asgari hizmet süresi bakımından hangisi doğrudur?**",
+  "dogru": [
+   "Başmemur süreyi tamamlamıştır, saymanın altı ayı kalmıştır."
+  ],
+  "yanlis": [
+   "Sayman süreyi tamamlamıştır, başmemurun altı ayı kalmıştır.",
+   "İkisi de sekiz takvim yılını doldurduğu için süreyi tamamlamıştır.",
+   "İkisinin de birinci bölgede altışar ay daha çalışması gerekir.",
+   "Sayman süreyi tamamlamıştır, başmemurun iki yılı kalmıştır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 34. maddesi birinci bölgede her iki unvan için sekiz yıl hizmet arar. Aylıksız izin sayılmadığından saymanın hizmeti yedi yıl altı aydır. Başmemur kesintisiz çalışarak sekiz yılı tamamlamıştır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 34 – (Değişik birinci fıkra:RG-2/4/2013-28606) Ceza infaz kurumları ve tutukevleri müdürleri, denetimli serbestlik müdürleri, müdür yardımcıları, saymanlar ile infaz ve koruma başmemurları için en az hizmet süreleri; üçüncü bölgede dört, ikinci bölgede altı, birinci bölgede sekiz yıldır. İnfaz ve koruma başmemurlarının müdürlük teşkilatı bulunmayan ceza infaz kurumlarındaki görev süresi, üçüncü bölgedeki hizmet süresinden sayılır. Yılda toplam 90 günü geçen geçici görev süreleri, 657 sayılı Devlet Memurları Kanununun 143 üncü maddesi kapsamına girmeyen görevden uzakta geçen süreler ile aylıksız izin almak suretiyle geçirilen süreler bölge hizmetinden sayılmaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85475"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-068",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 34",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "34"
+   }
+  ],
+  "soru": "İlk ataması üçüncü bölge yerine ikinci bölgeye yapılan bir sayman burada yirmi ay çalışmıştır. Mazereti veya hizmet gereği atama nedeni bulunmayan sayman kendi isteğiyle üçüncü bölgeye geçmek istemektedir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre alt bölgeye atanabilmesi için süre koşulunu __en erken__ ne zaman sağlar?**",
+  "dogru": [
+   "İki yıl görev yaptığında, yani dört ay sonra"
+  ],
+  "yanlis": [
+   "Yirmi bir ay görev yaptığında, yani bir ay sonra",
+   "İki buçuk yıl görev yaptığında, yani on ay sonra",
+   "Üç yıl görev yaptığında, yani on altı ay sonra",
+   "Dört yıl görev yaptığında, yani yirmi sekiz ay sonra"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 34. maddesinin ikinci fıkrası üçüncü bölgede başlamayan personelin alt bölgeye geçişi için iki yıl arar. Yirmi ayı tamamlayan saymanın yirmi dört aya ulaşması için dört ay gerekir. İkinci bölgenin olağan hizmet süresini bitirmesi bu geçişin şartı değildir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Atamalar üçüncü bölgeden başlanmak suretiyle yapılır. Ancak herhangi bir sebeple bu bölgeye ataması yapılmayıp da, birinci veya ikinci bölgeye ataması yapılmış olanlar, bu bölgelerde en az iki yıl görev yaptıktan sonra alt bölgelere atanabilirler. Hizmet gereği ve mazerete dayalı atamalarda, zorunlu hizmet süreleri tamamlanmadan her zaman naklen atama yapılabilir. Hizmet gereği atamalar alt bölgelere de yapılabilir. Bölgelerden herhangi birinde iki yılını dolduranlar istekleri ile aynı veya alt seviyedeki bölgelere ya da Bakanlıkça resen aynı bölge seviyesinde başka bir yere atanabilirler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85476"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-069",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 34",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "34"
+   }
+  ],
+  "soru": "Asıl kadrosu birinci bölgede olan bir müdür aynı yıl içinde ikinci bölgede önce 55 gün, ardından 35 gün geçici görev yapmıştır. O yıl başka geçici görevi yoktur.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre bu çalışmalar bölge hizmetine nasıl yansır?**",
+  "dogru": [
+   "90 gün ikinci bölge hizmetine sayılır."
+  ],
+  "yanlis": [
+   "90 gün birinci bölge hizmetine sayılır.",
+   "55 gün birinci, 35 gün ikinci bölgeye sayılır.",
+   "55 gün ikinci, 35 gün birinci bölgeye sayılır.",
+   "90 güne ulaşıldığı için iki görev de hesap dışında kalır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 34. maddesinde yıllık sınırın aşılması için toplamın 90 günü geçmesi gerekir. İki görev tam 90 gün tuttuğu için sınır aşılmamıştır. Süreyi belirleyen geçici görev yeridir, bu yüzden ikinci bölgeye 90 gün yazılır.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Yılda toplam 90 günü geçen geçici görev süreleri, 657 sayılı Devlet Memurları Kanununun 143 üncü maddesi kapsamına girmeyen görevden uzakta geçen süreler ile aylıksız izin almak suretiyle geçirilen süreler bölge hizmetinden sayılmaz. Geçici görevlendirmelerde çalışılan süre, geçici görevli oldukları yere ait bölge hizmetinden sayılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85477",
+   "KS:85478"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-070",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 35",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "35"
+   }
+  ],
+  "soru": "Ceza infaz kurumları ve tutukevleri personeli eğitim merkezinde şube müdürlüğü için iki aday değerlendiriliyor. Deniz, denetimli serbestlik müdür yardımcılığında on yıl çalışmış ve altı yıl önce bir gizli raporda zayıf almıştır. Eren, ceza infaz kurumu müdürlüğünde on iki yıl çalışmış ve dört yıl önce bir gizli raporda zayıf almıştır. Diğer koşullar sağlanmıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre hizmet ve gizli rapor koşullarını birlikte kim sağlar?**",
+  "dogru": [
+   "Deniz, zayıf raporu son beş yılın dışında kaldığı için"
+  ],
+  "yanlis": [
+   "Eren, on yılı aşan hizmeti rapordaki zayıfı telafi ettiği için",
+   "İki aday da on yıllık hizmet süresini tamamladığı için",
+   "Eren, müdür yardımcılığı süresi hesaba katılmadığı için",
+   "Her iki aday da zayıf raporlarının üzerinden üç yıl geçtiği için"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 35. maddesi müdür yardımcılığında geçen on yılı yeterli görür. Gizli raporlarda son beş yıl incelendiğinden Deniz’in altı yıl önceki notu engel oluşturmaz. Eren’in dört yıl önceki zayıf notunu uzun hizmet süresi telafi etmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 35 – Ceza infaz kurumları ve tutukevleri personeli eğitim merkezlerinde şube müdürlüğüne atanabilmek için, a) (Değişik:RG-2/4/2013-28606) Ceza infaz kurumları ve tutukevleri veya denetimli serbestlik müdürlüklerinde en az on yıl müdür veya müdür yardımcısı olarak görev yapmış olmak, b) Tüm sicillerinin ortalaması ve son iki yıl sicili iyi olmak, c) Son beş yıl içinde uyarma hariç disiplin cezası almamış olmak, d) (Mülga:RG-9/5/2006-26163) e) Son beş yıl içinde denetim elemanlarınca düzenlenen gizli raporlarında zayıf almamış olmak gerekir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85480",
+   "KS:85482"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-071",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 35",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "35"
+   }
+  ],
+  "soru": "Ceza infaz kurumları ve tutukevleri personeli eğitim merkezinde şube müdürlüğüne atanma koşullarını sağlayan bir aday için Personel Genel Müdürünün teklifi ve Bakan onayıyla işlem yapılması planlanmıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre yetki yönünden hangi düzeltme yapılmalıdır?**",
+  "dogru": [
+   "Teklifi Ceza ve Tevkifevleri Genel Müdürü yapmalı, Bakan onaylamalıdır."
+  ],
+  "yanlis": [
+   "Teklifi Personel Genel Müdürü yapmalı, Ceza ve Tevkifevleri Genel Müdürü onaylamalıdır.",
+   "Teklifi Ceza ve Tevkifevleri Genel Müdürü yapmalı, Personel Genel Müdürü onaylamalıdır.",
+   "Teklifi eğitim merkezi müdürü yapmalı, Bakan onaylamalıdır.",
+   "Teklifi adalet komisyonu başkanı yapmalı, Ceza ve Tevkifevleri Genel Müdürü onaylamalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 35. maddesinin son fıkrası teklif yetkisini Ceza ve Tevkifevleri Genel Müdürüne verir. Taslaktaki Bakan onayı doğrudur. Adayın bütün koşulları taşıması Personel Genel Müdürüne teklif yetkisi kazandırmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 35 – Ceza infaz kurumları ve tutukevleri personeli eğitim merkezlerinde şube müdürlüğüne atanabilmek için, Bu koşulları taşıyanlar arasından Ceza ve Tevkifevleri Genel Müdürünün teklifi ve Bakan Onayı ile ceza infaz kurumları ve tutukevleri personeli eğitim merkezlerine şube müdürü ataması yapılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85481"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-072",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 36",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "36"
+   }
+  ],
+  "soru": "Daha önce denetimli serbestlik müdürlüğü görevinden kendi isteğiyle ayrılan bir kişi yeniden müdürlüğe başvurmuştur. Başka bir kamu kurumunda çalışan ve bu müdürlüklerde daha önce görev yapmamış bir yönetici de aynı kadroya nakil istemiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Eski müdür yeniden atanabilir, diğer kurumdan nakil yapılamaz."
+  ],
+  "yanlis": [
+   "Eski müdürün dönüşü yasaktır, başka kurumdan nakil yapılabilir.",
+   "İki aday da yöneticilik deneyimi nedeniyle naklen atanabilir.",
+   "Açıktan atama yasağı eski müdürün yeniden atanmasını da engeller.",
+   "Eski müdürün yeniden atanması zorunludur, diğer aday ise muvafakatle geçebilir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 36. maddesi başka kurumdan bu kadroya nakli yasaklar. Önceden müdürlük yapıp kendi isteğiyle ayrılan kişi için yeniden atanma imkânı saklıdır. Bu imkân başvurunun mutlaka kabul edileceği anlamına gelmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 36 – (Değişik birinci fıkra:RG-9/5/2006-26163) Ceza infaz kurumları ve tutukevleri müdürü ile denetimli serbestlik (Mülga ibare:RG-2/4/2013-28606) (…) müdürü kadrolarına açıktan ve başka kurumlardan naklen atama yapılamaz. Ancak ceza infaz kurumları ve tutukevlerinde müdür veya denetimli serbestlik (Mülga ibare:RG-6/5/2014-28992) (…) müdürü olarak görev yapmış ve kendi istekleriyle bu görevden ayrılmış olanlar yeniden müdür olarak atanabilirler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85483",
+   "KS:85484"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-073",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 36",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "36"
+   }
+  ],
+  "soru": "Müdürlük teşkilatı bulunan bir ceza infaz kurumunda birinci müdürün hizmetleri ve sicil durumu başarısız bulunmuştur. Kurumun yönetim kadrosu yeniden düzenlenecektir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre birinci müdür sayısı ile başarısız bulunan müdür için öngörülen görev __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Bir ve ikinci müdürlük"
+  ],
+  "yanlis": [
+   "İki ve ikinci müdürlük",
+   "Bir ve şube müdürlüğü",
+   "İhtiyaç kadar ve ikinci müdürlük",
+   "İki ve eğitim müdürlüğü"
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 36. maddesinin ikinci fıkrası birinci müdür sayısını bir olarak belirler. İhtiyaca göre sayısı değişebilen kadro ikinci müdürlüktür. Üçüncü fıkra başarısız bulunan birinci müdürün ikinci müdürlüğe atanmasına imkân verir.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Müdürlük teşkilâtı bulunan ceza ve infaz kurumları ile tutukevlerine bir adet birinci müdür ile yeteri kadar ikinci müdür atanır. İkinci müdürler arasından bu görevde en az iki yıl çalışmış olmaları şartıyla hizmetleri ve sicil durumlarına göre başarılı bulunanlar, Bakanlıkça birinci müdür olarak atanabilecekleri gibi, birinci müdürler arasından bu görevde kalmasında sakınca görülenler ile hizmetleri ve sicil durumlarına göre başarısız bulunanlar veya meslek onuruyla bağdaşmayan tutum ve davranış içerisinde olanlar, ikinci müdür olarak atanabilirler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85485",
+   "KS:85487"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-074",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 34, 36",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "34"
+   },
+   {
+    "kanun": "adalet-atama",
+    "madde": "36"
+   }
+  ],
+  "soru": "İkinci müdürlükte iki yılını tamamlayan ve hizmetleriyle sicili başarılı bulunan bir görevli ilk kez birinci müdürlüğe adaydır. Bakanlık birinci bölgede boş bir kadro belirlemiştir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre adayın kıdemi ve önerilen bölge hakkında hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Kıdem yeterlidir, ilk atama birinci bölgeye yapılamaz."
+  ],
+  "yanlis": [
+   "Kıdem yeterlidir, boş kadro varsa ilk atama birinci bölgeye yapılabilir.",
+   "Kıdem yeterlidir, başarı koşulu birinci bölgeye ilk atama için yeterlidir.",
+   "Kıdem yetersizdir, üç yıl dolunca ilk atama birinci bölgeye yapılabilir.",
+   "Kıdem yetersizdir, ilk atama için beş yıl ikinci müdürlük gerekir."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 36. maddesindeki iki yıllık kıdem ve başarı koşulları sağlanmıştır. Ancak 34. maddenin son fıkrası ilk kez birinci müdür olacak kişinin birinci bölgeye atanmasına izin vermez. Boş kadronun bulunması bölge kısıtını kaldırmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik onikinci fıkra:RG-2/4/2013-28606) Ceza infaz kurumu ve tutukevi ikinci müdürlüğünden ilk defa birinci müdür olarak atamalar ve denetimli serbestlik müdürlüklerine, 5402 sayılı Denetimli Serbestlik Hizmetleri Kanununun geçici 1 inci maddesinin ikinci fıkrası hariç olmak üzere müdür olarak atamalar üçüncü bölgelere yapılır. İhtiyaç halinde başarısı tespit edilen ve alt bölgelerdeki hizmetini tamamlayarak birinci ve ikinci bölgelerde görev yapan ikinci müdürler, ikinci bölgedeki birinci müdürlük görevine atanabilirler. Birinci bölgelerdeki birinci müdürlük ve denetimli serbestlik müdürlükleri görevlerine, ilk defa birinci müdür ve denetimli serbestlik müdürü olarak atama yapılamaz. İkinci müdürler arasından bu görevde en az iki yıl çalışmış olmaları şartıyla hizmetleri ve sicil durumlarına göre başarılı bulunanlar, Bakanlıkça birinci müdür olarak atanabilecekleri gibi, birinci müdürler arasından bu görevde kalmasında sakınca görülenler ile hizmetleri ve sicil durumlarına göre başarısız bulunanlar veya meslek onuruyla bağdaşmayan tutum ve davranış içerisinde olanlar, ikinci müdür olarak atanabilirler.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85486"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adalet-atama-075",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 37",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "37"
+   }
+  ],
+  "soru": "Başka bir kurumda çalışan memur, Adalet Bakanlığında idare memurluğu ve infaz koruma memurluğu dışındaki bir kadroya nakil istiyor. Bütün sicil raporlarının not ortalaması iyidir ve kadronun özel koşullarını sağlamaktadır. Kurumundan henüz muvafakat alınmamıştır.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre başvuruda hangi eksiklik giderilmelidir?**",
+  "dogru": [
+   "Muvafakat alınmalıdır."
+  ],
+  "yanlis": [
+   "Sicil ortalaması çok iyiye yükseltilmelidir.",
+   "Memur beş yıllık hizmetini belgelemelidir.",
+   "Yüksek lisans diploması sunulmalıdır.",
+   "Son iki sicil raporu yerine tek bir rapor sunulmalıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 37. maddesinde kurumlar arası nakil için muvafakat ile iyi sicil ortalaması ayrı şartlardır. Aday sicil şartını karşılamıştır. Kadroya özgü koşulları sağlaması kurumunun muvafakati yerine geçmez.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 37 – İdare memurları ile infaz koruma memurları hariç bu Yönetmelik kapsamındaki kadrolara başka kurumlardan naklen veya açıktan yeniden atanabilmek için, a) (Mülga:RG-9/5/2006-26163) b) Muvafakat alınmış olması, c) Bütün sicil raporları not ortalamasının iyi olması, d) (Mülga:RG-16/4/2008-26849) e) (Mülga:RG-9/5/2006-26163) f) (Mülga:RG-30/5/2025-32915) g) Bu Yönetmelikte belirtilen şartları taşıması, h) (Değişik:RG-9/5/2006-26163)Cezaevi öğretmenliği için bu Yönetmeliğin 6 ncı maddesinin birinci fıkrasının (17) numaralı bendinin (a) alt bendinde sayılan şartları taşıyor olması, gerekir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85488"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ],
+  "mevzuatDegisiklikTarihi": "2025-05-30"
+ },
+ {
+  "id": "akt-adalet-atama-076",
+  "kanun": "adalet-personel",
+  "bolum": "adalet:sinav-atama-nakil",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği m. 34",
+  "maddeler": [
+   {
+    "kanun": "adalet-atama",
+    "madde": "34"
+   }
+  ],
+  "soru": "İdare memuru kadrosuna açıktan atanacak bir kişi için birinci bölgedeki bir cezaevinde ihtiyaç tespit edilmiştir. İleride müdürlük teşkilatı bulunmayan bir ilçe ceza infaz kurumuna atanması da düşünülmektedir.\n\n**Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’ne göre ihtiyaç devam ederse ilk atama ve sonraki geçiş bakımından hangi yol mümkündür?**",
+  "dogru": [
+   "İlk atama birinci bölgeye, ilçeye geçiş orada iki yıl çalıştıktan sonra yapılabilir."
+  ],
+  "yanlis": [
+   "İlk atama birinci bölgeye, ilçeye geçiş orada bir yıl çalıştıktan sonra yapılabilir.",
+   "İlk atama üçüncü bölgeye yapılmalıdır, ilçeye geçiş için o bölgenin tüm hizmeti tamamlanmalıdır.",
+   "İlk atama ikinci bölgeye yapılmalıdır, ilçeye geçiş için bir yıllık çalışma yeterlidir.",
+   "İlk atama birinci bölgeye yapılabilir, ilçeye geçiş ise müdürlük teşkilatı kurulmasına bağlıdır."
+  ],
+  "aciklama": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği’nin 34. maddesinin on birinci fıkrası idare memurları için ihtiyaç hâlinde birinci bölgeye açıktan atamaya izin verir. Atandığı yerde iki yıl çalışan memur ihtiyaç varsa müdürlük teşkilatı bulunmayan ilçe kurumuna da atanabilir. İlk atamadaki ihtiyaç ikinci işlem için gereken süreyi kısaltmaz.",
+  "kaynak": "Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5015&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(Değişik onbirinci fıkra:RG-2/4/2013-28606) İdare memuru kadrosuna açıktan atamalar, ikinci veya üçüncü bölgedeki ceza infaz kurumları ve tutukevlerine yapılır. İhtiyaç halinde birinci bölgelerdeki cezaevlerine de atama yapılabilir. Atandıkları yerde en az iki yıl görev yapan idare memurları, ihtiyaç durumuna göre müdürlük teşkilâtı bulunmayan ilçe ceza infaz kurumu ve tutukevlerine atanabilirler.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
