@@ -273,6 +273,15 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   .my-kagit__ust { flex-wrap: wrap; }
 }
 
+@media screen {
+  .my-kagit { background: var(--op-panel); color: var(--op-fg); border-color: var(--op-line); }
+  .my-kagit__ust, .my-kagit__alt { border-color: var(--op-line); }
+  .my-kagit__meta h2 { color: var(--op-heading); }
+  .my-kagit__meta small, .my-kagit__alt { color: var(--op-muted); }
+  .my-kagit__govde { color: inherit; }
+  .my-kagit__adres { color: var(--op-accent); background: var(--op-bg); border-color: var(--op-line); }
+}
+
 @media print {
   @page { size: A4 portrait; margin: 14mm 16mm; }
   html, body.my-baski-sayfasi { background: #ffffff !important; color: #111111 !important; margin: 0 !important; padding: 0 !important; }

@@ -1,4 +1,5 @@
 ---
+import OnParmakEller from '../../../components/OnParmakEller.astro';
 import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
 import PlatformSayacSeridi from '../../../components/PlatformSayacSeridi.astro';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
@@ -73,6 +74,7 @@ const jsonLd = [
         </div>
 
         <div class="oyun-aksiyon">
+          <OnParmakEller dugme="btn btn--quiet btn--kucuk" />
           <button type="button" class="btn btn--kucuk" data-oyun-baslat>Oyunu Başlat</button>
           <button type="button" class="btn btn--quiet btn--kucuk" data-oyun-durdur disabled>Bitir</button>
         </div>

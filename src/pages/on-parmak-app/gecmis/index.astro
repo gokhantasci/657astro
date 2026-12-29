@@ -32,16 +32,6 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   </header>
 
   <div class="container page" style="display:grid;gap:18px" data-op-gecmis-root>
-    <section class="panel" data-solid aria-labelledby="op-gunluk-baslik">
-      <div class="panel__head"><h2 id="op-gunluk-baslik">Günlük çalışma ve site süresi</h2></div>
-      <p class="op-gunluk-not" id="op-gunluk-not">İstanbul saatine göre son 90 gün. Süre, OnParmak sekmesi görünür ve odaktayken ölçülür. Toplam tuş, doğru ve hatalı tuşlar ile Backspace ve diğer ölçümleri içerir. Eski doğruluk yöntemiyle sayılan tuşlar “Ölçülmemiş” sütununda korunur. Kelime sayıları tamamlanan çalışma ve sınavlardan gelir. Çizgi, ölçüm kaydı bulunmadığını gösterir.</p>
-      <div class="op-gunluk-kap" role="region" aria-label="Günlük ölçüm tablosu">
-        <table aria-describedby="op-gunluk-not">
-          <thead><tr><th scope="col">Gün</th><th scope="col">Toplam tuş</th><th scope="col">Doğru tuş</th><th scope="col">Hatalı tuş</th><th scope="col">Backspace</th><th scope="col">Ölçülmemiş / diğer</th><th scope="col">Doğru kelime</th><th scope="col">Yanlış kelime</th><th scope="col">Site süresi</th></tr></thead>
-          <tbody data-op-gunluk-satirlar><tr><td colspan="9">Henüz günlük kayıt yok.</td></tr></tbody>
-        </table>
-      </div>
-    </section>
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
         <div class="op-kb-row" role="group" aria-label="Klavye düzeni" style="margin:0">
@@ -87,6 +77,54 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     </div>
 
     <div class="op-g-ozet" data-g-ozet></div>
+    <details id="ozet" class="op-recap panel" data-solid data-recap open>
+      <summary>Çalışma özetim <span>Grafik ve paylaşım</span></summary>
+      <div class="op-recap-icerik">
+        <div class="op-recap-ayar">
+          <h2>Yazma performansım</h2>
+          <p>Klavye ve çalışma türünü aşağıdaki filtrelerden seçebilirsiniz. Ders ve oyunlar kelime toplamına girmez.</p>
+          <label>Dönem
+            <select data-recap-donem>
+              <option value="7">Son 7 gün</option>
+              <option value="30">Son 30 gün</option>
+              <option value="365">Son 365 gün</option>
+              <option value="0" selected>Tüm geçmiş</option>
+            </select>
+          </label>
+          <label>Çalışma başına
+            <select data-recap-olcu>
+              <option value="yazilan">Yazılan kelime</option>
+              <option value="net">Net kelime</option>
+            </select>
+          </label>
+          <label>Instagram boyutu
+            <select data-recap-bicim>
+              <option value="gonderi">Gönderi · 1080 × 1350</option>
+              <option value="hikaye">Hikâye · 1080 × 1920</option>
+            </select>
+          </label>
+          <p data-recap-bilgi aria-live="polite"></p>
+          <a class="btn" data-recap-basla href="/sinav/" hidden>İlk çalışmamı başlat</a>
+          <div class="op-recap-islem">
+            <button class="btn" type="button" data-recap-paylas disabled>Paylaş</button>
+            <button class="btn btn--quiet" type="button" data-recap-indir disabled>PNG indir</button>
+          </div>
+          <small role="status" data-recap-durum></small>
+          <small>Görsel cihazınızda hazırlanır. Sıralama adınız ve çalıştığınız metinler paylaşılmaz.</small>
+        </div>
+        <canvas width="1080" height="1350" role="img" data-recap-kart hidden></canvas>
+      </div>
+    </details>
+    <section class="panel" data-solid aria-labelledby="op-gunluk-baslik">
+      <div class="panel__head"><h2 id="op-gunluk-baslik">Günlük çalışma ve site süresi</h2></div>
+      <p class="op-gunluk-not" id="op-gunluk-not">İstanbul saatine göre son 90 gün. Süre, OnParmak sekmesi görünür ve odaktayken ölçülür. Toplam tuş, doğru ve hatalı tuşlar ile Backspace ve diğer ölçümleri içerir. Eski doğruluk yöntemiyle sayılan tuşlar “Ölçülmemiş” sütununda korunur. Kelime sayıları tamamlanan çalışma ve sınavlardan gelir. Çizgi, ölçüm kaydı bulunmadığını gösterir.</p>
+      <div class="op-gunluk-kap" role="region" aria-label="Günlük ölçüm tablosu">
+        <table aria-describedby="op-gunluk-not">
+          <thead><tr><th scope="col">Gün</th><th scope="col">Toplam tuş</th><th scope="col">Doğru tuş</th><th scope="col">Hatalı tuş</th><th scope="col">Backspace</th><th scope="col">Ölçülmemiş / diğer</th><th scope="col">Doğru kelime</th><th scope="col">Yanlış kelime</th><th scope="col">Site süresi</th></tr></thead>
+          <tbody data-op-gunluk-satirlar><tr><td colspan="9">Henüz günlük kayıt yok.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
 
     <section class="panel" data-solid data-g-koc-panel>
       <div class="op-ph">
@@ -130,6 +168,23 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 </SubdomainLayout>
 
 <style>
+  .op-recap{scroll-margin-top:90px;order:-1}
+  .op-recap:has([data-recap-basla]:not([hidden])) :is(label,.op-recap-islem,small,.op-recap-ayar>p:first-of-type){display:none}
+  .op-recap:has([data-recap-basla]:not([hidden])) .op-recap-icerik{grid-template-columns:minmax(0,1fr)}
+  .op-recap canvas{grid-row:1;grid-column:2}
+  .op-recap summary{cursor:pointer;padding:16px 20px;font-weight:700;color:var(--op-fg)}
+  .op-recap summary span{display:inline-block;margin-left:12px;font-size:.86rem;color:var(--op-muted);font-weight:500}
+  .op-recap-icerik{padding:20px;border-top:1px solid var(--op-line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:center}
+  .op-recap-ayar{display:grid;gap:14px;max-width:30rem;justify-self:center;min-width:0}
+  .op-recap-ayar :is(p,h2){margin:0}
+  .op-recap-ayar label{display:grid;gap:4px;font-weight:600}
+  .op-recap-ayar select{font:inherit;min-height:44px;padding:6px 10px;border:1px solid var(--op-line);border-radius:6px;background:var(--op-panel);color:inherit}
+  .op-recap-islem{display:flex;flex-wrap:wrap;gap:10px}
+  .op-recap-ayar small{color:var(--op-muted)}
+  .op-recap-ayar small:empty,.op-recap [hidden]{display:none}
+  .op-recap canvas{width:100%;height:auto;border-radius:8px;max-width:420px;justify-self:center}
+  @media(max-width:720px){.op-recap canvas{grid-column:1;max-width:300px}}
+  @media(max-width:720px){.op-recap-icerik{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px}}
   .op-gunluk-not { margin: 1rem; color: var(--op-muted); }
   .op-gunluk-kap { container-type: inline-size; margin: 0 1rem 1rem; overflow-x: clip; }
   .op-gunluk-kap table {

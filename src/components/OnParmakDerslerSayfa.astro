@@ -1,4 +1,5 @@
 ---
+import OnParmakEller from './OnParmakEller.astro';
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import PlatformSayacSeridi from './PlatformSayacSeridi.astro';
 import OnParmakAktif from './OnParmakAktif.astro';
@@ -138,6 +139,7 @@ const jsonLd = [
             <button type="button" class="op-kb-btn" data-d-ses-toggle aria-pressed="false" title="Klavye tuş sesini aç/kapat">Ses: Kapalı</button>
             <button type="button" class="op-kb-btn" data-d-saat-toggle aria-pressed="true" title="Kronometre saati sesini aç/kapat">Saat: Açık</button>
             <button type="button" class="op-kb-btn" data-d-kb-toggle aria-pressed="true" title="Sanal klavyeyi göster/gizle (Alt+V)">Klavye: Açık</button>
+            <OnParmakEller dugme="op-kb-btn" />
             <button type="button" class="op-kb-btn dr-tamekran-btn" data-d-tamekran aria-pressed="false" title="Ders alanını tam ekranda aç">Tam ekran</button>
             <button type="button" class="op-kb-btn dr-sifirla-btn" data-d-sifirla>Sıfırla</button>
           </div>

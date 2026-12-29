@@ -70,7 +70,7 @@ const hedefEgzersizler = Object.entries(HEDEF_EGZERSIZLER).map(([id, egzersiz]) 
       <div class="op-ph"><h2 id="op-hedef-egzersiz">Belirli bir beceriyi çalış</h2></div>
       <div class="op-ogrenme-liste ex-liste">
         {hedefEgzersizler.map((e) => (
-          <a class="op-ogrenme-item" data-ex-link data-ex-base={e.href} href={e.href}>
+          <a class="op-ogrenme-item" data-ex-link data-ex-base={e.href} href={e.href.startsWith('/sinav/') ? e.href+'&egzersiz=1&oturum=calisma' : e.href}>
             <span class="op-ogrenme-item__metin"><strong>{e.ad}</strong><small>{e.aciklama}</small></span>
             <span aria-hidden="true">›</span>
           </a>
@@ -85,7 +85,7 @@ const hedefEgzersizler = Object.entries(HEDEF_EGZERSIZLER).map(([id, egzersiz]) 
       </div>
       <div class="op-ogrenme-liste ex-liste">
         {egzersizler.map((e) => (
-          <a class="op-ogrenme-item" data-ex-link data-ex-base={e.href} href={e.href}>
+          <a class="op-ogrenme-item" data-ex-link data-ex-base={e.href} href={e.href.startsWith('/sinav/') ? e.href+'&egzersiz=1&oturum=calisma' : e.href}>
             <span class="op-ogrenme-ico op-ogrenme-ico--ex">↗</span>
             <span class="op-ogrenme-item__metin">
               <strong>{e.ad}</strong>

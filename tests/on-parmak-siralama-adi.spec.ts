@@ -18,10 +18,14 @@ test('sıralama adı sıfat, isim ve numaradan seçilir', async ({ page }) => {
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/on-parmak-app/');
+  const pencere = page.getByRole('dialog', { name: 'Sıralama adınızı seçin' });
+  await expect(pencere.locator('[data-ml-ad-onizleme]')).toHaveText('Usta Baykuş 82');
+  await pencere.getByRole('button', { name: 'Şimdilik geç' }).click();
+  await page.reload();
   const etiket = page.locator('[data-ml-kimlik]').first();
   await expect(etiket).toContainText('Usta Baykuş 82');
+  await expect(pencere).toBeHidden();
   await etiket.getByRole('button', { name: 'Değiştir' }).click();
-  const pencere = page.getByRole('dialog', { name: 'Sıralama adınızı seçin' });
   await expect(pencere.getByLabel('Sıfat')).toHaveValue('Usta');
   await expect(pencere.getByLabel('İsim')).toHaveValue('Baykuş');
   await expect(pencere.getByLabel('Numara')).toHaveValue('82');
@@ -58,6 +62,7 @@ for (const yol of ['/on-parmak-app/egzersizler/', '/on-parmak-app/gecmis/', '/on
       return route.fulfill({ json: { ad, sifatlar: ['Usta'], isimler: ['Baykuş', 'Serçe'], unvanlar: ['Mübaşir'] } });
     });
     await page.setViewportSize({ width: 375, height: 812 });
+    await page.addInitScript(() => localStorage.setItem('657:onparmak:kimlik', 'mevcut-kullanici'));
     await page.goto(yol);
     const dugme = page.getByRole('button', { name: 'Sıralama adını değiştir' });
     await expect(dugme).toBeInViewport();

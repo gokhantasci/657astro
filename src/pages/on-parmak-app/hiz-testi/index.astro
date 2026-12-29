@@ -1,4 +1,5 @@
 ---
+import OnParmakEller from '../../../components/OnParmakEller.astro';
 import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
 import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
 import { hizmetAnahtarKelimeleri } from '../../../lib/seo-strateji';
@@ -31,7 +32,9 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     </div>
   </header>
 
-  <div class="container page" data-op-hiz-root>
+  <div class="container page">
+    <OnParmakEller dugme="op-kb-btn" />
+    <div data-op-hiz-root>
     <section class="panel" style="padding:18px 20px;display:grid;gap:10px">
       <p>Hız testi modülü yükleniyor…</p>
       <h2 style="margin:0;font-size:1.05rem">Online Klavye Hız Testi (F, Q ve E Klavye)</h2>
@@ -40,6 +43,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     </section>
   </div>
 
+  </div>
   <script>import '../../../scripts/on-parmak-hiz-testi';</script>
 </SubdomainLayout>
 

@@ -16,6 +16,7 @@
 </div>
 
 <script>
+  import { adBileti } from '../scripts/on-parmak-meydan';
   const kutu = document.querySelector<HTMLElement>('[data-genel-sohbet]');
   if (kutu) {
     const API = location.hostname === '127.0.0.1' || location.hostname === 'localhost'
@@ -87,7 +88,14 @@
       if (!metin) return;
       hata.hidden = true;
       try {
-        const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kimlik, metin }) });
+        const bilet = adBileti();
+        if (!bilet && document.querySelector('[data-op-ad-btn][title^="Sıralama adınız"]')) {
+          document.dispatchEvent(new Event('op:ad-yenile'));
+          hata.textContent = 'Sıralama adınız henüz doğrulanamadı. Biraz sonra tekrar deneyin.';
+          hata.hidden = false;
+          return;
+        }
+        const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kimlik, metin, bilet }) });
         const veri = await r.json();
         if (!r.ok) { hata.textContent = veri.error || 'Mesaj gönderilemedi.'; hata.hidden = false; return; }
         giris.value = '';
