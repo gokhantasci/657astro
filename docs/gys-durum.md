@@ -6,10 +6,10 @@ Son üretim: 2026-12-29
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38772**
+- Toplam kayıt (dosyalar arası kopya dahil): **38783**
 - Benzersiz etkin soru kimliği: **18053**
 - Aktif (`pasif` değil): **18053**
-- Pasif (karantina/bekleyen dâhil): **20719**
+- Pasif (karantina/bekleyen dâhil): **20730**
 - `durum: ajan_kuyruk` olan: **0**
 - Yerel yayın paketindeki 18053 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
@@ -19,7 +19,7 @@ Son üretim: 2026-12-29
 |---|---|
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14270 |
 | `(belirtilmemiş)` | 1593 |
-| `puanlama-bekliyor` | 1231 |
+| `puanlama-bekliyor` | 1242 |
 | `guven-esigi-altinda` | 1112 |
 | `yeniden-inceleme-bekliyor` | 588 |
 | `sistemde-tekrar` | 418 |
@@ -141,7 +141,7 @@ Son üretim: 2026-12-29
 | `gys-sorular-aktarim-hat-5018.json` | 12 | 10 | 2 | 0 |
 | `gys-sorular-aktarim-hat-5271.json` | 53 | 0 | 53 | 0 |
 | `gys-sorular-aktarim-hat-6100.json` | 7 | 7 | 0 | 0 |
-| `gys-sorular-aktarim-segbis-hukuk.json` | 1 | 0 | 1 | 0 |
+| `gys-sorular-aktarim-segbis-hukuk.json` | 12 | 0 | 12 | 0 |
 | `gys-sorular-amator-telsiz.json` | 202 | 0 | 202 | 0 |
 | `gys-sorular-cikmis-2023.json` | 438 | 264 | 174 | 0 |
 | `gys-sorular-cikmis-2025.json` | 529 | 478 | 51 | 0 |

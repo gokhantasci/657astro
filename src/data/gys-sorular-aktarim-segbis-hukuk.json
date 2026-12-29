@@ -39,5 +39,457 @@
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
   ]
+ },
+ {
+  "id": "akt-segbis-hukuk-002",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 4, 5",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "4"
+   },
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "5"
+   }
+  ],
+  "soru": "Bir adliyede e-Duruşma bağlantısı güvenlidir ve kişisel veriler korunmaktadır. Ancak görüntüde tanığın yüz ifadeleri seçilememekte, sesindeki değişiklikler anlaşılamamaktadır.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre bu aksaklıklar doğrudan hangi ilke kapsamında değerlendirilir?**",
+  "dogru": [
+   "Hizmet kalitesinin sağlanması"
+  ],
+  "yanlis": [
+   "Bilgi güvenliğinin sağlanması",
+   "Kişisel verilerin korunması",
+   "Taraflarca getirilme ilkesi",
+   "Hâkimin davayı aydınlatma ödevi"
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 4. maddesi hizmet kalitesini ayrı bir ilke olarak düzenler. 5. maddenin ikinci fıkrası, görüntüden davranışların izlenebilmesini ve sesten duyguların anlaşılabilmesini arar. Bağlantının güvenli olması bu kalite koşullarını tek başına karşılamaz.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 4 – (1) Bu Yönetmeliğin uygulanmasında hukuk yargılamasına hâkim olan tasarruf, taraflarca getirilme, taleple bağlılık, aleniyet ve usul ekonomisi ilkeleri, dürüst davranma ve doğruyu söyleme yükümlülüğü, hukuki dinlenilme hakkı, Türk Hukukunun resen uygulanması, hâkimin davayı aydınlatma ödevi ile yargılamanın sevk ve idaresine ilişkin ilkelerin yanı sıra aşağıdaki ilkeler göz önüne alınır: a) Bilgi güvenliğinin sağlanması. b) Kişisel verilerin korunması. c) Hizmet kalitesinin sağlanması. ç) Ulusal ve uluslararası standartların sağlanması. (2) Görüntü, ilgilinin yüz ifadelerini, vücut hareketlerini, tavır ve davranışlarını gözlemlemeye; ses, ilgilinin duygularını anlamaya, söylediklerini anlaşılır ve net şekilde dinlemeye imkân verecek nitelikte olur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85590"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-segbis-hukuk-003",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 7, 8, 10",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "7"
+   },
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "8"
+   },
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "10"
+   }
+  ],
+  "soru": "Tarafların üzerinde serbestçe tasarruf edebildiği bir alacak davasında davalı vekili, bir uzmanın uzaktan dinlenmesini gerekçesiyle birlikte istemiştir. Mahkeme, hakkında talep bulunmayan bir tanığı da uzaktan dinlemek istemektedir.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre mahkeme bu iki kişi hakkında nasıl karar verebilir?**",
+  "dogru": [
+   "Uzmanı talep üzerine, tanığı resen dinleyebilir."
+  ],
+  "yanlis": [
+   "Uzman için iki tarafın ortak talebini aramalıdır.",
+   "Tanık için de taraflardan birinin talebini beklemelidir.",
+   "Uzman için davalının şahsen başvurmasını istemelidir.",
+   "Tanığı resen dinlemek için davacının onayını almalıdır."
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 7 ve 8. maddeleri uyarınca vekil, uzmanın dinlenmesi için gerekçeli talepte bulunabilir. 10. maddenin ilk fıkrası tanık yönünden mahkemeye kendiliğinden karar verme yetkisi tanır. İkinci fıkradaki dava türü sınırlaması tanık için bu yetkiyi kaldırmaz.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Taraflardan birinin talebi üzerine; mahkeme tanığın, bilirkişinin veya uzmanın bu Yönetmelikte belirlenen yerden e-Duruşma Sistemi yoluyla dinlenilmesine karar verebilir. Madde 8 – (1) Taraflardan biri veya vekili, duruşmaya e-Duruşma Sistemi yoluyla katılmayı, usul işlemleri yapmayı ya da tanığın, bilirkişinin veya uzmanın e-Duruşma Sistemi yoluyla dinlenilmesini gerekçesiyle birlikte mahkemeden talep edebilir. Madde 10 – (1) Mahkeme; tanığın, bilirkişinin veya uzmanın e-Duruşma Sistemi yoluyla dinlenilmesine resen karar verebilir. (2) Mahkeme; tarafların üzerinde serbestçe tasarruf edemeyecekleri dava ve işlerde ilgililerin, e-Duruşma Sistemi yoluyla dinlenilmesine resen karar verebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85592",
+   "KS:85597"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-segbis-hukuk-004",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 8, 9",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "8"
+   },
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "9"
+   }
+  ],
+  "soru": "Resmî tatil bulunmayan bir haftada cuma günkü duruşmaya uzaktan katılmak isteyen avukat, talebini perşembe sabahı avukat portalından iletmiştir.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre talebin süresi ve bu konuda verilecek karar için hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Hâkim gecikme nedeniyle talebi reddedebilir. Karar kesindir."
+  ],
+  "yanlis": [
+   "Talep süresindedir. Hâkimin ret kararına karşı itiraz edilebilir.",
+   "Hâkim geç başvuruyu gerekçesiz reddedebilir. Karar kesindir.",
+   "Talep süresindedir. Hâkimin kabul kararı vermesi zorunludur.",
+   "Hâkim gecikme nedeniyle talebi reddetmek zorundadır. Karara itiraz edilebilir."
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 8. maddesi gereği cuma günkü oturum için başvuru en geç çarşamba yapılmalıdır. 9. madde hâkime geç başvuruyu gerekçeyle reddetme yetkisi verir ve kararı kesin sayar. Bir iş günlük süre hâkimin kararına ilişkindir, başvuruya uygulanmaz.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) e-Duruşma, UYAP mobil uygulamaları, avukat veya vatandaş portalı üzerinden duruşma gününden en az iki iş günü önce mahkemesinden talep edilir. Madde 9 – (1) e-Duruşma talebi hakkında hâkim, duruşma gününden en az bir iş günü önce kabul veya ret hususunda karar verir. Bu karar kesindir. (2) Aşağıdaki sebeplerden birinin bulunması durumunda e-Duruşma talebi gerekçesi gösterilmek suretiyle reddedilebilir: a) Talebin süresinde yapılmaması. (4) e-Duruşma talebinin kabulüne veya reddine ilişkin karar, UYAP üzerinden veya diğer usullerle talepte bulunana bildirilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85594",
+   "KS:85596"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-segbis-hukuk-005",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 11",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "11"
+   }
+  ],
+  "soru": "Avukat, adliye, ceza infaz kurumu ve baro dışında, başkalarının yönlendirmesine kapalı bir odadan e-Duruşmaya katılacaktır. Odada yüz ifadeleri ve hareketler izlenebilmekte, ses net duyulmaktadır. Müvekkili de aynı odadan yemin etmek istemektedir.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre katılım yeri bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "Vekil katılabilir, yemin edecek taraf katılamaz."
+  ],
+  "yanlis": [
+   "Avukatın katıldığı her yerden müvekkil de yemin edebilir.",
+   "Baro odayı tahsis etmedikçe avukat bu odadan katılamaz.",
+   "Müvekkil avukatıyla birlikteyse aynı odadan yemin edebilir.",
+   "Odanın avukatlık bürosu olması iki kişi için de zorunludur."
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 11. maddesi vekile gerekli koşulları taşıyan başka bir yerden bağlanma imkânı verir. Üçüncü fıkra, yemin edecek tarafı vekille aynı yerden katılma kolaylığının dışında tutar. Odanın teknik yeterliliği bu istisnayı kaldırmaz.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 11 – (1) e-Duruşma talep eden taraf vekili, avukatlık bürosundan, baro tarafından bu amaç için belirlenen bölümden, adliyede bu amaca tahsis edilen yerden veya beşinci fıkradaki şartları taşıyan başkaca uygun bir yerden duruşmaya katılabilir. (3) İsticvap olunacak veya yemin edecek olan hariç, taraf, vekili ile birlikte birinci fıkrada belirtilen yerlerden duruşmaya katılabilir. (5) e-Duruşmaya katılımın sağlanacağı yerin, her türlü etki ve yönlendirmeden uzak, ilgilinin yüz ifadelerini, vücut hareketlerini, tavır ve davranışlarını gözlemlemeye, duygularını anlamaya ve söylediklerini net bir şekilde dinlemeye imkân sağlayacak nitelikte olması gerekir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85599",
+   "KS:85600"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-segbis-hukuk-006",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 12",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "12"
+   }
+  ],
+  "soru": "İki tanıktan biri adliyede e-Duruşma için ayrılan odadan, diğeri hastalığı nedeniyle mahkemenin izin verdiği evinden dinlenecektir.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre ilk tanığın kimliğini tutanakla belirleyebilecek görevli ile ikinci tanığın kullanabileceği yöntem sırasıyla hangisidir?**",
+  "dogru": [
+   "Görevlendirilen zabıt kâtibi ve mobil imza"
+  ],
+  "yanlis": [
+   "Görevlendirilen mübaşir ve güvenli elektronik imza",
+   "Görevlendirilen yazı işleri müdürü ve sözlü beyan",
+   "Görevlendirilen zabıt kâtibi ve kimlik fotokopisi",
+   "Görevlendirilen mübaşir ve mobil imza"
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 12. maddesinin ikinci fıkrasında adliyede kimlik tespiti yapabilecek görevliler arasında zabıt kâtibi bulunur. Dördüncü fıkraya göre hastalığı yüzünden evinden katılan tanık mobil imza veya güvenli elektronik imza kullanır. Kimlik fotokopisi bu imzaların yerini tutmaz.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Mahkemece e-Duruşmaya katılmasına karar verilen taraf, tanık, bilirkişi, uzman ve diğer ilgililerin kimlik tespiti; bulundukları yerdeki adliye veya ceza infaz kurumunda e-Duruşma için tahsis edilen yerde görevlendirilecek yazı işleri müdürü, zabıt kâtibi veya ceza infaz kurumu görevlisi tarafından yapılır ve bu hususta bir tutanak düzenlenir. (4) Hastalığı, yaşlılığı veya engelliliği sebebiyle bulunduğu mesken veya kurumdan e-Duruşmaya katılan taraf, tanık, bilirkişi, uzman ve diğer ilgililerin kimlik tespiti, güvenli elektronik imza veya mobil imza kullanılarak yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85601",
+   "KS:85602"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-segbis-hukuk-007",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 13",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "13"
+   }
+  ],
+  "soru": "Başka bir adliyeden dinlenen tanığın sözlü açıklamaları tutanağa geçirilecektir. Tanık, elektronik ortamda adliyeye gönderilen tutanağın ilgili bölümünü el yazısıyla imzalayacaktır.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre sözlü açıklamaların tutanağa geçirilmesine kim aracılık eder ve gönderilen tutanağa imzayı hangi görevlilerden biri alabilir?**",
+  "dogru": [
+   "Zabıt kâtibi, ardından yazı işleri müdürü veya zabıt kâtibi"
+  ],
+  "yanlis": [
+   "Yazı işleri müdürü, ardından zabıt kâtibi veya mübaşir",
+   "Zabıt kâtibi, ardından yazı işleri müdürü veya mübaşir",
+   "Yazı işleri müdürü, ardından yazı işleri müdürü veya zabıt kâtibi",
+   "Mübaşir, ardından görevlendirilen yazı işleri müdürü veya zabıt kâtibi"
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 13. maddesinin üçüncü fıkrası sözlü beyanın yazımında zabıt kâtibine görev verir. Beşinci fıkraya göre diğer adliyede imzayı görevli müdür veya zabıt kâtibi alıp belgeyi tarayabilir. Müdürün imza alabilmesi, ilk aşamada kâtibin görevini üstlendiği anlamına gelmez.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) e-Duruşma Sistemi yoluyla beyanda bulunan tarafın, vekilin ve diğer ilgililerin sözlü açıklamaları, Kanunun 154 üncü maddesinde belirtilen usul ve esaslara göre zabıt kâtibi aracılığıyla tutanağa yazdırılır. (5) e-Duruşma Sistemi yoluyla beyanda bulunan tarafın, vekilin veya ilgililerin imzasının alınması gereken diğer durumlarda, mahkemece düzenlenen ve güvenli elektronik imza ile imzalanan duruşma tutanağı, e-Duruşmanın yapıldığı adliyeye elektronik ortamda gönderilir. e-Duruşmaya tahsis edilen yerde görevlendirilen yazı işleri müdürü veya zabıt kâtibi elektronik ortamda gelen duruşma tutanağının ilgili kısmına beyanda bulunanın imzasını alır ve evrakı tarayarak sistem üzerinden mahkemesine geri gönderir. Ayrıca el yazısıyla imzalanmış tutanak aslı da dosyasına, masrafı talep edenin yatırmış olduğu avanstan karşılanarak posta yoluyla gönderilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85603",
+   "KS:85604"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-segbis-hukuk-008",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 3, 13",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "3"
+   },
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "13"
+   }
+  ],
+  "soru": "Dosyayı takip eden üç vekilden Ece’nin e-Duruşma talebi kabul edilmiş, Can’ın talebi reddedilmiştir. Deniz başvuru yapmamıştır. Bağlantı kurulurken teknik bir sorun çıkmış ve mahkeme sorunun kaynağını sormuştur.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre vekillerden kimler e-Duruşmaya katılabilir ve teknik sorunun kaynağını mahkemeye kim bildirir?**",
+  "dogru": [
+   "Yalnız Ece, Adalet Bakanlığı"
+  ],
+  "yanlis": [
+   "Ece ve Can, Adalet Bakanlığı",
+   "Ece ve Deniz, adalet komisyonu",
+   "Yalnız Ece, adalet komisyonu",
+   "Ece ve Can, yazı işleri müdürlüğü"
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 13. maddesinin ikinci fıkrası her vekilin kendi talebinin kabul edilmesini arar. Can’ın başvurusu veya Deniz’in vekil sıfatı katılmaya yetmez. Onuncu fıkraya göre mahkeme istediğinde arızanın kaynağını 3. maddede tanımlanan Adalet Bakanlığı bildirir.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 3 – (1) Bu Yönetmelikte geçen; a) Bakanlık: Adalet Bakanlığını, (2) Birden fazla vekil ile takip edilen dosyalarda e-Duruşmaya, ancak talepte bulunan ve talebi kabul edilen vekiller katılabilir. (10) e-Duruşma öncesinde veya e-Duruşma sırasında ortaya çıkan teknik sorunlar ve bu sorunların kaynağı, istem hâlinde Bakanlık tarafından mahkemeye bildirilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85605",
+   "KS:85606"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-segbis-hukuk-009",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 13",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "13"
+   }
+  ],
+  "soru": "Davacı e-Duruşmada davasından feragat etmiş ve beyanının yer aldığı tutanağı UYAP’a entegre güvenli elektronik imzayla imzalamıştır.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre feragat işleminin geçerli hâle gelmesi için hangi usul izlenmelidir?**",
+  "dogru": [
+   "Yeni duruşmada beyan huzurda yenilenmeli ve davacı tutanağı imzalamalıdır."
+  ],
+  "yanlis": [
+   "Aynı oturumda beyan tekrar edilmeli ve tutanak elektronik imzayla yeniden imzalanmalıdır.",
+   "Tutanağın çıktısı davacıya gönderilmeli ve imzalı aslı posta ile geri alınmalıdır.",
+   "Beyan karşı tarafa bildirilmeli ve karşı tarafın yazılı kabulü dosyaya eklenmelidir.",
+   "Elektronik imzalı tutanak dosyaya eklenerek yargılama sona erdirilmelidir."
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 13. maddesinin dördüncü fıkrası feragat için özel bir geçerlilik koşulu getirir. Mahkemenin belirlediği yeni günde davacı beyanını mahkeme önünde yineler ve tutanağı imzalar. Genel elektronik imza imkânı, huzurda yenileme şartını ortadan kaldırmaz.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 13 – (1) e-Duruşma, mahkeme huzurunda yapılan duruşma ile aynı hukuki sonuçları doğurur. (4) e-Duruşma Sistemi yoluyla duruşmaya katılan taraf veya vekilince davaya son veren feragat, kabul ve sulhe ilişkin beyanda bulunulması hâlinde, mahkemece yeni bir duruşma günü tayin edilir ve tayin edilen günde feragat, kabul ve sulhe ilişkin bu işlem mahkeme huzurunda yenilenerek, duruşma tutanağı beyanda bulunan tarafından imza edilirse geçerli hâle gelir. (6) e-Duruşma Sistemi yoluyla beyanda bulunan tarafın, vekilin veya ilgililerin imzası, UYAP’a entegre olmuş güvenli elektronik imza ile alınabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85607"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-segbis-hukuk-010",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 14, 15",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "14"
+   },
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "15"
+   }
+  ],
+  "soru": "Mahkeme, yargılamanın gerektirdiğini gerekçesiyle açıklayarak e-Duruşmayı kayda almıştır. Taraflardan biri aynı oturumu kendi telefonuna kaydetmek, diğeri ise resmî kaydı yayımlamak istemektedir.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre mahkemenin kayıt kararı bu iki isteği nasıl etkiler?**",
+  "dogru": [
+   "Kişisel kayda izin vermez. Yayım için mahkemenin ve ilgililerin açık izni gerekir."
+  ],
+  "yanlis": [
+   "Kişisel kayda izin verir. Yayım için ilgili kişilerin açık izni yeterlidir.",
+   "Kişisel kayda izin vermez. Yayım için mahkemenin açık izni yeterlidir.",
+   "Kişisel kayda izin verir. Yayım için mahkemenin ve ilgili kişilerin açık izni gerekir.",
+   "Kişisel kayda izin vermez. Yayım için Adalet Bakanlığının ve mahkemenin izni yeterlidir."
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 14. maddesi zorunlu hâllerdeki kayıt yetkisini mahkemeye tanır. Taraf bu karara dayanarak telefonuyla kayıt yapamaz. 15. maddenin üçüncü fıkrası yayım için mahkemenin izni yanında ilgili kişilerin de açık iznini arar.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) e-Duruşma sırasında fotoğraf çekilemez ve hiçbir şekilde ses ve görüntü kaydı yapılamaz. Ancak, yargılamanın zorunlu kıldığı hâllerde, mahkemece kayıt yapılabilir. Kayıt ve yayın yasağına aykırı davranan kişi hakkında 26/9/2004 tarihli ve 5237 sayılı Türk Ceza Kanununun 286 ncı maddesi hükümleri uygulanır. Madde 15 – (1) Mahkeme, yargılamanın zorunlu kıldığı hâllerde, gerekçesini belirterek e-Duruşmanın kayıt altına alınmasına karar verebilir. (3) Bu şekilde alınan kayıtlar mahkemenin ve ilgili kişilerin açık izni olmadıkça hiçbir yerde yayımlanamaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85608",
+   "KS:85609"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-segbis-hukuk-011",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 10",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "10"
+   }
+  ],
+  "soru": "Bir hukuk davasında isticvap edilecek davalı, mahkemenin bulunduğu ilin dışında oturmakta ve mahkemeye bizzat gelememektedir. Taraflar uzaktan dinleme talebinde bulunmamıştır.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre mahkemenin öncelikle hangi yolu izlemesi gerekir?**",
+  "dogru": [
+   "Davalıyı e-Duruşma Sistemi üzerinden isticvap etmek"
+  ],
+  "yanlis": [
+   "Davalının yazılı yanıtını isticvap yerine kabul etmek",
+   "Vekilini davalı adına mahkeme huzurunda isticvap etmek",
+   "Davacının e-Duruşma talebinde bulunmasını beklemek",
+   "İsticvabı davalının mahkemeye gelebileceği güne bırakmak"
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 10. maddesinin üçüncü fıkrası il dışında oturma ve bizzat gelememe koşullarını birlikte arar. Davalı iki koşulu da taşıdığından uzaktan isticvaba öncelik verilir. Bu usul için davacının başvurusu beklenmez.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) İsticvap olunacak veya yemin edecek taraf, mahkemenin bulunduğu il dışında oturuyor ve mahkemeye bizzat gelemiyor ise öncelikle e-Duruşma Sistemi yoluyla isticvap olunur veya yemin ettirilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-segbis-hukuk-012",
+  "kanun": "segbis",
+  "bolum": "segbis:hukuk",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik m. 16, 17",
+  "maddeler": [
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "16"
+   },
+   {
+    "kanun": "segbis-hukuk",
+    "madde": "17"
+   }
+  ],
+  "soru": "Bir bilirkişi mahkemenin belirlediği saatte bağlantı için ayrılmış güvenli odadadır. Cihazı teknik ölçütlere uygundur ancak bilirkişi sisteme giriş yapmak için ayrıca telefonla aranmayı beklemektedir.\n\n**Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik’e göre bilirkişinin hangi yükümlülüğü eksik kalmıştır?**",
+  "dogru": [
+   "e-Duruşma Sisteminde de zamanında hazır bulunmak"
+  ],
+  "yanlis": [
+   "Bağlantı için gerekli teknik ölçütleri bizzat belirlemek",
+   "Katılacağı odayı duruşma öncesinde mahkeme kalemine onaylatmak",
+   "Bağlantı öncesinde taraf vekillerinden izin almak",
+   "Mahkemeden ikinci bir çağrı yapılmasını talep etmek"
+  ],
+  "aciklama": "Hukuk Muhakemelerinde e-Duruşma Yönetmeliği’nin 17. maddesi katılımcının hem seçtiği yerde hem de sistemde zamanında hazır olmasını gerektirir. Odada beklemek ikinci koşulu karşılamaz. 16. maddeye göre teknik ölçütleri belirlemek Bakanlığın, bunlara uymak katılımcının görevidir.",
+  "kaynak": "Hukuk Muhakemelerinde Ses ve Görüntü Nakledilmesi Yoluyla Duruşma İcrası Hakkında Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=38760&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) e-Duruşma Sisteminin etkin, verimli ve güvenli bir şekilde yürütülmesi için kullanılacak sistemler ve cihazlar hakkındaki teknik kriterlere ilişkin usul ve esaslar Bakanlık tarafından belirlenir. a) Bakanlık tarafından belirlenen teknik kriterleri sağlamak. b) Bulunduğu yerin e-Duruşma Sistemi ile dinlenilmeye elverişli ve güvenli olmasını sağlamak. c) Mahkemece belirlenen gün ve saatte, e-Duruşmaya katılacağı yer ve e-Duruşma Sisteminde hazır bulunmak.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
