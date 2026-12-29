@@ -10,4 +10,4 @@ console.log('haber tarihi: tamam');
 
 import { ileriYiliDuzelt } from '../scripts/haberler.mjs';
 assert.equal(ileriYiliDuzelt({ date: '2027-12-25' }, bugun).date, '2026-12-25');
-assert.equal(ileriYiliDuzelt({ date: '2026-12-29' }, bugun).date, '2026-12-29');
+assert.equal(ileriYiliDuzelt({ date: '2026-12-25' }, bugun).date, '2026-12-25');
