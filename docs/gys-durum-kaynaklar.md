@@ -8,6 +8,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
 
+- 29.12.2026 · CTE ödüllendirme aktarımında etkinleştirme yapılmadı. Genel paket 18.065 etkin soruda kaldı.
+
 - 29.12.2026 · CTE ödüllendirme aktarımında etkinleştirme yapılmadı. Genel paket 18.065 etkin soru içeriyor.
 
 - 29.12.2026 · 4675 aktarımında etkinleştirme yapılmadı. Paket 18.065 etkin soruda kaldı.
@@ -126,6 +128,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 29.12.2026 · [Ödüllendirme 046–064](gys-daimi/2026-12-29-cte-odul-046-064.md) için 18 uyarlama ve bir özgün soru pasif. 244 ST bağlantısı eklendi, 14 eski KS sorusu puanlandı.
+
 - 29.12.2026 · [CTE ödüllendirme 021–045](gys-daimi/2026-12-29-cte-odul-021-045.md) için 23 uyarlama ve iki özgün soru pasif. 42 KS bağlantısı eklendi, 16 arşiv metni puanlandı.
 
 - 29.12.2026 · [4675 sayılı Kanun 031–045](gys-daimi/2026-12-29-cte-4675-031-045.md) için 13 uyarlama ve iki özgün vaka pasif. 54 ST bağlantısı eklendi, 12 KS metni puanlandı.
@@ -236,6 +240,8 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 29.12.2026 · Ödüllendirmede 324 ST kaydının 286’sı bağlı. 37 kesik kayıt ve ödül türü eksik ST 92129 bekliyor. 046–064 için farklı sağlayıcı doğrulaması gerekiyor.
 
 - 29.12.2026 · Ödüllendirme için ST taraması ve bağımsız doğrulama bekliyor. KS 87288 kapsam dışı. 4675 için sekiz eksik metnin tam eşine rastlanmadı.
 
@@ -354,6 +360,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 29.12.2026 · CTE ödüllendirme için paket, durum, yedi bağımsız kontrol ve 86 test geçti. Kapsam denetiminde aynı 845 ihlal sürüyor. Merkezi API erişilemedi.
 
 - 29.12.2026 · Ödüllendirme için paket ve durum doğrulaması, yedi bağımsız kontrol ve 86 test geçti. 845 kapsam ihlali ile genel doğrulama hataları değişmedi. Merkezi API erişilemedi.
 
