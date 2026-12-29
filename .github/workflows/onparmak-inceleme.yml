@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 10
       - name: Uygulama kaynaklarının inceleme sürümüyle eşitliği
         run: |
           git rev-parse HEAD
@@ -39,6 +39,10 @@ jobs:
           node --test tests/on*parmak*.node.mjs
           node --test services/onparmak-duello/*.test.js
           (cd services/oneriler && python -m unittest test_klavye_yaris test_app)
+      - name: Canlı geçmiş aktarımı (yalnız GET, temiz profiller)
+        id: canli
+        continue-on-error: true
+        run: node op-review/yedek-kontrol.mjs https://onparmak.657.com.tr/gecmis/ candidate
       - name: Tam site derlemesi
         run: |
           npm run build > "$RUNNER_TEMP/derleme.log" 2>&1 || { tail -60 "$RUNNER_TEMP/derleme.log"; exit 1; }
@@ -52,3 +56,6 @@ jobs:
       - name: İki yerel servis ve iki tarayıcı ile sohbet ve düello
         if: success() || failure()
         run: python op-review/services.py --browser
+      - name: Canlı geçmiş kontrolü eksikse incelemeyi durdur
+        if: always() && steps.canli.outcome != 'success'
+        run: exit 1

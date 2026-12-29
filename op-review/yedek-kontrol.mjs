@@ -16,12 +16,13 @@ const record = (index, extra = {}) => ({
 const list = size => Array.from({ length: size }, (_, index) => record(index));
 const envelope = kayitlar => ({ tur: key, surum: 1, kayitlar });
 const output = [];
+const assets=new Map();
 for (const [engine, launcher, launchConfig, device] of [
   ['Chromium', chromium, {}, {}], ['WebKit', webkit, {}, devices['iPhone 13']],
 ]) {
   const browser = await launcher.launch(launchConfig);
   const newProfile = async (seed = [], writeMode = '') => {
-    const context = await browser.newContext({ ...device, acceptDownloads: true });
+    const context = await browser.newContext({ ...device, acceptDownloads: true, serviceWorkers:'block' });
     await context.addInitScript(({ key, seed, writeMode }) => {
       if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify(seed));
       if (writeMode) {
@@ -35,7 +36,20 @@ for (const [engine, launcher, launchConfig, device] of [
         };
       }
     }, { key, seed, writeMode });
-    await context.route('**/*',route=>route.request().url().startsWith(new URL(url).origin+'/')?route.continue():route.abort());
+    await context.route('**/*',async route=>{
+      const r=route.request(),u=new URL(r.url());
+      if (r.method()!=='GET'||u.origin!==new URL(url).origin||/^\/(_657-servis|api)\//.test(u.pathname))return route.abort();
+      if (u.origin==='https://onparmak.657.com.tr'){
+        if (!['document','script','stylesheet','font','image'].includes(r.resourceType())) return route.abort();
+        if(!assets.has(u.href)){
+          const res=await route.fetch({maxRedirects:0});
+          console.log('GET',res.status(),u.pathname);
+          assets.set(u.href,{status:res.status(),contentType:res.headers()['content-type'],body:await res.body()});
+        }
+        return route.fulfill(assets.get(u.href));
+      }
+      return route.continue();
+    });
     const page = await context.newPage();
     await page.goto(url, { waitUntil: 'load', timeout: 35000 });
     await page.locator('[data-g-import-file]').waitFor({ state: 'attached' });
