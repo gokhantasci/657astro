@@ -648,6 +648,12 @@ if (root) {
     const etkinImla = etkinYazimModu();
     if (elOzetMod) elOzetMod.textContent = mAd[etkinImla] ?? etkinImla;
     if (elHizliSure) elHizliSure.value = String(sureSaniye);
+    const altSure = root!.querySelector<HTMLSelectElement>('[data-op-alt-sure]');
+    const altMod = root!.querySelector<HTMLSelectElement>('[data-op-alt-mod]');
+    const altKlavye = root!.querySelector<HTMLSelectElement>('[data-op-alt-klavye]');
+    if (altSure) altSure.value = String(sureSaniye);
+    if (altMod) { altMod.value = etkinImla; altMod.disabled = egzersizImlaSabit(); }
+    if (altKlavye) altKlavye.value = klavyeDuzeni;
     if (elHizliMod) {
       elHizliMod.value = etkinImla;
       elHizliMod.disabled = egzersizImlaSabit();
@@ -1129,7 +1135,8 @@ if (root) {
   function metniYukle() {
     const secim = ozelHamMetin === null ? aktifGrupId+':'+aktifMetinIdx : 'ozel';
     const ayar = ozelHamMetin === null && !egzersizMi() && sinavAyari(aktifGrupId);
-    if (ayar && secim !== sonSecim) {
+    // Resmî süre ve imla yalnız sınav grubu değişince gelir; aynı grupta metin değiştirmek seçimi bozmaz.
+    if (ayar && secim.split(':')[0] !== sonSecim.split(':')[0]) {
       sureSaniye = (!sonSecim && paylasilan.sure) || ayar.sure;
       yazimModu = (!sonSecim && paylasilan.mod) || ayar.imla;
       elSureBtns.forEach(b => b.setAttribute('aria-pressed',String(Number(b.dataset.opSure)===sureSaniye)));
@@ -1979,6 +1986,7 @@ if (root) {
       siradakiTusuVurgula();
     };
     return {
+      sessiz: hepsiSessiz,
       ac: () => {
         onceki = { deger: elGiris.value, hedef: hedefMetin, kelimeler: hedefKelimeler };
         elMetinAlani.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -3415,6 +3423,23 @@ if (root) {
       ozetCipGuncelle();
     })
   );
+
+  // Yazı kutusunun altındaki hızlı ayarlar: üstteki seçicilerin eşi, aynı işlevleri tetikler.
+  const elAltSure = root.querySelector<HTMLSelectElement>('[data-op-alt-sure]');
+  const elAltMod = root.querySelector<HTMLSelectElement>('[data-op-alt-mod]');
+  const elAltKlavye = root.querySelector<HTMLSelectElement>('[data-op-alt-klavye]');
+  for (const [alt, ana] of [[elAltSure, elHizliSure], [elAltMod, elHizliMod]] as const) {
+    if (!alt || !ana) continue;
+    alt.append(...[...ana.options].map((o) => o.cloneNode(true)));
+    alt.value = ana.value;
+    alt.addEventListener('change', () => {
+      ana.value = alt.value;
+      ana.dispatchEvent(new Event('change'));
+    });
+  }
+  if (elAltKlavye) elAltKlavye.value = klavyeDuzeni;
+  elAltKlavye?.addEventListener('change', () => elHizliKlavyeBtns.find((b) => b.dataset.opHizliKlavye === elAltKlavye.value)?.click());
+  root.querySelector('[data-op-alt-rastgele]')?.addEventListener('click', () => elBaskaMetin?.click());
 
   elHizliBaslat?.addEventListener('click', () => {
     elSahne.scrollIntoView({ behavior: 'smooth', block: 'start' });

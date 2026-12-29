@@ -101,7 +101,7 @@ if (root) {
   function araSenkronla() {
     const secim = aktifGrupId+':'+aktifMetinIdx;
     const ayar = sinavAyari(aktifGrupId);
-    if (secim !== sonSecim && ayar) {
+    if (ayar && secim.split(':')[0] !== sonSecim.split(':')[0]) {
       elSure.value = String(ayar.sure);
       elMod.value = ayar.imla;
     }

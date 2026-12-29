@@ -5,7 +5,7 @@ import { hedefPoz, pozKaydir, sahneCiz, temaSec, type Poz } from './onparmak-sah
 /** h: hedef metin o anda değiştiyse (blok, tekrar turu) ekranda oynatma için saklanır. */
 export interface Kare { t: number; v: string; h?: string }
 /** Denemeyi yazıldığı ekranda, o an yazılıyormuş gibi yeniden oynatan sayfa kancası. */
-export interface Ekran { ac: () => void; ciz: (kare: Kare) => void; kapat: () => void }
+export interface Ekran { ac: () => void; ciz: (kare: Kare) => void; kapat: () => void; sessiz?: () => boolean }
 /** Denemenin tamamının özeti; telefona yalnız ilk bölümün vuruşlarıyla birlikte bu gider. */
 export interface Ozet { sure: number; karakter: number; dogruKelime: number; yanlisKelime: number; egri: number[] }
 export interface Tekrar { kayit: Kare[]; hedef: string; duzen: KlavyeDuzeni; wpm: number; dogruluk: number | null; ozet?: Ozet }
@@ -309,8 +309,9 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?
   const tuval = kap.querySelector<HTMLCanvasElement>('canvas')!;
   const q = <T extends HTMLElement>(ad: string) => kap.querySelector<T>(`[data-tk="${ad}"]`)!;
   const oynatDug = q<HTMLButtonElement>('oynat'), videoDug = q<HTMLButtonElement>('video'), paylas = q<HTMLButtonElement>('paylas'), indir = q<HTMLAnchorElement>('indir'), durum = q('durum');
-  let durdur = () => {}, dosya: File | null = null, sesli = true;
+  let durdur = () => {}, dosya: File | null = null, sesli = !secenek.ekran?.sessiz?.();
   const sesDug = q<HTMLButtonElement>('ses');
+  if (!sesli) { sesDug.textContent = 'Ses: Kapalı'; sesDug.setAttribute('aria-pressed', 'false'); }
   sesDug.onclick = () => {
     sesli = !sesli;
     sesDug.textContent = sesli ? 'Ses: Açık' : 'Ses: Kapalı';
@@ -375,6 +376,23 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?
     oynatDug.textContent = '▶ Video önizle';
     oynatDug.className = 'op-kb-btn';
     let bitir: (() => void) | null = null;
+    // Sayfada başka bir düğmeye, seçime ya da tuşa dokunmak oynatmayı önce durdurur ve ekranı eski hâline
+    // getirir; yakalama aşamasında olduğundan o işlem temiz ekran üzerinde çalışır.
+    const kes = (olay: Event) => {
+      const hedef = olay.target instanceof Element ? olay.target : null;
+      // Durdur düğmesinin kendisine tıklama ve Enter/Boşluk, onun kendi işlevine bırakılır.
+      if (hedef && ekranda.contains(hedef) && (!(olay instanceof KeyboardEvent) || /^(Enter| |Tab)$/.test(olay.key))) return;
+      if (olay instanceof KeyboardEvent ? /^(Shift|Control|Alt|Meta|Arrow|Page|Home|End)/.test(olay.key)
+        : !hedef?.closest('button,a,input,select,textarea,summary,label,[role="button"]')) return;
+      bitir?.();
+    };
+    const KESENLER = ['click', 'change', 'keydown'] as const;
+    const yuzen = document.createElement('button');
+    yuzen.type = 'button';
+    yuzen.textContent = '⏹ Oynatmayı durdur';
+    yuzen.dataset.tk = 'yuzen';
+    yuzen.className = 'op-btn-primary';
+    yuzen.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.3)';
     ekranda.onclick = () => {
       if (bitir) { bitir(); return; }
       durdur();
@@ -383,10 +401,19 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?
       const bas = performance.now(), son = d.kayit[d.kayit.length - 1].t;
       ekran.ac();
       ekran.ciz({ t: 0, v: '', h: d.kayit[0].h });
-      bitir = () => { cancelAnimationFrame(istek); ses?.durdur(); ekran.kapat(); bitir = null; ekranda.textContent = '▶ Yazdığımı ekranda oynat'; };
+      bitir = () => {
+        cancelAnimationFrame(istek); ses?.durdur(); bitir = null;
+        KESENLER.forEach(ad => document.removeEventListener(ad, kes, true));
+        yuzen.remove();
+        ekran.kapat();
+        ekranda.textContent = '▶ Yazdığımı ekranda oynat';
+      };
+      KESENLER.forEach(ad => document.addEventListener(ad, kes, true));
+      // Tam ekrandaki sayfada gövdeye eklenen öğe görünmez.
+      (document.fullscreenElement ?? document.body).append(yuzen);
       ekranda.textContent = '⏹ Durdur';
       const adim = () => {
-        if (!kap.isConnected) { cancelAnimationFrame(istek); ses?.durdur(); return; }
+        if (!kap.isConnected) { bitir?.(); return; }
         const an = performance.now() - bas;
         while (i < d.kayit.length && d.kayit[i].t <= an) ekran.ciz(d.kayit[i++]);
         if (an < son + 1500) istek = requestAnimationFrame(adim); else bitir?.();

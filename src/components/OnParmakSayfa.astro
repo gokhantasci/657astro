@@ -629,7 +629,17 @@ const jsonLd = [
             placeholder="Yazmaya başladığınızda sınav otomatik başlar (veya üstten 'Başlat' düğmesine tıklayın)..."
           ></textarea>
           <div class="op-hizli-bar">
-            <button type="button" class="btn btn--quiet btn--kucuk" data-op-baska-metin>Başka metinle yeniden başla</button>
+            <span class="op-hizli-ayar" role="group" aria-label="Hızlı ayarlar">
+              <select data-op-alt-sure aria-label="Süre"></select>
+              <select data-op-alt-mod aria-label="İmla"></select>
+              <select data-op-alt-klavye aria-label="Klavye düzeni">
+                <option value="f">F Klavye</option>
+                <option value="q">Q Klavye</option>
+                <option value="e">E Klavye</option>
+              </select>
+              <button type="button" class="btn btn--quiet btn--kucuk" data-op-alt-rastgele>🎲 Rastgele metin</button>
+            </span>
+            <button type="button" class="btn btn--quiet btn--kucuk" data-op-baska-metin hidden>Başka metinle yeniden başla</button>
             <button type="button" class="btn btn--quiet btn--kucuk" data-op-duello-ac>⚔️ Bu Metinle Düello Aç</button>
             <span class="op-kisayol-ipucu"><kbd>Tab</kbd> → <kbd>Enter</kbd> hızlı yeni metin</span>
             <button type="button" class="btn btn--quiet btn--kucuk" data-op-dikte-tekrar hidden>🔊 Bulunduğum Yeri Tekrar Oku</button>
@@ -962,6 +972,10 @@ dialog.op-ayar-modal::backdrop{overflow:hidden;overscroll-behavior:contain;backg
 .op-giris:focus{border-color:var(--color-focus);outline:none;box-shadow:var(--shadow-focus);}
 .op-hizli-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);font-size:var(--text-xs);color:var(--color-muted);}
 .op-kisayol-ipucu{display:inline-flex;align-items:center;gap:4px;}
+.op-hizli-ayar{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.op-hizli-ayar select{min-height:34px;padding:4px 8px;border:1px solid var(--color-rule-strong);border-radius:8px;background:var(--color-paper);color:var(--color-ink);font:inherit;font-size:var(--text-sm);max-width:100%;}
+/* Süre işlerken ayar değiştirmek yazılanı silerdi; Bitir açıkken şerit gizlenir. */
+.op-sahne:has([data-op-bitir]:not(:disabled)) .op-hizli-ayar{display:none;}
 .op-kisayol-ipucu kbd{padding:1px 6px;border:1px solid var(--color-rule-strong);border-radius:4px;background:var(--color-paper-2);font-family:var(--font-outlier);font-size:11px;color:var(--color-ink);}
 
 /* Satır İçi Odak & Alternatif Stiller */
