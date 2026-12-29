@@ -3432,5 +3432,470 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5302-088",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 47",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "47"
+   }
+  ],
+  "soru": "Hesap dönemi kapanınca il özel idaresinin kesin hesabı için iki tarih belirlenmektedir. İlki valinin dosyayı encümene sunacağı, ikincisi meclisin karara bağlayacağı aydır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre takvime sırasıyla hangi aylar yazılmalıdır?**",
+  "dogru": [
+   "Mart ve mayıs"
+  ],
+  "yanlis": [
+   "Mart ve nisan",
+   "Nisan ve mayıs",
+   "Mayıs ve haziran",
+   "Şubat ve mart"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 47. maddesi valinin kesin hesabı mart ayında encümene iletmesini öngörür. İl genel meclisi ise dosyayı mayıs toplantısında karara bağlar. Mart ayındaki sunuşla meclisin karar tarihi bu nedenle ayrı tutulur.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 47 – Her yıl bütçesinin kesin hesabı, vali tarafından hesap döneminin bitiminden sonra gelen mart ayı içinde encümene sunulur. Kesin hesap il genel meclisinin mayıs ayı toplantısında görüşülerek karara bağlanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85887"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-089",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 48, 54",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "48"
+   },
+   {
+    "kanun": "5302",
+    "madde": "54"
+   }
+  ],
+  "soru": "Bir yönetmelik il özel idaresinin bütçe ve muhasebe işlemlerini, diğeri kamu kurumları arasındaki takas ve mahsup işlemlerini düzenleyecektir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre kanun metninde İçişleri Bakanlığına bu iki yönetmelik bakımından sırasıyla hangi görevler verilmiştir?**",
+  "dogru": [
+   "Yönetmeliği çıkarmak ve olumlu görüş vermek"
+  ],
+  "yanlis": [
+   "Olumlu görüş vermek ve yönetmeliği çıkarmak",
+   "Her iki yönetmeliği de görüş alarak çıkarmak",
+   "İki yönetmelik için de olumlu görüş bildirmek",
+   "Yönetmeliği onaylamak ve taslağı meclise sunmak"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 48. maddesi bütçe ve muhasebe yönetmeliğini çıkarma görevini İçişleri Bakanlığına verir. 54. maddede takas ve mahsup düzenlemesi için aynı Bakanlığın olumlu görüşü aranır. Görüş veren makam ile düzenlemeyi çıkaran makam bu iki işlemde yer değiştirir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 48 – İl özel idaresi bütçesi ile muhasebe işlemlerine ilişkin esas ve usuller Maliye Bakanlığının görüşü alınarak İçişleri Bakanlığı tarafından çıkarılacak yönetmelikle düzenlenir. Bu madde gereğince takas ve mahsup işlemlerine ilişkin esas ve usuller, İçişleri Bakanlığının olumlu görüşü alınarak, Maliye Bakanlığı tarafından çıkarılacak bir yönetmelikle düzenlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85888"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-090",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 51",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "51"
+   }
+  ],
+  "soru": "İl özel idaresi yatırım programına alınmış bir arıtma projesi ile günlük büro giderleri için kaynak aramaktadır. Dış borçlanma ve tahvil ihracı seçenekleri birlikte değerlendirilmektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre her iki yöntem için de kanunda öngörülen kullanım amacına hangi gider uyar?**",
+  "dogru": [
+   "Yatırım programındaki arıtma tesisinin yapım bedeli"
+  ],
+  "yanlis": [
+   "Yatırım programına henüz alınmamış yolun yapım bedeli",
+   "Büroların olağan elektrik ve haberleşme giderleri",
+   "Geçmiş dönemden kalan personel maaşı borçları",
+   "Yatırım programı dışında kalan binanın yenileme gideri"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 51. maddesi iki yöntemi de yatırım programına girmiş projelerin finansmanına bağlar. Arıtma tesisi bu koşulu taşır. Yol yapımı da yatırım niteliğinde olabilir ancak proje programa alınmadan bu şart karşılanmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "a) Dış borçlanma, 4749 sayılı Kamu Finansmanı ve Borç Yönetiminin Düzenlenmesi Hakkında Kanun hükümleri çerçevesinde ve sadece il özel idaresinin yatırım programında yer alan projelerin finansmanı amacıyla yapılabilir. c) Tahvil ihracı, yatırım programında yer alan projelerin finansmanı için ve ilgili mevzuat hükümleri uyarınca yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85889",
+   "KS:85891"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-091",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 51",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "51"
+   }
+  ],
+  "soru": "İleri teknoloji ve yüksek mali kaynak gerektiren bir altyapı projesi dış kaynakla yürütülecektir. İl özel idaresi, borç stoku hesabında bu tür yatırımlara tanınan özel hükmü uygulamak istemektedir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre 51. maddenin (f) bendi bakımından projeyi kim kabul eder ve dış kaynak için kimin görüşü alınır?**",
+  "dogru": [
+   "Cumhurbaşkanı ve Hazine ve Maliye Bakanlığı"
+  ],
+  "yanlis": [
+   "Cumhurbaşkanı ve İçişleri Bakanlığı",
+   "İl genel meclisi ve Hazine ve Maliye Bakanlığı",
+   "İçişleri Bakanı ve Strateji ve Bütçe Başkanlığı",
+   "İl encümeni ve Hazine ve Maliye Bakanlığı"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 51. maddesinin (f) bendi belirtilen altyapı yatırımının borç stoku hesabı dışında kalmasını Cumhurbaşkanının projeyi kabul etmesine bağlar. Dış kaynak gereksinimi ayrıca Hazine ve Maliye Bakanlığının görüşünü gerektirir. Bu görüş projenin kabulü yerine geçmez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "f) İl özel idarelerinin ileri teknoloji ve büyük tutarda maddi kaynak gerektiren alt yapı yatırımlarında Cumhurbaşkanınca kabul edilen projeleri için yapılacak borçlanmalar (d) bendindeki miktarın hesaplanmasında dikkate alınmaz. Dış kaynak gerektiren projelerde Hazine ve Maliye Bakanlığının görüşü alınır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85896"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-092",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 51",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "51"
+   }
+  ],
+  "soru": "İl özel idaresinin varlık ve yükümlülüklerini ayrıntılı gösteren mali tablolar için dağıtım listesine İçişleri Bakanlığı ile Hazine ve Maliye Bakanlığı yazılmıştır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre listeye hangi kurum eklenmeli ve tablolar hangi dönemler itibarıyla gönderilmelidir?**",
+  "dogru": [
+   "Strateji ve Bütçe Başkanlığı, üçer aylık"
+  ],
+  "yanlis": [
+   "Strateji ve Bütçe Başkanlığı, altışar aylık",
+   "Strateji ve Bütçe Başkanlığı, ikişer aylık",
+   "İller Bankası, üçer aylık",
+   "Sayıştay Başkanlığı, altışar aylık"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 51. maddesi iki bakanlığa ek olarak Strateji ve Bütçe Başkanlığını da mali tabloların muhatabı sayar. Her dönem üç ayı kapsar. Altı aylık gönderim iki ayrı raporlama dönemini birleştireceğinden yeterli olmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "İl özel idaresi, varlık ve yükümlülüklerinin ayrıntılı bir şekilde yer aldığı malî tablolarını üçer aylık dönemler halinde İçişleri Bakanlığı, Hazine ve Maliye Bakanlığı ile Strateji ve Bütçe Başkanlığına gönderir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85897"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-093",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 10, 53",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "10"
+   },
+   {
+    "kanun": "5302",
+    "madde": "53"
+   }
+  ],
+  "soru": "Özel geliri ve gideri bulunan bir hizmet için il genel meclisi bütçe içi işletme kurulmasına karar vermiştir. Kararın ardından izin ve denetim işlemleri planlanmaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre izin veren makam ile denetim usulü işletmeye uygulanacak idare sırasıyla hangileridir?**",
+  "dogru": [
+   "İçişleri Bakanlığı ve il özel idaresi"
+  ],
+  "yanlis": [
+   "İçişleri Bakanlığı ve il belediyesi",
+   "Hazine ve Maliye Bakanlığı ve il özel idaresi",
+   "İl encümeni ve il özel idaresi",
+   "Hazine ve Maliye Bakanlığı ve il belediyesi"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 10. maddesi işletme kurulmasına ilişkin kararı il genel meclisine bırakır. 53. madde ayrıca İçişleri Bakanlığının iznini arar. Ayrı geliri bulunması işletmeyi özel idarenin denetim usulünden çıkarmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 10 – İl genel meclisinin görev ve yetkileri şunlardır: e) Bütçe içi işletmeler ile Türk Ticaret Kanununa tâbi ortaklıklar kurulmasına veya bu ortaklıklardan ayrılmaya, sermaye artışına ve gayrimenkul yatırım ortaklığı kurulmasına karar vermek. Madde 53 – İl özel idaresi, özel gelir ve gideri bulunan hizmetlerini İçişleri Bakanlığının izniyle bütçe içi işletme kurarak yapabilir. Bu işletmeler il özel idaresinin tâbi olduğu usule göre denetlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85898"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-094",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 54",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "54"
+   }
+  ],
+  "soru": "İl özel idaresinin bir sosyal güvenlik kuruluşundan özel hukuka tabi alacağı ve bir mahallî idareye kamu hukukundan doğan borcu vardır. Dosyada ayrıca 4749 sayılı Kanun kapsamındaki bir Hazine alacağı yer almaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre hangi kalem takas ve mahsup kapsamının dışında tutulur?**",
+  "dogru": [
+   "4749 kapsamındaki Hazine alacağı"
+  ],
+  "yanlis": [
+   "Sosyal güvenlik kuruluşundan olan alacak",
+   "Mahallî idareye kamu hukukundan doğan borç",
+   "Özel hukuk alacağı ile mahallî idareye olan borç",
+   "Hazine alacağı ile özel hukuk alacağı"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 54. maddesi özel hukuktan doğan alacaklarla kamu hukukuna dayanan borçların birlikte işleme girmesine imkân verir. Sosyal güvenlik kuruluşu ve mahallî idare kapsamdadır. Dosyadaki istisna 4749 sayılı Kanuna tabi Hazine alacağıdır.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 54 – 4749 sayılı Kanun kapsamındaki Hazine alacakları hariç olmak üzere, il özel idaresinin, genel bütçeli kuruluşlardan, sosyal güvenlik kuruluşlarından, mahalli idarelerden ve diğer kamu kurum ve kuruluşlarından olan özel hukuk ve kamu hukukuna tâbi alacak ve borçları takas ve mahsup edilir. Bu kurum ve kuruluşların bütçelerine yeterli ve gerekli ödenek konulur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85899"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-095",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 62",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "62"
+   }
+  ],
+  "soru": "İl özel idaresi görev alanında çalışan uluslararası bir kuruluşa kurucu üye olmak istemektedir. Üyeliğin dış politikaya ve uluslararası anlaşmalara uygun olduğu belirlenmiştir.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre üyelik için hangi organın kararı ve hangi makamın önceden vereceği izin gerekir?**",
+  "dogru": [
+   "İl genel meclisi ve İçişleri Bakanlığı"
+  ],
+  "yanlis": [
+   "İl encümeni ve İçişleri Bakanlığı",
+   "İl genel meclisi ve Dışişleri Bakanlığı",
+   "İl encümeni ve Dışişleri Bakanlığı",
+   "İl genel meclisi ve Hazine ve Maliye Bakanlığı"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 62. maddesi kurucu üyelik kararını il genel meclisine verir. Üyelikten önce İçişleri Bakanlığından izin alınır. Dış politikaya uygunluk şartı izin makamını Dışişleri Bakanlığına dönüştürmez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 62 – İl özel idaresi, il genel meclisinin kararına bağlı olarak görev alanıyla ilgili konularda faaliyet gösteren uluslararası teşekkül ve organizasyonlara, kurucu üye veya üye olabilir. Birinci ve ikinci fıkra gereğince yapılacak faaliyetlerin, dış politikaya ve uluslararası anlaşmalara uygun olarak yürütülmesi ve önceden İçişleri Bakanlığının izninin alınması zorunludur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85900"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-096",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 65",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "65"
+   }
+  ],
+  "soru": "İl özel idaresi bir çevre temizliği programına ve yaşlılara yönelik hizmetlere gönüllüleri katmak istemektedir. Birim yöneticisi, programların yalnız sağlık ve eğitim alanında yürütülebileceğini savunmaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre hangi programlar kapsamdadır ve gönüllülerin niteliklerini düzenleyen yönetmeliği kim çıkarır?**",
+  "dogru": [
+   "İki program da kapsamda, İçişleri Bakanlığı"
+  ],
+  "yanlis": [
+   "İki program da kapsamda, il genel meclisi",
+   "Çevre programı kapsamda, yaşlı hizmetleri kapsam dışı, İçişleri Bakanlığı",
+   "Yaşlı hizmetleri kapsamda, çevre programı kapsam dışı, il encümeni",
+   "İki program da kapsamda, Aile ve Sosyal Hizmetler Bakanlığı"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 65. maddesi hem çevre hizmetlerini hem yaşlılara yönelik çalışmaları gönüllü katılımına açar. Sağlık ve eğitim bu alanların iki örneğidir. Gönüllülerde aranacak nitelikleri İçişleri Bakanlığının yönetmeliği belirler.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 65 – İl özel idaresi sağlık, eğitim, spor, çevre, trafik ve kültür hizmetleriyle yaşlılara, kadın ve çocuklara, engellilere, yoksul ve düşkünlere yönelik hizmetlerin yapılmasında ilde dayanışma ve katılımı sağlamak, hizmetlerde etkinlik, tasarruf ve verimliliği artırmak amacıyla gönüllü kişilerin katılımına yönelik programlar uygular. Gönüllülerin nitelikleri ve çalıştırılmalarına ilişkin usul ve esaslar İçişleri Bakanlığı tarafından çıkarılacak yönetmelikle belirlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85902"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-097",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 69",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "69"
+   }
+  ],
+  "soru": "Sanayi kazası riskine karşı hazırlanan acil durum planı için ilgili bakanlık, kamu kuruluşları, meslek teşekkülleri ve üniversitelerden görüş alınmıştır. İl ölçeğinde daha önce hazırlanmış bir acil durum planı da bulunmaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre görüşü alınacak hangi grup eksiktir ve mevcut planla ilgili ne yapılmalıdır?**",
+  "dogru": [
+   "Diğer mahallî idareler, planlar arasında koordinasyon sağlanmalı"
+  ],
+  "yanlis": [
+   "Siyasi partiler, mevcut planın yürürlüğü durdurulmalı",
+   "Diğer mahallî idareler, mevcut plan yürürlükten kaldırılmalı",
+   "Siyasi partiler, iki planın uygulanması için ortak onay alınmalı",
+   "İldeki ticari işletmeler, planlar arasında koordinasyon sağlanmalı"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 69. maddesi diğer mahallî idarelerin görüşlerinin de alınmasını öngörür. İl ölçeğinde başka bir plan varsa iki çalışma arasında uyum sağlanır. Yeni plan hazırlanması eskisini kaldırma zorunluluğu doğurmaz.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 69 – İl özel idaresi, yangın, sanayi kazaları, deprem ve diğer doğal afetlerden korunmak veya bunların zararlarını azaltmak amacıyla ilin özelliklerini de dikkate alarak gerekli afet ve acil durum plânlarını yapar, ekip ve donanımı hazırlar. Acil durum plânlarının hazırlanmasında varsa il ölçeğindeki diğer acil durum plânlarıyla da koordinasyon sağlanır ve ilgili bakanlık, kamu kuruluşları, meslek teşekkülleriyle üniversitelerin ve diğer mahallî idarelerin görüşleri alınır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85903"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-5302-098",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 49",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "49"
+   }
+  ],
+  "soru": "Yeni mali yılın ilk gününde il özel idaresinin bütçesi henüz kesinleşmemiştir. Bu arada yapılan harcamaların yeni bütçe kabul edildiğinde hangi yıla ait sayılacağı tartışılmaktadır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre geçişte hangi bütçe uygulanır ve bu işlemler sonradan hangi bütçeye göre yapılmış sayılır?**",
+  "dogru": [
+   "Geçen yıl bütçesi, yeni yıl bütçesi"
+  ],
+  "yanlis": [
+   "Geçen yıl bütçesi, geçen yıl bütçesi",
+   "Yeni yıl tasarısı, geçen yıl bütçesi",
+   "Yeni yıl tasarısı, yeni yıl bütçesi",
+   "Ek bütçe, geçen yıl bütçesi"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 49. maddesi kesinleşme beklenirken bir önceki bütçenin kullanılmasını sağlar. Kabulden önceki işlemler ise yeni yılın bütçesine göre yapılmış sayılır. Geçici uygulama, işlemleri eski yıla mal etmez.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 49 – Herhangi bir nedenle yeni yıl bütçesi kesinleşmemiş ise yeni bütçenin kesinleşmesine kadar geçen yıl bütçesi uygulanır. Bütçenin kabulüne kadar yapılan işlemler yeni yıl bütçesine göre yapılmış sayılır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5302-099",
+  "kanun": "ortak",
+  "bolum": "ortak:5302-il-ozel",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "5302 sayılı İl Özel İdaresi Kanunu m. 50",
+  "maddeler": [
+   {
+    "kanun": "5302",
+    "madde": "50"
+   }
+  ],
+  "soru": "İl özel idaresi binalarının temizliğini ihale yoluyla gelecek yıllara yayarak gördürecektir. İlk mahallî idareler genel seçiminin mart ayında yapılacağı varsayılmıştır.\n\n**5302 sayılı İl Özel İdaresi Kanunu’na göre bu hizmet için hangi organ karar verir ve sözleşme en geç seçim yılının hangi ayının sonunda bitebilir?**",
+  "dogru": [
+   "İl genel meclisi, haziran"
+  ],
+  "yanlis": [
+   "İl genel meclisi, mart",
+   "İl genel meclisi, eylül",
+   "İl özel idaresi encümeni, haziran",
+   "İl özel idaresi encümeni, temmuz"
+  ],
+  "aciklama": "5302 sayılı İl Özel İdaresi Kanunu’nun 50. maddesi il özel idaresinin temizlik ihalesinde gelecek yıllara yayılma kararını meclise bırakır. Seçimden sonraki üç ay nisan, mayıs ve hazirandır. Martı ilk ay saymak süreyi bir ay erken bitirir.",
+  "kaynak": "5302 sayılı İl Özel İdaresi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5302&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 50 – İl özel idarelerinde il genel meclisinin, il özel idaresine bağlı kuruluşlarda yetkili organın kararı ile park, bahçe ve havuz bakımı; araç kiralama, kontrollük, temizlik ve yemek hizmetleri; araç, bilgisayar, faks, fotokopi ve diğer teknolojik ürünlerin bakım ve onarım işleri süresi ilk mahallî idareler genel seçimlerini izleyen üçüncü ayın sonunu geçmemek üzere ihale yoluyla üçüncü şahıslara gördürülebilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

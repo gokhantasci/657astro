@@ -2597,5 +2597,83 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-2577-iyuk-0064",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 1",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "1"
+   }
+  ],
+  "soru": "Bir stajyer, incelemenin evrak üzerinden yapıldığı yargı mercilerini sınıflandırırken benzer adlar taşıyan bölge mahkemelerini aynı listeye almıştır.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre hangi ikisi bu Kanunun yazılı yargılama usulüne tabidir?**",
+  "dogru": [
+   "Vergi mahkemesi ve bölge idare mahkemesi"
+  ],
+  "yanlis": [
+   "Vergi mahkemesi ve bölge adliye mahkemesi",
+   "Sayıştay ve bölge idare mahkemesi",
+   "Asliye hukuk mahkemesi ve bölge idare mahkemesi",
+   "Vergi mahkemesi ve asliye ticaret mahkemesi"
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 1. maddesi vergi mahkemesini ve bölge idare mahkemesini yazılı usul kapsamına alır. Bölge adliye mahkemesi ad benzerliğine rağmen bu listede yer almaz. Sayıştay da maddede sayılan yargı mercileri arasında değildir.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 1 – 1. Danıştay, bölge idare mahkemeleri, idare mahkemeleri ve vergi mahkemelerinin görevine giren uyuşmazlıkların çözümü, bu Kanunda gösterilen usullere tabidir. 2. Danıştay, bölge idare mahkemeleri, idare mahkemeleri ve vergi mahkemelerinde yazılı yargılama usulü uygulanır ve inceleme evrak üzerinde yapılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:85904",
+   "KS:85905",
+   "KS:85906"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-2577-iyuk-0065",
+  "kanun": "2577",
+  "bolum": "2577:birinci-bolum",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-29",
+  "madde": "2577 sayılı İdari Yargılama Usulü Kanunu m. 1, 17",
+  "maddeler": [
+   {
+    "kanun": "2577",
+    "madde": "1"
+   },
+   {
+    "kanun": "2577",
+    "madde": "17"
+   }
+  ],
+  "soru": "İdare mahkemesinde görülen bir iptal davasında taraflar duruşma istememiştir. Mahkeme, dosyadaki bir hususun duruşmada açıklığa kavuşturulmasını gerekli görmektedir.\n\n**2577 sayılı İdari Yargılama Usulü Kanunu’na göre mahkemenin duruşma konusundaki yetkisi nedir?**",
+  "dogru": [
+   "Mahkeme kendiliğinden duruşma yapılmasına karar verebilir."
+  ],
+  "yanlis": [
+   "Mahkeme iki tarafın ortak duruşma talebini beklemelidir.",
+   "Mahkeme duruşma açabilmek için bölge idare mahkemesinden izin almalıdır.",
+   "Mahkeme taraflardan birinin yazılı duruşma istemini beklemelidir.",
+   "Mahkeme dosyayı duruşma kararı verilmesi için Danıştaya göndermelidir."
+  ],
+  "aciklama": "2577 sayılı İdari Yargılama Usulü Kanunu’nun 1. maddesi incelemenin kural olarak dosya üzerinden yürütülmesini öngörür. 17. madde ise mahkemeye taraflardan talep gelmeden de duruşma açma yetkisi verir. Bu yetkiyi kullanmak için üst mahkeme izni aranmaz.",
+  "kaynak": "2577 sayılı İdari Yargılama Usulü Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "2. Danıştay, bölge idare mahkemeleri, idare mahkemeleri ve vergi mahkemelerinde yazılı yargılama usulü uygulanır ve inceleme evrak üzerinde yapılır. 4. (Değişik: 5/4/1990-3622/7 md.) 1 ve 2 nci fıkralarda yer alan kayıtlara bağlı olmaksızın Danıştay, mahkeme ve hakim kendiliğinden duruşma yapılmasına karar verebilir.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
