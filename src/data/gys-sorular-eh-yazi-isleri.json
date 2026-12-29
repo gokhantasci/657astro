@@ -4336,7 +4336,11 @@
       "51435"
     ],
     "kaynakHavuzlari": [
-      "sorular.txt"
+      "sorular.txt",
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "86077"
     ]
   },
   {
@@ -4369,7 +4373,13 @@
       "Komisyon yalnız gündemde tamamlanmayan işler varsa toplanabilir."
     ],
     "aciklama": "İlgili madde: MADDE 225.\nHükmün özü: Komisyon eksiksiz olarak en az 15 günde bir defa başkan tarafından belirlenecek gün ve saatte toplanır. İhtiyaç hâlinde başkan veya üyelerden birinin önerisiyle ve başkanın çağrısı üzerine her zaman toplanabilir.\nNeden doğru: Doğru seçenek olağan toplantı periyodunu, eksiksiz toplanma şartını ve ihtiyaç hâlindeki toplantı usulünü doğru verir.\nNerede karışır: En az 15 gün kuralı, kararların yedi günlük yazım süresi veya gündemin bir gün önce dağıtılmasıyla karıştırılabilir.\nAklında kalsın: Toplantı zinciri: eksiksiz + en az 15 günde bir + ihtiyaçta başkan/üye önerisi ve başkan çağrısı.",
-    "guven": 87
+    "guven": 87,
+    "kaynakSoruIds": [
+      "86079"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00537",
@@ -4564,7 +4574,13 @@
       "En geç on gün içinde yazılır ve UYAP’ta yayımlanır."
     ],
     "aciklama": "İlgili madde: MADDE 228/2.\nHükmün özü: Komisyon kararları en geç yedi gün içinde yazılır ve ilgilisine tebliğe çıkarılır.\nNeden doğru: Doğru seçenek hem karar yazım süresini hem de karar sonrasında yapılacak işlemi doğru verir.\nNerede karışır: Gündemin en az bir gün önce dağıtılması ve komisyonun en az 15 günde bir toplanması farklı sürelerdir. Karar yazımı için süre en geç yedi gündür.\nAklında kalsın: Karar yazımı: en geç 7 gün; sonrasında ilgilisine tebliğe çıkarılır.",
-    "guven": 90
+    "guven": 90,
+    "kaynakSoruIds": [
+      "86081"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00543",
@@ -4596,7 +4612,13 @@
       "İdare mahkemesi başkanının"
     ],
     "aciklama": "İlgili madde: MADDE 15.\nHükmün özü: Komisyon, bölge idare mahkemesi başkanının başkanlığında oluşur.\nNeden doğru: Doğru seçenekte, komisyonun doğal başkanını yönetmelikteki ifadeye uygun biçimde gösterir.\nNerede karışır: Başkanın yokluğunda asıl üye olan kıdemli daire başkanı komisyona katılır; bu durum normal oluşumdaki başkanlık kuralıyla karıştırılmamalıdır. Yedek üyeler ise asıl üyelerin yokluğunda kıdemlerine göre devreye girer.\nAklında kalsın: Normal durumda komisyonun başında bölge idare mahkemesi başkanı vardır.",
-    "guven": 94
+    "guven": 94,
+    "kaynakSoruIds": [
+      "86082"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00544",
@@ -4692,7 +4714,13 @@
       "Vergi mahkemesi başkanı"
     ],
     "aciklama": "İlgili madde: MADDE 15.\nHükmün özü: Başkanın yokluğunda asıl üye olan kıdemli daire başkanı komisyona katılır.\nNeden doğru: Doğru seçenekte başkan yokluğu hâlinde devreye girecek kişiyi doğru gösterir.\nNerede karışır: Asıl üyelerin yokluğunda yedek üyeler kıdemine göre katılır. Başkanın yokluğu ile asıl üyelerin yokluğu aynı sonuç doğurmaz.\nAklında kalsın: Başkan yoksa önce kıdemli asıl daire başkanı devreye girer.",
-    "guven": 94
+    "guven": 94,
+    "kaynakSoruIds": [
+      "86087"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00547",
@@ -4729,7 +4757,11 @@
       "88088"
     ],
     "kaynakHavuzlari": [
-      "sorular.txt"
+      "sorular.txt",
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "86088"
     ]
   },
   {
@@ -4762,7 +4794,14 @@
       "Komisyon, Cumhuriyet başsavcısının başkanlığında iki asıl ve iki yedek üyeden oluşur."
     ],
     "aciklama": "İlgili madde: MADDE 15.\nHükmün özü: Komisyon, bölge idare mahkemesi başkanının başkanlığında, Kurulca daire başkanları arasından belirlenen iki asıl üyeden oluşur.\nNeden doğru: Doğru seçenekte komisyonun başkanını, asıl üye sayısını ve asıl üyelerin seçileceği kişi grubunu doğru verir.\nNerede karışır: Önceki adlî yargı komisyonlarında Cumhuriyet başsavcısı unsuru bulunabilir; ancak bu idari yargı komisyonu hükmünde Cumhuriyet başsavcısı yer almaz.\nAklında kalsın: İdari yargı komisyonu: BİM başkanı + iki asıl daire başkanı.",
-    "guven": 94
+    "guven": 94,
+    "kaynakSoruIds": [
+      "86083",
+      "86085"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00549",
@@ -4890,7 +4929,13 @@
       "Önceki toplantıda görüşülen işlerin sonucuna göre"
     ],
     "aciklama": "İlgili madde: MADDE 16.\nHükmün özü: Gündem, başkan tarafından işin önemine, ivedi veya süreli oluşuna göre belirlenir.\nNeden doğru: Doğru seçenekte gündem belirleme ölçütlerini tam olarak verir.\nNerede karışır: Tamamlanmayan işlerin sonraki gündemde ilk sırada yer alması ayrı bir kuraldır. Gündemin genel belirlenme ölçütü önem, ivedilik ve süreli oluşudur.\nAklında kalsın: Gündem ölçütleri: önem + ivedilik + süre.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSoruIds": [
+      "86091"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00553",
@@ -4954,7 +4999,13 @@
       "Karar yazıldıktan sonra"
     ],
     "aciklama": "İlgili madde: MADDE 16.\nHükmün özü: Toplantı gündemi, toplantıdan en az bir gün önce üyelere dağıtılır.\nNeden doğru: Doğru seçenekte gündemin dağıtım süresini doğru verir.\nNerede karışır: Kararların en geç yedi gün içinde yazılması farklı bir süredir. Toplantı sıklığı ise en az 15 günde birdir.\nAklında kalsın: Gündem dağıtımı: en az 1 gün önce.",
-    "guven": 93
+    "guven": 93,
+    "kaynakSoruIds": [
+      "86089"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00555",
@@ -5114,7 +5165,13 @@
       "Komisyon ancak Hâkimler ve Savcılar Kurulunun yazılı çağrısı üzerine toplanabilir."
     ],
     "aciklama": "İlgili madde: MADDE 17.\nHükmün özü: Komisyon eksiksiz olarak en az 15 günde bir defa başkan tarafından belirlenecek gün ve saatte toplanır.\nNeden doğru: Doğru seçenekte olağan toplantı düzenini eksiksiz, süreyi ve günü belirleyen kişiyi doğru verir.\nNerede karışır: Gündemin en az bir gün önce dağıtılması, kararın yedi gün içinde yazılması ve toplantının en az 15 günde bir yapılması farklı sürelerdir.\nAklında kalsın: Olağan toplantı: eksiksiz + en az 15 günde bir + başkanın belirlediği gün/saat.",
-    "guven": 86
+    "guven": 86,
+    "kaynakSoruIds": [
+      "86092"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-00560",

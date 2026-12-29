@@ -553,5 +553,163 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adli-yazi-bam-0015",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 222, 223",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "222"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "223"
+   }
+  ],
+  "soru": "Adlî yargı ilk derece mahkemesi adalet komisyonunda, merkezî sınavı geçen icra kâtibi adaylarının uygulamalı ve sözlü sınavları görüşülecektir. Yazı işleri müdürü gündemi belirleme ve sınavları yürütme görevlerini ayrı ayrı kaydetmektedir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre görev dağılımı nasıl yapılmalıdır?**",
+  "dogru": [
+   "Başkan gündemi belirler, komisyon sınavları yapıp atama teklifinde bulunur."
+  ],
+  "yanlis": [
+   "Komisyon gündemi belirler, başkan sınavları yapıp atama teklifinde bulunur.",
+   "Başkan gündemi belirleyip sınavları yapar, komisyon atamayı doğrudan gerçekleştirir.",
+   "Yazı işleri müdürü gündemi belirler, başkan sınavları yapıp atamayı sonuçlandırır.",
+   "Komisyon gündemi belirleyip sınavları yapar, başkan atama kararını verir."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 223. maddesi toplantı gündemini başkana bırakır. İcra kâtipliği için iki sınavı da 222. madde uyarınca komisyon yürütür. Başarılı adayların atanmalarını teklif etmesi, komisyonun atamayı bizzat yapacağı anlamına gelmez.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(10) İcra kâtipliği kadrolarına yapılacak atamalar için merkezî sınavda başarılı olanların ilgili yönetmelik hükümlerine göre düzenlenecek uygulamalı ve sözlü sınavlarını yapmak, başarılı olanların atanmalarını teklif etmek. Madde 223 – (1) Komisyon başkanının görevleri şunlardır: a) Komisyon gündemini belirlemek.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86076"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0016",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 224",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "224"
+   }
+  ],
+  "soru": "Adlî yargı ilk derece mahkemesi adalet komisyonunun gündemi dağıtılmıştır. Bir üye, dördüncü sıradaki dosyanın süresi dolmak üzere olduğu için ilk sırada görüşülmesini istemektedir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre bu öneri üzerine gündem sırası nasıl değiştirilebilir?**",
+  "dogru": [
+   "Üyenin istemi üzerine komisyon kararıyla"
+  ],
+  "yanlis": [
+   "Üyenin istemi üzerine başkanın tek başına vereceği kararla",
+   "Yazı işleri müdürünün dosya süresini kontrol etmesiyle",
+   "İstemde bulunan üyenin gündemi yeniden dağıtmasıyla",
+   "Başkanın değişiklik talebini tutanağa geçirmesiyle"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 224. maddeye göre ilk gündemi hazırlayan başkan, işin süreli oluşunu dikkate alır. Dağıtımdan sonra üye de bir dosyanın öne alınmasını önerebilir. Sırayı değiştiren işlem önerinin kendisi değil, komisyonun bu yöndeki kararıdır.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 224 – (1) Gündem, başkan tarafından işin önemine, ivedi veya süreli oluşuna göre belirlenir. (2) Gündem; toplantının yapılacağı yer, gün ve saati ile görüşülecek işleri ve sırasını gösterir. (3) Toplantı gündemi, toplantıdan en az bir gün önce üyelere dağıtılır. (4) Gündemde olup tamamlanmayan işler, bir sonraki gündemin kendi bölümünde ilk sırada yer alır. (5) Gündemde değişiklik yapılması komisyon kararı ile olur. Gündemin düzenlenmesinden sonra ortaya çıkan ivedi ve süreli işlerin gündeme alınması, işlerden birinin sırasından önce veya sonra görüşülmesi, ertelenmesi ya da gündemden çıkarılması başkan veya üyelerden biri tarafından istenebilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86078"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0017",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 227",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "227"
+   }
+  ],
+  "soru": "Adlî yargı ilk derece mahkemesi adalet komisyonunda açık oylama yapılmıştır. Üye hâkim ile Cumhuriyet başsavcısı aynı yönde, başkan ise aksi yönde oy kullanmıştır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre oylama sonucunda nasıl işlem yapılır?**",
+  "dogru": [
+   "Çoğunluk görüşü karar olur, üyeler ve başkan UYAP üzerinden imzalar."
+  ],
+  "yanlis": [
+   "Başkanın görüşü karar olur, üyeler ve başkan UYAP üzerinden imzalar.",
+   "Çoğunluk görüşü karar olur, kararı sadece aynı yönde oy verenler imzalar.",
+   "Başkan karşı oy kullandığından dosya yedek üyeyle yeniden oylanır.",
+   "Oy birliği sağlanamadığı için dosya sonraki toplantıya bırakılır."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 227. maddesi karar için oy çokluğunu yeterli görür. Başkanın oyunu en son açıklaması, iki üyenin ortak görüşünü geçersiz kılmaz. Karşı oy kullanan başkan da elektronik imza sürecine katılır ve karar ilgili kayda işlenir.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 227 – (1) Konular üzerinde görüşmeler tamamlandıktan sonra oylamaya başlanır. (2) Oylama açık yapılır. (3) Önce, usule ilişkin hususlar oylanır. Usul konularında azınlıkta kalanlar esas hakkında oylamaya katılmak zorundadırlar. (4) Başkan, önce üye hâkimin oyundan başlayarak oyları toplar ve son olarak kendi oyunu açıklar. (5) Komisyon oy çokluğuyla karar verir. (6) Komisyon kararları, UYAP ortamında üyeler ve başkan tarafından imzalanıp karar kaydına işlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86080"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0018",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 224, 228",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "224"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "228"
+   }
+  ],
+  "soru": "Adlî yargı ilk derece mahkemesi adalet komisyonunda toplantı gündemiyle gerekçeli kararın taslakları karşılaştırılmaktadır. İlk taslakta toplantının gün ve saati, ikincisinde kararın tarihi ve numarası yazılıdır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre gündemde ve kararda ayrıca gösterilecek bilgiler __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Toplantının yeri ve karara karşı başvuru mercii"
+  ],
+  "yanlis": [
+   "Başvuru süresi ve toplantının yapılacağı yer",
+   "Karşı oyun gerekçesi ve gündemdeki işlerin görüşülme sırası",
+   "İlgililerin sicil numaraları ve toplantının başlama saati",
+   "Karara karşı başvuru yolu ve gündemin dağıtıldığı saat"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 224. maddesi toplantı yeri bilgisini gündemin unsurları arasında sayar. Karara karşı nereye başvurulacağı ise 228. madde uyarınca kararda gösterilir. Karşı oyun gerekçesi de görüşmelerden önce hazırlanan gündeme ait değildir.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 224 – (1) Gündem, başkan tarafından işin önemine, ivedi veya süreli oluşuna göre belirlenir. (2) Gündem; toplantının yapılacağı yer, gün ve saati ile görüşülecek işleri ve sırasını gösterir. (3) Toplantı gündemi, toplantıdan en az bir gün önce üyelere dağıtılır. Madde 228 – (1) Kararlarda; a) Karar tarihi ve karar numarası, b) Karara katılanların, varsa karşı oy kullananların, adı, soyadı ve sicil numaraları, c) İlgililerin ad ve soyadları ile sicil numaraları ve görevleri, ç) Konunun, varsa iddia ve savunmanın özeti, d) Kararın ve karşı oyun gerekçesi ile sonucu, e) Karara karşı başvuru yolu, süresi ve mercii, yer alır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
