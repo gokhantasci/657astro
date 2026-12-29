@@ -4,9 +4,11 @@
 
 Bu dosya, bir ajanın yarım bıraktığı GYS işini başka bir ajanın kaldığı yerden sürdürebilmesi için tutulur.
 Sayılar için önce `docs/gys-durum.md` (otomatik üretilir), ayrıntı ve karar için bu dosya okunur.
-Son güncelleme: 2026-12-30 (Adalet, Anayasa ve hukuk dairesi kayıtları)
+Son güncelleme: 2026-12-30 (Adalet, hukuk dairesi kayıtları ve kanun yolu)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. 21.039 soru pasif.
 
 - 30.12.2026 · Etkin toplam 18.414 olarak kaldı. 21.026 soru pasif.
 
@@ -230,6 +232,8 @@ Son güncelleme: 2026-12-30 (Adalet, Anayasa ve hukuk dairesi kayıtları)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 30.12.2026 · [KS 86433–86452](gys-daimi/2026-12-30-bam-hukuk-86433-86452.md) aralığında 20 soru puanlandı. 19 kaynak 12 vakada işlendi, biri st-p3-003 ile eşleşti. Bir özgün vaka eklendi.
+
 - 30.12.2026 · [KS 86281–86432](gys-daimi/2026-12-30-anayasa-bam-86281-86432.md) aralığında 11 ayrı soru puanlandı, 50 tekrar eşleştirildi. 91 yangın yönetmeliği kaydı kapsam dışında kaldı. Altı uyarlama ve bir özgün vaka eklendi.
 
 - 30.12.2026 · [KS 86269–86280](gys-daimi/2026-12-30-anayasa-86269-86280.md) aralığında 12 arşiv sorusu puanlandı. Yedi mevcut soruya kaynak eklendi, beş uyarlama ve bir özgün vaka üretildi.
@@ -444,6 +448,8 @@ Son güncelleme: 2026-12-30 (Adalet, Anayasa ve hukuk dairesi kayıtları)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 30.12.2026 · KS 86453 ile kanun yoluna başvurudan devam et. akt-adli-yazi-bam-0024–0036 farklı sağlayıcı incelemesi bekliyor.
 
 - 30.12.2026 · KS 86433 ile hukuk dairesi istinabe kaydından devam et. akt-anayasa-0036–0037 ve akt-adli-yazi-bam-0019–0023 farklı sağlayıcı incelemesi bekliyor.
 
@@ -666,6 +672,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve gys-dogrula hata çıktısı önceki turla aynı. Merkezi denetime erişilemedi.
 
 - 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve gys-dogrula hata çıktısı önceki turla aynı. Merkezi denetime erişilemedi.
 

@@ -915,5 +915,533 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adli-yazi-bam-0024",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 53, 60",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "53"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "60"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesine başka bir şehirdeki hukuk dairesinden tanık dinlenmesi talebi gelmiştir. İkinci yazıda ise aynı yargı çevresindeki ilk derece hukuk mahkemesinin hâkimlerinin davayı görmesine hukuki engel çıktığı için davanın aynı yargı çevresindeki başka bir ilk derece hukuk mahkemesine aktarılması istenmektedir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre iki talep __sırasıyla__ hangi kayıtlara işlenir?**",
+  "dogru": [
+   "İstinabe kaydı ve dava nakil istekleri kaydı"
+  ],
+  "yanlis": [
+   "Dava nakil istekleri kaydı ve istinabe kaydı",
+   "Değişik işler kaydı ve dava nakil istekleri kaydı",
+   "İstinabe kaydı ve uyuşmazlığın giderilmesi başvuru kaydı",
+   "Dağıtım kaydı ve değişik işler kaydı"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 53. maddesinde başka bir daire adına belirli bir işlemin yapılması istinabe kapsamında izlenir. 60. madde ise hâkimlerin önündeki engel nedeniyle davanın başka mahkemeye taşınmasını düzenler. Tanığın dinlenmesi, davayı gören mahkemeyi değiştirmez.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 53 – (1) Başka yer hukuk dairelerinden dava ve işlerle ilgili olarak gönderilen istinabe taleplerine ilişkin bilgilerin tutulduğu kayıttır. (2) Bu kayıt; sıra numarası, talebin geldiği tarih, gönderen hukuk dairesinin adı, dosyadaki taraflar, talebin nev’i, tarihi, dosya esas numarası, işlem sonucu, belgenin iade tarihi ile düşünceler sütunlarından oluşur. Madde 60 – (1) Bölge adliye mahkemesi yargı çevresindeki adlî yargı ilk derece hukuk mahkemeleri hâkimlerinin davayı görmeye hukukî veya fiilî engellerinin çıkması hâlinde, o davanın bölge adliye mahkemesi yargı çevresi içerisinde başka bir adlî yargı ilk derece hukuk mahkemesine nakli hakkındaki işlemlerin tutulduğu kayıttır. (2) Bu kayıt; sıra numarası, nakil talebinde bulunan mahkemenin adı, dosyanın esas numarası, geldiği tarih, nakil gerekçesi ve sonuç ile düşünceler sütunlarından oluşur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86433",
+   "KS:86441"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0025",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 54, 59",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "54"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "59"
+   }
+  ],
+  "soru": "Bir bölge adliye mahkemesi hukuk dairesi kendi kararına karşı yapılan başvurunun Yargıtaydan dönüş sonucunu işleyecektir. Aynı gün başka bir bölge adliye mahkemesinin hukuk dairesine gönderilmek üzere bir temyiz dilekçesi verilmiştir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre bu işlemler __sırasıyla__ hangi kayıtlarda izlenir?**",
+  "dogru": [
+   "Temyiz kaydı ve taşra temyiz kaydı"
+  ],
+  "yanlis": [
+   "Taşra temyiz kaydı ve temyiz kaydı",
+   "Karar kaydı ve taşra temyiz kaydı",
+   "Temyiz kaydı ve dava nakil istekleri kaydı",
+   "Değişik işler kaydı ve istinabe kaydı"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 54. maddesine göre daire, kendi hükmüne yönelik başvurunun aşamalarını temyiz kaydına işler. 59. madde başka yerdeki daireye iletilecek başvuru için taşra temyiz kaydını öngörür. İlk dosyanın Yargıtaya gönderilmiş olması onu taşra başvurusuna dönüştürmez.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 54 – (1) Hukuk dairesince verilen hükümler aleyhine temyiz kanun yolu başvurularına ilişkin işlemlerin safahatının işlendiği kayıttır. (2) Bu kayıt; sıra numarası, dosya esas numarası, temyiz yoluna başvuranın taraf sıfatı, kimlik bilgileri, aleyhine temyiz yoluna başvurulanın taraf sıfatı, adı ve soyadı, temyiz dilekçe tarihi, davanın nev’i, karar tarih ve numarası, aleyhine temyiz olunana tebliğ tarihi, temyiz şartlarının yerine getirilip getirilmediği, dosyanın Yargıtay’ın hangi dairesine gönderildiği, gönderilme tarihi, dosyanın temyiz incelemesinden döndüğü tarih ve sonucu ile düşünceler sütunlarından oluşur. Madde 59 – (1) Başka yer bölge adliye mahkemesi hukuk daireleri ile ilgili olarak gönderilecek temyiz başvurularının tutulduğu kayıttır. (2) Bu kayıt; sıra numarası, gönderilecek yer bölge adliye mahkemesi hukuk dairesinin adı, evrak özeti, dilekçe tarihi ve dosya numarası ile düşünceler sütunlarından oluşur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86434",
+   "KS:86440"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0026",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 55, 64",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "55"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "64"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinde başka bir kayda işlenmesi gerekmeyen delil tespiti talebi karara bağlanmıştır. Görevli hem talebin bilgilerini işleyecek hem de verilen kararı UYAP’ta saklayacaktır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre hangi kayıt ve karton birlikte kullanılmalıdır?**",
+  "dogru": [
+   "Değişik işler kaydı ve değişik işler kartonu"
+  ],
+  "yanlis": [
+   "Esas kaydı ve ön inceleme değerlendirme kartonu",
+   "Değişik işler kaydı ve inceleme raporları kartonu",
+   "İstinabe kaydı ve değişik işler kartonu",
+   "Karar kaydı ve yayınlanan kararlar kartonu"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 55. maddesi başka bir kayda girmeyen delil tespitini değişik işler arasında sayar. 64. madde bu işlerin kararlarını aynı adlı kartona ayırır. İnceleme raporu ile talep üzerine verilen karar farklı belgelerdir.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 55 – (1) Diğer kayıtlara işlenmesi gerekmeyen ihtiyatî tedbir, delil tespiti gibi karar ve işlemlerin tutulduğu kayıttır. (2) Bu kayıt; sıra numarası, talep tarihi, talep eden ile varsa karşı tarafın kimlik bilgileri, varsa ticaret sicil numarası veya merkezî tüzel kişi kimlik numarası, talep konusu, karar numarası, kararın özeti ve tarihi ile düşünceler sütunlarından oluşur. Madde 64 – (1) Hukuk dairelerinde aşağıda gösterilen karar ve işlem kartonlarının UYAP’ta tutulması zorunludur. b) Değişik işler kartonu: Değişik işler kaydına kaydolunan işler hakkında verilen kararların saklandığı kartondur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86435"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0027",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 56",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "56"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesi mutemedi, postadan bir havale alırken posta görevlisinin imza ve mührünü almıştır. Daireye döndüğünde posta mutemet kaydının son iki sütunu henüz boştur.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre bu sütunlara hangi bilgileri yazmalıdır?**",
+  "dogru": [
+   "Kasa kaydı ile tahsilât makbuzunun tarih ve numaralarını"
+  ],
+  "yanlis": [
+   "Havalenin çıkış yeri ile gönderen kişinin kimlik bilgilerini",
+   "Havale numarası ile posta görevlisinin görev yaptığı birimi",
+   "Dosyanın esas numarası ile havalenin cinsini ve miktarını",
+   "Ödeme talimatının tarihi ile aylık posta gideri toplamını"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 56. maddesinde postadaki teslim ile dairedeki tahsil işlemi ayrı aşamalardır. Mutemet dönüşünde makbuz düzenleyip tutarı kasaya işler. Son sütunlar bu işlemlerin izini taşır, havaleyi gönderenin bilgileri ise daha önce kaydedilir.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 56 – (1) Postayla gelen havale veya kıymetli kolilerin işlendiği kayıttır. (2) Bu kayıt; havalenin çıkış yeri, numarası, tarihi, cinsi, miktarı, gönderenin adı ve soyadı, dosya numarası, posta görevlisinin adı ve soyadı, imza ve mührü, kasa kayıt tarihi ve numarası, tahsilât makbuzunun tarihi ve numarası sütunlarından oluşur. (3) Mutemetlerce PTT’den gelen havale ve kıymetli koli alındığında, PTT memurunun imza ve mührü hanesine kadar olan sütunlar, mutemet tarafından doldurulduktan sonra ilgili PTT memurunun imza ve mührü alınır. Daireye gelinir gelinmez, tahsilât makbuzu kesilerek kasa ve ilgili kayda işlenir. Gerek makbuz, gerek kayıtlardaki tarih ve numaralar da son iki sütuna işlenir. (6) Elektronik ortamda tutulan kaydın çıktısı alınır, ilgili sütun imzalatıldıktan sonra ayrı bir kartonda saklanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86436"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0028",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 57, 63",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "57"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "63"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesi başkanı, esas kaydı yapılmış bir dosyayı rapor hazırlaması için üyeye vermiştir. Başka bir dosyada sosyal incelemeci raporunu teslim etmiştir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre ilk işlemde üye hakkında, ikinci işlemde raporun içeriği hakkında hangi bilgiler kaydedilir?**",
+  "dogru": [
+   "Dağıtım kaydına üyenin sicil numarası, sosyal inceleme kaydına rapor özeti"
+  ],
+  "yanlis": [
+   "Dağıtım kaydına üyenin sicil numarası, sosyal inceleme kaydına sonuç bölümünün tam metni",
+   "Dağıtım kaydına üyenin kıdem sırası, sosyal inceleme kaydına rapor özeti",
+   "Dağıtım kaydına üyenin göreve başlama tarihi, sosyal inceleme kaydına raporun tam metni",
+   "Dağıtım kaydına üyenin görev süresi, sosyal inceleme kaydına uzman görüşünün tam metni"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 57. maddesi dosyanın verildiği üyeyi adı, soyadı ve siciliyle belirler. 63. maddede sosyal incelemecinin bulguları özet hâlinde kayda girer. Sonuç bölümünü bütünüyle aktarmak ile raporu özetlemek aynı işlem değildir.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 57 – (1) Esasa kaydı yapılan dosyaların, incelenmesi ve rapor düzenlenmesi için daire başkanı tarafından üyelere dağıtımına ilişkin bilgilerin tutulduğu kayıttır. (2) Bu kayıt; dairenin adı, dosyanın esas numarası, verildiği üyenin adı, soyadı, sicil numarası ve veriliş tarihi ile düşünceler sütunlarından oluşur. Madde 63 – (1) Hukuk dairesince sosyal incelemecilerin raporlarına ilişkin tutulan kayıttır. (2) Bu kayıt; sıra numarası, ilgili dosya esas numarası, tarafların kimlik bilgileri, uzmanların ad ve soyadları, dosyanın veriliş tarihi, dosyanın geldiği tarih ve rapor özeti ile düşünceler sütunlarından oluşur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86437",
+   "KS:86444"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0029",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 58, 62",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "58"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "62"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinde bir görevli günlük reddiyat işleminin ödeme miktarını, diğeri ise vezneye teslim edilen yabancı paranın nerede saklandığını araştırmaktadır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre görevliler __sırasıyla__ hangi kayıtlara bakmalıdır?**",
+  "dogru": [
+   "Vezne kaydı ve kıymetli evrak ve eşya kaydı"
+  ],
+  "yanlis": [
+   "Kıymetli evrak ve eşya kaydı ve vezne kaydı",
+   "Harç tahsil müzekkeresi kaydı ve kıymetli evrak ve eşya kaydı",
+   "Vezne kaydı ve posta mutemet kaydı",
+   "Posta mutemet kaydı ve harç tahsil müzekkeresi kaydı"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 58. maddesi günlük kasa çıkışına ait ödeme miktarının vezne kayıtlarında sorgulanabilmesini gerektirir. 62. madde döviz için saklama yerinin de gösterildiği kıymetli evrak ve eşya kaydını öngörür. Parayı veznenin alması, saklama bilgisinin günlük kasa hareketlerinde bulunacağı anlamına gelmez.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 58 – (1) Hukuk dairelerinde harç ve masraflarla ilgili işlemler tek bölge adliye mahkemesi veznesi aracılığıyla yürütülür. (2) Veznede tutulan kayıtlar; tahsilât ve reddiyat makbuzları karşılığında kasaya giren ve çıkan meblâğların günlük olarak işlendiği kayıtlardır. Bu kayıtlarda tahsilât ve reddiyata ilişkin makbuzların sıra numarası, dosya numarası, işlem tarihi, adına işlem yapılan tarafın veya ilgili kişinin kimlik bilgileri, varsa ticaret sicil numarası ya da merkezî tüzel kişi kimlik numarası ile ödeme miktarının UYAP’ta sorgulanabilir şekilde bulunması zorunludur. Madde 62 – (1) Hukuk dairesi veznesince alınan döviz cinsinden paralar ile diğer kıymetli evrak ve eşyanın işlendiği kayıttır. (2) Bu kayıt; sıra numarası, dosya esas numarası, verilen makbuzun tarihi ve numarası, kıymetli evrak sahibinin kimlik bilgileri veya unvanı, kıymetli evrakın cinsi, adedi, numarası, takdir edilen kıymeti, satılmış ve paraya çevrilmişse bedeli, aynen iade olmuşsa iade tarihi, iade alanın adı, soyadı ve imzası, nerede saklandığı ile düşünceler sütunlarından oluşur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86438",
+   "KS:86439",
+   "KS:86443"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0030",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 61",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "61"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinin gönderdiği harç tahsil müzekkeresi teslim edilmiştir. Elektronik kayıtta evrak numarası, gönderilen merci ve teslim tarihi vardır. Teslim alanın kimlik bilgileri ile görevi de yazılmıştır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre imza ve saklama işlemi nasıl tamamlanır?**",
+  "dogru": [
+   "Kayıt çıktısı alınıp ilgili sütun teslim alana imzalatılır ve çıktı ayrı kartonda saklanır."
+  ],
+  "yanlis": [
+   "Harç tutarı yazılıp çıktı tahsil memuruna imzalatılır ve vezne makbuzları arasında saklanır.",
+   "Kayıt çıktısı alınıp ilgili sütun daire başkanına imzalatılır ve çıktı karar kartonuna konur.",
+   "Gönderi belgesi yazı işleri müdürüne imzalatılır ve aslı posta gönderileri kartonuna konur.",
+   "Kayıt çıktısı alınıp ilgili sütun gönderene imzalatılır ve çıktı esas dosyasında saklanır."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 61. maddesi evrakı teslim alanın imzasını kayıt unsurları arasında gösterir. Elektronik kayıttan çıktı alınır ve imzalı nüsha ayrı kartona kaldırılır. Harç tutarını yazmak, teslimi gösteren imzanın yerini tutmaz.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 61 – (1) Hukuk dairelerinden gönderilen harç tahsil müzekkerelerinin işlendiği kayıttır. (2) Bu kayıt; sıra numarası, evrak numarası, gönderildiği merci, alındığı tarih, evrakı alanın kimlik bilgileri, görevi ve imzası ile düşünceler sütunlarından oluşur. (3) Elektronik ortamda tutulan kaydın çıktısı alınır, ilgili sütun imzalatıldıktan sonra ayrı bir kartonda saklanır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86442"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0031",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 64",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "64"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinde bir üyenin hazırladığı inceleme raporu ile ön inceleme sonunda verilen karar aynı elektronik kartona konulmuştur.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre belgeler ayrıldığında rapor ve karar __sırasıyla__ hangi kartonlarda saklanır?**",
+  "dogru": [
+   "İnceleme raporları ve ön inceleme değerlendirme kartonlarında"
+  ],
+  "yanlis": [
+   "Ön inceleme değerlendirme ve inceleme raporları kartonlarında",
+   "İş cetvelleri ve ön inceleme değerlendirme kartonlarında",
+   "İnceleme raporları ve yayınlanan kararlar kartonlarında",
+   "Uyuşmazlığın giderilmesi talebi ve değişik işler kartonlarında"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 64. maddesi üyenin hazırladığı rapor ile dairenin ön inceleme sonunda verdiği karara ayrı saklama yerleri ayırır. Üyenin belgesi inceleme raporları kartonuna girer. Yayınlanan kararlar kartonuna bir belgenin girebilmesi için başkanlar kurulunca yayımlanmış bir karar olması gerekir.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 64 – (1) Hukuk dairelerinde aşağıda gösterilen karar ve işlem kartonlarının UYAP’ta tutulması zorunludur. a) Karar kartonu: Hukuk dairesince dava sonunda verilen kararların saklandığı kartondur. b) Değişik işler kartonu: Değişik işler kaydına kaydolunan işler hakkında verilen kararların saklandığı kartondur. c) Yayınlanan kararlar kartonu: Başkanlar kurulu tarafından yayınlanan kararların saklandığı kartondur. ç) İcranın geri bırakılması kararlar kartonu: İcranın geri bırakılması talepleri hakkında verilen kararların saklandığı kartondur. d) İş cetvelleri kartonu: Hukuk dairelerince, Bakanlık ve Kurula gönderilen iş cetvellerinin saklandığı kartondur. e) Posta gönderileri kartonu: Görevli tarafından imza ve mühür ile teslim alınan posta evrakına ait sevk irsaliyelerinin bir örneği ile ödeme talimatının ve aylık posta gideri cetvelinin bir örneğinin konulduğu ve saklandığı kartondur. f) Zimmet kartonu: Hukuk dairesince, UYAP üzerinden gönderilemeyen veya fizikî olarak gönderilmesi gereken evrakın teslimine ilişkin belgelerin konulduğu ve saklandığı kartondur. g) Uyuşmazlığın giderilmesi talebi kartonu: Benzer olaylarda hukuk dairelerince verilen kesin nitelikteki kararlar ile bu hukuk dairesi ile aynı mahkemenin başka hukuk daireleri veya başka bir bölge adliye mahkemesi hukuk dairelerince verilen kesin nitelikteki kararları arasında uyuşmazlık bulunması hâlinde bu uyuşmazlığın giderilmesi amacıyla yapılan taleplerin saklandığı kartondur. ğ) Duruşma listesi kartonu: Duruşması yapılacak dosyalar için duruşma listelerinin saklandığı kartondur. h) Nöbetçi daire başkanı ve üyeleri isim listesi kartonu: Nöbetçi daire başkan ve üyelerin isimlerinin yer aldığı listelerin saklandığı kartondur. ı) Harç ve para cezası tahsil müzekkereleri kartonu: Harç ve para cezası tahsil müzekkerelerinin saklandığı kartondur. i) İnceleme raporları kartonu: Üyeler tarafından hazırlanan inceleme raporlarının saklandığı kartondur. j) Ön inceleme değerlendirme kartonu: Ön inceleme sonucunda verilen kararların saklandığı kartondur. k) Dava nakil istekleri kartonu: Dava nakil isteklerine ilişkin dairece verilen kararların saklandığı kartondur.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86446"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0032",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 66",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "66"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinde ayrılan davaya yeni esas numarası verilmiştir. Önceden alınan karar ve ilâm harcı ayrılan davayı da kapsamaktadır. Ana dosyanın gider avansı yeterlidir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre harçlar ve yeni duruşma gününün tebliğ gideri hakkında hangi işlem yapılır?**",
+  "dogru": [
+   "Başvuru harcı alınır, karar ve ilâm harcı tekrarlanmaz, tebliğ gideri ana dosyadan ödenir."
+  ],
+  "yanlis": [
+   "Başvuru harcı alınır, karar ve ilâm harcı tekrarlanmaz, tebliğ gideri ayrılan dosyadan ödenir.",
+   "Başvuru harcı alınmaz, karar ve ilâm harcı yeniden alınır, tebliğ gideri ana dosyadan ödenir.",
+   "Her iki harç yeniden alınır, tebliğ gideri ayrılan dosyanın avansından karşılanır.",
+   "Her iki harçtan da vazgeçilir, tebliğ gideri ana dosyanın avansından karşılanır."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 66. maddesi yeni esas numarası verilen dava için başvuru harcı öngörür. Eski ödeme ayrılan davayı kapsadığından karar ve ilâm harcı ikinci kez doğmaz. Yeni dosya açılması tebligatın kaynağını değiştirmez. Bu gider ana dosyadaki avanstan karşılanır.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 66 – (1) Bir davada ayırma kararı verilirse ayrılan dava veya davalar o mahkemenin esasına ayrıca kaydedilir ve eski kayıt ile yeni kayıt birbiriyle ilişkilendirilir. İlk kayıt o dosyada kalan kısma münhasır olur. Ayrılan davanın dosyası ilk dosyada bu kısımlara ait yazıların tamamının onaylı suretleri konularak yeniden oluşturulur. Ayrılan davalar bakımından daha önce tek karar ve ilâm harcı alınmış ise her biri için ayrıca harç alınır; daha önce alınan harç ayrılmış davaları da kapsıyorsa yeniden harç alınmaz. Ayrılıp yeni esas numarası alan her dava için başvuru harcı alınır. (2) Ayırma işlemleri için yapılan masraflar ile ayrılan dosyanın duruşma gününün tebliği için gerekli olan masraf ana dosyanın gider avansından karşılanır. Gerektiğinde gider avansı tamamlattırılır.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86447"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0033",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 67",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "67"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinde taraflardan biri ilâmı almak ve hükmün karşı tarafa tebliğini sağlamak istemektedir. Karar ve ilâm harcının bir bölümü ödenmemiştir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre bu talep üzerine hangi işlem yapılmalıdır?**",
+  "dogru": [
+   "İlâm belge karşılığında verilir, diğer nüsha tebliğe çıkarılır."
+  ],
+  "yanlis": [
+   "İlâm belge karşılığında verilir, diğer nüsha harç tamamlanınca tebliğe çıkarılır.",
+   "İlâm harç ödendikten sonra verilir, diğer nüsha hemen tebliğe çıkarılır.",
+   "İki tarafın da talebi gelince ilâm verilir ve tebliğ işlemi başlatılır.",
+   "İlâm ve tebliğ işlemleri harç bakiyesi tamamlanıncaya kadar bekletilir."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 67. maddesi taraflardan birinin istemi üzerine nüshanın belge karşılığı teslimini ve karşı tarafa tebliğini düzenler. Ödenmemiş bakiye bu işlemleri durdurmaz. Aynı güvence takip, kanun yoluna başvuru ve kesinleştirme için de geçerlidir.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 67 – (1) Re’sen harekete geçilmesi gereken hâller ile kanunlardaki özel hükümler saklı kalmak kaydıyla taraflardan birinin talebi olmadıkça hüküm tebliğe çıkarılmaz. Taraflardan birinin talebi hâlinde hükmün bir nüshası belge karşılığında talep eden tarafa verilir, bir nüshası da diğer tarafa tebliğe çıkarılır. (2) Taraflardan her birine verilen hüküm nüshası ilâmdır. (4) Taraflar, harcın ödenmiş olup olmamasına bakılmaksızın ilâmı her zaman alabilirler. (5) Bakiye karar ve ilâm harcının ödenmemiş olması, hükmün tebliğe çıkarılmasına, takibe konmasına, kanun yollarına başvurulmasına ve hükmün kesinleştirilmesine engel teşkil etmez.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86448",
+   "KS:86449"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0034",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 67",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "67"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinin verdiği hükmün taraflardaki nüshaları farklıdır. Bir taraf, doğru metnin güvenli elektronik imzalı aslına uygun bir suretini istemiştir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre hangi metin esas alınır ve sureti kim onaylar?**",
+  "dogru": [
+   "UYAP’ta kayıtlı gerekçeli karar esas alınır, yazı işleri müdürü onaylar."
+  ],
+  "yanlis": [
+   "UYAP’ta kayıtlı gerekçeli karar esas alınır, kararı veren dairenin başkanı onaylar.",
+   "Karar kartonundaki gerekçeli karar esas alınır, yazı işleri müdürü onaylar.",
+   "İlk tebliğ edilen gerekçeli karar esas alınır, karara katılan üyelerden biri onaylar.",
+   "Talep sahibindeki gerekçeli karar esas alınır, yazı işleri müdürü onaylar."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 67. maddesi nüsha farkını sistemdeki gerekçeli karara başvurarak çözer. Suretin elektronik asılla uyumunu yazı işleri müdürü onaylar. Başkan veya üyenin kesinleşme şerhini imzalaması farklı bir işlemdir.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Tarafların elinde bulunan hüküm nüshalarının farklı olması hâlinde UYAP’ta kayıtlı olan gerekçeli karar esas alınır. (6) (6) Hükmün kesinleştiği, ilâmın altına veya arkasına yazılıp, tarih ve daire mührü konmak ve daire başkanı ya da üye tarafından imzalanmak suretiyle belirtilir. (7) Suretler yazı işleri müdürü tarafından güvenli elektronik imzalı aslına uygunluğu belirtilip onaylanarak verilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86450",
+   "KS:86451"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0035",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 68",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "68"
+   }
+  ],
+  "soru": "Bir avukat kanun yolu başvurusunun son günü saat 23.54’te harcı aktarmış, 23.58’de güvenli elektronik imzalı dilekçeyi UYAP üzerinden göndermiştir. Dilekçe bölge adliye mahkemesinin ekranına ertesi gün 00.02’de düşmüştür.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre başvuru tarihi belirlenirken hangi işlem esas alınır?**",
+  "dogru": [
+   "Dilekçenin ertesi gün mahkeme ekranına düşmesi"
+  ],
+  "yanlis": [
+   "Harcın son gün mahkeme veznesi hesabına aktarılması",
+   "Dilekçenin son gün avukat tarafından imzalanması",
+   "Dilekçenin son gün avukatın sisteminden gönderilmesi",
+   "Alındı belgesinin ertesi gün avukatça indirilmesi"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 68. maddesi elektronik başvuruya gece yarısına kadar imkân verir. Avukatın dilekçesi için belirleyici an mahkeme ekranına ulaştığı andır. Gönderim son gün yapılmış olsa da ekrana yansıma ertesi güne kaldığından başvuru tarihi de ertesi gündür.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(9) Taraf vekillerince UYAP üzerinden güvenli elektronik imza ile kanun yolu başvuru dilekçesi gönderilebilir. Bu işler için ayrıca elle atılmış imzalı belge istenmez. Avukatların UYAP Avukat Bilgi Sistemi üzerinden kanun yolu başvuru dilekçesi gönderebilmeleri için güvenli elektronik imza sahibi olmaları gerekir. Kanun yolu harçları avukat tarafından elektronik ortamda mahkeme veznesi hesabına aktarılır. Bu işlemlerin Barokart veya kredi kartı gibi ödeme araçları ile yapılması sağlanabilir. Kanun yolu başvurusu, dilekçenin UYAP üzerinden mahkeme ekranlarına düştüğü tarihte yapılmış sayılır. İşlem sonucunda başvuru sahibinin elektronik ortamda erişebileceği bir alındı belgesi oluşturulur. (10) Elektronik ortamda kanun yolu başvurusu saat 00:00’a kadar yapılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86452"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0036",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 68",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "68"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinde pazartesi günü sistem kesintisi tutanakla tespit edilmiş ve kanun yolu dilekçesi aynı gün fizikî olarak alınmıştır. Sistem çarşamba günü açılmış, görevli dilekçeyi hemen elektronik ortama aktarmıştır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre dilekçenin verilme tarihi hangi olaya göre belirlenir?**",
+  "dogru": [
+   "Pazartesi düzenlenen kesinti tutanağına"
+  ],
+  "yanlis": [
+   "Çarşamba yapılan elektronik kayıt işlemine",
+   "Çarşamba sistemin yeniden açıldığı saate",
+   "Dosya gönderme formunun hazırlandığı tarihe",
+   "Dilekçenin görevli daireye ulaştığı tarihe"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 68. maddesi teknik engel sırasında yapılan fizikî başvuru için tutanak tarihini korur. Sistem açılınca kayıtların aktarılması gerekir. Çarşamba günü yapılan aktarım pazartesi gerçekleşen başvuruyu ileri taşımaz.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(6) Herhangi bir nedenle elektronik ortamda işlem yapılamaması hâlinde durum bir tutanakla tespit edilir ve işlem fizikî ortamda yapılır. Elektronik sistem açıldığında fizikî ortamda yapılan işlemler gecikmeksizin elektronik ortama aktarılır. Bu durumda kanun yolu başvuru dilekçesi tutanağın düzenlendiği tarihte verilmiş sayılır.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
