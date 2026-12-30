@@ -259,6 +259,9 @@ def register_live_exams(app, db, limited):
                     raise ValueError
             except (TypeError, ValueError, OverflowError):
                 return jsonify(error='Sayısal skor değerleri geçersiz.'), 400
+            # Klavye sonucunu tarayıcı bildirir; insanüstü hız ve tutarsız sayılar listeye alınmaz.
+            if sure_sn < 30 or (dogru + yanlis) * 60 > sure_sn * 180 or not 0 <= skor <= dogru:
+                return jsonify(error='Bu sonuç elle yazım için tutarlı görünmüyor; sıralamaya alınmadı.'), 409
             detay = str(d.get('detay', '')).strip()[:120]
             kayit_id = str(uuid.uuid4())
             conn.execute(

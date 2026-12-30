@@ -4,7 +4,7 @@ import { siralamaTekrariAc } from '../lib/onparmak-siralama-tekrar';
 const dialog = document.querySelector<HTMLDialogElement>('[data-op-liderlik]');
 const donemAdlari = { gun: 'Son 24 saat', hafta: 'Bu hafta', ay: 'Bu ay', tum: 'Tüm zamanlar' } as const;
 type Donem = keyof typeof donemAdlari;
-type Lider = { ad: string; dogru: number; tekrar?: string };
+type Lider = { ad: string; dogru: number; tekrar?: string; klavye?: string };
 type KisiselSiralama = { ad: string; adSecilir?: boolean; siralar: Record<Donem, { sira: number; dogru: number } | null> };
 
 if (dialog) {
@@ -46,7 +46,7 @@ if (dialog) {
         hiz.className = 'ml-hiz';
         ad.textContent = lider.ad;
         kelime.textContent = `${lider.dogru} doğru kelime`;
-        hiz.textContent = `${hizi(lider.dogru)} DBK`;
+        hiz.textContent = `${lider.klavye ? `${lider.klavye.toUpperCase()} klavye · ` : ''}${hizi(lider.dogru)} DBK`;
         hiz.title = 'Dakika başına doğru kelime';
         satir.append(ad, kelime, hiz);
         if (lider.tekrar) {

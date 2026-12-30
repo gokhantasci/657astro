@@ -10,7 +10,7 @@ import { gunlukKelimeSay, gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk'
 import { konus, sus, sesSeciciKur, hazirSesSecili } from '../lib/onparmak-dikte-ses';
 import { harfRengi, sahneOlustur } from '../lib/onparmak-sahne';
 import { tekrarBolumu, type Ekran, type Kare } from '../lib/onparmak-tekrar-video';
-import { SIRALAMA_SURELERI, siralamaSuresiniSec, sureAdi, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
+import { SIRALAMA_SURELERI, siralamaSuresiniSec, sureAdi, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi, DOGRULANMADI } from '../lib/onparmak-siralama';
 import { platformSayacYenile } from './platform-sayac';
 import {
   kronometreSesiCal,
@@ -1990,14 +1990,14 @@ if (root) {
   // Metin sıralaması: normal süreli arşiv metni çalışması (her süre ayrı kategori) kendiliğinden işlenir.
   let siralamaDenemesi: SiralamaDenemesi | null = null;
   let siralamaNotu = '';
-  // Sıralamada izletilecek tuş akışı: yalnız ilk tur.
+  // Sıralama için tuş akışı: elle yazım doğrulaması ve ilk 10 tekrarı.
   let akisTuslari = '';
   let akisSureleri: string[] = [];
   let akisOnceki = '';
   let akisAni = 0;
   function akisSifirla() { akisTuslari = ''; akisSureleri = []; akisOnceki = ''; akisAni = 0; }
   elGiris.addEventListener('input', () => {
-    if (!siralamaDenemesi || durum !== 'calisiyor' || tur !== 1) return;
+    if (!siralamaDenemesi || durum !== 'calisiyor') return;
     const yeni = elGiris.value;
     let ortak = 0;
     while (ortak < akisOnceki.length && ortak < yeni.length && akisOnceki[ortak] === yeni[ortak]) ortak++;
@@ -2065,7 +2065,8 @@ if (root) {
       const yer = s.gunSira ? ` Son 24 saatte ${s.gunSira.toplam} kişi içinde ${s.gunSira.sira}. sıradasınız.` : '';
       const donemAdlari = { gun: 'Son 24 saat', hafta: 'Bu hafta', ay: 'Bu ay', tum: 'Tüm zamanlar' };
       const siralar = s.ilk10.map((x) => `${donemAdlari[x.donem]} ${x.sira}. sıra`);
-      alan.textContent = !s.listede
+      alan.textContent = s.neden === 'dogrulanmadi' ? DOGRULANMADI
+        : !s.listede
         ? `Sıralamaya en az ${Math.min(10, Math.max(3, Math.round(deneme.sure / 18)))} doğru kelime ve en çok %25 yanlışla girilir.`
         : siralar.length
           ? `${sureAdi(deneme.sure)} sıralamasına işlendi (${s.ad}).${yer} İlk 10’dasınız: ${siralar.join(', ')}.`

@@ -52,7 +52,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
   import { metinHazirla } from '../lib/klavye-degerlendirme';
   import { kronometreSesiCal, sesProfiliKaydet, sesProfiliOku, tusVurusSesiCal, yeniYaziSesi } from '../lib/onparmak-ses';
   import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
-  import { siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
+  import { siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi, DOGRULANMADI, tusAkisi } from '../lib/onparmak-siralama';
 
   // Yalnız ilk girişte: testi bitiren ya da daha önce çalışmış olan kişiye gösterilmez.
   const BITTI = '657:onparmak:hemen-dene-bitti';
@@ -137,11 +137,12 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
       siraEl.textContent = 'Sıranız hesaplanıyor…';
       const yok = () => { siraEl.textContent = 'Sıralama şu anda alınamadı.'; };
       if (!deneme) { yok(); return null; }
-      return siralamaDenemesiGonder(deneme, yazilan, gecenSn).then((s) => {
+      return siralamaDenemesiGonder(deneme, yazilan, gecenSn, undefined, tusAkisi(kayit, duzen)).then((s) => {
         if (bu !== tur) return null;
         const g = s?.genel;
         if (!g) { yok(); return null; }
-        const yer = g.sira
+        document.dispatchEvent(new CustomEvent('op:genel-yenile'));
+        const yer = s.neden === 'dogrulanmadi' ? DOGRULANMADI : g.sira
           ? `Son 24 saatte bu 1 dakikalık testi deneyen ${g.toplam} kişi içinde ${g.sira}. sıradasınız (${s.ad}).`
           : `Sıraya girmek için en az 3 doğru kelime ve en çok %25 yanlış gerekir. Son 24 saatte ${g.toplam} kişi denedi.`;
         siraEl.textContent = g.toplam ? `${yer} Günlük ortalama: dakikada ${g.ortalama} doğru kelime.` : yer;

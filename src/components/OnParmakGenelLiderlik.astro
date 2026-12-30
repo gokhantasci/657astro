@@ -1,0 +1,111 @@
+---
+// Herkese açık genel sıralama: metin ayırmadan seçilen sürenin en iyileri ve klavye dağılımı.
+const donemler = [['gun', 'Son 24 saat'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['tum', 'Tüm zamanlar']];
+const sureler = [[30, '30 saniye'], [60, '1 dakika'], [120, '2 dakika'], [180, '3 dakika'], [240, '4 dakika'], [300, '5 dakika'], [600, '10 dakika']];
+---
+<section class="container" id="liderlik">
+  <div class="panel gl" data-gl>
+    <div class="gl-ust">
+      <h2>Liderlik tablosu</h2>
+      <label>Süre
+        <select data-gl-sure>{sureler.map(([sn, ad]) => <option value={sn} selected={sn === 60}>{ad}</option>)}</select>
+      </label>
+    </div>
+    <div class="gl-donem" role="group" aria-label="Sıralama dönemi">
+      {donemler.map(([id, ad]) => <button type="button" data-gl-donem={id} aria-pressed={id === 'gun' ? 'true' : 'false'}>{ad}</button>)}
+    </div>
+    <p data-gl-durum role="status">Yükleniyor…</p>
+    <table data-gl-tablo hidden>
+      <thead><tr><th scope="col">Sıra</th><th scope="col">Ad</th><th scope="col">Klavye</th><th scope="col">Dakikada kelime</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="gl-klavye" data-gl-klavye hidden>
+      <h3>Çalışanların klavyesi</h3>
+      <div data-gl-oranlar></div>
+      <small data-gl-kisi></small>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { KLAVYE_SERVIS } from '../lib/klavye-kimlik';
+  const kok = document.querySelector<HTMLElement>('[data-gl]');
+  if (kok) {
+    type Satir = { ad: string; dogru: number; klavye: string };
+    type Yanit = { sure: number; donemler: Record<string, Satir[]>; klavye: Record<'f' | 'q' | 'e', number> };
+    const q = <T extends HTMLElement>(s: string) => kok.querySelector<T>(s)!;
+    const sureSec = q<HTMLSelectElement>('[data-gl-sure]'), durum = q('[data-gl-durum]'), tablo = q<HTMLTableElement>('[data-gl-tablo]');
+    let donem = 'gun', veri: Yanit | undefined, istek = 0;
+    const ciz = () => {
+      for (const d of kok.querySelectorAll<HTMLButtonElement>('[data-gl-donem]')) d.setAttribute('aria-pressed', String(d.dataset.glDonem === donem));
+      if (!veri) return;
+      const liste = veri.donemler?.[donem] ?? [];
+      tablo.hidden = !liste.length;
+      durum.hidden = !!liste.length;
+      durum.textContent = 'Bu dönemde henüz sonuç yok. İlk sırayı siz alın.';
+      tablo.tBodies[0].replaceChildren(...liste.map((s, i) => {
+        const tr = document.createElement('tr');
+        tr.append(...[String(i + 1), s.ad, s.klavye ? s.klavye.toUpperCase() : '—', String(Math.round((s.dogru * 60) / veri!.sure))]
+          .map((yazi) => { const td = document.createElement('td'); td.textContent = yazi; return td; }));
+        return tr;
+      }));
+      // Az kişiyle yüzde yanıltır; on kişiden sonra gösterilir.
+      const toplam = Object.values(veri.klavye ?? {}).reduce((a, b) => a + b, 0);
+      q('[data-gl-klavye]').hidden = toplam < 10;
+      q('[data-gl-oranlar]').replaceChildren(...(['f', 'q', 'e'] as const).map((d) => {
+        const oran = toplam ? Math.round((100 * veri!.klavye[d]) / toplam) : 0;
+        const satir = document.createElement('div'), ad = document.createElement('span'), cubuk = document.createElement('i'), dolu = document.createElement('b'), yuzde = document.createElement('strong');
+        ad.textContent = `${d.toUpperCase()} klavye`; dolu.style.width = `${oran}%`; cubuk.append(dolu); yuzde.textContent = `%${oran}`;
+        satir.append(ad, cubuk, yuzde);
+        return satir;
+      }));
+      q('[data-gl-kisi]').textContent = `Son 30 günde süreli çalışma yapan ${toplam} kişiye göre.`;
+    };
+    const yukle = async () => {
+      const bu = ++istek;
+      try {
+        const y = await fetch(`${KLAVYE_SERVIS}/genel-liderlik?sure=${sureSec.value}`);
+        if (!y.ok) throw new Error();
+        const v: Yanit = await y.json();
+        if (bu !== istek) return;
+        if (!v.donemler) throw new Error();
+        veri = v;
+        ciz();
+      } catch {
+        if (bu !== istek) return;
+        veri = undefined;
+        tablo.hidden = q('[data-gl-klavye]').hidden = true;
+        durum.hidden = false;
+        durum.textContent = 'Sıralama şu anda alınamadı.';
+      }
+    };
+    for (const d of kok.querySelectorAll<HTMLButtonElement>('[data-gl-donem]')) d.addEventListener('click', () => { donem = d.dataset.glDonem!; ciz(); });
+    sureSec.addEventListener('change', () => void yukle());
+    document.addEventListener('op:genel-yenile', () => void yukle());
+    void yukle();
+  }
+</script>
+
+<style>
+  .gl { display: grid; gap: 10px; padding: 16px; margin-block: 0 18px; }
+  .gl-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .gl h2 { margin: 0; font-size: 1.2rem; }
+  .gl h3 { margin: 0 0 6px; font-size: .95rem; }
+  .gl label { display: flex; align-items: center; gap: 6px; font-size: .85rem; }
+  .gl select { min-height: 2.4rem; padding: 4px 8px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 6px; background: var(--op-panel, var(--color-paper-2)); color: var(--color-ink); font: inherit; }
+  .gl-donem { display: flex; flex-wrap: wrap; gap: 4px; }
+  .gl-donem button { min-height: 2.4rem; padding: 4px 12px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 6px; background: transparent; color: var(--color-ink); font: inherit; font-size: .82rem; cursor: pointer; }
+  .gl-donem button[aria-pressed='true'] { border-color: var(--op-accent, var(--color-accent)); background: var(--op-tint, var(--color-paper-3)); font-weight: 700; }
+  .gl p { margin: 0; color: var(--op-muted, var(--color-ink-2)); font-size: .9rem; }
+  .gl table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .gl th, .gl :global(td) { padding: 7px 6px; border-bottom: 1px solid var(--op-line, var(--color-rule)); text-align: left; }
+  .gl th { font-size: .78rem; color: var(--op-muted, var(--color-ink-2)); }
+  .gl th:last-child, .gl :global(td:last-child) { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .gl :global(td:nth-child(2)) { overflow-wrap: anywhere; font-weight: 600; }
+  .gl [hidden] { display: none; }
+  .gl-klavye :global(div div) { display: grid; grid-template-columns: 5.5rem 1fr 3rem; align-items: center; gap: 8px; padding-block: 3px; font-size: .85rem; }
+  .gl-klavye :global(i) { height: 8px; border-radius: 99px; background: var(--op-line, var(--color-rule)); overflow: hidden; }
+  .gl-klavye :global(b) { display: block; height: 100%; background: var(--op-accent, var(--color-accent)); }
+  .gl-klavye :global(strong) { text-align: right; font-variant-numeric: tabular-nums; }
+  .gl-klavye small { color: var(--op-muted, var(--color-ink-2)); }
+</style>

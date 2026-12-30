@@ -31,7 +31,32 @@ export type SiralamaSonucu = {
   /** Aynı süreyi son 24 saatte deneyen herkes; ortalama dakikada doğru kelime. */
   genel?: { sira: number | null; toplam: number; ortalama: number } | null;
   ilk10: { donem: 'gun' | 'hafta' | 'ay' | 'tum'; sira: number }[];
+  /** 'dogrulanmadi': tuş akışı elle yazıma benzemediği için listeye alınmadı. */
+  neden?: 'dogrulanmadi' | null;
 };
+export const DOGRULANMADI = 'Bu deneme elle yazım olarak doğrulanamadığı için sıralamaya alınmadı. Toplu metin ekleme ve otomatik yazım araçları listeye girmez.';
+
+// Betikle üretilen olaylar ve otomasyon tarayıcısı sunucuya bildirilir; bu denemeler listeye alınmaz.
+let yapayOlay = false;
+if (typeof document !== 'undefined') for (const tur of ['keydown', 'input'])
+  document.addEventListener(tur, (e) => { if (!e.isTrusted) yapayOlay = true; }, true);
+
+/** Zaman damgalı yazı kayıtlarından sunucunun doğruladığı tuş akışı. */
+export function tusAkisi(kayit: { t: number; v: string }[], duzen: string) {
+  let tuslar = '', onceki = '', an = -1;
+  const sureler: string[] = [];
+  for (const { t, v } of kayit) {
+    let ortak = 0;
+    while (ortak < onceki.length && ortak < v.length && onceki[ortak] === v[ortak]) ortak++;
+    for (const harf of '\b'.repeat(onceki.length - ortak) + v.slice(ortak)) {
+      tuslar += harf;
+      sureler.push(Math.max(0, Math.round(an < 0 ? 0 : t - an)).toString(36));
+      an = t;
+    }
+    onceki = v;
+  }
+  return { k: tuslar, d: sureler.join(','), duzen };
+}
 
 async function gonder(yol: string, veri: object) {
   const yanit = await fetch(`${KLAVYE_SERVIS}/yaris/${yol}`, {
@@ -71,9 +96,9 @@ export async function siralamaDenemesiGonder(
   }
   try {
     const govde = { id: acik.id, yazilan: acik.tekrar ? yazilan : ilkTur ?? yazilan, sure: gecenSn };
-    // Sunucu 16 KB üstünü reddeder; sığmayan akış gönderilmez, puan yine işlenir.
-    const akis = tekrar && new Blob([JSON.stringify({ ...govde, tekrar })]).size < 15000 ? tekrar : undefined;
-    return await gonder('bitir', { ...govde, tekrar: akis });
+    // Sunucu çok büyük isteği reddeder; on dakikalık akış bu sınırın altındadır.
+    const akis = tekrar && new Blob([JSON.stringify({ ...govde, tekrar })]).size < 100_000 ? tekrar : undefined;
+    return await gonder('bitir', { ...govde, tekrar: akis, otomasyon: navigator.webdriver || yapayOlay });
   } catch {
     return null;
   }

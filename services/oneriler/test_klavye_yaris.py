@@ -1,10 +1,12 @@
 import tempfile
+import random
 import unittest
 import json
 from pathlib import Path
 from unittest.mock import patch
 
 from app import create_app
+from klavye_yaris import insan_yazimi
 from klavye_yaris import puanla
 
 ORIGIN = 'http://127.0.0.1:4322'
@@ -16,7 +18,7 @@ class KlavyeYarisTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         app = create_app(dict(TESTING=True, LOCAL=True, SECRET_KEY='test-fixture',
-                              DATABASE=str(Path(temp.name) / 'k.sqlite3'), ORIGINS=[ORIGIN]))
+                              DATABASE=str(Path(temp.name) / 'k.sqlite3'), ORIGINS=[ORIGIN], KLAVYE_AKIS_ZORUNLU=False))
         self.client = app.test_client()
         self.headers = {'Origin': ORIGIN}
 
@@ -114,7 +116,7 @@ class KlavyeYarisTest(unittest.TestCase):
             katalog.write_text(json.dumps({'metinler': [hedef]}), encoding='utf-8')
             with patch.dict('os.environ', {'ONERI_KLAVYE_METINLERI': str(katalog)}):
                 self.client = create_app(dict(TESTING=True, LOCAL=True, SECRET_KEY='test-fixture',
-                    DATABASE=str(Path(tmp) / 'erken.sqlite3'), ORIGINS=[ORIGIN])).test_client()
+                    DATABASE=str(Path(tmp) / 'erken.sqlite3'), ORIGINS=[ORIGIN], KLAVYE_AKIS_ZORUNLU=False)).test_client()
             tam = ' '.join(['şeyh ismail kağıt verdi'] * 8)
             t0 = 1_800_000_000
             # Yarım kalan metin erken gönderilemez.
@@ -168,7 +170,7 @@ class KlavyeYarisTest(unittest.TestCase):
             katalog.write_text(json.dumps({'metinler': [hedef, '  ' + hedef.replace(' ', '\n'), 'Başka metin']}), encoding='utf-8')
             with patch.dict('os.environ', {'ONERI_KLAVYE_METINLERI': str(katalog)}):
                 self.client = create_app(dict(TESTING=True, LOCAL=True, SECRET_KEY='test-fixture',
-                    DATABASE=str(Path(tmp) / 'text.sqlite3'), ORIGINS=[ORIGIN])).test_client()
+                    DATABASE=str(Path(tmp) / 'text.sqlite3'), ORIGINS=[ORIGIN], KLAVYE_AKIS_ZORUNLU=False)).test_client()
             simdi = 1_800_000_000
             for i in range(11):
                 kimlik = f'fixture-kimlik-{i:04d}'
@@ -193,6 +195,27 @@ class KlavyeYarisTest(unittest.TestCase):
                 d = self.client.get('/api/klavye/metin-liderlik?metinIdx=0').get_json()['donemler']
                 self.assertEqual(d['gun'], [])
                 self.assertEqual(d['tum'], a['tum'])
+
+
+class InsanYazimiTest(unittest.TestCase):
+    METIN = ('mahkemece gereği düşünüldü ve duruşmanın ertelenmesine karar verildi ' * 3).strip()
+
+    @staticmethod
+    def akis(metin, araliklar):
+        rakam = '0123456789abcdefghijklmnopqrstuvwxyz'
+        taban36 = lambda n: rakam[n] if n < 36 else rakam[n // 36] + rakam[n % 36]
+        return {'duzen': 'f', 'k': metin, 'd': ','.join(taban36(a) for a in araliklar)}
+
+    def test_yalniz_insan_gibi_yazim_listeye_girer(self):
+        zar = random.Random(1)
+        n = len(self.METIN)
+        insan = [0] + [zar.randint(70, 320) for _ in range(n - 1)]
+        self.assertTrue(insan_yazimi(self.akis(self.METIN, insan), self.METIN, sum(insan) / 1000 + 1))
+        for bot in ([0] + [100] * (n - 1), [0] * n, [0] + [zar.randint(5, 30) for _ in range(n - 1)]):
+            self.assertFalse(insan_yazimi(self.akis(self.METIN, bot), self.METIN, 600))
+        self.assertFalse(insan_yazimi(self.akis(self.METIN, insan), 'başka bir yazı', 600))
+        self.assertFalse(insan_yazimi(self.akis(self.METIN, insan), self.METIN, 3))  # sunucu süresine sığmıyor
+        self.assertFalse(insan_yazimi(None, self.METIN, 600))
 
 
 if __name__ == '__main__':

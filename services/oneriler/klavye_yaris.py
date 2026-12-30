@@ -133,12 +133,15 @@ def donem_baslangici(donem, simdi):
     return gun.timestamp()
 
 
+AZAMI_TUS = 12000
+
+
 def tekrar_kur(veri, hedef):
     """Tuş akışını doğrular. Yanlış basılan harf saklanmaz, yerine '·' konur: herkese açık kayda serbest yazı giremez."""
     if not isinstance(veri, dict) or veri.get('duzen') not in ('f', 'q', 'e'):
         return None
     tuslar, sureler = veri.get('k'), veri.get('d')
-    if not isinstance(tuslar, str) or not isinstance(sureler, str) or not 10 <= len(tuslar) <= 6000:
+    if not isinstance(tuslar, str) or not isinstance(sureler, str) or not 10 <= len(tuslar) <= AZAMI_TUS:
         return None
     parcalar = sureler.split(',')
     if len(parcalar) != len(tuslar) or not all(re.fullmatch(r'[0-9a-z]{1,4}', p) for p in parcalar):
@@ -172,6 +175,52 @@ def akis_tutarli(tekrar, yazilan, gecen):
     return abs(len(a) - len(b)) <= 20 and sum(x != y for x, y in zip(a, b)) <= min(len(a), len(b)) * 0.03
 
 
+def akis_cozumle(veri):
+    """Tuş akışından ham yazı ve vuruş aralıkları (ms); biçim bozuksa None."""
+    if not isinstance(veri, dict) or veri.get('duzen') not in ('f', 'q', 'e'):
+        return None
+    tuslar, sureler = veri.get('k'), veri.get('d')
+    if not isinstance(tuslar, str) or not isinstance(sureler, str) or not 10 <= len(tuslar) <= AZAMI_TUS:
+        return None
+    parcalar = sureler.split(',')
+    if len(parcalar) != len(tuslar) or not all(re.fullmatch(r'[0-9a-z]{1,4}', p) for p in parcalar):
+        return None
+    ham = []
+    for harf in tuslar:
+        if harf != '\b':
+            ham.append(harf)
+        elif ham:
+            ham.pop()
+    return ''.join(ham), [int(p, 36) for p in parcalar]
+
+
+def insan_yazimi(veri, yazilan, gecen):
+    """Sonuç elle yazılmış gibi mi? Yapıştırma, toplu ekleme ve düzenli aralıklı bot yazımı listeye girmez.
+
+    Kesin kanıt değildir: insanı taklit eden bir yazılım bu eşikleri aşabilir.
+    """
+    cozum = akis_cozumle(veri)
+    if not cozum:
+        return False
+    ham, araliklar = cozum
+    a, b = ' '.join(ham.split()), ' '.join(yazilan.split())
+    if abs(len(a) - len(b)) > 20 or sum(x != y for x, y in zip(a, b)) > min(len(a), len(b)) * 0.03:
+        return False
+    ara = [min(x, 2000) for x in araliklar[1:]]
+    toplam = sum(araliklar) / 1000
+    # Akış sunucunun ölçtüğü süreye sığmalı; saniyede 18 vuruş dünya rekoru düzeyinin üstüdür.
+    if not len(araliklar) / 18 <= toplam <= gecen + 5:
+        return False
+    if sum(x < 20 for x in ara) > len(ara) * 0.3:
+        return False
+    # Yirmi vuruş 0,6 saniyeden kısa sürede basılamaz.
+    if any(sum(araliklar[i:i + 20]) < 600 for i in range(1, len(araliklar) - 19)):
+        return False
+    ortalama = sum(ara) / len(ara)
+    sapma = (sum((x - ortalama) ** 2 for x in ara) / len(ara)) ** 0.5
+    return len(set(ara)) >= min(10, len(ara) // 3) and sapma >= ortalama * 0.25
+
+
 def register_klavye_yaris(app, db, limited):
     burasi = Path(__file__).resolve()
     adaylar = [os.getenv('ONERI_KLAVYE_METINLERI'), burasi.parent / 'klavye-metinleri.json']
@@ -202,8 +251,17 @@ def register_klavye_yaris(app, db, limited):
             abort(400)
         return deger
 
+    app.config.setdefault('KLAVYE_AKIS_ZORUNLU', True)
+
+    @app.before_request
+    def tus_akisi_siniri():
+        # Uzun denemenin tuş akışı genel istek sınırından büyüktür.
+        if request.path == '/api/klavye/yaris/bitir':
+            request.max_content_length = 128 * 1024
+
     with db() as conn:
         conn.executescript('''
+            CREATE TABLE IF NOT EXISTS klavye_duzen (kimlik TEXT PRIMARY KEY, duzen TEXT NOT NULL, t REAL NOT NULL);
             CREATE TABLE IF NOT EXISTS klavye_nabiz (kimlik TEXT PRIMARY KEY, ag TEXT NOT NULL, t REAL NOT NULL);
             CREATE TABLE IF NOT EXISTS klavye_yaris (id TEXT PRIMARY KEY, kimlik TEXT NOT NULL, t0 REAL NOT NULL, metin TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS klavye_skor (kimlik TEXT NOT NULL, dogru INTEGER NOT NULL, yanlis INTEGER NOT NULL, t REAL NOT NULL);
@@ -221,6 +279,9 @@ def register_klavye_yaris(app, db, limited):
         for tablo in ('klavye_yaris', 'klavye_skor', 'klavye_metin_skor', 'klavye_tekrar'):
             if 'sure' not in [r[1] for r in conn.execute(f'PRAGMA table_info({tablo})')]:
                 conn.execute(f'ALTER TABLE {tablo} ADD COLUMN sure INTEGER NOT NULL DEFAULT 180')
+        for tablo in ('klavye_skor', 'klavye_metin_skor'):
+            if 'duzen' not in [r[1] for r in conn.execute(f'PRAGMA table_info({tablo})')]:
+                conn.execute(f"ALTER TABLE {tablo} ADD COLUMN duzen TEXT NOT NULL DEFAULT ''")
 
     def gorunen_adlar(conn, kimlikler):
         """Seçilmiş ad varsa o, yoksa kimlikten türetilen otomatik ad."""
@@ -231,7 +292,7 @@ def register_klavye_yaris(app, db, limited):
 
     def metin_liderleri(conn, kod, donem, simdi, sure):
         return conn.execute('''
-            SELECT kimlik, MAX(dogru * 1000000 - yanlis) AS puan
+            SELECT kimlik, MAX(dogru * 1000000 - yanlis) AS puan, duzen
             FROM klavye_metin_skor WHERE kod = ? AND sure = ? AND t >= ?
             GROUP BY kimlik ORDER BY puan DESC, kimlik LIMIT 10
         ''', (kod, sure, donem_baslangici(donem, simdi))).fetchall()
@@ -333,6 +394,14 @@ def register_klavye_yaris(app, db, limited):
             dogru, yanlis = puanla(hedef, yazilan)
             # Kâtiplik ölçütündeki gibi yanlış oranı %25'i geçen sonuç listeye girmez.
             listede = dogru >= min(10, max(3, round(sure / 18))) and yanlis * 4 <= dogru + yanlis
+            akis = veri.get('tekrar')
+            duzen = akis.get('duzen') if isinstance(akis, dict) and akis.get('duzen') in ('f', 'q', 'e') else ''
+            neden = None
+            if listede and app.config['KLAVYE_AKIS_ZORUNLU'] and (
+                    veri.get('otomasyon') is True or not insan_yazimi(akis, veri['yazilan'], simdi - satir['t0'])):
+                listede, neden = False, 'dogrulanmadi'
+            if duzen and not neden:
+                conn.execute('INSERT OR REPLACE INTO klavye_duzen VALUES (?, ?, ?)', (kimlik, duzen, simdi))
             if erken:
                 # Erken biten metin kendi süre kategorisinin eşdeğerine çevrilir.
                 dogru, yanlis = round(dogru * sure / gecen), round(yanlis * sure / gecen)
@@ -341,20 +410,23 @@ def register_klavye_yaris(app, db, limited):
             if listede and kayit:
                 kod = kayit['kod']
                 puan = dogru * 1000000 - yanlis
-                conn.execute('INSERT INTO klavye_metin_skor VALUES (?, ?, ?, ?, ?, ?)', (kod, kimlik, dogru, yanlis, simdi, sure))
+                conn.execute('INSERT INTO klavye_metin_skor (kod, kimlik, dogru, yanlis, t, sure, duzen) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                             (kod, kimlik, dogru, yanlis, simdi, sure, duzen))
                 for donem in donemler:
                     for sira, kisi in enumerate(metin_liderleri(conn, kod, donem, simdi, sure), 1):
                         if kisi['kimlik'] == kimlik and kisi['puan'] == puan:
                             ilk10.append({'donem': donem, 'sira': sira})
-            tekrar = tekrar_kur(veri.get('tekrar'), satir['metin']) if ilk10 else None
+            # Süre içinde metin baştan yazıldıysa akış da birden çok turu kapsar.
+            tekrar = tekrar_kur(veri.get('tekrar'), ' '.join([satir['metin']] * 5)) if ilk10 else None
             # Akış, puanlanan yazıyla tutarlı olmalı; uydurma ya da yarım kayıt izletilmez.
             if tekrar and akis_tutarli((tekrar[0], tekrar[2]), veri['yazilan'], simdi - satir['t0']):
-                paket = dict(tekrar[0], hedef=satir['metin'][:len(tekrar[1]) + 120])
+                paket = dict(tekrar[0], hedef=' '.join([satir['metin']] * 5)[:len(tekrar[1]) + 120])
                 conn.execute('INSERT OR REPLACE INTO klavye_tekrar VALUES (?, ?, ?, ?, ?, ?, ?)',
                              (secrets.token_urlsafe(12), kayit['kod'], kimlik, dogru, yanlis,
                               json.dumps(paket, ensure_ascii=False), sure))
             if listede and not kayit:
-                conn.execute('INSERT INTO klavye_skor VALUES (?, ?, ?, ?, ?)', (kimlik, dogru, yanlis, simdi, sure))
+                conn.execute('INSERT INTO klavye_skor (kimlik, dogru, yanlis, t, sure, duzen) VALUES (?, ?, ?, ?, ?, ?)',
+                             (kimlik, dogru, yanlis, simdi, sure, duzen))
             ad = gorunen_adlar(conn, [kimlik])[kimlik]
             # Bu denemenin son 24 saatteki yeri; ilk 10 dışında kalan da görür.
             gun_sira = None
@@ -378,7 +450,7 @@ def register_klavye_yaris(app, db, limited):
                 kisi = digerleri + (1 if listede else 0)
                 genel = {'sira': once + 1 if listede else None, 'toplam': kisi,
                          'ortalama': round((toplam + (dogru if listede else 0)) * 60 / sure / kisi) if kisi else 0}
-        return jsonify(dogru=dogru, yanlis=yanlis, listede=listede, ad=ad, ilk10=ilk10, gunSira=gun_sira, sure=sure, genel=genel)
+        return jsonify(dogru=dogru, yanlis=yanlis, listede=listede, neden=neden, ad=ad, ilk10=ilk10, gunSira=gun_sira, sure=sure, genel=genel)
 
     @app.route('/api/klavye/metin-liderlik', methods=['GET'])
     def klavye_metin_liderlik():
@@ -395,9 +467,30 @@ def register_klavye_yaris(app, db, limited):
                 kayit = conn.execute(
                     'SELECT id FROM klavye_tekrar WHERE kod = ? AND kimlik = ? AND dogru = ? AND yanlis = ? AND sure = ?',
                     (kod, r['kimlik'], dogru, dogru * 1000000 - r['puan'], sure)).fetchone()
-                return {'ad': adlar[r['kimlik']], 'dogru': dogru, **({'tekrar': kayit['id']} if kayit else {})}
+                return {'ad': adlar[r['kimlik']], 'dogru': dogru, 'klavye': r['duzen'], **({'tekrar': kayit['id']} if kayit else {})}
             donem_listeleri = {donem: [satir(r) for r in liste] for donem, liste in liderler.items()}
         return jsonify(donemler=donem_listeleri)
+
+    @app.route('/api/klavye/genel-liderlik', methods=['GET'])
+    def klavye_genel_liderlik():
+        """Metin ayırmadan, seçilen sürenin en iyileri ve çalışanların klavye dağılımı. Herkese açık."""
+        limited('klavye-genel-liderlik', 120, 60)
+        sure = istenen_sure(request.args.get('sure', SURE, type=int))
+        simdi = time.time()
+        with db() as conn:
+            liderler = {donem: conn.execute('''
+                SELECT kimlik, MAX(dogru * 1000000 - yanlis) AS puan, duzen FROM (
+                    SELECT kimlik, dogru, yanlis, duzen FROM klavye_skor WHERE sure = ? AND t >= ?
+                    UNION ALL
+                    SELECT kimlik, dogru, yanlis, duzen FROM klavye_metin_skor WHERE sure = ? AND t >= ?)
+                GROUP BY kimlik ORDER BY puan DESC, kimlik LIMIT 10
+            ''', (sure, donem_baslangici(donem, simdi)) * 2).fetchall() for donem in donemler}
+            adlar = gorunen_adlar(conn, [r['kimlik'] for liste in liderler.values() for r in liste])
+            sayilar = dict(conn.execute('SELECT duzen, COUNT(*) FROM klavye_duzen WHERE t >= ? GROUP BY duzen',
+                                        (simdi - 30 * 86400,)).fetchall())
+        return jsonify(sure=sure, donemler={donem: [
+            {'ad': adlar[r['kimlik']], 'dogru': (r['puan'] + 999999) // 1000000, 'klavye': r['duzen']} for r in liste
+        ] for donem, liste in liderler.items()}, klavye={d: sayilar.get(d, 0) for d in ('f', 'q', 'e')})
 
     @app.route('/api/klavye/tekrar', methods=['GET'])
     def klavye_tekrar():
