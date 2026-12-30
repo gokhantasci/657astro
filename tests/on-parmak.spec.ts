@@ -440,3 +440,15 @@ test('kendinle yarış: en iyi denemeler rakip olur, sonuç geçmişe yazılır'
   const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem('657:onparmak:gecmis')!)[0]);
   expect(kayit).toMatchObject({ grup: 'Kendinle Yarış', dogru: 8, sure: 60 });
 });
+
+test('mentör: azalan çalışma ve düşen hız için öneri, ders bağlantısıyla', async ({ page }) => {
+  await page.addInitScript(() => {
+    const gun = (n: number, dogru: number) => ({ tarih: new Date(Date.now() - n * 86_400_000).toISOString(), sure: 60, dogru, tur: 'hiz', klavye: 'f', grup: 'Hız Testi', metin: 'x', net: dogru, hatali: 0, atlanan: 0, dks: dogru, dogruluk: 100, basarili: true });
+    localStorage.setItem('657:onparmak:gecmis', JSON.stringify([gun(1, 20), ...[8, 8, 9, 9].map((n) => gun(n, 20)), ...[10, 10, 11, 11, 12].map((n) => gun(n, 40))]));
+  });
+  await page.goto('/on-parmak-app/gecmis/');
+  const mentor = page.locator('[data-g-mentor]');
+  await expect(mentor).toContainText('Çalışman azaldı: bu hafta 1, geçen hafta 9');
+  await expect(mentor).toContainText('40’den 20’e indi');
+  await expect(mentor.getByRole('link', { name: 'F klavye dersleri →' })).toHaveAttribute('href', '/dersler/f-klavye/');
+});
