@@ -6,26 +6,26 @@ Son üretim: 2026-12-30
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **39453**
-- Benzersiz etkin soru kimliği: **18414**
-- Aktif (`pasif` değil): **18414**
-- Pasif (karantina/bekleyen dâhil): **21039**
+- Toplam kayıt (dosyalar arası kopya dahil): **39461**
+- Benzersiz etkin soru kimliği: **18413**
+- Aktif (`pasif` değil): **18413**
+- Pasif (karantina/bekleyen dâhil): **21048**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18414 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18413 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
 | pasifNeden | Adet |
 |---|---|
 | `ham-kaynak-resmi-dogrulama-bekliyor` | 14270 |
-| `(belirtilmemiş)` | 1593 |
-| `puanlama-bekliyor` | 1552 |
+| `(belirtilmemiş)` | 1592 |
+| `puanlama-bekliyor` | 1559 |
 | `guven-esigi-altinda` | 1111 |
 | `yeniden-inceleme-bekliyor` | 588 |
 | `sistemde-tekrar` | 418 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
-| `kapsam-disi` | 167 |
+| `kapsam-disi` | 170 |
 | `sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 149 |
 | `tebligat-yonetmeligi-kaynak-incelemede` | 141 |
 | `sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut` | 67 |
@@ -128,11 +128,11 @@ Son üretim: 2026-12-30
 | `gys-sorular-aktarim-adalet-atama.json` | 90 | 0 | 90 | 0 |
 | `gys-sorular-aktarim-adalet-kultur.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-adalet-matematik.json` | 12 | 0 | 12 | 0 |
-| `gys-sorular-aktarim-adli-yazi.json` | 36 | 0 | 36 | 0 |
+| `gys-sorular-aktarim-adli-yazi.json` | 40 | 0 | 40 | 0 |
 | `gys-sorular-aktarim-anayasa.json` | 37 | 0 | 37 | 0 |
 | `gys-sorular-aktarim-cbk-devlet.json` | 146 | 0 | 146 | 0 |
 | `gys-sorular-aktarim-cte-4675.json` | 45 | 0 | 45 | 0 |
-| `gys-sorular-aktarim-cte-5275.json` | 51 | 0 | 51 | 0 |
+| `gys-sorular-aktarim-cte-5275.json` | 55 | 0 | 55 | 0 |
 | `gys-sorular-aktarim-cte-gozlem.json` | 196 | 0 | 196 | 0 |
 | `gys-sorular-aktarim-cte-isyurtlari.json` | 126 | 0 | 126 | 0 |
 | `gys-sorular-aktarim-cte-odul.json` | 64 | 0 | 64 | 0 |
@@ -186,7 +186,7 @@ Son üretim: 2026-12-30
 | `gys-sorular-mali-uds-derin.json` | 135 | 44 | 91 | 0 |
 | `gys-sorular-mbsts.json` | 27 | 0 | 27 | 0 |
 | `gys-sorular-meb8-inkilap-uyarlanmis.json` | 45 | 45 | 0 | 0 |
-| `gys-sorular-mevzuat-detay.json` | 1306 | 257 | 1049 | 0 |
+| `gys-sorular-mevzuat-detay.json` | 1306 | 256 | 1050 | 0 |
 | `gys-sorular-mevzuat-ozgun.json` | 406 | 340 | 66 | 0 |
 | `gys-sorular-ortak.json` | 41 | 11 | 30 | 0 |
 | `gys-sorular-ozgun-adalet-2026.json` | 361 | 361 | 0 | 0 |

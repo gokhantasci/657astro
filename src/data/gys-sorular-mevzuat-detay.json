@@ -27940,27 +27940,25 @@
   {
     "kanun": "uds",
     "bolum": "uds:isg",
-    "seviye": "zor",
-    "tur": "madde",
+    "seviye": "orta",
+    "tur": "vaka",
     "madde": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.20",
-    "surum": "2025-08-20",
-    "kaynak": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.20 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5)",
+    "surum": "2026-12-30",
+    "kaynak": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "İşveren; işyerinin değişik bölümlerindeki riskler ve çalışan sayılarını göz önünde bulundurarak dengeli dağılıma özen göstermek kaydıyla, çalışanlar arasında yapılacak seçim veya seçimle belirlenemediği durumda atama yoluyla, aşağıda belirtilen sayılarda çalışan temsilcisini görevlendirir: İki ile elli arasında çalışanı bulunan işyerlerinde bir / Ellibir ile yüz arasında çalışanı bulunan işyerlerinde iki / Yüzbir ile beşyüz arasında çalışanı bulunan işyerlerinde üç / Beşyüzbir ile bin arasında çalışanı bulunan işyerlerinde dört",
-    "soru": "**6331 sayılı İş Sağlığı ve Güvenliği Kanunu’na göre, işyerinde görevlendirilecek çalışan temsilcisi sayılarıyla ilgili aşağıdaki eşleştirmelerden hangisi doğrudur?**",
+    "mevzuatAlinti": "Madde 20 – (1) İşveren; işyerinin değişik bölümlerindeki riskler ve çalışan sayılarını göz önünde bulundurarak dengeli dağılıma özen göstermek kaydıyla, çalışanlar arasında yapılacak seçim veya seçimle belirlenemediği durumda atama yoluyla, aşağıda belirtilen sayılarda çalışan temsilcisini görevlendirir: a) İki ile elli arasında çalışanı bulunan işyerlerinde bir. b) Ellibir ile yüz arasında çalışanı bulunan işyerlerinde iki. c) Yüzbir ile beşyüz arasında çalışanı bulunan işyerlerinde üç. ç) Beşyüzbir ile bin arasında çalışanı bulunan işyerlerinde dört. d) Binbir ile ikibin arasında çalışanı bulunan işyerlerinde beş. e) İkibinbir ve üzeri çalışanı bulunan işyerlerinde altı.",
+    "soru": "Yetkili sendikanın bulunmadığı bir işyerinde çalışan sayısı 500’den 501’e yükselmiştir.\n\n**6331 sayılı İş Sağlığı ve Güvenliği Kanunu’na göre artıştan önce ve sonra görevlendirilmesi gereken çalışan temsilcisi sayıları __sırasıyla__ kaçtır?**",
     "dogru": [
-      "İki ile elli arasında çalışanı bulunan işyerlerinde bir",
-      "Ellibir ile yüz arasında çalışanı bulunan işyerlerinde iki",
-      "Yüzbir ile beşyüz arasında çalışanı bulunan işyerlerinde üç",
-      "Beşyüzbir ile bin arasında çalışanı bulunan işyerlerinde dört"
+      "Üç ve dört"
     ],
     "yanlis": [
-      "İki ile elli arasında çalışanı bulunan işyerlerinde iki",
-      "Ellibir ile yüz arasında çalışanı bulunan işyerlerinde üç",
-      "Sağlık ve güvenlik risklerinin önlenmesi ve koruyucu hizmetlerin yürütülmesi",
-      "Risklerden kaçınmak"
+      "İki ve üç",
+      "Üç ve üç",
+      "Dört ve dört",
+      "Dört ve beş",
+      "Beş ve altı"
     ],
-    "aciklama": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.20 bendinde sayılan unsurlar şunlardır: İki ile elli arasında çalışanı bulunan işyerlerinde bir; Ellibir ile yüz arasında çalışanı bulunan işyerlerinde iki; Yüzbir ile beşyüz arasında çalışanı bulunan işyerlerinde üç; Beşyüzbir ile bin arasında çalışanı bulunan işyerlerinde dört.",
+    "aciklama": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu’nun 20. maddesinde üç temsilci gerektiren aralık 500 çalışanı da içerir. Bir kişi daha işe alındığında dört temsilci gerektiren aralığa geçilir. Her iki durumda da dört temsilci öngörmek alt sınırı bir kişi erkene çeker.",
     "id": "md-0851",
     "maddeler": [
       {
@@ -27968,30 +27966,38 @@
         "madde": "20"
       }
     ],
-    "guven": 85
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakSoruIds": [
+      "KS:86588"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakTuru": "eski-havuz-aktarim"
   },
   {
     "kanun": "uds",
     "bolum": "uds:isg",
-    "seviye": "dip",
-    "tur": "madde",
+    "seviye": "orta",
+    "tur": "vaka",
     "madde": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.20",
-    "surum": "2025-08-20",
-    "kaynak": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.20 (https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5)",
+    "surum": "2026-12-30",
+    "kaynak": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6331&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "İşveren; işyerinin değişik bölümlerindeki riskler ve çalışan sayılarını göz önünde bulundurarak dengeli dağılıma özen göstermek kaydıyla, çalışanlar arasında yapılacak seçim veya seçimle belirlenemediği durumda atama yoluyla, aşağıda belirtilen sayılarda çalışan temsilcisini görevlendirir: İki ile elli arasında çalışanı bulunan işyerlerinde bir / Ellibir ile yüz arasında çalışanı bulunan işyerlerinde iki / Yüzbir ile beşyüz arasında çalışanı bulunan işyerlerinde üç / Beşyüzbir ile bin arasında çalışanı bulunan işyerlerinde dört / Binbir ile ikibin arasında çalışanı bulunan işyerlerinde beş",
-    "soru": "**6331 sayılı İş Sağlığı ve Güvenliği Kanunu’na göre, işyerinde görevlendirilecek çalışan temsilcisi sayılarına ilişkin aşağıdakilerden hangisi __yanlıştır__?**",
+    "mevzuatAlinti": "Madde 20 – (1) İşveren; işyerinin değişik bölümlerindeki riskler ve çalışan sayılarını göz önünde bulundurarak dengeli dağılıma özen göstermek kaydıyla, çalışanlar arasında yapılacak seçim veya seçimle belirlenemediği durumda atama yoluyla, aşağıda belirtilen sayılarda çalışan temsilcisini görevlendirir: a) İki ile elli arasında çalışanı bulunan işyerlerinde bir. b) Ellibir ile yüz arasında çalışanı bulunan işyerlerinde iki. c) Yüzbir ile beşyüz arasında çalışanı bulunan işyerlerinde üç. ç) Beşyüzbir ile bin arasında çalışanı bulunan işyerlerinde dört. d) Binbir ile ikibin arasında çalışanı bulunan işyerlerinde beş. e) İkibinbir ve üzeri çalışanı bulunan işyerlerinde altı. (2) Birden fazla çalışan temsilcisinin bulunması durumunda baş temsilci, çalışan temsilcileri arasında yapılacak seçimle belirlenir.",
+    "soru": "Yetkili sendikanın bulunmadığı bir işyerinde çalışan temsilcileri seçimle belirlenemediği için işveren dört temsilci atamıştır. İşveren, bu kişilerden birini baş temsilci olarak da atamak istemektedir.\n\n**6331 sayılı İş Sağlığı ve Güvenliği Kanunu’na göre baş temsilci nasıl belirlenir?**",
     "dogru": [
-      "Ellibir ile yüz arasında çalışanı bulunan işyerlerinde üç çalışan temsilcisi görevlendirilir",
-      "Tehlikeli olanı, tehlikesiz veya daha az tehlikeli olanla değiştirmek"
+      "Çalışan temsilcileri kendi aralarında seçim yapar."
     ],
     "yanlis": [
-      "İki ile elli arasında çalışanı bulunan işyerlerinde bir",
-      "Ellibir ile yüz arasında çalışanı bulunan işyerlerinde iki",
-      "Yüzbir ile beşyüz arasında çalışanı bulunan işyerlerinde üç",
-      "Beşyüzbir ile bin arasında çalışanı bulunan işyerlerinde dört"
+      "İşveren atadığı temsilcilerden birini görevlendirir.",
+      "İşyerindeki çalışanların tamamı yeniden oy kullanır.",
+      "Temsilciler arasından en kıdemli çalışan görevi üstlenir.",
+      "İş sağlığı ve güvenliği kurulu temsilciler arasında seçim yapar."
     ],
-    "aciklama": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu m.20 hükmünde İki ile elli arasında çalışanı bulunan işyerlerinde bir, Ellibir ile yüz arasında çalışanı bulunan işyerlerinde iki, Yüzbir ile beşyüz arasında çalışanı bulunan işyerlerinde üç, Beşyüzbir ile bin arasında çalışanı bulunan işyerlerinde dört yer alırken; 'Risklerle kaynağında mücadele etmek' bu bent kapsamında değildir.",
+    "aciklama": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu’nun 20. maddesi iki ayrı seçim öngörür. İlk aşamada seçim sonuç vermeyince işveren temsilcileri atayabilir. Baş temsilciyi belirleme yetkisi ise bu kişilere aittir. İlk atama yetkisi ikinci aşamaya taşınmaz.",
     "id": "md-0852",
     "maddeler": [
       {
@@ -27999,8 +28005,10 @@
         "madde": "20"
       }
     ],
-    "guven": 82,
-    "pasif": true
+    "pasif": true,
+    "uretenModel": "gpt-6-codex",
+    "pasifNeden": "puanlama-bekliyor",
+    "kaynakTuru": "ozgun-uretim"
   },
   {
     "kanun": "uds",

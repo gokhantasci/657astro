@@ -1443,5 +1443,168 @@
   "uretenModel": "gpt-6-codex",
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-adli-yazi-bam-0037",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 68",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "68"
+   }
+  ],
+  "soru": "Bir kişi, harca tabi olmayan kanun yolu dilekçesini kararı veren hukuk dairesinin bulunduğu yerden başka bir bölge adliye mahkemesinin ön bürosuna teslim etmiştir. Sistem çalışmaktadır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre dilekçeyi alan personel kayıt ve gönderim işlemlerini nasıl yürütmelidir?**",
+  "dogru": [
+   "Dilekçeyi hemen kaydeder, ekleriyle sisteme aktarır ve fizikî evrakı gecikmeksizin gönderir."
+  ],
+  "yanlis": [
+   "Dilekçeyi hemen kaydeder, ekleriyle sisteme aktarır ve fizikî evrakı talep edilene kadar saklar.",
+   "Dilekçeyi ekleriyle fizikî olarak gönderir, sistem kaydını kararı veren dairenin yapmasını bekler.",
+   "Dilekçeyi hemen kaydeder, fizikî evrakı başvurana iade ederek ilgili mahkemeye götürmesini ister.",
+   "Dilekçeyi tarayıp gönderir, başvuru kaydını ilgili dairenin alındı teyidinden sonra tamamlar."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 68. maddesi harç gerektirmeyen dilekçenin bekletilmeden kaydını öngörür. Başka yerdeki görevli hem dilekçeyi ve eklerini sayısallaştırır hem de kâğıt evrakı ilgili mahkemeye yollar. Elektronik aktarım, asılları istem gelene kadar saklama yetkisi vermez.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 68 – (1) Kanun yoluna başvuru dilekçesi, ön büro veya yazı işlerinde görevli personele teslim edilir. (2) Kanun yoluna başvuru dilekçesi harca tabi değilse hemen, harca tabi ise harç ödendikten sonra sisteme kaydedilir ve başvuru sahibine ücretsiz alındı belgesi verilir. (4) Kanun yolu başvurusu, kanun yolu dilekçesinin kaydedildiği tarihte yapılmış sayılır. (5) Başka yer bölge adliye mahkemesine verilen kanun yoluna başvuru dilekçelerinde de yukarıdaki hükümler uygulanır. Başka yer yazı işleri müdürü veya görevli personel teslim aldığı dilekçe ve eklerini elektronik ortama aktarır, fizikî evrakı da gecikmeksizin ilgili mahkemeye gönderir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86453"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0038",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 68",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "68"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesine kanun yolu başvurusu yapacak bir kişi, son gün mesai bittikten sonra saat 21.00’de ön büroya gelmiştir. Sistem çalışmaktadır ve kişinin güvenli elektronik imzası vardır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre fizikî teslim ve elektronik başvuru için hangi süreler geçerlidir?**",
+  "dogru": [
+   "Fizikî teslim mesaiyle sınırlıdır, elektronik başvuru saat 00.00’a kadar yapılabilir."
+  ],
+  "yanlis": [
+   "Fizikî teslim ve elektronik başvuru için süre aynı gün saat 00.00’a kadar devam eder.",
+   "Fizikî teslim ve elektronik başvuru süreleri aynı gün mesai bitiminde birlikte sona erer.",
+   "Fizikî teslim saat 00.00’a kadar yapılabilir, elektronik başvuru mesai bitiminde sona erer.",
+   "Fizikî teslim mesaiyle sınırlıdır, elektronik başvuru saat 22.00’ye kadar yapılabilir."
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 68. maddesi ön büroya fizikî teslimi mesai saatleriyle sınırlar. Saat 21.00’de bu imkân sona ermiştir. Güvenli elektronik imzayla UYAP üzerinden başvuru içinse gece yarısına kadar vakit vardır.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(7) Fiziksel ortamda kanun yolu başvurusu mesai saatleri içinde yapılır. (8) Gerçek kişilerin UYAP Vatandaş Bilgi Sistemi üzerinden, tüzel kişi temsilcilerinin UYAP Kurum Bilgi Sistemi üzerinden kanun yolu başvuru dilekçeleri gönderebilmeleri için güvenli elektronik imza sahibi olmaları gerekir. Gerçek ve tüzel kişiler elektronik ortamda yapacakları kanun yolu başvurusunun harcını elektronik ortamda bölge adliye mahkemesi veznesinin bağlı olduğu banka hesabına aktarırlar. Bu işlemlerin kredi kartı gibi ödeme araçları ile yapılması sağlanabilir. Kanun yolu başvurusu, dilekçenin UYAP üzerinden mahkeme ekranlarına düştüğü tarihte yapılmış sayılır. İşlem sonucunda başvuru sahibinin elektronik ortamda erişebileceği bir alındı belgesi oluşturulur. (10) Elektronik ortamda kanun yolu başvurusu saat 00:00’a kadar yapılabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86454"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0039",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 68, 69 ve 5/8",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "68"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "69"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "5",
+    "fikra": "8"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesi temyiz için gerekli usul işlemlerini bitirmiş, UYAP üzerinden dizi pusulasını ve dosya gönderme formunu hazırlamıştır. Elektronik iletime engel yoktur ve belgelerin asıllarının incelenmesi gerekmemektedir.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre dosya hangi mercie ve hangi yolla gönderilir?**",
+  "dogru": [
+   "Yargıtayın ilgili dairesine elektronik ortamda"
+  ],
+  "yanlis": [
+   "Yargıtayın ilgili dairesine fizikî dosya hâlinde",
+   "Yargıtay Hukuk Genel Kuruluna elektronik ortamda",
+   "Bölge adliye mahkemesi başkanlar kuruluna elektronik ortamda",
+   "Kararı ilk veren hukuk mahkemesine fizikî dosya hâlinde"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 68. maddesi görevli dairenin belirlenmesinden sonra gönderim belgelerinin hazırlanmasını düzenler. 69. madde uyarınca dosyanın elektronik muhatabı ilgili Yargıtay dairesidir. 5. maddenin sekizinci fıkrasında saklı tutulan asıl incelemesi bu olayda gerekmemektedir.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(11) Kanun yoluna başvurulan dava veya işler, görevli daire doğru bir şekilde belirlendikten sonra dosya gönderme formu ve dizi pusulası UYAP üzerinden hazırlanarak ilgili mercie gönderilir. Madde 69 – (1) Kanun yollarına başvurulması hâlinde usul kanunlarına göre yapılması gereken işlemler tamamlandıktan sonra dava dosyası, ilgili dairece elektronik ortamda dizi pusulası düzenlenip \"Dosya Gönderme Formu\" doldurularak, Yönetmeliğin 5 inci maddesinin sekizinci fıkrası saklı kalmak kaydıyla elektronik ortamda Yargıtay’ın ilgili dairesine gönderilir. (2) Bu form; gönderilecek Yargıtay hukuk dairesinin adı, kararı veren dairenin adı, esas ve karar numarası, karar tarihi, davanın konusu, kararın niteliği, belgeler, dosyanın sevk nedeni, dosyanın öncelik durumu ve kararın tebliği bilgileri sütunlarından oluşur. (8) Teknik nedenlerle fizikî olarak düzenlenen belge veya kararlar, engelin ortadan kalkmasından sonra derhâl elektronik ortama aktarılır, yetkili kişilerce güvenli elektronik imza ile imzalanarak UYAP'a kaydedilir ve gerektiğinde UYAP vasıtasıyla ilgili birimlere iletilir. Bu şekilde elektronik ortama aktarılarak ilgili birimlere iletilen belge ve kararların asılları mahallinde saklanır, ayrıca fizikî olarak gönderilmez. Ancak, belge veya karar aslının incelenmesinin zorunlu olduğu hâller saklıdır. Elektronik ortama aktarılması imkânsız olan belgeler ise fizikî ortamda saklanır ve gerektiğinde fizikî olarak gönderilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86455"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-adli-yazi-bam-0040",
+  "kanun": "yazi-isleri",
+  "bolum": "adli:yazi-isleri-yonetmeligi",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "Adlî Yazı İşleri Yönetmeliği m. 68, 69",
+  "maddeler": [
+   {
+    "kanun": "adli-yazi",
+    "madde": "68"
+   },
+   {
+    "kanun": "adli-yazi",
+    "madde": "69"
+   }
+  ],
+  "soru": "Bölge adliye mahkemesi hukuk dairesinde görevli memur, başvurana verilen alındı belgesiyle Yargıtaya gönderilecek dosyanın formunu karşılaştırmaktadır. Dosyanın esas ve karar numaraları her ikisinde de bulunmaktadır.\n\n**Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğe göre önce alındı belgesine, ardından dosya gönderme formuna özgü bilgi hangi seçenekte verilmiştir?**",
+  "dogru": [
+   "Başvuru saati ve dosyanın öncelik durumu"
+  ],
+  "yanlis": [
+   "Dosyanın öncelik durumu ve başvuru saati",
+   "Kararın niteliği ve başvurunun yapıldığı saat",
+   "Dosyanın sevk nedeni ve tarafların adları",
+   "Kararın tebliği bilgileri ve müdahillerin soyadları"
+  ],
+  "aciklama": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmeliğin 68. maddesindeki alındı belgesi başvurunun hangi saatte yapıldığını gösterir. 69. maddedeki gönderme formu ise dosyanın önceliğini ve sevk nedenini içerir. Esas numarası gibi ortak alanlar belgelerin işlevini ayırt etmeye yetmez.",
+  "kaynak": "Bölge Adliye ve Adlî Yargı İlk Derece Mahkemeleri ile Cumhuriyet Başsavcılıkları İdarî ve Yazı İşleri Hizmetlerinin Yürütülmesine Dair Yönetmelik",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23615&MevzuatTur=7&MevzuatTertip=5",
+  "mevzuatAlinti": "(2) Kanun yoluna başvuru dilekçesi harca tabi değilse hemen, harca tabi ise harç ödendikten sonra sisteme kaydedilir ve başvuru sahibine ücretsiz alındı belgesi verilir. (3) Alındı belgesi, kanun yolu dilekçesinin sisteme kaydedilmesi üzerine verilen belgedir. Alındı belgesi, dairenin adını, dosyanın esas ve karar numarasını, karar tarihini, tarafların ve varsa müdahillerin ad ve soyadlarını, davanın konusunu, başvurulan kanun yolu merciini, başvuru tarih ve saatini içerir. (2) Bu form; gönderilecek Yargıtay hukuk dairesinin adı, kararı veren dairenin adı, esas ve karar numarası, karar tarihi, davanın konusu, kararın niteliği, belgeler, dosyanın sevk nedeni, dosyanın öncelik durumu ve kararın tebliği bilgileri sütunlarından oluşur.",
+  "kaynakTuru": "ozgun-uretim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

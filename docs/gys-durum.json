@@ -2,24 +2,24 @@
   "tarih": "2026-12-30",
   "testNotu": null,
   "toplam": {
-    "toplam": 39453,
-    "aktif": 18414,
-    "pasif": 21039,
+    "toplam": 39461,
+    "aktif": 18413,
+    "pasif": 21048,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18414
+    "benzersizAktif": 18413
   },
   "paketDogrulama": {
-    "aktif": 18414,
-    "kaynakSha256": "c7259a73c8f74396b1aaa82d41a4c49e007b58d9ee6149725c7beace124637e7",
-    "paketSha256": "c7259a73c8f74396b1aaa82d41a4c49e007b58d9ee6149725c7beace124637e7"
+    "aktif": 18413,
+    "kaynakSha256": "7ca53e426be7c43d6b48ca21508f3ce4ac3e09dd214f19e0d677d24df7d19e80",
+    "paketSha256": "7ca53e426be7c43d6b48ca21508f3ce4ac3e09dd214f19e0d677d24df7d19e80"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1111,
-    "(belirtilmemiş)": 1593,
+    "(belirtilmemiş)": 1592,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 1552,
+    "puanlama-bekliyor": 1559,
     "sistemde-tekrar": 418,
-    "kapsam-disi": 167,
+    "kapsam-disi": 170,
     "yeniden-inceleme-bekliyor": 588,
     "tekrar": 2,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14270,
@@ -265,12 +265,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-adli-yazi.json",
-      "toplam": 36,
+      "toplam": 40,
       "aktif": 0,
-      "pasif": 36,
+      "pasif": 40,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 36
+        "puanlama-bekliyor": 40
       }
     },
     {
@@ -307,12 +307,13 @@
     },
     {
       "dosya": "gys-sorular-aktarim-cte-5275.json",
-      "toplam": 51,
+      "toplam": 55,
       "aktif": 0,
-      "pasif": 51,
+      "pasif": 55,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 51
+        "puanlama-bekliyor": 52,
+        "kapsam-disi": 3
       }
     },
     {
@@ -956,12 +957,13 @@
     {
       "dosya": "gys-sorular-mevzuat-detay.json",
       "toplam": 1306,
-      "aktif": 257,
-      "pasif": 1049,
+      "aktif": 256,
+      "pasif": 1050,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 925,
+        "(belirtilmemiş)": 924,
         "kapsam-disi": 115,
+        "puanlama-bekliyor": 2,
         "guven-esigi-altinda": 1,
         "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8
       }
