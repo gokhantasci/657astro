@@ -31,8 +31,12 @@ document.addEventListener('beforeinput', (e) => {
 }, true);
 
 document.addEventListener('keydown', (e) => {
-  if ((e.target as Element).matches?.(YAZMA_ALANLARI)) duzenUyarisi.tus(e, tercihOku().klavye, (klavye) => { tercihKaydet({ klavye }); location.reload(); });
+  const yuzey = YUZEYLER.find((y) => (e.target as Element).matches?.(y.giris));
+  // Hedef metni olmayan alanlarda hata oranı ölçülemez; uyarı yalnız düzene bakar.
+  if (yuzey) duzenUyarisi.tus(e, tercihOku().klavye, (klavye) => { tercihKaydet({ klavye }); location.reload(); }, Boolean(yuzey.hedef));
 }, true);
+
+document.addEventListener('click', (e) => duzenUyarisi.tiklama(e.target as Element), true);
 
 type Vurus = { key: string; beklenen?: string; dtMs: number; dogru: boolean; sn: number };
 type Oturum = { yuzey: Yuzey; alan: HTMLInputElement; basla: number; son: number; bas: string; kelime: number; harf: number; sayac: string; deger: string; hedef: string; vurus: Vurus[] };
@@ -86,7 +90,7 @@ document.addEventListener('input', (olay) => {
     const kelimeler = v.split(' ');
     const beklenen = o.hedef.split(/\s+/)[kelimeler.length - 1]?.[kelimeler.at(-1)!.length - 1];
     if (yuzey.olcum && beklenen) o.vurus.push({ key: harf, beklenen, dtMs: simdi - o.son, dogru: harf === beklenen, sn: Math.floor((simdi - o.basla) / 1000) });
-    if (yuzey.olcum && beklenen) duzenUyarisi.vurus(harf, beklenen);
+    if (yuzey.hedef && o.hedef && harf !== ' ') duzenUyarisi.vurus(harf, beklenen);
     if (yuzey.ses && sesProfiliOku() !== 'kapali') tusVurusSesiCal(!beklenen || harf === beklenen, sesProfiliOku(), harf === ' ' ? 'bosluk' : 'normal');
   }
   o.deger = v;

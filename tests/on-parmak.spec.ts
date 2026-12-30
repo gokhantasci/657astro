@@ -529,14 +529,89 @@ test('bilgisayar başka klavye düzeninde kalmışsa uyarır', async ({ page }) 
   await page.goto('/on-parmak-app/');
   await expect(page.locator('[data-hd-hedef]')).toContainText(/\S \S/);
   await page.locator('[data-hd-giris]').focus();
-  await page.keyboard.type('qwert');
+  await page.keyboard.type('qwert qwert qwert');
   const uyari = page.locator('[data-op-duzen-uyarisi]');
   await expect(uyari).toContainText('Q klavye düzeninde');
-  await Promise.all([page.waitForEvent('load'), uyari.getByRole('button', { name: 'Sayfayı Q yap' }).click()]);
-  await expect(page.locator('[data-hd-hedef]')).toContainText(/\S \S/);
-  await page.locator('[data-hd-giris]').focus();
-  await page.keyboard.type('qwert');
+  await uyari.getByRole('button', { name: 'Sayfayı Q yap' }).click();
+  await expect(page.locator('[data-hd-kb="q"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(uyari).toHaveCount(0);
+  await page.locator('[data-hd-giris]').focus();
+  await page.keyboard.type('qwert qwert qwert');
+  await expect(page.getByText('klavye düzeninde yazıyor')).toHaveCount(0);
   await page.keyboard.type('xxx xxx xxx xxx xxx xxx '); // metinde bulunmayan harf, boşluklu: seri kesin dolar
   await expect(uyari).toContainText('Art arda hatalı');
+});
+test('klavye uyarısı sayfadaki seçime bakar ve seçim değişince kapanır', async ({ page }) => {
+  await page.goto('/on-parmak-app/');
+  await expect(page.locator('[data-hd-hedef]')).toContainText(/\S \S/);
+  const uyari = page.locator('[data-op-duzen-uyarisi]');
+  const giris = page.locator('[data-hd-giris]');
+  // Sayfa Q seçiliyken kayıtlı tercih başka yerden F yapılsa da uyarı çıkmaz.
+  await page.locator('[data-hd-kb="q"]').click();
+  await page.locator('[data-plan-kb="f"]').click();
+  await giris.focus();
+  await page.keyboard.type('qwert qwert qwert');
+  await expect(page.getByText('klavye düzeninde yazıyor')).toHaveCount(0);
+  // Gerçek uyuşmazlık uyarır; sayfanın düğmesiyle düzeltilince kutu kapanır.
+  await page.locator('[data-hd-kb="f"]').click();
+  await giris.focus();
+  await page.keyboard.type('qwert qwert qwert');
+  await expect(uyari).toContainText('sayfada F seçili');
+  await page.locator('[data-hd-kb="q"]').click();
+  await expect(uyari).toHaveCount(0);
+});
+test('klavye uyarısı hata oranı %30 altındayken çıkmaz', async ({ page }) => {
+  await page.goto('/on-parmak-app/');
+  const hedef = page.locator('[data-hd-hedef]');
+  await expect(hedef).toContainText(/\S \S/);
+  await page.locator('[data-hd-giris]').focus();
+  // Sayfa F seçili, tuşlar Q düzeninden geliyor ama metin doğru yazılıyor.
+  await page.keyboard.type((await hedef.textContent())!.slice(0, 60));
+  await expect(page.locator('[data-op-duzen-uyarisi]')).toHaveCount(0);
+});
+test('liderlik tablosu varsayılanda tüm süreleri birleştirir', async ({ page }) => {
+  await page.route('**/_657-servis/api/klavye/genel-liderlik*', (route) => {
+    const sure = Number(new URL(route.request().url()).searchParams.get('sure'));
+    const gun = sure === 60 ? [{ ad: 'Hızlı Martı', dogru: 50, klavye: 'f' }]
+      : sure === 180 ? [{ ad: 'Hızlı Martı', dogru: 90, klavye: 'f' }, { ad: 'Sakin Kumru', dogru: 180, klavye: 'q' }] : [];
+    return route.fulfill({ json: { sure, klavye: { f: 0, q: 0, e: 0 }, donemler: { gun, hafta: [], ay: [], tum: [] } } });
+  });
+  await page.goto('/on-parmak-app/');
+  await expect(page.locator('[data-gl-sure="tumu"]')).toHaveAttribute('aria-pressed', 'true');
+  const satirlar = page.locator('[data-gl-tablo] tbody tr');
+  await expect(satirlar).toHaveText([/^1\s*Sakin Kumru\s*Q\s*3 dk\s*60 kelime\/dk$/, /^2\s*Hızlı Martı\s*F\s*1 dk\s*50 kelime\/dk$/]);
+  await page.locator('[data-gl-sure="180"]').click();
+  await expect(satirlar).toHaveText([/Hızlı Martı\s*F\s*90 kelime$/, /Sakin Kumru\s*Q\s*180 kelime$/]);
+  await expect(page.locator('[data-gl-deger-baslik]')).toHaveText('3 dk içinde kelime');
+  await expect(page.locator('[data-gl-sure-baslik]')).toBeHidden();
+});
+test('hemen dene süre dolmadan baştan başlatılabilir', async ({ page }) => {
+  await page.goto('/on-parmak-app/');
+  const hedef = page.locator('[data-hd-hedef]');
+  await expect(hedef).toContainText(/\S \S/);
+  const metin = await hedef.textContent();
+  const giris = page.locator('[data-hd-giris]');
+  await giris.focus();
+  await page.keyboard.type('abc');
+  await expect(page.locator('[data-hd-sure]')).not.toHaveText('60 sn');
+  await page.getByRole('button', { name: 'Baştan başla' }).click();
+  await expect(giris).toHaveValue('');
+  await expect(giris).toBeFocused();
+  await expect(page.locator('[data-hd-sure]')).toHaveText('60 sn');
+  await expect(hedef).toHaveText(metin!);
+});
+
+test('karekodla telefona giden deneme bilgisayardaki temayla açılır', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/on-parmak-app/paylas/');
+  const paket = await page.evaluate(async () => {
+    document.documentElement.dataset.theme = 'dark';
+    const yol = '/src/lib/onparmak-aktarim.ts';
+    const { paketle } = await import(/* @vite-ignore */ yol);
+    return paketle({ kayit: [{ t: 0, v: 'a' }, { t: 500, v: 'ab' }], hedef: 'ab cd', duzen: 'q', wpm: 10, dogruluk: 100 });
+  });
+  await page.goto(`/on-parmak-app/paylas/#${paket}`);
+  await page.reload();
+  await expect(page.locator('[data-tk="video"]')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });

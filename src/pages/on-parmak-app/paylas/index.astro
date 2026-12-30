@@ -59,6 +59,8 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
       kap.innerHTML = '<p style="text-align:center">Bu bağlantıda deneme yok. Bilgisayarda denemeni bitirip <b>Telefondan paylaş</b> karekodunu okut.</p><p style="text-align:center"><a class="op-btn-primary" href="/">Deneme yap</a></p>';
       return;
     }
+    // Video bilgisayarda görülenle aynı temada hazırlansın; telefonun kayıtlı tercihi değişmez.
+    if (d.tema) document.documentElement.dataset.theme = d.tema;
     tekrarBolumu(kap, d, { karekodsuz: true });
   }
   window.addEventListener('hashchange', kur);

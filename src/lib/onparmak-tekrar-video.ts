@@ -8,7 +8,7 @@ export interface Kare { t: number; v: string; h?: string }
 export interface Ekran { ac: () => void; ciz: (kare: Kare) => void; kapat: () => void; sessiz?: () => boolean }
 /** Denemenin tamamının özeti; telefona yalnız ilk bölümün vuruşlarıyla birlikte bu gider. */
 export interface Ozet { sure: number; karakter: number; dogruKelime: number; yanlisKelime: number; egri: number[] }
-export interface Tekrar { kayit: Kare[]; hedef: string; duzen: KlavyeDuzeni; wpm: number; dogruluk: number | null; ozet?: Ozet; net?: number; gun?: GunSirasi }
+export interface Tekrar { kayit: Kare[]; hedef: string; duzen: KlavyeDuzeni; wpm: number; dogruluk: number | null; ozet?: Ozet; net?: number; gun?: GunSirasi; tema?: string }
 /** Denemenin son 24 saat sıralamasındaki yeri. */
 export interface GunSirasi { sira: number; toplam: number }
 

@@ -1,7 +1,7 @@
 ---
 // Herkese açık genel sıralama: metin ayırmadan seçilen sürenin en iyileri ve klavye dağılımı.
 const donemler = [['gun', 'Son 24 saat'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['tum', 'Tüm zamanlar']];
-const sureler = [[30, '30 sn'], [60, '1 dk'], [120, '2 dk'], [180, '3 dk'], [240, '4 dk'], [300, '5 dk'], [600, '10 dk']];
+const sureler = [['tumu', 'Tümü'], [30, '30 sn'], [60, '1 dk'], [120, '2 dk'], [180, '3 dk'], [240, '4 dk'], [300, '5 dk'], [600, '10 dk']];
 ---
 <section id="liderlik">
   <div class="panel gl" data-gl>
@@ -10,7 +10,7 @@ const sureler = [[30, '30 sn'], [60, '1 dk'], [120, '2 dk'], [180, '3 dk'], [240
       <h2>Liderlik tablosu</h2>
     </div>
     <div class="gl-sure" role="group" aria-label="Süre">
-      {sureler.map(([sn, ad]) => <button type="button" data-gl-sure={sn} aria-pressed={sn === 60 ? 'true' : 'false'}>{ad}</button>)}
+      {sureler.map(([sn, ad]) => <button type="button" data-gl-sure={sn} aria-pressed={sn === 'tumu' ? 'true' : 'false'}>{ad}</button>)}
     </div>
     <div class="gl-donem" role="group" aria-label="Sıralama dönemi">
       {donemler.map(([id, ad]) => <button type="button" data-gl-donem={id} aria-pressed={id === 'gun' ? 'true' : 'false'}>{ad}</button>)}
@@ -18,7 +18,7 @@ const sureler = [[30, '30 sn'], [60, '1 dk'], [120, '2 dk'], [180, '3 dk'], [240
     <p data-gl-durum role="status">Yükleniyor…</p>
     <div class="gl-kaydir" tabindex="0" role="region" aria-label="Sıralama listesi">
     <table data-gl-tablo hidden>
-      <thead><tr><th scope="col">Sıra</th><th scope="col">Ad</th><th scope="col">Klavye</th><th scope="col">Dakikada kelime</th></tr></thead>
+      <thead><tr><th scope="col">Sıra</th><th scope="col">Ad</th><th scope="col">Klavye</th><th scope="col" data-gl-sure-baslik>Süre</th><th scope="col" data-gl-deger-baslik>Dakikada kelime</th></tr></thead>
       <tbody></tbody>
     </table>
     </div>
@@ -34,12 +34,34 @@ const sureler = [[30, '30 sn'], [60, '1 dk'], [120, '2 dk'], [180, '3 dk'], [240
   import { KLAVYE_SERVIS } from '../lib/klavye-kimlik';
   const kok = document.querySelector<HTMLElement>('[data-gl]');
   if (kok) {
-    type Satir = { ad: string; dogru: number; klavye: string };
+    type Satir = { ad: string; dogru: number; klavye: string; sure?: number };
     type Yanit = { sure: number; donemler: Record<string, Satir[]>; klavye: Record<'f' | 'q' | 'e', number> };
     const q = <T extends HTMLElement>(s: string) => kok.querySelector<T>(s)!;
     const sureBtns = [...kok.querySelectorAll<HTMLButtonElement>('[data-gl-sure]')], durum = q('[data-gl-durum]'), tablo = q<HTMLTableElement>('[data-gl-tablo]');
     // Seçilen dönem boşsa dolu olan en yakın dönem gösterilir; boş dönemlerin düğmesi gizlenir.
-    let secilen = 'gun', sure = '60', veri: Yanit | undefined, istek = 0;
+    let secilen = 'gun', sure = 'tumu', veri: Yanit | undefined, istek = 0;
+    const sureAdi = (sn: number) => sureBtns.find((b) => b.dataset.glSure === String(sn))?.textContent ?? `${sn} sn`;
+    const dakikada = (s: Satir, sn: number) => (s.dogru * 60) / sn;
+    const getir = async (sn: string): Promise<Yanit> => {
+      const y = await fetch(`${KLAVYE_SERVIS}/genel-liderlik?sure=${sn}`);
+      if (!y.ok) throw new Error();
+      const v: Yanit = await y.json();
+      if (!v.donemler) throw new Error();
+      return v;
+    };
+    // Tümü: her süre ayrı sorulur, kişi başına dakikadaki en iyi sonucu kalır.
+    const hepsiniGetir = async (): Promise<Yanit> => {
+      const yanitlar = await Promise.all(sureBtns.map((b) => b.dataset.glSure!).filter((sn) => sn !== 'tumu').map(getir));
+      const donemler = Object.fromEntries(['gun', 'hafta', 'ay', 'tum'].map((d) => {
+        const enIyi = new Map<string, Satir>();
+        for (const v of yanitlar) for (const s of v.donemler[d] ?? []) {
+          const onceki = enIyi.get(s.ad);
+          if (!onceki || dakikada(s, v.sure) > dakikada(onceki, onceki.sure!)) enIyi.set(s.ad, { ...s, sure: v.sure });
+        }
+        return [d, [...enIyi.values()].sort((a, b) => dakikada(b, b.sure!) - dakikada(a, a.sure!)).slice(0, 25)];
+      }));
+      return { ...yanitlar[0], donemler };
+    };
     const ciz = () => {
       if (!veri) return;
       const dolu = ['gun', 'hafta', 'ay', 'tum'].filter((d) => veri!.donemler?.[d]?.length);
@@ -50,12 +72,16 @@ const sureler = [[30, '30 sn'], [60, '1 dk'], [120, '2 dk'], [180, '3 dk'], [240
         d.setAttribute('aria-pressed', String(d.dataset.glDonem === donem));
       }
       const liste = veri.donemler?.[donem] ?? [];
+      const tumu = sure === 'tumu';
+      q('[data-gl-sure-baslik]').hidden = !tumu;
+      // Tümü: süreler karşılaştırılsın diye dakikaya vurulur; tek süre seçiliyse o sürede yazılan toplam.
+      q('[data-gl-deger-baslik]').textContent = tumu ? 'Dakikada kelime' : `${sureAdi(veri.sure)} içinde kelime`;
       tablo.hidden = !liste.length;
       durum.hidden = !!liste.length;
-      durum.textContent = 'Bu sürede henüz sonuç yok. İlk sırayı siz alın.';
+      durum.textContent = 'Henüz sonuç yok. İlk sırayı siz alın.';
       tablo.tBodies[0].replaceChildren(...liste.map((s, i) => {
         const tr = document.createElement('tr');
-        tr.append(...[String(i + 1), s.ad, s.klavye ? s.klavye.toUpperCase() : '—', String(Math.round((s.dogru * 60) / veri!.sure))]
+        tr.append(...[String(i + 1), s.ad, s.klavye ? s.klavye.toUpperCase() : '—', ...(tumu ? [sureAdi(s.sure!)] : []), tumu ? `${Math.round(dakikada(s, s.sure!))} kelime/dk` : `${s.dogru} kelime`]
           .map((yazi) => { const td = document.createElement('td'); td.textContent = yazi; return td; }));
         return tr;
       }));
@@ -74,11 +100,8 @@ const sureler = [[30, '30 sn'], [60, '1 dk'], [120, '2 dk'], [180, '3 dk'], [240
     const yukle = async () => {
       const bu = ++istek;
       try {
-        const y = await fetch(`${KLAVYE_SERVIS}/genel-liderlik?sure=${sure}`);
-        if (!y.ok) throw new Error();
-        const v: Yanit = await y.json();
+        const v = await (sure === 'tumu' ? hepsiniGetir() : getir(sure));
         if (bu !== istek) return;
-        if (!v.donemler) throw new Error();
         veri = v;
         ciz();
       } catch {
@@ -120,6 +143,7 @@ const sureler = [[30, '30 sn'], [60, '1 dk'], [120, '2 dk'], [180, '3 dk'], [240
   .gl table { width: 100%; border-collapse: collapse; font-size: .9rem; }
   .gl th, .gl :global(td) { padding: 7px 6px; border-bottom: 1px solid var(--op-line, var(--color-rule)); text-align: left; }
   .gl th { font-size: .78rem; color: var(--op-muted, var(--color-ink-2)); }
+  .gl [data-gl-sure-baslik] { white-space: nowrap; }
   .gl th:last-child, .gl :global(td:last-child) { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
   .gl :global(td:nth-child(2)) { overflow-wrap: anywhere; font-weight: 600; }
   .gl [hidden] { display: none; }

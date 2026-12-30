@@ -26,7 +26,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
         <label><input type="checkbox" data-hd-sayac checked /> Sayaç sesi</label>
         <label title="Kulaklıkta tuş sesi, basan elin tarafından gelir"><input type="checkbox" data-hd-stereo /> Sol/sağ kulak sesi</label>
       </div>
-      <p class="hd-kaynak"><strong data-hd-kaynak></strong> <span data-hd-sure>60 sn</span></p>
+      <p class="hd-kaynak"><strong data-hd-kaynak></strong> <button type="button" class="op-kb-btn hd-bastan" data-hd-bastan title="Aynı metinle süreyi sıfırla">↺ Baştan başla</button><span data-hd-sure>60 sn</span></p>
       <label class="hd-metin op-yaz-metin">
         <span class="hd-pencere" data-hd-hedef></span>
         <input data-hd-giris type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Gösterilen cümleyi yazın" />
@@ -279,6 +279,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
       else { sesProfili = sesProfili === 'kapali' ? 'klasik' : sesProfili; sesProfiliKaydet(sesProfili); }
     });
     sayacKutu.addEventListener('change', () => tercihKaydet({ kronometreSesi: sayacKutu.checked }));
+    q('[data-hd-bastan]').addEventListener('click', () => { sifirla(); giris.focus(); });
     q('[data-hd-yeni]').addEventListener('click', () => { sira = (sira + 1) % veri.metinler.length; sifirla(); giris.focus(); });
     modSec(mod);
     duzenSec(duzen);
@@ -292,6 +293,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
   .hd-metin:focus-within { border-color: var(--op-accent); }
   .hd-pencere { display: block; contain: layout paint; position: relative; max-height: 5.1em; overflow: hidden; }
   .hd-kaynak { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font-size: .9rem; color: var(--op-muted); }
+  .hd-bastan { margin-left: auto; white-space: nowrap; }
   .hd-kaynak span { font-weight: 700; color: var(--op-accent); white-space: nowrap; }
   .hd-metin input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
   .hd-durum { margin: 8px 0 0; font-size: .9rem; color: var(--op-muted); }

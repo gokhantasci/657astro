@@ -9,7 +9,16 @@ let yanlisSeri = 0, dogruSeri = 0;
 let kutu: HTMLElement | null = null;
 let kapatildi = false;
 
+// Düzen uyarısı ancak son vuruşların %30'undan fazlası hatalıysa çıkar.
+let vuruslar: boolean[] = [];
+const cokHatali = () => vuruslar.length >= 10 && vuruslar.filter((dogru) => !dogru).length > vuruslar.length * 0.3;
+
 const gizle = () => { kutu?.remove(); kutu = null; };
+
+// Ekranda hangi düzen basılıysa o seçilidir; kayıtlı tercih başka bir bölümden değişmiş olabilir.
+const DUGMELER = ['data-hd-kb', 'data-ky-kb', 'data-op-klavye-duzen', 'data-d-duzen', 'data-ht-kb'];
+const DUGME = DUGMELER.map((a) => `[${a}]`).join(', ');
+const sayfaDugmesi = (ek: string) => document.querySelector<HTMLElement>(DUGMELER.map((a) => `[${a}]${ek.replace('%', a)}`).join(', '));
 
 function goster(metin: string, dugme?: [string, () => void]) {
   if (kapatildi) return;
@@ -35,7 +44,15 @@ function goster(metin: string, dugme?: [string, () => void]) {
 }
 
 export const duzenUyarisi = {
-  tus(e: KeyboardEvent, secili: string, degistir: (d: Duzen) => void) {
+  // Sayfada düzen değiştirilince eski uyarı geçersiz kalır.
+  tiklama(hedef: Element) {
+    if (!hedef.closest(DUGME)) return;
+    son = [];
+    vuruslar = [];
+    yanlisSeri = 0;
+    gizle();
+  },
+  tus(e: KeyboardEvent, kayitli: string, degistir: (d: Duzen) => void, olculur: boolean) {
     if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
     const i = TUSLAR.indexOf(e.code);
     if (i < 0) return;
@@ -44,14 +61,22 @@ export const duzenUyarisi = {
     if (q === f) return;
     son = [...son, q ? 'q' as const : 'f' as const].slice(-6);
     const bulunan = son[son.length - 1];
-    if ((secili === 'q' || secili === 'f') && secili !== bulunan && son.length >= 5 && son.every((d) => d === bulunan)) {
+    const basili = sayfaDugmesi('[aria-pressed="true"]');
+    const secili = DUGMELER.map((a) => basili?.getAttribute(a)).find(Boolean) ?? kayitli;
+    // Bilgisayarın düzeni sayfayla uyuştuysa kutu kalmaz.
+    if (secili === bulunan) gizle();
+    if ((secili === 'q' || secili === 'f') && secili !== bulunan && son.length >= 5 && son.every((d) => d === bulunan) && (!olculur || cokHatali())) {
       const ad = bulunan.toUpperCase();
-      goster(`Bilgisayarınız ${ad} klavye düzeninde yazıyor, sayfada ${secili.toUpperCase()} seçili. Windows tuşu + Boşluk ile bilgisayarın düzenini değiştirin.`, [`Sayfayı ${ad} yap`, () => degistir(bulunan)]);
+      goster(`Bilgisayarınız ${ad} klavye düzeninde yazıyor, sayfada ${secili.toUpperCase()} seçili. Windows tuşu + Boşluk ile bilgisayarın düzenini değiştirin.`, [`Sayfayı ${ad} yap`, () => {
+        const dugme = sayfaDugmesi(`[%="${bulunan}"]`);
+        if (dugme) dugme.click(); else degistir(bulunan);
+      }]);
     } else if (e.getModifierState?.('CapsLock') && harf !== e.key) {
       goster('Caps Lock açık görünüyor.');
     }
   },
-  vurus(basilan: string, beklenen: string) {
+  vurus(basilan: string, beklenen = 'boşluk') {
+    vuruslar = [...vuruslar, basilan === beklenen].slice(-20);
     if (basilan === beklenen) {
       yanlisSeri = 0;
       if (++dogruSeri >= 5) gizle();
