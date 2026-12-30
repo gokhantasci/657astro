@@ -72,6 +72,21 @@ SECILEN_UNVANLAR = (
 NUMARA_RE = re.compile(r'[0-9]{0,6}', re.ASCII)
 
 
+# Seçilebilir ada il sıfatları (81 il). Otomatik adlarda kullanılmaz; eski adlar değişmez.
+SECILEN_SIFATLAR += (
+    'Adanalı', 'Adıyamanlı', 'Afyonlu', 'Ağrılı', 'Aksaraylı', 'Amasyalı', 'Ankaralı', 'Antalyalı', 'Ardahanlı',
+    'Artvinli', 'Aydınlı', 'Balıkesirli', 'Bartınlı', 'Batmanlı', 'Bayburtlu', 'Bilecikli', 'Bingöllü',
+    'Bitlisli', 'Bolulu', 'Burdurlu', 'Bursalı', 'Çanakkaleli', 'Çankırılı', 'Çorumlu', 'Denizlili',
+    'Diyarbakırlı', 'Düzceli', 'Edirneli', 'Elazığlı', 'Erzincanlı', 'Erzurumlu', 'Eskişehirli', 'Gaziantepli',
+    'Giresunlu', 'Gümüşhaneli', 'Hakkârili', 'Hataylı', 'Iğdırlı', 'Ispartalı', 'İstanbullu', 'İzmirli',
+    'Kahramanmaraşlı', 'Karabüklü', 'Karamanlı', 'Karslı', 'Kastamonulu', 'Kayserili', 'Kırıkkaleli',
+    'Kırklarelili', 'Kırşehirli', 'Kilisli', 'Kocaelili', 'Konyalı', 'Kütahyalı', 'Malatyalı', 'Manisalı',
+    'Mardinli', 'Mersinli', 'Muğlalı', 'Muşlu', 'Nevşehirli', 'Niğdeli', 'Ordulu', 'Osmaniyeli', 'Rizeli',
+    'Sakaryalı', 'Samsunlu', 'Siirtli', 'Sinoplu', 'Sivaslı', 'Şanlıurfalı', 'Şırnaklı', 'Tekirdağlı',
+    'Tokatlı', 'Trabzonlu', 'Tuncelili', 'Uşaklı', 'Vanlı', 'Yalovalı', 'Yozgatlı', 'Zonguldaklı',
+)
+
+
 def takma_ad(ozet):
     b = bytes.fromhex(ozet[:8])
     return f'{SIFATLAR[b[0] % len(SIFATLAR)]} {ADLAR[b[1] % len(ADLAR)]} {(b[2] * 256 + b[3]) % 90 + 10}'
