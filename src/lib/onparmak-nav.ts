@@ -14,6 +14,7 @@ export const ONPARMAK_NAV: SubdomainNavItem[] = [
 
 /** "Diğer ▾" açılır menüsündeki ek ve korunan sayfalar */
 export const ONPARMAK_MORE_NAV: SubdomainNavItem[] = [
+  { href: '/kendinle-yaris/', label: 'Kendinle Yarış' },
   { href: '/metin-yazdir/', label: 'Metin Yazdır' },
   { href: '/hatali-kelimeler/', label: 'Hatalı Kelimelerim' },
   { href: '/oyunlar/', label: 'Yazma Oyunları' },

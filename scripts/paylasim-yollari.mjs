@@ -25,7 +25,7 @@ export function paylasimHedefi(pathname, yollar) {
 }
 
 const FEED_PATTERN = /^\/(?:feed|rss|comments\/feed|feed\/atom|feed\/rss2|(?:category|tag)\/[^/]+\/feed)\/?$/i;
-const ONPARMAK_ALT_YOLLAR = /^\/(?:sinav|hiz-testi|dersler|egzersizler|gecmis|hatali-kelimeler|arsiv|metin-yazdir|oyunlar|canli-sinav|zorluk-siralamasi|kriterler|paylas)(?:\/.*)?$/;
+const ONPARMAK_ALT_YOLLAR = /^\/(?:sinav|hiz-testi|dersler|egzersizler|gecmis|hatali-kelimeler|arsiv|metin-yazdir|kendinle-yaris|oyunlar|canli-sinav|zorluk-siralamasi|kriterler|paylas)(?:\/.*)?$/;
 const GYS_ALT_YOLLAR = /^\/(?:sinavlar|sinav|konular|konu|sorular|soru|mulakat|canli-sinav|performans|studyo|ilanlar)(?:\/.*)?$/;
 
 function gysProfilOnizleme(req, res, next) {

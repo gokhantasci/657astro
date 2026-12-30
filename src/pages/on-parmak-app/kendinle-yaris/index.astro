@@ -1,0 +1,197 @@
+---
+import SubdomainLayout from '../../../layouts/SubdomainLayout.astro';
+import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
+---
+<SubdomainLayout
+  title="Kendinle Yarış | onparmak.657.com.tr"
+  description="En iyi beş klavye denemeni rakip seç: kendi hayaletinle 1 dakikalık düello yap, rekorunu geç."
+  canonical="https://onparmak.657.com.tr/kendinle-yaris/"
+  brand="On Parmak Klavye"
+  brandTag="KLAVYE · 657"
+  themeVariant="onparmak"
+  manifest="/onparmak-manifest.webmanifest"
+  nav={ONPARMAK_NAV}
+  moreNav={ONPARMAK_MORE_NAV}
+>
+  <header class="portal-sayfa-basligi">
+    <div class="container">
+      <div class="op-crumb"><a href="/">657 / On Parmak</a> / Kendinle Yarış</div>
+      <div class="op-hero">
+        <div>
+          <div class="op-eyebrow">TEK KİŞİLİK DÜELLO</div>
+          <h1>Kendinle yarış</h1>
+          <p>Rakibin kendi en iyi denemelerin. 1 dakikada hayaletini geç; kayıtlar yalnız bu tarayıcıda durur.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page">
+    <section class="panel ky" data-ky data-solid>
+      <div class="ky-ust">
+        <label>Rakip
+          <select data-ky-rakip></select>
+        </label>
+        <button type="button" class="op-kb-btn" data-ky-yeni>Yeni metin</button>
+      </div>
+      <div class="ky-serit" data-ky-serit="sen"><span>Sen</span><i><b></b></i><strong>0</strong></div>
+      <div class="ky-serit" data-ky-serit="hayalet"><span>Hayaletin</span><i><b></b></i><strong>0</strong></div>
+      <p class="ky-sure" data-ky-sure>60 sn</p>
+      <label class="ky-metin">
+        <span class="ky-pencere" data-ky-hedef></span>
+        <input data-ky-giris type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Gösterilen metni yazın" />
+      </label>
+      <p data-ky-durum role="status">Süre ilk tuşla başlar.</p>
+    </section>
+  </div>
+
+  <script>
+    import { GECMIS_KAYIT_SINIRI } from '../../../lib/onparmak-gecmis-yedek';
+
+    type Gecmis = { tarih: string; sure: number; dogru: number; tur?: string; metin?: string; [alan: string]: unknown };
+    type Rakip = { ad: string; hiz: number; seyir?: number[] };
+    const GECMIS = '657:onparmak:gecmis', SEYIR = '657:onparmak:kendinle';
+    const SURE = 60;
+    const kok = document.querySelector<HTMLElement>('[data-ky]')!;
+    const q = <T extends HTMLElement>(s: string) => kok.querySelector<T>(s)!;
+    const secim = q<HTMLSelectElement>('[data-ky-rakip]'), hedefEl = q('[data-ky-hedef]'), giris = q<HTMLInputElement>('[data-ky-giris]'), durum = q('[data-ky-durum]'), sureEl = q('[data-ky-sure]');
+
+    const oku = <T,>(anahtar: string, yedek: T): T => { try { return JSON.parse(localStorage.getItem(anahtar) ?? '') as T; } catch { return yedek; } };
+    let rakipler: Rakip[] = [];
+    let metinler: string[] = [];
+    let kelimeler: string[] = [], seyir: number[] = [], basla = 0, saat = 0, hazir = false;
+
+    // En iyi beş: en az 30 saniyelik yazı denemeleri, dakikadaki doğru kelimeye göre. Ders ve oyun sayılmaz.
+    function rakipleriKur() {
+      const izler = oku<Record<string, number[]>>(SEYIR, {});
+      const enIyi = oku<Gecmis[]>(GECMIS, [])
+        .filter((r) => r.sure >= 30 && r.dogru > 0 && r.tur !== 'ders' && r.tur !== 'oyun')
+        .map((r) => ({ tarih: r.tarih, hiz: (r.dogru * 60) / r.sure }))
+        .sort((a, b) => b.hiz - a.hiz)
+        .slice(0, 5);
+      rakipler = enIyi.length
+        ? [
+            { ad: `En iyi ${enIyi.length} denememin ortalaması`, hiz: enIyi.reduce((t, r) => t + r.hiz, 0) / enIyi.length },
+            ...enIyi.map((r, i) => ({ ad: `${i + 1}. en iyim · ${new Date(r.tarih).toLocaleDateString('tr-TR')}`, hiz: r.hiz, seyir: izler[r.tarih] })),
+          ]
+        : [{ ad: 'İlk hedef (henüz kaydın yok)', hiz: 20 }];
+      secim.replaceChildren(...rakipler.map((r, i) => new Option(`${r.ad} · dakikada ${Math.round(r.hiz)} kelime`, String(i))));
+    }
+
+    const rakip = () => rakipler[Number(secim.value)] ?? rakipler[0];
+    const hayaletKelime = (sn: number) => {
+      const r = rakip();
+      return r.seyir?.length ? r.seyir[Math.min(r.seyir.length, Math.floor(sn)) - 1] ?? 0 : Math.floor((r.hiz * sn) / 60);
+    };
+    const yazilanlar = () => giris.value.split(/\s+/).filter(Boolean);
+    const dogruSayisi = () => {
+      const y = yazilanlar(), tam = /\s$/.test(giris.value) ? y.length : y.length - 1;
+      return y.reduce((t, k, i) => t + (i < tam && k === kelimeler[i] ? 1 : 0), 0);
+    };
+
+    function serit(sn: number) {
+      const sen = dogruSayisi(), o = hayaletKelime(sn);
+      const ust = Math.max(sen, Math.ceil(rakip().hiz), 1);
+      for (const [ad, deger] of [['sen', sen], ['hayalet', o]] as const) {
+        const el = q(`[data-ky-serit="${ad}"]`);
+        el.querySelector('b')!.style.width = `${Math.min(100, (100 * deger) / ust)}%`;
+        el.querySelector('strong')!.textContent = String(deger);
+      }
+      return { sen, o };
+    }
+
+    function boya() {
+      const y = yazilanlar(), bitmis = /\s$/.test(giris.value), sira = bitmis ? y.length : Math.max(0, y.length - 1);
+      const spanlar = hedefEl.children;
+      for (let i = 0; i < spanlar.length; i++) {
+        const el = spanlar[i] as HTMLElement;
+        el.className = i < sira ? (y[i] === kelimeler[i] ? 'ky-ok' : 'ky-err') : i === sira ? 'ky-cur' : '';
+      }
+      const simdiki = spanlar[sira] as HTMLElement | undefined;
+      if (simdiki) hedefEl.scrollTop = Math.max(0, simdiki.offsetTop - hedefEl.offsetTop - simdiki.offsetHeight);
+    }
+
+    function yeni() {
+      clearInterval(saat);
+      basla = 0; seyir = [];
+      const karisik = [...metinler].sort(() => Math.random() - 0.5);
+      kelimeler = karisik.slice(0, 4).join(' ').split(/\s+/).filter(Boolean);
+      hedefEl.replaceChildren(...kelimeler.map((k) => Object.assign(document.createElement('span'), { textContent: `${k} ` })));
+      giris.value = ''; giris.disabled = false; hazir = true;
+      sureEl.textContent = `${SURE} sn`;
+      durum.textContent = 'Süre ilk tuşla başlar.';
+      rakipleriKur(); serit(0); boya();
+    }
+
+    function bitir() {
+      clearInterval(saat);
+      giris.disabled = true;
+      const { sen, o } = serit(SURE);
+      const y = yazilanlar();
+      const hatali = y.filter((k, i) => k !== kelimeler[i] && (i < y.length - 1 || /\s$/.test(giris.value))).length;
+      const oncekiEnIyi = rakipler.length > 1 ? Math.max(...rakipler.slice(1).map((r) => r.hiz)) : 0;
+      const tarih = new Date().toISOString();
+      if (sen > 0) {
+        try {
+          const liste = oku<Gecmis[]>(GECMIS, []);
+          liste.unshift({
+            tarih, grup: 'Kendinle Yarış', metin: 'Kendinle yarış', sure: SURE, net: Math.max(0, sen - hatali), dogru: sen, hatali, atlanan: 0,
+            dks: sen, dogruluk: sen + hatali ? Math.round((100 * sen) / (sen + hatali)) : 0, basarili: true, tur: 'hiz',
+          });
+          localStorage.setItem(GECMIS, JSON.stringify(liste.slice(0, GECMIS_KAYIT_SINIRI)));
+          const izler = { [tarih]: seyir, ...oku<Record<string, number[]>>(SEYIR, {}) };
+          localStorage.setItem(SEYIR, JSON.stringify(Object.fromEntries(Object.entries(izler).slice(0, 40))));
+        } catch { /* depolama kapalı: yarış yine sonuçlanır */ }
+      }
+      durum.textContent = (sen > o ? `Kazandın! Hayaletini ${sen - o} kelime geçtin.` : sen === o ? 'Berabere. Bir kelime daha yeterdi.' : `Hayaletin ${o - sen} kelime önde. Bir daha dene.`)
+        + (oncekiEnIyi && sen > oncekiEnIyi ? ` Yeni rekor: dakikada ${sen} kelime.` : '');
+    }
+
+    giris.addEventListener('input', () => {
+      if (!hazir) return;
+      if (!basla && giris.value) {
+        basla = Date.now();
+        secim.disabled = true;
+        saat = window.setInterval(() => {
+          const gecen = (Date.now() - basla) / 1000;
+          while (seyir.length < Math.min(SURE, Math.floor(gecen))) seyir.push(dogruSayisi());
+          sureEl.textContent = `${Math.max(0, Math.ceil(SURE - gecen))} sn`;
+          serit(gecen);
+          if (gecen >= SURE) { bitir(); secim.disabled = false; }
+        }, 200);
+        durum.textContent = 'Yarış başladı.';
+      }
+      boya();
+    });
+    giris.addEventListener('paste', (e) => e.preventDefault());
+    giris.addEventListener('drop', (e) => e.preventDefault());
+    secim.addEventListener('change', () => serit(0));
+    q('[data-ky-yeni]').addEventListener('click', () => { secim.disabled = false; yeni(); giris.focus(); });
+
+    rakipleriKur();
+    fetch('/veri/klavye-metinleri.json')
+      .then((r) => r.json())
+      .then((v: { metinler: string[] }) => { metinler = v.metinler.map((m) => m.replace(/\s+/g, ' ').trim()); yeni(); })
+      .catch(() => { durum.textContent = 'Metin yüklenemedi. Sayfayı yenileyin.'; });
+  </script>
+</SubdomainLayout>
+
+<style is:global>
+  .ky { display: grid; gap: 12px; padding: 18px; }
+  .ky-ust { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; justify-content: space-between; }
+  .ky-ust label { display: grid; gap: 4px; font-size: .85rem; max-width: 100%; }
+  .ky-ust select { min-height: 2.6rem; max-width: 100%; padding: 4px 8px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--color-ink); font: inherit; }
+  .ky-serit { display: grid; grid-template-columns: 5.5rem 1fr 3rem; gap: 10px; align-items: center; }
+  .ky-serit i { height: 14px; border-radius: 99px; background: var(--op-line); overflow: hidden; }
+  .ky-serit b { display: block; width: 0; height: 100%; background: var(--op-accent); transition: width .2s linear; }
+  .ky-serit[data-ky-serit="hayalet"] b { background: var(--op-muted); }
+  .ky-serit strong { text-align: right; font-variant-numeric: tabular-nums; }
+  .ky-sure { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ky-metin { display: block; padding: 14px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--op-bg); font: 500 1.35rem/1.7 Consolas, 'Cascadia Mono', monospace; color: var(--op-muted); cursor: text; }
+  .ky-metin:focus-within { border-color: var(--op-accent); }
+  .ky-pencere { display: block; position: relative; height: 5.1em; overflow: hidden; font-variant-ligatures: none; }
+  .ky-ok { color: var(--color-ink); }
+  .ky-err { color: var(--op-accent); text-decoration: line-through; }
+  .ky-cur { color: var(--color-ink); text-decoration: underline; text-underline-offset: 5px; }
+  .ky-metin input { width: 100%; margin-top: 10px; padding: 10px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--color-ink); font: inherit; }
+</style>

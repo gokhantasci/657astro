@@ -22,6 +22,7 @@ const YOLLAR: Array<{ yol: string; oncelik: string; siklik: string }> = [
   { yol: '/metin-yazdir/', oncelik: '0.8', siklik: 'monthly' },
   { yol: '/zorluk-siralamasi/', oncelik: '0.8', siklik: 'monthly' },
   { yol: '/duello/', oncelik: '0.8', siklik: 'daily' },
+  { yol: '/kendinle-yaris/', oncelik: '0.7', siklik: 'monthly' },
   { yol: '/kriterler/', oncelik: '0.8', siklik: 'monthly' },
 ];
 

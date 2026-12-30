@@ -416,3 +416,27 @@ test('yazdırma sayfasında seçilen metin bağlantıyla paylaşılır ve aynı 
   await page.goto(bag);
   await expect(page.locator('[data-my-kagit-baslik]')).toHaveText(baslik!);
 });
+
+test('kendinle yarış: en iyi denemeler rakip olur, sonuç geçmişe yazılır', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('657:onparmak:gecmis')) localStorage.setItem('657:onparmak:gecmis', JSON.stringify([
+      { tarih: '2026-12-01T10:00:00.000Z', sure: 60, dogru: 3, tur: 'hiz' },
+      { tarih: '2026-12-02T10:00:00.000Z', sure: 60, dogru: 5, tur: 'sinav' },
+      { tarih: '2026-12-03T10:00:00.000Z', sure: 60, dogru: 90, tur: 'ders' },
+    ]));
+  });
+  await page.clock.install();
+  await page.goto('/on-parmak-app/duello/');
+  await page.getByRole('link', { name: 'Kendinle yarış' }).click();
+  const secim = page.getByLabel('Rakip');
+  await expect(secim.locator('option')).toHaveCount(3);
+  await expect(secim.locator('option').first()).toContainText('dakikada 4 kelime');
+  const spanlar = page.locator('[data-ky-hedef] span');
+  await expect(spanlar.first()).toBeVisible();
+  const yazi = (await spanlar.allTextContents()).slice(0, 8).join('');
+  await page.locator('[data-ky-giris]').fill(yazi);
+  await page.clock.runFor(61_000);
+  await expect(page.locator('[data-ky-durum]')).toContainText('Kazandın! Hayaletini 4 kelime geçtin. Yeni rekor');
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem('657:onparmak:gecmis')!)[0]);
+  expect(kayit).toMatchObject({ grup: 'Kendinle Yarış', dogru: 8, sure: 60 });
+});
