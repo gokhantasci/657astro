@@ -19,7 +19,6 @@ import {
   sesProfiliOku,
   yeniYaziSesi,
   tusVurusSesiCal,
-  STEREO_KEY,
   type SesProfili,
 } from '../lib/onparmak-ses';
 import {
@@ -362,8 +361,8 @@ if (root) {
   const YARDIM_AYAR = '657:onparmak:yardim';
   const elStereo = document.querySelector<HTMLInputElement>('[data-op-stereo]');
   if (elStereo) {
-    try { elStereo.checked = localStorage.getItem(STEREO_KEY) === '1'; } catch { /* depolama kapalı */ }
-    elStereo.addEventListener('change', () => { try { localStorage.setItem(STEREO_KEY, elStereo.checked ? '1' : '0'); } catch { /* depolama kapalı */ } });
+    elStereo.checked = tercihOku().stereo;
+    elStereo.addEventListener('change', () => tercihKaydet({ stereo: elStereo.checked }));
   }
   let yardim = (() => { try { return localStorage.getItem(YARDIM_AYAR) || 'surekli'; } catch { return 'surekli'; } })();
   let yardimZamanlayici: number[] = [];
@@ -1861,7 +1860,12 @@ if (root) {
       }
       frag.append(span, document.createTextNode(' '));
     });
-    elMetinAlani.replaceChildren(frag);
+    // Her tuşta yalnız değişen kelime yenilenir; bütün metni yeniden kurmak yazarken takılma yapıyordu.
+    const yeni = [...frag.childNodes];
+    const eski = elMetinAlani.childNodes;
+    if (eski.length === yeni.length) {
+      yeni.forEach((d, i) => { if (!eski[i].isEqualNode(d)) elMetinAlani.replaceChild(d, eski[i]); });
+    } else elMetinAlani.replaceChildren(frag);
 
     // Aktif kelimeyi görünür alanda tut (Sınav modunda M5 #sg4 kaydırma kuralı uygulanır)
     if (!sinavModu) {

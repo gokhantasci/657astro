@@ -30,6 +30,12 @@ export interface OnParmakTercihler {
   hizSure: string;
   hizZorluk: 'temel' | 'karma' | 'zor';
   hizVk: 'auto' | 'always' | 'off';
+  /** Tuş sesi basan elin kulağından gelir. */
+  stereo: boolean;
+  /** Kendinle yarışta hayaletin metindeki yeri gösterilir. */
+  hayalet: boolean;
+  kySure: number;
+  kyGrup: string;
 }
 
 export const VARSAYILAN_TERCIHLER: OnParmakTercihler = {
@@ -49,6 +55,10 @@ export const VARSAYILAN_TERCIHLER: OnParmakTercihler = {
   hizSure: '60',
   hizZorluk: 'karma',
   hizVk: 'auto',
+  stereo: true,
+  hayalet: true,
+  kySure: 60,
+  kyGrup: '',
 };
 
 const GECERLI_STILLER = new Set([
@@ -88,6 +98,10 @@ export function tercihOku(storage?: Storage | null): OnParmakTercihler {
       hizSure: typeof raw?.hizSure === 'string' && raw.hizSure ? raw.hizSure : '60',
       hizZorluk: raw?.hizZorluk === 'temel' || raw?.hizZorluk === 'zor' ? raw.hizZorluk : 'karma',
       hizVk: raw?.hizVk === 'always' || raw?.hizVk === 'off' ? raw.hizVk : 'auto',
+      stereo: raw?.stereo !== false,
+      hayalet: raw?.hayalet !== false,
+      kySure: [30, 60, 180].includes(raw?.kySure) ? raw.kySure : 60,
+      kyGrup: typeof raw?.kyGrup === 'string' ? raw.kyGrup : '',
     };
   } catch {
     return { ...VARSAYILAN_TERCIHLER };

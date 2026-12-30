@@ -1,3 +1,4 @@
+import { tercihOku } from './onparmak-depo';
 // Web Audio tabanlı kronometre saati (tik-tak / geri sayım / bitiş zili) motoru
 // Ses ayarı açıkken ayrılan süre ve kalan süreye göre ritim ve uyarı tonu üretir.
 
@@ -127,7 +128,6 @@ export function yeniYaziSesi(): void {
   yaziSesi = digerleri[Math.floor(Math.random() * digerleri.length)];
 }
 
-export const STEREO_KEY = '657:onparmak:stereo';
 // Klavyenin sol yarısındaki fiziksel tuşlar; düzen (F/Q/E) fark etmez.
 const SOL_TUS = /^(Key[QWERTASDFGZXCVB]|Digit[1-5]|Tab|CapsLock|ShiftLeft|Backquote)$/;
 let yon = 0;
@@ -139,7 +139,7 @@ if (typeof document !== 'undefined') document.addEventListener('keydown', (e) =>
 /** "Sol/sağ kulak" açıksa ses, tuşa basan elin tarafından gelir. */
 function cikis(ctx: AudioContext): AudioNode {
   let acik = false;
-  try { acik = localStorage.getItem(STEREO_KEY) === '1'; } catch { /* depolama kapalı */ }
+  acik = tercihOku().stereo;
   if (!vurus || !acik || !yon || !ctx.createStereoPanner) return ctx.destination;
   const pan = ctx.createStereoPanner();
   pan.pan.value = yon;

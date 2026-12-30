@@ -17,7 +17,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
       </div>
     </div>
     <div class="hd-govde">
-      <div class="hd-ayar">
+      <div class="op-yaz-ayar">
         <div class="op-kb-row" role="group" aria-label="Yazım biçimi" style="margin:0">
           <button type="button" class="op-kb-btn" data-hd-mod="imlali" aria-pressed="true">İmlalı</button>
           <button type="button" class="op-kb-btn" data-hd-mod="imlasiz" aria-pressed="false">İmlasız</button>
@@ -27,7 +27,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
         <label title="Kulaklıkta tuş sesi, basan elin tarafından gelir"><input type="checkbox" data-hd-stereo /> Sol/sağ kulak sesi</label>
       </div>
       <p class="hd-kaynak"><strong data-hd-kaynak></strong> <span data-hd-sure>60 sn</span></p>
-      <label class="hd-metin">
+      <label class="hd-metin op-yaz-metin">
         <span class="hd-pencere" data-hd-hedef></span>
         <input data-hd-giris type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Gösterilen cümleyi yazın" />
       </label>
@@ -51,7 +51,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
   import { sahneOlustur } from '../lib/onparmak-sahne';
   import { hizala, netHiz, standartNotu, tekrarBolumu, type Kare } from '../lib/onparmak-tekrar-video';
   import { metinHazirla } from '../lib/klavye-degerlendirme';
-  import { kronometreSesiCal, sesProfiliKaydet, sesProfiliOku, tusVurusSesiCal, yeniYaziSesi, STEREO_KEY } from '../lib/onparmak-ses';
+  import { kronometreSesiCal, sesProfiliKaydet, sesProfiliOku, tusVurusSesiCal, yeniYaziSesi } from '../lib/onparmak-ses';
   import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
   import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
   import { siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi, DOGRULANMADI, tusAkisi } from '../lib/onparmak-siralama';
@@ -82,21 +82,30 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
     sesKutu.checked = sesProfili !== 'kapali';
     sayacKutu.checked = tercihOku().kronometreSesi;
     const stereo = q<HTMLInputElement>('[data-hd-stereo]');
-    stereo.checked = localStorage.getItem(STEREO_KEY) === '1';
-    stereo.addEventListener('change', () => localStorage.setItem(STEREO_KEY, stereo.checked ? '1' : '0'));
+    stereo.checked = tercihOku().stereo;
+    stereo.addEventListener('change', () => tercihKaydet({ stereo: stereo.checked }));
     let sira = Math.floor(Math.random() * veri.metinler.length), basla = 0, saat = 0, kayit: Kare[] = [], vurus = 0, yanlis = 0;
     let harfler: HTMLSpanElement[] = [];
-    const hedefMetin = () => metinHazirla(veri.metinler[sira].m, mod);
+    // Süre dolmadan metin bitmez: sona yaklaşınca aynı metin baştan eklenir (sunucu tekrarlı metni puanlar).
+    let tekrarSayisi = 1;
+    const hedefMetin = () => Array(tekrarSayisi).fill(metinHazirla(veri.metinler[sira].m, mod)).join(' ');
+    const harfEkle = (metin: string) => {
+      const yeni = [...metin].map((h) => { const s = document.createElement('span'); s.textContent = h; return s; });
+      harfler.push(...yeni);
+      hedefEl.append(...yeni);
+    };
     try {
-      const d = localStorage.getItem('657:onparmak:hemen-dene');
-      if (d === 'q' || d === 'e') duzen = d;
-      if (localStorage.getItem('657:onparmak:hemen-dene-mod') === 'imlasiz') mod = 'imlasiz';
+      // Klavye düzeni ve yazım biçimi site genelindeki tercihtir.
+      duzen = tercihOku().klavye;
+      if (localStorage.getItem('657:onparmak:tercihler:v1')?.includes('"imla":"imlasiz')) mod = 'imlasiz';
     } catch {}
     let sahne = sahneOlustur(sahneKap, duzen);
 
     const metniKur = () => {
-      harfler = [...hedefMetin()].map((h) => { const s = document.createElement('span'); s.textContent = h; return s; });
-      hedefEl.replaceChildren(...harfler);
+      tekrarSayisi = 1;
+      harfler = [];
+      hedefEl.replaceChildren();
+      harfEkle(hedefMetin());
       hedefEl.scrollTop = 0;
       q('[data-hd-kaynak]').textContent = `${veri.baslik} · ${veri.metinler[sira].ad}`;
     };
@@ -207,7 +216,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
     };
     const duzenSec = (d: 'f' | 'q' | 'e') => {
       duzen = d;
-      try { localStorage.setItem('657:onparmak:hemen-dene', d); } catch {}
+      tercihKaydet({ klavye: d });
       kok.querySelectorAll<HTMLElement>('[data-hd-kb]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hdKb === d)));
       sahne = sahneOlustur(sahneKap, d);
       sifirla();
@@ -250,12 +259,16 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
       }
       onceki = v.length;
       boya();
-      if (hizala(hedef, v).imlec >= hedef.length) bitir();
+      if (hizala(hedef, v).imlec >= hedef.length - 60) {
+        tekrarSayisi++;
+        harfEkle(` ${metinHazirla(veri.metinler[sira].m, mod)}`);
+        boya();
+      }
     });
     kok.querySelectorAll<HTMLElement>('[data-hd-kb]').forEach(b => b.addEventListener('click', () => duzenSec(b.dataset.hdKb as 'f' | 'q' | 'e')));
     const modSec = (m: 'imlali' | 'imlasiz') => {
       mod = m;
-      try { localStorage.setItem('657:onparmak:hemen-dene-mod', m); } catch {}
+      tercihKaydet({ imla: m });
       kok.querySelectorAll<HTMLElement>('[data-hd-mod]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hdMod === m)));
       sifirla();
     };
@@ -281,21 +294,9 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
   .hd-kaynak { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font-size: .9rem; color: var(--op-muted); }
   .hd-kaynak span { font-weight: 700; color: var(--op-accent); white-space: nowrap; }
   .hd-metin input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
-  .hd-metin :global(.ok) { color: var(--op-good); }
-  .hd-metin :global(.hata) { color: var(--op-accent); text-decoration: underline wavy; background: var(--op-tint); }
-  .hd-metin :global(.sira) { border-bottom: 3px solid var(--op-accent); color: var(--op-heading); }
   .hd-durum { margin: 8px 0 0; font-size: .9rem; color: var(--op-muted); }
   .hd-eylem { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 12px 0 0; }
   .hd-eylem[hidden] { display: none; }
-  .hd-ayar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0 0 10px; font-size: .9rem; }
-  .hd-ayar label { display: flex; align-items: center; gap: 8px; min-height: 36px; font-weight: 600; color: var(--op-heading); cursor: pointer; }
-  /* Temaya uyan aç/kapa anahtarı. */
-  .hd-ayar input { appearance: none; margin: 0; width: 38px; height: 22px; flex: none; border: 1px solid var(--op-line); border-radius: 999px; background: var(--op-bg); position: relative; cursor: pointer; }
-  .hd-ayar input::before { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--op-muted); transition: translate .15s; }
-  .hd-ayar input:checked { background: var(--op-accent); border-color: var(--op-accent); }
-  .hd-ayar input:checked::before { translate: 16px 0; background: var(--color-paper, #fff); }
-  .hd-ayar input:focus-visible { outline: 2px solid var(--op-accent); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .hd-ayar input::before { transition: none; } }
   .hd-sira { margin: 8px 0 0; font-weight: 700; color: var(--op-heading); }
   .hd-oneri { margin-top: 14px; }
   .hd-oneri[hidden] { display: none; }

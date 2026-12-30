@@ -20,7 +20,7 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
         <div>
           <div class="op-eyebrow">TEK KİŞİLİK DÜELLO</div>
           <h1>Kendinle yarış</h1>
-          <p>Rakibin kendi en iyi denemelerin. 1 dakikada hayaletini geç; kayıtlar yalnız bu tarayıcıda durur.</p>
+          <p>Rakibin kendi en iyi denemelerin. Süre dolmadan hayaletini geç; kayıtlar yalnız bu tarayıcıda durur.</p>
         </div>
       </div>
     </div>
@@ -32,26 +32,52 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
         <label>Rakip
           <select data-ky-rakip></select>
         </label>
-        <button type="button" class="op-kb-btn" data-ky-yeni>Yeni metin</button>
+        <label>Metin
+          <select data-ky-grup><option value="">Karışık resmî metinler</option></select>
+        </label>
+        <button type="button" class="op-kb-btn" data-ky-yeni disabled>Yükleniyor…</button>
+      </div>
+      <div class="op-yaz-ayar">
+        <div class="op-kb-row" role="group" aria-label="Klavye düzeni" style="margin:0">
+          {['f', 'q', 'e'].map((d) => <button type="button" class="op-kb-btn" data-ky-kb={d} aria-pressed={d === 'f' ? 'true' : 'false'}>{d.toUpperCase()}</button>)}
+        </div>
+        <div class="op-kb-row" role="group" aria-label="Yazım biçimi" style="margin:0">
+          <button type="button" class="op-kb-btn" data-ky-mod="imlali" aria-pressed="true">İmlalı</button>
+          <button type="button" class="op-kb-btn" data-ky-mod="imlasiz" aria-pressed="false">İmlasız</button>
+        </div>
+        <div class="op-kb-row" role="group" aria-label="Süre" style="margin:0">
+          {[[30, '30 sn'], [60, '1 dk'], [180, '3 dk']].map(([sn, ad]) => <button type="button" class="op-kb-btn" data-ky-sn={sn} aria-pressed={sn === 60 ? 'true' : 'false'}>{ad}</button>)}
+        </div>
+        <label><input type="checkbox" data-ky-ses checked /> Tuş sesi</label>
+        <label><input type="checkbox" data-ky-sayac checked /> Sayaç sesi</label>
+        <label title="Kulaklıkta tuş sesi, basan elin tarafından gelir"><input type="checkbox" data-ky-stereo /> Sol/sağ kulak sesi</label>
+        <label title="Hayalet sizin tuş hızlarınız ve hata alışkanlığınızla yazar"><input type="checkbox" data-ky-hayalet checked /> Hayaleti metinde göster</label>
       </div>
       <div class="ky-serit" data-ky-serit="sen"><span>Sen</span><i><b></b></i><strong>0</strong></div>
       <div class="ky-serit" data-ky-serit="hayalet"><span>Hayaletin</span><i><b></b></i><strong>0</strong></div>
       <p class="ky-sure" data-ky-sure>60 sn</p>
-      <label class="ky-metin">
+      <label class="ky-metin op-yaz-metin">
         <span class="ky-pencere" data-ky-hedef></span>
         <input data-ky-giris type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Gösterilen metni yazın" />
       </label>
       <p data-ky-durum role="status">Süre ilk tuşla başlar.</p>
+      <div data-ky-sahne></div>
     </section>
   </div>
 
   <script>
     import { GECMIS_KAYIT_SINIRI } from '../../../lib/onparmak-gecmis-yedek';
+    import { sahneOlustur } from '../../../lib/onparmak-sahne';
+    import { metinHazirla } from '../../../lib/klavye-degerlendirme';
+    import { hizala } from '../../../lib/onparmak-tekrar-video';
+    import { kronometreSesiCal, sesProfiliKaydet, sesProfiliOku, tusVurusSesiCal, yeniYaziSesi } from '../../../lib/onparmak-ses';
+    import { tercihKaydet, tercihOku } from '../../../lib/onparmak-depo';
+    import { telemetriOku } from '../../../lib/onparmak-telemetri';
+    import { klonDogru, klonHarf, klonKur, type Klon } from '../../../lib/onparmak-klon';
 
     type Gecmis = { tarih: string; gecenSn?: number; sure: number; dogru: number; tur?: string; metin?: string; [alan: string]: unknown };
-    type Rakip = { ad: string; hiz: number; seyir?: number[] };
-    const GECMIS = '657:onparmak:gecmis', SEYIR = '657:onparmak:kendinle';
-    const SURE = 60;
+    type Rakip = { ad: string; hiz: number };
+    const GECMIS = '657:onparmak:gecmis';
     const kok = document.querySelector<HTMLElement>('[data-ky]')!;
     const q = <T extends HTMLElement>(s: string) => kok.querySelector<T>(s)!;
     const secim = q<HTMLSelectElement>('[data-ky-rakip]'), hedefEl = q('[data-ky-hedef]'), giris = q<HTMLInputElement>('[data-ky-giris]'), durum = q('[data-ky-durum]'), sureEl = q('[data-ky-sure]');
@@ -59,29 +85,40 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
     const oku = <T,>(anahtar: string, yedek: T): T => { try { return JSON.parse(localStorage.getItem(anahtar) ?? '') as T; } catch { return yedek; } };
     let rakipler: Rakip[] = [];
     let metinler: string[] = [];
-    let kelimeler: string[] = [], seyir: number[] = [], basla = 0, saat = 0, hazir = false;
+    let kelimeler: string[] = [], klon: Klon | null = null, klonIzi: HTMLSpanElement | undefined, basla = 0, saat = 0, hazir = false, sonSaniye = 0, onceki = 0;
+    type Grup = { id: string; baslik: string; ogeler: { t: number }[] };
+    let gruplar: Grup[] = [], harfler: HTMLSpanElement[] = [], hedef = '';
+    const tercih = tercihOku();
+    const ayar = { duzen: tercih.klavye, mod: (tercih.imla === 'imlasiz' ? 'imlasiz' : 'imlali') as 'imlali' | 'imlasiz', sure: tercih.kySure, grup: tercih.kyGrup };
+    const hayaletKutu = q<HTMLInputElement>('[data-ky-hayalet]');
+    const sahneKap = q('[data-ky-sahne]'), grupSec = q<HTMLSelectElement>('[data-ky-grup]');
+    const sesKutu = q<HTMLInputElement>('[data-ky-ses]'), sayacKutu = q<HTMLInputElement>('[data-ky-sayac]'), stereo = q<HTMLInputElement>('[data-ky-stereo]');
+    let sahne = sahneOlustur(sahneKap, ayar.duzen);
+    let sesProfili = sesProfiliOku();
 
     // En iyi beş: en az 30 saniyelik yazı denemeleri, dakikadaki doğru kelimeye göre. Ders ve oyun sayılmaz.
     function rakipleriKur() {
-      const izler = oku<Record<string, number[]>>(SEYIR, {});
       const enIyi = oku<Gecmis[]>(GECMIS, [])
-        .filter((r) => r.sure >= 30 && r.dogru > 0 && r.tur !== 'ders' && r.tur !== 'oyun')
+        .filter((r) => r.sure >= 30 && r.dogru > 0 && r.tur !== 'ders' && r.tur !== 'oyun' && r.tur !== 'deneme')
         .map((r) => ({ tarih: r.tarih, hiz: (r.dogru * 60) / Math.max(30, r.gecenSn || r.sure) }))
         .sort((a, b) => b.hiz - a.hiz)
         .slice(0, 5);
       rakipler = enIyi.length
         ? [
             { ad: `En iyi ${enIyi.length} denememin ortalaması`, hiz: enIyi.reduce((t, r) => t + r.hiz, 0) / enIyi.length },
-            ...enIyi.map((r, i) => ({ ad: `${i + 1}. en iyim · ${new Date(r.tarih).toLocaleDateString('tr-TR')}`, hiz: r.hiz, seyir: izler[r.tarih] })),
+            ...enIyi.map((r, i) => ({ ad: `${i + 1}. en iyim · ${new Date(r.tarih).toLocaleDateString('tr-TR')}`, hiz: r.hiz })),
           ]
         : [{ ad: 'İlk hedef (henüz kaydın yok)', hiz: 20 }];
       secim.replaceChildren(...rakipler.map((r, i) => new Option(`${r.ad} · dakikada ${Math.round(r.hiz)} kelime`, String(i))));
     }
 
     const rakip = () => rakipler[Number(secim.value)] ?? rakipler[0];
-    const hayaletKelime = (sn: number) => {
-      const r = rakip();
-      return r.seyir?.length ? r.seyir[Math.min(r.seyir.length, Math.floor(sn)) - 1] ?? 0 : Math.floor((r.hiz * sn) / 60);
+    // Hayalet, seçilen temponun kişinin kendi tuş ritmi ve hatalarıyla yazan klonudur.
+    const klonla = () => { klon = klonKur(hedef, telemetriOku(localStorage, ayar.duzen), rakip()?.hiz ?? 20, ayar.sure); };
+    const hayaletCiz = (sn: number) => {
+      klonIzi?.removeAttribute('data-hayalet');
+      klonIzi = hayaletKutu.checked && klon ? harfler[klonHarf(klon, sn * 1000)] : undefined;
+      klonIzi?.setAttribute('data-hayalet', '');
     };
     const yazilanlar = () => giris.value.split(/\s+/).filter(Boolean);
     const dogruSayisi = () => {
@@ -90,7 +127,8 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
     };
 
     function serit(sn: number) {
-      const sen = dogruSayisi(), o = hayaletKelime(sn);
+      const sen = dogruSayisi(), o = klon ? klonDogru(klon, hedef, klonHarf(klon, sn * 1000)) : 0;
+      hayaletCiz(sn);
       const ust = Math.max(sen, Math.ceil(rakip().hiz), 1);
       for (const [ad, deger] of [['sen', sen], ['hayalet', o]] as const) {
         const el = q(`[data-ky-serit="${ad}"]`);
@@ -100,33 +138,52 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
       return { sen, o };
     }
 
+    // Harf renkleri ve klavyedeki sıradaki tuş, Hemen dene ile aynı.
     function boya() {
-      const y = yazilanlar(), bitmis = /\s$/.test(giris.value), sira = bitmis ? y.length : Math.max(0, y.length - 1);
-      const spanlar = hedefEl.children;
-      for (let i = 0; i < spanlar.length; i++) {
-        const el = spanlar[i] as HTMLElement;
-        el.className = i < sira ? (y[i] === kelimeler[i] ? 'ky-ok' : 'ky-err') : i === sira ? 'ky-cur' : '';
+      const h = hizala(hedef, giris.value);
+      harfler.forEach((el, i) => { el.className = h.durum[i] === 1 ? 'ok' : h.durum[i] === 2 ? 'hata' : i === h.imlec ? 'sira' : ''; });
+      const simdiki = harfler[Math.min(h.imlec, harfler.length - 1)];
+      if (simdiki) hedefEl.scrollTop = Math.max(0, simdiki.offsetTop - harfler[0].offsetTop - simdiki.offsetHeight * 1.4);
+      sahne.goster(h.imlec < hedef.length ? hedef[h.imlec] : '');
+    }
+
+    // Metin hiç bitmez: sona yaklaşınca havuzdan yenileri eklenir, havuz biterse baştan alınır.
+    let sirada: string[] = [], siradaki = 0;
+    function uzat() {
+      while (hedef.length - giris.value.length < 400 && sirada.length) {
+        const parca = metinHazirla(sirada[siradaki++ % sirada.length], ayar.mod).replace(/\s+/g, ' ').trim();
+        const ek = hedef ? ` ${parca}` : parca;
+        hedef += ek;
+        const yeniHarfler = [...ek].map((h) => Object.assign(document.createElement('span'), { textContent: h }));
+        harfler.push(...yeniHarfler);
+        hedefEl.append(...yeniHarfler);
       }
-      const simdiki = spanlar[sira] as HTMLElement | undefined;
-      if (simdiki) hedefEl.scrollTop = Math.max(0, simdiki.offsetTop - hedefEl.offsetTop - simdiki.offsetHeight);
+      kelimeler = hedef.split(' ');
     }
 
     function yeni() {
       clearInterval(saat);
-      basla = 0; seyir = [];
-      const karisik = [...metinler].sort(() => Math.random() - 0.5);
-      kelimeler = karisik.slice(0, 4).join(' ').split(/\s+/).filter(Boolean);
-      hedefEl.replaceChildren(...kelimeler.map((k) => Object.assign(document.createElement('span'), { textContent: `${k} ` })));
-      giris.value = ''; giris.disabled = false; hazir = true;
-      sureEl.textContent = `${SURE} sn`;
+      giris.value = '';
+      basla = 0; klon = null; klonIzi = undefined; sonSaniye = 0; onceki = 0;
+      const grup = gruplar.find((g) => g.id === ayar.grup);
+      const havuz = grup ? grup.ogeler.map((o) => metinler[o.t]).filter(Boolean) : metinler;
+      sirada = [...havuz].sort(() => Math.random() - 0.5);
+      siradaki = 0;
+      hedef = ''; harfler = [];
+      hedefEl.replaceChildren();
+      uzat();
+      hedefEl.scrollTop = 0;
+      secim.disabled = false; hazir = true; giris.disabled = false;
+      yeniYaziSesi();
+      sureEl.textContent = `${ayar.sure} sn`;
       durum.textContent = 'Süre ilk tuşla başlar.';
-      rakipleriKur(); serit(0); boya();
+      rakipleriKur(); klonla(); serit(0); boya();
     }
 
     function bitir() {
       clearInterval(saat);
       giris.disabled = true;
-      const { sen, o } = serit(SURE);
+      const { sen, o } = serit(ayar.sure);
       const y = yazilanlar();
       const hatali = y.filter((k, i) => k !== kelimeler[i] && (i < y.length - 1 || /\s$/.test(giris.value))).length;
       const oncekiEnIyi = rakipler.length > 1 ? Math.max(...rakipler.slice(1).map((r) => r.hiz)) : 0;
@@ -135,16 +192,14 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
         try {
           const liste = oku<Gecmis[]>(GECMIS, []);
           liste.unshift({
-            tarih, grup: 'Kendinle Yarış', metin: 'Kendinle yarış', sure: SURE, net: Math.max(0, sen - hatali), dogru: sen, hatali, atlanan: 0,
-            dks: sen, dogruluk: sen + hatali ? Math.round((100 * sen) / (sen + hatali)) : 0, basarili: true, tur: 'hiz',
+            tarih, grup: 'Kendinle Yarış', metin: 'Kendinle yarış', sure: ayar.sure, klavye: ayar.duzen, imla: ayar.mod, net: Math.max(0, sen - hatali), dogru: sen, hatali, atlanan: 0,
+            dks: Math.round((sen * 60) / ayar.sure), dogruluk: sen + hatali ? Math.round((100 * sen) / (sen + hatali)) : 0, basarili: true, tur: 'hiz',
           });
           localStorage.setItem(GECMIS, JSON.stringify(liste.slice(0, GECMIS_KAYIT_SINIRI)));
-          const izler = { [tarih]: seyir, ...oku<Record<string, number[]>>(SEYIR, {}) };
-          localStorage.setItem(SEYIR, JSON.stringify(Object.fromEntries(Object.entries(izler).slice(0, 40))));
         } catch { /* depolama kapalı: yarış yine sonuçlanır */ }
       }
       durum.textContent = (sen > o ? `Kazandın! Hayaletini ${sen - o} kelime geçtin.` : sen === o ? 'Berabere. Bir kelime daha yeterdi.' : `Hayaletin ${o - sen} kelime önde. Bir daha dene.`)
-        + (oncekiEnIyi && sen > oncekiEnIyi ? ` Yeni rekor: dakikada ${sen} kelime.` : '');
+        + (oncekiEnIyi && (sen * 60) / ayar.sure > oncekiEnIyi ? ` Yeni rekor: dakikada ${Math.round((sen * 60) / ayar.sure)} kelime.` : '');
     }
 
     giris.addEventListener('input', () => {
@@ -154,29 +209,84 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
         secim.disabled = true;
         saat = window.setInterval(() => {
           const gecen = (Date.now() - basla) / 1000;
-          while (seyir.length < Math.min(SURE, Math.floor(gecen))) seyir.push(dogruSayisi());
-          sureEl.textContent = `${Math.max(0, Math.ceil(SURE - gecen))} sn`;
+          if (sayacKutu.checked && Math.floor(gecen) > sonSaniye && gecen < ayar.sure) {
+            sonSaniye = Math.floor(gecen);
+            kronometreSesiCal({ kalanSn: ayar.sure - sonSaniye, toplamSn: ayar.sure, gecenSn: sonSaniye });
+          }
+          sureEl.textContent = `${Math.max(0, Math.ceil(ayar.sure - gecen))} sn`;
           serit(gecen);
-          if (gecen >= SURE) { bitir(); secim.disabled = false; }
+          if (gecen >= ayar.sure) { bitir(); secim.disabled = false; }
         }, 200);
         durum.textContent = 'Yarış başladı.';
       }
+      const v = giris.value;
+      if (v.length > onceki && sesKutu.checked) {
+        const h = hizala(hedef, v);
+        tusVurusSesiCal(h.durum[v.length - 1] !== 2, sesProfili === 'kapali' ? 'klasik' : sesProfili, v.endsWith(' ') ? 'bosluk' : 'normal');
+      }
+      onceki = v.length;
+      uzat();
       boya();
     });
     giris.addEventListener('paste', (e) => e.preventDefault());
     giris.addEventListener('drop', (e) => e.preventDefault());
-    secim.addEventListener('change', () => serit(0));
-    q('[data-ky-yeni]').addEventListener('click', () => { secim.disabled = false; yeni(); giris.focus(); });
+    secim.addEventListener('change', () => { klonla(); serit(0); });
+    // Art arda basılınca sayfa takılmasın: metin hazırlanana kadar düğme kapalıdır.
+    const yeniDugme = q<HTMLButtonElement>('[data-ky-yeni]');
+    yeniDugme.addEventListener('click', () => {
+      yeniDugme.disabled = true;
+      yeniDugme.textContent = 'Yükleniyor…';
+      setTimeout(() => { yeni(); giris.focus(); yeniDugme.disabled = false; yeniDugme.textContent = 'Yeni metin'; }, 250);
+    });
+    hayaletKutu.checked = tercih.hayalet;
+    hayaletKutu.addEventListener('change', () => { tercihKaydet({ hayalet: hayaletKutu.checked }); hayaletCiz(basla ? (Date.now() - basla) / 1000 : 0); giris.focus(); });
+
+    // Hızlı ayarlar: düzen, yazım biçimi ve süre yeni yarış kurar; ses tercihleri sitenin geri kalanıyla ortaktır.
+    const isaretle = () => {
+      for (const b of kok.querySelectorAll<HTMLElement>('[data-ky-kb]')) b.setAttribute('aria-pressed', String(b.dataset.kyKb === ayar.duzen));
+      for (const b of kok.querySelectorAll<HTMLElement>('[data-ky-mod]')) b.setAttribute('aria-pressed', String(b.dataset.kyMod === ayar.mod));
+      for (const b of kok.querySelectorAll<HTMLElement>('[data-ky-sn]')) b.setAttribute('aria-pressed', String(Number(b.dataset.kySn) === ayar.sure));
+    };
+    const degistir = (yeniAyar: Partial<typeof ayar>) => {
+      Object.assign(ayar, yeniAyar);
+      tercihKaydet({ klavye: ayar.duzen, imla: ayar.mod, kySure: ayar.sure, kyGrup: ayar.grup });
+      isaretle();
+      if (yeniAyar.duzen) { sahne = sahneOlustur(sahneKap, ayar.duzen); }
+      if (metinler.length) { yeni(); giris.focus(); }
+    };
+    for (const b of kok.querySelectorAll<HTMLElement>('[data-ky-kb]')) b.addEventListener('click', () => degistir({ duzen: b.dataset.kyKb as 'f' | 'q' | 'e' }));
+    for (const b of kok.querySelectorAll<HTMLElement>('[data-ky-mod]')) b.addEventListener('click', () => degistir({ mod: b.dataset.kyMod as 'imlali' | 'imlasiz' }));
+    for (const b of kok.querySelectorAll<HTMLElement>('[data-ky-sn]')) b.addEventListener('click', () => degistir({ sure: Number(b.dataset.kySn) }));
+    grupSec.addEventListener('change', () => degistir({ grup: grupSec.value }));
+    isaretle();
+    sesKutu.checked = sesProfili !== 'kapali';
+    sayacKutu.checked = tercihOku().kronometreSesi;
+    stereo.checked = tercih.stereo;
+    sesKutu.addEventListener('change', () => {
+      if (!sesKutu.checked) sesProfiliKaydet('kapali');
+      else { sesProfili = sesProfili === 'kapali' ? 'klasik' : sesProfili; sesProfiliKaydet(sesProfili); }
+    });
+    sayacKutu.addEventListener('change', () => tercihKaydet({ kronometreSesi: sayacKutu.checked }));
+    stereo.addEventListener('change', () => tercihKaydet({ stereo: stereo.checked }));
 
     rakipleriKur();
     fetch('/veri/klavye-metinleri.json')
       .then((r) => r.json())
-      .then((v: { metinler: string[] }) => { metinler = v.metinler.map((m) => m.replace(/\s+/g, ' ').trim()); yeni(); })
+      .then((v: { metinler: string[]; gruplar: (Grup & { kurum: string })[] }) => {
+        metinler = v.metinler.map((m) => m.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim());
+        gruplar = v.gruplar.filter((g) => g.ogeler.length);
+        grupSec.append(...gruplar.map((g) => new Option(g.baslik, g.id)));
+        grupSec.value = ayar.grup;
+        yeni();
+        yeniDugme.disabled = false;
+        yeniDugme.textContent = 'Yeni metin';
+      })
       .catch(() => { durum.textContent = 'Metin yüklenemedi. Sayfayı yenileyin.'; });
   </script>
 </SubdomainLayout>
 
 <style is:global>
+  .ky [data-hayalet] { background: color-mix(in srgb, var(--op-muted) 45%, transparent); box-shadow: -3px 0 0 var(--color-ink); border-radius: 2px; }
   .ky { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px; }
   .ky-ust { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; justify-content: space-between; }
   .ky-ust label { display: grid; gap: 4px; font-size: .85rem; min-width: 0; max-width: 100%; }
@@ -187,11 +297,9 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
   .ky-serit[data-ky-serit="hayalet"] b { background: var(--op-muted); }
   .ky-serit strong { text-align: right; font-variant-numeric: tabular-nums; }
   .ky-sure { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .ky-metin { display: block; padding: 14px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--op-bg); font: 500 1.35rem/1.7 Consolas, 'Cascadia Mono', monospace; color: var(--op-muted); cursor: text; }
+  .ky-metin { display: block; position: relative; padding: 14px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--op-bg); font: 500 1.35rem/1.7 Consolas, 'Cascadia Mono', monospace; color: var(--op-muted); cursor: text; }
   .ky-metin:focus-within { border-color: var(--op-accent); }
-  .ky-pencere { display: block; position: relative; height: 5.1em; overflow: hidden; font-variant-ligatures: none; }
-  .ky-ok { color: var(--color-ink); }
-  .ky-err { color: var(--op-accent); text-decoration: line-through; }
-  .ky-cur { color: var(--color-ink); text-decoration: underline; text-underline-offset: 5px; }
-  .ky-metin input { width: 100%; margin-top: 10px; padding: 10px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--color-ink); font: inherit; }
+  .ky-pencere { display: block; position: relative; height: 5.1em; overflow: hidden; font-variant-ligatures: none; white-space: pre-wrap; }
+  .ky .op-yaz-ayar { margin: 0; }
+  .ky-metin input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
 </style>

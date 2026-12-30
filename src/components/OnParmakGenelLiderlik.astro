@@ -1,16 +1,16 @@
 ---
 // Herkese açık genel sıralama: metin ayırmadan seçilen sürenin en iyileri ve klavye dağılımı.
 const donemler = [['gun', 'Son 24 saat'], ['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['tum', 'Tüm zamanlar']];
-const sureler = [[30, '30 saniye'], [60, '1 dakika'], [120, '2 dakika'], [180, '3 dakika'], [240, '4 dakika'], [300, '5 dakika'], [600, '10 dakika']];
+const sureler = [[30, '30 sn'], [60, '1 dk'], [120, '2 dk'], [180, '3 dk'], [240, '4 dk'], [300, '5 dk'], [600, '10 dk']];
 ---
 <section id="liderlik">
   <div class="panel gl" data-gl>
     <span data-ml-kimlik hidden aria-live="polite"></span>
     <div class="gl-ust">
       <h2>Liderlik tablosu</h2>
-      <label>Süre
-        <select data-gl-sure>{sureler.map(([sn, ad]) => <option value={sn} selected={sn === 60}>{ad}</option>)}</select>
-      </label>
+    </div>
+    <div class="gl-sure" role="group" aria-label="Süre">
+      {sureler.map(([sn, ad]) => <button type="button" data-gl-sure={sn} aria-pressed={sn === 60 ? 'true' : 'false'}>{ad}</button>)}
     </div>
     <div class="gl-donem" role="group" aria-label="Sıralama dönemi">
       {donemler.map(([id, ad]) => <button type="button" data-gl-donem={id} aria-pressed={id === 'gun' ? 'true' : 'false'}>{ad}</button>)}
@@ -37,9 +37,9 @@ const sureler = [[30, '30 saniye'], [60, '1 dakika'], [120, '2 dakika'], [180, '
     type Satir = { ad: string; dogru: number; klavye: string };
     type Yanit = { sure: number; donemler: Record<string, Satir[]>; klavye: Record<'f' | 'q' | 'e', number> };
     const q = <T extends HTMLElement>(s: string) => kok.querySelector<T>(s)!;
-    const sureSec = q<HTMLSelectElement>('[data-gl-sure]'), durum = q('[data-gl-durum]'), tablo = q<HTMLTableElement>('[data-gl-tablo]');
+    const sureBtns = [...kok.querySelectorAll<HTMLButtonElement>('[data-gl-sure]')], durum = q('[data-gl-durum]'), tablo = q<HTMLTableElement>('[data-gl-tablo]');
     // Seçilen dönem boşsa dolu olan en yakın dönem gösterilir; boş dönemlerin düğmesi gizlenir.
-    let secilen = 'gun', veri: Yanit | undefined, istek = 0;
+    let secilen = 'gun', sure = '60', veri: Yanit | undefined, istek = 0;
     const ciz = () => {
       if (!veri) return;
       const dolu = ['gun', 'hafta', 'ay', 'tum'].filter((d) => veri!.donemler?.[d]?.length);
@@ -74,7 +74,7 @@ const sureler = [[30, '30 saniye'], [60, '1 dakika'], [120, '2 dakika'], [180, '
     const yukle = async () => {
       const bu = ++istek;
       try {
-        const y = await fetch(`${KLAVYE_SERVIS}/genel-liderlik?sure=${sureSec.value}`);
+        const y = await fetch(`${KLAVYE_SERVIS}/genel-liderlik?sure=${sure}`);
         if (!y.ok) throw new Error();
         const v: Yanit = await y.json();
         if (bu !== istek) return;
@@ -90,7 +90,11 @@ const sureler = [[30, '30 saniye'], [60, '1 dakika'], [120, '2 dakika'], [180, '
       }
     };
     for (const d of kok.querySelectorAll<HTMLButtonElement>('[data-gl-donem]')) d.addEventListener('click', () => { secilen = d.dataset.glDonem!; ciz(); });
-    sureSec.addEventListener('change', () => void yukle());
+    for (const d of sureBtns) d.addEventListener('click', () => {
+      sure = d.dataset.glSure!;
+      for (const x of sureBtns) x.setAttribute('aria-pressed', String(x === d));
+      void yukle();
+    });
     document.addEventListener('op:genel-yenile', () => void yukle());
     void yukle();
   }
@@ -105,8 +109,10 @@ const sureler = [[30, '30 saniye'], [60, '1 dakika'], [120, '2 dakika'], [180, '
   .gl-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
   .gl h2 { margin: 0; font-size: 1.2rem; }
   .gl h3 { margin: 0 0 6px; font-size: .95rem; }
-  .gl label { display: flex; align-items: center; gap: 6px; font-size: .85rem; }
-  .gl select { min-height: 2.4rem; padding: 4px 8px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 6px; background: var(--op-panel, var(--color-paper-2)); color: var(--color-ink); font: inherit; }
+  .gl-sure { display: flex; flex-wrap: wrap; gap: 2px; }
+  .gl-sure button { min-height: 1.9rem; padding: 2px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--op-muted, var(--color-ink-2)); font: inherit; font-size: .8rem; cursor: pointer; }
+  .gl-sure button:hover { color: var(--color-ink); }
+  .gl-sure button[aria-pressed='true'] { background: var(--op-tint, var(--color-paper-3)); color: var(--color-ink); font-weight: 700; }
   .gl-donem { display: flex; flex-wrap: wrap; gap: 4px; }
   .gl-donem button { min-height: 2.4rem; padding: 4px 12px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 6px; background: transparent; color: var(--color-ink); font: inherit; font-size: .82rem; cursor: pointer; }
   .gl-donem button[aria-pressed='true'] { border-color: var(--op-accent, var(--color-accent)); background: var(--op-tint, var(--color-paper-3)); font-weight: 700; }

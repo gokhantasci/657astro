@@ -255,7 +255,8 @@ function startRace(r) {
       if (!p.isBot || p.finishedAt) continue;
       const baseCps = (p.botWpm * 5) / 60;
       const jitter = 0.85 + Math.random() * 0.3;
-      const chars = Math.min(totalLen, Math.round(elapsedSec * baseCps * jitter));
+      // Klon kendi izini yazar; hazır botlar ortalama hız etrafında dalgalanır.
+      const chars = Math.min(totalLen, p.botIz ? p.botIz[Math.min(p.botIz.length, Math.floor(elapsedSec)) - 1] || 0 : Math.round(elapsedSec * baseCps * jitter));
       const pct = Math.min(100, Math.round((chars / totalLen) * 100));
       p.progress = pct;
       p.words = Math.round(chars / 5);
@@ -488,20 +489,24 @@ app.post('/api/rooms/:code/bot', (req, res) => {
   if (!room || room.status !== 'waiting') return res.status(404).json({ ok: false });
   if (req.body?.playerId !== room.hostId) return res.status(403).json({ ok: false, error: 'Yalnızca oda sahibi bot ekleyebilir.' });
   if (isRoomFull(room)) return res.status(409).json({ ok: false, error: 'Oda dolu.' });
-  const tier = ['yavas', 'orta', 'hizli', 'usta'].includes(req.body?.tier) ? req.body.tier : 'orta';
+  // Klon: oda sahibinin kendi tuş ritmiyle saniye saniye ulaştığı harf sayısı.
+  const iz = req.body?.tier === 'klon' && Array.isArray(req.body.iz) && req.body.iz.length >= 30 && req.body.iz.length <= 600
+    && req.body.iz.every((n, i, a) => Number.isInteger(n) && n >= (a[i - 1] || 0) && n <= (i + 1) * 40) ? req.body.iz : null;
+  const tier = iz ? 'klon' : ['yavas', 'orta', 'hizli', 'usta'].includes(req.body?.tier) ? req.body.tier : 'orta';
   const wpmMap = { yavas: 38, orta: 58, hizli: 82, usta: 108 };
   const errMap = { yavas: 0.16, orta: 0.1, hizli: 0.06, usta: 0.03 };
   const botId = 'bot_' + Math.random().toString(36).slice(2, 8);
   const idx = room.players.size;
   room.players.set(botId, {
     id: botId,
-    name: BOT_NAMES[idx % BOT_NAMES.length] + ' (' + tier + ')',
-    avatar: BOT_AVATARS[idx % BOT_AVATARS.length],
+    name: iz ? `${(room.players.get(room.hostId)?.name || 'Oyuncu').slice(0, 24)} (klon)` : BOT_NAMES[idx % BOT_NAMES.length] + ' (' + tier + ')',
+    avatar: iz ? '👥' : BOT_AVATARS[idx % BOT_AVATARS.length],
     color: '#475569',
     isBot: true,
     botTier: tier,
-    botWpm: wpmMap[tier] + Math.floor(Math.random() * 10 - 5),
-    botErrRate: errMap[tier],
+    botIz: iz,
+    botWpm: iz ? Math.round((iz.at(-1) / 5) / (iz.length / 60)) : wpmMap[tier] + Math.floor(Math.random() * 10 - 5),
+    botErrRate: iz ? 0.03 : errMap[tier],
     ready: true,
     team: takimSec(room),
     progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0,

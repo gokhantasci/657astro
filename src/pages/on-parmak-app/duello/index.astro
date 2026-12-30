@@ -243,6 +243,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
               <button type="button" class="btn btn--quiet btn--kucuk" data-bot="orta">+ Orta</button>
               <button type="button" class="btn btn--quiet btn--kucuk" data-bot="hizli">+ Hızlı</button>
               <button type="button" class="btn btn--quiet btn--kucuk" data-bot="usta">+ Usta</button>
+              <button type="button" class="btn btn--quiet btn--kucuk" data-bot="klon" title="Sizin tuş hızlarınız ve hata alışkanlığınızla yazar">+ Benim klonum</button>
             </div>
             <button type="button" class="btn btn--primary" id="rmStartBtn">Geri Sayımla Başlat →</button>
           </div>
@@ -608,7 +609,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   import { elRehberi } from '../../../scripts/on-parmak-eller';
   import { adBileti } from '../../../scripts/on-parmak-meydan';
   import { yanlisKelimeSayisi } from '../../../lib/klavye-kelime-gruplari';
-  import { telemetriHataOzetKaydet } from '../../../lib/onparmak-telemetri';
+  import { telemetriHataOzetKaydet, telemetriOku } from '../../../lib/onparmak-telemetri';
+  import { kisiHizi, klonHarf, klonKur } from '../../../lib/onparmak-klon';
 
   const AVATARS = [
     '👨🏻‍💼', '👩🏻‍💼', '👨🏽‍💻', '👩🏼‍💻', '🧑🏻‍⚖️', '👩🏻‍⚖️', '🧔🏻', '👩🏻',
@@ -683,6 +685,13 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   const avBadge = (avatar: string, color?: string) =>
     `<span class="du-av-badge" style="background:${esc(color || '#1389B8')}">${esc(avatar || '👤')}</span>`;
   const fmtCap = (count: number, max: number) => max === 0 ? `${count} / ∞` : `${count}/${max}`;
+  // Metin süre dolmadan bitmesin: dakikada ~200 kelimeye yetecek boya gelene dek tekrar edilir (sunucu sınırı 5000).
+  const sureyeUzat = (metin: string, sn: number) => {
+    if (!metin.trim()) return metin;
+    let uzun = metin.trim();
+    while (uzun.length < Math.min(5000, sn * 17)) uzun += ` ${metin.trim()}`;
+    return uzun.slice(0, 5000).trim();
+  };
   const normalizeImlasiz = (s: string) =>
     String(s ?? '')
       .toLocaleLowerCase('tr-TR')
@@ -1151,7 +1160,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
   });
 
   // Düello Motoru (tam özellik: canlı oda, bot, sohbet, canlı pist, playback, analiz)
-  interface Player { id: string; name: string; avatar: string; color?: string; isBot: boolean; botWpm?: number; progress: number; wpm: number; rawWpm: number; acc: number; errors: number; words: number; wrongWords?: number | null; team?: string | null; timeline: { t: number; pos: number; wpm: number; err: number; acc: number }[]; }
+  interface Player { id: string; name: string; avatar: string; color?: string; isBot: boolean; botWpm?: number; iz?: number[]; progress: number; wpm: number; rawWpm: number; acc: number; errors: number; words: number; wrongWords?: number | null; team?: string | null; timeline: { t: number; pos: number; wpm: number; err: number; acc: number }[]; }
   let room: any = null;
   const yarisGiris = document.querySelector<HTMLTextAreaElement>('#rmInput')!;
   const eller = elRehberi(document.getElementById('rmRaceBox')!,yarisGiris);
@@ -1241,7 +1250,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     saveProfile();
     const isPunct = (document.getElementById('duPunct') as HTMLInputElement).checked;
     const rawText = (document.getElementById('duText') as HTMLTextAreaElement).value.trim();
-    const text = isPunct ? rawText : normalizeImlasiz(rawText);
+    const text = sureyeUzat(isPunct ? rawText : normalizeImlasiz(rawText), Number((document.getElementById('duDur') as HTMLSelectElement).value) || 180);
     if (text.length < 20) return alert('Lütfen geçerli bir metin girin.');
     const payload = {
       hedef, bilet:adBileti(),
@@ -1337,6 +1346,13 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     else document.addEventListener('op:oyuncu', katil, {once:true});
   }
 
+  // Klonun saniye saniye ulaşacağı harf sayısı: kişinin ritmi, en iyi denemelerinin temposu.
+  const klonIzim = () => {
+    if (!room) return undefined;
+    const duzen = String(room.layout || 'F').toLowerCase() as 'f' | 'q' | 'e';
+    const klon = klonKur(room.text, telemetriOku(localStorage, duzen), kisiHizi(localStorage), room.durationSec);
+    return Array.from({ length: room.durationSec }, (_, s) => klonHarf(klon, (s + 1) * 1000));
+  };
   document.querySelectorAll('[data-bot]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       if (!room || room.status !== 'waiting' || (room.maxPlayers > 0 && room.players.length >= room.maxPlayers)) return;
@@ -1345,17 +1361,18 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
         if (room.hostId !== myPlayerId) return;
         try {
           const r = await fetch(`${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/bot`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier, memberToken, playerId: myPlayerId }),
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier, iz: tier === 'klon' ? klonIzim() : undefined, memberToken, playerId: myPlayerId }),
           });
           const data = await r.json();
           if (data.ok && data.room) { room = hydrateRoom(data.room); renderRoom(); return; }
         } catch {}
       }
       const map: Record<string, number> = { yavas: 38, orta: 58, hizli: 82, usta: 108 };
+      const iz = tier === 'klon' ? klonIzim() : undefined;
       room.players.push({
         id: 'bot_' + Math.random().toString(36).slice(2, 7),
-        name: `Bot (${tier})`, avatar: ['⚡','🦅','🎯','🚀'][room.players.length % 4], color: '#475569',
-        isBot: true, botWpm: map[tier], progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, wrongWords: 0, timeline: [],
+        name: iz ? 'Klonum' : `Bot (${tier})`, iz, avatar: ['⚡','🦅','🎯','🚀'][room.players.length % 4], color: '#475569',
+        isBot: true, botWpm: iz ? Math.round((iz[iz.length - 1] / 5) / (iz.length / 60)) : map[tier], progress: 0, wpm: 0, rawWpm: 0, acc: 100, errors: 0, words: 0, wrongWords: 0, timeline: [],
       });
       renderRoom();
     });
@@ -1393,7 +1410,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
       punctuation: isPunct,
       showLive: (document.getElementById('lsShowLive') as HTMLInputElement).checked,
       showColors: (document.getElementById('lsShowColors') as HTMLInputElement).checked,
-      text: isPunct ? rawLsText : normalizeImlasiz(rawLsText),
+      text: sureyeUzat(isPunct ? rawLsText : normalizeImlasiz(rawLsText), Number((document.getElementById('lsDur') as HTMLSelectElement).value) || 180),
     };
     if (isRemoteRoom) {
       if (room.hostId !== myPlayerId) return;
@@ -1478,7 +1495,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 
       for (const p of room.players) {
         if (!p.isBot) continue;
-        const chars = Math.min(room.text.length, Math.round(elapsed * ((p.botWpm * 5) / 60)));
+        const chars = Math.min(room.text.length, p.iz ? p.iz[Math.min(p.iz.length, Math.floor(elapsed)) - 1] || 0 : Math.round(elapsed * ((p.botWpm * 5) / 60)));
         p.progress = Math.round((chars / room.text.length) * 100);
         p.words = Math.round(chars / 5);
         p.wpm = p.botWpm + Math.round(Math.sin(elapsed) * 3);

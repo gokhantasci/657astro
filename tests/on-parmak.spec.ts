@@ -373,10 +373,12 @@ test('ek ve adli kalıp çalışmaları; sıradaki harfin altında parmak rengi'
 
 test('hemen dene sonucu net kelimeyi öne alır, 5 vuruş standardını parantezde verir', async ({ page }) => {
   await page.route('**/_657-servis/api/**', route => route.fulfill({ json: { id: 'x' } }));
+  await page.clock.install();
   await page.goto('/on-parmak-app/');
   const kutu = page.locator('[data-hd]');
   const hedef = (await kutu.locator('[data-hd-hedef]').textContent())!;
   await kutu.locator('[data-hd-giris]').fill(hedef);
+  await page.clock.runFor(61_000);
   await expect(kutu.locator('[data-hd-durum]')).toContainText(/net kelime \(5 vuruş = 1 kelime standardına göre \d+\)/);
 });
 
@@ -436,7 +438,7 @@ test('kendinle yarış: en iyi denemeler rakip olur, sonuç geçmişe yazılır'
   await expect(secim.locator('option').first()).toContainText('dakikada 4 kelime');
   const spanlar = page.locator('[data-ky-hedef] span');
   await expect(spanlar.first()).toBeVisible();
-  const yazi = (await spanlar.allTextContents()).slice(0, 8).join('');
+  const yazi = (await page.locator('[data-ky-hedef]').textContent())!.split(' ').slice(0, 8).join(' ') + ' ';
   await page.locator('[data-ky-giris]').fill(yazi);
   await page.clock.runFor(61_000);
   await expect(page.locator('[data-ky-durum]')).toContainText('Kazandın! Hayaletini 4 kelime geçtin. Yeni rekor');
@@ -462,4 +464,19 @@ test('yarım bırakılan deneme hedefi değiştirmez; HSK planı imlalı açıl�
   expect(varsayilanHedef([{ ...k, gecenSn: 22 }])).toEqual(varsayilanHedef([]));
   const plan = gunlukPlan({ gecmis: [], telemetri: { tuslar: {}, ikililer: {} }, gruplar: [{ id: 'hsk-2027', ogeler: [{ t: 1, k: 100 }] }], duzen: 'f', hataliKelime: 0 } as never);
   expect(plan.adimlar[0].href).toContain('mod=imlali');
+});
+
+test('süreli testlerde yazılacak metin bitmez', async ({ page }) => {
+  await page.route('**/_657-servis/api/**', (r) => r.fulfill({ json: { donemler: {}, siralar: {} } }));
+  for (const [yol, hedefSec, girisSec] of [['/on-parmak-app/', '[data-hd-hedef]', '[data-hd-giris]'], ['/on-parmak-app/kendinle-yaris/', '[data-ky-hedef]', '[data-ky-giris]']]) {
+    await page.goto(yol);
+    const hedef = page.locator(hedefSec);
+    await expect(hedef).not.toBeEmpty();
+    for (let tur = 0; tur < 2; tur++) {
+      const metin = (await hedef.textContent())!;
+      await page.locator(girisSec).fill(metin);
+      await expect.poll(async () => (await hedef.textContent())!.length).toBeGreaterThan(metin.length);
+      await expect(page.locator(girisSec)).toBeEnabled();
+    }
+  }
 });
