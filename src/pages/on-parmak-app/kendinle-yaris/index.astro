@@ -177,10 +177,10 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
 </SubdomainLayout>
 
 <style is:global>
-  .ky { display: grid; gap: 12px; padding: 18px; }
+  .ky { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px; }
   .ky-ust { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; justify-content: space-between; }
-  .ky-ust label { display: grid; gap: 4px; font-size: .85rem; max-width: 100%; }
-  .ky-ust select { min-height: 2.6rem; max-width: 100%; padding: 4px 8px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--color-ink); font: inherit; }
+  .ky-ust label { display: grid; gap: 4px; font-size: .85rem; min-width: 0; max-width: 100%; }
+  .ky-ust select { min-height: 2.6rem; width: 100%; min-width: 0; max-width: 100%; padding: 4px 8px; border: 1px solid var(--op-line); border-radius: 6px; background: var(--op-panel); color: var(--color-ink); font: inherit; }
   .ky-serit { display: grid; grid-template-columns: 5.5rem 1fr 3rem; gap: 10px; align-items: center; }
   .ky-serit i { height: 14px; border-radius: 99px; background: var(--op-line); overflow: hidden; }
   .ky-serit b { display: block; width: 0; height: 100%; background: var(--op-accent); transition: width .2s linear; }
