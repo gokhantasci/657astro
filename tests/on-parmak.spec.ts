@@ -504,3 +504,39 @@ test('yarım bırakılan deneme geçmişe ve bugünkü metin sayacına işlenir'
   expect(depo.gecmis[0]).toMatchObject({ tur: 'deneme', grup: 'Kendinle Yarış', yazilanKelime: 4 });
   expect(depo.sayac.map((k: { metinId: string }) => k.metinId)).toEqual(['kendinle-yaris:1']);
 });
+
+test('başa ya da kelime arasına kaçan fazladan boşluk doğru kelimeleri hatalı yapmaz', async ({ page }) => {
+  for (const [yol, hedefSec, girisSec] of [['/on-parmak-app/', '[data-hd-hedef]', '[data-hd-giris]'], ['/on-parmak-app/kendinle-yaris/', '[data-ky-hedef]', '[data-ky-giris]']]) {
+    await page.goto(yol);
+    await expect(page.locator(hedefSec)).toContainText(/\S \S/);
+    const kelimeler = (await page.locator(hedefSec).textContent())!.split(' ').slice(0, 3);
+    await page.locator(girisSec).focus();
+    await page.keyboard.type(` ${kelimeler[0]}  ${kelimeler[1]} ${kelimeler[2]} `);
+    await expect(page.locator(girisSec)).toHaveValue(`${kelimeler.join(' ')} `);
+    await expect(page.locator(`${hedefSec} .hata, ${hedefSec} .yanlis`)).toHaveCount(0);
+  }
+});
+
+test('hatalı yazarken imleç yerinde saymaz ve geri gitmez', async () => {
+  const { hizala } = await import('../src/lib/onparmak-tekrar-video');
+  for (const y of ['kanxnilik ', 'kannnilik ', 'kanxunilik ', 'kannunilik ', 'kannilik ', 'kaunnilik ', 'xxxxxxxxx ', 'kanunilikkk ']) {
+    const adimlar = [...y].map((_, i) => hizala('kanunilik ilkesi', y.slice(0, i + 1)).imlec);
+    adimlar.slice(1).forEach((a, i) => expect(a, `${y} ${adimlar}`).toBeGreaterThanOrEqual(adimlar[i] + (adimlar[i] < 9 ? 1 : 0)));
+  }
+});
+
+test('bilgisayar başka klavye düzeninde kalmışsa uyarır', async ({ page }) => {
+  await page.goto('/on-parmak-app/');
+  await expect(page.locator('[data-hd-hedef]')).toContainText(/\S \S/);
+  await page.locator('[data-hd-giris]').focus();
+  await page.keyboard.type('qwert');
+  const uyari = page.locator('[data-op-duzen-uyarisi]');
+  await expect(uyari).toContainText('Q klavye düzeninde');
+  await uyari.getByRole('button', { name: 'Sayfayı Q yap' }).click();
+  await expect(page.locator('[data-hd-hedef]')).toContainText(/\S \S/);
+  await page.locator('[data-hd-giris]').focus();
+  await page.keyboard.type('qwert');
+  await expect(uyari).toHaveCount(0);
+  await page.keyboard.type('qwert');
+  await expect(uyari).toContainText('Art arda hatalı');
+});

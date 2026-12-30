@@ -33,13 +33,14 @@ export function hizala(hedef: string, yazilan: string) {
     const t = yazilan ? y[w] : undefined;
     if (t !== undefined) {
       const bitti = w < y.length - 1;
-      // Kelime içinde bir harf atlanınca ya da fazladan basılınca imleç yazanla birlikte kalır.
+      // İmleç her tuşta ilerler; hatalı harfte yerinde saymaz, geri gitmez. Atlanan harf,
+      // sonraki harf de tutunca anlaşılır ve imleç yalnız ileri sıçrar.
       let n = 0;
       for (let j = 0; j < t.length && n < k.length; j++) {
-        if (t[j] === k[n]) durum[bas + n++] = 1;
-        else if (t[j] === k[n + 1] && (t[j + 1] === undefined || t[j + 1] === k[n + 2])) { durum[bas + n++] = 2; durum[bas + n++] = 1; }
-        else if (t[j + 1] === k[n]) continue;
-        else durum[bas + n++] = 2;
+        const atlandi = t[j] !== k[n] && t[j] === k[n + 1] && (t[j + 1] === undefined ? bitti && n + 2 === k.length : t[j + 1] === k[n + 2]);
+        if (atlandi) durum[bas + n++] = 2;
+        durum[bas + n] = t[j] === k[n] ? 1 : 2;
+        n++;
       }
       const yazildigi = n;
       if (bitti) while (n < k.length) durum[bas + n++] = 2;

@@ -17,7 +17,9 @@ const ALLOWED_ORIGINS = [
 const app = express();
 const token = () => require('node:crypto').randomBytes(24).toString('hex');
 if (process.env.DUELLO_YEREL === '1') ALLOWED_ORIGINS.push('http://127.0.0.1:48127','http://localhost:48127');
-app.use(express.json({ limit: '64kb' }));
+// Sayfa kapanırken gönderilen ayrılma bildirimi (sendBeacon) ayrı alan adına yalnız düz metin olarak ulaşır.
+app.use(express.json({ limit: '64kb', type: (req) => /^application\/json/i.test(req.headers['content-type'] || '')
+  || (/\/leave\/?$/.test(req.url) && /^text\/plain/i.test(req.headers['content-type'] || '')) }));
 
 app.use((req, res, next) => {
   const origin = req.headers.origin;

@@ -16,7 +16,6 @@ for (const width of [390, 1366]) {
       Object.defineProperty(navigator, 'clipboard', {value:{writeText:async () => {throw new Error('denied');}}});
     });
     await page.goto(path+'?foo=private');
-    await page.fill('#duName', 'Test');
     await page.fill('#duPin','567432');
     await page.fill('#duText','Bu test bir düello daveti için yazıldı.');
     await page.click('#duCreateBtn');

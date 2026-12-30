@@ -30,7 +30,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
           <h1>Canlı Düello Odaları</h1>
           <p>Oda kurun, PIN belirleyin, rastgele botlar ekleyin, yarış öncesi sohbet edin; bitince tüm katılımcıları aynı anda tekrar oynatıp (playback) karşılaştırın.</p>
         </div>
-        <a class="op-btn-primary" href="/kendinle-yaris/">Kendinle yarış</a>
+        <a class="op-btn-primary du-kendin" href="/kendinle-yaris/">Kendinle yarış</a>
         <div class="du-mode-pill" id="duModePill">Bağlantı kontrol ediliyor…</div>
       </div>
     </div>
@@ -401,6 +401,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
 </SubdomainLayout>
 
 <style is:global>
+  .op-hero a.du-kendin { flex:0 0 auto; align-self:center; width:auto; min-height:40px; padding:8px 14px; font-size:14px; white-space:nowrap; text-decoration:none; }
   .du-takim { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
   .du-takim--a { color: #1389B8; }
   .du-takim--b { color: #B45309; }
@@ -875,7 +876,7 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     if (room && isRemoteRoom && myPlayerId && myPlayerId !== 'me') {
       try {
         const url = `${DUEL_API}/api/rooms/${encodeURIComponent(room.code)}/leave`;
-        const blob = new Blob([JSON.stringify({ memberToken, playerId: myPlayerId })], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ memberToken, playerId: myPlayerId })], { type: 'text/plain' });
         navigator.sendBeacon(url, blob);
       } catch {}
     }

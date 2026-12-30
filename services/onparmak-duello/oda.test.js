@@ -60,3 +60,22 @@ test('takım ataması, takım değiştirme ve planlı başlangıç', async (t) =
   assert.strictEqual(sinirli.room.status, 'waiting');
   assert.strictEqual(ikinci.ok, true);
 });
+
+test('ayrılma: sayfa kapanışının düz metin bildirimi işlenir; sahiplik devredilir, boşalan oda dağılır', async (t) => {
+  const port = 39252;
+  const sunucu = spawn(process.execPath, ['server.js'], { cwd: __dirname, env: { ...process.env, PORT: String(port), DUELLO_STATS_FILE: path.join(os.tmpdir(), `duello-ayril-${process.pid}.json`) } });
+  t.after(() => sunucu.kill());
+  await new Promise((r) => sunucu.stdout.once('data', r));
+  const kok = `http://127.0.0.1:${port}/api/rooms`;
+  const gonder = async (yol, govde, tur = 'application/json') => (await fetch(kok + yol, { method: 'POST', headers: { 'Content-Type': tur }, body: JSON.stringify(govde) })).json();
+  const ayril = (kod, u) => gonder(`/${kod}/leave`, { playerId: u.playerId, memberToken: u.memberToken }, 'text/plain;charset=UTF-8');
+  const oku = (kod, u) => fetch(`${kok}/${kod}?playerId=${u.playerId}`, { headers: { 'X-Room-Token': u.memberToken } });
+  const sahip = await gonder('', { settings: { text: 'bir iki üç' } });
+  const konuk = await gonder(`/${sahip.code}/join`, { name: 'Konuk' });
+  assert.equal((await ayril(sahip.code, sahip)).ok, true);
+  const { room } = await (await oku(sahip.code, konuk)).json();
+  assert.equal(room.hostId, konuk.playerId);
+  assert.equal(room.players.length, 1);
+  await ayril(sahip.code, konuk);
+  assert.equal((await oku(sahip.code, konuk)).status, 404);
+});

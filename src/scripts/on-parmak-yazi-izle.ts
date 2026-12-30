@@ -1,7 +1,8 @@
 // Bütün yazma alanlarını izler: yarım bırakılan deneme de geçmişe girer (mentör bunu görür),
 // ölçüm tutmayan ekranlarda tuş hızları klon için kaydedilir, sessiz ekranlara tuş sesi verilir.
 import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
-import { tercihOku } from '../lib/onparmak-depo';
+import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
+import { duzenUyarisi } from './on-parmak-duzen-uyarisi';
 import { telemetriVuruslariKaydet } from '../lib/onparmak-telemetri';
 import { sesProfiliOku, tusVurusSesiCal } from '../lib/onparmak-ses';
 import { yazmaBaslangicKaydet, yerelKayitlariOku } from '../lib/onparmak-istatistik';
@@ -16,6 +17,22 @@ const YUZEYLER: Yuzey[] = [
   { giris: '[data-d-giris]', kimlik: 'ders-denemesi:1', ad: 'Ders' },
   { giris: '[data-oyun-giris]', kimlik: 'oyun-denemesi:1', ad: 'Oyun', ses: true },
 ];
+
+// Metnin başına ya da kelime arasına kaçan fazladan boşluk sonraki bütün kelimeleri kaydırıp
+// doğru yazılanı hatalı gösterir; hiçbir yazma alanı onu kabul etmez.
+const YAZMA_ALANLARI = YUZEYLER.map((y) => y.giris).join(', ');
+// Boşluk koruması yalnız yazılanın biriktiği kutularda: ders ve hız testi kutusu her tuşta boşalır.
+const BIRIKIMLI = YUZEYLER.filter((y) => y.birikimli).map((y) => y.giris).join(', ');
+document.addEventListener('beforeinput', (e) => {
+  const alan = e.target as HTMLInputElement;
+  if (e.data !== ' ' || !alan.matches?.(BIRIKIMLI)) return;
+  const bas = alan.selectionStart ?? alan.value.length;
+  if (bas === 0 || /\s/.test(alan.value[bas - 1] ?? '')) e.preventDefault();
+}, true);
+
+document.addEventListener('keydown', (e) => {
+  if ((e.target as Element).matches?.(YAZMA_ALANLARI)) duzenUyarisi.tus(e, tercihOku().klavye, (klavye) => { tercihKaydet({ klavye }); location.reload(); });
+}, true);
 
 type Vurus = { key: string; beklenen?: string; dtMs: number; dogru: boolean; sn: number };
 type Oturum = { yuzey: Yuzey; alan: HTMLInputElement; basla: number; son: number; bas: string; kelime: number; harf: number; sayac: string; deger: string; hedef: string; vurus: Vurus[] };
@@ -69,6 +86,7 @@ document.addEventListener('input', (olay) => {
     const kelimeler = v.split(' ');
     const beklenen = o.hedef.split(/\s+/)[kelimeler.length - 1]?.[kelimeler.at(-1)!.length - 1];
     if (yuzey.olcum && beklenen) o.vurus.push({ key: harf, beklenen, dtMs: simdi - o.son, dogru: harf === beklenen, sn: Math.floor((simdi - o.basla) / 1000) });
+    if (yuzey.olcum && beklenen) duzenUyarisi.vurus(harf, beklenen);
     if (yuzey.ses && sesProfiliOku() !== 'kapali') tusVurusSesiCal(!beklenen || harf === beklenen, sesProfiliOku(), harf === ' ' ? 'bosluk' : 'normal');
   }
   o.deger = v;
