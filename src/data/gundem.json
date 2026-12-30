@@ -1,6 +1,6 @@
 {
  "yakit": {
-  "guncelleme": "2026-12-30T15:59:07.206Z",
+  "guncelleme": "2026-12-30T16:34:33.687Z",
   "kaynak": "https://www.shell.com.tr/suruculer/shell-yakitlari/akaryakit-pompa-satis-fiyatlari.html",
   "gecerliTarih": "2026-12-30",
   "urunler": [
@@ -6348,7 +6348,7 @@
   ]
  },
  "doviz": {
-  "guncelleme": "2026-12-30T15:59:07.206Z",
+  "guncelleme": "2026-12-30T16:34:33.687Z",
   "tarih": "2026-12-30",
   "alis": 51.608,
   "satis": 51.701,
@@ -6356,41 +6356,41 @@
   "kaynak": "https://www.tcmb.gov.tr/kurlar/today.xml"
  },
  "hava": {
-  "guncelleme": "2026-12-30T15:59:07.206Z",
+  "guncelleme": "2026-12-30T16:34:33.687Z",
   "kaynak": "https://open-meteo.com/",
   "iller": [
    {
     "ad": "Sakarya",
-    "time": "2026-12-30T18:45",
+    "time": "2026-12-30T19:30",
     "interval": 900,
-    "temperature_2m": 8.2,
-    "weather_code": 2
+    "temperature_2m": 7.4,
+    "weather_code": 3
    },
    {
     "ad": "İstanbul",
-    "time": "2026-12-30T18:45",
+    "time": "2026-12-30T19:30",
     "interval": 900,
-    "temperature_2m": 8.1,
+    "temperature_2m": 7.8,
     "weather_code": 3
    },
    {
     "ad": "Ankara",
-    "time": "2026-12-30T18:45",
+    "time": "2026-12-30T19:30",
     "interval": 900,
-    "temperature_2m": 2.6,
-    "weather_code": 2
+    "temperature_2m": 2.2,
+    "weather_code": 1
    },
    {
     "ad": "İzmir",
-    "time": "2026-12-30T18:45",
+    "time": "2026-12-30T19:30",
     "interval": 900,
-    "temperature_2m": 8.4,
+    "temperature_2m": 6.8,
     "weather_code": 0
    }
   ]
  },
  "piyasa": {
-  "guncelleme": "2026-12-30T15:59:07.206Z",
+  "guncelleme": "2026-12-30T16:34:33.687Z",
   "kaynaklar": [
    "https://www.tcmb.gov.tr/kurlar/today.xml",
    "https://finance.yahoo.com/",
@@ -6407,63 +6407,63 @@
    {
     "id": "dolar",
     "ad": "Dolar",
-    "deger": 51.6986,
+    "deger": 51.6994,
     "birim": "₺",
     "degisim": 0.09
    },
    {
     "id": "euro",
     "ad": "Euro",
-    "deger": 55.0154,
+    "deger": 54.9341,
     "birim": "₺",
-    "degisim": -0.26
+    "degisim": -0.41
    },
    {
     "id": "altin",
     "ad": "Altın",
-    "deger": 5927.89,
+    "deger": 5890.25,
     "birim": "₺",
-    "degisim": -1.44
+    "degisim": -2.07
    },
    {
     "id": "petrol",
     "ad": "Petrol",
-    "deger": 85.02,
+    "deger": 84.88,
     "birim": "$",
-    "degisim": -4.87
+    "degisim": -6.37
    },
    {
     "id": "nasdaq",
     "ad": "NASDAQ",
-    "deger": 24809,
+    "deger": 24778,
     "birim": "",
-    "degisim": -0.51
+    "degisim": -0.63
    },
    {
     "id": "btc",
     "ad": "BTC",
-    "deger": 48841,
+    "deger": 48753,
     "birim": "$",
-    "degisim": 1.68
+    "degisim": 1.5
    },
    {
     "id": "sol",
     "ad": "SOL/USDT",
-    "deger": 59.89,
+    "deger": 59.65,
     "birim": "$",
-    "degisim": 1.03
+    "degisim": 0.63
    },
    {
     "id": "xrp",
     "ad": "XRP/USDT",
-    "deger": 0.7488,
+    "deger": 0.7477,
     "birim": "$",
-    "degisim": -0.09
+    "degisim": -0.24
    }
   ]
  },
  "akaryakitPo": {
-  "guncelleme": "2026-12-30T15:59:07.206Z",
+  "guncelleme": "2026-12-30T16:34:33.687Z",
   "kaynak": "https://www.petrolofisi.com.tr/akaryakit-fiyatlari",
   "iller": {
    "10": {
