@@ -873,8 +873,14 @@ if (root) {
       }
     }
     const ws = run.wordsState;
-    const hedef = ws ? (ws.words[ws.idx] || '')+' ' : run.target;
-    const sonraki = hedef[run.typed.length] || '';
+    let hedef = ws ? (ws.words[ws.idx] || '')+' ' : run.target, yeri = run.typed.length;
+    // Kelime kelime gösterilen stillerde el rehberi de kelimeyi izler; kısa ya da uzun yazım onu kaydırmaz.
+    if (!ws && !['kayan-satir', 'zen', 'kor'].includes(effectiveStyle())) {
+      const yazilan = run.typed.split(' ');
+      hedef = `${run.target.split(' ')[yazilan.length - 1] ?? ''} `;
+      yeri = Math.min(yazilan[yazilan.length - 1].length, hedef.length - 1);
+    }
+    const sonraki = hedef[yeri] || '';
     eller.goster(sonraki,state.kb);
     sahne?.goster(sonraki);
     kareEkle();

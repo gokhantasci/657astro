@@ -357,6 +357,9 @@ test('hemen dene: ses, imla ve klavye seçimi; bitince sıra, ortalama ve öneri
   await expect(kutu.locator('[data-hd-sira]')).toContainText('12 kişi içinde 3. sıradasınız', { timeout: 70_000 });
   await expect(kutu.locator('[data-hd-sira]')).toContainText('dakikada 24 doğru kelime');
   await expect(kutu.getByRole('heading', { name: 'Sizin için çalışma önerileri' })).toBeVisible();
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem('657:onparmak:gecmis')!)[0]);
+  expect(kayit).toMatchObject({ grup: 'Hemen Dene', klavye: 'f', tur: 'hiz' });
+  expect(kayit.dogru).toBeGreaterThan(0);
 });
 
 test('ek ve adli kalıp çalışmaları; sıradaki harfin altında parmak rengi', async ({ page }) => {
@@ -451,4 +454,12 @@ test('mentör: azalan çalışma ve düşen hız için öneri, ders bağlantıs�
   await expect(mentor).toContainText('Çalışman azaldı: bu hafta 1, geçen hafta 9');
   await expect(mentor).toContainText('40’den 20’e indi');
   await expect(mentor.getByRole('link', { name: 'F klavye dersleri →' })).toHaveAttribute('href', '/dersler/f-klavye/');
+});
+
+test('yarım bırakılan deneme hedefi değiştirmez; HSK planı imlalı açılır', async () => {
+  const { gunlukPlan, varsayilanHedef } = await import('../src/lib/onparmak-gunluk-plan.ts');
+  const k = { tarih: new Date().toISOString(), tur: 'sinav', sure: 180, yazilanKelime: 23, net: 23, klavye: 'f' } as const;
+  expect(varsayilanHedef([{ ...k, gecenSn: 22 }])).toEqual(varsayilanHedef([]));
+  const plan = gunlukPlan({ gecmis: [], telemetri: { tuslar: {}, ikililer: {} }, gruplar: [{ id: 'hsk-2027', ogeler: [{ t: 1, k: 100 }] }], duzen: 'f', hataliKelime: 0 } as never);
+  expect(plan.adimlar[0].href).toContain('mod=imlali');
 });

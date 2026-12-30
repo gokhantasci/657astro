@@ -76,6 +76,8 @@ export function varsayilanHedef(gecmis: readonly Kayit[], simdi = Date.now()): S
   const tarih = gun && gun >= gunKimligi(simdi) ? gun : undefined;
   const netler = gecmis
     .filter((k) => k && (k.tur === 'calisma' || k.tur === 'sinav') && (k.yontem ?? 'standart') === 'standart'
+      // Süresi dolmadan bırakılan deneme ölçüm değildir; hedefi ve planı etkilemez.
+      && (k.gecenSn === undefined || k.gecenSn >= (k.sure ?? 0) * 0.9)
       && (k.sure ?? 0) >= 60 && (k.yazilanKelime ?? 0) >= EN_AZ_KELIME && (k.net ?? 0) > 0)
     .map((k) => (k.net! * 180) / k.sure!);
   const net = netler.length
@@ -128,8 +130,9 @@ export function gunlukPlan(girdi: {
     : sira[0];
   const yeniMetin = yeniler.length > 0;
 
+  // HSK metinleri ilan gereği imlalı yazılır.
   const deneme = secilen
-    ? `${kok}/sinav/?id=${secilen.id}&sure=180&mod=imlasiz&klavye=${duzen}&oturum=sinav&plan=1&baslat=1`
+    ? `${kok}/sinav/?id=${secilen.id}&sure=180&mod=${sinavAyari(secilen.id)?.imla ?? 'imlasiz'}&klavye=${duzen}&oturum=sinav&plan=1&baslat=1`
     : `${kok}/sinav/?sure=180&mod=imlasiz&klavye=${duzen}&oturum=sinav&plan=1&baslat=1`;
   const gecisler = enYavasIkililer(telemetri, 40).filter((i) => i.adet >= EN_AZ_GECIS && /^[a-zçğıöşü]{2}$/.test(i.ham)).slice(0, 5);
   const hataCok = (olcum?.dogruluk ?? 100) < 90 && hataliKelime >= 5;

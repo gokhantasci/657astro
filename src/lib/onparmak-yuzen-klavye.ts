@@ -45,7 +45,7 @@ export function yuzenKlavye(kap: HTMLElement) {
   // Üstteki "Eller" düğmesiyle aynı ayar; ikisi birlikte güncellenir.
   document.addEventListener('op:eller', gorunumYaz);
   arac.append(gorunum);
-  const tasi = dugme('⠿ Taşı', 'Klavyeyi sürükleyip taşıyın (çift tıklayınca yerine döner)');
+  const tasi = dugme('⠿ Klavyeyi taşı', 'Klavyeyi sürükleyip taşıyın (çift tıklayınca yerine döner)');
   tasi.style.cursor = 'move';
   tasi.style.touchAction = 'none';
   const kucult = dugme('−', 'Klavyeyi küçült');

@@ -48,7 +48,7 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
   <script>
     import { GECMIS_KAYIT_SINIRI } from '../../../lib/onparmak-gecmis-yedek';
 
-    type Gecmis = { tarih: string; sure: number; dogru: number; tur?: string; metin?: string; [alan: string]: unknown };
+    type Gecmis = { tarih: string; gecenSn?: number; sure: number; dogru: number; tur?: string; metin?: string; [alan: string]: unknown };
     type Rakip = { ad: string; hiz: number; seyir?: number[] };
     const GECMIS = '657:onparmak:gecmis', SEYIR = '657:onparmak:kendinle';
     const SURE = 60;
@@ -66,7 +66,7 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
       const izler = oku<Record<string, number[]>>(SEYIR, {});
       const enIyi = oku<Gecmis[]>(GECMIS, [])
         .filter((r) => r.sure >= 30 && r.dogru > 0 && r.tur !== 'ders' && r.tur !== 'oyun')
-        .map((r) => ({ tarih: r.tarih, hiz: (r.dogru * 60) / r.sure }))
+        .map((r) => ({ tarih: r.tarih, hiz: (r.dogru * 60) / Math.max(30, r.gecenSn || r.sure) }))
         .sort((a, b) => b.hiz - a.hiz)
         .slice(0, 5);
       rakipler = enIyi.length

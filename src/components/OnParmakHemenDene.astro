@@ -24,6 +24,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
         </div>
         <label><input type="checkbox" data-hd-ses checked /> Tuş sesi</label>
         <label><input type="checkbox" data-hd-sayac checked /> Sayaç sesi</label>
+        <label title="Kulaklıkta tuş sesi, basan elin tarafından gelir"><input type="checkbox" data-hd-stereo /> Sol/sağ kulak sesi</label>
       </div>
       <p class="hd-kaynak"><strong data-hd-kaynak></strong> <span data-hd-sure>60 sn</span></p>
       <label class="hd-metin">
@@ -50,8 +51,9 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
   import { sahneOlustur } from '../lib/onparmak-sahne';
   import { hizala, netHiz, standartNotu, tekrarBolumu, type Kare } from '../lib/onparmak-tekrar-video';
   import { metinHazirla } from '../lib/klavye-degerlendirme';
-  import { kronometreSesiCal, sesProfiliKaydet, sesProfiliOku, tusVurusSesiCal, yeniYaziSesi } from '../lib/onparmak-ses';
+  import { kronometreSesiCal, sesProfiliKaydet, sesProfiliOku, tusVurusSesiCal, yeniYaziSesi, STEREO_KEY } from '../lib/onparmak-ses';
   import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
+  import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
   import { siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi, DOGRULANMADI, tusAkisi } from '../lib/onparmak-siralama';
 
   // İlk girişte açık gelir; testi bitiren ya da daha önce çalışmış olan kişi “Denemeyi başlat” ile açar.
@@ -79,6 +81,9 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
     let sesProfili = sesProfiliOku();
     sesKutu.checked = sesProfili !== 'kapali';
     sayacKutu.checked = tercihOku().kronometreSesi;
+    const stereo = q<HTMLInputElement>('[data-hd-stereo]');
+    stereo.checked = localStorage.getItem(STEREO_KEY) === '1';
+    stereo.addEventListener('change', () => localStorage.setItem(STEREO_KEY, stereo.checked ? '1' : '0'));
     let sira = Math.floor(Math.random() * veri.metinler.length), basla = 0, saat = 0, kayit: Kare[] = [], vurus = 0, yanlis = 0;
     let harfler: HTMLSpanElement[] = [];
     const hedefMetin = () => metinHazirla(veri.metinler[sira].m, mod);
@@ -126,6 +131,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
       const dogruluk = Math.max(0, Math.round(100 * (1 - yanlis / Math.max(1, vurus))));
       giris.disabled = true; sahneKap.hidden = true; eylem.hidden = false;
       try { localStorage.setItem(BITTI, '1'); } catch {}
+      gecmiseYaz(v, hedef, gecen / 1000, dogruluk);
       const not = document.createElement('small');
       not.textContent = ` ${standartNotu(wpm)}`;
       durum.replaceChildren(`Dakikada ${netHiz(hizala(hedef, v).dogruKelime, gecen)} net kelime`, not, `, %${dogruluk} doğruluk.`);
@@ -139,6 +145,20 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
         ciz: (kare) => { giris.value = kare.v; boya(); },
         kapat: () => { giris.value = son; boya(); sahneKap.hidden = true; oneriEl.hidden = !oneriEl.childElementCount; },
       } });
+    };
+    // Bu test de Geçmiş sayfasında, mentörde ve “kendinle yarış”ta görünür.
+    const gecmiseYaz = (yazilan: string, hedef: string, sn: number, dogruluk: number) => {
+      const dogru = hizala(hedef, yazilan).dogruKelime, kelime = yazilan.trim().split(/\s+/).filter(Boolean).length;
+      if (!kelime) return;
+      try {
+        const liste = JSON.parse(localStorage.getItem('657:onparmak:gecmis') || '[]');
+        liste.unshift({
+          tarih: new Date().toISOString(), grup: 'Hemen Dene', metin: veri.metinler[sira].ad, sure: Math.max(1, Math.round(sn)),
+          net: dogru, dogru, hatali: Math.max(0, kelime - dogru), yazilanKelime: kelime, atlanan: 0, dks: netHiz(dogru, sn * 1000),
+          dogruluk, basarili: true, klavye: duzen, tur: 'hiz', imla: mod,
+        });
+        localStorage.setItem('657:onparmak:gecmis', JSON.stringify(liste.slice(0, GECMIS_KAYIT_SINIRI)));
+      } catch { /* depolama kapalı */ }
     };
     const siraGoster = async (yazilan: string, gecenSn: number) => {
       const bu = tur;

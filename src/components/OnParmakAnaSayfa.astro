@@ -82,6 +82,7 @@ const jsonLd = [
         </div>
         <div class="op-hero__tiles" aria-label="Klavye dersleri hızlı erişim">
           <button type="button" class="op-btn-primary" data-hd-ac hidden>Denemeyi başlat</button>
+          <a class="op-kb-btn op-hero-liderlik" href="#liderlik">Liderlik tablosu</a>
           <a class="op-ogrenme-ico op-ogrenme-ico--f" href="/dersler/f-klavye/" title="F Klavye Dersleri">F</a>
           <a class="op-ogrenme-ico op-ogrenme-ico--q" href="/dersler/q-klavye/" title="Q Klavye Dersleri">Q</a>
           <a class="op-ogrenme-ico op-ogrenme-ico--e" href="/dersler/e-klavye/" title="E Klavye Dersleri">E</a>
@@ -91,7 +92,6 @@ const jsonLd = [
   </header>
 
   <OnParmakHemenDene />
-  <OnParmakGenelLiderlik />
 
   <div class="container page" data-op-ana>
     {sonIlan && <a class="op-son-ilan panel" href={arsivYolu(sonIlan.id)}>
@@ -285,17 +285,17 @@ const jsonLd = [
           <div class="op-ogrenme-liste">
             <a class="op-ogrenme-item" href="/dersler/f-klavye/">
               <span class="op-ogrenme-ico op-ogrenme-ico--f">F</span>
-              <span class="op-ogrenme-item__metin"><strong>F Klavye dersleri</strong><small>Başlangıçtan ileri seviyeye · 38 ders (114 seviye)</small></span>
+              <span class="op-ogrenme-item__metin"><strong>F Klavye dersleri</strong><small>Başlangıçtan ileri seviyeye · 72 ders (216 seviye)</small></span>
               <span aria-hidden="true">›</span>
             </a>
             <a class="op-ogrenme-item" href="/dersler/q-klavye/">
               <span class="op-ogrenme-ico op-ogrenme-ico--q">Q</span>
-              <span class="op-ogrenme-item__metin"><strong>Q Klavye dersleri</strong><small>Başlangıçtan ileri seviyeye · 43 ders (129 seviye)</small></span>
+              <span class="op-ogrenme-item__metin"><strong>Q Klavye dersleri</strong><small>Başlangıçtan ileri seviyeye · 77 ders (231 seviye)</small></span>
               <span aria-hidden="true">›</span>
             </a>
             <a class="op-ogrenme-item" href="/dersler/e-klavye/">
               <span class="op-ogrenme-ico op-ogrenme-ico--e">E</span>
-              <span class="op-ogrenme-item__metin"><strong>E Klavye dersleri</strong><small>TS 13771 bilimsel düzen · 43 ders (129 seviye)</small></span>
+              <span class="op-ogrenme-item__metin"><strong>E Klavye dersleri</strong><small>TS 13771 bilimsel düzen · 77 ders (231 seviye)</small></span>
               <span aria-hidden="true">›</span>
             </a>
             <a class="op-ogrenme-item" href="/hiz-testi/">
@@ -369,6 +369,8 @@ const jsonLd = [
     </div>
 
   </div>
+
+  <OnParmakGenelLiderlik />
 
   <section class="container op-sss" aria-labelledby="op-sss-baslik">
     <h2 id="op-sss-baslik">On parmak klavye, F ve Q klavye ve kâtiplik sınavı hakkında</h2>
@@ -664,3 +666,6 @@ const jsonLd = [
     setInterval(load, 12000);
   })();
 </script>
+<style>
+  @media (max-width: 640px) { .op-hero { flex-direction: column; align-items: flex-start; } .op-hero-liderlik { display: none; } }
+</style>

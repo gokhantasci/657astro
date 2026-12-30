@@ -33,7 +33,7 @@ function tonCal(
   gain.gain.exponentialRampToValueAtTime(seviye, t0 + 0.005);
   gain.gain.exponentialRampToValueAtTime(0.0001, t0 + sureSn);
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(cikis(ctx));
   osc.start(t0);
   osc.stop(t0 + sureSn + 0.01);
 }
@@ -127,6 +127,26 @@ export function yeniYaziSesi(): void {
   yaziSesi = digerleri[Math.floor(Math.random() * digerleri.length)];
 }
 
+export const STEREO_KEY = '657:onparmak:stereo';
+// Klavyenin sol yarısındaki fiziksel tuşlar; düzen (F/Q/E) fark etmez.
+const SOL_TUS = /^(Key[QWERTASDFGZXCVB]|Digit[1-5]|Tab|CapsLock|ShiftLeft|Backquote)$/;
+let yon = 0;
+let vurus = false; // yalnız tuş sesi yönlenir; metronom ve sayaç ortada kalır
+if (typeof document !== 'undefined') document.addEventListener('keydown', (e) => {
+  yon = !e.code || e.code === 'Space' ? 0 : SOL_TUS.test(e.code) ? -0.8 : 0.8;
+}, true);
+
+/** "Sol/sağ kulak" açıksa ses, tuşa basan elin tarafından gelir. */
+function cikis(ctx: AudioContext): AudioNode {
+  let acik = false;
+  try { acik = localStorage.getItem(STEREO_KEY) === '1'; } catch { /* depolama kapalı */ }
+  if (!vurus || !acik || !yon || !ctx.createStereoPanner) return ctx.destination;
+  const pan = ctx.createStereoPanner();
+  pan.pan.value = yon;
+  pan.connect(ctx.destination);
+  return pan;
+}
+
 /** Kısa gürültü vuruşu: tuşun "tık" ya da "tok" dokusu. */
 function gurultuCal(ctx: AudioContext, tip: BiquadFilterType, frekans: number, sureSn: number, seviye: number, gecikmeSn = 0) {
   const t0 = ctx.currentTime + gecikmeSn;
@@ -140,7 +160,7 @@ function gurultuCal(ctx: AudioContext, tip: BiquadFilterType, frekans: number, s
   gain.gain.value = seviye;
   kaynak.connect(suzgec);
   suzgec.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(cikis(ctx));
   kaynak.start(t0);
 }
 
@@ -165,7 +185,7 @@ export function sesProfiliKaydet(profil: SesProfili): void {
 /**
  * Seçili mekanik/daktilo profiline göre sıfır gecikmeli Web Audio tuş vuruş sesi üretir.
  */
-export function tusVurusSesiCal(
+function vurusCal(
   dogru: boolean,
   profil: SesProfili = sesProfiliOku(),
   tur: 'normal' | 'bosluk' | 'sil' = 'normal',
@@ -215,6 +235,11 @@ export function tusVurusSesiCal(
       tonCal(ctx, (760 + jitter) * pitchMul, 0.022, 0.028, 0, 'triangle');
     }
   } catch {}
+}
+
+export function tusVurusSesiCal(dogru: boolean, profil: SesProfili = sesProfiliOku(), tur: 'normal' | 'bosluk' | 'sil' = 'normal'): void {
+  vurus = true;
+  try { vurusCal(dogru, profil, tur); } finally { vurus = false; }
 }
 
 export interface MetronomDenetleyici {

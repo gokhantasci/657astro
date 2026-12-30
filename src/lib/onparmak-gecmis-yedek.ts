@@ -2,6 +2,7 @@ import type { KlavyeDuzeni } from './klavye-analiz';
 
 export interface GecmisKayit {
   tarih: string;
+  gecenSn?: number;
   grup: string;
   grupId?: string;
   metinIdx?: number;

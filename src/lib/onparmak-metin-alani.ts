@@ -15,7 +15,7 @@ export function metinAlaniAyarla(panel: HTMLElement, metinler: HTMLElement[]) {
   const tutamac = document.createElement('button');
   tutamac.type = 'button';
   tutamac.className = 'op-kb-btn';
-  tutamac.textContent = '⠿ Taşı';
+  tutamac.textContent = '⠿ Metni taşı';
   tutamac.title = 'Sürükleyip taşıyın · çift tıklayınca sıfırlanır · metnin üstünde tekerlek boyutu değiştirir';
   tutamac.style.cssText = 'cursor:move;touch-action:none;margin-left:auto';
   const geri = document.createElement('button');

@@ -19,6 +19,7 @@ import {
   sesProfiliOku,
   yeniYaziSesi,
   tusVurusSesiCal,
+  STEREO_KEY,
   type SesProfili,
 } from '../lib/onparmak-ses';
 import {
@@ -126,6 +127,7 @@ interface VeriPaketi {
 }
 interface GecmisKaydi {
   tarih: string;
+  gecenSn?: number;
   gunlukOlcumeEklendi?: boolean;
   yazilanKelime?: number;
   grup: string;
@@ -358,6 +360,11 @@ if (root) {
   const elSanalKlavye = root.querySelector<HTMLElement>('[data-op-klavye]')!;
   let sahne: ReturnType<typeof sahneOlustur> | null = null;
   const YARDIM_AYAR = '657:onparmak:yardim';
+  const elStereo = document.querySelector<HTMLInputElement>('[data-op-stereo]');
+  if (elStereo) {
+    try { elStereo.checked = localStorage.getItem(STEREO_KEY) === '1'; } catch { /* depolama kapalı */ }
+    elStereo.addEventListener('change', () => { try { localStorage.setItem(STEREO_KEY, elStereo.checked ? '1' : '0'); } catch { /* depolama kapalı */ } });
+  }
   let yardim = (() => { try { return localStorage.getItem(YARDIM_AYAR) || 'surekli'; } catch { return 'surekli'; } })();
   let yardimZamanlayici: number[] = [];
   const elParmakIpucu = root.querySelector<HTMLElement>('[data-op-parmak-ipucu]')!;
@@ -876,9 +883,24 @@ if (root) {
     siradakiTusuVurgula();
   }
 
+  // "Azalarak": yeterince oturmuş tuşta ipucu gizlenir, hata yapılınca geri gelir.
+  let ustaTuslar = { duzen: '', an: 0, liste: new Set<string>() };
+  function ipucuGorunur(ch: string) {
+    if (yardim === 'surekli') return true;
+    if (yardim !== 'azalarak') return false;
+    const yazilan = elGiris.value.split(/\s+/);
+    const sira = yazilan.length - 1;
+    if (!(hedefKelimeler[sira] ?? '').startsWith(yazilan[sira])) return true;
+    if (ustaTuslar.duzen !== klavyeDuzeni || Date.now() - ustaTuslar.an > 5000) {
+      ustaTuslar = { duzen: klavyeDuzeni, an: Date.now(), liste: new Set(tusUstalikListesi(telemetriOku(localStorage, klavyeDuzeni), klavyeDuzeni)
+        .filter((t) => t.dogru + t.hata >= 20 && t.guven >= 80 && t.dogruluk >= 95).map((t) => t.tus)) };
+    }
+    return !ustaTuslar.liste.has(ch.toLocaleLowerCase('tr-TR'));
+  }
+
   /** "Yardım: Sürekli" iken sıradaki harfin altı, basacak parmağın rengiyle çizilir. */
   function parmakCizgisi(el: HTMLElement, ch: string) {
-    if (yardim !== 'surekli') return;
+    if (!ipucuGorunur(ch)) return;
     const renk = harfRengi(klavyeDuzeni, ch);
     if (!renk) return;
     el.dataset.parmakCizgisi = '';
@@ -915,7 +937,7 @@ if (root) {
       else if (tanim) elParmakIpucu.textContent = asama === 1 ? tus : `${tus} · Parmak: ${PARMAK_ADLARI[tanim.parmak]}`;
     };
     if (yardim !== 'bekleyince') {
-      goster(yardim === 'kapali' ? 0 : 2);
+      goster(yardim === 'kapali' || (yardim === 'azalarak' && !ipucuGorunur(nextChar)) ? 0 : 2);
       return;
     }
     goster(0);
@@ -1825,7 +1847,7 @@ if (root) {
             if (ci === aktifYazilan.length) parmakCizgisi(chSpan, w[ci]);
             span.append(chSpan);
           }
-        } else if (yardim === 'surekli' && aktifYazilan.length < w.length) {
+        } else if ((yardim === 'surekli' || yardim === 'azalarak') && aktifYazilan.length < w.length) {
           // Yalnız sıradaki harfin altı çizilir; yazılanların görünümü değişmez.
           const siradaki = document.createElement('span');
           siradaki.textContent = w[aktifYazilan.length];
@@ -2357,6 +2379,7 @@ if (root) {
       metinIdx: ozelHamMetin === null ? aktifMetinIdx : undefined,
       metin: metinAd,
       sure: sureSaniye,
+      gecenSn: aktifGecenSnAl(),
       net: sonuc.netKelime,
       dogru: sonuc.dogruKelime,
       hatali: sonuc.hataliKelime,

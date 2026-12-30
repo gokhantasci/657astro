@@ -19,9 +19,8 @@ test('sıralama adı sıfat, isim ve numaradan seçilir', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/on-parmak-app/');
   const pencere = page.getByRole('dialog', { name: 'Sıralama adınızı seçin' });
-  await expect(pencere.locator('[data-ml-ad-onizleme]')).toHaveText('Usta Baykuş 82');
-  await pencere.getByRole('button', { name: 'Şimdilik geç' }).click();
-  await page.reload();
+  // İlk kez gelen doğrudan yazmaya başlar; ad penceresi “Hemen dene” kutusunun önüne çıkmaz.
+  await expect(page.locator('[data-hd-giris]')).toBeVisible();
   const etiket = page.locator('[data-ml-kimlik]').first();
   await expect(etiket).toContainText('Usta Baykuş 82');
   await expect(pencere).toBeHidden();
