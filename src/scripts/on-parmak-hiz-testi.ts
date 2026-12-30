@@ -75,7 +75,7 @@ const esc = (v: unknown) =>
 import { sinavAyari } from '../lib/onparmak-sinav-ayari';
 import { elRehberi } from './on-parmak-eller';
 import { sahneOlustur } from '../lib/onparmak-sahne';
-import { tekrarBolumu, type Kare } from '../lib/onparmak-tekrar-video';
+import { hizala, netHiz, standartNotu, tekrarBolumu, type Kare } from '../lib/onparmak-tekrar-video';
 import { metinAlaniAyarla } from '../lib/onparmak-metin-alani';
 const root = document.querySelector<HTMLElement>('[data-op-hiz-root]');
 if (root) {
@@ -996,7 +996,7 @@ if (root) {
         <div class="op-ph"><h2 class="ht-sonuc-baslik" tabindex="-1" data-ht-result-heading>${run.odakTekrari ? 'Hatalı Kelime Tekrarı Sonucu' : 'Hız Testi Sonucu'}</h2><small>${state.kb.toUpperCase()} Klavye · ${esc(stilEtiketi(st))}</small></div>
         <div style="padding:18px 20px;display:grid;gap:14px">
           <div class="ht-sonuc-metrikler">
-            <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Net Kelime/Dk</small><strong style="display:block;font-size:24px;color:var(--op-heading)">${m.wpm}</strong></div>
+            <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Net Kelime/Dk</small><strong style="display:block;font-size:24px;color:var(--op-heading)">${run.target ? netHiz(hizala(run.target, m.typedText).dogruKelime, m.sec * 1000) : m.wpm}</strong>${run.target ? `<small style="display:block;font-size:11px;color:var(--op-muted)">${standartNotu(m.wpm)}</small>` : ''}</div>
             <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Ham Kelime/Dk</small><strong style="display:block;font-size:24px;color:var(--op-heading)">${m.rawWpm}</strong></div>
             <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Karakter/Dk</small><strong style="display:block;font-size:24px;color:var(--op-heading)">${m.cpm}</strong></div>
             <div style="padding:12px;border:1px solid var(--op-line);border-radius:6px;text-align:center"><small>Doğruluk</small><strong data-ht-res-acc style="display:block;font-size:24px;color:var(--op-heading)">${m.acc === null ? '—' : `%${m.acc}`}</strong></div>

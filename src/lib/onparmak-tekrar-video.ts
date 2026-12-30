@@ -47,6 +47,10 @@ export function hizala(hedef: string, yazilan: string) {
   return { durum, imlec, dogru, yanlis, dogruKelime, yanlisKelime };
 }
 
+/** Dakikada doğru yazılan gerçek kelime sayısı. */
+export const netHiz = (dogruKelime: number, sureMs: number) => Math.round(dogruKelime * 60000 / Math.max(1000, sureMs));
+export const standartNotu = (wpm: number) => `(5 vuruş = 1 kelime standardına göre ${wpm})`;
+
 /** Özet: süre, sayılar ve son 3 saniyedeki ilerlemeden eşit aralıklı hız eğrisi (karakter/dk). */
 export function ozetle(d: Tekrar): Ozet {
   if (d.ozet) return d.ozet;
@@ -89,7 +93,7 @@ function grafikCiz(c: CanvasRenderingContext2D, o: Ozet, tema: ReturnType<typeof
   c.beginPath(); c.arc(px(yer), py(simdi), 12, 0, Math.PI * 2); c.fill();
   c.shadowBlur = 0; c.fillStyle = tema.yazi; c.font = '700 28px "Red Hat Text", system-ui, sans-serif';
   c.textAlign = px(yer) > x + w - 130 ? 'right' : px(yer) < x + 130 ? 'left' : 'center';
-  c.fillText(`${Math.round(simdi)} karakter/dk`, px(yer), py(simdi) - 22);
+  c.fillText(`${Math.round(simdi)} karakter/dk`, px(yer), y + 14);
   c.restore();
 }
 
@@ -102,10 +106,13 @@ function sonucCiz(c: CanvasRenderingContext2D, d: Tekrar, o: Ozet, tema: ReturnT
   c.fillStyle = tema.soluk; c.font = '700 40px "Red Hat Text", system-ui, sans-serif';
   c.fillText('SONUÇ', 540, 700);
   c.fillStyle = tema.vurgu; c.font = '800 260px "Red Hat Text", system-ui, sans-serif';
-  c.fillText(String(d.wpm), 540, 960);
-  c.fillStyle = tema.yazi; c.font = '600 46px "Red Hat Text", system-ui, sans-serif';
-  c.fillText('kelime/dk', 540, 1030);
   const sn = Math.round(o.sure / 1000);
+  // Büyük sayı gerçekten doğru yazılan kelimedir; 5 vuruş standardı altında küçük verilir.
+  c.fillText(String(netHiz(o.dogruKelime, o.sure)), 540, 960);
+  c.fillStyle = tema.yazi; c.font = '600 46px "Red Hat Text", system-ui, sans-serif';
+  c.fillText('net kelime/dk', 540, 1030);
+  c.fillStyle = tema.soluk; c.font = '600 32px "Red Hat Text", system-ui, sans-serif';
+  c.fillText(standartNotu(d.wpm), 540, 1085);
   const satir: [string, string][] = [
     ['Doğru kelime', String(o.dogruKelime)],
     ['Yanlış kelime', String(o.yanlisKelime)],
@@ -419,6 +426,6 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?
   }
   paylas.onclick = async () => {
     if (!dosya) return;
-    try { await navigator.share({ files: [dosya], text: `${d.wpm} kelime/dk · onparmak.657.com.tr` }); } catch { /* kullanıcı vazgeçti */ }
+    try { await navigator.share({ files: [dosya], text: `${netHiz(ozetle(d).dogruKelime, ozetle(d).sure)} net kelime/dk ${standartNotu(d.wpm)} · onparmak.657.com.tr` }); } catch { /* kullanıcı vazgeçti */ }
   };
 }

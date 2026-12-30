@@ -367,3 +367,12 @@ test('ek ve adli kalıp çalışmaları; sıradaki harfin altında parmak rengi'
   await expect(page.locator('[data-op-yontem="turkce-ekler"]')).toHaveText('Türkçe Ekler');
   await expect(page.locator('[data-op-yontem="adli-kaliplar"]')).toHaveText('Adli Yazı Kalıpları');
 });
+
+test('hemen dene sonucu net kelimeyi öne alır, 5 vuruş standardını parantezde verir', async ({ page }) => {
+  await page.route('**/_657-servis/api/**', route => route.fulfill({ json: { id: 'x' } }));
+  await page.goto('/on-parmak-app/');
+  const kutu = page.locator('[data-hd]');
+  const hedef = (await kutu.locator('[data-hd-hedef]').textContent())!;
+  await kutu.locator('[data-hd-giris]').fill(hedef);
+  await expect(kutu.locator('[data-hd-durum]')).toContainText(/net kelime \(5 vuruş = 1 kelime standardına göre \d+\)/);
+});

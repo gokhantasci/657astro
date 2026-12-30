@@ -48,7 +48,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
 
 <script>
   import { sahneOlustur } from '../lib/onparmak-sahne';
-  import { hizala, tekrarBolumu, type Kare } from '../lib/onparmak-tekrar-video';
+  import { hizala, netHiz, standartNotu, tekrarBolumu, type Kare } from '../lib/onparmak-tekrar-video';
   import { metinHazirla } from '../lib/klavye-degerlendirme';
   import { kronometreSesiCal, sesProfiliKaydet, sesProfiliOku, tusVurusSesiCal, yeniYaziSesi } from '../lib/onparmak-ses';
   import { tercihKaydet, tercihOku } from '../lib/onparmak-depo';
@@ -117,7 +117,9 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
       const dogruluk = Math.max(0, Math.round(100 * (1 - yanlis / Math.max(1, vurus))));
       giris.disabled = true; sahneKap.hidden = true; eylem.hidden = false;
       try { localStorage.setItem(BITTI, '1'); } catch {}
-      durum.textContent = `Dakikada ${wpm} kelime, %${dogruluk} doğruluk.`;
+      const not = document.createElement('small');
+      not.textContent = ` ${standartNotu(wpm)}`;
+      durum.replaceChildren(`Dakikada ${netHiz(hizala(hedef, v).dogruKelime, gecen)} net kelime`, not, `, %${dogruluk} doğruluk.`);
       siraGoster(v, gecen / 1000);
       onerileriGoster(wpm, dogruluk);
       const son = giris.value;
