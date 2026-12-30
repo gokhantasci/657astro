@@ -18,6 +18,16 @@ export const HEDEF_EGZERSIZLER = {
     { ad: 'Saat', metin: '08:05 09:30 10:45 12:00 14:25 16:50 17:15' },
     { ad: 'Dosya numarası ve cümle', metin: '2026/154 sayılı dosya 05.12.2026 günü saat 09:30 için planlandı.' },
   ] },
+  'turkce-ekler': { ad: 'Türkçe Ekler', aciklama: 'Sık eklerin tuş sırasını tek hareket gibi yazmayı çalış.', seviyeler: [
+    { ad: 'Çoğul ve durum ekleri', metin: 'dosyalar dosyaları dosyalarda dosyalardan kararların kararlarına belgelerin belgelerde evraklardan tutanaklara' },
+    { ad: 'Fiil ekleri', metin: 'yapılmasına yapıldığı yapılacağı edilmesine edildiği verilmesini verildiği alınarak alınması istenmiştir bulunmaktadır' },
+    { ad: 'Uzun ek zincirleri', metin: 'görevlendirilmesine değerlendirildiğinde gerçekleştirilemeyeceği anlaşılmaktadır kesinleştirilmesinden yükümlülüklerini' },
+  ] },
+  'adli-kaliplar': { ad: 'Adli Yazı Kalıpları', aciklama: 'Kararlarda ve yazışmalarda sık geçen ifadeleri bütün olarak çalış.', seviyeler: [
+    { ad: 'Kısa kalıplar', metin: 'gereği düşünüldü, karar verildi, dosya incelendi, iş bu dava, yukarıda açıklanan nedenlerle, usul ve yasaya uygun' },
+    { ad: 'Dava ve talep', metin: 'davacı vekili dava dilekçesinde özetle; davalı vekili cevap dilekçesinde; davanın reddine karar verilmesini talep etmiştir.' },
+    { ad: 'Hüküm cümleleri', metin: 'Davanın kabulüne, yargılama giderlerinin davalıdan alınarak davacıya verilmesine, gerekçeli kararın taraflara tebliğine,' },
+  ] },
   'sol-el': { ad: 'Sol El Kontrolü', aciklama: 'Seçtiğin klavye düzeninde sol el tuşlarıyla kelime ve geçiş çalış.' },
   'sag-el': { ad: 'Sağ El Kontrolü', aciklama: 'Seçtiğin klavye düzeninde sağ el tuşlarıyla kelime ve geçiş çalış.' },
 } as const;

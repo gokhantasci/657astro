@@ -51,6 +51,12 @@ export function tusBul(duzen: KlavyeDuzeni, ch: string): Tus | undefined {
   return tusYerlesimi(duzen).find(t => !t.ek && t.ch === temel);
 }
 
+/** Harfi basan parmağın rengi; klavyede olmayan karakterde boş döner. */
+export function harfRengi(duzen: KlavyeDuzeni, ch: string): string {
+  const tus = tusBul(duzen, ch);
+  return tus ? parmakTemasi(temaSec(), tus.parmak).vurgu : '';
+}
+
 /** Verilen karakter için parmak uçlarının hedef konumu; diğerleri temel sırada bekler. */
 export function hedefPoz(duzen: KlavyeDuzeni, ch: string): Poz {
   const temel = tusYerlesimi(duzen).filter(t => !t.ek && t.y === 2);

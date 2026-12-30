@@ -8,7 +8,7 @@ import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
 import { canliSinavBagla } from './canli-sinav';
 import { gunlukKelimeSay, gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
 import { konus, sus, sesSeciciKur } from '../lib/onparmak-dikte-ses';
-import { sahneOlustur } from '../lib/onparmak-sahne';
+import { harfRengi, sahneOlustur } from '../lib/onparmak-sahne';
 import { tekrarBolumu, type Ekran, type Kare } from '../lib/onparmak-tekrar-video';
 import { SIRALAMA_SURELERI, siralamaSuresiniSec, sureAdi, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
 import { platformSayacYenile } from './platform-sayac';
@@ -873,6 +873,15 @@ if (root) {
     // Sitenin tek klavyesi: tekrar ve videoyla aynı klavye ve el çizimi.
     sahne = sahneOlustur(elSanalKlavye, klavyeDuzeni);
     siradakiTusuVurgula();
+  }
+
+  /** "Yardım: Sürekli" iken sıradaki harfin altı, basacak parmağın rengiyle çizilir. */
+  function parmakCizgisi(el: HTMLElement, ch: string) {
+    if (yardim !== 'surekli') return;
+    const renk = harfRengi(klavyeDuzeni, ch);
+    if (!renk) return;
+    el.dataset.parmakCizgisi = '';
+    el.style.borderBottom = `3px solid ${renk}`;
   }
 
   function siradakiTusuVurgula() {
@@ -1795,8 +1804,15 @@ if (root) {
             } else if (ci === aktifYazilan.length && gorunumModu === 'satirici') {
               chSpan.className = 'op-ch--cur';
             }
+            if (ci === aktifYazilan.length) parmakCizgisi(chSpan, w[ci]);
             span.append(chSpan);
           }
+        } else if (yardim === 'surekli' && aktifYazilan.length < w.length) {
+          // Yalnız sıradaki harfin altı çizilir; yazılanların görünümü değişmez.
+          const siradaki = document.createElement('span');
+          siradaki.textContent = w[aktifYazilan.length];
+          parmakCizgisi(siradaki, w[aktifYazilan.length]);
+          span.append(w.slice(0, aktifYazilan.length), siradaki, w.slice(aktifYazilan.length + 1));
         } else {
           span.textContent = w;
         }

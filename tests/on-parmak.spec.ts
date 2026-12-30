@@ -358,3 +358,12 @@ test('hemen dene: ses, imla ve klavye seçimi; bitince sıra, ortalama ve öneri
   await expect(kutu.locator('[data-hd-sira]')).toContainText('dakikada 24 doğru kelime');
   await expect(kutu.getByRole('heading', { name: 'Sizin için çalışma önerileri' })).toBeVisible();
 });
+
+test('ek ve adli kalıp çalışmaları; sıradaki harfin altında parmak rengi', async ({ page }) => {
+  await page.goto('/on-parmak-app/sinav/?grup=pgm-2026&metin=1&sure=30&mod=imlasiz&klavye=f&baslat=1');
+  await page.locator('[data-op-tamekran-onay] [data-op-modal-calisma-btn]').click();
+  const cizgi = page.locator('[data-op-hedef] [data-parmak-cizgisi]');
+  await expect(cizgi).toHaveCount(1);
+  await expect(page.locator('[data-op-yontem="turkce-ekler"]')).toHaveText('Türkçe Ekler');
+  await expect(page.locator('[data-op-yontem="adli-kaliplar"]')).toHaveText('Adli Yazı Kalıpları');
+});
