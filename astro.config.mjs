@@ -22,7 +22,8 @@ export default defineConfig({
  site: 'https://657.com.tr',
  base: process.env.BASE_PATH || '/',
  output: 'static',
- trailingSlash: 'always',
+ // Servis uçları eğik çizgisizdir; yerel deneme kipinde yönlendirme kapatılır.
+ trailingSlash: process.env.YEREL_SERVIS ? 'ignore' : 'always',
  build: { format: 'directory', inlineStylesheets: 'auto' },
  devToolbar: { enabled: false },
  // Dosya araçlarının gecikmeli importları sonradan yeniden optimizasyon başlatmasın.
