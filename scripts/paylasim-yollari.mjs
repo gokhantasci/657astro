@@ -263,7 +263,7 @@ export function devMiddlewareKur(server) {
         }
 
         // 3. Eksik trailing-slash isteklerini tamamla (Astro dev 404 yerine sitemizin sayfasına veya özel 404 sayfasına yönlendir)
-        const isViteInternal = yol.startsWith('/@') || yol.startsWith('/__') || yol.startsWith('/src/') || yol.startsWith('/node_modules/');
+        const isViteInternal = yol.startsWith('/@') || yol.startsWith('/__') || yol.startsWith('/src/') || yol.startsWith('/node_modules/') || (!!process.env.YEREL_SERVIS && yol.startsWith('/_657-servis/'));
         if (!isViteInternal && !yol.endsWith('/') && !/\.[a-z0-9]{1,8}$/i.test(yol)) {
           res.statusCode = 301;
           res.setHeader('Location', yol + '/' + (sorgu ? '?' + sorgu : ''));
