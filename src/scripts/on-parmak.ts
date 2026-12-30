@@ -7,7 +7,7 @@ import { yerindeListe } from './arama-konumu';
 import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
 import { canliSinavBagla } from './canli-sinav';
 import { gunlukKelimeSay, gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
-import { konus, sus, sesSeciciKur } from '../lib/onparmak-dikte-ses';
+import { konus, sus, sesSeciciKur, hazirSesSecili } from '../lib/onparmak-dikte-ses';
 import { harfRengi, sahneOlustur } from '../lib/onparmak-sahne';
 import { netHiz, hizala, tekrarBolumu, type Ekran, type Kare } from '../lib/onparmak-tekrar-video';
 import { SIRALAMA_SURELERI, siralamaSuresiniSec, sureAdi, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
@@ -433,6 +433,7 @@ if (root) {
   let sinavTamEkran = true;
 
   let tamKaynakMetin = '';
+  let hamKaynakMetin = '';
   let bloklar: string[] = [];
   let aktifBlokIdx = 0;
   // Süre dolmadan metin biterse aynı metin baştan eklenir; `tur` kaçıncı kez yazıldığını tutar.
@@ -983,18 +984,34 @@ if (root) {
     sus();
   }
 
+  /** Seslendirilecek kelimeler: imlasız yazımda da kayıtlar özgün metinden bulunur. */
+  function okunacakKelimeler(): string[] {
+    const ozgun = hamKaynakMetin.split(/\s+/).filter(Boolean);
+    const hazirlanan = tamKaynakMetin.split(/\s+/);
+    const ayni = ozgun.length === hazirlanan.length && hedefKelimeler.every((k, i) => k === hazirlanan[i]);
+    return ayni ? ozgun.slice(0, hedefKelimeler.length) : hedefKelimeler;
+  }
+
   function dikteSonrakiParcaOku(baslangicIdx?: number) {
     if (!hedefKelimeler.length) return;
     if (dikteBeklemeId !== null) {
       window.clearTimeout(dikteBeklemeId);
       dikteBeklemeId = null;
     }
-    const hedefBaslangic = baslangicIdx !== undefined ? Math.max(0, baslangicIdx) : dikteOkunanIdx;
+    let hedefBaslangic = baslangicIdx !== undefined ? Math.max(0, baslangicIdx) : dikteOkunanIdx;
     if (hedefBaslangic >= hedefKelimeler.length) return;
 
     const canliDks = durum === 'calisiyor' ? canliMetrikleriGuncelle().dks : 0;
     const tempo = hesaplaDikteTempo(dikteAyar, canliDks);
-    const parca = dikteSonrakiParca(hedefKelimeler, hedefBaslangic, tempo.hedefDbk);
+    const okunacak = okunacakKelimeler();
+    // Hazır kayıtlar metin başından üçer kelimeliktir (45 DBK kuralı); başlangıç parça sınırına çekilir.
+    const hazir = hazirSesSecili();
+    if (hazir) {
+      let sinir = 0;
+      for (let p = dikteSonrakiParca(okunacak, 0, 45); p.sonrakiIdx <= hedefBaslangic; p = dikteSonrakiParca(okunacak, sinir, 45)) sinir = p.sonrakiIdx;
+      hedefBaslangic = sinir;
+    }
+    const parca = dikteSonrakiParca(okunacak, hedefBaslangic, hazir ? 45 : tempo.hedefDbk);
     if (!parca.metin) return;
 
     dikteOturumNo++;
@@ -1171,6 +1188,7 @@ if (root) {
       bilgi = `${grup.baslik} · ${metinEtiketi(oge, aktifMetinIdx, ham)} (${oge.k} kelime)`;
     }
     tamKaynakMetin = metinHazirla(ham, yazimModu);
+    hamKaynakMetin = ham;
     bloklar = bloklaraBol(tamKaynakMetin, 15);
     aktifBlokIdx = 0;
     blokGecmisiYazilan = [];

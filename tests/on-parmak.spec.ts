@@ -376,3 +376,17 @@ test('hemen dene sonucu net kelimeyi öne alır, 5 vuruş standardını parantez
   await kutu.locator('[data-hd-giris]').fill(hedef);
   await expect(kutu.locator('[data-hd-durum]')).toContainText(/net kelime \(5 vuruş = 1 kelime standardına göre \d+\)/);
 });
+
+test('sesli dikte hazır kaydı parça parça ister ve imlasız modda aynı dosyayı bulur', async ({ page }) => {
+  const istek: string[] = [];
+  await page.route('**/_dikte-ses/**', (r) => { istek.push(r.request().url().split('/').pop()!); return r.fulfill({ status: 404 }); });
+  for (const mod of ['imlali', 'imlasiz']) {
+    await page.goto(`/on-parmak-app/sinav/?yontem=dikte&mod=${mod}`);
+    await expect(page.locator('[data-op-hedef]')).not.toBeEmpty();
+    const once = istek.length;
+    await page.locator('[data-op-giris]').pressSequentially('a');
+    await expect.poll(() => istek.length).toBeGreaterThan(once);
+  }
+  expect(istek[0]).toMatch(/^[0-9a-f]{16}\.mp3$/);
+  expect(istek.at(-1)).toBe(istek[0]);
+});

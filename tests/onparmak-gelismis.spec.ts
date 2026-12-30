@@ -173,6 +173,8 @@ test('dikte tempo birimi parça bölme ve kişiye uyarlı bekleme kurallarını 
 test('/arsiv/ dikte modu kişiye uyarlı parçalar halinde okur, kullanıcıyı bekler ve tempo ayarını korur', async ({ page }) => {
   await mockOnParmakApi(page);
   await page.addInitScript(() => {
+    // Bu test cihaz sesini ölçer; hazır spiker kaydı seçili olmasın.
+    localStorage.setItem('657:onparmak:dikte-ses', 'cihaz');
     const okunanlar: Array<{ text: string; rate: number }> = [];
     (window as any).__dikteOkunanlar = okunanlar;
     (window as any).SpeechSynthesisUtterance = function (this: any, text: string) {
