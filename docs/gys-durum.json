@@ -2,27 +2,27 @@
   "tarih": "2026-12-30",
   "testNotu": null,
   "toplam": {
-    "toplam": 39472,
-    "aktif": 18413,
-    "pasif": 21059,
+    "toplam": 39475,
+    "aktif": 18410,
+    "pasif": 21065,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18413
+    "benzersizAktif": 18410
   },
   "paketDogrulama": {
-    "aktif": 18413,
-    "kaynakSha256": "7ca53e426be7c43d6b48ca21508f3ce4ac3e09dd214f19e0d677d24df7d19e80",
-    "paketSha256": "7ca53e426be7c43d6b48ca21508f3ce4ac3e09dd214f19e0d677d24df7d19e80"
+    "aktif": 18410,
+    "kaynakSha256": "4e79e2cbe3bf4117d1fb49d7fbe3330f868fedb75c1455e4ee3c1c589def7faa",
+    "paketSha256": "4e79e2cbe3bf4117d1fb49d7fbe3330f868fedb75c1455e4ee3c1c589def7faa"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1109,
     "(belirtilmemiş)": 1592,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 1583,
-    "sistemde-tekrar": 444,
+    "puanlama-bekliyor": 1593,
+    "sistemde-tekrar": 555,
     "kapsam-disi": 170,
-    "yeniden-inceleme-bekliyor": 590,
+    "yeniden-inceleme-bekliyor": 588,
     "tekrar": 2,
-    "ham-kaynak-resmi-dogrulama-bekliyor": 14231,
+    "ham-kaynak-resmi-dogrulama-bekliyor": 14118,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 33,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
@@ -191,6 +191,16 @@
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "puanlama-bekliyor": 40
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-6245.json",
+      "toplam": 3,
+      "aktif": 0,
+      "pasif": 3,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 3
       }
     },
     {
@@ -615,14 +625,14 @@
     {
       "dosya": "gys-sorular-eh-mali-ihale.json",
       "toplam": 476,
-      "aktif": 468,
-      "pasif": 8,
+      "aktif": 465,
+      "pasif": 11,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 4,
         "aciklama-yer-tutucu-incelemede": 1,
-        "denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda": 1,
-        "puanlama-bekliyor": 2
+        "puanlama-bekliyor": 5,
+        "denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda": 1
       }
     },
     {
@@ -725,11 +735,10 @@
       "pasif": 14199,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "ham-kaynak-resmi-dogrulama-bekliyor": 14131,
-        "puanlama-bekliyor": 10,
+        "ham-kaynak-resmi-dogrulama-bekliyor": 14018,
+        "puanlama-bekliyor": 14,
         "guncel-mevzuatla-celisiyor": 3,
-        "sistemde-tekrar": 30,
-        "yeniden-inceleme-bekliyor": 2,
+        "sistemde-tekrar": 141,
         "kapsam-disi-2828-dogrulama-bekliyor": 23
       }
     },

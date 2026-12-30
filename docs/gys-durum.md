@@ -6,23 +6,23 @@ Son üretim: 2026-12-30
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **39472**
-- Benzersiz etkin soru kimliği: **18413**
-- Aktif (`pasif` değil): **18413**
-- Pasif (karantina/bekleyen dâhil): **21059**
+- Toplam kayıt (dosyalar arası kopya dahil): **39475**
+- Benzersiz etkin soru kimliği: **18410**
+- Aktif (`pasif` değil): **18410**
+- Pasif (karantina/bekleyen dâhil): **21065**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18413 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18410 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
 | pasifNeden | Adet |
 |---|---|
-| `ham-kaynak-resmi-dogrulama-bekliyor` | 14231 |
+| `ham-kaynak-resmi-dogrulama-bekliyor` | 14118 |
+| `puanlama-bekliyor` | 1593 |
 | `(belirtilmemiş)` | 1592 |
-| `puanlama-bekliyor` | 1583 |
 | `guven-esigi-altinda` | 1109 |
-| `yeniden-inceleme-bekliyor` | 590 |
-| `sistemde-tekrar` | 444 |
+| `yeniden-inceleme-bekliyor` | 588 |
+| `sistemde-tekrar` | 555 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
 | `kapsam-disi` | 170 |
@@ -121,6 +121,7 @@ Son üretim: 2026-12-30
 | `gys-sorular-aktarim-5271-cmk.json` | 7 | 0 | 7 | 0 |
 | `gys-sorular-aktarim-5302.json` | 99 | 0 | 99 | 0 |
 | `gys-sorular-aktarim-5393.json` | 40 | 0 | 40 | 0 |
+| `gys-sorular-aktarim-6245.json` | 3 | 0 | 3 | 0 |
 | `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
 | `gys-sorular-aktarim-657.json` | 2 | 0 | 2 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
@@ -158,7 +159,7 @@ Son üretim: 2026-12-30
 | `gys-sorular-eh-eksik-dersler.json` | 756 | 492 | 264 | 0 |
 | `gys-sorular-eh-genelge.json` | 1759 | 948 | 811 | 0 |
 | `gys-sorular-eh-magdur-aile.json` | 1902 | 1632 | 270 | 0 |
-| `gys-sorular-eh-mali-ihale.json` | 476 | 468 | 8 | 0 |
+| `gys-sorular-eh-mali-ihale.json` | 476 | 465 | 11 | 0 |
 | `gys-sorular-eh-ortak.json` | 1984 | 1771 | 213 | 0 |
 | `gys-sorular-eh-tebligat.json` | 201 | 93 | 108 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 372 | 71 | 0 |

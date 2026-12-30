@@ -7754,31 +7754,34 @@
     "kanun": "4734",
     "bolum": "6245:harcirah",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-06",
+    "tur": "vaka",
+    "surum": "2026-12-30",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "6245 m. 2",
+    "madde": "6245 sayılı Harcırah Kanunu Ek Madde 2",
     "maddeler": [
       {
         "kanun": "6245",
-        "madde": "2"
+        "madde": "Ek Madde 2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
+    "kaynak": "6245 sayılı Harcırah Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
-    "mevzuatAlinti": "Madde 2 – Reisicumhurun memleket iç ve dışındaki seyahatleri dolayısiyle vâkı bilcümle masrafları bu kanun hükümlerine tabi tutulmaksızın ödenir.",
-    "soru": "6245 sayılı Harcırah Kanunu’na göre; düzenleyici ve denetleyici kurumlarda mevzuatı uyarınca \"inceleme, denetim veya soruşturma\" göreviyle memuriyet mahalli dışına gönderilenlere, konaklama gideri olarak ödenecek tutarın tavan sınırı nedir?",
+    "mevzuatAlinti": "Bu kurumların personelinden mevzuatı uyarınca inceleme, ön araştırma, denetim veya soruşturma göreviyle yetkili olanların, bu görevleri nedeniyle memuriyet mahalli dışına yurt içi geçici görevlendirmelerinde 33 üncü maddenin (b) fıkrası hükümleri uygulanır.\nBu kurumların başkan ve üyeleri ile personelinden memuriyet mahalli dışına yapılan yurt içi geçici görevlendirilmelerinde, konaklama gideri için ödedikleri ücretleri belgelendirenlere, belge bedelini aşmamak ve 33 üncü maddenin (a) fıkrasına göre müstahak oldukları gündelik tutarının, ikinci fıkra kapsamındaki görevlendirmelerde beş katını, diğerlerinde dört katını geçmemek üzere görevlendirme süresince konaklama gideri ödenir.",
+    "soru": "Düzenleyici ve denetleyici bir kurumda ön araştırma yetkisi olan personel ön araştırma için memuriyet mahalli dışında geçici olarak görevlendirilmiştir. Yurt içindeki bu görevde hesaplamaya esas gündelik 800 TL, bir gecelik konaklama faturası 4.600 TL’dir.\n\n**6245 sayılı Harcırah Kanunu’na göre bu gece için ödenebilecek __en yüksek__ konaklama gideri ne kadardır?**",
     "dogru": [
-      "Müstahak oldukları gündelik tutarının 5 katı."
+      "4.000 TL"
     ],
     "yanlis": [
-      "Müstahak oldukları gündelik tutarının 2 katı.",
-      "Müstahak oldukları gündelik tutarının 3 katı.",
-      "Müstahak oldukları gündelik tutarının 4 katı.",
-      "Müstahak oldukları gündelik tutarının 10 katı."
+      "3.200 TL",
+      "3.800 TL",
+      "4.600 TL",
+      "4.800 TL"
     ],
-    "aciklama": "İlgili madde: Ek Madde 2.\nİlgili mevzuat hükmü: \"...gündelik tutarının, ikinci fıkra kapsamındaki görevlendirmelerde (denetim/soruşturma) beş katını, diğerlerinde dört katını geçmemek üzere..\nkonaklama gideri ödenir.\"\nNeden doğru: Üst kurullar (SPK, BDDK, RTÜK vb.) için harcırah kanununa eklenen bu madde ile özel bir konaklama tavanı belirlenmiştir .\nEğer görev denetim veya soruşturma amaçlı ise konaklama bedeli gündeliğin 5 katına kadar çıkabilir; genel görevlendirmelerde ise bu sınır 4 katıdır .\nNerede karışır: Madde 33/d'deki genel kural (gündeliğin tamamı kadar ödeme) ile karıştırılmamalıdır .\nÜst kurullar için bu sınır çok daha geniştir (4 veya 5 kat) .\nAklında kalsın: Üst Kurul Denetçisi konaklama tavanı = 5 Kat; Diğer personel = 4 Kat.\n---.",
-    "guven": 94
+    "aciklama": "6245 sayılı Harcırah Kanunu’nun ek 2. maddesi ön araştırma görevi için belgelenen gideri gündeliğin beş katıyla sınırlar. Beş günlük tutar 4.000 TL olduğundan fatura bu miktara kadar karşılanır. Dört kat üzerinden bulunan 3.200 TL diğer görevlendirmelerin sınırıdır.",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6245.json",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   },
   {
     "id": "eh-adl-09193",
@@ -8765,31 +8768,34 @@
     "kanun": "4734",
     "bolum": "6245:harcirah",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-06",
+    "tur": "vaka",
+    "surum": "2026-12-30",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "6245 m. 2",
+    "madde": "6245 sayılı Harcırah Kanunu Ek Madde 2",
     "maddeler": [
       {
         "kanun": "6245",
-        "madde": "2"
+        "madde": "Ek Madde 2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
+    "kaynak": "6245 sayılı Harcırah Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
-    "mevzuatAlinti": "Madde 2 – Reisicumhurun memleket iç ve dışındaki seyahatleri dolayısiyle vâkı bilcümle masrafları bu kanun hükümlerine tabi tutulmaksızın ödenir.",
-    "soru": "6245 sayılı Harcırah Kanunu’nun Ek 2. maddesi kapsamında; düzenleyici ve denetleyici kurumlarda çalışanlardan, memuriyet mahalli dışına \"inceleme, denetim veya soruşturma\" dışında genel bir görevle gönderilenlere ödenecek konaklama bedeli tavanı nedir?",
+    "mevzuatAlinti": "Bu kurumların personelinden mevzuatı uyarınca inceleme, ön araştırma, denetim veya soruşturma göreviyle yetkili olanların, bu görevleri nedeniyle memuriyet mahalli dışına yurt içi geçici görevlendirmelerinde 33 üncü maddenin (b) fıkrası hükümleri uygulanır.\nBu kurumların başkan ve üyeleri ile personelinden memuriyet mahalli dışına yapılan yurt içi geçici görevlendirilmelerinde, konaklama gideri için ödedikleri ücretleri belgelendirenlere, belge bedelini aşmamak ve 33 üncü maddenin (a) fıkrasına göre müstahak oldukları gündelik tutarının, ikinci fıkra kapsamındaki görevlendirmelerde beş katını, diğerlerinde dört katını geçmemek üzere görevlendirme süresince konaklama gideri ödenir.",
+    "soru": "Düzenleyici ve denetleyici bir kurumda denetim yetkisi bulunan görevli, bu kez yalnızca eğitim seminerine katılmak üzere yurt içinde memuriyet mahalli dışına gönderilmiştir. Hesaba esas gündeliği 900 TL, iki gece için ayrı ayrı belgelediği konaklama ücretleri 3.100 TL ve 4.200 TL’dir.\n\n**6245 sayılı Harcırah Kanunu’na göre her gece için ayrı hesap yapıldığında ödenecek konaklama giderleri __sırasıyla__ ne kadardır?**",
     "dogru": [
-      "Gündelik tutarının 4 katı."
+      "3.100 TL ve 3.600 TL"
     ],
     "yanlis": [
-      "Gündelik tutarının 1,5 katı.",
-      "Gündelik tutarının 3 katı.",
-      "Gündelik tutarının 5 katı.",
-      "Gündelik tutarının tamamı (1 katı)."
+      "3.600 TL ve 3.600 TL",
+      "3.100 TL ve 4.200 TL",
+      "3.600 TL ve 4.200 TL",
+      "3.100 TL ve 4.500 TL"
     ],
-    "aciklama": "İlgili madde: Ek Madde 2 - Düzenleyici ve denetleyici kurumlar .\nİlgili mevzuat hükmü: \"...belge bedelini aşmamak..\ngündelik tutarının, ikinci fıkra kapsamındaki görevlendirmelerde (denetim vb.) beş katını, diğerlerinde dört katını geçmemek üzere..\nödenir.\"\nNeden doğru: Üst kurullar için harcırah tavanları esnetilmiştir .\nEğer personel denetim/soruşturma yapıyorsa 5 kata kadar konaklama alabilir; ancak toplantı, seminer veya genel idari görevle gidiyorsa (diğer görevlendirmeler) tavan 4 kat olarak uygulanır .\nNerede karışır: Madde 33/d'deki genel memur kuralı (1 kat) ile üst kurulların bu genişletilmiş yetkisi karıştırılmamalıdır .\nÜst kurullarda asgari tavan 4 kattır .\nAklında kalsın: Üst Kurul: Denetimse 5 kat, değilse 4 kat konaklama hakkı .\n---.",
-    "guven": 87
+    "aciklama": "6245 sayılı Harcırah Kanunu’nun ek 2. maddesine göre seminer görevi için günlük tavan 900 TL’nin dört katı olan 3.600 TL’dir. İlk gece belgelenen 3.100 TL, ikinci gece ise tavan tutarı ödenir. Personelin denetim yetkisi taşıması semineri denetim görevine dönüştürmez.",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6245.json",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   },
   {
     "id": "eh-adl-09223",
@@ -8797,31 +8803,34 @@
     "kanun": "4734",
     "bolum": "6245:harcirah",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-06",
+    "tur": "vaka",
+    "surum": "2026-12-30",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "6245 m. 3",
+    "madde": "6245 sayılı Harcırah Kanunu Ek Madde 3",
     "maddeler": [
       {
         "kanun": "6245",
-        "madde": "3"
+        "madde": "Ek Madde 3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
+    "kaynak": "6245 sayılı Harcırah Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
-    "mevzuatAlinti": "Madde 3 – (Değişik: 11/12/1981-2562/1 md.) Bu Kanunda geçen;",
-    "soru": "6245 sayılı Harcırah Kanunu uyarınca; yurt dışına tedavi amacıyla gönderilen bir sigortalının \"refakatçisine\" yapılacak konaklama ödemesi ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "mevzuatAlinti": "31/5/2006 tarihli ve 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanununun 4 üncü maddesinin birinci fıkrasının (c) bendi kapsamındaki sigortalıların kendileri ve anılan Kanuna göre belirlenecek bakmakla yükümlü oldukları kişilerden, yurt içinde tedavilerinin yapılamaması nedeniyle usulüne uygun olarak tedavi amacıyla yurt dışına gönderilenlerin refakatçilerine, yurt dışında tedavi süresi ile sınırlı olmak üzere ve belgelendirmeleri koşuluyla ödemiş oldukları konaklama bedelleri, 5510 sayılı Kanunun 66 ncı maddesi gereğince Sosyal Güvenlik Kurumunca ödenecek gündeliklere ilave olarak ve anılan Kurum tarafından her bir gün için ödenecek yurt dışı gündelik tutarını geçmemek üzere, ilgililerin görevli oldukları kurumları tarafından ayrıca ödenir.",
+    "soru": "5510 sayılı Kanunun 4/1-c kapsamındaki bir memur, yurt içinde tedavi edilemediği için usulüne uygun biçimde yurt dışına gönderilmiştir. Refakatçi tedavi süresindeki bir gece için 140 avro konaklama gideri belgelemiştir. Sosyal Güvenlik Kurumunun o gün için ödeyeceği yurt dışı gündeliği 100 avrodur.\n\n**6245 sayılı Harcırah Kanunu’na göre gündeliğe ek konaklama ödemesini hangi kurum ne kadar yapar?**",
     "dogru": [
-      "Ödeme, SGK’nın o gün için ödeyeceği yurt dışı gündelik tutarını aşamaz."
+      "Memurun görevli olduğu kurum 100 avro öder."
     ],
     "yanlis": [
-      "Ödeme Sosyal Güvenlik Kurumu (SGK) tarafından doğrudan yapılır.",
-      "Refakatçinin konaklama bedeli sadece 10 günle sınırlı olarak ödenir.",
-      "Refakatçiye hiçbir şekilde konaklama bedeli ödenmez, sadece yol masrafı verilir.",
-      "Ödeme için refakatçinin de memur olması şarttır."
+      "Sosyal Güvenlik Kurumu 100 avro öder.",
+      "Memurun görevli olduğu kurum 140 avro öder.",
+      "Sosyal Güvenlik Kurumu 140 avro öder.",
+      "Memurun görevli olduğu kurum fark olan 40 avroyu öder."
     ],
-    "aciklama": "İlgili madde: Ek Madde 3 - Yurt dışı tedavi refakatçileri .\nİlgili mevzuat hükmü: \"...anılan Kurum (SGK) tarafından her bir gün için ödenecek yurt dışı gündelik tutarını geçmemek üzere, ilgililerin görevli oldukları kurumları tarafından ayrıca ödenir.\"\nNeden doğru: Yurt dışı tedavide refakatçinin konaklama gideri \"personelin kendi kurumu\" tarafından karşılanır .\nAncak bu ödemenin üst sınırı, SGK'nın o kişi için belirlediği yevmiye (gündelik) tutarı kadardır .\nBelge karşılığı ve bu tavanla ödeme yapılır .\nNerede karışır: Ödemeyi SGK'nın yapacağı sanılır .\nOysa SGK sadece gündelik miktarını belirler, fiili ödemeyi memurun kendi dairesi yapar .\nAklında kalsın: Tedavi refakatçisi konaklama = Max SGK gündeliği kadar (Kendi kurumunca ödenir) .\n---.",
-    "guven": 91
+    "aciklama": "6245 sayılı Harcırah Kanunu’nun ek 3. maddesi ek ödemeyi memurun çalıştığı kuruma yükler. Belgeli giderin karşılanabileceği üst sınır o günkü yurt dışı gündeliğidir. Sosyal Güvenlik Kurumunun ödediği gündelik sınırı belirler, 140 avroluk faturanın tamamı karşılanmaz.",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6245.json",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   },
   {
     "id": "eh-adl-09224",

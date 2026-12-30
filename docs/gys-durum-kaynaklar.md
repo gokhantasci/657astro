@@ -4,9 +4,11 @@
 
 Bu dosya, bir ajanın yarım bıraktığı GYS işini başka bir ajanın kaldığı yerden sürdürebilmesi için tutulur.
 Sayılar için önce `docs/gys-durum.md` (otomatik üretilir), ayrıntı ve karar için bu dosya okunur.
-Son güncelleme: 2026-12-30 (Adalet, ihale, mali yönetim ve tebligat)
+Son güncelleme: 2026-12-30 (Adalet, harcırah ve disiplin)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
+
+- 30.12.2026 · Üç harcırah sorusu yeniden yazılıp pasife alındı. 18.410 etkin, 21.065 pasif soru var.
 
 - 30.12.2026 · Etkin paket değişmedi. 18.413 etkin, 21.059 pasif soru var.
 
@@ -240,6 +242,8 @@ Son güncelleme: 2026-12-30 (Adalet, ihale, mali yönetim ve tebligat)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 30.12.2026 · [KS 86641–86653 ve 2596–2597](gys-daimi/2026-12-30-harcirah-disiplin-86641-86653.md) için 15 eski soru puanlandı. 126 harcırah kaydı taşındı. Üç ekleme ve yedi yeniden yazım pasif.
+
 - 30.12.2026 · [KS 86632–86640](gys-daimi/2026-12-30-ihale-mali-tebligat-86632-86640.md) içinde dokuz soru puanlandı. 29 pasif ihale kaydının kapsamı düzeltildi. İki yeni soru ve beş yeniden yazım pasif.
 
 - 30.12.2026 · [KS 86608–86631](gys-daimi/2026-12-30-cte-ihale-86608-86631.md) kapsamında 23 arşiv sorusu puanlandı. Beş ekleme ve dört yeniden yazım pasif. KS 86605–86607 teyit edildi.
@@ -464,6 +468,8 @@ Son güncelleme: 2026-12-30 (Adalet, ihale, mali yönetim ve tebligat)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 30.12.2026 · KS 86654 ortak derslerle devam et. 86682’de 5275 başlıyor. 15 harcırah kaydı, 86647 genelgesi, 86611 tanımı ve 86553–86580 bekliyor.
 
 - 30.12.2026 · KS 86641 sosyal güvenlik prim borcu belgesinden devam et. 2596 ve 2597 karma öncülleri, KS 86611 geniş tanımı ve 86553–86580 ortak dersleri bekliyor.
 
@@ -696,6 +702,8 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve genel doğrulama hataları değişmedi. Merkezi denetim bağlantısı kurulamadı, alternatif araç onay gerektirdi.
 
 - 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve genel doğrulama hataları değişmedi. Merkezi denetim bağlantısı kurulamadı, alternatif araç onay gerektirdi.
 

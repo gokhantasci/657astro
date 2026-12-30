@@ -1,0 +1,120 @@
+[
+ {
+  "id": "akt-6245-0001",
+  "kanun": "6245",
+  "bolum": "6245:harcirah",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "6245 sayılı Harcırah Kanunu m. 7",
+  "maddeler": [
+   {
+    "kanun": "6245",
+    "madde": "7"
+   }
+  ],
+  "soru": "Gündelikle çalışan ve ödenek almayan bir hizmetlinin günlük ücreti 1.000 TL’dir. Hesaplamada kullanılabilecek en yakın memur aylıkları 28.000 ve 31.000 TL’dir. İki aylığa göre bulunan harcırah da dördüncü derecedeki memura verilen tutarı aşmaktadır.\n\n**6245 sayılı Harcırah Kanunu’na göre hesapta hangi aylık esas alınır ve ödeme hangi sınırda kalır?**",
+  "dogru": [
+   "31.000 TL esas alınır, dördüncü derece sınırı uygulanır."
+  ],
+  "yanlis": [
+   "28.000 TL esas alınır, dördüncü derece sınırı uygulanır.",
+   "30.000 TL esas alınır, dördüncü derece sınırı uygulanır.",
+   "31.000 TL esas alınır, hesaplanan harcırahın tamamı ödenir.",
+   "28.000 TL esas alınır, hesaplanan harcırahın tamamı ödenir."
+  ],
+  "aciklama": "6245 sayılı Harcırah Kanunu’nun 7. maddesinde gündeliğin otuz katı karşılaştırma tutarıdır. 30.000 TL’ye daha yakın olan 31.000 TL üzerinden hesap yapılır. Ödenek istisnası bulunmadığından dördüncü derece tavanı aşılmaz, karşılaştırma tutarı doğrudan aylık yerine geçmez.",
+  "kaynak": "6245 sayılı Harcırah Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
+  "mevzuatAlinti": "Harcırahın verilmesinde memurun fiilen almakta olduğu aylık (Kurumların 1 - 4 ncü derecelerdeki kadrolarında bulunanlardan kazanılmış hak aylık dereceleri daha düşük olanların işgal etmekte oldukları kadro) derecesi esas alınır.\nHizmetlilerin harcırahı, aldıkları aylık ücret veya ödeneklerine; gündelik ile çalışanların harcırahı da gündeliklerinin 30 katına en yakın memur aylık tutarı üzerinden hesaplanır. Şu kadar ki (Ödenek mukabili çalışanlar hariç) bunların harcırahları hiçbir suretle 4 üncü derecedeki memurlara verilen miktarı geçemez.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6245.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86643"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-6245-0002",
+  "kanun": "6245",
+  "bolum": "6245:harcirah",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "6245 sayılı Harcırah Kanunu m. 28",
+  "maddeler": [
+   {
+    "kanun": "6245",
+    "madde": "28"
+   }
+  ],
+  "soru": "Memuriyet mahalli içinde taşıt gerektiren iki göreve giden memur, ilkinde olağan toplu taşıma için 45 TL ödemiştir. İkinci görev acele ve zorunlu olduğu için daire amirinin onayıyla taksi kullanmış ve 260 TL ödemiştir. İkinci güzergâhta olağan bilet 50 TL’dir. Memurun görevi için özel bir yol gideri düzenlemesi yoktur.\n\n**6245 sayılı Harcırah Kanunu’na göre iki görev için toplam yol masrafı ne kadardır?**",
+  "dogru": [
+   "305 TL"
+  ],
+  "yanlis": [
+   "95 TL",
+   "260 TL",
+   "310 TL",
+   "355 TL"
+  ],
+  "aciklama": "6245 sayılı Harcırah Kanunu’nun 28. maddesi olağan yolculukta gerçek bilet giderini esas alır. İkinci görevde zorunluluk ve amir onayı bulunduğu için 45 TL’ye taksi ücreti olan 260 TL eklenir. Toplamı 95 TL bulmak ikinci yolculukta kullanılmayan otobüsün ücretini hesaba katmak olur.",
+  "kaynak": "6245 sayılı Harcırah Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
+  "mevzuatAlinti": "Memuriyet mahalli içinde taşıt ile gidilmesi gereken bir yere görev ile gönderilenlerin (48 nci madde kapsamına girenler hariç) yol masrafı mutat olan taşıt aracına göre yapılacak gerçek masraf üzerinden verilir.\nAcele ve zorunlu hallerde, daire amirinin onayı ile, mutat taşıt dışındaki araçlarla gidilmesi halinde bu taşıt için yapılan masraf yol masrafı olarak ödenir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6245.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86642"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-6245-0003",
+  "kanun": "6245",
+  "bolum": "6245:harcirah",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "6245 sayılı Harcırah Kanunu m. 30, 31",
+  "maddeler": [
+   {
+    "kanun": "6245",
+    "madde": "30"
+   },
+   {
+    "kanun": "6245",
+    "madde": "31"
+   }
+  ],
+  "soru": "Bir görevli, yemeksiz bilet satılmayan bir sefer için tarifedeki 1.500 TL yerine indirimli olarak 1.200 TL ödemiştir. Bilette zorunlu yemek bedeli 200 TL olarak gösterilmiştir.\n\n**6245 sayılı Harcırah Kanunu’na göre başka bir kesinti yoksa yol masrafına hangi tutar yazılır?**",
+  "dogru": [
+   "1.200 TL"
+  ],
+  "yanlis": [
+   "1.000 TL",
+   "1.300 TL",
+   "1.400 TL",
+   "1.500 TL"
+  ],
+  "aciklama": "6245 sayılı Harcırah Kanunu’nun 31. maddesi indirim uygulandığında görevlinin ödediği 1.200 TL’yi esas alır. 30. maddeye göre yemeksiz bilet alınamadığından yemek ücreti yol giderine dahildir. Bu bedeli yeniden düşmek ödemeyi hatalı biçimde 1.000 TL’ye indirir.",
+  "kaynak": "6245 sayılı Harcırah Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
+  "mevzuatAlinti": "Madde 30 – Biletinin yemeksiz olarak alınması mümkün olmıyan bir vasıta ile seyahat halinde bilet bedeline dahil yemek bedeli de yol masrafı olarak kabul olunur.\nMadde 31 – Birinci maddenin a, b ve c bentlerinde yazılı kurumlara ait veya bunlar tarafından kiralanmış nakil vasıtalarında paso veya permi ile veya diğer her hangi bir suretle parasız olarak seyahat edenlere yol masrafı verilmez. Tarifeler gereğince bilet ücretlerinde tenzilat yapılması halinde yol masrafı fiilen ödenen ücrete göre hesaplanır.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6245.json",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ }
+]
