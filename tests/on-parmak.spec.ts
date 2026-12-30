@@ -532,11 +532,11 @@ test('bilgisayar başka klavye düzeninde kalmışsa uyarır', async ({ page }) 
   await page.keyboard.type('qwert');
   const uyari = page.locator('[data-op-duzen-uyarisi]');
   await expect(uyari).toContainText('Q klavye düzeninde');
-  await uyari.getByRole('button', { name: 'Sayfayı Q yap' }).click();
+  await Promise.all([page.waitForEvent('load'), uyari.getByRole('button', { name: 'Sayfayı Q yap' }).click()]);
   await expect(page.locator('[data-hd-hedef]')).toContainText(/\S \S/);
   await page.locator('[data-hd-giris]').focus();
   await page.keyboard.type('qwert');
   await expect(uyari).toHaveCount(0);
-  await page.keyboard.type('xxxxxxxxxx'); // metinde bulunmayan harf: seri kesin dolar
+  await page.keyboard.type('xxx xxx xxx xxx xxx xxx '); // metinde bulunmayan harf, boşluklu: seri kesin dolar
   await expect(uyari).toContainText('Art arda hatalı');
 });
