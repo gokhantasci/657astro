@@ -5,7 +5,16 @@ import { KLAVYE_E, KLAVYE_F, KLAVYE_Q, type KlavyeDuzeni } from './klavye-analiz
 export interface Tema { kagit: string; tus: string; cizgi: string; yazi: string; vurgu: string; vurguAcik: string; el: string; el2: string; kontur: string; dogru: string; yanlis: string; yanlisAcik: string; soluk: string }
 export const TEMA_ACIK: Tema = { kagit: '#fbfaf8', tus: '#ffffff', cizgi: '#2e2b29', yazi: '#232120', vurgu: '#a51236', vurguAcik: '#eec3cc', el: 'rgba(212,210,207,.80)', el2: 'rgba(233,231,228,.74)', kontur: '#2e2b29', dogru: '#1d7a52', yanlis: '#c0223f', yanlisAcik: '#ff9db0', soluk: '#9a918a' };
 export const TEMA_KOYU: Tema = { kagit: '#000000', tus: '#0c0c0c', cizgi: '#8d8884', yazi: '#eae6e1', vurgu: '#e0506e', vurguAcik: '#57202d', el: 'rgba(84,82,80,.80)', el2: 'rgba(62,60,59,.76)', kontur: '#d9d4ce', dogru: '#79e0ac', yanlis: '#ff8096', yanlisAcik: '#70303c', soluk: '#77706a' };
-export const temaSec = () => document.documentElement.dataset.theme === 'dark' ? TEMA_KOYU : TEMA_ACIK;
+export const TEMA_NORD: Tema = { kagit: '#2e3440', tus: '#3b4252', cizgi: '#81899b', yazi: '#eceff4', vurgu: '#88c0d0', vurguAcik: '#4c566a', el: 'rgba(129,137,155,.80)', el2: 'rgba(106,114,133,.76)', kontur: '#e5e9f0', dogru: '#a3be8c', yanlis: '#e8848d', yanlisAcik: '#6b3b45', soluk: '#8b94a8' };
+export const temaSec = () => ({ dark: TEMA_KOYU, nord: TEMA_NORD } as Record<string, Tema>)[document.documentElement.dataset.theme ?? ''] ?? TEMA_ACIK;
+
+// Tema düğmesine basılınca çizili klavyeler de hemen yenilenir.
+let temaIzleniyor = false;
+function temayiIzle() {
+  if (temaIzleniyor) return;
+  temaIzleniyor = true;
+  new MutationObserver(() => document.dispatchEvent(new CustomEvent('op:eller'))).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+}
 
 /** Dizüstü klavyesi ölçüsünde: 14,5 tuş genişliği, 5 satır; eller altına taşar. */
 const GENISLIK = 14.5, YUKSEKLIK = 8.3;
@@ -236,7 +245,7 @@ const PARMAK_RENGI: Record<string, [string, string]> = {
 export function parmakTemasi(tema: Tema, parmak: number): Tema {
   const ad = ['', 'serce', 'yuzuk', 'orta', 'isaret', 'bas', 'isaret', 'orta', 'yuzuk', 'serce'][parmak];
   if (!ad) return tema;
-  const vurgu = PARMAK_RENGI[ad][tema === TEMA_KOYU ? 1 : 0];
+  const vurgu = PARMAK_RENGI[ad][tema === TEMA_ACIK ? 0 : 1];
   return { ...tema, vurgu, vurguAcik: vurgu + '55' };
 }
 
@@ -263,6 +272,7 @@ export function sahneOlustur(kap: HTMLElement, duzen: KlavyeDuzeni) {
   tuval.setAttribute('aria-hidden', 'true');
   tuval.dataset.elTuval = '';
   kap.replaceChildren(tuval);
+  temayiIzle();
   yuzenKlavye(kap);
   requestAnimationFrame(() => document.dispatchEvent(new CustomEvent('op:eller'))); // Eller düğmesi görünsün.
   let ch = '', poz = hedefPoz(duzen, ''), istek = 0, yalnizTus = false;
