@@ -2,9 +2,9 @@
   "tarih": "2026-12-30",
   "testNotu": null,
   "toplam": {
-    "toplam": 39470,
+    "toplam": 39472,
     "aktif": 18413,
-    "pasif": 21057,
+    "pasif": 21059,
     "ajanKuyruk": 0,
     "benzersizAktif": 18413
   },
@@ -14,15 +14,15 @@
     "paketSha256": "7ca53e426be7c43d6b48ca21508f3ce4ac3e09dd214f19e0d677d24df7d19e80"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1111,
+    "guven-esigi-altinda": 1109,
     "(belirtilmemiş)": 1592,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 1576,
-    "sistemde-tekrar": 417,
+    "puanlama-bekliyor": 1583,
+    "sistemde-tekrar": 444,
     "kapsam-disi": 170,
-    "yeniden-inceleme-bekliyor": 588,
+    "yeniden-inceleme-bekliyor": 590,
     "tekrar": 2,
-    "ham-kaynak-resmi-dogrulama-bekliyor": 14263,
+    "ham-kaynak-resmi-dogrulama-bekliyor": 14231,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 33,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
@@ -380,12 +380,13 @@
     },
     {
       "dosya": "gys-sorular-aktarim-hat-5018.json",
-      "toplam": 12,
+      "toplam": 14,
       "aktif": 10,
-      "pasif": 2,
+      "pasif": 4,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "tekrar": 2
+        "tekrar": 2,
+        "puanlama-bekliyor": 2
       }
     },
     {
@@ -618,9 +619,10 @@
       "pasif": 8,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 6,
+        "guven-esigi-altinda": 4,
         "aciklama-yer-tutucu-incelemede": 1,
-        "denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda": 1
+        "denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda": 1,
+        "puanlama-bekliyor": 2
       }
     },
     {
@@ -723,11 +725,12 @@
       "pasif": 14199,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "ham-kaynak-resmi-dogrulama-bekliyor": 14163,
-        "puanlama-bekliyor": 7,
+        "ham-kaynak-resmi-dogrulama-bekliyor": 14131,
+        "puanlama-bekliyor": 10,
         "guncel-mevzuatla-celisiyor": 3,
-        "kapsam-disi-2828-dogrulama-bekliyor": 23,
-        "sistemde-tekrar": 3
+        "sistemde-tekrar": 30,
+        "yeniden-inceleme-bekliyor": 2,
+        "kapsam-disi-2828-dogrulama-bekliyor": 23
       }
     },
     {

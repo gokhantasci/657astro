@@ -16038,33 +16038,34 @@
     "kanun": "4734",
     "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-06",
+    "tur": "vaka",
+    "surum": "2026-12-30",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4735 m. 13, 21, 27, 28, 29, 31, Ek m. 2",
+    "madde": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m. 29",
     "maddeler": [
       {
         "kanun": "4735",
-        "madde": "13"
+        "madde": "29"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 13 – Taahhüdün, sözleşme ve ihale dokümanı hükümlerine uygun olarak yerine getirildiği ve yüklenicinin bu işten dolayı idareye herhangi bir borcunun olmadığı tespit edildikten sonra alınmış olan kesin teminat ve varsa ek kesin teminatların; a) Yapım işlerinde; varsa eksik ve kusurların giderilerek geçici kabul tutanağının onaylanmasından sonra yarısı, Sosyal Sigortalar Kurumundan ilişiksiz belgesi getirilmesi ve kesin kabul tutanağının onaylanmasından sonra kalanı,",
-    "soru": "Öncüller normal ağırlıkta üstte, \"**numaralanmış yargılardan hangileri __yanlıştır__?**\" soru kökü en altta",
+    "mevzuatAlinti": "Madde 29 – Bu Kanunun uygulanmasında görevliler ile danışmanlık hizmeti sunanlar; yüklenicilerin iş ve işlemlerine, teknik ve mali yapılarına ilişkin olarak gizli kalması gereken bilgi ve belgeleri ifşa edemezler, kendilerinin veya üçüncü şahısların yararına kullanamazlar. Aksine hareket edenler hakkında ilgisine göre 26 veya 28 inci maddede belirtilen müeyyideler uygulanır.",
+    "soru": "Bir kamu görevlisi, sözleşmenin uygulanması sırasında yüklenicinin mali yapısına ilişkin gizli bilgileri öğrenmiştir. Belgeleri kimseye göstermemiş, ancak bu bilgileri kendi yatırım kararında menfaat sağlamak amacıyla kullanmıştır.\n\n**4735 sayılı Kamu İhale Sözleşmeleri Kanunu’na göre görevlinin davranışı nasıl değerlendirilir?**",
     "dogru": [
-      "III, IV ve VI"
+      "Kendi yararına kullanım gizlilik yasağını ihlal eder."
     ],
     "yanlis": [
-      "I, II ve III",
-      "II, IV ve V",
-      "I, III ve V",
-      "IV, V ve VI"
+      "Bilgi üçüncü kişiye aktarılmadığı için ihlal oluşmaz.",
+      "Yüklenicinin zararı kesinleştiğinde ihlal oluşur.",
+      "Teknik bilgiler kullanılmadığı için ihlal oluşmaz.",
+      "İhlal için bilgilerin bir danışmana da verilmesi gerekir."
     ],
-    "aciklama": "İlgili madde: Madde 13, 21, 27, 29, 31 ve Ek Madde 2 (Karma Öncüller).\nİlgili mevzuat hükmü: Ceza sorumluluğu (Md.27): Mükerrer ceza hükmolunanlar sürekli olarak kamu ihalelerine katılmaktan yasaklanır.\nİtiraz süreci (Ek Md.2): İtirazlar idareler tarafından en geç 30 gün içinde Kurula gönderilir, Kurul 60 gün içinde karara bağlar.\nGörevli sorumluluğu (Md.28-29): İlgili mevzuatları gereğince disiplin cezası uygulanır.\nNeden doğru: I, II ve V numaralı öncüller tamamen doğrudur.\nYanlış olanlar III, IV ve VI numaralı öncüllerdir.\nIII.\nöncülde \"mükerrer ceza alanlar\" için 3 yıl yasaklama denmiştir; doğrusu \"sürekli yasaklama\"dır.\nIV.\nöncülde gizliliği ihlal eden memura disiplin uygulanmayacağı iddia edilmiştir; doğrusu hem adli hem disiplin süreci işletilir.\nVI.\nöncülde idarenin dosyayı Fen Kuruluna gönderme süresi 60 gün denmiştir; doğrusu idare 30 günde gönderir, Fen Kurulu ise 60 günde karar verir (süreler ters yazılmıştır).\nNerede karışır: Özellikle Ek madde 2'deki itiraz prosedüründeki 30 ve 60 günlük sürelerin yer değiştirmesi, adayların sınav stresinde en çok yanıldığı okuma hatalarından biridir.\nAyrıca mükerrer suça verilen \"sürekli\" yasaklama, rakamsal bir limit içermediği için gözden kaçar.\nAklında kalsın: Mükerrer ceza = Sürekli İhraç/Yasak.\nİdare dosyayı yollar = 30 Gün.\nFen Kurulu çözer = 60 Gün.",
-    "guven": 80,
+    "aciklama": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu’nun 29. maddesi yüklenicinin gizli mali bilgilerini korur. Görevlinin bu bilgiden kendisi için yararlanması başlı başına yasaktır. Belgeyi kimseye göstermemesi ifşayı önlese de kişisel kullanımı hukuka uygun hâle getirmez.",
     "pasif": true,
-    "pasifNeden": "guven-esigi-altinda"
+    "pasifNeden": "puanlama-bekliyor",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-adl-09444",
@@ -16072,32 +16073,33 @@
     "kanun": "4734",
     "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-06",
+    "tur": "vaka",
+    "surum": "2026-12-30",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4735 m. 11, 15, 19, 23, 25, 32",
+    "madde": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m. 11",
     "maddeler": [
       {
         "kanun": "4735",
         "madde": "11"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 11 – Teslim edilen mal, hizmet, yapım veya yapılan işin muayene ve kabul işlemleri, idarelerce kurulacak en az üç kişilik muayene ve kabul komisyonları tarafından yapılır. Mal veya yapılan iş yüklenici tarafından idareye teslim edilmedikçe muayene ve kabul işlemleri yapılamaz. Ancak sözleşmesinde hüküm bulunması halinde; imalat veya üretim süreci gerektiren işler, muayene ve kabul komisyonlarının yetki ve sorumluluğunu kaldırmaması şartıyla, ihale dokümanında belirtilen kalite ve özellikle",
-    "soru": "Öncüller normal ağırlıkta üstte, \"**numaralanmış yargılardan hangileri __yanlıştır__?**\" soru kökü en altta",
+    "mevzuatAlinti": "Madde 11 – Teslim edilen mal, hizmet, yapım veya yapılan işin muayene ve kabul işlemleri, idarelerce kurulacak en az üç kişilik muayene ve kabul komisyonları tarafından yapılır. Mal veya yapılan iş yüklenici tarafından idareye teslim edilmedikçe muayene ve kabul işlemleri yapılamaz.\nAncak sözleşmesinde hüküm bulunması halinde; imalat veya üretim süreci gerektiren işler, muayene ve kabul komisyonlarının yetki ve sorumluluğunu kaldırmaması şartıyla, ihale dokümanında belirtilen kalite ve özelliklere göre yapılıp yapılmadığı hususunda, ilgili idare tarafından belirli aşamalarda ve aralıklarla denetlenebilir.",
+    "soru": "İdare, sözleşmedeki yetkisine dayanarak sipariş ettiği makineleri üretim sırasında denetlemiştir. Makineler teslim edildiğinde yüklenici, olumlu fabrika raporlarının kabul işlemi için yeterli olduğunu ileri sürmüştür.\n\n**4735 sayılı Kamu İhale Sözleşmeleri Kanunu’na göre idare teslimden sonra hangi yolu izlemelidir?**",
     "dogru": [
-      "I ve III"
+      "En az üç kişilik komisyonla muayene ve kabul yapmalıdır."
     ],
     "yanlis": [
-      "II ve IV",
-      "I, III ve V",
-      "III, V ve VI",
-      "IV, V ve VI"
+      "Üretim raporunu kesin kabul belgesi olarak onaylamalıdır.",
+      "İki kişilik komisyonla imalat raporlarını teyit etmelidir.",
+      "Kabulü üretimi denetleyen görevlinin tek imzasıyla tamamlamalıdır.",
+      "Komisyonu ancak raporlar arasında çelişki varsa kurmalıdır."
     ],
-    "aciklama": "İlgili madde: Madde 11, 15, 19, 23, 25 ve 32 (Karma Öncüller).\nİlgili mevzuat hükmü: Kabul komisyonu (Md.11): Denetim yapılması, komisyonun yetki ve sorumluluğunu kaldırmaması şartıyla mümkündür.\nYüklenicinin feshi (Md.19): Mali acz bildiriminde ayrıca protesto çekmeye gerek kalmaksızın kesin teminatlar gelir kaydedilir ve feshedilir.\nNeden doğru: II, IV, V ve VI öncülleri kanundaki meşru hak ve yasakların doğrudan doğru ifadeleridir.\nAncak I.\nöncül yanlıştır; idarenin üretim esnasında (örneğin fabrikada) ara denetim yapması, son imzayı atacak olan \"Kabul Komisyonu\"nun yasal sorumluluğunu asla kaldırmaz.\nIII.\nöncül de yanlıştır; müteahhit \"param bitti yapamıyorum (mali acz)\" derse devlet merhamet etmez, teminatı asla iade etmez, protesto dahi çekmeden doğrudan hazineye ceza olarak gelir kaydeder.\nYanlışlar I ve III'tür.\nNerede karışır: Öğrenciler \"Mali Acz\" durumunu bir nevi mücbir sebep (isteyerek olmayan durum) gibi düşünüp müteahhidin korunacağını ve teminatını kurtaracağını düşünebilir.\nKamu sözleşmelerinde mali risk tamamen yükleniciye aittir, acz durumu teminatı yakar.\nAklında kalsın: Fabrikadaki ara denetim, ana komisyonun sırtındaki yükü (sorumluluğu) kaldırmaz.\nParası biten (mali acze düşen) müteahhidin teminatı DEVLETE KALIR, geri verilmez.",
-    "guven": 80,
+    "aciklama": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu’nun 11. maddesi üretim denetimi yapılsa da kabul komisyonunun sorumluluğunu korur. Mal teslim edilince en az üç üyeli komisyon görev yapar. Fabrika raporunun olumlu olması bu aşamanın yerine geçmez.",
     "pasif": true,
-    "pasifNeden": "guven-esigi-altinda"
+    "pasifNeden": "puanlama-bekliyor",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "uretenModel": "gpt-6-codex"
   }
 ]

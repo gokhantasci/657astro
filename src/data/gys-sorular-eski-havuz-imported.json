@@ -3575,37 +3575,47 @@
   {
     "id": "7201-cezai-0021-a08552d4",
     "kanun": "7201",
-    "bolum": "7201:cezai",
+    "bolum": "7201:genel",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "7201 m. 6",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "madde": "7201 sayılı Tebligat Kanunu m. 5, 6",
+    "surum": "2026-12-30",
+    "kaynak": "7201 sayılı Tebligat Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu’na göre, PTT İşletmesi tarafından mücbir sebepler dışında herhangi bir nedenle telgraf servisinde bir tebliğ evrakının zıyaa (kayba) uğraması veya gecikmesi vukuunda, öncelikle hangi kanun hükümleri tatbik olunur?",
+    "soru": "Özel bir ödeme hükmü bulunmayan tebligat için ilk gönderim ücreti yatırılmıştır. Evrak, mücbir bir sebep olmaksızın postada kaybolmuştur. Yeniden düzenleme ve tebliğ giderleri hesaplanacaktır.\n\n**7201 sayılı Tebligat Kanunu’na göre ilk ücreti kim peşin öder ve sonraki masraflarda hangi posta hükümleri uygulanır?**",
     "dogru": [
-      "Telgraf ve Telefon Kanunu hükümleri"
+      "Tebliği isteyen taraf, taahhütlü gönderi hükümleri"
     ],
     "yanlis": [
-      "657 sayılı Devlet Memurları Kanunu hükümleri",
-      "Posta Kanununun taahhütlü müraselâta mütaallik hükümleri",
-      "Türk Ticaret Kanununun haksız fiil hükümleri",
-      "Borçlar Kanununun temerrüt hükümleri"
+      "Muhatap, taahhütlü gönderi hükümleri",
+      "Tebliği çıkaran makam, adi gönderi hükümleri",
+      "Tebliği isteyen taraf, telgraf gecikmesi hükümleri",
+      "Tebliği çıkaran makam, taahhütlü gönderi hükümleri",
+      "Tebliği isteyen taraf, adi posta gönderisi hükümleri"
     ],
-    "aciklama": "İlgili madde: Madde 6. Hükmün özü: Tebliğ evrakının postada veya telgraf hatlarında kaybolması/gecikmesi halinde uygulanacak sektörel özel kanun atıflarının ayrımıdır. Neden doğru: Kanunun 6. maddesinin son cümlesinde hiçbir yoruma yer bırakılmaksızın; 'Telgraf servisinde zıya veya gecikme vukuunda Telgraf ve Telefon Kanunu hükümleri tatbik olunur.' düzenlemesi getirilmiştir. Normal posta evrakı için Posta Kanunu uygulanırken, telgraf için bu özel kanun devreye girer. Nerede karışır: Tebligat evrakının genel olarak kaybolması durumunda her zaman Posta Kanunu'nun taahhütlü posta hükümlerinin (B şıkkı) mutlak uygulanacağı zannedilerek telgraf servisine ilişkin bu özel atıf gözden kaçırılmaktadır. Aklında kalsın: Evrak postada kaybolursa adres Posta Kanunu'dur; ancak iş telgraf hattındaki kayıp veya gecikmeye gelirse adres 'Telgraf ve Telefon Kanunu'dur.",
+    "aciklama": "7201 sayılı Tebligat Kanunu’nun 5. maddesi ilk gönderi bedelini tebliğ talebinde bulunana peşin ödetir. Mücbir sebep olmadan kaybolan evrak için 6. madde taahhütlü postaya ilişkin kurallara yönlendirir. İlk ücreti ödeyenin belli olması, ikinci giderin adi posta kurallarına göre hesaplanmasını gerektirmez.",
     "maddeler": [
+      {
+        "kanun": "7201",
+        "madde": "5"
+      },
       {
         "kanun": "7201",
         "madde": "6"
       }
     ],
-    "guven": 65,
     "pasif": true,
-    "mevzuatAlinti": "Madde 6 – PTT İşletmesi (...) mücbir haller dışında her hangi bir sebeple zıyaa uğrıyan tebliğ evrakının yeniden tanzim ve tebliği için gerekli masraflar, Posta Kanununun taahhütlü müraselata mütaallik hükümlerine göre ödenir.\nTelgraf servisinde zıya veya gecikme vukuunda Telgraf ve Telefon Kanunu hükümleri tatbik olunur.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
-    "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
+    "mevzuatAlinti": "Madde 5 – Tarifede yazılı PTT ücretlerini veya dördüncü madde mucibince verilecek zaruri masrafları, hilafına bir hüküm bulunmadıkça tebliğin yapılmasını istiyen peşin olarak öder.\nMadde 6 – PTT İşletmesi (...) mücbir haller dışında her hangi bir sebeple zıyaa uğrıyan tebliğ evrakının yeniden tanzim ve tebliği için gerekli masraflar, Posta Kanununun taahhütlü müraselata mütaallik hükümlerine göre ödenir.",
+    "pasifNeden": "puanlama-bekliyor",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/7201.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "kaynakSoruIds": [
+      "KS:86634"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "7201-cezai-0022-84d823dd",
@@ -4256,37 +4266,46 @@
   {
     "id": "7201-cezai-0040-d69c3214",
     "kanun": "7201",
-    "bolum": "7201:cezai",
+    "bolum": "7201:ozel",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "7201 m. 32",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
+    "madde": "7201 sayılı Tebligat Kanunu m. 32, 33",
+    "surum": "2026-12-30",
+    "kaynak": "7201 sayılı Tebligat Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7201&MevzuatTur=1&MevzuatTertip=3",
-    "soru": "7201 sayılı Tebligat Kanunu’na göre, tebliğ memuru tarafından yasal usullere aykırı olarak icra edilmiş (usulsüz) bir tebligatın hukuki geçerlilik kazanması ve tebliğ tarihinin tespiti hakkında aşağıda yer alan kurallardan hangisi emredicidir?",
+    "soru": "İlk dosyada tebligat resmî tatilde usulüne uygun yapılmıştır. İkinci dosyada ise 6 Mayıs tarihli tebliğin usulsüz olduğu saptanmış, muhatap 12 Mayıs’ta verdiği dilekçede evrakı 9 Mayıs’ta öğrendiğini bildirmiştir.\n\n**7201 sayılı Tebligat Kanunu’na göre ilk tebligatın durumu ve ikinci dosyanın tebliğ tarihi nedir?**",
     "dogru": [
-      "Tebliğ usulüne aykırı yapılmış olsa bile, muhatabı tebliğe muttali olmuş (öğrenmiş) ise muteber sayılır ve muhatabın beyan ettiği tarih tebliğ tarihi addolunur."
+      "İlk tebliğ muteber, ikinci tebliğ tarihi 9 Mayıs’tır."
     ],
     "yanlis": [
-      "Usulsüz yapılan tebligatlar hiçbir şekilde hukuki geçerlilik kazanamaz, mutlak butlanla batıldır ve en baştan yenilenir.",
-      "Usulsüz tebligatta tebliğ tarihi, tebliğ memurunun usulsüz teslimatı yaptığı fiili tarih olarak sisteme re'sen işlenir.",
-      "Muhatap usulsüzlüğü öğrendiğini beyan etse dahi tebliği çıkaran hâkimin fiziki onayı olmadan süreler işlemeye başlamaz.",
-      "Usulsüz tebligatlarda muhatabın beyanı önemsizdir; evrakın postaneye geri döndüğü tarih yasal tebliğ tarihi kabul edilir."
+      "İlk tebliğ muteber, ikinci tebliğ tarihi 12 Mayıs’tır.",
+      "İlk tebliğ geçersiz, ikinci tebliğ tarihi 9 Mayıs’tır.",
+      "İlk tebliğ muteber, ikinci tebliğ tarihi 6 Mayıs’tır.",
+      "İlk tebliğ geçersiz, ikinci tebliğ tarihi 12 Mayıs’tır."
     ],
-    "aciklama": "İlgili madde: Madde 32. Hükmün özü: Usul kurallarına aykırı işlemlerin mutlak şekilcilikle iptal edilmesi yerine, işlemin asıl amacına (muhatabın bilgi sahibi olmasına) ulaşıp ulaşmadığını esas alan irade ve beyan merkezli koruma kuralıdır. Neden doğru: Kanunun 32. maddesine göre; tebliğ usulüne aykırı yapılmış olsa bile muhatap tebliğe muttali olmuş (öğrenmiş) ise geçerli (muteber) sayılır. Hükmün devamında ise tebliğ tarihinin tespiti tamamen muhatabın iradesine bırakılarak 'Muhatabın beyan ettiği tarih, tebliğ tarihi addolunur.' kuralı getirilmiştir. Doğru tanım B şıkkıdır. Nerede karışır: Usulsüzlüğü postacının veya mahkemenin fark ettiği tarihin ya da evrakın üzerindeki hatalı yazım tarihinin tebliğ miladı sayılacağı yanılgısı çok yaygındır. Aklında kalsın: Tebligat usulsüzse top muhataptadır; muhatap 'ben evrakı şu gün okudum/öğrendim' diyerek hangi tarihi fısıldarsa (beyan ederse), kanun o tarihi resmi tebliğ tarihi olarak kabul eder.",
+    "aciklama": "7201 sayılı Tebligat Kanunu’nun 33. maddesi resmî tatilde tebligata izin verir. 32. madde gereğince usulsüz tebliğde muhatabın bildirdiği öğrenme günü esas alınır. Dilekçenin verildiği 12 Mayıs, bildirilen öğrenme günü olan 9 Mayıs’ın yerine geçmez.",
     "maddeler": [
       {
         "kanun": "7201",
         "madde": "32"
+      },
+      {
+        "kanun": "7201",
+        "madde": "33"
       }
     ],
-    "guven": 70,
     "pasif": true,
-    "mevzuatAlinti": "Madde 32 – Tebliğ usulüne aykırı yapılmış olsa bile, muhatabı tebliğe muttali olmuş ise muteber sayılır.\nMuhatabın beyan ettiği tarih, tebliğ tarihi addolunur.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
-    "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
+    "mevzuatAlinti": "Madde 32 – Tebliğ usulüne aykırı yapılmış olsa bile, muhatabı tebliğe muttali olmuş ise muteber sayılır.\nMuhatabın beyan ettiği tarih, tebliğ tarihi addolunur.\nResmi ve adli tatil günlerinde de tebligat caizdir.",
+    "pasifNeden": "puanlama-bekliyor",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/7201.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "kaynakSoruIds": [
+      "KS:86636"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "7201-cezai-0041-ae88b10e",
@@ -257651,35 +257670,40 @@
     "kanun": "5018",
     "bolum": "5018:mali",
     "seviye": "orta",
-    "tur": "capraz-madde",
-    "madde": "5018 m. 11",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+    "tur": "vaka",
+    "madde": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m. 11",
+    "surum": "2026-12-30",
+    "kaynak": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5018 Sayılı Kamu Mali Yönetimi ve Kontrol Kanunu'na göre üst yöneticilere ilişkin aşağıdaki ifadelerden hangileri doğrudur?\nI. İl özel idarelerinde üst yönetici validir.\nII. Belediyelerde üst yönetici belediye başkanıdır.\nIII. Bakanlıklarda en üst yönetici Cumhurbaşkanı tarafından belirlenir.",
+    "soru": "Bir bakanlığın mali yönetim ve kontrol sistemini inceleyen ekip, en üst yöneticiyi belirleyen makamla bu yöneticinin kaynakların kullanımından sorumlu olduğu makamı rapora ayrı ayrı yazacaktır.\n\n**5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu’na göre rapora __sırasıyla__ hangi makamlar yazılmalıdır?**",
     "dogru": [
-      "I, II ve III"
+      "Cumhurbaşkanı ve ilgili bakan"
     ],
     "yanlis": [
-      "Yalnızca I",
-      "Yalnızca II",
-      "I ve II",
-      "I ve III"
+      "İlgili bakan ve Cumhurbaşkanı",
+      "Cumhurbaşkanı ve Sayıştay Başkanı",
+      "İlgili bakan ve bütçe komisyonu",
+      "Cumhurbaşkanı ve iç denetim birimi"
     ],
-    "aciklama": "İlgili madde: Madde 11, 1.\nfıkra.\nDoğru cevap neden doğru: I doğrudur; kanun il özel idarelerinde üst yöneticinin vali olduğunu açıkça belirlemiştir.\nII doğrudur; belediyelerde belediye başkanı üst yöneticidir.\nIII doğrudur; \"Bakanlıklarda en üst yönetici Cumhurbaşkanı tarafından belirlenir\" hükmü kanunda yer almaktadır.\nDikkat edilmesi gereken ayrım: III ifadesi en çok gözden kaçan hükümdür.\nBakanlıklardaki en üst yöneticinin Cumhurbaşkanı tarafından belirleneceği açık bir hüküm olup genel atama usulünden farklı bir düzenleme getirmektedir.\nAklında kalsın: Üst yönetici → bakanlıklarda en üst yönetici (CBK belirler) + il özel idaresinde vali + belediyede belediye başkanı.",
+    "aciklama": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu’nun 11. maddesi bakanlıkta en üst yöneticiyi belirleme yetkisini Cumhurbaşkanına verir. Kaynakların korunması ve kullanımına ilişkin sorumluluk ise bakana karşıdır. Belirleme yetkisi, yöneticinin aynı makama karşı mali sorumluluk taşıdığı anlamına gelmez.",
     "maddeler": [
       {
         "kanun": "5018",
         "madde": "11"
       }
     ],
-    "guven": 70,
     "pasif": true,
     "mevzuatAlinti": "Madde 11 – Bakanlıklarda ve diğer kamu idarelerinde en üst yönetici, il özel idarelerinde vali ve belediyelerde belediye başkanı üst yöneticidir. (Mülga ikinci cümle: 3/10/2016-KHK-676/69 md.; Aynen kabul: 1/2/2018-7070/55 md.) (Ek cümle: 2/7/2018-KHK-703/213 md.) Bakanlıklarda en üst yönetici Cumhurbaşkanı tarafından belirlenir.\nÜst yöneticiler, idarelerinin stratejik planlarının ve bütçelerinin kalkınma planına, yıllık programlara, kurumun stratejik plan ve performans hedefleri ile hizmet gereklerine uygun olarak hazırlanması ve uygulanmasından, sorumlulukları altındaki kaynakların etkili, ekonomik ve verimli şekilde elde edilmesi ve kullanımını sağlamaktan, kayıp ve kötüye kullanımının önlenmesinden, malî yönetim ve kontrol sisteminin işleyişinin gözetilmesi, izlenmesi ve kanunlar ile Cumhurbaşkanlığı kararnamelerinde belirtilen görev ve sorumlulukların yerine getirilmesinden Bakana; mahallî idarelerde ise meclislerine karşı sorumludurlar.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
-    "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
+    "pasifNeden": "puanlama-bekliyor",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5018.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "kaynakSoruIds": [
+      "KS:86633"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "5018-mali-0020-69144a16",
@@ -339371,14 +339395,14 @@
   },
   {
     "id": "657-disiplin-2566-d249ce94",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 26",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 26",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, yasak fiil veya davranışlarda bulundukları tespit edilenler hakkında ihalelere katılmaktan yasaklama kararı vermeye yetkili mercilerle ilgili aşağıdaki eşleştirmelerden hangisi yanlıştır?",
     "dogru": [
       "Belediyelere bağlı birlik, müessese ve işletmelerde - İçişleri Bakanlığı"
@@ -339392,28 +339416,29 @@
     "aciklama": "İlgili madde: Madde 26 - İhalelere katılmaktan yasaklama.\nİlgili mevzuat hükmü: Katılma yasakları; il özel idareleri ve bunlara bağlı birlik, müessese ve işletmelerde İçişleri Bakanlığı; belediyeler ve bunlara bağlı birlik, müessese ve işletmelerde ise Çevre ve Şehircilik Bakanlığı tarafından verilir.\nNeden doğru: Kanun koyucu, mahalli idareler arasındaki yasaklama yetkisini iki farklı bakanlığa paylaştırmıştır.\nİl özel idareleri (ve onlara bağlı yapılar) için yetki İçişleri Bakanlığında iken, Belediyeler (ve onlara bağlı yapılar) için yetki Çevre ve Şehircilik Bakanlığına verilmiştir.\nC seçeneğinde belediyelere bağlı birlik ve müesseseler için İçişleri Bakanlığı yetkili gösterildiği için bu ifade kesinlikle yanlıştır.\nNerede karışır: Mahalli idarelerin tamamının eskiden İçişleri Bakanlığına bağlı olması refleksiyle adaylar belediyeler için de \"İçişleri Bakanlığı\" şıkkına doğru kabul etme eğilimindedir.\nSınav komisyonları bu idari ayrımı (Çevre ve Şehircilik Bakanlığı detayını) vurucu bir çeldirici olarak kullanır.\nAklında kalsın: İl Özel İdaresi = İçişleri Bakanlığı.\nBelediye = Çevre ve Şehircilik Bakanlığı.\nMahalli idareleri tek bir sepete koyma!.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "26"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 26 – (Değişik: 12/5/1982 - 2670/10 md.)\nDevlet memurlarının kamu hizmetlerini aksatacak şekilde memurluktan kasıtlı olarak birlikte çekilmeleri veya görevlerine gelmemeleri veya görevlerine gelipte Devlet hizmetlerinin ve işlerinin yavaşlatılması veya aksatılması sonucunu doğuracak eylem ve hareketlerde bulunmaları yasaktır.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 26 – (Değişik birinci fıkra: 30/7/2003-4964/47 md.) 25 inci maddede belirtilen fiil veya davranışlarda bulundukları tespit edilenler hakkında fiil veya davranışlarının özelliğine göre, bir yıldan az olmamak üzere iki yıla kadar, 4734 sayılı Kanunun 2 nci ve 3 üncü maddeleri ile istisna edilenler dahil bütün kamu kurum ve kuruluşlarının ihalelerine katılmaktan yasaklama kararı verilir. Katılma yasakları, sözleşmeyi uygulayan bakanlık veya ilgili veya bağlı bulunulan bakanlık, herhangi bir bakanlığın ilgili veya bağlı kuruluşu sayılmayan idarelerde bu idarelerin ihale yetkilileri, il özel idareleri ve bunlara bağlı birlik, müessese ve işletmelerde İçişleri Bakanlığı; belediyeler ve bunlara bağlı birlik, müessese ve işletmelerde ise Çevre ve Şehircilik Bakanlığı tarafından verilir.\nHaklarında yasaklama kararı verilen tüzel kişilerin şahıs şirketi olması halinde şirket ortaklarının tamamı hakkında, sermaye şirketi olması halinde ise sermayesinin yarısından fazlasına sahip olan gerçek veya tüzel kişi ortaklar hakkında birinci fıkra hükmüne göre yasaklama kararı verilir. Haklarında yasaklama kararı verilenlerin gerçek veya tüzel kişi olması durumuna göre; ayrıca bir şahıs şirketinde ortak olmaları halinde bu şahıs şirketi hakkında da, sermaye şirketinde ortak olmaları halinde ise sermayesinin yarısından fazlasına sahip olmaları kaydıyla bu sermaye şirketi hakkında da aynı şekilde yasaklama kararı verilir.\nBu fiil veya davranışlarda bulundukları tespit edilenler, yasaklama kararının yürürlüğe girdiği tarihe kadar aynı idare tarafından yapılacak ihalelere de iştirak ettirilmezler.\nYasaklama kararları, yasaklamayı gerektiren fiil veya davranışın tespit edildiği tarihi izleyen en geç kırkbeş gün içinde verilir. Verilen bu karar Resmi Gazetede yayımlanmak üzere en geç onbeş gün içinde gönderilir ve yayımı tarihinde yürürlüğe girer. Bu kararlar Kamu İhale Kurumunca izlenerek, kamu ihalelerine katılmaktan yasaklı olanlara ilişkin siciller tutulur.\nİdareler, 25 inci maddede belirtilen yasaklamayı gerektirir bir durumla karşılaştıkları takdirde, gereğinin yapılması için bu durumu ilgili veya bağlı bulunulan bakanlığa bildirmekle yükümlüdür.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09413",
+    "tekrarAsliId": "eh-adl-09413"
   },
   {
     "id": "657-disiplin-2567-f3d44a7e",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "10",
-    "surum": "2026-01-01",
-    "kaynak": "GSB_MASTER_SORU_HAVUZU",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 10",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, idare tarafından bir olayın mücbir sebep olarak kabul edilebilmesi ve süre uzatımı verilebilmesi için gereken şartlarla ilgili aşağıdakilerden hangisi söylenemez?",
     "dogru": [
       "Durumun idarece yetkilendirilmiş yapı denetim görevlilerince belgelendirilmesi zorunludur."
@@ -339427,32 +339452,29 @@
     "aciklama": "İlgili madde: Madde 10 - Mücbir sebepler.\nİlgili mevzuat hükmü: Mücbir sebebin idarece kabul edilebilmesi için; yükleniciden kaynaklanan bir kusurdan ileri gelmemiş olması, taahhüdün yerine getirilmesine engel nitelikte olması, yüklenicinin gücünün yetmemiş bulunması, 20 gün içinde yazılı bildirimde bulunması ve yetkili merciler tarafından belgelendirilmesi zorunludur.\nNeden doğru: Mücbir sebep hallerinin (doğal afet, salgın hastalık, grev vb.) ispatı, olayın niteliğine göre değişen \"yetkili merciler\" (Örneğin sel felaketi için Valilik/Meteoroloji, grev için Çalışma Bakanlığı vb.) tarafından belgelendirilmelidir.\nSadece idarenin yapı denetim görevlisinin tutanağı mücbir sebebi ispatlamak için kanunen yeterli veya geçerli şart değildir.\nNerede karışır: Adaylar, şantiyedeki veya iş yerindeki her türlü olağanüstü durumun idarenin kendi denetim görevlilerince tutanak altına alındığını bildiği için (pratikteki işleyiş yanılgısı), \"yapı denetim görevlilerince belgelendirme\" ifadesini hukuken doğru kabul edebilir.\nAklında kalsın: Mücbir sebep için altın üçlü: Kusursuzluk + 20 gün içinde yazılı bildirim + Yetkili merciden resmi belge.",
     "maddeler": [
       {
-        "kanun": "657",
-        "madde": "10",
-        "fikra": null
-      },
-      {
-        "kanun": "657",
-        "madde": "10",
-        "fikra": null
+        "kanun": "4735",
+        "madde": "10"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "657 m. 10 hükmüne göre Durumun idarece yetkilendirilmiş yapı denetim görevlilerince belgelendirilmesi zorunludur.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 10 – Mücbir sebep olarak kabul edilebilecek haller aşağıda belirtilmiştir:\na) Doğal afetler.\nb) Kanuni grev.\nc) Genel salgın hastalık.\nd) Kısmî veya genel seferberlik ilânı.\ne) Gerektiğinde Kurum tarafından belirlenecek benzeri diğer haller.\nSüre uzatımı verilmesi, sözleşmenin feshi gibi durumlar da dahil olmak üzere, idare tarafından yukarıda belirtilen hallerin mücbir sebep olarak kabul edilebilmesi için; yükleniciden kaynaklanan bir kusurdan ileri gelmemiş olması, taahhüdün yerine getirilmesine engel nitelikte olması, yüklenicinin bu engeli ortadan kaldırmaya gücünün yetmemiş bulunması, mücbir sebebin meydana geldiği tarihi izleyen yirmi gün içinde yüklenicinin idareye yazılı olarak bildirimde bulunması ve yetkili merciler tarafından belgelendirilmesi zorunludur.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09414",
+    "tekrarAsliId": "eh-adl-09414"
   },
   {
     "id": "657-disiplin-2568-28327d70",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 3",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 16",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, sözleşmenin devrine ilişkin kural ve yasaklarla ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
     "dogru": [
       "Bir sözleşmeyi devreden yüklenici, devir tarihini takip eden bir yıl içinde başka bir sözleşmeyi devralamaz."
@@ -339466,17 +339488,18 @@
     "aciklama": "İlgili madde: Madde 16 - Sözleşmenin devri.\nİlgili mevzuat hükmü: İsim ve statü değişikliği gereği yapılan devirler hariç olmak üzere, bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde aynı yüklenici tarafından başka bir sözleşme devredilemez veya devir alınamaz.\nNeden doğru: Kanun koyucu, sözleşme ticaretini engellemek amacıyla sözleşme devreden veya devralan kişilere katı bir bekleme süresi koymuştur.\nBu süre 1 yıl değil, tam 3 yıldır.\nYüklenici bir sözleşmeyi devrettiyse veya devraldıysa, 3 yıl boyunca yeni bir devir işlemine taraf olamaz.\nNerede karışır: İhale hukukunda \"1 yıl\", \"2 yıl\" gibi yasaklama süreleri çok sık geçtiği için adayların zihninde süreler birbirine girer.\nÖzellikle ceza süreleriyle (1 yıldan 2 yıla kadar yasaklama vb.) devir yasağı süresi (3 yıl) şıklarda birbirinin yerine çeldirici olarak kullanılır.\nAklında kalsın: Sözleşme devrinde kilit sayı 3'tür! Devir yapan veya alan, 3 yıl boyunca devir defterini kapatır (isim/statü değişikliği istisnası hariç).",
     "maddeler": [
       {
-        "kanun": "657",
-        "madde": "3"
+        "kanun": "4735",
+        "madde": "16"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 3 – Bu kanunun temel ilkeleri şunlardır:\nA) (Değişik: 31/7/1970 - 1327/2 md.) Devlet kamu hizmetleri görevlerini ve bu görevlerde çalışan Devlet memurlarını görevlerin gerektirdiği niteliklere ve mesleklere göre sınıflara ayırmaktır.\nB) Devlet memurlarına, yaptıkları hizmetler için lüzumlu bilgilere ve yetişme şartlarına uygun şekilde, sınıfları içinde en yüksek derecelere kadar ilerleme imkanını sağlamaktır.\nC) Devlet kamu hizmetleri görevlerine girmeyi, sınıflar içinde ilerleme ve yükselmeyi, görevin sona erdirilmesini liyakat sistemine dayandırmak ve bu sistemin eşit imkanlarla uygulanmasında Devlet memurlarını güvenliğe sahip kılmaktır.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 16 – Sözleşme, zorunlu hallerde ihale yetkilisinin yazılı izni ile başkasına devredilebilir. Ancak, devir alacaklarda ilk ihaledeki şartların aranması zorunludur. Ayrıca, isim ve statü değişikliği gereği yapılan devirler hariç olmak üzere, bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde aynı yüklenici tarafından başka bir sözleşme devredilemez veya devir alınamaz. İzinsiz devredilen veya devir alınan veya bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde devredilen veya devir alınan sözleşmeler feshedilerek, devreden ve devir alanlar hakkında 20, 22 ve 26 ncı madde hükümleri uygulanır.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09415",
+    "tekrarAsliId": "eh-adl-09415"
   },
   {
     "id": "657-disiplin-2569-df7e6a75",
@@ -339514,14 +339537,14 @@
   },
   {
     "id": "657-disiplin-2570-5b46199e",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 12",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 12",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, fiyat farkı ödenmesi öngörülerek ihale edilen işlerde bedel artışı meydana gelmesi durumunda alınacak ek kesin teminat ile ilgili aşağıdakilerden hangisi doğrudur?",
     "dogru": [
       "Sözleşme bedelinde artış meydana gelmesi halinde, bu artış tutarının %6'sı oranında ek kesin teminat alınır."
@@ -339535,28 +339558,29 @@
     "aciklama": "İlgili madde: Madde 12 - Ek kesin teminat.\nİlgili mevzuat hükmü: Fiyat farkı ödenmesi öngörülerek ihale edilen işlerde sözleşme bedelinde artış meydana gelmesi halinde bu artış tutarının % 6 'sı oranında ek kesin teminat alınır.\nEk kesin teminat hakedişlerden kesinti yapılmak suretiyle de karşılanabilir.\nNeden doğru: Kanun çok net bir oran belirlemiştir.\nİhalelerde ilk alınan kesin teminat oranı sözleşme bedelinin %6'sıdır.\nKanun koyucu, sonradan doğan fiyat farkı artışlarında da sistemin dengesini korumak adına aynı oranı, yani %6'yı muhafaza etmiştir.\nAyrıca bu teminat, kolaylık sağlamak amacıyla doğrudan hakedişten kesilerek de tahsil edilebilir (D şıkkı bu yüzden yanlıştır).\nNerede karışır: Kamu ihale mevzuatında %10 rakamı (iş artışı oranı, avans teminatı vb.) çok sık geçtiği için, adaylar \"ekstra\" bir durum söz konusu olduğunda zihinsel olarak %10 şıkkına kaymaya çok müsaittir.\nAklında kalsın: Teminat kelimesini gördüğünde aklına ilk olarak \"%6\" gelsin.\nİster ana sözleşmenin kesin teminatı olsun, ister fiyat farkının ek kesin teminatı olsun oran sabittir: %6.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "12"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 12 – (Değişik: 12/5/1982 - 2670/5 md.)\nDevlet memurları, görevlerini dikkat ve itina ile yerine getirmek ve kendilerine teslim edilen Devlet malını korumak ve her an hizmete hazır halde bulundurmak için gerekli tedbirleri almak zorundadırlar.\nDevlet memurunun kasıt, kusur, ihmal veya tedbirsizliği sonucu idare zarara uğratılmışsa, bu zararın ilgili memur tarafından rayiç bedeli üzerinden ödenmesi esastır.\nZararların ödettirilmesinde bu konudaki genel hükümler uygulanır. Ancak fiilin meydana geldiği tarihte en alt derecenin birinci kademesinde bulunan memurun brüt aylığının yarısını geçmeyen zararlar, kabul etmesi halinde disiplin amiri veya yetkili disiplin kurulu kararına göre ilgili memurca ödenir.",
+    "mevzuatAlinti": "Madde 12 – (Değişik: 30/7/2003-4964/44 md.)\nFiyat farkı ödenmesi öngörülerek ihale edilen işlerde fiyat farkı olarak ödenecek bedelin, sözleşme bedelinde artış meydana gelmesi halinde bu artış tutarının % 6 'sı oranında teminat olarak kabul edilen değerler üzerinden ek kesin teminat alınır. Fiyat farkı olarak ödenecek bedel üzerinden hesaplanan ek kesin teminat hakedişlerden kesinti yapılmak suretiyle de karşılanabilir.",
     "pasif": true,
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09417",
+    "tekrarAsliId": "eh-adl-09417"
   },
   {
     "id": "657-disiplin-2571-9a932ea5",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 24",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 24",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, işin sözleşme bedelinden daha düşük bir bedelle tamamlanacağının anlaşılması durumuyla ilgili aşağıdakilerden hangisi yanlıştır?",
     "dogru": [
       "İş eksilişi sebebiyle sözleşmenin tasfiye edilmesi durumunda, yükleniciye yapmış olduğu tüm sözleşme bedelinin %5'i oranında peşin tazminat ödenir."
@@ -339570,28 +339594,29 @@
     "aciklama": "İlgili madde: Madde 24 - Sözleşme kapsamında yaptırılabilecek ilave işler, iş eksilişi ve işin tasfiyesi.\nİlgili mevzuat hükmü: Sözleşme bedelinin % 80'inden daha düşük bedelle tamamlanacağı anlaşılan işlerde, yükleniciye, yapmış olduğu gerçek giderleri ve yüklenici kârına karşılık olarak, sözleşme bedelinin % 80'i ile sözleşme fiyatlarıyla yaptığı işin tutarı arasındaki bedel farkının % 5'i ödenir.\nNeden doğru: İdare, işi planladığından çok daha az bir maliyetle (%80'in altında) tamamlarsa, yüklenicinin baştan planladığı ve haklı olarak beklediği kâr marjı zarar görür.\nKanun bu zararı telafi etmek için %5 kâr ödemesi öngörür.\nAncak bu %5'lik ödeme, D şıkkında iddia edildiği gibi \"tüm sözleşme bedeli üzerinden peşin bir tazminat\" değildir.\nSadece %80'lik baraj ile fiilen yapılan iş arasındaki \"farkın\" %5'idir.\nNerede karışır: Hesaplama yöntemi çok tekniktir.\nAdaylar %80 ve %5 oranlarını doğru hatırlasalar bile, bu %5'in hangi meblağ üzerinden hesaplanacağını (Tüm bedel mi? Kalan iş mi? Fark mı?) karıştırırlar.\nAklında kalsın: İş eksilişinde yükleniciye havadan para dağıtılmaz! Sadece (%80 Barajı) eksi (-) (Yapılan İş) üzerinden çıkan \"FARKIN\" %5'i teselli kârı olarak verilir.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "24"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 24 – Devlet memurlarının görevleri ile ilgili veya görevleri sırasında işledikleri suçlardan dolayı soruşturma ve kovuşturma yapılması ve haklarında dava açılması özel hükümlere tabidir.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 24 – (Değişik: 30/7/2003-4964/46 md.)\nMal ve hizmet alımlarıyla yapım sözleşmelerinde, öngörülemeyen durumlar nedeniyle bir iş artışının zorunlu olması halinde, artışa konu olan iş;\na) Sözleşmeye esas proje içinde kalması,\nb) İdareyi külfete sokmaksızın asıl işten ayrılmasının teknik veya ekonomik olarak mümkün olmaması,\nŞartlarıyla, anahtar teslimi götürü bedel ihale edilen yapım işlerinde sözleşme bedelinin % 10'una, birim fiyat teklif almak suretiyle ihale edilen mal ve hizmet alımlarıyla yapım işleri sözleşmelerinde ise % 20 'sine kadar oran dahilinde, süre hariç sözleşme ve ihale dokümanındaki hükümler çerçevesinde aynı yükleniciye yaptırılabilir.\nBirim fiyat sözleşme ile yürütülen yapım işlerinde, Cumhurbaşkanı bu oranı sözleşme bazında % 40 'a kadar artırmaya yetkilidir.\nİşin bu şartlar dahilinde tamamlanamayacağının anlaşılması durumunda ise artış yapılmaksızın hesabı genel hükümlere göre tasfiye edilir. Ancak bu durumda, işin tamamının ihale dokümanı ve sözleşme hükümlerine uygun olarak yerine getirilmesi zorunludur.\nSözleşme bedelinin % 80'inden daha düşük bedelle tamamlanacağı anlaşılan işlerde, yüklenici işi bitirmek zorundadır. Bu durumda yükleniciye, yapmış olduğu gerçek giderleri ve yüklenici kârına karşılık olarak, sözleşme bedelinin % 80'i ile sözleşme fiyatlarıyla yaptığı işin tutarı arasındaki bedel farkının % 5'i geçici kabul tarihindeki fiyatlar üzerinden ödenir.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09418",
+    "tekrarAsliId": "eh-adl-09418"
   },
   {
     "id": "657-disiplin-2572-cb5e0fa4",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "30",
-    "surum": "2026-01-01",
-    "kaynak": "GSB_MASTER_SORU_HAVUZU",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 30, 31, 32",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, yapım işlerinde yapının fen ve sanat kurallarına uygun olarak yapılmamasından ortaya çıkan zarar ve ziyandan dolayı tarafların müteselsil sorumlulukları ile ilgili aşağıdaki bilgilerden hangisi yanlıştır?",
     "dogru": [
       "Yapı denetim görevlileri, denetim eksikliği nedeniyle ortaya çıkan zarardan dolayı geçici kabul tarihinden itibaren on yıl süreyle sorumludur."
@@ -339605,32 +339630,37 @@
     "aciklama": "İlgili madde: Madde 30, 31, 32 - Yüklenicilerin, yapı denetim görevlilerinin ve danışmanların sorumluluğu.\nİlgili mevzuat hükmü: Yapı denetimini yerine getiren idare görevlileri, denetim eksikliği nedeniyle ortaya çıkan zarar ve ziyandan onbeş yıl süre ile yüklenici ile birlikte müteselsilen sorumludur.\nSorumluluk süresinin başlangıcı geçici değil, kesin kabul tarihidir.\nNeden doğru: Kanun, kamu binalarının ve yapım işlerinin güvenliğini sağlamak için yapı denetim görevlileri, müteahhitler (yükleniciler) ve danışmanlar için \"15 yıllık\" çok ağır bir ortak (müteselsil) sorumluluk öngörmüştür.\nC seçeneğinde hem süre 10 yıl olarak eksik verilmiş, hem de başlangıç tarihi \"geçici kabul\" denilerek tahrif edilmiştir.\nHukuken tüm ağır sorumluluk süreleri \"Kesin Kabul\" ile başlar.\nNerede karışır: Sözleşme hukukunda garanti süreleri, teminat iade süreleri gibi birçok tarih geçici kabul ile bağlantılıyken; \"bina çökmesi, fen kurallarına aykırılık\" gibi yapısal ayıp sorumlulukları her zaman 15 yıl ve kesin kabul odaklıdır.\nAday geçici/kesin kabul ayrımına düşebilir.\nAklında kalsın: Yapım işlerinde \"Yıkılma, hata, zarar\" kelimelerini gördüğünde faturanın kesileceği süre değişmez: Herkes (Müteahhit, taşeron, denetçi) KESİN KABULDEN itibaren 15 YIL boyunca topun ağzındadır.",
     "maddeler": [
       {
-        "kanun": "657",
-        "madde": "30",
-        "fikra": null
+        "kanun": "4735",
+        "madde": "30"
       },
       {
-        "kanun": "657",
-        "madde": "30",
-        "fikra": null
+        "kanun": "4735",
+        "madde": "31"
+      },
+      {
+        "kanun": "4735",
+        "madde": "32"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "657 m. 30 hükmüne göre Yapı denetim görevlileri, denetim eksikliği nedeniyle ortaya çıkan zarardan dolayı geçici kabul tarihinden itibaren on yıl süreyle sorumludur.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 30 – Yapım işlerinde yüklenici ve alt yükleniciler, yapının fen ve sanat kurallarına uygun olarak yapılmaması, hileli malzeme kullanılması ve benzeri nedenlerle ortaya çıkan zarar ve ziyandan, yapının tamamı için işe başlama tarihinden itibaren kesin kabul tarihine kadar sorumlu olacağı gibi, kesin kabul onay tarihinden itibaren de onbeş yıl süreyle müteselsilen sorumludur. Bu zarar ve ziyan genel hükümlere göre yüklenici ve alt yüklenicilere ikmal ve tazmin ettirilir. Ayrıca haklarında 27 nci madde hükümleri uygulanır.\nMadde 31 – Yapı denetimini yerine getiren idare görevlileri, denetim eksikliği nedeniyle işin fen ve sanat kurallarına uygun olarak yapılmamasından ortaya çıkan zarar ve ziyandan onbeş yıl süre ile yüklenici ile birlikte müteselsilen sorumludur. Ayrıca haklarında 28 inci madde hükümleri uygulanır.\nMadde 32 – Danışmanlık hizmetlerinde; tasarım hatası, uygulama yanlışlığı, denetim eksikliği, hatalı yaklaşık maliyet tespiti, işlerin yürürlükteki mevzuata uygun olarak yapılmaması, meslek ahlakına uygun davranılmaması, bilgi ve deneyimin idarenin yararına kullanılmaması ve benzeri nedenlerle meydana gelen zarar ve ziyandan hizmet sunucusu doğrudan, yapı denetimi hizmetinin sunulduğu durumda ise yapım işini üstlenen yüklenici ve alt yüklenicilerle birlikte onbeş yıl süre ile müteselsilen sorumludur.\nBu zarar ve ziyan genel hükümlere göre hizmet sunucusuna ikmal ve tazmin ettirilir. Ayrıca haklarında 27 nci madde hükümleri uygulanır.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09419",
+    "tekrarAsliId": "eh-adl-09419"
   },
   {
     "id": "657-disiplin-2573-9a3171df",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "18",
-    "surum": "2026-01-01",
-    "kaynak": "GSB_MASTER_SORU_HAVUZU",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 18",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu hükümlerine göre, ortak girişimlerce yerine getirilen taahhütlerde pilot veya koordinatör ortağın ölümü halinde uygulanacak hukuki süreçle ilgili,\n\nI. Sözleşme doğrudan feshedilmek suretiyle yapılmış olan işler tasfiye edilir.\nII. Diğer ortakların idareye başvurması halinde, yasaklama hükümleri uygulanmaksızın ihale her halükarda diğer ortaklara devredilir.\nIII. Bu durumun oluşunu izleyen 30 gün içinde diğer ortakların teklifi ve idarenin uygun görmesi halinde sözleşme yenilenerek işe devam edilebilir.",
     "dogru": [
       "I ve III"
@@ -339644,32 +339674,29 @@
     "aciklama": "İlgili madde: Madde 18 - Yüklenicinin ortak girişim olması halinde ölüm...\nİlgili mevzuat hükmü: Pilot veya koordinatör ortağın ölümü halinde sözleşme feshedilmek suretiyle yapılmış olan işler tasfiye edilerek kesin teminat iade edilir.\nAncak bu durumların oluşunu izleyen 30 gün içinde diğer ortakların teklifi ve idarenin uygun görmesi halinde sorumlulukların üstlenilmesi kaydıyla sözleşme yenilenerek işe devam edilebilir.\nNeden doğru: Ortak girişimlerde hukuki muhatap pilot ortaktır.\nPilot ortak ölürse (normal ortaklardan farklı olarak) ana iskelet çöktüğü için yasal kural gereği sözleşme derhal feshedilir ve tasfiye başlar (I.\nÖncül doğru).\nAncak kanun, kamunun işi yarım kalmasın diye bir kurtarma maddesi eklemiştir: Kalan ortaklar 30 gün içinde \"biz pilotun işini de sırtlanıyoruz\" diye teklif verir ve idare de onaylarsa sözleşme yenilenebilir (III.\nÖncül doğru).\nII.\nÖncül yanlıştır çünkü \"her halükarda\" devredilmez, idarenin uygun görmesi (takdir yetkisi) şarttır.\nNerede karışır: Ölüm durumunda adaylar hukuki sürecin tamamen bittiğini ve sadece tasfiye olacağını (Yalnız I) düşünerek yenileme istisnasını (III.\nÖncül) gözden kaçırabilirler.\nAklında kalsın: Pilot ortak ölürse sözleşme kağıt üzerinde \"ÖLÜR\" (fesih).\nAncak diğer ortakların 30 günlük \"Suni Teneffüs\" hakkı vardır (idare onaylarsa dirilir).",
     "maddeler": [
       {
-        "kanun": "657",
-        "madde": "18",
-        "fikra": null
-      },
-      {
-        "kanun": "657",
-        "madde": "18",
-        "fikra": null
+        "kanun": "4735",
+        "madde": "18"
       }
     ],
-    "guven": 70,
     "pasif": true,
-    "mevzuatAlinti": "İlgili madde: Madde 18 - Yüklenicinin ortak girişim olması halinde ölüm...\nİlgili mevzuat hükmü: Pilot veya koordinatör ortağın ölümü halinde sözleşme feshedilmek suretiyle yapılmış olan işler tasfiye edilerek kesin teminat iade edilir.\nAncak bu durumların oluşunu izleyen 30 gün içinde diğer ortakla",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
-    "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor"
+    "mevzuatAlinti": "Madde 18 – Ortak girişimlerce yerine getirilen taahhütlerde, ortak girişimi oluşturan kişilerden birinin ölümü, iflası, ağır hastalığı, tutukluluğu, özgürlüğü kısıtlayıcı bir cezaya mahkum olması veya dağılması sözleşmenin devamına engel olmaz. Ancak, bunlardan biri idareye pilot veya koordinatör ortak olarak bildirilmiş ise, pilot veya koordinatör ortağın gerçek veya tüzel kişi olmasına göre iflas, ağır hastalık, tutukluluk, özgürlüğü kısıtlayıcı bir cezaya mahkumiyet veya dağılma hallerinde, sözleşme feshedilerek yasaklama hariç haklarında 20 ve 22 nci maddeye göre işlem yapılır. Pilot veya koordinatör ortağın ölümü halinde ise sözleşme feshedilmek suretiyle yapılmış olan işler tasfiye edilerek kesin teminat iade edilir. Bu durumların oluşunu izleyen otuz gün içinde diğer ortakların teklifi ve idarenin uygun görmesi halinde de, teminat dahil o iş için pilot veya koordinatör ortağın yüklenmiş olduğu sorumlulukların üstlenilmesi kaydıyla sözleşme yenilenerek işe devam edilebilir.\nPilot veya koordinatör ortak dışındaki ortaklardan birinin ölümü, iflası, ağır hastalığı, tutukluluğu, özgürlüğü kısıtlayıcı bir cezaya mahkum olması veya dağılması halinde, diğer ortaklar teminat dahil işin o ortağa yüklediği sorumlulukları da üstlenerek taahhüdü yerine getirirler.",
+    "pasifNeden": "sistemde-tekrar",
+    "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09420",
+    "tekrarAsliId": "eh-adl-09420"
   },
   {
     "id": "657-disiplin-2574-a999887c",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 13",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 13",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, taahhüdün yerine getirilmesi sonrasında kesin teminatın iade edilebilmesi için kural olarak Sosyal Sigortalar Kurumundan (SGK) \"ilişiksiz belgesi\" getirilmesi zorunludur.",
     "dogru": [
       "İşin konusunun piyasadan hazır halde alınıp satılan mal alımı olması halinde"
@@ -339683,28 +339710,29 @@
     "aciklama": "İlgili madde: Madde 13 - Kesin teminat ve ek kesin teminatların geri verilmesi.\nİlgili mevzuat hükmü: İşin konusunun piyasadan hazır halde alınıp satılan mal alımı olması halinde, Sosyal Sigortalar Kurumundan ilişiksiz belgesi getirilmesi şartı aranmaz.\nNeden doğru: SSK (SGK) ilişiksiz belgesinin mantığı, devletin müteahhitten veya hizmet sağlayıcıdan işçilerin sigorta primini tahsil etmeden teminatı geri vermemesidir (devletin alacağını garanti altına alması).\nAncak kırtasiye malzemesi, hazır elektronik cihaz gibi doğrudan \"piyasadan hazır alınan\" mallarda, yüklenici bu malı üretmek için ihale kapsamında özel bir şantiye veya fabrika kurup işçi çalıştırmadığı için prim borcu da doğmaz.\nBu nedenle kanun, bürokrasiyi azaltmak adına bu spesifik durumda belge şartını kaldırmıştır.\nNerede karışır: Aday, \"garanti süresi olmaması\" (A şıkkı) ile \"ilişiksiz belgesi\" kavramlarını birbirine bağlayabilir.\nGaranti süresi iadenin zamanlamasını (yarısı/tamamı) etkiler, ilişiksiz belgesi ise iadenin ön şartıdır.\nAklında kalsın: Rafında hazır duran, barkodlu standart malı satıp çıkıyorsan (piyasadan hazır mal), devlet sana \"sigorta borcun var mı\" diye sormaz, teminatını belge beklemeden iade eder.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "13"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 13 – (Değişik: 12/5/1982 - 2670/6 md.)\n(Değişik birinci fıkra: 6/6/1990 - 3657/1 md.) Kişiler kamu hukukuna tabi görevlerle ilgili olarak uğradıkları zararlardan dolayı bu görevleri yerine getiren personel aleyhine değil, ilgili kurum aleyhine dava açarlar. Ancak, Devlet dairelerine tevdi veya bu dairelerce tahsil veya muhafaza edilen para ve para hükmündeki değerli kağıtların ilgili personel tarafından zimmete geçirilmesi halinde, zimmete geçirilen miktar, cezai takibat sonucu beklenmeden Hazine tarafından hak sahibine ödenir. Kurumun, genel hükümlere göre sorumlu personele rücu hakkı saklıdır.\n(Ek: 26/3/2002 - 4748/3 md.) İşkence ya da zalimane, gayri insani veya haysiyet kırıcı muamele suçları nedeniyle Avrupa İnsan Hakları Mahkemesince verilen kararlar sonucunda Devletçe ödenen tazminatlardan dolayı sorumlu personele rücu edilmesi hakkında da yukarıdaki fıkra hükmü uygulanır.",
+    "mevzuatAlinti": "Madde 13 – Taahhüdün, sözleşme ve ihale dokümanı hükümlerine uygun olarak yerine getirildiği ve yüklenicinin bu işten dolayı idareye herhangi bir borcunun olmadığı tespit edildikten sonra alınmış olan kesin teminat ve varsa ek kesin teminatların;\na) Yapım işlerinde; varsa eksik ve kusurların giderilerek geçici kabul tutanağının onaylanmasından sonra yarısı, Sosyal Sigortalar Kurumundan ilişiksiz belgesi getirilmesi ve kesin kabul tutanağının onaylanmasından sonra kalanı,\nb) Yapım işleri dışındaki işlerde Sosyal Sigortalar Kurumundan ilişiksiz belgesinin getirildiği saptandıktan sonra; alınan mal veya yapılan iş için bir garanti süresi öngörülmesi halinde yarısı, garanti süresi dolduktan sonra kalanı, garanti süresi öngörülmeyen hallerde ise tamamı,\nyükleniciye iade edilir.\nYüklenicinin bu iş nedeniyle idareye ve Sosyal Sigortalar Kurumuna olan borçları ile ücret ve ücret sayılan ödemelerden yapılan kanunî vergi kesintilerinin yapım işlerinde kesin kabul tarihine, diğer işlerde kabul tarihine veya varsa garanti süresinin bitimine kadar ödenmemesi halinde, protesto çekmeye ve hüküm almaya gerek kalmaksızın kesin teminatlar paraya çevrilerek borçlarına karşılık mahsup edilir, varsa kalanı yükleniciye geri verilir.\nİşin konusunun piyasadan hazır halde alınıp satılan mal alımı olması halinde, Sosyal Sigortalar Kurumundan ilişiksiz belgesi getirilmesi şartı aranmaz.",
     "pasif": true,
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09421",
+    "tekrarAsliId": "eh-adl-09421"
   },
   {
     "id": "657-disiplin-2575-b796fb91",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 1",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 Ek m. 1",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, yapım işlerine ilişkin sözleşmelerin uygulanması sırasında ortaya çıkan \"iş programı ihtilafları, fiyat farkı hesaplanması, sürenin uzatılması\" gibi sözleşme anlaşmazlıklarının çözümü için idare veya yüklenicinin başvurabileceği yasal merci ve bu mercinin bağlı olduğu bakanlık aşağıdakilerden hangisinde doğru verilmiştir?",
     "dogru": [
       "Yüksek Fen Kurulu - Çevre ve Şehircilik Bakanlığı"
@@ -339718,28 +339746,29 @@
     "aciklama": "İlgili madde: Ek Madde 1 - Yüksek Fen Kurulu Başkanlığı.\nİlgili mevzuat hükmü: Sözleşmede bulunmayan işlerin fiyat tespiti, süre uzatımı, geçici/kesin kabul işlemleri gibi sözleşme anlaşmazlıklarını incelemede Çevre ve Şehircilik Bakanlığı bünyesinde yer alan Yüksek Fen Kurulu Başkanlığı görevli ve yetkilidir.\nNeden doğru: Kamu ihalelerinde süreç ikiye ayrılır: 1) İhale süreci (İmzaya kadar), 2) Sözleşme süreci (İmzadan sonra şantiyede yaşananlar).\nİmzaya kadar olan itirazlara \"Kamu İhale Kurumu (KİK)\" bakar.\nAncak sözleşme imzalanıp iş başladıktan sonra teknik bir anlaşmazlık çıkarsa (fiyat, beton kalitesi, süre uzatımı), artık yetki KİK'te değil, Çevre ve Şehircilik Bakanlığına bağlı \"Yüksek Fen Kurulu Başkanlığı\"ndadır.\nNerede karışır: Adayların %90'ı \"İhale\" kelimesini gördüğü anda refleks olarak Kamu İhale Kurumunu (KİK) işaretler.\nSınav yapıcılar bu refleksi bildiği için KİK şıkkını başa koyar.\nSözleşme sonrası icrai/teknik ihtilafların Yüksek Fen Kuruluna gittiği, ayırt edici altın değerinde bir bilgidir.\nAklında kalsın: İmzadan ÖNCEKİ kavgaları KİK ayırır.\nİmzadan SONRAKİ şantiye kavgalarını (fiyat farkı, süre uzatımı) Yüksek Fen Kurulu ayırır.",
     "maddeler": [
       {
-        "kanun": "657",
-        "madde": "1"
+        "kanun": "4735",
+        "madde": "Ek Madde 1"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 1 – (Değişik: 30/5/1974 - KHK-12/1 md.; Aynen kabul 15/5/1975 - 1897/1 md.)\nBu Kanun, Genel ve Katma Bütçeli Kurumlar, İl Özel İdareleri, Belediyeler, İl Özel İdareleri ve Belediyelerin kurdukları birlikler ile bunlara bağlı döner sermayeli kuruluşlarda, kanunlarla kurulan fonlarda, kefalet sandıklarında veya Beden Terbiyesi Bölge Müdürlüklerinde çalışan memurlar hakkında uygulanır.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde Ek Madde 1 – (Ek:14/2/2020-7221/30 md.)\nBu Kanuna göre düzenlenecek yapım ve yapım ile ilgili danışmanlık hizmet işlerine ilişkin sözleşmelerin uygulanmasında; sözleşmede bulunmayan veya fiyatı belirli olmayan işlerin fiyatının tespiti, ihale dokümanını oluşturan belgeler arasındaki uyumsuzluk, iş programı ihtilafları, fiyat farkı ödenmesi ve hesaplanması, sürenin uzatılması ve ödenek aktarılması, geçici ve kesin kabul işlemleri, gecikme halinde uygulanacak cezalar, yaptırılabilecek ilave işler ve iş eksilişlerinde sözleşme anlaşmazlıklarını incelemede Çevre ve Şehircilik Bakanlığı bünyesinde yer alan Yüksek Fen Kurulu Başkanlığı görevli ve yetkilidir.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09422",
+    "tekrarAsliId": "eh-adl-09422"
   },
   {
     "id": "657-disiplin-2576-ea290215",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 15; 657 m. 24",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 15",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, sözleşme imzalandıktan sonra idare ile yüklenicinin karşılıklı anlaşması durumunda sözleşme hükümlerinde değişiklik yapılabilmesinin temel hukuki sınırları ile ilgili aşağıdakilerden hangisi doğrudur?",
     "dogru": [
       "İşin süresinden önce yapılması veya teslim edilmesi kaydıyla sadece işin süresinde ve ödeme şartlarında değişiklik yapılabilir."
@@ -339753,32 +339782,29 @@
     "aciklama": "İlgili madde: Madde 15 - Sözleşmede değişiklik yapılması.\nİlgili mevzuat hükmü: Sözleşme bedelinin aşılmaması ve karşılıklı anlaşma kaydıyla; a) İşin yapılma veya teslim yeri, b) İşin süresinden önce yapılması veya teslim edilmesi kaydıyla işin süresi ve ödeme şartlarında sözleşme hükümlerinde değişiklik yapılabilir.\nNeden doğru: Kanun koyucu, imzalanmış bir sözleşmenin sonradan keyfi olarak değiştirilmesini kesin olarak yasaklamış, ancak idarenin lehine olabilecek çok dar iki istisna bırakmıştır.\nBedelin bir kuruş bile artmaması şartıyla sadece \"yer\" veya \"erken teslim\" şartlarında değişiklik yapılabilir.\nErken teslim edilecekse, doğal olarak ödeme planı ve işin bitim süresi öne çekilebilecektir.\nNerede karışır: Adaylar \"sözleşmede değişiklik\" kavramını, Madde 24'teki \"iş artışı (%10-%20)\" kuralı ile çok karıştırırlar.\nİş artışı ayrı bir zorunluluk müessesesidir, Madde 15'teki karşılıklı anlaşılarak yapılan sözleşme modifikasyonunda ise \"bedelin aşılmaması\" kesin emredici kuraldır.\nA şıkkı bu nedenle en tehlikeli çeldiricidir.\nAklında kalsın: Sözleşme değişikliği için 3 altın anahtar: Bedel artmayacak + Karşılıklı anlaşılacak + Sadece yer/erken teslim konuşulacak.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "15"
-      },
-      {
-        "kanun": "657",
-        "madde": "24"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 15 – (Değişik: 12/5/1982 - 2670/7 md.)\nDevlet Memurları, kamu görevleri hakkında basına, haber ajanslarına veya radyo ve televizyon kurumlarına bilgi veya demeç veremezler. Bu konuda gerekli bilgi ancak bakanın yetkili kılacağı görevli illerde valiler veya yetkili kılacağı görevli tarafından verilebilir.\nMadde 24 – Devlet memurlarının görevleri ile ilgili veya görevleri sırasında işledikleri suçlardan dolayı soruşturma ve kovuşturma yapılması ve haklarında dava açılması özel hükümlere tabidir.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 15 – Sözleşme imzalandıktan sonra, sözleşme bedelinin aşılmaması ve idare ile yüklenicinin karşılıklı olarak anlaşması kaydıyla, aşağıda belirtilen hususlarda sözleşme hükümlerinde değişiklik yapılabilir:\na) İşin yapılma veya teslim yeri.\nb) İşin süresinden önce yapılması veya teslim edilmesi kaydıyla işin süresi ve bu süreye uygun olarak ödeme şartları.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09423",
+    "tekrarAsliId": "eh-adl-09423"
   },
   {
     "id": "657-disiplin-2577-e8322f2e",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 17; 657 m. 20",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 17",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, bir yapım işinde müteahhitlik yapan sermaye şirketinin sözleşme süresi içinde \"iflas etmesi\" durumunda, idare tarafından tesis edilmesi gereken zorunlu idari işlem aşağıdakilerden hangisinde doğru ve eksiksiz olarak verilmiştir?",
     "dogru": [
       "Sözleşme feshedilir, teminatlar gelir kaydedilerek tasfiye yapılır ancak şirket hakkında ihalelere katılmaktan yasaklama kararı verilmez."
@@ -339792,32 +339818,29 @@
     "aciklama": "İlgili madde: Madde 17 - Yüklenicinin ölümü, iflası, ağır hastalığı, tutukluluğu veya mahkumiyeti.\nİlgili mevzuat hükmü: Yüklenicinin iflas etmesi halinde, sözleşme feshedilerek yasaklama hariç hakkında 20 ve 22 nci maddeye göre işlem yapılır.\nNeden doğru: İflas durumu ticari bir başarısızlık ve acz halidir.\nİş hukuken yürüyemeyeceği için sözleşme feshedilir (Madde 20) ve mali cezalar ile teminata el koyma (Madde 22) işlemleri eksiksiz uygulanır.\nAncak iflas, hileli bir \"yasak fiil\" (rüşvet, sahtecilik vb.) olmadığı için kanun koyucu düşene bir tekme daha atmamış ve \"yasaklama hariç\" diyerek şirkete ihale yasağı getirilmesini engellemiştir.\nNerede karışır: Aday, teminata el konulan (fesih) durumlarda otomatik olarak ihale yasağının da geleceğini düşünür (B şıkkı kuvvetli çeldiricidir).\nYa da iflası \"mücbir sebep\" gibi algılayıp teminatın iade edileceğini (A şıkkı) sanabilir.\nİflasta teminat yanar, ama yasaklama gelmez.\nAklında kalsın: İflas eden müteahhidin cüzdanı (teminatı) alınır ama ehliyeti (ihaleye girme hakkı) elinden alınmaz! (Yasaklama Hariç).",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "17"
-      },
-      {
-        "kanun": "657",
-        "madde": "20"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 17 – Devlet memurları, bu kanun ve diğer mevzuata göre tayin ve tesbit olunup yürürlükte bulunan hükümlerin kendileri hakkında aynen uygulanmasını istemek hakkına sahiptirler.\nMadde 20 – Devlet memurları, bu kanunda belirtilen esaslara göre memurluktan çekilebilirler.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 17 – Yüklenicinin ölümü, iflası, ağır hastalığı, tutukluluğu veya özgürlüğü kısıtlayıcı bir cezaya mahkumiyeti hallerinde aşağıdaki hükümler uygulanır:\na) Yüklenicinin ölümü halinde, sözleşme feshedilmek suretiyle hesabı genel hükümlere göre tasfiye edilerek kesin teminatları ve varsa diğer alacakları varislerine verilir. Ancak, aynı şartları taşıyan ve talepte bulunan varislere idarenin uygun görmesi halinde, ölüm tarihini izleyen otuz gün içinde varsa ek teminatlar dahil taahhüdün tamamı için gerekli kesin teminatı vermeleri şartıyla sözleşme devredilebilir.\nb) Yüklenicinin iflas etmesi halinde, sözleşme feshedilerek yasaklama hariç hakkında 20 ve 22 nci maddeye göre işlem yapılır.\nc) Ağır hastalık, tutukluluk veya özgürlüğü kısıtlayıcı bir cezaya mahkumiyeti nedeni ile yüklenicinin taahhüdünü yerine getirememesi halinde, bu durumun oluşunu izleyen otuz gün içinde yüklenicinin teklif edeceği ve ilgili idarenin kabul edeceği birinin vekil tayin edilmesi koşuluyla taahhüde devam edilebilir. Ancak, yüklenicinin kendi serbest iradesi ile vekil tayin edecek durumda olmaması halinde, yerine ilgililerce aynı süre içinde genel hükümlere göre bir yasal temsilci tayin edilmesi istenebilir. Bu hükümlerin uygulanmaması halinde, sözleşme feshedilerek yasaklama hariç haklarında 20 ve 22 nci maddeye göre işlem yapılır.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09424",
+    "tekrarAsliId": "eh-adl-09424"
   },
   {
     "id": "657-disiplin-2578-fddd660a",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 8",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 8",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, kamu kurumlarında asıl işveren-alt işveren (taşeron) ilişkisi çerçevesinde çalıştırılan işçileri kapsayacak olan toplu iş sözleşmelerinden kaynaklanan bedel artışları için \"fiyat farkı\" ödenebilmesinin ön koşulu nedir?",
     "dogru": [
       "Toplu iş sözleşmesinin, alt işverenin yetkilendirmesi kaydıyla kamu işveren sendikalarından birisi tarafından yürütülüp sonuçlandırılması"
@@ -339831,28 +339854,29 @@
     "aciklama": "İlgili madde: Madde 8 - Fiyat farkı verilebilmesi.\nİlgili mevzuat hükmü: Alt işveren tarafından çalıştırılan işçileri kapsayacak olan toplu iş sözleşmeleri; alt işverenin yetkilendirmesi kaydıyla kamu işveren sendikalarından birisi tarafından Sendikalar Kanunu hükümlerine göre yürütülür ve sonuçlandırılır.\nKamu işveren sendikası tarafından yürütülmeyen toplu iş sözleşmeleri için fiyat farkı ödenemez.\nNeden doğru: Kanun koyucu, taşeron işçilerin toplu iş sözleşmelerini disiplin altına almak ve devletin kasasından çıkacak fiyat farkı ödemelerini kontrol etmek için \"Kamu İşveren Sendikası\" şartını getirmiştir.\nSözleşmeyi taşeron kendi başına sendikayla yaparsa devlet fiyat farkı ödemez.\nTaşeron devlete (kamu işveren sendikasına) yetki verecek, pazarlığı devlet yapacak ki fiyat farkı doğabilsin.\nNerede karışır: Özel sektör ağırlıklı ihalelerde sendikal süreçlerin \"Çalışma ve Sosyal Güvenlik Bakanlığı\" (A şıkkı) üzerinden yürütüldüğü yanılgısı adayları düşürebilir.\nBurada kilit merci kurumun üyesi olduğu \"Kamu işveren sendikası\"dır.\nAklında kalsın: Taşeron işçinin toplu sözleşmesi için kural: Masaya alt işveren değil, onun yetki verdiği \"Kamu İşveren Sendikası\" oturacak.\nYoksa idareden 1 kuruş fiyat farkı çıkmaz.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "8"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 8 – Devlet memurları, resmi sıfatlarının gerektirdiği itibar ve güvene layık olduklarını hizmet içindeki ve dışındaki davranışlariyle göstermek zorundadırlar.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 8 – Sözleşme türlerine göre fiyat farkı verilebilmesine ilişkin esas ve usulleri tespite Kamu İhale Kurumunun teklifi üzerine Cumhurbaşkanı yetkilidir.\nSözleşmelerde yer alan fiyat farkına ilişkin esas ve usullerde sözleşme imzalandıktan sonra değişiklik yapılamaz.\n(Ek fıkra: 10/9/2014-6552/13 md.) 4/1/2002 tarihli ve 4734 sayılı Kamu İhale Kanununun 62 nci maddesinin birinci fıkrasının (e) bendi uyarınca ihale edilen işlerde, 22/5/2003 tarihli ve 4857 sayılı İş Kanununun 2 nci maddesinde tanımlanan asıl işveren-alt işveren ilişkisi çerçevesinde alt işveren tarafından münhasıran bu Kanun kapsamına giren kamu kurum ve kuruluşlarına ait işyerlerinde çalıştırılan işçileri kapsayacak olan toplu iş sözleşmeleri; alt işverenin yetkilendirmesi kaydıyla merkezi yönetim kapsamındaki kamu idarelerinin üyesi bulunduğu kamu işveren sendikalarından birisi tarafından 18/10/2012 tarihli ve 6356 sayılı Sendikalar ve Toplu İş Sözleşmesi Kanunu hükümlerine göre yürütülür ve sonuçlandırılır. Toplu iş sözleşmesinin kamu işveren sendikası tarafından bu fıkraya göre sonuçlandırılması hâlinde, belirlenen ücret ve sosyal haklardan kaynaklanan bedel artışı kadar idarece fiyat farkı ödenir. Kamu işveren sendikası tarafından yürütülmeyen ve sonuçlandırılmayan toplu iş sözleşmeleri için fiyat farkı ödenemez, 4857 sayılı Kanunun 2 nci maddesinin yedinci fıkrası esas alınarak asıl işveren sıfatından dolayı ücret farkına hükmedilemez ve asıl işveren sıfatıyla sorumluluk yüklenemez. Bu fıkranın uygulanmasına ilişkin esas ve usuller, Çalışma ve Sosyal Güvenlik Bakanlığının görüşü alınmak suretiyle Maliye Bakanlığınca belirlenir.\n(Ek fıkra: 10/9/2014-6552/13 md.) 22/9/2012 tarihinden önce 4734 sayılı Kanuna göre ihalesi yapılan ve ihale dokümanında fiyat farkı hesaplanabilmesine ilişkin hüküm bulunan yapım işleri ihalelerinde, yaklaşık maliyetin yarısından fazlasını akaryakıt giderinin oluşturduğu ve bu maddenin yürürlüğe girdiği tarih itibarıyla fesih veya tasfiye edilmeksizin geçici kabulü yapılmış işler ile devam eden işlerin, 22/9/2012 tarihinden sonra gerçekleştirilen kısımlarında kullanılan akaryakıta ilişkin olarak özel tüketim vergisinde gerçekleşen artış nedeniyle fiyat farkı hesaplanmasında 3l/8/20l3 tarihli ve 28751 sayılı Resmî Gazete’de yayımlanan 2013/5217 sayılı Bakanlar Kurulu Kararı hükümleri uygulanır.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09425",
+    "tekrarAsliId": "eh-adl-09425"
   },
   {
     "id": "657-disiplin-2579-dd6d5d27",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 27",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 27",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu uyarınca, yüklenicilerin ceza sorumluluğu ve mahkeme kararıyla yasaklanmalarıyla ilgili,\n\nI. İş tamamlandıktan ve geçici/kesin kabul işlemi yapıldıktan sonra dahi yasak fiil tespit edilirse suç duyurusunda bulunulur.\nII. Mahkeme kararıyla hükmolunacak ihalelere katılmaktan yasaklama kararı, mahkeme kararının kesinleştiği gün itibarıyla hemen uygulanmaya başlar.\nIII. Bu Kanunda belirtilen yasak fiil veya davranışları nedeniyle haklarında mükerrer ceza hükmolunanlar sürekli olarak kamu ihalelerine katılmaktan yasaklanır.",
     "dogru": [
       "I ve III"
@@ -339866,28 +339890,29 @@
     "aciklama": "İlgili madde: Madde 27 - Yüklenicilerin ceza sorumluluğu.\nİlgili mevzuat hükmü: İş tamamlandıktan ve kabul işlemi yapıldıktan sonra tespit edilmiş olsa dahi suç duyurusunda bulunulur.\nHükmolunacak yasaklama, idarece verilen yasaklama kararının bitiş tarihinden itibaren uygulanmak şartıyla bir yıldan üç yıla kadardır.\nMükerrer ceza hükmolunanlar sürekli yasaklanır.\nNeden doğru: I.\nÖncül doğrudur; işin bitmesi veya kabulün yapılması ceza sorumluluğunu ortadan kaldırmaz.\nIII.\nÖncül doğrudur; mükerrer suçta \"sürekli yasaklama\" esastır.\nAncak II.\nÖncül yanlıştır.\nMahkemenin verdiği 1-3 yıllık yasaklama süresi hemen başlamaz; önce idarenin idari kararla verdiği 1-2 yıllık yasaklama süresinin \"bitiş tarihinden itibaren\" (cezanın üstüne eklenerek) ardışık olarak uygulanır.\nNerede karışır: Aday, mahkeme kararının idari karardan her zaman üstün olduğunu düşünerek yasaklamanın derhal başlayacağını (II.\nÖncül) mantıklı bulur.\nOysa kanun koyucu yasaklama sürelerinin iç içe geçip erimesini engellemek için \"ardışık\" uygulama öngörmüştür (önce idarenin cezası yatsın, bitince mahkemeninki başlasın mantığı).\nAklında kalsın: İhaleye fesat karıştıranda iş bitse de yakanı bırakmazlar (Suç duyurusu).\nİki ceza üst üste binmez, uca uca eklenir (İdare biter, mahkeme başlar).\nİkinci kez yakalanana ise kırmızı kart (Sürekli yasak).",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "27"
       }
     ],
-    "guven": 70,
     "pasif": true,
-    "mevzuatAlinti": "Madde 27 – Devlet memurlarının greve karar vermeleri, grev tertiplemeleri, ilan etmeleri, bu yolda propaganda yapmaları yasaktır.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 27 – İş tamamlandıktan ve kabul işlemi yapıldıktan sonra tespit edilmiş olsa dahi, 25 inci maddede belirtilen fiil veya davranışlardan Türk Ceza Kanununa göre suç teşkil eden fiil veya davranışlarda bulunan gerçek veya tüzel kişiler ile o işteki ortak veya vekilleri hakkında Türk Ceza Kanunu hükümlerine göre ceza kovuşturması yapılmak üzere yetkili Cumhuriyet Savcılığına suç duyurusunda bulunulur. Hükmolunacak cezanın yanısıra, idarece 26 ncı maddeye göre verilen yasaklama kararının bitiş tarihinden itibaren uygulanmak şartıyla bir yıldan az olmamak üzere üç yıla kadar bu Kanun kapsamında yer alan bütün kamu kurum ve kuruluşlarının ihalelerine katılmaktan mahkeme kararıyla 26 ncı maddenin ikinci fıkrasında sayılanlarla birlikte yasaklanırlar.\nBu Kanunda belirtilen yasak fiil veya davranışları nedeniyle haklarında mükerrer ceza hükmolunanlar ile bu kişilerin sermayesinin yarısından fazlasına sahip olduğu sermaye şirketleri veya bu kişilerin ortağı olduğu şahıs şirketleri, mahkeme kararı ile sürekli olarak kamu ihalelerine katılmaktan yasaklanır.\nBu madde hükümlerine göre; mahkeme kararı ile yasaklananlar ve ceza hükmolunanlar, Cumhuriyet Savcılıklarınca sicillerine işlenmek üzere Kamu İhale Kurumuna, meslek sicillerine işlenmek üzere de ilgili meslek odalarına bildirilir.\nSürekli olarak kamu ihalelerine katılmaktan yasaklanmış olanlara ilişkin mahkeme kararları, Kamu İhale Kurumunca bildirimi izleyen onbeş gün içinde Resmi Gazetede yayımlanmak suretiyle duyurulur.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09426",
+    "tekrarAsliId": "eh-adl-09426"
   },
   {
     "id": "657-disiplin-2580-181ab715",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 9",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 9",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, yapım işlerinde yüklenicinin işyerindeki araç, tesis ve işler için yaptırmak zorunda olduğu sigortanın kapsamı ve süreleri ile ilgili aşağıdaki eşleştirmelerden hangisi doğrudur?",
     "dogru": [
       "Geçici kabul tarihinden kesin kabul tarihine kadar geçecek süre için - Genişletilmiş bakım devresi teminatını içeren sigorta"
@@ -339901,28 +339926,29 @@
     "aciklama": "İlgili madde: Madde 9 - İş ve işyerinin sigortalanması.\nİlgili mevzuat hükmü: İşe başlama tarihinden geçici kabul tarihine kadar geçen süre içinde oluşabilecek deprem, su baskını, hırsızlık, sabotaj gibi risklere karşı, geçici kabul tarihinden kesin kabul tarihine kadar geçecek süreye ilişkin ise genişletilmiş bakım devresi teminatını içeren sigorta yaptırmak zorundadır.\nNeden doğru: Yapım işlerinde risk inşaat sürerken ayrıdır, bittikten (geçici kabulden) sonra ayrıdır.\nİnşaat fiilen devam ederken (işe başlama - geçici kabul arası) yangın, hırsızlık, deprem gibi ana riskler aktiftir.\nİnşaat bitip idareye teslim edildikten sonra (geçici kabul - kesin kabul arası) artık inşaat riski azalır, bu nedenle sadece \"genişletilmiş bakım devresi\" sigortası yaptırılır.\nNerede karışır: Adaylar sigortanın tüm riskleri kapsayacak şekilde baştan sona (kesin kabule kadar) aynı standartta gittiğini düşünerek A şıkkına düşerler.\nAncak geçici kabul yapıldığı an idare binayı kullanmaya başlar, dolayısıyla yüklenicinin genel risk sigortası biter, sadece \"bakım\" sigortası başlar.\nAklında kalsın: Sigortada iki dönem vardır: 1.\nDönem (Şantiye Dönemi): Doğal afet/hırsızlık (Geçici kabule kadar).\n2.\nDönem (Bekleme Dönemi): Bakım devresi sigortası (Geçici - Kesin kabul arası).",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "9"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 9 – Devlet memurlarından sürekli veya geçici görevle veya yetişme, inceleme ve araştırma için yabancı memleketlerde bulunanlar Devlet itibarını veya görev haysiyetini zedeleyici fiil ve davranışlarda bulunamazlar.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 9 – (Değişik: 20/11/2008-5812/33 md.)\nYapım işlerinde yüklenici; işyerlerindeki her türlü araç, malzeme, ihzarat, iş ve hizmet makineleri, taşıtlar, tesisler ile sözleşme konusu iş için, işin özellik ve niteliğine göre ihale dokümanında belirtilen şekilde, işe başlama tarihinden geçici kabul tarihine kadar geçen süre içinde oluşabilecek deprem, su baskını, toprak kayması, fırtına, yangın gibi doğal afetler ile hırsızlık, sabotaj gibi risklere karşı, geçici kabul tarihinden kesin kabul tarihine kadar geçecek süreye ilişkin ise kapsamı ihale dokümanında belirtilen genişletilmiş bakım devresi teminatını içeren sigorta yaptırmak zorundadır.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09427",
+    "tekrarAsliId": "eh-adl-09427"
   },
   {
     "id": "657-disiplin-2581-e3f10bb3",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 11",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 11",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, teslim edilen mal, hizmet veya yapılan işin muayene ve kabul işlemleriyle ilgili aşağıdakilerden hangisi yanlıştır?",
     "dogru": [
       "İmalat veya üretim süreci gerektiren işlerde idare tarafından işin üretim aşamalarında denetim yapılması, muayene komisyonunun yetki ve sorumluluğunu ortadan kaldırır."
@@ -339936,28 +339962,29 @@
     "aciklama": "İlgili madde: Madde 11 - Denetim, muayene ve kabul işlemleri.\nİlgili mevzuat hükmü: İmalat veya üretim süreci gerektiren işler, muayene ve kabul komisyonlarının yetki ve sorumluluğunu kaldırmaması şartıyla, idare tarafından belirli aşamalarda denetlenebilir.\nNeden doğru: Üretimi fabrikada süren bir malın (örneğin özel bir tıbbi cihazın) üretim bantlarında idare personeli tarafından ara denetimlerinin yapılması, işin sonundaki \"kabul\" makamının sorumluluğunu hafifletmez.\nİdare ara denetim yapsa bile, nihai komisyon (en az 3 kişilik) o malı son kez kontrol etmek, test etmek ve sorumluluk alarak kabul tutanağını imzalamak zorundadır.\nC şıkkı yetkiyi kaldırdığını iddia ettiği için hatalıdır.\nNerede karışır: İdare hukukunda \"üst makamın denetimi/onayı\" bazen alt makamın sorumluluğunu böler gibi bir algı vardır.\nAday, fabrika aşamasında \"idare onay verdiyse komisyon ne yapsın\" diye düşünerek bu tuzağa düşebilir.\nAklında kalsın: Komisyonun sorumluluğu kutsaldır! İdare müdürü fabrikada denetim yapsa da o mala imzayı atacak ve faturayı üstlenecek olan her zaman 3 kişilik kabul komisyonudur.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "11"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 11 – (Değişik: 12/5/1982 - 2670/4 md.)\nDevlet memurları kanun ve diğer mevzuatta belirtilen esaslara uymakla ve amirler tarafından verilen görevleri yerine getirmekle yükümlü ve görevlerinin iyi ve doğru yürütülmesinden amirlerine karşı sorumludurlar.\nAcele hallerde kamu düzeninin ve kamu güvenliğinin korunması için kanunla gösterilen istisnalar saklıdır.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 11 – Teslim edilen mal, hizmet, yapım veya yapılan işin muayene ve kabul işlemleri, idarelerce kurulacak en az üç kişilik muayene ve kabul komisyonları tarafından yapılır. Mal veya yapılan iş yüklenici tarafından idareye teslim edilmedikçe muayene ve kabul işlemleri yapılamaz.\nAncak sözleşmesinde hüküm bulunması halinde; imalat veya üretim süreci gerektiren işler, muayene ve kabul komisyonlarının yetki ve sorumluluğunu kaldırmaması şartıyla, ihale dokümanında belirtilen kalite ve özelliklere göre yapılıp yapılmadığı hususunda, ilgili idare tarafından belirli aşamalarda ve aralıklarla denetlenebilir.\nTaahhüdün tamamlanan ve müstakil kullanıma elverişli bölümleri için kısmî kabul yapılabilir.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09428",
+    "tekrarAsliId": "eh-adl-09428"
   },
   {
     "id": "657-disiplin-2582-a10bbdac",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 28",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 28",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na aykırı fiil veya davranışlardan dolayı yargı organlarınca görevini kötüye kullandığı veya ihmal ettiği gerekçesiyle herhangi bir ceza verilmiş olan idare görevlileri hakkında uygulanacak nihai yaptırım aşağıdakilerden hangisidir?",
     "dogru": [
       "Bu Kanun kapsamına giren bütün kamu kurum ve kuruluşlarınca bu Kanunun uygulanması ile görevli ve yetkili kadrolara atanamaz ve görev alamazlar."
@@ -339971,28 +339998,29 @@
     "aciklama": "İlgili madde: Madde 28 - Görevlilerin ceza sorumluluğu.\nİlgili mevzuat hükmü: Bu Kanun kapsamına giren işlerden dolayı yargı organlarınca herhangi bir ceza verilmiş olanlar, bu Kanun kapsamına giren bütün kamu kurum ve kuruluşlarınca bu Kanunun ve ilgili diğer mevzuatın uygulanması ile görevli ve yetkili kadrolara atanamaz ve görev alamazlar.\nNeden doğru: Kanun koyucu ihale sisteminin namusunu korumak adına çok net bir güvenlik duvarı örmüştür.\nEğer bir bürokrat veya memur, ihale kanunlarına aykırılıktan yargılanıp ceza alırsa, bir daha Türkiye'deki HİÇBİR kamu kurumunun ihale/satınalma/kabul/denetim gibi kadrolarına yaklaştırılamaz.\nMemuriyeti bitmez (genel şartları taşımıyorsa hariç), memur kalabilir ama \"ihale\" birimine adımı dahi attırılmaz.\nNerede karışır: Memurin Muhakematı ve 657 sayılı DMK kapsamında \"suç işleyen memurun ihracı\" (A şıkkı) veya \"açığa alınması\" (E şıkkı) gibi genel hükümleri bilen adaylar, olayı doğrudan DMK mantığıyla çözmeye çalışır.\nOysa KİSK (4735), kişinin memuriyetine değil, ihale görevlerine \"ömür boyu\" yasak getirir.\nAklında kalsın: İhaleden ceza yiyen memurun kalemi \"ihale dünyasında\" ömür boyu kırılır.\nKurum değiştirse bile bir daha hiçbir satınalma biriminin kapısından içeri yetkili olarak giremez.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "28"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 28 – (Değişik: 30/5/1974 - KHK-12; Değiştirilerek kabul: 15/5/1975 - 1897/1 md.)\nMemurlar Türk Ticaret Kanununa göre (Tacir) veya (Esnaf) sayılmalarını gerektirecek bir faaliyette bulunamaz, ticaret ve sanayi müesseselerinde görev alamaz, ticari mümessil veya ticari vekil veya kollektif şirketlerde ortak veya komandit şirkette komandite ortak olamazlar. (Görevli oldukları kurumların iştiraklerinde kurumlarını temsilen alacakları görevler hariç). (Ek cümle: 8/8/2011 - KHK-650/38 md.; İptal cümle: Anayasa Mahkemesinin 18/7/2012 tarihli ve E.: 2011/113, K.: 2012/108 sayılı Kararı ile.; (…) Yeniden düzenleme son cümle: 2/1/2014 - 6514/9 md.) Memurlar, mesleki faaliyette veya serbest meslek icrasında bulunmak üzere ofis, büro, muayenehane ve benzeri yerler açamaz; gerçek kişilere, özel hukuk tüzel kişilerine veya kamu kurumu niteliğindeki meslek kuruluşlarına ait herhangi bir iş yerinde veya vakıf yükseköğretim kurumlarında çalışamaz.\n(Değişik ikinci fıkra: 8/8/2011 - KHK-650/38 md.; İptal ikinci fıkra: Anayasa Mahkemesinin 18/7/2012 tarihli ve E.: 2011/113 K.: 2012/108 sayılı Kararı ile ; Yeniden düzenleme: 2/1/2014 - 6514/9 md.) Memurların üyesi oldukları yapı, kalkınma ve tüketim kooperatifleri, kamu kurumu niteliğindeki meslek kuruluşları ve kanunla veya Cumhurbaşkanlığı kararnamesiyle kurulmuş yardım sandıklarının yönetim, denetim ve disiplin kurulları üyelikleri ile özel kanunlarda belirtilen görevler bu yasaklamanın dışındadır.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 28 – Muayene ve kabul komisyonlarının başkan ve üyeleri, yapı denetim görevlileri ve ihtiyacın karşılanma sürecindeki her aşamada görev alan diğer ilgililerin, görevlerini kanunî gereklere uygun veya tarafsızlıkla yapmadıklarının, taraflardan birinin zararına yol açacak ihmalde veya kusurlu hareketlerde bulunduklarının tespiti halinde, haklarında ilgili mevzuatları gereğince disiplin cezası uygulanır. Ayrıca, fiil veya davranışlarının özelliğine göre haklarında ceza kovuşturulması da yapılır ve hükmolunacak ceza ile birlikte tarafların uğradıkları zarar ve ziyan genel hükümlere göre kendilerine tazmin ettirilir. (Değişik son cümle: 30/7/2003-4964/48 md.) Bu Kanuna aykırı fiil veya davranışlardan dolayı hüküm giyen idare görevlileri, bu Kanun kapsamına giren işlerde görevlendirilemezler.\nBu Kanun kapsamına giren işlerden dolayı yargı organlarınca herhangi bir ceza verilmiş olanlar, bu Kanun kapsamına giren bütün kamu kurum ve kuruluşlarınca bu Kanunun ve ilgili diğer mevzuatın uygulanması ile görevli ve yetkili kadrolara atanamaz ve görev alamazlar.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09429",
+    "tekrarAsliId": "eh-adl-09429"
   },
   {
     "id": "657-disiplin-2583-227a611f",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 30",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 34",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, \"hizmet sunucularının\" taahhütleri çerçevesinde kusurlu veya standartlara uygun olmayan malzeme seçilmesi, tasarım hatası veya uygulama yanlışlığı gibi nedenlerle ortaya çıkan zarar ve ziyanlara karşı hukuki sorumluluklarının niteliği ve kapsamı aşağıdakilerden hangisinde doğru tanımlanmıştır?",
     "dogru": [
       "Söz konusu zarar ve ziyandan dolayı idareye karşı sadece doğrudan sorumludurlar."
@@ -340006,28 +340034,29 @@
     "aciklama": "İlgili madde: Madde 34 - Hizmet sunucularının sorumluluğu.\nİlgili mevzuat hükmü: Hizmet sunucuları taahhütleri çerçevesinde tasarım hatası, uygulama yanlışlığı vb.\nnedenlerle ortaya çıkan zarar ve ziyandan \"doğrudan\" sorumludur.\nBu zarar genel hükümlere göre hizmet sunucusuna ikmal ve tazmin ettirilir.\nNeden doğru: Kanun, sektörlerin doğasına göre sorumluluk türünü ayırmıştır.\n\"Yapım İşlerinde\" (bina, köprü, baraj) hata ölümcül olabileceği için yüklenici, denetçi, danışman hepsi birden \"15 Yıl Müteselsil\" (zincirleme) sorumlu tutulur.\nAncak \"Tedarik\" (mal alımı) ve \"Hizmet\" (temizlik, organizasyon, yazılım) alımlarında böyle zincirleme bir risk yumağı yoktur.\nKim hata yaptıysa zarardan tek başına, yani \"doğrudan\" sorumludur.\nSınır veya oran yoktur, zarar neyse genel hukuk kuralı (Borçlar Kanunu) gereği tamamı tahsil edilir.\nNerede karışır: Adaylar Madde 30'daki yapım işlerindeki o meşhur \"15 Yıl Müteselsil\" kavramını (A şıkkı) tüm sözleşme türleri (hizmet ve mal alımı dahil) için geçerli zannederler.\nKİSK'te \"müteselsil\" kelimesi hizmet alımı için kullanılamaz.\nAklında kalsın: Sorumlulukta kelime avcılığı: Yapım İşi = 15 Yıl Müteselsil Sorumluluk.\nMal/Hizmet İşi = Doğrudan Sorumluluk.",
     "maddeler": [
       {
-        "kanun": "657",
-        "madde": "30"
+        "kanun": "4735",
+        "madde": "34"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 30 – Devlet memurunun, denetimi altında bulunan veya kendi görevi veya mensup olduğu kurum ile ilgisi olan bir teşebbüsten, doğrudan doğruya veya aracı eliyle her ne ad altında olursa olsun bir menfaat sağlaması yasaktır.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 34 – Hizmet sunucuları taahhütleri çerçevesinde kusurlu veya standartlara uygun olmayan malzeme seçilmesi, verilmesi veya kullanılması, tasarım hatası, uygulama yanlışlığı, denetim eksikliği, taahhüdün sözleşme ve şartname hükümlerine uygun olarak yerine getirilmemesi ve benzeri nedenlerle ortaya çıkan zarar ve ziyandan doğrudan sorumludur. Bu zarar ve ziyan genel hükümlere göre hizmet sunucusuna ikmal ve tazmin ettirilir. Ayrıca haklarında 27 nci madde hükümleri uygulanır.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09430",
+    "tekrarAsliId": "eh-adl-09430"
   },
   {
     "id": "657-disiplin-2584-ec163a60",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 4; 657 m. 16",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 Geçici m. 4, 5",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "Ülkemizde hammadde temininde yaşanan aksaklıklar ve girdi fiyatlarındaki beklenmeyen artışlar nedeniyle 4735 sayılı Kanun'a eklenen \"Geçici Maddeler\" (Ek fiyat farkı ve sözleşmelerin devri) kapsamında, idarenin onayı ile sözleşmenin \"devredilmesi\" sürecinde uyulacak istisnai kurallarla ilgili aşağıdakilerden hangisi söylenemez?",
     "dogru": [
       "Sözleşmesini devreden yüklenici hakkında, kanunun 16'ncı maddesindeki devirden kaynaklanan 3 yıllık ihalelere katılmaktan yasaklama kısıtlaması aynen uygulanır."
@@ -340041,32 +340070,33 @@
     "aciklama": "İlgili madde: Geçici Madde 4 ve Geçici Madde 5 - Sözleşmelerin tasfiyesi veya devri.\nİlgili mevzuat hükmü: Devredilen sözleşmelerde devir alacaklarda ilk ihaledeki şartlar aranacak olup, devirden kaynaklanan kısıtlama ve yaptırımlar uygulanmaz.\nDevredilecek sözleşmelerden damga vergisi alınmaz, teminat iade edilir.\nOrtak girişimde ortaklar arası devirde yeterlik şartı aranmaz.\nNeden doğru: Geçici maddeler (2019 ve 2022'de eklenenler), ekonomik kriz veya salgın dönemlerinde patlayan girdi fiyatları yüzünden batan müteahhitleri \"kurtarmak\" için çıkarılmış af ve kolaylık yasalarıdır.\nDevlet müteahhide \"İşi yapamıyorsan bırak git veya ceza yemeden başkasına devret\" demiştir.\nBu bir teşvik/kurtarma hamlesi olduğu için, normal zamanlardaki Madde 16'da yer alan \"3 yıl devir yasağı / yasaklama yaptırımı\" bu geçici kural kapsamında devir yapanlara KESİNLİKLE UYGULANMAZ (E şıkkı bu nedenle söylenemez).\nNerede karışır: Madde 16'nın katı kurallarını (3 yıl devir yasağını) ezberleyen aday, kriz dönemlerine özel çıkarılan Geçici Maddelerin bu yasakları tamamen by-pass ettiğini gözden kaçırır.\nAyrıca \"Ortaklar arası devirde yeterlik aranmaz\" kuralı (D şıkkı) mantığa aykırı gelse de, kolaylık yasası olduğu için mevzuatta aynen böyledir.\nAklında kalsın: Geçici maddeler \"Müteahhit Kurtarma Operasyonudur\".\nCeza yok, yasak yok, damga vergisi yok, teminat yanmaz! Sadece işi alacak yeni adamın yetkisine (eski şartlara) bakılır.",
     "maddeler": [
       {
-        "kanun": "657",
-        "madde": "4"
+        "kanun": "4735",
+        "madde": "Geçici Madde 4"
       },
       {
-        "kanun": "657",
-        "madde": "16"
+        "kanun": "4735",
+        "madde": "Geçici Madde 5"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 4 – (Değişik: 30/5/1974 - KHK-12; Değiştirilerek kabul: 15/5/1975 - 1897/1 md.)\n(Ek paragraf: 19/1/2023 - 7433/2 md.) Bu fıkranın diğer paragraflarındaki hükümler ile özel kanunlarındaki hükümler saklı kalmak kaydıyla, bu Kanuna tâbi kamu idarelerinde Cumhurbaşkanınca belirlenecek pozisyon unvanlarında çalıştırılmak üzere işin geçici olması şartı aranmaksızın sözleşmeli personel istihdam edilebilir. Bu kapsamda istihdam edilen sözleşmeli personelden aynı kurumda üç yıllık çalışma süresini tamamlayanlar bu sürenin bitiminden itibaren otuz gün içinde talepte bulunmaları hâlinde bulundukları yerde aynı unvanlı memur kadrolarına atanır. Bulundukları pozisyon unvanı ile aynı unvanlı memur kadrosu bulunmayanların atanacağı kadrolar Cumhurbaşkanınca belirlenir. Bu personel can güvenliği ve sağlık sebepleri hariç olmak üzere üç yıl süreyle başka bir yere atanamaz. Memur kadrolarına atananlar, aynı yerde en az bir yıl daha görev yapar. Bu kapsamda memur kadrolarına atananların, sözleşmeli personel pozisyonlarında geçirdikleri hizmet süreleri, öğrenim durumlarına göre yükselebilecekleri dereceleri aşmamak kaydıyla kazanılmış hak aylık derece ve kademelerinin tespiti ile 64 üncü maddenin dördüncü fıkrası kapsamında değerlendirilir. Bunlar, atandıkları kadronun mali ve sosyal haklarına göreve başladığı tarihi takip eden aybaşından itibaren hak kazanır ve önceki pozisyonlarında aldıkları mali ve sosyal haklar hakkında herhangi bir mahsuplaşma yapılmaz. Bu kapsamda memur kadrolarına atananlara iş sonu tazminatı ödenmez. Bu personelin önceden iş sonu tazminatı ödenmiş süreleri hariç, iş sonu tazminatına esas olan toplam hizmet süreleri, 8/6/1949 tarihli ve 5434 sayılı Türkiye Cumhuriyeti Emekli Sandığı Kanunu uyarınca ödenecek emekli ikramiyesine esas toplam hizmet süresinin hesabında dikkate alınır. Bu kapsamda sözleşmeli personelin atanacağı memur kadroları, başka bir işleme gerek kalmaksızın atama işleminin yapıldığı tarih itibarıyla ihdas edilerek ilgili kurumların kadro cetvellerinin ilgili bölümlerine eklenmiş sayılır. İhdas edilen kadrolar; unvanı, sınıfı, adedi, derecesi ve teşkilatı belirtilmek suretiyle atama tarihinden itibaren iki ay içinde Kamu Personel Bilgi Sisteminin bulunduğu kuruma bildirilir.\n(Ek paragraf: 20/11/2017-KHK-696/17 md.; Aynen kabul: 1/2/2018-7079/17 md.) Özelleştirme uygulamaları sebebiyle iş akitleri kamu veya özel sektör işverenince feshedilen ve 24/11/1994 tarihli ve 4046 sayılı Özelleştirme Uygulamaları Hakkında Kanun kapsamında diğer kamu kurum ve kuruluşlarına nakil hakkı bulunmayan personel de bu fıkra kapsamında yaşlılık veya malullük aylığı almaya hak kazanıncaya kadar istihdam edilebilir. Bu kapsamda istihdam edileceklerin sayısı, öğrenim durumlarına göre çalışma şartları ve bunlara ödenecek ücretler ile diğer hususlar Cumhurbaşkanınca belirlenir.\n(Değişik birinci cümle: 4/4/2007 - 5620/4 md.) (A), (B) ve (C) fıkralarında belirtilenler dışında kalan ve ilgili mevzuatı gereğince tahsis edilen sürekli işçi kadroları",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde Geçici Madde 4 – (Ek:17/1/2019-7161/32 md.)\n31/8/2018 tarihinden önce 4734 sayılı Kanuna göre ihalesi yapılan (3 üncü maddesindeki istisnalar dâhil) ve bu maddenin yürürlüğe girdiği tarih itibarıyla devam eden sözleşmeler, imalat girdilerinin fiyatlarında beklenmeyen artışlar meydana gelmesi nedeniyle, bu maddenin yürürlüğe girdiği tarihten sonraki 60 gün içinde yüklenicinin idareye yazılı olarak başvurması kaydıyla, Hazine ve Maliye Bakanlığının görüşü alınarak idarenin onayına bağlı olarak feshedilip tasfiye edilebilir veya devredilebilir. Bu durumda devir alacaklarda ilk ihaledeki şartlar, devir tarihi itibarıyla aranacak olup devirden veya fesihten kaynaklanan kısıtlama ve yaptırımlar uygulanmaz. Yüklenimi ortak girişim tarafından yürütülen sözleşmelerde ortaklar arasında devir veya hisse devirlerinde ilk ihaledeki yeterlik şartları aranmaz. Sözleşmesi feshedilen veya sözleşmeyi devreden yüklenicinin teminatı iade edilir. Bu fıkra kapsamında devredilen sözleşmeler ile bu fıkra kapsamına girmekle birlikte devredilmeyen sözleşmelerde, bu maddenin yürürlüğe girdiği tarihten sonraki 60 gün içinde yüklenicinin idareye yazılı olarak başvurması kaydıyla süre uzatımına ilişkin kısıtlama ve şartlara tabi olunmaksızın Hazine ve Maliye Bakanlığının görüşü alınarak idare tarafından süre uzatılabilir.\nSözleşmenin bu madde kapsamında feshedilerek tasfiye edilmesi veya devredilmesi durumunda yüklenici, fesih veya devir tarihine kadar gerçekleştirdiği imalatlar dışında idareden herhangi bir hak talebinde bulunamaz. Yüklenici tarafından, işin idarece uygun görülecek can ve mal güvenliği ile yapı güvenliğine yönelik tedbirlerin alınması şarttır. Bu kapsamda düzenlenecek fesihnamelerden ve devredilecek sözleşmelerden damga vergisi alınmaz.\nMadde Geçici Madde 5 – (Ek:19/1/2022-7351/11 md.)\nÜlkemizde ve dünyada hammadde temininde ve tedarik zincirlerinde yaşanan aksaklıklar ile girdi fiyatlarındaki beklenmeyen artışlar nedeniyle 1/12/2021 tarihinden önce 4734 sayılı Kanuna göre ihalesi yapılan ve bu maddenin yürürlüğe girdiği tarih itibarıyla devam eden veya bu maddenin yürürlüğe girdiği tarihten önce fesih veya tasfiye edilmeksizin kabulü/geçici kabulü yapılan mal ve hizmet alımları ile yapım işlerine ilişkin Türk lirası üzerinden yapılan sözleşmelerde, 1/7/2021 ile 31/12/2021 tarihleri arasında (bu tarihler dâhil) gerçekleştirilen kısımlar için, ihale dokümanında fiyat farkı verilmesine ilişkin hüküm bulunup bulunmadığına bakılmaksızın, 1/7/2021 ile 30/11/2021 tarihleri arasında (bu tarihler dâhil) ihalesi yapılan işlerde ihale tarihinin (son teklif verme tarihi) içinde bulunduğu aya ait endeks, 1/7/2021 tarihinden önce ihale edilen işlerde ise 2021 yılı Haziran ayına ait endeks temel endeks olarak kabul edilerek ve sözleşme fiyatları kullanılarak yüklenicinin başvurusu üzerine sözleşmesine göre hesaplanan fiyat farkına ilave olarak ek fiyat farkı verilebilir.\nAyrıca bu kapsamdaki sözleşmeler, yüklenicinin başvurusu ve idarenin onayı ile devredilebilir. Devredilen sözleşmelerde devir alacaklarda ilk ihaledeki şartlar, devir tarihi itibarıyla aranacak olup devirden kaynaklanan kısıtlama ve yaptırımlar uygulanmaz. Yüklenimi ortak girişim tarafından yürütülen sözleşmelerde ortaklar arasında devir veya hisse devirlerinde ilk ihaledeki yeterlik şartları aranmaz. Sözleşmeyi devreden yüklenicinin teminatı iade edilir. Bu kapsamda devredilecek sözleşmelerden damga vergisi alınmaz.\nSözleşmenin bu madde kapsamında devredilmesi durumunda birinci fıkra hükmü saklı kalmak üzere yüklenici devir tarihine kadar gerçekleştirdiği işler ya da imalatlar dışında idareden herhangi bir mali hak talebinde bulunamaz. Yüklenici tarafından idarece uygun görülecek can ve mal güvenliği ile yapı güvenliğine yönelik tedbirlerin alınması şarttır.\n(İptal beşinci fıkra: Anayasa Mahkemesinin 6/3/2025 tarihli ve E.: 2022/32; K.: 2025/67 sayılı Kararı ile)",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09431",
+    "tekrarAsliId": "eh-adl-09431"
   },
   {
     "id": "657-disiplin-2585-b3533f1e",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 8",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 5, 6, 8",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanununa göre; sözleşmelerin düzenlenmesi, türleri ve ilgili yetki mercileri hakkında aşağıdaki ifadelerden hangisi yanlıştır?",
     "dogru": [
       "Kanunda belirtilen tüm sözleşme türlerine fiyat farkı verilebilmesine ilişkin esas ve usulleri tespite doğrudan Kamu İhale Kurumu yetkilidir."
@@ -340080,28 +340110,37 @@
     "aciklama": "İlgili madde: Madde 8 - Fiyat farkı verilebilmesi / Madde 5, 6 - Sözleşmelerin düzenlenmesi.\nİlgili mevzuat hükmü: Sözleşme türlerine göre fiyat farkı verilebilmesine ilişkin esas ve usulleri tespite Kamu İhale Kurumunun teklifi üzerine Cumhurbaşkanı yetkilidir.\nNeden doğru: Kanunun kalbi niteliğindeki parasal belirlemelerde en üst yetki genellikle Cumhurbaşkanına bırakılmıştır.\nFiyat farkı gibi devasa bütçe kalemlerini etkileyen usul ve esasları doğrudan Kamu İhale Kurumu (KİK) belirleyemez.\nKİK sadece \"teklif\" makamıdır, kesin kararı ve tespiti yapan (onaylayan) \"Cumhurbaşkanı\"dır.\nE şıkkı yetki makamını hatalı göstermiştir.\nNerede karışır: Adaylar, ihalelerle ilgili tüm regülasyonların \"Kamu İhale Kurumu\" tarafından çıkarıldığını bildiği için, fiyat farkı usullerini de onların tayin ettiğini düşünür.\nOysa fiyat farkı ülkenin genel makro ekonomisini ilgilendirdiği için yetki KİK'i aşar, Cumhurbaşkanına aittir.\nAklında kalsın: İhale evrakını, tip sözleşmeyi KİK hazırlar ama işin içine \"Fiyat Farkı\", \"Ek Teminat\" veya \"Büyük İş Artışları\" giriyorsa gözler daima Cumhurbaşkanını aramalıdır.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
+        "madde": "5"
+      },
+      {
+        "kanun": "4735",
+        "madde": "6"
+      },
+      {
+        "kanun": "4735",
         "madde": "8"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 8 – Devlet memurları, resmi sıfatlarının gerektirdiği itibar ve güvene layık olduklarını hizmet içindeki ve dışındaki davranışlariyle göstermek zorundadırlar.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 5 – Bu Kanunun uygulanmasında uygulama birliğini sağlamak üzere mal veya hizmet alımları ile yapım işlerine ilişkin Tip Sözleşmeler Resmi Gazetede yayımlanır.\n(Değişik ikinci fıkra: 20/11/2008-5812/31 md.) İdarelerce yapılacak sözleşmeler Tip Sözleşme hükümleri esas alınarak düzenlenir. Mal ve hizmet alımlarında, Kurumun uygun görüşü alınmak kaydıyla istekliler tarafından hazırlanması mutat olan sözleşmeler kullanılabilir.\nMadde 6 – Kamu İhale Kanununa göre yapılan ihaleler sonucunda;\na) Yapım işlerinde; uygulama projeleri ve bunlara ilişkin mahal listelerine dayalı olarak, işin tamamı için isteklinin teklif ettiği toplam bedel üzerinden anahtar teslimi götürü bedel sözleşme,\nb) Mal veya hizmet alımı işlerinde, ayrıntılı özellikleri ve miktarı idarece belirlenen işin tamamı için isteklinin teklif ettiği toplam bedel üzerinden götürü bedel sözleşme,\nc) Yapım işlerinde; ön veya kesin projelere ve bunlara ilişkin mahal listeleri ile birim fiyat tariflerine, mal veya hizmet alımı işlerinde ise işin ayrıntılı özelliklerine dayalı olarak; idarece hazırlanmış cetvelde yer alan her bir iş kaleminin miktarı ile bu iş kalemleri için istekli tarafından teklif edilen birim fiyatların çarpımı sonucu bulunan toplam bedel üzerinden birim fiyat sözleşme,\nd) (Ek: 1/6/2007-5680/3 md.; Değişik: 20/11/2008-5812/32 md.) Yapım işlerinde; niteliği itibarıyla iş kalemlerinin bir kısmı için anahtar teslimi götürü bedel, bir kısmı için birim fiyat teklifi alma yöntemleri birlikte uygulanmak suretiyle gerçekleştirilen ihaleler sonucunda karma sözleşme,\ne) (Ek: 20/11/2008-5812/32 md.) Çerçeve anlaşmaya dayalı olarak idare ile yüklenici arasında imzalanan münferit sözleşme,\ndüzenlenir.\n(Ek fıkra: 1/6/2007-5680/3 md.) Çerçeve anlaşma ve münferit sözleşmede belirtilmesi zorunlu olan hususları belirlemeye Kurum yetkilidir.\nMadde 8 – Sözleşme türlerine göre fiyat farkı verilebilmesine ilişkin esas ve usulleri tespite Kamu İhale Kurumunun teklifi üzerine Cumhurbaşkanı yetkilidir.\nSözleşmelerde yer alan fiyat farkına ilişkin esas ve usullerde sözleşme imzalandıktan sonra değişiklik yapılamaz.\n(Ek fıkra: 10/9/2014-6552/13 md.) 4/1/2002 tarihli ve 4734 sayılı Kamu İhale Kanununun 62 nci maddesinin birinci fıkrasının (e) bendi uyarınca ihale edilen işlerde, 22/5/2003 tarihli ve 4857 sayılı İş Kanununun 2 nci maddesinde tanımlanan asıl işveren-alt işveren ilişkisi çerçevesinde alt işveren tarafından münhasıran bu Kanun kapsamına giren kamu kurum ve kuruluşlarına ait işyerlerinde çalıştırılan işçileri kapsayacak olan toplu iş sözleşmeleri; alt işverenin yetkilendirmesi kaydıyla merkezi yönetim kapsamındaki kamu idarelerinin üyesi bulunduğu kamu işveren sendikalarından birisi tarafından 18/10/2012 tarihli ve 6356 sayılı Sendikalar ve Toplu İş Sözleşmesi Kanunu hükümlerine göre yürütülür ve sonuçlandırılır. Toplu iş sözleşmesinin kamu işveren sendikası tarafından bu fıkraya göre sonuçlandırılması hâlinde, belirlenen ücret ve sosyal haklardan kaynaklanan bedel artışı kadar idarece fiyat farkı ödenir. Kamu işveren sendikası tarafından yürütülmeyen ve sonuçlandırılmayan toplu iş sözleşmeleri için fiyat farkı ödenemez, 4857 sayılı Kanunun 2 nci maddesinin yedinci fıkrası esas alınarak asıl işveren sıfatından dolayı ücret farkına hükmedilemez ve asıl işveren sıfatıyla sorumluluk yüklenemez. Bu fıkranın uygulanmasına ilişkin esas ve usuller, Çalışma ve Sosyal Güvenlik Bakanlığının görüşü alınmak suretiyle Maliye Bakanlığınca belirlenir.\n(Ek fıkra: 10/9/2014-6552/13 md.) 22/9/2012 tarihinden önce 4734 sayılı Kanuna göre ihalesi yapılan ve ihale dokümanında fiyat farkı hesaplanabilmesine ilişkin hüküm bulunan yapım işleri ihalelerinde, yaklaşık maliyetin yarısından fazlasını akaryakıt giderinin oluşturduğu ve bu maddenin yürürlüğe girdiği tarih itibarıyla fesih veya tasfiye edilmeksizin geçici kabulü yapılmış işler ile devam eden işlerin, 22/9/2012 tarihinden sonra gerçekleştirilen kısımlarında kullanılan akaryakıta ilişkin olarak özel tüketim vergisinde gerçekleşen artış nedeniyle fiyat farkı hesaplanmasında 3l/8/20l3 tarihli ve 28751 sayılı Resmî Gazete’de yayımlanan 2013/5217 sayılı Bakanlar Kurulu Kararı hükümleri uygulanır.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09432",
+    "tekrarAsliId": "eh-adl-09432"
   },
   {
     "id": "657-disiplin-2586-5ab83a41",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 13",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 13",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanununa göre; taahhüdün sözleşme hükümlerine uygun yerine getirilmesi sonrası kesin teminatların iade süreciyle ilgili aşağıdaki ifadelerden hangisi kesinlikle doğrudur?",
     "dogru": [
       "Yapım işlerinde kesin teminatın yarısı eksikler giderilip geçici kabul onaylandıktan sonra, kalanı ise SSK ilişiksiz belgesi getirilip kesin kabul onaylandıktan sonra iade edilir."
@@ -340115,28 +340154,29 @@
     "aciklama": "İlgili madde: Madde 13 - Kesin teminat ve ek kesin teminatların geri verilmesi.\nİlgili mevzuat hükmü: Yapım işlerinde; varsa eksik ve kusurların giderilerek geçici kabul tutanağının onaylanmasından sonra yarısı, SSK'dan ilişiksiz belgesi getirilmesi ve kesin kabul tutanağının onaylanmasından sonra kalanı iade edilir.\nNeden doğru: Teminat iadesi süreçleri işin türüne göre (yapım vs.\ndiğer işler) katı kurallara bağlanmıştır.\nEn uzun süren \"Yapım İşleri\"nde risk iki aşamalıdır.\nİdare binayı teslim aldığında (geçici kabul) yükleniciyi rahatlatmak için cüzdanın (teminatın) \"yarısını\" geri verir.\nBinanın kesin sağlamlığı kanıtlanıp devlete işçi sigortası borcu olmadığı da belgelenince (kesin kabul + SSK belgesi) \"kalan yarısı\" iade edilir.\nD seçeneği bu süreci sırasıyla ve eksiksiz özetlemiştir.\nNerede karışır: Adaylar, \"SSK ilişiksiz belgesi\"nin ne zaman isteneceği hususunda çok yanılırlar.\nYapım işlerinde bu belge geçici kabulde değil, en son aşama olan KESİN KABULDE aranır (B şıkkı bu nedenle çeldiricidir).\nAyrıca mal/hizmet işlerinde garanti yoksa teminat geçici kabulde değil \"işin kabulünde\" iade edilir.\nAklında kalsın: Yapım işlerinde teminat \"50-50\" iade edilir.\nİlk %50 anahtarı teslim edince (Geçici Kabul), son %50 borcun/kusurun kalmadığı anlaşılınca (Kesin Kabul + SGK) verilir.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "13"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 13 – (Değişik: 12/5/1982 - 2670/6 md.)\n(Değişik birinci fıkra: 6/6/1990 - 3657/1 md.) Kişiler kamu hukukuna tabi görevlerle ilgili olarak uğradıkları zararlardan dolayı bu görevleri yerine getiren personel aleyhine değil, ilgili kurum aleyhine dava açarlar. Ancak, Devlet dairelerine tevdi veya bu dairelerce tahsil veya muhafaza edilen para ve para hükmündeki değerli kağıtların ilgili personel tarafından zimmete geçirilmesi halinde, zimmete geçirilen miktar, cezai takibat sonucu beklenmeden Hazine tarafından hak sahibine ödenir. Kurumun, genel hükümlere göre sorumlu personele rücu hakkı saklıdır.\n(Ek: 26/3/2002 - 4748/3 md.) İşkence ya da zalimane, gayri insani veya haysiyet kırıcı muamele suçları nedeniyle Avrupa İnsan Hakları Mahkemesince verilen kararlar sonucunda Devletçe ödenen tazminatlardan dolayı sorumlu personele rücu edilmesi hakkında da yukarıdaki fıkra hükmü uygulanır.\n12 nci maddeyle bu maddede belirtilen zararların nevi, miktarlarının tespiti, takibi, amirlerin sorumlulukları ve yapılacak işlemlerle ilgili diğer hususlar Cumhurbaşkanınca düzenlenecek yönetmelikle belirlenir.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 13 – Taahhüdün, sözleşme ve ihale dokümanı hükümlerine uygun olarak yerine getirildiği ve yüklenicinin bu işten dolayı idareye herhangi bir borcunun olmadığı tespit edildikten sonra alınmış olan kesin teminat ve varsa ek kesin teminatların;\na) Yapım işlerinde; varsa eksik ve kusurların giderilerek geçici kabul tutanağının onaylanmasından sonra yarısı, Sosyal Sigortalar Kurumundan ilişiksiz belgesi getirilmesi ve kesin kabul tutanağının onaylanmasından sonra kalanı,\nb) Yapım işleri dışındaki işlerde Sosyal Sigortalar Kurumundan ilişiksiz belgesinin getirildiği saptandıktan sonra; alınan mal veya yapılan iş için bir garanti süresi öngörülmesi halinde yarısı, garanti süresi dolduktan sonra kalanı, garanti süresi öngörülmeyen hallerde ise tamamı,\nyükleniciye iade edilir.\nYüklenicinin bu iş nedeniyle idareye ve Sosyal Sigortalar Kurumuna olan borçları ile ücret ve ücret sayılan ödemelerden yapılan kanunî vergi kesintilerinin yapım işlerinde kesin kabul tarihine, diğer işlerde kabul tarihine veya varsa garanti süresinin bitimine kadar ödenmemesi halinde, protesto çekmeye ve hüküm almaya gerek kalmaksızın kesin teminatlar paraya çevrilerek borçlarına karşılık mahsup edilir, varsa kalanı yükleniciye geri verilir.\nİşin konusunun piyasadan hazır halde alınıp satılan mal alımı olması halinde, Sosyal Sigortalar Kurumundan ilişiksiz belgesi getirilmesi şartı aranmaz.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09433",
+    "tekrarAsliId": "eh-adl-09433"
   },
   {
     "id": "657-disiplin-2587-8b7a17c1",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 14",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 14",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanununa göre; sözleşme süreci sorunsuz bitmesine rağmen yüklenici tarafından süresi içinde talep edilmeyen teminatların yasal akıbeti ile ilgili aşağıdakilerden hangisi söylenemez?",
     "dogru": [
       "İki yıl içinde talep edilmemesi nedeniyle iade edilemeyen kesin teminat mektupları doğrudan Hazineye gelir kaydedilir."
@@ -340150,17 +340190,18 @@
     "aciklama": "İlgili madde: Madde 14 - İade edilemeyen teminatlar.\nİlgili mevzuat hükmü: Kesin kabul veya garanti bitiminden itibaren 2 yıl içinde yazılı uyarıya rağmen alınmayan kesin teminat mektupları hükümsüz kalır ve bankasına iade edilir.\nTeminat mektubu dışındaki teminatlar sürenin bitiminde Hazineye gelir kaydedilir.\nNeden doğru: Devlet, müteahhidin kasada unuttuğu her teminata \"Hazine malı\" gözüyle bakıp doğrudan cebine atmaz.\nTeminatın türüne göre ayrım yapar.\nEğer unutulan şey bir \"Teminat Mektubu\" (bankanın kefalet kağıdı) ise, bunun fiziki bir nakit değeri olmadığı için mektup iptal edilir (hükümsüz sayılır) ve düzenleyen Bankaya geri yollanır (D şıkkı \"Hazineye gelir kaydedilir\" dediği için yanlıştır).\nAncak unutulan şey \"Nakit Para, Altın vs.\" ise mecburen Hazineye aktarılır.\nNerede karışır: Kurum sınavlarında \"Teminatlar gelir kaydedilir\" klişesi adayların beynine kazındığı için, teminat mektubunun bankaya iade edilebileceği (hükümsüzlüğü) kuralı çok zayıf bir ihtimal gibi görünür.\nMektup ile nakit farkı büyük bir eleyicidir.\nAklında kalsın: Unutulan Nakit = Hazineye Gider.\nUnutulan Mektup (Kağıt) = Çöpe (Bankasına) Gider.\nBekleme süresi daima 2 yıldır!.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "14"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 14 – Devlet memurları, kendileriyle, eşlerine ve velayetleri altındaki çocuklarına ait taşınır ve taşınmaz malları, alacak ve borçları hakkında, özel kanunda yazılı hükümler uyarınca, mal bildirimi verirler.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 14 – 13 üncü maddeye göre mahsup işlemi yapılmasına gerek bulunmayan hallerde; yapım işlerinde kesin hesap ve kesin kabul tutanağının onaylanmasından, diğer işlerde ise işin kabul tarihinden veya varsa garanti süresinin bitim tarihinden itibaren iki yıl içinde idarenin yazılı uyarısına rağmen talep edilmemesi nedeniyle iade edilemeyen kesin teminat mektupları hükümsüz kalır ve bankasına iade edilir. Teminat mektubu dışındaki teminatlar sürenin bitiminde Hazineye gelir kaydedilir.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09434",
+    "tekrarAsliId": "eh-adl-09434"
   },
   {
     "id": "657-disiplin-2588-4da45c0c",
@@ -340208,14 +340249,14 @@
   },
   {
     "id": "657-disiplin-2589-bff4eedb",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "24",
-    "surum": "2026-01-01",
-    "kaynak": "GSB_MASTER_SORU_HAVUZU",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 24",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanununa göre; yapım işlerinde öngörülemeyen durumlar nedeniyle bir \"iş artışının\" zorunlu olması halinde uygulanacak yasal sınırlar ve yetkiler bağlamında aşağıdaki eşleştirmelerden/durumlardan hangisi yanlıştır?",
     "dogru": [
       "Cumhurbaşkanının istisnai artırım yetkisi - Anahtar teslimi götürü bedel işlerdeki %10'luk oranı, sözleşme bazında %40'a kadar artırmaya yetkilidir."
@@ -340229,32 +340270,29 @@
     "aciklama": "İlgili madde: Madde 24 - Sözleşme kapsamında yaptırılabilecek ilave işler...\nİlgili mevzuat hükmü: Birim fiyat sözleşme ile yürütülen yapım işlerinde, Cumhurbaşkanı bu oranı (%20'yi) sözleşme bazında % 40 'a kadar artırmaya yetkilidir.\nNeden doğru: Kanun koyucu, işin detaylarının baştan tam kestirilemediği \"Birim Fiyat\" ihalelerinde Cumhurbaşkanına müdahale etme ve kotayı %40'a kadar esnetme yetkisi vermiştir.\nAncak \"Anahtar Teslim Götürü Bedel\" ihalelerinde müteahhit işin tüm riskini baştan (anahtar deliğinden çatıya kadar) aldığı için kanun esnekliğe kapalıdır ve bu %10 sınırı Cumhurbaşkanı tarafından dahi %40'a artırılamaz.\nD şıkkında yetkinin \"Anahtar Teslim\" ihaleler için kullanılacağı iddia edilerek büyük bir teknik yanılgı yaratılmıştır.\nNerede karışır: Cumhurbaşkanının %40 yetkisi çok meşhurdur, bunu her aday ezberler.\nAncak bu muazzam yetkinin hangi SÖZLEŞME TÜRÜNDE geçerli olduğunu (%90'ı gözden kaçırır) çeldiricilerde ayırt edebilen aday asıl dereceyi yapar.\nAklında kalsın: Anahtar teslim ihalenin kapısı kilitlidir (Artış %10 sabittir, esnemez).\nBirim fiyatın kapısı açıktır (Artış normalde %20'dir, CB isterse %40'a kadar esnetir).",
     "maddeler": [
       {
-        "kanun": "657",
-        "madde": "24",
-        "fikra": null
-      },
-      {
-        "kanun": "657",
-        "madde": "24",
-        "fikra": null
+        "kanun": "4735",
+        "madde": "24"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "657 m. 24 hükmüne göre Cumhurbaşkanının istisnai artırım yetkisi - Anahtar teslimi götürü bedel işlerdeki %10'luk oranı, sözleşme bazında %40'a kadar artırmaya yetkilidir.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 24 – (Değişik: 30/7/2003-4964/46 md.)\nMal ve hizmet alımlarıyla yapım sözleşmelerinde, öngörülemeyen durumlar nedeniyle bir iş artışının zorunlu olması halinde, artışa konu olan iş;\na) Sözleşmeye esas proje içinde kalması,\nb) İdareyi külfete sokmaksızın asıl işten ayrılmasının teknik veya ekonomik olarak mümkün olmaması,\nŞartlarıyla, anahtar teslimi götürü bedel ihale edilen yapım işlerinde sözleşme bedelinin % 10'una, birim fiyat teklif almak suretiyle ihale edilen mal ve hizmet alımlarıyla yapım işleri sözleşmelerinde ise % 20 'sine kadar oran dahilinde, süre hariç sözleşme ve ihale dokümanındaki hükümler çerçevesinde aynı yükleniciye yaptırılabilir.\nBirim fiyat sözleşme ile yürütülen yapım işlerinde, Cumhurbaşkanı bu oranı sözleşme bazında % 40 'a kadar artırmaya yetkilidir.\nİşin bu şartlar dahilinde tamamlanamayacağının anlaşılması durumunda ise artış yapılmaksızın hesabı genel hükümlere göre tasfiye edilir. Ancak bu durumda, işin tamamının ihale dokümanı ve sözleşme hükümlerine uygun olarak yerine getirilmesi zorunludur.\nSözleşme bedelinin % 80'inden daha düşük bedelle tamamlanacağı anlaşılan işlerde, yüklenici işi bitirmek zorundadır. Bu durumda yükleniciye, yapmış olduğu gerçek giderleri ve yüklenici kârına karşılık olarak, sözleşme bedelinin % 80'i ile sözleşme fiyatlarıyla yaptığı işin tutarı arasındaki bedel farkının % 5'i geçici kabul tarihindeki fiyatlar üzerinden ödenir.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
-    "pasif": true
+    "pasif": true,
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09436",
+    "tekrarAsliId": "eh-adl-09436"
   },
   {
     "id": "657-disiplin-2590-506259c9",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 2",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 Ek m. 2",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanununa göre; yapım işlerine ilişkin sözleşme uygulamalarından kaynaklanan ihtilafların Çevre ve Şehircilik Bakanlığı Yüksek Fen Kurulu Başkanlığına götürülmesi süreciyle ilgili kronolojik sırayı ve hukuki şartları belirleyen aşağıdaki ifadelerden hangisi yanlıştır?",
     "dogru": [
       "İtirazların geçici kabul aşamasında idareye yapılması halinde, Yüksek Fen Kurulu itirazı incelemeksizin usulden reddederek dosyayı iade eder."
@@ -340268,28 +340306,29 @@
     "aciklama": "İlgili madde: Ek Madde 2 - Sözleşme uygulamalarına yönelik itiraz başvuruları ve anlaşmazlıkların çözümü.\nİlgili mevzuat hükmü: Yüklenici itirazları, sözleşmeyi düzenleyen idarelere, kesin kabul aşaması tamamlanıncaya kadar yazılı olarak yapılır.\nNeden doğru: Kanunda belirtilen \"kesin kabul aşaması tamamlanıncaya kadar\" ifadesi, itiraz hakkının en son bitiş çizgisini (hak düşürücü süreyi) belirler.\nBu, itirazın iş devam ederken veya \"geçici kabul\" aşamasında da pekâlâ yapılabileceği anlamına gelir.\nE şıkkında geçici kabulde yapılan itirazın reddedileceği söylenerek aday yanıltılmaktadır; itiraz için kesin kabul bitene kadar olan zaman diliminin içi tamamen serbesttir.\nNerede karışır: Hukukta \"..\ntarihine kadar\" ibareleri bazen sürecin \"sadece o tarihte\" işleyeceği yanılgısını doğurur.\nAday, Yüksek Fen Kurulunun ancak kesin kabul sırasında devreye gireceğini (sanki öncesinde yetkisizmiş gibi) zannedebilir.\nSüre sınırları \"başlangıç\" ve \"bitiş\" olarak ayrı ayrı okunmalıdır.\nAklında kalsın: Yüksek Fen Kuruluna başvuru için zaman çizelgesi: İtiraz sınırı (Kesin Kabule kadar) -> İdarenin sevki (30 Gün) -> Kurulun Kararı (60 Gün) -> Yargıya intikal etMEMİŞ olacak.",
     "maddeler": [
       {
-        "kanun": "657",
-        "madde": "2"
+        "kanun": "4735",
+        "madde": "Ek Madde 2"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 2 – (Değişik: 23/12/1972 - KHK-2/1 md.)\nBu Kanun, Devlet memurlarının hizmet şartlarını, niteliklerini, atanma ve yetiştirilmelerini, ilerleme ve yükselmelerini, ödev, hak, yüküm ve sorumluluklarını, aylıklarını ve ödeneklerini ve diğer özlük işlerini düzenler.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde Ek Madde 2 – (Ek:14/2/2020-7221/31 md.)\nYüklenici veya idareler, sözleşmenin uygulanmasından kaynaklanan anlaşmazlıklar nedeniyle yargılama veya Sayıştay incelemesine konu edilmemiş olmak şartıyla anlaşmazlığın çözümü için Yüksek Fen Kuruluna başvurabilirler.\nYüklenici itirazları, sözleşmeyi düzenleyen idarelere, kesin kabul aşaması tamamlanıncaya kadar yazılı olarak yapılır. Bu itirazlar, ilgili idareler tarafından en geç otuz gün içinde Yüksek Fen Kuruluna gönderilir. Yüksek Fen Kurulu, itirazları en geç altmış gün içinde bu Kanun ve ilgili mevzuat hükümlerine göre inceleyerek karara bağlar ve bu kararlar ilgili idarece uygulanır.\n(Ek fıkra:7/5/2026-7579/25 md.) Anlaşmazlığın çözümü için verilen bu kararın ilgili idarece uygulanmasından kaynaklı davalar sözleşmenin tarafları arasında adli yargı mercilerinde görülür.\n(Ek fıkra:7/5/2026-7579/25 md.) Yüksek Fen Kurulu Başkan ve üyeleri hakkında 19/10/2005 tarihli ve 5411 sayılı Bankacılık Kanununun 104 üncü maddesi hükümleri kıyasen uygulanır.\n(Ek fıkra:7/5/2026-7579/25 md.) Bu maddenin birinci ve ikinci fıkralarının uygulanmasına ilişkin usul ve esaslar Çevre, Şehircilik ve İklim Değişikliği Bakanlığınca çıkarılacak yönetmelikle belirlenir.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09437",
+    "tekrarAsliId": "eh-adl-09437"
   },
   {
     "id": "657-disiplin-2591-e2544159",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 17",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 17",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanununa göre; gerçek kişi yüklenicinin sözleşme yürürlükteyken ağır bir hastalığa yakalanması veya özgürlüğü kısıtlayıcı bir cezaya mahkûm olarak tutuklanması durumunda, sözleşmenin ayakta tutulabilmesi (işe devam edilebilmesi) için işletilmesi gereken idari usul aşağıdakilerden hangisinde doğru verilmiştir?",
     "dogru": [
       "Durumun oluşunu izleyen otuz gün içinde yüklenicinin teklif edeceği ve ilgili idarenin de onaylayacağı bir vekil tayin edilmesi koşuluyla işe devam edilebilir."
@@ -340303,28 +340342,29 @@
     "aciklama": "İlgili madde: Madde 17 (c bendi) - Yüklenicinin ağır hastalığı, tutukluluğu veya mahkumiyeti.\nİlgili mevzuat hükmü: Ağır hastalık, tutukluluk nedeni ile yüklenicinin taahhüdünü yerine getirememesi halinde, durumun oluşunu izleyen 30 gün içinde yüklenicinin teklif edeceği ve idarenin kabul edeceği birinin vekil tayin edilmesi koşuluyla taahhüde devam edilebilir.\nKendi iradesi yoksa aynı sürede yasal temsilci tayini istenir.\nUygulanmazsa feshedilir (yasaklama hariç teminat yanar).\nNeden doğru: Yüklenici şahsen işi yapamayacak kadar hastalanır veya hapse girerse devlet işi durdurmaz, hemen \"bana bu işi kim bitirecek\" diye sorar.\nKanun, yükleniciye güvendiği birini (vekil) getirmesi için 30 günlük makul bir hak verir.\nİdare bu kişiyi inceler ve yeterli görürse şantiye çalışmaya devam eder.\nA şıkkı bu sürecin tek ve yegâne kanuni formülüdür.\nNerede karışır: Özgürlüğü kısıtlayıcı durumlar (tutukluluk) genellikle hukuki \"mücbir sebep\" olarak görülmeye meyillidir (E şıkkı).\nOysa Kamu İhale Sözleşmelerinde tutuklanma mücbir sebep sayılmaz, işin durmasını haklı kılmaz; devlet sadece yerine adam (vekil) bulunmasına müsaade eder, bulunmazsa sözleşmeyi kesip atar.\nAklında kalsın: Hapisteki müteahhidin veya hastanede yatan yüklenicinin 30 günü vardır! Ya \"Vekil\" bulur idareye onaylatır şantiyeyi kurtarır, ya da sözleşmesi feshedilir (Teminatı yanar ama İhale Yasağı verilmez).",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "17"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 17 – Devlet memurları, bu kanun ve diğer mevzuata göre tayin ve tesbit olunup yürürlükte bulunan hükümlerin kendileri hakkında aynen uygulanmasını istemek hakkına sahiptirler.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde 17 – Yüklenicinin ölümü, iflası, ağır hastalığı, tutukluluğu veya özgürlüğü kısıtlayıcı bir cezaya mahkumiyeti hallerinde aşağıdaki hükümler uygulanır:\na) Yüklenicinin ölümü halinde, sözleşme feshedilmek suretiyle hesabı genel hükümlere göre tasfiye edilerek kesin teminatları ve varsa diğer alacakları varislerine verilir. Ancak, aynı şartları taşıyan ve talepte bulunan varislere idarenin uygun görmesi halinde, ölüm tarihini izleyen otuz gün içinde varsa ek teminatlar dahil taahhüdün tamamı için gerekli kesin teminatı vermeleri şartıyla sözleşme devredilebilir.\nb) Yüklenicinin iflas etmesi halinde, sözleşme feshedilerek yasaklama hariç hakkında 20 ve 22 nci maddeye göre işlem yapılır.\nc) Ağır hastalık, tutukluluk veya özgürlüğü kısıtlayıcı bir cezaya mahkumiyeti nedeni ile yüklenicinin taahhüdünü yerine getirememesi halinde, bu durumun oluşunu izleyen otuz gün içinde yüklenicinin teklif edeceği ve ilgili idarenin kabul edeceği birinin vekil tayin edilmesi koşuluyla taahhüde devam edilebilir. Ancak, yüklenicinin kendi serbest iradesi ile vekil tayin edecek durumda olmaması halinde, yerine ilgililerce aynı süre içinde genel hükümlere göre bir yasal temsilci tayin edilmesi istenebilir. Bu hükümlerin uygulanmaması halinde, sözleşme feshedilerek yasaklama hariç haklarında 20 ve 22 nci maddeye göre işlem yapılır.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09438",
+    "tekrarAsliId": "eh-adl-09438"
   },
   {
     "id": "657-disiplin-2592-5e78f68a",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 7",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 7",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanununa göre; bir kamu sözleşmesinde bulunması ve açıkça belirtilmesi zorunlu olan çok sayıda husus sayılmıştır.",
     "dogru": [
       "İşin özelliği gereği çalıştırılacak işçilerin sendikal hakları ve asgari refah payı düzenlemeleri"
@@ -340338,17 +340378,18 @@
     "aciklama": "İlgili madde: Madde 7 - Sözleşmede yer alması zorunlu hususlar.\nİlgili mevzuat hükmü: (Zorunlu bentler sayılırken; işin adı, ödeme şartları, fesih, sigorta, denetim vb.\nzikredilir.\n(u) bendinde: Yüklenicinin personel sorumlulukları denir.).\nNeden doğru: Kamu ihale sözleşmeleri devlet ile sermaye (şirket) arasındaki idari ve teknik sınırı belirler.\nKanunun 7.\nmaddesinde \"çalıştırılacak personele ilişkin yükümlülükler/sorumluluklar\" veya \"iş sağlığı ve güvenliği\" yer alır ancak işçilerin \"sendikal hakları veya refah payı planlamaları\" gibi özel çalışma hukuku alanına giren maddelerin kamu ihale sözleşmesine yazılması kanuni bir \"zorunluluk\" değildir.\nD şıkkı bu yüzden yanlıştır.\nNerede karışır: Kanunun 8.\nmaddesinde yer alan \"toplu iş sözleşmeleri ve sendikalarla ilgili fiyat farkı ödenmesi\" ile ilgili ağır düzenlemeyi bilen aday, bu sürecin otomatik olarak 7.\nMaddedeki (zorunlu içerikler) kısmında da yer almak zorunda olduğunu düşünebilir.\nMantıksal bir sıçrama tuzağıdır.\nAklında kalsın: İhale sözleşmesi bir sendika sözleşmesi değildir! İşçi hakları/maaşları Çalışma Kanunlarında korunduğu için, ihale sözleşmesinde sadece genel hatlarıyla \"yüklenicinin işçi güvenliğinden sorumlu olduğu\" yazar, sendika ve refah payı detayı aranmaz.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "7"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 7 – (Değişik: 12/5/1982 - 2670/2 md.)\nDevlet memurları siyasi partiye üye olamazlar, herhangi bir siyasi parti, kişi veya zümrenin yararını veya zararını hedef tutan bir davranışta bulunamazlar; görevlerini yerine getirirlerken dil, ırk, cinsiyet, siyasi düşünce, felsefi inanç, din ve mezhep gibi ayırım yapamazlar; hiçbir şekilde siyasi ve ideolojik amaçlı beyanda ve eylemde bulunamazlar ve bu eylemlere katılamazlar.\nDevlet memurları her durumda Devletin menfaatlerini korumak mecburiyetindedirler. Türkiye Cumhuriyeti Anayasasına ve kanunlarına aykırı olan, memleketin bağımsızlığını ve bütünlüğünü bozan Türkiye Cumhuriyetinin güvenliğini tehlikeye düşüren herhangi bir faaliyette bulunamazlar. Aynı nitelikte faaliyet gösteren herhangi bir harekete, gruplaşmaya, teşekküle veya derneğe katılamazlar, bunlara yardım edemezler,",
+    "mevzuatAlinti": "Madde 7 – Bu Kanuna göre düzenlenecek sözleşmelerde aşağıdaki hususların belirtilmesi zorunludur:\na) İşin adı, niteliği, türü ve miktarı, hizmetlerde iş tanımı.\nb) İdarenin adı ve adresi.\nc) Yüklenicinin adı veya ticaret unvanı, tebligata esas adresi.\nd) Varsa alt yüklenicilere ilişkin bilgiler ve sorumlulukları.\ne) Sözleşmenin bedeli, türü ve süresi.\nf) Ödeme yeri ve şartlarıyla avans verilip verilmeyeceği, verilecekse şartları ve miktarı.\ng) Sözleşme konusu işler için ödenecekse fiyat farkının ne şekilde ödeneceği.\nh) Ulaşım, sigorta, vergi, resim ve harç giderlerinden hangisinin sözleşme bedeline dahil olacağı.\ni) Vergi, resim ve harçlar ile sözleşmeyle ilgili diğer giderlerin kimin tarafından ödeneceği.\nj) Montaj, işletmeye alma, eğitim, bakım-onarım, yedek parça gibi destek hizmetlerine ait şartlar.\nk) Kesin teminat miktarı ile kesin teminatın iadesine ait şartlar.\nl) Garanti istenilen hallerde süresi ve garantiye ilişkin şartlar.\nm) İşin yapılma yeri, teslim etme ve teslim alma şekil ve şartları.\nn) Gecikme halinde alınacak cezalar.\no) (Değişik: 30/7/2003-4964/43 md.) Mücbir sebepler ve süre uzatımı verilebilme şartları, sözleşme kapsamında yaptırılacak iş artışları ile iş eksilişi durumunda karşılıklı yükümlülükler.\np) Denetim, muayene ve kabul işlemlerine ilişkin şartlar.\nr) Yapım işlerinde iş ve işyerinin sigortalanması ile yapı denetimi ve sorumluluğuna ilişkin şartlar.\ns) Sözleşmede değişiklik yapılma şartları.\nt) Sözleşmenin feshine ilişkin şartlar.\nu) Yüklenicinin sözleşme konusu iş ile ilgili çalıştıracağı personele ilişkin sorumlulukları.\nv) İhale dokümanında yer alan bütün belgelerin sözleşmenin eki olduğu.\ny) Anlaşmazlıkların çözümü.\nz) (Ek: 4/4/2015-6645/33 md.) İş sağlığı ve güvenliğine ilişkin yükümlülükler.",
     "pasif": true,
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09439",
+    "tekrarAsliId": "eh-adl-09439"
   },
   {
     "id": "657-disiplin-2593-054c699f",
@@ -340390,14 +340431,14 @@
   },
   {
     "id": "657-disiplin-2594-1ab2b0ee",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 7; 657 m. 4",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 Geçici m. 7",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "Ülkemizde yaşanan ekonomik dalgalanmalar sonucu yapım işleri sözleşmelerini kurtarmak için 4735 sayılı Kanuna eklenen \"Geçici Madde 7\" (Ek fiyat farkı ve süre uzatımı) hükümlerine göre, 2024 yılı içerisindeki imalat kısımlarında uygulanacak fiyat farkı hesaplamaları ve istisnaları hakkında aşağıdaki bilgilerden hangisi yanlıştır?",
     "dogru": [
       "Bu haktan yararlanan sözleşmeler, yüklenicinin yazılı başvurusu üzerine hiçbir şarta bağlı olmaksızın derhal feshedilir ve tasfiye süreci başlatılır."
@@ -340411,32 +340452,29 @@
     "aciklama": "İlgili madde: Geçici Madde 7 - Yapım işlerine ek fiyat farkı ve süre uzatımı verilmesi.\nİlgili mevzuat hükmü: İhale dokümanında hüküm bulunmayan sözleşmelerde Yİ-ÜFE'nin %15'ine kadar fiyat farkı; hüküm bulunanlarda B katsayısı 1,00'e (TOKİ işlerinde 1,15'e) kadar artırılarak hesaplanır.\nSüre uzatımı en fazla 6 aydır.\nNeden doğru: Geçici Madde 7, Geçici Madde 4, 5 ve 6'nın aksine müteahhide \"İşi bırak git (fesih/devir)\" hakkı vermez; sadece \"Sana destek vereyim (fiyatı artırayım, 6 ay ek süre vereyim) yeter ki işi bitir\" diyen bir maddedir.\nGeçici Madde 7'de fesihten bahseden bir bent yoktur.\nD şıkkında bu maddeye dayanarak fesih talep edilebileceği söylendiği için ifade tamamen yanlıştır.\nNerede karışır: Geçici maddelerin (Md 4-5-6-7) hepsi peş peşe geldiği ve bir öncekilerde (Md 5 ve 6'da) \"Fesih ve Devir\" imkânı verildiği için, aday Geçici 7'de de bu hakkın devam ettiğini düşünür.\nKomisyon bu mevzuat kalabalığı içinde maddelerin niyetini ve kapsamını ayırt eden adayı seçer.\nAklında kalsın: Son kurtarma paketi olan Geçici Madde 7'nin parolası: \"KAÇMAK YOK, BİTİRMEK VAR\".\nDevlet fiyatı artırır (%15 veya 1,15 katsayı), süreyi uzatır (6 Ay) ama sözleşmeyi feshedip gitmene izin vermez!.",
     "maddeler": [
       {
-        "kanun": "657",
-        "madde": "7"
-      },
-      {
-        "kanun": "657",
-        "madde": "4"
+        "kanun": "4735",
+        "madde": "Geçici Madde 7"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 7 – (Değişik: 12/5/1982 - 2670/2 md.)\nDevlet memurları siyasi partiye üye olamazlar, herhangi bir siyasi parti, kişi veya zümrenin yararını veya zararını hedef tutan bir davranışta bulunamazlar; görevlerini yerine getirirlerken dil, ırk, cinsiyet, siyasi düşünce, felsefi inanç, din ve mezhep gibi ayırım yapamazlar; hiçbir şekilde siyasi ve ideolojik amaçlı beyanda ve eylemde bulunamazlar ve bu eylemlere katılamazlar.\nDevlet memurları her durumda Devletin menfaatlerini korumak mecburiyetindedirler. Türkiye Cumhuriyeti Anayasasına ve kanunlarına aykırı olan, memleketin bağımsızlığını ve bütünlüğünü bozan Türkiye Cumhuriyetinin güvenliğini tehlikeye düşüren herhangi bir faaliyette bulunamazlar. Aynı nitelikte faaliyet gösteren herhangi bir harekete, gruplaşmaya, teşekküle veya derneğe katılamazlar, bunlara yardım edemezler,\nMadde 4 – (Değişik: 30/5/1974 - KHK-12; Değiştirilerek kabul: 15/5/1975 - 1897/1 md.)\n(Ek paragraf: 19/1/2023 - 7433/2 md.) Bu fıkranın diğer paragraflarındaki hükümler ile özel kanunlarındaki hükümler saklı kalmak kaydıyla, bu Kanuna tâbi kamu idarelerinde Cumhurbaşkanınca belirlenecek pozisyon unvanlarında çalıştırılmak üzere işin geçici olması şartı aranmaksızın sözleşmeli personel istihdam edilebilir. Bu kapsamda istihdam edilen sözleşmeli personelden aynı kurumda üç yıllık çalışma süresini tamamlayanlar bu sürenin bitiminden itibaren otuz gün içinde talepte bulunmaları hâlinde bulundukları yerde aynı unvanlı memur kadrolarına atanır. Bulundukları pozisyon unvanı ile aynı unvanlı memur kadrosu bulunmayanların atanacağı kadrolar Cumhurbaşkanınca belirlenir. Bu personel can güvenliği ve sağlık sebepleri hariç olmak üzere üç yıl süreyle başka bir yere atanamaz. Memur kadrolarına atananlar, aynı yerde en az bir yıl daha görev yapar. Bu kapsamda memur kadrolarına atananların, sözleşmeli personel pozisyonlarında geçirdikleri hizmet süreleri, öğrenim durumlarına göre yükselebilecekleri dereceleri aşmamak kaydıyla kazanılmış hak aylık derece ve kademelerinin tespiti ile 64 üncü maddenin dördüncü fıkrası kapsamında değerlendirilir. Bunlar, atandıkları kadronun mali ve sosyal haklarına göreve başladığı tarihi takip eden aybaşından itibaren hak kazanır ve önceki pozisyonlarında aldıkları mali ve sosyal haklar hakkında herhangi bir mahsuplaşma yapılmaz. Bu kapsamda memur kadrolarına atananlara iş sonu tazminatı ödenmez. Bu personelin önceden iş sonu tazminatı ödenmiş süreleri hariç, iş sonu tazminatına esas olan toplam hizmet süreleri, 8/6/1949 tarihli ve 5434 sayılı Türkiye Cumhuriyeti Emekli Sandığı Kanunu uyarınca ödenecek emekli ikramiyesine esas toplam hizmet süresinin hesabında dikkate alınır. Bu kapsamda sözleşmeli personelin atanacağı memur kadroları, başka bir işleme gerek kalmaksızın atama işleminin yapıldığı tarih itibarıyla ihdas edilerek ilgili kurumların kadro cetvellerinin ilgili bölümlerine eklenmiş sayılır. İhdas edilen kadrolar; unvanı, sınıfı, adedi, derecesi ve teşkilatı belirtilmek suretiyle atama tarihinden it",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "mevzuatAlinti": "Madde Geçici Madde 7 – (Ek:27/12/2023-7491/40 md.)\n1/3/2023 tarihinden önce 4734 sayılı Kanuna göre ihalesi yapılan ve bu maddenin yürürlüğe girdiği tarih itibarıyla devam eden (geçici kabulü onaylanmamış olan) yapım işlerine ilişkin Türk lirası üzerinden yapılan sözleşmelerde, sözleşmenin 1/1/2024 tarihinden 31/12/2024 tarihine kadar (bu tarihler dâhil) gerçekleştirilen kısımları için;\na) İhale dokümanında fiyat farkı hesaplanmasına ilişkin hüküm bulunan sözleşmelerde, sözleşmesine göre hesaplanan fiyat farkı tutarı sözleşmesindeki fiyat farkı formülünde yer alan B katsayısı 1,00’e kadar artırılarak hesaplanabilir. Bu katsayı, 2985 sayılı Kanun kapsamındaki konut ve konut ile birlikte ihaleye çıkılan yapım işlerinde 1,15’e kadar artırılabilir.\nb) İhale dokümanında fiyat farkı hesaplanmasına ilişkin hüküm bulunmayan sözleşmelerde, Türkiye İstatistik Kurumu tarafından aylık olarak yayımlanan yurt içi üretici fiyatı genel endeksinde ihale tarihinin içinde bulunduğu aydan uygulama ayına kadar gerçekleşen değişimin yüzde on beşine kadar fiyat farkı hesaplanabilir.\nBirinci fıkra kapsamındaki sözleşmelerde altı ayı geçmemek üzere idarece bu maddeye göre süre uzatımı verilebilir.",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09441",
+    "tekrarAsliId": "eh-adl-09441"
   },
   {
     "id": "657-disiplin-2595-6533e989",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 4",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 4, 9, 12, 16, 20, 26",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, çeşitli maddelerde düzenlenen hükümlerle ilgili olarak verilen aşağıdaki yargılardan hangileri yanlıştır?\n\nI. Bu Kanun kapsamında yapılan kamu sözleşmelerinin tarafları, sözleşme hükümlerinin uygulanmasında eşit hak ve yükümlülüklere sahiptir.\nII. Yapım işlerinde yüklenici, işe başlama tarihinden kesin kabul tarihine kadar geçen tüm süre içinde oluşabilecek doğal afetlere karşı genişletilmiş bakım devresi teminatını içeren sigorta yaptırmak zorundadır.\nIII. Fiyat farkı ödenmesi öngörülerek ihale edilen işlerde bedel artışı meydana gelmesi halinde, artış tutarının %6'sı oranında ek kesin teminat alınır.\nIV. Bir sözleşmenin devredildiği tarihi takip eden üç yıl içinde aynı yüklenici tarafından isim ve statü değişikliği hariç başka bir sözleşme devredilemez veya devralınamaz.\nV. Yüklenicinin işi süresinde bitirmemesi üzerine idare, fesih sürecini başlatmadan önce en az 20 gün süreli ve nedenleri belirtilen bir ihtar çekmek zorundadır.\nVI. İhalelere katılmaktan yasaklama kararları, yasaklamayı gerektiren fiilin tespit edildiği tarihi izleyen en geç kırk beş gün içinde verilir.",
     "dogru": [
       "II ve V"
@@ -340450,28 +340488,49 @@
     "aciklama": "İlgili madde: Madde 4, 9, 12, 16, 20 ve 26 (Karma Öncüller).\nİlgili mevzuat hükmü: Sigorta (Md.9): Geçici kabulden kesin kabule kadar olan sürede genişletilmiş bakım devresi sigortası istenir.\nİdarenin feshi (Md.20): Gecikme halinde en az 10 gün süreli ihtar çekilir.\nNeden doğru: I, III, IV ve VI numaralı öncüller kanunun ilgili maddelerinin birebir ve doğru yansımalarıdır.\nAncak II.\nöncüldeki sigorta türü ve süresi yanlış eşleştirilmiştir; \"genişletilmiş bakım devresi sigortası\" baştan sona (işe başlama ile kesin kabul arası) yapılmaz, sadece inşaat bittikten sonraki bekleme dönemi olan \"geçici kabul ile kesin kabul\" arasında yapılır.\nV.\nöncülde ise idarenin çekeceği ihtardaki en az süre 20 gün değil, 10 gündür (2008 yılındaki değişiklikle süre kısaltılmıştır).\nYanlış olan yargılar II ve V'tir.\nNerede karışır: Öğrenciler sigorta süreci ile teminat iade süreçlerini birleştirmekte zorlanır.\nAyrıca 20 günlük mücbir sebep bildirim süresi ile ihtardaki 10 günlük süre şıklarda birbirinin yerine en çok kullanılan ölümcül tuzaklardandır.\nAklında kalsın: Genişletilmiş bakım = Geçici ile Kesin kabul arasıdır.\nİdarenin ihtarı = En az 10 gündür.\nKarma sorularda sayılara ve sigorta isimlerine özel dikkat et!.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "4"
+      },
+      {
+        "kanun": "4735",
+        "madde": "9"
+      },
+      {
+        "kanun": "4735",
+        "madde": "12"
+      },
+      {
+        "kanun": "4735",
+        "madde": "16"
+      },
+      {
+        "kanun": "4735",
+        "madde": "20"
+      },
+      {
+        "kanun": "4735",
+        "madde": "26"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 4 – (Değişik: 30/5/1974 - KHK-12; Değiştirilerek kabul: 15/5/1975 - 1897/1 md.)\nKalkınma planı, yıllık program ve iş programlarında yer alan önemli projelerin hazırlanması, gerçekleştirilmesi, işletilmesi ve işlerliği için şart olan, zaruri ve istisnai hallere münhasır olmak üzere özel bir meslek bilgisine ve ihtisasına ihtiyaç gösteren geçici işlerde, Cumhurbaşkanınca belirlenen esas ve usuller çerçevesinde, ihdas edilen pozisyonlarda, mali yılla sınırlı olarak sözleşme ile çalıştırılmasına karar verilen ve işçi sayılmayan kamu hizmeti görevlileridir.\n(Ek paragraf: 19/1/2023 - 7433/2 md.) Bu fıkranın diğer paragraflarındaki hükümler ile özel kanunlarındaki hükümler saklı kalmak kaydıyla, bu Kanuna tâbi kamu idarelerinde Cumhurbaşkanınca belirlenecek pozisyon unvanlarında çalıştırılmak üzere işin geçici olması şartı aranmaksızın sözleşmeli personel istihdam edilebilir. Bu kapsamda istihdam edilen sözleşmeli personelden aynı kurumda üç yıllık çalışma süresini tamamlayanlar bu sürenin bitiminden itibaren otuz gün içinde talepte bulunmaları hâlinde bulundukları yerde aynı unvanlı memur kadrolarına atanır. Bulundukları pozisyon unvanı ile aynı unvanlı memur kadrosu bulunmayanların atanacağı kadrolar Cumhurbaşkanınca belirlenir. Bu personel can güvenliği ve sağlık sebepleri hariç olmak üzere üç yıl süreyle başka bir yere atanamaz. Memur kadrolarına atananlar, aynı yerde en az bir yıl daha görev yapar. Bu kapsamda memur kadrolarına atananların, sözleşmeli personel pozisyonlarında geçirdikleri hizmet süreleri, öğrenim durumlarına göre yükselebilecekleri dereceleri aşmamak kaydıyla kazanılmış hak aylık derece ve kademelerinin tespiti ile 64 üncü maddenin dördüncü fıkrası kapsamında değerlendirilir. Bunlar, atandıkları kadronun mali ve sosyal haklarına göreve başladığı tarihi takip eden aybaşından itibaren hak kazanır ve önceki pozisyonlarında aldıkları mali ve sosyal haklar hakkında herhangi bir mahsuplaşma yapılmaz. Bu kapsamda memur kadrolarına atananlara iş sonu tazminatı ödenmez. Bu personelin önceden iş sonu tazminatı ödenmiş süreleri hariç, iş sonu tazminatına esas olan toplam hizmet süreleri, 8/6/1949 tarihli ve 5434 sayılı Türkiye Cumhuriyeti Emekli Sandığı Kanunu uyarınca ödenecek emekli ikramiyesine esas toplam hizmet süresinin hesabında dikkate alınır. Bu kapsamda sözleşmeli personelin atanacağı memur kadroları, başka bir işleme gerek kalmaksızın atama işleminin yapıldığı tarih itibarıyla ihdas edilerek ilgili kurumların kadro cetvellerinin ilgili bölümlerine eklenmiş sayılır. İhdas edilen kadrolar; unvanı, sınıfı, adedi, derecesi ve teşkilatı belirtilmek suretiyle atama tarihinden itibaren iki ay içinde Kamu Personel Bilgi Sisteminin bulunduğu kuruma bildirilir.\n(Ek paragraf: 4/4/2007 - 5620/4 md.) Sözleşmeli personel seçiminde uygulanacak sınav ile istisnaları, bunlara ödenebilecek ücretlerin üst sınırları ile verilecek iş sonu tazminatı miktarı, kullandırılacak izinler, pozisyon unvan ve nitelikleri, (…) sözleşme fesih halleri, pozisy",
+    "mevzuatAlinti": "Madde 4 – Bu Kanuna göre düzenlenecek sözleşmelerde, ihale dokümanında yer alan şartlara aykırı hükümlere yer verilemez.\nBu Kanunda belirtilen haller dışında sözleşme hükümlerinde değişiklik yapılamaz ve ek sözleşme düzenlenemez.\nBu Kanun kapsamında yapılan kamu sözleşmelerinin tarafları, sözleşme hükümlerinin uygulanmasında eşit hak ve yükümlülüklere sahiptir. İhale dokümanı ve sözleşme hükümlerinde bu prensibe aykırı maddelere yer verilemez. Kanunun yorum ve uygulanmasında bu prensip göz önünde bulundurulur.\nMadde 9 – (Değişik: 20/11/2008-5812/33 md.)\nYapım işlerinde yüklenici; işyerlerindeki her türlü araç, malzeme, ihzarat, iş ve hizmet makineleri, taşıtlar, tesisler ile sözleşme konusu iş için, işin özellik ve niteliğine göre ihale dokümanında belirtilen şekilde, işe başlama tarihinden geçici kabul tarihine kadar geçen süre içinde oluşabilecek deprem, su baskını, toprak kayması, fırtına, yangın gibi doğal afetler ile hırsızlık, sabotaj gibi risklere karşı, geçici kabul tarihinden kesin kabul tarihine kadar geçecek süreye ilişkin ise kapsamı ihale dokümanında belirtilen genişletilmiş bakım devresi teminatını içeren sigorta yaptırmak zorundadır.\nMadde 12 – (Değişik: 30/7/2003-4964/44 md.)\nFiyat farkı ödenmesi öngörülerek ihale edilen işlerde fiyat farkı olarak ödenecek bedelin, sözleşme bedelinde artış meydana gelmesi halinde bu artış tutarının % 6 'sı oranında teminat olarak kabul edilen değerler üzerinden ek kesin teminat alınır. Fiyat farkı olarak ödenecek bedel üzerinden hesaplanan ek kesin teminat hakedişlerden kesinti yapılmak suretiyle de karşılanabilir.\nMadde 16 – Sözleşme, zorunlu hallerde ihale yetkilisinin yazılı izni ile başkasına devredilebilir. Ancak, devir alacaklarda ilk ihaledeki şartların aranması zorunludur. Ayrıca, isim ve statü değişikliği gereği yapılan devirler hariç olmak üzere, bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde aynı yüklenici tarafından başka bir sözleşme devredilemez veya devir alınamaz. İzinsiz devredilen veya devir alınan veya bir sözleşmenin devredildiği tarihi takibeden üç yıl içinde devredilen veya devir alınan sözleşmeler feshedilerek, devreden ve devir alanlar hakkında 20, 22 ve 26 ncı madde hükümleri uygulanır.\nMadde 20 – Aşağıda belirtilen hallerde idare sözleşmeyi fesheder:\na) Yüklenicinin taahhüdünü ihale dokümanı ve sözleşme hükümlerine uygun olarak yerine getirmemesi veya işi süresinde bitirmemesi üzerine, ihale dokümanında belirlenen oranda gecikme cezası uygulanmak üzere, idarenin en az on gün süreli ve nedenleri açıkça belirtilen ihtarına rağmen aynı durumun devam etmesi,\nb) Sözleşmenin uygulanması sırasında yüklenicinin 25 inci maddede sayılan yasak fiil veya davranışlarda bulunduğunun tespit edilmesi,\nHallerinde, ayrıca protesto çekmeye gerek kalmaksızın kesin teminat ve varsa ek kesin teminatlar gelir kaydedilir ve sözleşme feshedilerek hesabı genel hükümlere göre tasfiye edilir.\nMadde 26 – (Değişik birinci fıkra: 30/7/2003-4964/47 md.) 25 inci maddede belirtilen fiil veya davranışlarda bulundukları tespit edilenler hakkında fiil veya davranışlarının özelliğine göre, bir yıldan az olmamak üzere iki yıla kadar, 4734 sayılı Kanunun 2 nci ve 3 üncü maddeleri ile istisna edilenler dahil bütün kamu kurum ve kuruluşlarının ihalelerine katılmaktan yasaklama kararı verilir. Katılma yasakları, sözleşmeyi uygulayan bakanlık veya ilgili veya bağlı bulunulan bakanlık, herhangi bir bakanlığın ilgili veya bağlı kuruluşu sayılmayan idarelerde bu idarelerin ihale yetkilileri, il özel idareleri ve bunlara bağlı birlik, müessese ve işletmelerde İçişleri Bakanlığı; belediyeler ve bunlara bağlı birlik, müessese ve işletmelerde ise Çevre ve Şehircilik Bakanlığı tarafından verilir.\nHaklarında yasaklama kararı verilen tüzel kişilerin şahıs şirketi olması halinde şirket ortaklarının tamamı hakkında, sermaye şirketi olması halinde ise sermayesinin yarısından fazlasına sahip olan gerçek veya tüzel kişi ortaklar hakkında birinci fıkra hükmüne göre yasaklama kararı verilir. Haklarında yasaklama kararı verilenlerin gerçek veya tüzel kişi olması durumuna göre; ayrıca bir şahıs şirketinde ortak olmaları halinde bu şahıs şirketi hakkında da, sermaye şirketinde ortak olmaları halinde ise sermayesinin yarısından fazlasına sahip olmaları kaydıyla bu sermaye şirketi hakkında da aynı şekilde yasaklama kararı verilir.\nBu fiil veya davranışlarda bulundukları tespit edilenler, yasaklama kararının yürürlüğe girdiği tarihe kadar aynı idare tarafından yapılacak ihalelere de iştirak ettirilmezler.\nYasaklama kararları, yasaklamayı gerektiren fiil veya davranışın tespit edildiği tarihi izleyen en geç kırkbeş gün içinde verilir. Verilen bu karar Resmi Gazetede yayımlanmak üzere en geç onbeş gün içinde gönderilir ve yayımı tarihinde yürürlüğe girer. Bu kararlar Kamu İhale Kurumunca izlenerek, kamu ihalelerine katılmaktan yasaklı olanlara ilişkin siciller tutulur.\nİdareler, 25 inci maddede belirtilen yasaklamayı gerektirir bir durumla karşılaştıkları takdirde, gereğinin yapılması için bu durumu ilgili veya bağlı bulunulan bakanlığa bildirmekle yükümlüdür.",
     "pasif": true,
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "pasifNeden": "sistemde-tekrar",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
+    "arsivSoruId": "ADL_09442",
+    "tekrarAsliId": "eh-adl-09442"
   },
   {
     "id": "657-disiplin-2596-b83c8f40",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 13",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 13, 21, 27, 28, 29, 31, Ek m. 2",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "I. Piyasadan hazır halde alınıp satılan mal alımı işlerinde, kesin teminatın iadesi için Sosyal Sigortalar Kurumundan ilişiksiz belgesi getirilmesi şartı aranmaz.\nII. İhale sürecinde yasak fiil işlendiğinin sözleşme yapıldıktan sonra tespiti halinde, taahhüdün en az %80'i tamamlanmış ve tamamlattırılmasında kamu yararı varsa sözleşme feshedilmeyebilir.\nIII. Mükerrer ceza hükmolunanlar ile bu kişilerin sermayesinin yarısından fazlasına sahip olduğu sermaye şirketleri, mahkeme kararı ile 3 yıla kadar kamu ihalelerine katılmaktan yasaklanır.\nIV. Gizli kalması gereken bilgi ve belgeleri ifşa eden görevliler hakkında haklarında ceza kovuşturması yapılması yeterlidir, memuriyet disiplin mevzuatı uygulanmaz.\nV. Yapı denetimini yerine getiren idare görevlileri, denetim eksikliği nedeniyle ortaya çıkan zarar ve ziyandan yüklenici ile birlikte 15 yıl müteselsilen sorumludur.\nVI. Yüklenicinin Yüksek Fen Kuruluna yapacağı itirazlar, ilgili idare tarafından yazılı başvurunun alındığı tarihten itibaren en geç altmış gün içinde Kurula gönderilir.\n\n4735 sayılı Kamu İhale Sözleşmeleri Kanunu'nda yer alan çeşitli kural ve istisnalara ilişkin aşağıdaki yargılardan hangileri yanlıştır?",
     "dogru": [
       "III, IV ve VI"
@@ -340485,29 +340544,52 @@
     "aciklama": "İlgili madde: Madde 13, 21, 27, 29, 31 ve Ek Madde 2 (Karma Öncüller).\nİlgili mevzuat hükmü: Ceza sorumluluğu (Md.27): Mükerrer ceza hükmolunanlar sürekli olarak kamu ihalelerine katılmaktan yasaklanır.\nİtiraz süreci (Ek Md.2): İtirazlar idareler tarafından en geç 30 gün içinde Kurula gönderilir, Kurul 60 gün içinde karara bağlar.\nGörevli sorumluluğu (Md.28-29): İlgili mevzuatları gereğince disiplin cezası uygulanır.\nNeden doğru: I, II ve V numaralı öncüller tamamen doğrudur.\nYanlış olanlar III, IV ve VI numaralı öncüllerdir.\nIII.\nöncülde \"mükerrer ceza alanlar\" için 3 yıl yasaklama denmiştir; doğrusu \"sürekli yasaklama\"dır.\nIV.\nöncülde gizliliği ihlal eden memura disiplin uygulanmayacağı iddia edilmiştir; doğrusu hem adli hem disiplin süreci işletilir.\nVI.\nöncülde idarenin dosyayı Fen Kuruluna gönderme süresi 60 gün denmiştir; doğrusu idare 30 günde gönderir, Fen Kurulu ise 60 günde karar verir (süreler ters yazılmıştır).\nNerede karışır: Özellikle Ek madde 2'deki itiraz prosedüründeki 30 ve 60 günlük sürelerin yer değiştirmesi, adayların sınav stresinde en çok yanıldığı okuma hatalarından biridir.\nAyrıca mükerrer suça verilen \"sürekli\" yasaklama, rakamsal bir limit içermediği için gözden kaçar.\nAklında kalsın: Mükerrer ceza = Sürekli İhraç/Yasak.\nİdare dosyayı yollar = 30 Gün.\nFen Kurulu çözer = 60 Gün.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "13"
+      },
+      {
+        "kanun": "4735",
+        "madde": "21"
+      },
+      {
+        "kanun": "4735",
+        "madde": "27"
+      },
+      {
+        "kanun": "4735",
+        "madde": "28"
+      },
+      {
+        "kanun": "4735",
+        "madde": "29"
+      },
+      {
+        "kanun": "4735",
+        "madde": "31"
+      },
+      {
+        "kanun": "4735",
+        "madde": "Ek Madde 2"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 13 – (Değişik: 12/5/1982 - 2670/6 md.)\n(Değişik birinci fıkra: 6/6/1990 - 3657/1 md.) Kişiler kamu hukukuna tabi görevlerle ilgili olarak uğradıkları zararlardan dolayı bu görevleri yerine getiren personel aleyhine değil, ilgili kurum aleyhine dava açarlar. Ancak, Devlet dairelerine tevdi veya bu dairelerce tahsil veya muhafaza edilen para ve para hükmündeki değerli kağıtların ilgili personel tarafından zimmete geçirilmesi halinde, zimmete geçirilen miktar, cezai takibat sonucu beklenmeden Hazine tarafından hak sahibine ödenir. Kurumun, genel hükümlere göre sorumlu personele rücu hakkı saklıdır.\n(Ek: 26/3/2002 - 4748/3 md.) İşkence ya da zalimane, gayri insani veya haysiyet kırıcı muamele suçları nedeniyle Avrupa İnsan Hakları Mahkemesince verilen kararlar sonucunda Devletçe ödenen tazminatlardan dolayı sorumlu personele rücu edilmesi hakkında da yukarıdaki fıkra hükmü uygulanır.\n12 nci maddeyle bu maddede belirtilen zararların nevi, miktarlarının tespiti, takibi, amirlerin sorumlulukları ve yapılacak işlemlerle ilgili diğer hususlar Cumhurbaşkanınca düzenlenecek yönetmelikle belirlenir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
+    "mevzuatAlinti": "Madde 13 – Taahhüdün, sözleşme ve ihale dokümanı hükümlerine uygun olarak yerine getirildiği ve yüklenicinin bu işten dolayı idareye herhangi bir borcunun olmadığı tespit edildikten sonra alınmış olan kesin teminat ve varsa ek kesin teminatların;\na) Yapım işlerinde; varsa eksik ve kusurların giderilerek geçici kabul tutanağının onaylanmasından sonra yarısı, Sosyal Sigortalar Kurumundan ilişiksiz belgesi getirilmesi ve kesin kabul tutanağının onaylanmasından sonra kalanı,\nb) Yapım işleri dışındaki işlerde Sosyal Sigortalar Kurumundan ilişiksiz belgesinin getirildiği saptandıktan sonra; alınan mal veya yapılan iş için bir garanti süresi öngörülmesi halinde yarısı, garanti süresi dolduktan sonra kalanı, garanti süresi öngörülmeyen hallerde ise tamamı,\nyükleniciye iade edilir.\nYüklenicinin bu iş nedeniyle idareye ve Sosyal Sigortalar Kurumuna olan borçları ile ücret ve ücret sayılan ödemelerden yapılan kanunî vergi kesintilerinin yapım işlerinde kesin kabul tarihine, diğer işlerde kabul tarihine veya varsa garanti süresinin bitimine kadar ödenmemesi halinde, protesto çekmeye ve hüküm almaya gerek kalmaksızın kesin teminatlar paraya çevrilerek borçlarına karşılık mahsup edilir, varsa kalanı yükleniciye geri verilir.\nİşin konusunun piyasadan hazır halde alınıp satılan mal alımı olması halinde, Sosyal Sigortalar Kurumundan ilişiksiz belgesi getirilmesi şartı aranmaz.\nMadde 21 – Yüklenicinin, ihale sürecinde Kamu İhale Kanununa göre yasak fiil veya davranışlarda bulunduğunun sözleşme yapıldıktan sonra tespit edilmesi halinde, kesin teminat ve varsa ek kesin teminatlar gelir kaydedilir ve sözleşme feshedilerek hesabı genel hükümlere göre tasfiye edilir.\nAncak, taahhüdün en az % 80’inin tamamlanmış olması ve taahhüdün tamamlattırılmasında kamu yararı bulunması kaydıyla;\na) İvediliği nedeniyle taahhüdün kalan kısmının yeniden ihale edilmesi için yeterli sürenin bulunmaması,\nb) Taahhüdün başka bir yükleniciye yaptırılmasının mümkün olmaması,\nc) Yüklenicinin yasak fiil veya davranışının taahhüdünü tamamlamasını engelleyecek nitelikte olmaması,\nHallerinde, idare sözleşmeyi feshetmeksizin yükleniciden taahhüdünü tamamlamasını isteyebilir ve bu takdirde yüklenici taahhüdünü tamamlamak zorundadır. Ancak bu durumda, yüklenici hakkında 26 ncı madde hükmüne göre işlem yapılır ve yükleniciden kesin teminat ve varsa ek kesin teminatların tutarı kadar ceza tahsil edilir. Bu ceza hakedişlerden kesinti yapılmak suretiyle de tahsil edilebilir.\nMadde 27 – İş tamamlandıktan ve kabul işlemi yapıldıktan sonra tespit edilmiş olsa dahi, 25 inci maddede belirtilen fiil veya davranışlardan Türk Ceza Kanununa göre suç teşkil eden fiil veya davranışlarda bulunan gerçek veya tüzel kişiler ile o işteki ortak veya vekilleri hakkında Türk Ceza Kanunu hükümlerine göre ceza kovuşturması yapılmak üzere yetkili Cumhuriyet Savcılığına suç duyurusunda bulunulur. Hükmolunacak cezanın yanısıra, idarece 26 ncı maddeye göre verilen yasaklama kararının bitiş tarihinden itibaren uygulanmak şartıyla bir yıldan az olmamak üzere üç yıla kadar bu Kanun kapsamında yer alan bütün kamu kurum ve kuruluşlarının ihalelerine katılmaktan mahkeme kararıyla 26 ncı maddenin ikinci fıkrasında sayılanlarla birlikte yasaklanırlar.\nBu Kanunda belirtilen yasak fiil veya davranışları nedeniyle haklarında mükerrer ceza hükmolunanlar ile bu kişilerin sermayesinin yarısından fazlasına sahip olduğu sermaye şirketleri veya bu kişilerin ortağı olduğu şahıs şirketleri, mahkeme kararı ile sürekli olarak kamu ihalelerine katılmaktan yasaklanır.\nBu madde hükümlerine göre; mahkeme kararı ile yasaklananlar ve ceza hükmolunanlar, Cumhuriyet Savcılıklarınca sicillerine işlenmek üzere Kamu İhale Kurumuna, meslek sicillerine işlenmek üzere de ilgili meslek odalarına bildirilir.\nSürekli olarak kamu ihalelerine katılmaktan yasaklanmış olanlara ilişkin mahkeme kararları, Kamu İhale Kurumunca bildirimi izleyen onbeş gün içinde Resmi Gazetede yayımlanmak suretiyle duyurulur.\nMadde 28 – Muayene ve kabul komisyonlarının başkan ve üyeleri, yapı denetim görevlileri ve ihtiyacın karşılanma sürecindeki her aşamada görev alan diğer ilgililerin, görevlerini kanunî gereklere uygun veya tarafsızlıkla yapmadıklarının, taraflardan birinin zararına yol açacak ihmalde veya kusurlu hareketlerde bulunduklarının tespiti halinde, haklarında ilgili mevzuatları gereğince disiplin cezası uygulanır. Ayrıca, fiil veya davranışlarının özelliğine göre haklarında ceza kovuşturulması da yapılır ve hükmolunacak ceza ile birlikte tarafların uğradıkları zarar ve ziyan genel hükümlere göre kendilerine tazmin ettirilir. (Değişik son cümle: 30/7/2003-4964/48 md.) Bu Kanuna aykırı fiil veya davranışlardan dolayı hüküm giyen idare görevlileri, bu Kanun kapsamına giren işlerde görevlendirilemezler.\nBu Kanun kapsamına giren işlerden dolayı yargı organlarınca herhangi bir ceza verilmiş olanlar, bu Kanun kapsamına giren bütün kamu kurum ve kuruluşlarınca bu Kanunun ve ilgili diğer mevzuatın uygulanması ile görevli ve yetkili kadrolara atanamaz ve görev alamazlar.\nMadde 29 – Bu Kanunun uygulanmasında görevliler ile danışmanlık hizmeti sunanlar; yüklenicilerin iş ve işlemlerine, teknik ve mali yapılarına ilişkin olarak gizli kalması gereken bilgi ve belgeleri ifşa edemezler, kendilerinin veya üçüncü şahısların yararına kullanamazlar. Aksine hareket edenler hakkında ilgisine göre 26 veya 28 inci maddede belirtilen müeyyideler uygulanır.\nMadde 31 – Yapı denetimini yerine getiren idare görevlileri, denetim eksikliği nedeniyle işin fen ve sanat kurallarına uygun olarak yapılmamasından ortaya çıkan zarar ve ziyandan onbeş yıl süre ile yüklenici ile birlikte müteselsilen sorumludur. Ayrıca haklarında 28 inci madde hükümleri uygulanır.\nMadde Ek Madde 2 – (Ek:14/2/2020-7221/31 md.)\nYüklenici veya idareler, sözleşmenin uygulanmasından kaynaklanan anlaşmazlıklar nedeniyle yargılama veya Sayıştay incelemesine konu edilmemiş olmak şartıyla anlaşmazlığın çözümü için Yüksek Fen Kuruluna başvurabilirler.\nYüklenici itirazları, sözleşmeyi düzenleyen idarelere, kesin kabul aşaması tamamlanıncaya kadar yazılı olarak yapılır. Bu itirazlar, ilgili idareler tarafından en geç otuz gün içinde Yüksek Fen Kuruluna gönderilir. Yüksek Fen Kurulu, itirazları en geç altmış gün içinde bu Kanun ve ilgili mevzuat hükümlerine göre inceleyerek karara bağlar ve bu kararlar ilgili idarece uygulanır.\n(Ek fıkra:7/5/2026-7579/25 md.) Anlaşmazlığın çözümü için verilen bu kararın ilgili idarece uygulanmasından kaynaklı davalar sözleşmenin tarafları arasında adli yargı mercilerinde görülür.\n(Ek fıkra:7/5/2026-7579/25 md.) Yüksek Fen Kurulu Başkan ve üyeleri hakkında 19/10/2005 tarihli ve 5411 sayılı Bankacılık Kanununun 104 üncü maddesi hükümleri kıyasen uygulanır.\n(Ek fıkra:7/5/2026-7579/25 md.) Bu maddenin birinci ve ikinci fıkralarının uygulanmasına ilişkin usul ve esaslar Çevre, Şehircilik ve İklim Değişikliği Bakanlığınca çıkarılacak yönetmelikle belirlenir.",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
     "arsivSoruId": "ADL_09443",
     "pasif": true,
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor"
   },
   {
     "id": "657-disiplin-2597-c2171a72",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 11",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "4735 m. 11, 15, 19, 23, 25, 32",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
     "soru": "I. İmalat süreci gerektiren işlerde idarenin üretim aşamasında belirli aralıklarla fabrikayı denetlemesi, nihai muayene ve kabul komisyonlarının yetki ve sorumluluğunu ortadan kaldırır.\nII. Sözleşme imzalandıktan sonra, sözleşme bedelinin aşılmaması ve karşılıklı anlaşma kaydıyla işin teslim yerinde değişiklik yapılabilir.\nIII. Yüklenicinin mücbir sebepler dışında kendi mali acz içinde bulunması nedeniyle taahhüdünü yerine getiremeyeceğini bildirmesi halinde, ayrıca protesto çekilerek kesin teminatları kendisine iade edilir.\nIV. Mücbir sebeplerden dolayı sözleşmenin idarece feshedilmesi halinde kesin teminat ve varsa ek kesin teminatlar yükleniciye cezasız iade edilir.\nV. İhale dokümanı ve sözleşme hükümlerine uygun olarak taahhüdünü yerine getirmemek, kanunda açıkça yasak fiil veya davranışlar arasında sayılmıştır.\nVI. Danışmanlık hizmetlerinde, yapı denetimi hizmetinin sunulduğu durumlarda yapım işini üstlenen yüklenici ve alt yüklenicilerle birlikte 15 yıl süre ile müteselsilen sorumluluk esastır.\n\n4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, aşağıda verilen yargılardan hangileri yanlıştır?",
     "dogru": [
       "I ve III"
@@ -340521,17 +340603,36 @@
     "aciklama": "İlgili madde: Madde 11, 15, 19, 23, 25 ve 32 (Karma Öncüller).\nİlgili mevzuat hükmü: Kabul komisyonu (Md.11): Denetim yapılması, komisyonun yetki ve sorumluluğunu kaldırmaması şartıyla mümkündür.\nYüklenicinin feshi (Md.19): Mali acz bildiriminde ayrıca protesto çekmeye gerek kalmaksızın kesin teminatlar gelir kaydedilir ve feshedilir.\nNeden doğru: II, IV, V ve VI öncülleri kanundaki meşru hak ve yasakların doğrudan doğru ifadeleridir.\nAncak I.\nöncül yanlıştır; idarenin üretim esnasında (örneğin fabrikada) ara denetim yapması, son imzayı atacak olan \"Kabul Komisyonu\"nun yasal sorumluluğunu asla kaldırmaz.\nIII.\nöncül de yanlıştır; müteahhit \"param bitti yapamıyorum (mali acz)\" derse devlet merhamet etmez, teminatı asla iade etmez, protesto dahi çekmeden doğrudan hazineye ceza olarak gelir kaydeder.\nYanlışlar I ve III'tür.\nNerede karışır: Öğrenciler \"Mali Acz\" durumunu bir nevi mücbir sebep (isteyerek olmayan durum) gibi düşünüp müteahhidin korunacağını ve teminatını kurtaracağını düşünebilir.\nKamu sözleşmelerinde mali risk tamamen yükleniciye aittir, acz durumu teminatı yakar.\nAklında kalsın: Fabrikadaki ara denetim, ana komisyonun sırtındaki yükü (sorumluluğu) kaldırmaz.\nParası biten (mali acze düşen) müteahhidin teminatı DEVLETE KALIR, geri verilmez.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "11"
+      },
+      {
+        "kanun": "4735",
+        "madde": "15"
+      },
+      {
+        "kanun": "4735",
+        "madde": "19"
+      },
+      {
+        "kanun": "4735",
+        "madde": "23"
+      },
+      {
+        "kanun": "4735",
+        "madde": "25"
+      },
+      {
+        "kanun": "4735",
+        "madde": "32"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 11 – (Değişik: 12/5/1982 - 2670/4 md.)\nDevlet memurları kanun ve diğer mevzuatta belirtilen esaslara uymakla ve amirler tarafından verilen görevleri yerine getirmekle yükümlü ve görevlerinin iyi ve doğru yürütülmesinden amirlerine karşı sorumludurlar.\nDevlet memuru amirinden aldığı emri, Anayasa, kanun, Cumhurbaşkanlığı kararnamesi ve yönetmelik hükümlerine aykırı görürse, yerine getirmez ve bu aykırılığı o emri verene bildirir. Amir emrinde israr eder ve bu emrini yazı ile yenilerse, memur bu emri yapmağa mecburdur. Ancak emrin yerine getirilmesinden doğacak sorumluluk emri verene aittir.",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00",
+    "mevzuatAlinti": "Madde 11 – Teslim edilen mal, hizmet, yapım veya yapılan işin muayene ve kabul işlemleri, idarelerce kurulacak en az üç kişilik muayene ve kabul komisyonları tarafından yapılır. Mal veya yapılan iş yüklenici tarafından idareye teslim edilmedikçe muayene ve kabul işlemleri yapılamaz.\nAncak sözleşmesinde hüküm bulunması halinde; imalat veya üretim süreci gerektiren işler, muayene ve kabul komisyonlarının yetki ve sorumluluğunu kaldırmaması şartıyla, ihale dokümanında belirtilen kalite ve özelliklere göre yapılıp yapılmadığı hususunda, ilgili idare tarafından belirli aşamalarda ve aralıklarla denetlenebilir.\nTaahhüdün tamamlanan ve müstakil kullanıma elverişli bölümleri için kısmî kabul yapılabilir.\nMadde 15 – Sözleşme imzalandıktan sonra, sözleşme bedelinin aşılmaması ve idare ile yüklenicinin karşılıklı olarak anlaşması kaydıyla, aşağıda belirtilen hususlarda sözleşme hükümlerinde değişiklik yapılabilir:\na) İşin yapılma veya teslim yeri.\nb) İşin süresinden önce yapılması veya teslim edilmesi kaydıyla işin süresi ve bu süreye uygun olarak ödeme şartları.\nMadde 19 – Sözleşme yapıldıktan sonra mücbir sebep halleri dışında yüklenicinin mali acz içinde bulunması nedeniyle taahhüdünü yerine getiremeyeceğini gerekçeleri ile birlikte yazılı olarak bildirmesi halinde, ayrıca protesto çekmeye gerek kalmaksızın kesin teminat ve varsa ek kesin teminatlar gelir kaydedilir ve sözleşme feshedilerek hesabı genel hükümlere göre tasfiye edilir.\nMadde 23 – Mücbir sebeplerden dolayı sözleşmenin feshedilmesi halinde, hesabı genel hükümlere göre tasfiye edilerek, kesin teminat ve varsa ek kesin teminatlar iade edilir.\nMadde 25 – Sözleşmenin uygulanması sırasında aşağıda belirtilen fiil veya davranışlarda bulunmak yasaktır:\na) Hile, vaat, tehdit, nüfuz kullanma, çıkar sağlama, anlaşma, irtikap, rüşvet suretiyle veya başka yollarla sözleşmeye ilişkin işlemlere fesat karıştırmak veya buna teşebbüs etmek.\nb) Sahte belge düzenlemek, kullanmak veya bunlara teşebbüs etmek.\nc) Sözleşme konusu işin yapılması veya teslimi sırasında hileli malzeme, araç veya usuller kullanmak, fen ve sanat kurallarına aykırı, eksik, hatalı veya kusurlu imalat yapmak.\nd) Taahhüdünü yerine getirirken idareye zarar vermek.\ne) Bilgi ve deneyimini idarenin zararına kullanmak veya 29 uncu madde hükümlerine aykırı hareket etmek.\nf) Mücbir sebepler dışında, ihale dokümanı ve sözleşme hükümlerine uygun olarak taahhüdünü yerine getirmemek.\ng) Sözleşmenin 16 ncı madde hükmüne aykırı olarak devredilmesi veya devir alınması.\nMadde 32 – Danışmanlık hizmetlerinde; tasarım hatası, uygulama yanlışlığı, denetim eksikliği, hatalı yaklaşık maliyet tespiti, işlerin yürürlükteki mevzuata uygun olarak yapılmaması, meslek ahlakına uygun davranılmaması, bilgi ve deneyimin idarenin yararına kullanılmaması ve benzeri nedenlerle meydana gelen zarar ve ziyandan hizmet sunucusu doğrudan, yapı denetimi hizmetinin sunulduğu durumda ise yapım işini üstlenen yüklenici ve alt yüklenicilerle birlikte onbeş yıl süre ile müteselsilen sorumludur.\nBu zarar ve ziyan genel hükümlere göre hizmet sunucusuna ikmal ve tazmin ettirilir. Ayrıca haklarında 27 nci madde hükümleri uygulanır.",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "mevzuatAlintiSurum": "2026-12-10",
     "arsivSoruId": "ADL_09444",
     "pasif": true,
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
+    "pasifNeden": "yeniden-inceleme-bekliyor",
     "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor"
   },
   {

@@ -490,5 +490,79 @@
   "uretenModel": "openrouter/prime-intellect/intellect-4:free",
   "pasif": false,
   "guven": 93
+ },
+ {
+  "id": "akt-hat-5018-0013",
+  "kanun": "5018",
+  "bolum": "5018:mali",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m. 18",
+  "maddeler": [
+   {
+    "kanun": "5018",
+    "madde": "18"
+   }
+  ],
+  "soru": "Merkezî yönetim bütçe kanun teklifinin malî yılbaşından 70 gün önce sunulması planlanmıştır. Teklif ekinde genel yönetim kapsamındaki idarelerin son iki yıllık bütçe gerçekleşmeleri ile gelecek bir yıla ilişkin gelir ve gider tahminleri bulunmaktadır.\n\n**5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu’na göre iki eksikliği gidermek için hangi değişiklikler yapılmalıdır?**",
+  "dogru": [
+   "Sunum 5 gün öne alınmalı, tahminler 2 yılı kapsamalıdır."
+  ],
+  "yanlis": [
+   "Sunum 5 gün öne alınmalı, tahminler 3 yılı kapsamalıdır.",
+   "Sunum 5 gün ertelenmeli, tahminler 2 yılı kapsamalıdır.",
+   "Sunum tarihi korunmalı, tahminler 2 yılı kapsamalıdır.",
+   "Sunum 5 gün öne alınmalı, tahminler 1 yılla sınırlı kalmalıdır."
+  ],
+  "aciklama": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu’nun 18. maddesi teklifin sunulmasıyla malî yılbaşı arasında en az 75 gün bırakılmasını gerektirir. Planlanan tarihin beş gün öne çekilmesi bu eksiği giderir. Geçmiş iki yılın gerçekleşmelerine izleyen iki yılın tahminleri eşlik eder, tek yıllık tahmin yeterli olmaz.",
+  "kaynak": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 18 – (Değişik birinci fıkra: 2/7/2018-KHK-703/213 md.) Merkezî yönetim bütçe kanun teklifi malî yılbaşından en az yetmiş beş gün önce Cumhurbaşkanı tarafından Türkiye Büyük Millet Meclisine sunulur.\nMerkezî yönetim bütçe kanun teklifine, Türkiye Büyük Millet Meclisinde görüşülmesi sırasında dikkate alınmak üzere Cumhurbaşkanlığı tarafından;\ne) Genel yönetim kapsamındaki kamu idarelerinin son iki yıla ait bütçe gerçekleşmeleri ile izleyen iki yıla ait gelir ve gider tahminleri,\neklenir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5018.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86632"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-hat-5018-0014",
+  "kanun": "5018",
+  "bolum": "5018:mali",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu m. 18",
+  "maddeler": [
+   {
+    "kanun": "5018",
+    "madde": "18"
+   }
+  ],
+  "soru": "Bütçe teklifinin eklerini hazırlayan ekip, vergi istisnalarının yol açtığı gelir kaybını kamu borç yönetimi raporunda göstermeyi planlamaktadır.\n\n**5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu’na göre bu tutarlar için öngörülen belge hangisidir?**",
+  "dogru": [
+   "Vazgeçilen kamu gelirleri cetveli"
+  ],
+  "yanlis": [
+   "Yıllık ekonomik rapor",
+   "Kamu borç yönetimi raporu",
+   "Mahallî idarelerin bütçe tahminleri",
+   "Genel yönetim bütçe gerçekleşmeleri"
+  ],
+  "aciklama": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu’nun 18. maddesi vergi muafiyetleri, indirimler ve istisnaların gelir etkisini ayrı bir cetvelde gösterir. Devletin tahsil etmekten vazgeçtiği vergi bir borçlanma işlemi oluşturmaz. Bu nedenle borç yönetimi raporu cetvelin yerini tutmaz.",
+  "kaynak": "5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Merkezî yönetim bütçe kanun teklifine, Türkiye Büyük Millet Meclisinde görüşülmesi sırasında dikkate alınmak üzere Cumhurbaşkanlığı tarafından;\nb) Yıllık ekonomik rapor,\nc) Vergi muafiyeti, istisnası ve indirimleri ile benzeri uygulamalar nedeniyle vazgeçilen kamu gelirleri cetveli,\nd) Kamu borç yönetimi raporu,\neklenir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5018.json",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]
