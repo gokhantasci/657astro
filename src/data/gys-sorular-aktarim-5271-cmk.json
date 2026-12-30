@@ -218,5 +218,71 @@
   "pasifNeden": "sistemde-tekrar",
   "guven": 68,
   "tekrarAsliId": "st-p2-011"
+ },
+ {
+  "id": "akt-5271-cmk-0006",
+  "kanun": "5271",
+  "bolum": "5271:koruma-arama",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "5271 sayılı Ceza Muhakemesi Kanunu m. 140",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "140"
+   }
+  ],
+  "soru": "Örgüt faaliyeti kapsamında işlenen bir suçta teknik araçlarla izleme için ilk karar süresi ve olağan uzatma dolmuştur. Gizli soruşturmacı görevlendirilmemiştir. Hâkim, örgüt faaliyeti nedeniyle tanınan ek sürenin üç haftasını ayrı kararlarla kullandırmıştır.\n\n**5271 sayılı Ceza Muhakemesi Kanunu’na göre hâkim bundan sonra __en çok__ ne kadar ek süre verebilir?**",
+  "dogru": [
+   "Bir hafta"
+  ],
+  "yanlis": [
+   "İki hafta",
+   "Üç hafta",
+   "Dört hafta",
+   "Altı hafta"
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu’nun 140. maddesinin üçüncü fıkrası örgüt faaliyeti nedeniyle verilecek ek sürelerin toplamını dört haftayla sınırlar. Üç hafta kullanıldığı için geriye bir hafta kalır. Dört hafta her kararda yeniden başlamaz.",
+  "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) (Değişik:21/2/2014–6526/14 md.) Teknik araçlarla izleme kararı en çok üç haftalık süre için verilebilir. Bu süre gerektiğinde bir hafta daha uzatılabilir. Ancak, örgütün faaliyeti çerçevesinde işlenen suçlarla ilgili olarak gerekli görülmesi hâlinde, hâkim yukarıdaki sürelere ek olarak her defasında bir haftadan fazla olmamak ve toplam dört haftayı geçmemek üzere uzatılmasına karar verebilir. (Ek cümle: 15/8/2017-KHK-694/143 md.; Aynen kabul: 1/2/2018-7078/138 md.) Teknik araçlarla izleme tedbiri ile birlikte gizli soruşturmacı görevlendirilmesi halinde bu fıkrada belirtilen süreler bir kat artırılarak uygulanır.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-5271-cmk-0007",
+  "kanun": "5271",
+  "bolum": "5271:koruma-arama",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "5271 sayılı Ceza Muhakemesi Kanunu m. 140",
+  "maddeler": [
+   {
+    "kanun": "5271",
+    "madde": "140"
+   }
+  ],
+  "soru": "Kasten öldürme soruşturmasında somut deliller kuvvetli şüphe oluşturmuş, başka yolla delil elde edilememiştir. Şüphelinin evi ile ayrı bir binada bulunan işyerinde teknik araçlarla görüntü kaydı alınması istenmiştir.\n\n**5271 sayılı Ceza Muhakemesi Kanunu’na göre hâkim yer bakımından talebi nasıl değerlendirmelidir?**",
+  "dogru": [
+   "İşyeri izlenebilir, konutta tedbir uygulanamaz."
+  ],
+  "yanlis": [
+   "Konut izlenebilir, işyeri için ayrıca savcı kararı gerekir.",
+   "Her iki yerde de aynı süreyle kayıt alınabilir.",
+   "İşyerinde kayıt için müşterilerin rızası gerekir.",
+   "Konutta kayıt süresi yarıya indirilerek iki talep de kabul edilebilir."
+  ],
+  "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu’nun 140. maddesinin ilk fıkrasında kasten öldürme için koşulları oluştuğunda işyerinin izlenmesine izin verilir. Beşinci fıkra konutu bu tedbirin dışında tutar. Başka delil elde edilememesi konutta kısa süreli kayda da imkân vermez.",
+  "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 140 – (1) Aşağıdaki suçların işlendiği hususunda somut delillere dayanan kuvvetli şüphe sebepleri bulunması ve başka suretle delil elde edilememesi hâlinde, şüpheli veya sanığın kamuya açık yerlerdeki faaliyetleri ve işyeri teknik araçlarla izlenebilir, ses veya görüntü kaydı alınabilir:\na) Türk Ceza Kanununda yer alan;\n2. Kasten öldürme (madde 81, 82, 83),\n(5) Bu madde hükümleri, kişinin konutunda uygulanamaz.",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

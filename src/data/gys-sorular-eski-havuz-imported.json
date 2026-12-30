@@ -88671,37 +88671,46 @@
   {
     "id": "5271-korumaarama-0014-0a94888b",
     "kanun": "5271",
-    "bolum": "5271:koruma-arama",
+    "bolum": "5271:yazi-isleri-kapsam",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "5271 m. 8",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+    "madde": "5271 sayılı Ceza Muhakemesi Kanunu m. 8, 9",
+    "surum": "2026-12-30",
+    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5271 sayılı Ceza Muhakemesi Kanunu’na göre, aşağıdakilerden hangisi suçun işlenmesinden sonra bağlantılı suç sayılan fiiller arasında yer alır?",
+    "soru": "Bir yağma olayından sonra olaya katılmamış bir kişi, failin teşhisini önlemek için kamera kaydını değiştirmiştir. İki suç farklı derecedeki mahkemelerin görevine girmektedir. Savcı henüz iddianame düzenlememiştir.\n\n**5271 sayılı Ceza Muhakemesi Kanunu’na göre savcı bu iki suç hakkında nasıl dava açabilir?**",
     "dogru": [
-      "Suç delillerini yok etme, gizleme veya değiştirme"
+      "Davaları yüksek görevli mahkemede birlikte açabilir."
     ],
     "yanlis": [
-      "Yalnız tanık olarak dinlenme",
-      "Yalnız hükmün infazını isteme",
-      "Yalnız süre hesabı yapma",
-      "Yalnız kanun yolu süresini kaçırma"
+      "Davaları düşük görevli mahkemede birlikte açabilir.",
+      "Suçlar farklı zamanlarda işlendiğinden ayrı dava açmak zorundadır.",
+      "Ortak bir sanık bulunmadığından davaları ayrı açmalıdır.",
+      "Birlikte dava açmak için önce yağma hükmünün kesinleşmesini beklemelidir."
     ],
-    "aciklama": "İlgili madde: Madde 8. Hükmün özü: Suçun işlenmesinden sonra suçluyu kayırma, suç delillerini yok etme, gizleme veya değiştirme fiilleri bağlantılı suç sayılır. Neden doğru: Doğru seçenek, Madde 8’de bağlantılı suç sayılan suç sonrası fiillerden bir grubunu doğru verir. Nerede karışır: Tanıklık, süre hesabı veya kanun yolu süresini kaçırma bağlantılı suç tanımı içinde değildir. Aklında kalsın: Suç sonrası kayırma ve delile müdahale bağlantılı suç sayılır.",
+    "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu’nun 8. maddesi, olaydan sonra delili değiştiren kişinin fiili ile ilk suç arasında bağlantı kurar. Aynı kişinin iki suçtan da sanık olması gerekmez. 9. madde uyarınca savcı davaları bir arada açmayı seçerse görev bakımından üst mahkemeye başvurur.",
     "maddeler": [
       {
         "kanun": "5271",
         "madde": "8"
+      },
+      {
+        "kanun": "5271",
+        "madde": "9"
       }
     ],
-    "guven": 63,
     "pasif": true,
-    "mevzuatAlinti": "Madde 8 – (1) Bir kişi, birden fazla suçtan sanık olur veya bir suçta her ne sıfatla olursa olsun birden fazla sanık bulunursa bağlantı var sayılır.\n(2) Suçun işlenmesinden sonra suçluyu kayırma, suç delillerini yok etme, gizleme veya değiştirme fiilleri de bağlantılı suç sayılır.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
-    "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
+    "mevzuatAlinti": "(2) Suçun işlenmesinden sonra suçluyu kayırma, suç delillerini yok etme, gizleme veya değiştirme fiilleri de bağlantılı suç sayılır.\nMadde 9 – (1) Bağlantılı suçlardan her biri değişik mahkemelerin görevine giriyorsa, bunlar hakkında birleştirilmek suretiyle yüksek görevli mahkemede dava açılabilir.",
+    "pasifNeden": "puanlama-bekliyor",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "kaynakSoruIds": [
+      "KS:86596"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "5271-korumaarama-0015-9a0f3b22",
@@ -100709,74 +100718,74 @@
     "kanun": "5271",
     "bolum": "5271:koruma-arama",
     "seviye": "orta",
-    "tur": "capraz-madde",
-    "madde": "5271 m. 140",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+    "tur": "vaka",
+    "madde": "5271 sayılı Ceza Muhakemesi Kanunu m. 140",
+    "surum": "2026-12-30",
+    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5271 sayılı Ceza Muhakemesi Kanunu’na göre, teknik araçlarla izleme tedbiri bakımından aşağıdakilerden hangisi doğrudur?",
+    "soru": "Teknik araçlarla izleme sırasında elde edilen görüntülerin ceza kovuşturması için gerekli olmadığı saptanmıştır. Dosyayı inceleyen görevli, görüntüleri hüküm kesinleşinceye kadar arşivlemeyi önermiştir.\n\n**5271 sayılı Ceza Muhakemesi Kanunu’na göre bu kayıtlar hakkında hangi işlem yapılmalıdır?**",
     "dogru": [
-      "Kanunda sayılan suçların işlendiği hususunda somut delillere dayanan kuvvetli şüphe sebepleri bulunması ve başka suretle delil elde edilememesi hâlinde, şüpheli veya sanığın kamuya açık yerlerdeki faaliyetleri ve işyeri teknik araçlarla izlenebilir, ses veya görüntü kaydı alınabilir."
+      "Savcı gözetiminde derhâl yok edilmelidir."
     ],
     "yanlis": [
-      "Her suçta ve her yerde teknik araçlarla izleme yapılabilir.",
-      "Teknik araçlarla izleme kişinin konutunda da uygulanabilir.",
-      "Teknik araçlarla izleme için yalnız mağdurun talebi yeterlidir.",
-      "Teknik araçlarla izleme tedbirinde kayıtlar hiçbir koşulda yok edilmez."
+      "Hâkim gözetiminde hükümle birlikte silinmelidir.",
+      "Savcı gözetiminde kesinleşme sonrası silinmelidir.",
+      "Kolluk amirinin gözetiminde derhâl silinmelidir.",
+      "Mahkeme başkanının gözetiminde derhâl yok edilmelidir."
     ],
-    "aciklama": "İlgili madde: Madde 140. Hükmün özü: Kanunda sayılan suçlar bakımından somut delillere dayanan kuvvetli şüphe sebepleri ve başka suretle delil elde edememe şartları varsa, şüpheli veya sanığın kamuya açık yerlerdeki faaliyetleri ve işyeri teknik araçlarla izlenebilir, ses veya görüntü kaydı alınabilir. Neden doğru: Doğru seçenek, teknik araçlarla izlemenin suç, şüphe, delil imkânsızlığı, yer ve kayıt kapsamını doğru verir. Nerede karışır: Teknik araçlarla izleme konutta uygulanamaz; kamuya açık yerlerdeki faaliyetler ve işyeri bakımından düzenlenmiştir. Aklında kalsın: Teknik izleme için katalog suç + kuvvetli şüphe + başka delil yokluğu; konut hariç.",
+    "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu’nun 140. maddesinin dördüncü fıkrası, kovuşturmada gereksiz olduğu anlaşılan kayıtların hemen imhasını öngörür. Gözetim Cumhuriyet savcısına aittir. Hükmün kesinleşmesini beklemek kayıtların tutulma süresini hukuka aykırı biçimde uzatır.",
     "maddeler": [
       {
         "kanun": "5271",
         "madde": "140"
       }
     ],
-    "guven": 70,
     "pasif": true,
-    "mevzuatAlinti": "Madde 140 – (1) Aşağıdaki suçların işlendiği hususunda somut delillere dayanan kuvvetli şüphe sebepleri bulunması ve başka suretle delil elde edilememesi hâlinde, şüpheli veya sanığın kamuya açık yerlerdeki faaliyetleri ve işyeri teknik araçlarla izlenebilir, ses veya görüntü kaydı alınabilir:\n(2) (Değişik: 24/11/2016-6763/28 md.) Teknik araçlarla izlemeye hâkim, gecikmesinde sakınca bulunan hâllerde Cumhuriyet savcısı tarafından karar verilir. Cumhuriyet savcısı tarafından verilen kararlar yirmi dört saat içinde hâkim onayına sunulur. Hâkim kararını en geç yirmi dört saat içinde verir. Sürenin dolması veya hâkim tarafından aksine karar verilmesi hâlinde kayıtlar derhâl imha edilir.\n(3) (Değişik:21/2/2014–6526/14 md.) Teknik araçlarla izleme kararı en çok üç haftalık süre için verilebilir. Bu süre gerektiğinde bir hafta daha uzatılabilir. Ancak, örgütün faaliyeti çerçevesinde işlenen suçlarla ilgili olarak gerekli görülmesi hâlinde, hâkim yukarıdaki sürelere ek olarak her defasında bir haftadan fazla olmamak ve toplam dört haftayı geçmemek üzere uzatılmasına karar verebilir. (Ek cümle: 15/8/2017-KHK-694/143 md.; Aynen kabul: 1/2/2018-7078/138 md.) Teknik araçlarla izleme tedbiri ile birlikte gizli soruşturmacı görevlendirilmesi halinde bu fıkrada belirtilen süreler bir kat artırılarak uygulanır.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
-    "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
+    "mevzuatAlinti": "(4) Elde edilen deliller, yukarıda sayılan suçlarla ilgili soruşturma ve kovuşturma dışında kullanılamaz; ceza kovuşturması bakımından gerekli olmadığı taktirde Cumhuriyet savcısının gözetiminde derhâl yok edilir.",
+    "pasifNeden": "puanlama-bekliyor",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "5271-korumaarama-0353-2d4eb7ad",
     "kanun": "5271",
     "bolum": "5271:koruma-arama",
     "seviye": "orta",
-    "tur": "capraz-madde",
-    "madde": "5271 m. 140; 5271 m. 4",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+    "tur": "vaka",
+    "madde": "5271 sayılı Ceza Muhakemesi Kanunu m. 140",
+    "surum": "2026-12-30",
+    "kaynak": "5271 sayılı Ceza Muhakemesi Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "5271 sayılı Ceza Muhakemesi Kanunu’na göre, teknik araçlarla izleme kararının süresi bakımından aşağıdakilerden hangisi yanlıştır?",
+    "soru": "Bir soruşturmada teknik araçlarla izleme tedbiriyle birlikte gizli soruşturmacı görevlendirilmiştir. Hâkim her iki tedbirin koşullarının da gerçekleştiğini belirlemiştir.\n\n**5271 sayılı Ceza Muhakemesi Kanunu’na göre uzatmalar hesaba katılmadan teknik araçlarla izleme için __en çok__ kaç haftalık karar verilebilir?**",
     "dogru": [
-      "Teknik araçlarla izleme kararı en çok iki ay için verilir ve her suçta üç ay daha uzatılır."
+      "Altı hafta"
     ],
     "yanlis": [
-      "Teknik araçlarla izleme kararı en çok üç haftalık süre için verilebilir.",
-      "Bu süre gerektiğinde bir hafta daha uzatılabilir.",
-      "Örgütün faaliyeti çerçevesinde işlenen suçlarda hâkim, ek olarak her defasında bir haftadan fazla olmamak ve toplam dört haftayı geçmemek üzere uzatma kararı verebilir.",
-      "Teknik araçlarla izleme tedbiri ile birlikte gizli soruşturmacı görevlendirilmesi hâlinde süreler bir kat artırılarak uygulanır."
+      "Üç hafta",
+      "Dört hafta",
+      "Sekiz hafta",
+      "On iki hafta"
     ],
-    "aciklama": "İlgili madde: Madde 140. Hükmün özü: Teknik araçlarla izleme kararı en çok üç haftalık süre için verilebilir ve gerektiğinde bir hafta daha uzatılabilir. Örgüt faaliyeti suçlarında ek uzatma her defasında bir haftayı ve toplam dört haftayı geçemez. Gizli soruşturmacı ile birlikte uygulanırsa süreler bir kat artırılır. Neden doğru: Soru yanlış ifadeyi sormaktadır. Teknik araçlarla izlemede iki ay + üç ay sistemi yoktur; bu süre yapısı iletişimin denetlenmesi hükümleriyle karıştırılmamalıdır. Nerede karışır: İletişimin denetlenmesi 2 ay + 1 ay; teknik araçlarla izleme 3 hafta + 1 hafta sistemine bağlıdır. Aklında kalsın: Teknik izleme: 3 hafta + 1 hafta; örgütte ek toplam 4 hafta; gizli soruşturmacıyla süreler iki kat.",
+    "aciklama": "5271 sayılı Ceza Muhakemesi Kanunu’nun 140. maddesinin üçüncü fıkrasında ilk karar için üç hafta öngörülür. Gizli soruşturmacı da görevlendirildiğinde bu süre ikiye katlanır ve altı haftaya çıkar. Dört haftalık hesap, olağan uzatmayı ilk karara eklediği için hatalıdır.",
     "maddeler": [
       {
         "kanun": "5271",
         "madde": "140"
-      },
-      {
-        "kanun": "5271",
-        "madde": "4"
       }
     ],
-    "guven": 65,
     "pasif": true,
-    "mevzuatAlinti": "Madde 140 – (1) Aşağıdaki suçların işlendiği hususunda somut delillere dayanan kuvvetli şüphe sebepleri bulunması ve başka suretle delil elde edilememesi hâlinde, şüpheli veya sanığın kamuya açık yerlerdeki faaliyetleri ve işyeri teknik araçlarla izlenebilir, ses veya görüntü kaydı alınabilir:\n(2) (Değişik: 24/11/2016-6763/28 md.) Teknik araçlarla izlemeye hâkim, gecikmesinde sakınca bulunan hâllerde Cumhuriyet savcısı tarafından karar verilir. Cumhuriyet savcısı tarafından verilen kararlar yirmi dört saat içinde hâkim onayına sunulur. Hâkim kararını en geç yirmi dört saat içinde verir. Sürenin dolması veya hâkim tarafından aksine karar verilmesi hâlinde kayıtlar derhâl imha edilir.\n(3) (Değişik:21/2/2014–6526/14 md.) Teknik araçlarla izleme kararı en çok üç haftalık süre için verilebilir. Bu süre gerektiğinde bir hafta daha uzatılabilir. Ancak, örgütün faaliyeti çerçevesinde işlenen suçlarla ilgili olarak gerekli görülmesi hâlinde, hâkim yukarıdaki sürelere ek olarak her defasında bir haftadan fazla olmamak ve toplam dört haftayı geçmemek üzere uzatılmasına karar verebilir. (Ek cümle: 15/8/2017-KHK-694/143 md.; Aynen kabul: 1/2/2018-7078/138 md.) Teknik araçlarla izleme tedbiri ile birlikte gizli soruşturmacı görevlendirilmesi halinde bu fıkrada belirtilen süreler bir kat artırılarak uygulanır.\nMadde 4 – (1) Davaya bakan mahkeme, görevli olup olmadığına kovuşturma evresinin her aşamasında re'sen karar verebilir. 6 ncı madde hükmü saklıdır.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
-    "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
+    "mevzuatAlinti": "(3) (Değişik:21/2/2014–6526/14 md.) Teknik araçlarla izleme kararı en çok üç haftalık süre için verilebilir. Bu süre gerektiğinde bir hafta daha uzatılabilir. Ancak, örgütün faaliyeti çerçevesinde işlenen suçlarla ilgili olarak gerekli görülmesi hâlinde, hâkim yukarıdaki sürelere ek olarak her defasında bir haftadan fazla olmamak ve toplam dört haftayı geçmemek üzere uzatılmasına karar verebilir. (Ek cümle: 15/8/2017-KHK-694/143 md.; Aynen kabul: 1/2/2018-7078/138 md.) Teknik araçlarla izleme tedbiri ile birlikte gizli soruşturmacı görevlendirilmesi halinde bu fıkrada belirtilen süreler bir kat artırılarak uygulanır.",
+    "pasifNeden": "puanlama-bekliyor",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5271.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "kaynakSoruIds": [
+      "KS:86597"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "5271-korumaarama-0354-5493f098",

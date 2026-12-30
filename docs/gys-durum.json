@@ -2,9 +2,9 @@
   "tarih": "2026-12-30",
   "testNotu": null,
   "toplam": {
-    "toplam": 39461,
+    "toplam": 39465,
     "aktif": 18413,
-    "pasif": 21048,
+    "pasif": 21052,
     "ajanKuyruk": 0,
     "benzersizAktif": 18413
   },
@@ -17,12 +17,12 @@
     "guven-esigi-altinda": 1111,
     "(belirtilmemiş)": 1592,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 1559,
-    "sistemde-tekrar": 418,
+    "puanlama-bekliyor": 1567,
+    "sistemde-tekrar": 417,
     "kapsam-disi": 170,
     "yeniden-inceleme-bekliyor": 588,
     "tekrar": 2,
-    "ham-kaynak-resmi-dogrulama-bekliyor": 14270,
+    "ham-kaynak-resmi-dogrulama-bekliyor": 14267,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 33,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
@@ -163,12 +163,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-5271-cmk.json",
-      "toplam": 5,
+      "toplam": 7,
       "aktif": 0,
-      "pasif": 5,
+      "pasif": 7,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 1,
+        "puanlama-bekliyor": 3,
         "sistemde-tekrar": 4
       }
     },
@@ -225,12 +225,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-adalet-5237.json",
-      "toplam": 176,
+      "toplam": 178,
       "aktif": 0,
-      "pasif": 176,
+      "pasif": 178,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 176
+        "puanlama-bekliyor": 178
       }
     },
     {
@@ -722,7 +722,8 @@
       "pasif": 14199,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "ham-kaynak-resmi-dogrulama-bekliyor": 14170,
+        "ham-kaynak-resmi-dogrulama-bekliyor": 14167,
+        "puanlama-bekliyor": 3,
         "guncel-mevzuatla-celisiyor": 3,
         "kapsam-disi-2828-dogrulama-bekliyor": 23,
         "sistemde-tekrar": 3
@@ -838,7 +839,8 @@
         "yeniden-inceleme-bekliyor": 6,
         "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; bildirim merciinin güncelliği kanıtlanamadı.": 1,
         "guven-esigi-altinda: #6 ile yinelenen; stem bozuk (\"aşağıdakilerden hangisi\" iki kez).": 1,
-        "sistemde-tekrar": 5,
+        "sistemde-tekrar": 4,
+        "puanlama-bekliyor": 1,
         "guven-esigi-altinda: #58 ile yinelenen; çeldiriciler (\"İhale teklif usulü\" vb.) uydurma terimler.": 1,
         "guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncellik kanıtlanamadı, stemde madde metni olduğu gibi kopya.": 1,
         "guven-esigi-altinda: Yeni Türk Lirası tutarı ezber sorusu; tutar güncel eşik/değerlemeye tabi olabilir, güncellik kanıtlanamadı.": 1,
