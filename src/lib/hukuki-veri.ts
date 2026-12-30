@@ -16,7 +16,10 @@ function yeniTutar(ad:string){
 }
 const tutar=(ad:string)=>{const k=a.kalemler.find(k=>k.ad===ad);if(!k)throw new Error(`Arabuluculuk tarifesinde eksik kalem: ${ad}`);return k.tutar;};
 const gruplar=['2 taraf, taraf başına','3–5 taraf toplam','6–10 taraf toplam','11+ taraf toplam'];
-export const hukukiKurallar:HukukiKurallar={vergi,tavanlar:kidem.tavanlar,prim:{sgk:isci.sgkCalisan,issizlik:isci.issizlikCalisan,tavanKat:isci.pekTavanKat},vekalet:hukukTarifeleri.vekalet,faiz:maliKurallar.faiz,icra,
+const hakemKayitlari=arsiv.find(t=>t.slug==='hmk-hakem')!.kayitlar;
+const hakemGenislik=[500000,500000,1000000,3000000,5000000,null];
+const hakem=hakemKayitlari.map(r=>({baslangic:r.baslangic,kaynak:r.kaynak,dilimler:hakemGenislik.map((genislik,i)=>({genislik,tek:r.kalemler[i*2].tutar,kurul:r.kalemler[i*2+1].tutar}))}));
+export const hukukiKurallar:HukukiKurallar={hakem,vergi,tavanlar:kidem.tavanlar,prim:{sgk:isci.sgkCalisan,issizlik:isci.issizlikCalisan,tavanKat:isci.pekTavanKat},vekalet:hukukTarifeleri.vekalet,faiz:maliKurallar.faiz,icra,
  arabulucu2027:{
   baslangic:yeni.baslangic,bitis:'2027-12-31',
   ilk:yeniTutar('İlk iki saat toplamı'),saat:yeniTutar('Sonraki her saat'),ek:yeniTutar('Ulaşılan ek taraf başına (en fazla 10)'),
@@ -32,6 +35,7 @@ export const hukukiKurallar:HukukiKurallar={vergi,tavanlar:kidem.tavanlar,prim:{
  }
 };
 export const hukukiKaynaklar={
+ hakem:[...hakemKayitlari].reverse().slice(0,3).map(r=>({ad:`${r.baslangic.split('-').reverse().join('.')} tarihli dönemin HMK Hakem Ücret Tarifesi`,url:r.kaynak})),
  iscilik:[{ad:'4857 sayılı İş Kanunu',url:'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4857.pdf'},{ad:'ÇSGB çalışma hayatı soruları',url:'https://www.csgb.gov.tr/sikca-sorulan-sorular/calisma-genel-mudurlugu/%C4%B1s-kanunu'},{ad:'Güncel kıdem tavanı: HMB genelgesi',url:kidem.tavanlar.at(-1)!.kaynak}],
  'brut-net':[{ad:'GİB ücret gelirleri tarifesi',url:vergi.kaynak[1]},{ad:'SGK prime esas kazanç ve istisnalar',url:isci.kaynaklar[3]}],
  arabuluculuk:[{ad:'2027 Arabuluculuk Asgari Ücret Tarifesi',url:yeni.kaynak},{ad:'2027 ücret tablosu',url:yeni.ekKaynak.url},{ad:'Arabuluculuk Yönetmeliği · m. 9 ve 26',url:'https://adb.adalet.gov.tr/Home/SayfaDetay/yonetmelik30092020012919'},{ad:'2026 Arabuluculuk Asgari Ücret Tarifesi',url:a.kaynak},{ad:'6325 sayılı Kanun · m. 7 ve 18/A',url:'https://mevzuat.adalet.gov.tr/mevzuat/104320'},{ad:'6502 sayılı Kanun · m. 73/A',url:'https://mevzuat.adalet.gov.tr/mevzuat/103101'}],

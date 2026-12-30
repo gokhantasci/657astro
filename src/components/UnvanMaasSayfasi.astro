@@ -27,7 +27,12 @@ const tp=girdiler?{...parametreler,unvanKurallari:Object.fromEntries(Object.entr
 const ds=girdiler?dereceler.filter(d=>[girdiler.dusuk.derece,girdiler.yuksek.derece].includes(d.derece)):[];
 const hesap=(g:NonNullable<typeof girdiler>['dusuk'])=>memurMaas(tahminVergiGirdisi(g,tahmin,Number(donem.baslangic.slice(0,4))),tahminKatsayilari(k,tahmin),tp!,ds);
 const dusuk=girdiler?hesap(girdiler.dusuk):null,yuksek=girdiler?hesap(girdiler.yuksek):null;
-const description=`${yazi.baslik}: düşük maaş örneği, dönemlere göre tutarlar, hesap varsayımları ve geçmiş yıllar.`;
+// Arama başlığında son dönemin örnek net tutarları yer alır; yeni dönem eklenince kendiliğinden yenilenir.
+const {dusuk:altNet,yuksek:ustNet}=ilk.kayit;
+const aralikVar=ilk.yayin.tur==='hesap'&&altNet!==null&&ustNet!==null&&ustNet>altNet;
+const tam=(n:number)=>Math.round(n).toLocaleString('tr-TR');
+const sekmeBasligi=aralikVar?`${yazi.baslik}: ${tam(altNet!)} – ${tam(ustNet!)} TL`:`${yazi.baslik} | 657.com.tr`;
+const description=aralikVar?`${yazi.baslik}: ${ilk.yayin.etiket} örnek net aylık ${tam(altNet!)} TL ile ${tam(ustNet!)} TL arasında. Hesap varsayımları ve geçmiş yıllar.`:`${yazi.baslik}: düşük maaş örneği, dönemlere göre tutarlar, hesap varsayımları ve geçmiş yıllar.`;
 const yayinTarih=donemler.map(d=>yayinTarihi(d.yayin)).filter((d):d is string=>Boolean(d)).sort();
 // Sağ hızlı erişim: aynı yıl + ortak sözcük/ilgi skoruna göre 5 ünvan
 const kokler = (s: string) =>
@@ -54,7 +59,7 @@ const benzerBes = [...yilAdaylari]
 const rastgeleAdaylar = yilAdaylari.map(m => ({ slug: m.slug, baslik: m.baslik }));
 const articleLd={'@context':'https://schema.org','@type':'Article',headline:yazi.baslik,description,url:new URL(`/${yazi.slug}/`,Astro.site).href,inLanguage:'tr-TR',...(yayinTarih.length?{datePublished:yayinTarih[0],dateModified:yayinTarih.at(-1)}:{}),author:{'@id':new URL('/#kurulus',Astro.site).href},publisher:{'@id':new URL('/#kurulus',Astro.site).href},image:[new URL('/paylasim.png',Astro.site).href]};
 ---
-<Layout title={`${yazi.baslik} | 657.com.tr`} description={description} path={`/${yazi.slug}/`} jsonLd={[articleLd]}>
+<Layout title={sekmeBasligi} description={description} path={`/${yazi.slug}/`} jsonLd={[articleLd]}>
  <div class="container page">
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/unvan-maaslari/">Unvan maaşları</a><span aria-hidden="true">/</span><a href={`/unvan-maaslari/${yazi.yil}/`}>{yazi.yil}</a></nav>
   <div class="unvan-yerlesim">

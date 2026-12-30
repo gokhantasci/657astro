@@ -2,9 +2,10 @@ import {aylikVergi,vergiIstisnasi,yuvarla as para,type VergiTarifesi} from './ve
 import {kidemIhbar,type Tavan} from './kidem-ihbar';
 import {vekalet,type VekaletTarifesi} from './hukuk-hesap';
 import {faizHesap,type FaizVeri} from './mali-hesap';
-export type HukukiTur='iscilik'|'brut-net'|'arabuluculuk'|'icra'|'infaz'|'garameten'|'aidat';
+export type HukukiTur='iscilik'|'brut-net'|'arabuluculuk'|'icra'|'infaz'|'garameten'|'aidat'|'hakem';
 export type Girdiler=Record<string,string|number>;
 export interface HukukiKurallar {
+ hakem:{baslangic:string;kaynak:string;dilimler:{genislik:number|null;tek:number;kurul:number}[]}[];
  vergi:VergiTarifesi;tavanlar:Tavan[];prim:{sgk:number;issizlik:number;tavanKat:number};
  vekalet:(VekaletTarifesi&{baslangic:string;bitis:string|null})[];faiz:FaizVeri;
  arabulucu:{baslangic:string;bitis:string;asgari:number;ticariAsgari:number;seri:number;seriTicari:number;saatler:Record<string,number[]>;dilimler:{miktar:number|null;tek:number;cok:number}[]};
@@ -224,6 +225,19 @@ export function hukukiHesap(tur:HukukiTur,g:Girdiler,k:HukukiKurallar):HukukiSon
    'Denetimli serbestlik süresini dosyanızdaki uygulanabilir karara göre girin; genel başlangıç değeri 365 gündür. İyi hâl, açık kuruma ayrılma, talep ve infaz hâkimi kararı varsayılır. Süreyi 0 girerek denetimsiz hesabı görebilirsiniz.',
    '30.03.2020 ve 31.07.2023 bağlantılı geçici hükümler, özel suç istisnaları ve erken açık kuruma ayrılma otomatik uygulanmaz. Bu hallerde genel hesap farklı çıkabilir; seçilen oran/süre hak kazanıldığı anlamına gelmez.',
    yeni?'04.06.2025 ve sonrasında işlenen suçlarda 105/A uyarınca en az beş gün ve koşullu süreye kadar gereken sürenin onda biri kontrol edilir. Önceki mahsup bu kurum süresinden düşülür.':'04.06.2025 öncesi suçta Geçici m.11 gereğince yeni onda bir kurumda kalma şartı uygulanmadı.'];
+ }else if(tur==='hakem'){
+  const t=k.hakem.find(x=>x.baslangic===s('donem'));
+  if(!t)throw new Error('Tarife dönemi seçin.');
+  const deger=n('deger',1e12,0.01),sayi3=n('hakem',99,1,true),asama=sec(g,'asama',['tam','yarim']);
+  if(sayi3!==1&&(sayi3<3||sayi3%2===0))throw new Error('Hakem sayısı 1 veya 3 ve daha büyük tek sayı olmalıdır.');
+  let kalan=deger,tablo=0;
+  t.dilimler.forEach((d,i)=>{const pay=Math.min(kalan,d.genislik??kalan);if(pay<=0)return;const oran=sayi3===1?d.tek:d.kurul,tutar=pay*oran/100;kalan-=pay;tablo+=tutar;satirlar.push(satir(`${i+1}. dilim · ${para(pay).toLocaleString('tr-TR')} TL × %${oran.toLocaleString('tr-TR')}`,tutar));});
+  ana=asama==='yarim'?tablo/2:tablo;
+  if(asama==='yarim')satirlar.push(satir('Tablodaki ücretin tamamı',tablo));
+  if(sayi3>1){const uye=ana/(sayi3-1+1.1);satirlar.push(satir(`Üye hakem başına (${sayi3-1} kişi)`,uye),satir('Başkan (üyeden %10 fazla)',uye*1.1));}
+  etiket=sayi3===1?'Tek hakem ücreti':'Hakem kurulunun toplam ücreti';
+  notlar=['Hakem ücretinde hükmün verildiği tarihte yürürlükte olan tarife esas alınır (madde 11). Taraflar ücreti anlaşmayla veya kurumsal tahkim kurallarıyla belirlemişse tarife uygulanmaz.',
+   'Delil sunma süresi verilmeden önce feragat, kabul, sulh veya davanın geri alınmasıyla biten işlerde ve maddede sayılan diğer hallerde ücretin yarısına hükmedilir (madde 5, 6 ve 8).'];
  }else throw new Error('Hesap türü bulunamadı.');
  return {etiket,ana:para(ana),birim,satirlar,notlar};
 }

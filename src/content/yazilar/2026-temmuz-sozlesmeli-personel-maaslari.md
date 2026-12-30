@@ -1,6 +1,6 @@
 ---
-title: "Temmuz–Aralık 2026 4/B Sözleşmeli Personel Maaşları: 60 Ünvan Net Maaş Örnekleri"
-description: "Temmuz–Aralık 2026 dönemi katsayılarına göre 60 adet 4/B sözleşmeli personel ünvanının 0 ve 25 yıl net maaş örnekleri."
+title: "4/B Sözleşmeli Maaşları 2026: 60 Ünvanın Net Tablosu"
+description: "Temmuz–Aralık 2026 net maaş örnekleri 57.732 TL ile 97.295 TL arasında. Ünvanınızı tabloda bulun, 0 ve 25 yıl tutarını görün."
 date: "2026-07-01"
 kategori: ["Maaş","Haberler"]
 odakAnahtar: "2026 memur maaşı hesaplama"

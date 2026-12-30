@@ -9,9 +9,12 @@ const {yazi}=Astro.props,soz=yazi.tur==='sozlesmeli',donem=statuDonemi(yazi.yil)
 const sozOrnek=soz?sozlesmeliOrnekleri(yazi.id,yazi.yil):[],emOrnek=soz?[]:emekliOrnekleri(yazi.unvanId!,yazi.yil);
 const profil=emOrnek[0]?.girdi;
 const kosul=profil?.unvanKosulu?parametreler.unvanKurallari?.[profil.unvan]?.varyantlar?.[profil.unvanKosulu]?.ad:undefined;
+const netler=sozOrnek.flatMap(v=>v.ornekler.flatMap(o=>o.sonuc?[o.sonuc.net]:[]));
+const tam=(n:number)=>Math.round(n).toLocaleString('tr-TR');
+const sekmeBasligi=netler.length>1?`${yazi.baslik}: ${tam(Math.min(...netler))} – ${tam(Math.max(...netler))} TL`:`${yazi.baslik} | 657.com.tr`;
 const path=`/${yazi.slug}/`,description=soz?`${yazi.baslik}: öğrenim ve kurum koşullarına göre 0 ve 25 yıl hizmet örnekleri, vergi varsayımları ve kişisel hesaplama bağlantıları.`:`${yazi.baslik}: 5434 kapsamında 25 ve 30 yıl hizmet için aylık ve ikramiye örnekleri; derece, öğrenim ve kapsam açıklamaları.`;
 ---
-<Layout title={`${yazi.baslik} | 657.com.tr`} description={description} path={path} jsonLd={[{'@context':'https://schema.org','@type':'Article',headline:yazi.baslik,description,inLanguage:'tr-TR',url:new URL(path,Astro.site).href,dateModified:donem.baslangic,author:{'@id':new URL('/#kurulus',Astro.site).href},publisher:{'@id':new URL('/#kurulus',Astro.site).href}}]}>
+<Layout title={sekmeBasligi} description={description} path={path} jsonLd={[{'@context':'https://schema.org','@type':'Article',headline:yazi.baslik,description,inLanguage:'tr-TR',url:new URL(path,Astro.site).href,dateModified:donem.baslangic,author:{'@id':new URL('/#kurulus',Astro.site).href},publisher:{'@id':new URL('/#kurulus',Astro.site).href}}]}>
  <div class="container page">
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><a href="/unvan-maaslari/">Unvan maaşları</a></nav>
   <article class="panel article statu-maas" data-solid>
