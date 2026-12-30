@@ -1,8 +1,8 @@
 ---
-title: "UYAP Döküman Editörü Kısayol Tuşları"
-description: "UYAP Döküman Editöründe kullanılabilir kısayol tuşları aşağıda tablo halinde gösterilmiştir. İşlev Açıklama Kısayol İlk Satır Girinti Artır Paragrafın ilk satır"
+title: "UYAP Doküman Editörü (UDF) Kısayol Tuşları: Tam Liste"
+description: "UYAP Doküman Editöründe girinti, hizalama, yazı biçimi ve diğer işlemlerin klavye kısayolları tek tabloda."
 date: "2025-12-06"
-updated: "2025-12-06"
+updated: "2026-12-31"
 kategori: ["Faydalı"]
 odakAnahtar: "uyap döküman editörü kısayol tuşları"
 hedefAnahtarlar: ["uyap döküman editörü kısayol tuşları", "uyap", "kamu mevzuatı"]
@@ -13,7 +13,7 @@ gorselAlt: "Adalet Bakanlığı, yargı kararları ve mevzuat düzenlemelerini t
 ---
 
 
-<p>UYAP Döküman Editöründe kullanılabilir kısayol tuşları aşağıda tablo halinde gösterilmiştir.</p>
+<p>UYAP Doküman Editöründe kullanılabilir kısayol tuşları aşağıda tablo halinde gösterilmiştir.</p>
 
 <table>
 <thead>

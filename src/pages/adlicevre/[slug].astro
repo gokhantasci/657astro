@@ -19,8 +19,13 @@ const path = hedef ? '' : adliHref(kayit);
 const s = kayit?.kaynak;
 const faaliyetBekleniyor = s ? adliyeFaaliyetiBekleniyor(s) : undefined;
 const site = Astro.site!;
-const aciklama = (s
-  ? `${s.mahal} (${s.il}) ${s.durum === 'Faal' ? 'adliyesi' : `${s.bagli_adliye} Adliyesine bağlıdır`}: ${s.bagli_acm} Ağır Ceza Mahkemesi ve ${s.bagli_bam} Bölge Adliye Mahkemesi yargı çevresinde. ${kayit.ozet}`
+// Arama başlığı: "hangi adliyeye bağlı" sayfalarında tıklama düşüktü; sayfadaki ek bilgiyi söyler.
+const bagliSayfa = Boolean(s) && s!.durum !== 'Faal';
+const sekmeBasligi = bagliSayfa ? `${kayit.baslik} Ağır Ceza, İstinaf, İdare` : `${kayit.baslik} | 657.com.tr`;
+const aciklama = bagliSayfa
+  ? `${s!.mahal} (${s!.il}): yetkili adliye, ağır ceza merkezi, bölge adliye ve idare mahkemesi tek tabloda. Adli teşkilat durumu da yazılı.`
+  : (s
+  ? `${s.mahal} (${s.il}) adliyesi: ${s.bagli_acm} Ağır Ceza Mahkemesi ve ${s.bagli_bam} Bölge Adliye Mahkemesi yargı çevresinde. ${kayit.ozet}`
   : kayit?.ozet ?? '').replace(/\s+/g, ' ').trim().replace(/^(.{0,155})(\s.*)?$/s, (m, a, b) => b ? a.replace(/[\s,;:.]+\S*$/, '') + '…' : a);
 // İdari yargı il bazındadır; ilin kendi idare mahkemesi yoksa bağlı olduğu mahkeme gösterilir.
 const idare = s ? idareBilgisi(s.il) : undefined;
@@ -59,7 +64,7 @@ const jsonLd = kayit ? [
 ] : [];
 ---
 {hedef ? <Yonlendirme hedef={hedef}/> : (
-<Layout title={`${kayit.baslik} | 657.com.tr`} description={aciklama} path={path} jsonLd={jsonLd}>
+<Layout title={sekmeBasligi} description={aciklama} path={path} jsonLd={jsonLd}>
  <div class="container page">
   <nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span aria-hidden="true">/</span><a href="/adlicevre/">Adli çevre</a></nav>
   <article class="panel article" data-solid>
