@@ -123,9 +123,10 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
       const son = giris.value;
       tekrarBolumu(tekrarKap, { kayit: kayit.slice(), hedef, duzen, wpm, dogruluk }, { ekran: {
         sessiz: () => !sesKutu.checked,
-        ac: () => { sahneKap.hidden = false; hedefEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+        // Oynatma sırasında öneriler çekilir; metin ve klavye yan yana izlenir.
+        ac: () => { oneriEl.hidden = true; sahneKap.hidden = false; hedefEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
         ciz: (kare) => { giris.value = kare.v; boya(); },
-        kapat: () => { giris.value = son; boya(); sahneKap.hidden = true; },
+        kapat: () => { giris.value = son; boya(); sahneKap.hidden = true; oneriEl.hidden = !oneriEl.childElementCount; },
       } });
     };
     const siraGoster = (yazilan: string, gecenSn: number) => {
@@ -162,8 +163,9 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
       const baslik = document.createElement('h3'), ul = document.createElement('ul');
       baslik.textContent = 'Sizin için çalışma önerileri';
       ul.append(...liste.map(([yazi, yol]) => {
-        const li = document.createElement('li'), a = document.createElement('a');
-        a.href = on + yol; a.textContent = `${yazi} →`;
+        const li = document.createElement('li'), a = document.createElement('a'), metin = document.createElement('span'), ok = document.createElement('span');
+        a.href = on + yol; metin.textContent = yazi; ok.textContent = '→'; ok.setAttribute('aria-hidden', 'true');
+        a.append(metin, ok);
         li.append(a);
         return li;
       }));
@@ -253,10 +255,22 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
   .hd-eylem { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 12px 0 0; }
   .hd-eylem[hidden] { display: none; }
   .hd-ayar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0 0 10px; font-size: .9rem; }
-  .hd-ayar label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .hd-ayar label { display: flex; align-items: center; gap: 8px; min-height: 36px; font-weight: 600; color: var(--op-heading); cursor: pointer; }
+  /* Temaya uyan aç/kapa anahtarı. */
+  .hd-ayar input { appearance: none; margin: 0; width: 38px; height: 22px; flex: none; border: 1px solid var(--op-line); border-radius: 999px; background: var(--op-bg); position: relative; cursor: pointer; }
+  .hd-ayar input::before { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--op-muted); transition: translate .15s; }
+  .hd-ayar input:checked { background: var(--op-accent); border-color: var(--op-accent); }
+  .hd-ayar input:checked::before { translate: 16px 0; background: var(--color-paper, #fff); }
+  .hd-ayar input:focus-visible { outline: 2px solid var(--op-accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .hd-ayar input::before { transition: none; } }
   .hd-sira { margin: 8px 0 0; font-weight: 700; color: var(--op-heading); }
-  .hd-oneri :global(h3) { margin: 12px 0 6px; font-size: 1rem; }
-  .hd-oneri :global(ul) { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
-  .hd-oneri :global(a) { color: var(--op-accent); font-weight: 600; }
+  .hd-oneri { margin-top: 14px; }
+  .hd-oneri[hidden] { display: none; }
+  .hd-oneri :global(h3) { margin: 0 0 8px; font-size: .95rem; color: var(--op-accent); }
+  .hd-oneri :global(ul) { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 8px; }
+  [data-hd-tekrar]:not(:empty) { margin-top: 16px; }
+  .hd-oneri :global(a) { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 100%; padding: 10px 14px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--op-bg); color: var(--op-heading); font-size: .9rem; font-weight: 600; text-decoration: none; }
+  .hd-oneri :global(a span:last-child) { color: var(--op-accent); }
+  .hd-oneri :global(a:hover), .hd-oneri :global(a:focus-visible) { border-color: var(--op-accent); background: var(--op-tint); }
   .hd-not { margin: 10px 0 0; font-size: .75rem; color: var(--op-muted); }
 </style>

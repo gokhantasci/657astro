@@ -76,9 +76,9 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
     const anaAra = page.locator('[data-ana-metin-ara]');
     await expect(anaAra).toHaveValue(/^\d+ - /, { timeout: 15000 });
     await anaAra.click();
-    await anaAra.fill('10 -');
+    await anaAra.fill('3 -');
     const anaEslesen = page.locator('[data-ana-metin-liste] .op-metin-liste__item').first();
-    await expect(anaEslesen).toContainText('10 -');
+    await expect(anaEslesen).toContainText('3 -');
     await anaEslesen.dispatchEvent('mousedown');
     await page.locator('[data-ana-sure]').selectOption('60');
     await page.locator('[data-ana-kb="q"]').click();
@@ -86,7 +86,7 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
 
     await expect(page).toHaveURL(/\/on-parmak-app\/sinav\/\?/);
     await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
-    await expect(page.locator('[data-op-metin]')).toHaveValue('9');
+    await expect(page.locator('[data-op-metin]')).toHaveValue('2');
     await expect(page.locator('[data-op-kalan]')).toHaveText('01:00');
     await expect(page.locator('[data-op-klavye-duzen="q"]')).toHaveAttribute('aria-pressed', 'true');
 
