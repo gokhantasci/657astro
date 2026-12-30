@@ -337072,35 +337072,40 @@
     "kanun": "4734",
     "bolum": "4734:kamu-ihale",
     "seviye": "orta",
-    "tur": "capraz-madde",
-    "madde": "4734 m. 63",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+    "tur": "vaka",
+    "madde": "4734 sayılı Kamu İhale Kanunu m. 63",
+    "surum": "2026-12-30",
+    "kaynak": "4734 sayılı Kamu İhale Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "4734 sayılı Kanun'un 63. maddesine atıfla; ihalelerde \"Yerli İstekli\" lehine fiyat avantajı uygulanmasıyla ilgili kural hangisidir?",
+    "soru": "Bir yapım ihalesinde yerli isteklilere kanuni üst sınırdan fiyat avantajı tanınmıştır. Teklif veren iş ortaklığının %90 paylı pilot ortağı yerli, diğer ortağı yabancı isteklidir.\n\n**4734 sayılı Kamu İhale Kanunu’na göre uygulanabilecek üst sınır ve bu ortaklığın durumu nedir?**",
     "dogru": [
-      "Yaklaşık maliyeti eşik değerin üzerindeki ihalelerde %15 oranına kadar fiyat avantajı sağlanabilir."
+      "%15, ortak girişim yerli istekli sayılmaz."
     ],
     "yanlis": [
-      "Yerli isteklilere her ihalede doğrudan nakit ödeme yapılır.",
-      "Yabancı isteklilerin teklifleri doğrudan %50 oranında artırılır.",
-      "Yerli istekliler hiçbir belge sunmak zorunda değildir.",
-      "Sadece devlet şirketleri yerli istekli sayılır."
+      "%10, ortak girişim yerli istekli sayılmaz.",
+      "%15, ortak girişim tam orandan yararlanır.",
+      "%15, ortak girişim yerli payı oranında yararlanır.",
+      "%20, ortak girişim yerli istekli sayılmaz."
     ],
-    "aciklama": "İlgili Madde: Madde 63.\nMini Ders:.\nYerli sanayiyi korumak için getirilen bir mekanizmadır.\nMantık Şudur: Bir yabancı firma 100 TL teklif verdi, yerli firma 110 TL teklif verdi.\nEğer idare dokümanda %15 avantaj öngörmüşse; yerli firmanın 110 TL'lik teklifi, yabancının 100 TL'lik teklifinden daha \"ekonomik\" kabul edilir ve ihale yerli firmaya verilir.\n*Kritik Kural:* Bu avantaj sadece \"Yerli İstekli\" sıfatına sahip olanlara ve sanayi sicil belgesi olan \"Yerli Malı\" ürün teklif edenlere uygulanır.",
+    "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 63. maddesi uyarınca yapım işinde avantaj yüzde on beşi aşamaz. Bir ortaklığın yerli sayılması her ortağın bu niteliği taşımasına bağlıdır. Pilot ortağın çoğunluk payı, yabancı ortağın varlığını telafi etmez.",
     "maddeler": [
       {
         "kanun": "4734",
         "madde": "63"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 63 – (Değişik: 6/2/2014-6518/51 md.)\na) Yaklaşık maliyeti eşik değerin altında kalan ihalelerde sadece yerli isteklilerin katılabileceğine ilişkin düzenleme yapılabilir.\nb) Hizmet alımı ve yapım işi ihalelerinde yerli istekliler lehine % 15 oranına kadar fiyat avantajı sağlanabilir.\nc) (Değişik: 18/6/2017-7033/74 md.) Mal alımı ihalelerinde yerli malı teklif eden istekliler lehine, %15 oranına kadar fiyat avantajı sağlanabilir. Ancak Bilim, Sanayi ve Teknoloji Bakanlığı tarafından ilgili kurum ve kuruluşların görüşleri alınarak orta ve yüksek teknolojili sanayi ürünleri arasından belirlenen ve Kurum tarafından ilan edilen listede yer alan malların ihalelerinde, yerli malı teklif eden istekliler lehine %15 oranında fiyat avantajı sağlanması mecburidir. Yerli yazılım ürünü teklif eden istekliler lehine de %15 oranında fiyat avantajı sağlanması mecburidir.",
+    "mevzuatAlinti": "b) Hizmet alımı ve yapım işi ihalelerinde yerli istekliler lehine % 15 oranına kadar fiyat avantajı sağlanabilir.\nf) Ortak girişimlerin yerli istekli sayılabilmesi için bütün ortaklarının yerli istekli olması gereklidir.",
     "pasif": true,
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
-    "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
+    "pasifNeden": "puanlama-bekliyor",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "kaynakSoruIds": [
+      "KS:86629"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "4734-kamuihale-0123-091b9b93",
@@ -339475,38 +339480,37 @@
   },
   {
     "id": "657-disiplin-2569-df7e6a75",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
-    "tur": "capraz-madde",
-    "madde": "657 m. 21",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu'na göre, yüklenicinin ihale sürecinde yasak fiil veya davranışlarda bulunduğunun \"sözleşme yapıldıktan sonra\" tespit edilmesi halinde kural olarak sözleşme feshedilir. Ancak bazı istisnai durumlarda idare sözleşmeyi feshetmeksizin yükleniciden taahhüdünü tamamlamasını isteyebilir.",
+    "tur": "vaka",
+    "madde": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m. 21",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
+    "soru": "İdarenin kesin teminatın yanı sıra ek kesin teminat da aldığı bir işte ihale sırasında yasak bir fiil işlediği sonradan anlaşılan yüklenici, işin %80’ini tamamlamıştır. İşin bitirilmesinde kamu yararı vardır ve kalan bölüm başka bir yükleniciye yaptırılamamaktadır. İdare sözleşmeyi feshetmeden işin tamamlanmasını istemiştir.\n\n**4735 sayılı Kamu İhale Sözleşmeleri Kanunu’na göre yüklenicinin yükümlülüğü ve uygulanacak para cezası bakımından hangi sonuç doğar?**",
     "dogru": [
-      "Yükleniciden kesin teminat ve varsa ek kesin teminatların tutarı kadar ceza tahsil edilmesi"
+      "İşi tamamlar, kesin ve ek kesin teminat toplamı kadar ceza öder."
     ],
     "yanlis": [
-      "Taahhüdün en az % 80'inin tamamlanmış olması",
-      "Taahhüdün tamamlattırılmasında kamu yararı bulunması",
-      "Taahhüdün başka bir yükleniciye yaptırılmasının fiilen veya hukuken mümkün olmaması",
-      "İvediliği nedeniyle taahhüdün kalan kısmının yeniden ihale edilmesi için yeterli sürenin bulunmaması"
+      "İşi tamamlar, kalan işin sözleşme bedeli kadar ceza öder.",
+      "İşi bırakabilir, kesin ve ek kesin teminat toplamı kadar ceza öder.",
+      "İşi tamamlar, ek kesin teminat dışarıda tutularak ceza öder.",
+      "İşi bırakabilir, kalan işin bedeli üzerinden gecikme cezası öder."
     ],
-    "aciklama": "İlgili madde: Madde 21 - Sözleşmeden önceki yasak fiil veya davranışlar nedeniyle fesih.\nİlgili mevzuat hükmü: Taahhüdün en az % 80'inin tamamlanmış olması ve taahhüdün tamamlattırılmasında kamu yararı bulunması kaydıyla; ivedilik, başka yükleniciye yaptırılamama veya fiilin tamamlamaya engel olmaması hallerinde sözleşme feshedilmeyebilir.\nBu durumda yükleniciden kesin teminat tutarı kadar ceza tahsil edilir.\nNeden doğru: B seçeneğinde yer alan \"teminat tutarı kadar ceza tahsil edilmesi\" idarenin sözleşmeyi feshetmemesi için gereken bir \"ön şart\" değil; aksine, kamu yararı gereği feshedilmeyip işe devam kararı verildikten sonra uygulanan yasal bir \"sonuç/yaptırım\"dır.\nSoru kökü istisnanın uygulanma \"şartlarını\" sormaktadır.\nNerede karışır: Kümülatif (birlikte gerçekleşmesi gereken) şartlar ile idari sonuçlar çok sık karıştırılır.\nAday, B şıkkındaki bilginin kanunda yer aldığını bildiği için bunun doğru bir şart olduğunu zanneder.\nAncak hukuk tekniğinde ceza tahsili, işlemin sebebi değil, neticesidir.\nAklında kalsın: Feshin istisnası için altın kural: İşin %80'i bitecek + Kamu yararı olacak.\nBu ikisi yoksa, diğer şartlara bakılmaz, sözleşme acımadan feshedilir.",
+    "aciklama": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu’nun 21. maddesinde işin beşte dördünün bitirilmesi, kamu yararı ve başka yükleniciye yaptırılamama birlikte istisnayı karşılar. İdare devamı istediğinde yüklenici işi bitirmek zorundadır. Ceza kalan iş bedeli üzerinden hesaplanmaz, kesin teminatla varsa ek kesin teminatın toplamına eşittir.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "21"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 21 – (Değişik: 12/5/1982 - 2670/9 md.)\nDevlet memurları kurumlarıyla ilgili resmi ve şahsi işlerinden dolayı müracaat; amirleri veya kurumları tarafından kendilerine uygulanan idari eylem ve işlemlerden dolayı şikayet ve dava açma hakkına sahiptirler.",
+    "mevzuatAlinti": "Madde 21 – Yüklenicinin, ihale sürecinde Kamu İhale Kanununa göre yasak fiil veya davranışlarda bulunduğunun sözleşme yapıldıktan sonra tespit edilmesi halinde, kesin teminat ve varsa ek kesin teminatlar gelir kaydedilir ve sözleşme feshedilerek hesabı genel hükümlere göre tasfiye edilir.\nAncak, taahhüdün en az % 80’inin tamamlanmış olması ve taahhüdün tamamlattırılmasında kamu yararı bulunması kaydıyla;\na) İvediliği nedeniyle taahhüdün kalan kısmının yeniden ihale edilmesi için yeterli sürenin bulunmaması,\nb) Taahhüdün başka bir yükleniciye yaptırılmasının mümkün olmaması,\nc) Yüklenicinin yasak fiil veya davranışının taahhüdünü tamamlamasını engelleyecek nitelikte olmaması,\nHallerinde, idare sözleşmeyi feshetmeksizin yükleniciden taahhüdünü tamamlamasını isteyebilir ve bu takdirde yüklenici taahhüdünü tamamlamak zorundadır. Ancak bu durumda, yüklenici hakkında 26 ncı madde hükmüne göre işlem yapılır ve yükleniciden kesin teminat ve varsa ek kesin teminatların tutarı kadar ceza tahsil edilir. Bu ceza hakedişlerden kesinti yapılmak suretiyle de tahsil edilebilir.",
     "pasif": true,
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
-    "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "pasifNeden": "puanlama-bekliyor",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "657-disiplin-2570-5b46199e",
@@ -340160,38 +340164,47 @@
   },
   {
     "id": "657-disiplin-2588-4da45c0c",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 20",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanununa göre; yüklenicinin taahhüdünü sözleşme hükümlerine uygun olarak yerine getirmemesi üzerine idare tarafından işletilecek fesih usulü ve mali yaptırımlarla ilgili aşağıdaki yargılardan hangisi yanlıştır?",
+    "madde": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m. 20, 22",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
+    "soru": "İdare, işi süresinde bitirmeyen yükleniciye gecikme cezası uygulayarak nedenlerini açıkça gösterdiği bir ihtar göndermiştir. İhtarda kanuni alt sınır kadar süre verilmiş, süre dolduğunda iş hâlâ bitmemiştir.\n\n**4735 sayılı Kamu İhale Sözleşmeleri Kanunu’na göre ihtar süresi kaç gündür ve sözleşme hangi anda feshedilmiş sayılır?**",
     "dogru": [
-      "Feshedilen sözleşmeler nedeniyle Hazineye gelir kaydedilen teminat tutarları, doğrudan yüklenicinin idareye olan mevcut borçlarına mahsup edilir."
+      "On gün, ihtar süresinin sonunda"
     ],
     "yanlis": [
-      "İdare öncelikle gecikme cezası uygulamak üzere yükleniciye en az on gün süreli ve nedenleri açıkça belirtilen bir ihtar çekmek zorundadır.",
-      "İhtara rağmen aynı durumun devam etmesi halinde sözleşme feshedilir ve hesabı genel hükümlere göre tasfiye edilir.",
-      "Fesih durumunda ayrıca protesto çekmeye veya mahkeme kararı almaya gerek kalmaksızın kesin teminatlar gelir kaydedilir.",
-      "Sözleşmenin uygulandığı sırada yüklenicinin sahte belge kullandığının (yasak fiil) tespiti halinde ihtar süresi beklenmeksizin sözleşme doğrudan feshedilir."
+      "Yedi gün, ihtar süresinin sonunda",
+      "On gün, fesih kararının alındığı gün",
+      "Beş gün, ihtarın tebliğiyle",
+      "On gün, kararın yükleniciye bildirildiği gün"
     ],
-    "aciklama": "İlgili madde: Madde 20 - İdarenin sözleşmeyi feshetmesi / Madde 22 - Sözleşmenin feshine ilişkin düzenlemeler.\nİlgili mevzuat hükmü: Gelir kaydedilen teminatlar, yüklenicinin borcuna mahsup edilemez.\nNeden doğru: Hukuk sisteminde \"Mahsup\", borcun alacaktan düşülmesi demektir.\nAncak kamu ihalelerinde yüklenicinin kusuru nedeniyle yakılan (gelir kaydedilen) teminat bir \"ceza\" niteliğindedir, idarenin bir emaneti değildir.\nDevlet o teminata ceza olarak el koyar; ardından müteahhidin idareye verdiği zarar veya vergi/SGK borcu varsa onu da ayrıca tahsil etme yoluna gider.\nYanmış teminatı alıp borçtan düşmek (mahsup etmek) kanunen kesinlikle yasaktır.\nD şıkkı hukuki bir kuralı tersyüz etmiştir.\nNerede karışır: Borçlar hukuku ve ticari hayatta mahsup işlemi çok olağan ve adil bir yöntem olduğu için (alacağından borcunu kesme mantığı), aday idarenin de bu pratik yolu kullanabileceğine inanarak D şıkkını doğru kabul eder.\nOysa İhale Hukuku \"cezalandırıcı\" olduğu için teminatı yuttuğu gibi borcu da ayrıca ister.\nAklında kalsın: Fesihte ceza olarak kesilen (gelir kaydedilen) teminat Devletin kasasında erir, asla müteahhidin diğer borçlarına sayılmaz (MAHSUP EDİLEMEZ).\nİhtar süresi kuralı \"en az 10 gün\"dür!.",
+    "aciklama": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu’nun 20. maddesi yükleniciye en az on gün tanınmasını gerektirir. Aykırılık sürüyorsa 22. madde feshi ihtar süresinin bittiği tarihe bağlar. İdarenin karar almak için kullanabileceği yedi gün, yükleniciye tanınan süreden ayrıdır.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "20"
+      },
+      {
+        "kanun": "4735",
+        "madde": "22"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 20 – Devlet memurları, bu kanunda belirtilen esaslara göre memurluktan çekilebilirler.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
-    "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
+    "mevzuatAlinti": "Madde 20 – Aşağıda belirtilen hallerde idare sözleşmeyi fesheder:\na) Yüklenicinin taahhüdünü ihale dokümanı ve sözleşme hükümlerine uygun olarak yerine getirmemesi veya işi süresinde bitirmemesi üzerine, ihale dokümanında belirlenen oranda gecikme cezası uygulanmak üzere, idarenin en az on gün süreli ve nedenleri açıkça belirtilen ihtarına rağmen aynı durumun devam etmesi,\nHallerinde, ayrıca protesto çekmeye gerek kalmaksızın kesin teminat ve varsa ek kesin teminatlar gelir kaydedilir ve sözleşme feshedilerek hesabı genel hükümlere göre tasfiye edilir.\nMadde 22 – 19 uncu maddeye göre yüklenicinin fesih talebinin idareye intikali, 20 nci maddenin (a) bendine göre belirlenen sürenin bitimi, 20 nci maddenin (b) bendi ile 21 inci maddeye göre ise tespit tarihi itibariyle sözleşme feshedilmiş sayılır. Bu tarihleri izleyen yedi gün içinde idare tarafından fesih kararı alınır. Bu karar, karar tarihini izleyen beş gün içinde yükleniciye bildirilir.",
+    "pasifNeden": "puanlama-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "uretenModel": "gpt-6-codex",
+    "kaynakSoruIds": [
+      "KS:86630"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "657-disiplin-2589-bff4eedb",
@@ -340339,46 +340352,41 @@
   },
   {
     "id": "657-disiplin-2593-054c699f",
-    "kanun": "657",
-    "bolum": "657:disiplin",
+    "kanun": "4734",
+    "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
     "tur": "capraz-madde",
-    "madde": "657 m. 19; 657 m. 25; 657 m. 22",
-    "surum": "2026-01-01",
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5",
-    "soru": "4735 sayılı Kamu İhale Sözleşmeleri Kanununa göre; sözleşme yapıldıktan sonra \"mücbir sebep halleri dışında\" yüklenicinin \"mali acz içinde bulunması nedeniyle\" taahhüdünü yerine getiremeyeceğini yazılı olarak idareye bildirmesiyle sonuçlanan fesih durumu hakkında aşağıdakilerden hangisi kesinlikle yanlıştır?",
+    "madde": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m. 19, 22",
+    "surum": "2026-12-30",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
+    "soru": "Mücbir sebep bulunmayan bir işte yüklenici, mali acze düştüğünü ve işi tamamlayamayacağını gerekçeli bir yazıyla bildirmiştir. Yazı 3 Mayıs’ta imzalanmış, 5 Mayıs’ta idareye ulaşmıştır. İdare 9 Mayıs’ta fesih kararı alıp 12 Mayıs’ta bildirmiştir.\n\n**4735 sayılı Kamu İhale Sözleşmeleri Kanunu’na göre sözleşme hangi tarihte feshedilmiş sayılır?**",
     "dogru": [
-      "Mali acz durumu kendi iradesi dışında olsa dahi (hastalık, kaza vb.) idare bu mazereti dikkate alarak feshin mali sonuçlarından (teminat gelir kaydından) indirim yapabilir."
+      "Talebin idareye ulaştığı 5 Mayıs’ta"
     ],
     "yanlis": [
-      "Yükleniciye ihtar veya protesto çekmeye gerek kalmaksızın kesin teminatlar gelir kaydedilir.",
-      "Sözleşme feshedilerek hesabı genel hükümlere göre tasfiye edilir.",
-      "Bu fiil (mali acz bildirimi ile fesih), kanunun yasak fiil ve davranışları arasında (taahhüdü yerine getirmemek kapsamında) sayıldığından yükleniciye ihalelere katılmaktan yasaklama kararı verilir.",
-      "Kesin teminat ve varsa ek kesin teminatlar, alındığı tarihten gelir kaydedileceği tarihe kadar güncellenerek hesaplanır."
+      "Yazının imzalandığı 3 Mayıs’ta",
+      "Fesih kararının alındığı 9 Mayıs’ta",
+      "Kararın yükleniciye bildirildiği 12 Mayıs’ta",
+      "İdareye başvurudan on gün sonra 15 Mayıs’ta"
     ],
-    "aciklama": "İlgili madde: Madde 19 - Yüklenicinin sözleşmeyi feshetmesi / Madde 25 - Yasak fiil ve davranışlar.\nİlgili mevzuat hükmü: Mücbir sebep dışında yüklenicinin mali acz nedeniyle taahhüdü yerine getiremeyeceğini bildirmesi halinde protestosuz kesin teminat gelir kaydedilir ve feshedilir.\n(Madde 22/3 uyarınca 19.\nmaddeye göre fesihte 26.\nmadde gereği yasaklama işlemi yapılır).\nNeden doğru: Kanunda, feshin cezai şartlarının (kesin teminatın yakılması) hafifletilmesine veya idarenin müteahhidin durumuna acıyarak \"indirim\" yapabilmesine dair tek bir satır dahi takdir yetkisi yoktur.\nKamu İhale Hukuku son derece katıdır.\n\"Sözleşmeyi ifa etmiyorum\" beyanı verildiği an, kılıç keser, teminatın tamamı güncellenerek kuruşu kuruşuna ceza olarak devlet hazinesine çekilir.\nE şıkkındaki \"mazeretle indirim yapma\" fantezisi hukuken tamamen geçersizdir.\n(C şıkkındaki yasaklama kararı ise Madde 22'deki atıf gereği Doğrudur, bu da çok zor bir bilgidir).\nNerede karışır: Birçok aday idarenin takdir yetkisi ile özel hukuk sözleşmelerindeki hakkaniyet (ceza-i şart indirimi) kurallarını karıştırır.\nÖzel Hukukta hakim aşırı cezai şartı indirebilirken, Kamu İhale Hukukunda teminattan 1 TL bile indirim yapılamaz.\nAklında kalsın: Müteahhit parasız kalıp (Mali Acz) işi bırakıyorsa idarenin gözyaşı dökme yetkisi yoktur.\nTeminatı TEFE ile güncellenip son kuruşuna kadar yutulur ve üstüne yasaklılar listesine adı yazılır (Madde 19 feshinde yasaklama VARDIR).",
+    "aciklama": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu’nun 19. maddesi mali acz nedeniyle taahhüdün yerine getirilemeyeceğinin yazılı ve gerekçeli olarak bildirilmesini arar. 22. madde uyarınca belirleyici tarih, yazının idareye ulaştığı 5 Mayıs’tır. İdarenin 9 Mayıs’ta karar alması fesih tarihini değiştirmez.",
     "maddeler": [
       {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "19"
       },
       {
-        "kanun": "657",
-        "madde": "25"
-      },
-      {
-        "kanun": "657",
+        "kanun": "4735",
         "madde": "22"
       }
     ],
-    "guven": 70,
-    "mevzuatAlinti": "Madde 19 – Devlet memurlarının, özel kanununda yazılı belirli şartlar içinde, emeklilik hakları vardır.\nMadde 25 – Devlet memurları hakkındaki ihbar ve şikayetler, garaz veya mücerret hakaret için, uydurma bir suç isnadı suretiyle yapıldığı ve soruşturma veya yargılamanın tabi olduğu kanuni işlem sonucunda bu isnat sabit olmadığı takdirde, merkezde bu memurun en büyük amiri, illerde valiler, isnatta bulunanlar hakkında kamu davası açılmasını Cumhuriyet Savcılığından isterler.\nMadde 22 – (Mülga: 23/12/1972 - KHK-2/5 md.; Yeniden düzenleme: 12/6/1997 4275/1 md.)\nDevlet memurları, Anayasada ve özel kanununda belirtilen hükümler uyarınca sendikalar ve üst kuruluşlar kurabilir ve bunlara üye olabilirler.",
-    "pasifNeden": "ham-kaynak-resmi-dogrulama-bekliyor",
-    "denetimDurumu": "kaynak-ve-icerik-denetimi-bekliyor",
+    "mevzuatAlinti": "Madde 19 – Sözleşme yapıldıktan sonra mücbir sebep halleri dışında yüklenicinin mali acz içinde bulunması nedeniyle taahhüdünü yerine getiremeyeceğini gerekçeleri ile birlikte yazılı olarak bildirmesi halinde, ayrıca protesto çekmeye gerek kalmaksızın kesin teminat ve varsa ek kesin teminatlar gelir kaydedilir ve sözleşme feshedilerek hesabı genel hükümlere göre tasfiye edilir.\nMadde 22 – 19 uncu maddeye göre yüklenicinin fesih talebinin idareye intikali, 20 nci maddenin (a) bendine göre belirlenen sürenin bitimi, 20 nci maddenin (b) bendi ile 21 inci maddeye göre ise tespit tarihi itibariyle sözleşme feshedilmiş sayılır. Bu tarihleri izleyen yedi gün içinde idare tarafından fesih kararı alınır. Bu karar, karar tarihini izleyen beş gün içinde yükleniciye bildirilir.",
+    "pasifNeden": "puanlama-bekliyor",
     "pasif": true,
-    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/657.json",
-    "mevzuatAlintiSurum": "2026-12-05T12:33:40+03:00"
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "657-disiplin-2594-1ab2b0ee",

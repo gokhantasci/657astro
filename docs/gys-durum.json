@@ -2,9 +2,9 @@
   "tarih": "2026-12-30",
   "testNotu": null,
   "toplam": {
-    "toplam": 39465,
+    "toplam": 39470,
     "aktif": 18413,
-    "pasif": 21052,
+    "pasif": 21057,
     "ajanKuyruk": 0,
     "benzersizAktif": 18413
   },
@@ -17,12 +17,12 @@
     "guven-esigi-altinda": 1111,
     "(belirtilmemiş)": 1592,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 1567,
+    "puanlama-bekliyor": 1576,
     "sistemde-tekrar": 417,
     "kapsam-disi": 170,
     "yeniden-inceleme-bekliyor": 588,
     "tekrar": 2,
-    "ham-kaynak-resmi-dogrulama-bekliyor": 14267,
+    "ham-kaynak-resmi-dogrulama-bekliyor": 14263,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 33,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
@@ -141,13 +141,14 @@
     },
     {
       "dosya": "gys-sorular-aktarim-4734.json",
-      "toplam": 94,
+      "toplam": 99,
       "aktif": 78,
-      "pasif": 16,
+      "pasif": 21,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 14,
-        "sistemde-tekrar": 2
+        "sistemde-tekrar": 2,
+        "puanlama-bekliyor": 5
       }
     },
     {
@@ -722,8 +723,8 @@
       "pasif": 14199,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "ham-kaynak-resmi-dogrulama-bekliyor": 14167,
-        "puanlama-bekliyor": 3,
+        "ham-kaynak-resmi-dogrulama-bekliyor": 14163,
+        "puanlama-bekliyor": 7,
         "guncel-mevzuatla-celisiyor": 3,
         "kapsam-disi-2828-dogrulama-bekliyor": 23,
         "sistemde-tekrar": 3
