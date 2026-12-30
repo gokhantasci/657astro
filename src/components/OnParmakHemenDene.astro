@@ -120,10 +120,10 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
       const not = document.createElement('small');
       not.textContent = ` ${standartNotu(wpm)}`;
       durum.replaceChildren(`Dakikada ${netHiz(hizala(hedef, v).dogruKelime, gecen)} net kelime`, not, `, %${dogruluk} doğruluk.`);
-      siraGoster(v, gecen / 1000);
+      const gunSirasi = siraGoster(v, gecen / 1000);
       onerileriGoster(wpm, dogruluk);
       const son = giris.value;
-      tekrarBolumu(tekrarKap, { kayit: kayit.slice(), hedef, duzen, wpm, dogruluk, net: netHiz(hizala(hedef, v).dogruKelime, gecen) }, { ekran: {
+      tekrarBolumu(tekrarKap, { kayit: kayit.slice(), hedef, duzen, wpm, dogruluk, net: netHiz(hizala(hedef, v).dogruKelime, gecen) }, { gunSirasi, ekran: {
         sessiz: () => !sesKutu.checked,
         // Oynatma sırasında öneriler çekilir; metin ve klavye yan yana izlenir.
         ac: () => { oneriEl.hidden = true; sahneKap.hidden = false; hedefEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
@@ -131,20 +131,21 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
         kapat: () => { giris.value = son; boya(); sahneKap.hidden = true; oneriEl.hidden = !oneriEl.childElementCount; },
       } });
     };
-    const siraGoster = (yazilan: string, gecenSn: number) => {
+    const siraGoster = async (yazilan: string, gecenSn: number) => {
       const bu = tur;
       siraEl.hidden = false;
       siraEl.textContent = 'Sıranız hesaplanıyor…';
       const yok = () => { siraEl.textContent = 'Sıralama şu anda alınamadı.'; };
-      if (!deneme) { yok(); return; }
-      void siralamaDenemesiGonder(deneme, yazilan, gecenSn).then((s) => {
-        if (bu !== tur) return;
+      if (!deneme) { yok(); return null; }
+      return siralamaDenemesiGonder(deneme, yazilan, gecenSn).then((s) => {
+        if (bu !== tur) return null;
         const g = s?.genel;
-        if (!g) { yok(); return; }
+        if (!g) { yok(); return null; }
         const yer = g.sira
           ? `Son 24 saatte bu 1 dakikalık testi deneyen ${g.toplam} kişi içinde ${g.sira}. sıradasınız (${s.ad}).`
           : `Sıraya girmek için en az 3 doğru kelime ve en çok %25 yanlış gerekir. Son 24 saatte ${g.toplam} kişi denedi.`;
         siraEl.textContent = g.toplam ? `${yer} Günlük ortalama: dakikada ${g.ortalama} doğru kelime.` : yer;
+        return g.sira ? { sira: g.sira, toplam: g.toplam } : null;
       });
     };
     // Sonuca göre sitedeki çalışmalara yönlendirir.

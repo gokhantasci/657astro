@@ -8,7 +8,9 @@ export interface Kare { t: number; v: string; h?: string }
 export interface Ekran { ac: () => void; ciz: (kare: Kare) => void; kapat: () => void; sessiz?: () => boolean }
 /** Denemenin tamamının özeti; telefona yalnız ilk bölümün vuruşlarıyla birlikte bu gider. */
 export interface Ozet { sure: number; karakter: number; dogruKelime: number; yanlisKelime: number; egri: number[] }
-export interface Tekrar { kayit: Kare[]; hedef: string; duzen: KlavyeDuzeni; wpm: number; dogruluk: number | null; ozet?: Ozet; net?: number }
+export interface Tekrar { kayit: Kare[]; hedef: string; duzen: KlavyeDuzeni; wpm: number; dogruluk: number | null; ozet?: Ozet; net?: number; gun?: GunSirasi }
+/** Denemenin son 24 saat sıralamasındaki yeri. */
+export interface GunSirasi { sira: number; toplam: number }
 
 // Reels her zaman 30 saniyedir: denemenin başı, sona sarma efekti, sonuç.
 const REELS = 30_000;
@@ -121,6 +123,7 @@ function sonucCiz(c: CanvasRenderingContext2D, d: Tekrar, o: Ozet, tema: ReturnT
     ['En yüksek hız', `${Math.max(0, ...o.egri)} karakter/dk`],
     ['Süre', sn < 60 ? `${sn} sn` : `${Math.floor(sn / 60)} dk ${sn % 60} sn`],
   ];
+  if (d.gun) satir.push(['Günlük sıralama', `${d.gun.sira}. / ${d.gun.toplam} kişi`]);
   satir.forEach(([ad, deger], n) => {
     const y = 1180 + n * 100;
     c.textAlign = 'left'; c.fillStyle = tema.soluk; c.font = '600 44px "Red Hat Text", system-ui, sans-serif'; c.fillText(ad, 150, y);
@@ -299,7 +302,7 @@ export function videoKaydet(tuval: HTMLCanvasElement, ciz: (an: number) => void,
 }
 
 /** Sonuç ekranına "Tekrarı izle" bölümünü kurar. */
-export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?: boolean; ekran?: Ekran } = {}) {
+export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?: boolean; ekran?: Ekran; gunSirasi?: Promise<GunSirasi | null> } = {}) {
   if (d.kayit.length < 2) return;
   kap.innerHTML = `
     <h3 style="margin:0 0 8px">Tekrarını izle</h3>
@@ -331,7 +334,15 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?
   const kisaKayit = !!d.ozet;
   const yeni = (reels = kisaKayit) => tekrarCizici(tuval, d, reels);
   yeni()(videoSuresi(d, kisaKayit));
+  // Sıra sunucudan sonradan gelir; bekleyen son kare yeniden çizilir.
+  let oynadi = false;
+  void secenek.gunSirasi?.then((g) => {
+    if (!g) return;
+    d.gun = g;
+    if (!oynadi) yeni()(videoSuresi(d, kisaKayit));
+  });
   oynatDug.onclick = () => {
+    oynadi = true;
     durdur();
     const ses = sesli ? sesKur(d) : null;
     const dur = oynat(yeni(), videoSuresi(d, kisaKayit), () => ses?.durdur());
@@ -428,6 +439,6 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?
   }
   paylas.onclick = async () => {
     if (!dosya) return;
-    try { await navigator.share({ files: [dosya], text: `${netSayisi(d, ozetle(d))} net kelime/dk ${standartNotu(d.wpm)} · onparmak.657.com.tr` }); } catch { /* kullanıcı vazgeçti */ }
+    try { await navigator.share({ files: [dosya], text: `${netSayisi(d, ozetle(d))} net kelime/dk${d.wpm === netSayisi(d, ozetle(d)) ? '' : ` ${standartNotu(d.wpm)}`}${d.gun ? ` · günlük sıralamada ${d.gun.sira}.` : ''} · onparmak.657.com.tr` }); } catch { /* kullanıcı vazgeçti */ }
   };
 }

@@ -9,7 +9,7 @@ import { canliSinavBagla } from './canli-sinav';
 import { gunlukKelimeSay, gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
 import { konus, sus, sesSeciciKur, hazirSesSecili } from '../lib/onparmak-dikte-ses';
 import { harfRengi, sahneOlustur } from '../lib/onparmak-sahne';
-import { netHiz, hizala, tekrarBolumu, type Ekran, type Kare } from '../lib/onparmak-tekrar-video';
+import { tekrarBolumu, type Ekran, type Kare } from '../lib/onparmak-tekrar-video';
 import { SIRALAMA_SURELERI, siralamaSuresiniSec, sureAdi, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
 import { platformSayacYenile } from './platform-sayac';
 import {
@@ -2040,26 +2040,27 @@ if (root) {
     return oge.t;
   }
 
-  function siralamayaGonder(yazilan: string, gecenSn: number) {
+  /** Sonuç kartı için bu denemenin günlük sırasını da döndürür. */
+  async function siralamayaGonder(yazilan: string, gecenSn: number) {
     const deneme = siralamaDenemesi;
     siralamaDenemesi = null;
     const alan = elSonuc.querySelector<HTMLElement>('[data-op-siralama-durum]');
-    if (!alan) return;
+    if (!alan) return null;
     if (!deneme) {
       alan.textContent = siralamaNotu;
-      return;
+      return null;
     }
     const kelimeSayisi = (s: string) => s.split(/\s+/).filter(Boolean).length;
     if (gecenSn < deneme.sure && kelimeSayisi(yazilan) < kelimeSayisi(turMetni || hedefMetin)) {
       alan.textContent = 'Sıralamaya işlenmesi için süreyi tamamlayın ya da metni bitirin.';
-      return;
+      return null;
     }
     alan.textContent = 'Sonucunuz sıralamaya işleniyor…';
     const akis = { k: akisTuslari, d: akisSureleri.join(','), duzen: klavyeDuzeni };
-    void siralamaDenemesiGonder(deneme, yazilan, gecenSn, ilkTur || undefined, akis).then((s) => {
+    return siralamaDenemesiGonder(deneme, yazilan, gecenSn, ilkTur || undefined, akis).then((s) => {
       if (!s) {
         alan.textContent = 'Sonuç sıralamaya gönderilemedi. Bağlantınızı kontrol edip yeniden çalışabilirsiniz.';
-        return;
+        return null;
       }
       const yer = s.gunSira ? ` Son 24 saatte ${s.gunSira.toplam} kişi içinde ${s.gunSira.sira}. sıradasınız.` : '';
       const donemAdlari = { gun: 'Son 24 saat', hafta: 'Bu hafta', ay: 'Bu ay', tum: 'Tüm zamanlar' };
@@ -2070,6 +2071,7 @@ if (root) {
           ? `${sureAdi(deneme.sure)} sıralamasına işlendi (${s.ad}).${yer} İlk 10’dasınız: ${siralar.join(', ')}.`
           : `${sureAdi(deneme.sure)} sıralamasına işlendi (${s.ad}).${yer} En iyi sonucunuz sıralamada tutulur.`;
       document.dispatchEvent(new CustomEvent('op:siralama-sonucu', { detail: { idx: deneme.idx, ilk10: siralar.length > 0 } }));
+      return s.listede ? s.gunSira ?? null : null;
     });
   }
 
@@ -2483,8 +2485,9 @@ if (root) {
     hataliPaneliGuncelle(guncelKelimeSonuc.depo);
     void metinIstatistikKaydet(sonuc);
     sonucTutanaginiGoster(sonuc, gecenSn, analiz);
+    const gunSirasi = siralamayaGonder(tamYazilanMetniAl(), gecenSn);
     const tekrarKap = elSonuc.querySelector<HTMLElement>('[data-op-kendi-tekrar]');
-    if (tekrarKap) tekrarBolumu(tekrarKap, { kayit: kendiKaydi.slice(), hedef: tamHedefMetniAl(), duzen: klavyeDuzeni, wpm: sonuc.dks, net: netHiz(hizala(tamHedefMetniAl(), kendiKaydi.at(-1)?.v ?? '').dogruKelime, gecenSn * 1000), dogruluk: sonuc.dogrulukYuzdesi }, { ekran: ekranTekrari() });
+    if (tekrarKap) tekrarBolumu(tekrarKap, { kayit: kendiKaydi.slice(), hedef: tamHedefMetniAl(), duzen: klavyeDuzeni, wpm: sonuc.dks, net: sonuc.dks, dogruluk: sonuc.dogrulukYuzdesi }, { gunSirasi, ekran: ekranTekrari() });
     if (params.get('plan') === '1') {
       const kok = location.pathname.startsWith('/on-parmak-app') ? '/on-parmak-app' : '';
       elSonuc.insertAdjacentHTML('afterbegin', planDevamHtml(gunlukPlan({
@@ -2496,7 +2499,6 @@ if (root) {
         kok,
       }), kok));
     }
-    siralamayaGonder(tamYazilanMetniAl(), gecenSn);
     void cikisSozu.finally(() => {
       requestAnimationFrame(() => {
         elSonuc.scrollIntoView({ behavior: 'smooth', block: 'start' });
