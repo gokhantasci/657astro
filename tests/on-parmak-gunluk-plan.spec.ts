@@ -24,7 +24,7 @@ for (const width of [390, 768, 1366]) {
     await expect(baslat).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     await page.locator('[data-plan-kb="q"]').click();
-    await expect(page.locator('[data-ana-kb="q"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-plan-kb="q"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(baslat).toHaveAttribute('href', /klavye=q/);
     await baslat.click();
     await expect(page.locator('dialog[open]')).toHaveCount(0);

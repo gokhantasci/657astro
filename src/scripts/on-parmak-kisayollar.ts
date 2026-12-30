@@ -62,7 +62,7 @@ function klavyeDongusu() {
 
   const tiklandi = tiklaIlk([
     `[data-op-hizli-klavye="${sonraki}"]`,
-    `[data-ana-kb="${sonraki}"]`,
+    `[data-plan-kb="${sonraki}"]`,
     `[data-ht-stage-kb="${sonraki}"]`,
     `[data-ht-kb="${sonraki}"]`,
     `[data-d-duzen="${sonraki}"]`,
@@ -201,7 +201,7 @@ function initOnParmakKisayollar() {
 
       // Alt + N -> Sonraki metin / rastgele
       if (k === 'n' && !sinavAktif) {
-        if (tiklaIlk(['[data-op-sonraki-metin]', '[data-ana-sonraki]', '[data-op-baska-metin]'])) {
+        if (tiklaIlk(['[data-op-sonraki-metin]', '[data-op-baska-metin]'])) {
           e.preventDefault();
           toastGoster('Sonraki metin');
           return;
@@ -210,7 +210,7 @@ function initOnParmakKisayollar() {
 
       // Alt + P -> Önceki metin
       if (k === 'p' && !sinavAktif) {
-        if (tiklaIlk(['[data-op-onceki-metin]', '[data-ana-onceki]'])) {
+        if (tiklaIlk(['[data-op-onceki-metin]'])) {
           e.preventDefault();
           toastGoster('Önceki metin');
           return;
@@ -225,7 +225,7 @@ function initOnParmakKisayollar() {
           inp.focus();
           toastGoster('Yazma alanına odaklanıldı');
         } else {
-          tiklaIlk(['[data-ana-baslat]', '[data-ht-start]']);
+          tiklaIlk(['[data-ht-start]']);
         }
         return;
       }

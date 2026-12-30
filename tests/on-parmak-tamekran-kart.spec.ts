@@ -76,29 +76,24 @@ async function measure(page: import('@playwright/test').Page) {
 }
 
 
-for (const random of [0, 0.99999]) {
-  test(`Ana sayfada grup ve metin rastgele seçilir (${random})`, async ({ page }) => {
-    await page.addInitScript(r => {
-      Math.random = () => r;
-      localStorage.setItem('657:onparmak:tercihler:v1',JSON.stringify({ grupId:'pgm-2026',metinIdx:2 }));
-    }, random);
-    await page.route('**/_657-servis/api/**', route => route.fulfill({ json: { ad:'Sakin Kumru 41', siralar:{}, donemler:{} } }));
-    const response = await page.request.get('/veri/klavye-metin-onizlemeleri.json');
-    const data = await response.json();
-    await page.goto('/on-parmak-app/');
-    const grup = page.locator('[data-ana-grup]');
-    const secilebilir = await grup.locator('option').evaluateAll(o => o.map(el => (el as HTMLOptionElement).value));
-    const gruplar = data.gruplar.filter((g: any) => g.ogeler.length > 0 && secilebilir.includes(g.id));
-    const expected = gruplar[Math.floor(random * gruplar.length)];
-    const index = Math.floor(random * expected.ogeler.length);
-    await expect(grup).toHaveValue(expected.id);
-    await expect(page.locator('[data-ana-metin-ara]')).toHaveValue(new RegExp(`^${index + 1} -`));
-    await expect(page.locator('[data-ml-kimlik]')).toContainText('Sakin Kumru 41');
-    await page.locator('[data-ana-baslat]').click();
-    await expect.poll(() => new URL(page.url()).searchParams.get('grup')).toBe(expected.id);
-    await expect.poll(() => new URL(page.url()).searchParams.get('metin')).toBe(String(index + 1));
-  });
-}
+test('Ana sayfada çalışma kartı yerine kısayollar ve liderlik tablosu durur', async ({ page }) => {
+  await page.route('**/_657-servis/api/**', route => route.fulfill({ json: { ad:'Sakin Kumru 41', siralar:{}, donemler:{ gun:[{ad:'Hızlı Martı 65',dogru:60,klavye:'f'}] } } }));
+  await page.goto('/on-parmak-app/');
+  await expect(page.locator('[data-ana-grup]')).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Site içi kısayollar' }).getByRole('link')).toHaveCount(7);
+  // Son 24 saat boşsa düğmesi gizlenir, dolu olan en yakın dönem açılır.
+  await page.route('**/_657-servis/api/klavye/genel-liderlik*', route => route.fulfill({ json: { sure:60, klavye:{f:0,q:0,e:0}, donemler:{ gun:[], hafta:[{ad:'Hızlı Martı 65',dogru:60,klavye:'f'}], ay:[{ad:'Hızlı Martı 65',dogru:60,klavye:'f'}], tum:[] } } }));
+  await page.reload();
+  await expect(page.locator('#liderlik')).toContainText('Hızlı Martı 65');
+  await expect(page.locator('[data-gl-donem="gun"]')).toBeHidden();
+  await expect(page.locator('[data-gl-donem="hafta"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-ml-kimlik]')).toContainText('Sakin Kumru 41');
+});
+
+test('Eski ana sayfa metin bağlantısı sınav sayfasına gider', async ({ page }) => {
+  await page.goto('/on-parmak-app/?grup=pgm-2026&metin=1');
+  await expect(page).toHaveURL(/\/on-parmak-app\/sinav\/\?grup=pgm-2026&metin=1/);
+});
 
 test('Sıralama satırlarının gerçek tasarımı, takma adı ve kendi sırası görünür', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -108,7 +103,7 @@ test('Sıralama satırlarının gerçek tasarımı, takma adı ve kendi sırası
       ad:'Dikkatli Martı 12',siralar:{tum:{sira:2,dogru:176},gun:null,hafta:null,ay:null}
     } : {donemler:{tum:[{ad:'Hızlı Martı 65',dogru:224},{ad:'Dikkatli Martı 12',dogru:176},{ad:'Çevik Leylek 67',dogru:96}]}} });
   });
-  await page.goto('/on-parmak-app/?grup=pgm-2026&metin=1');
+  await page.goto('/on-parmak-app/sinav/?grup=pgm-2026&metin=1');
   await expect(page.locator('[data-ml-kimlik]')).toHaveText('Sıralama adınız: Dikkatli Martı 12');
   await page.getByRole('button',{name:'Metin sıralaması',exact:true}).click();
   const modal=page.locator('[data-op-liderlik]');

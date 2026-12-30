@@ -72,25 +72,15 @@ test.describe('657 On Parmak — Yeni Tasarım Canlı Uygulama Doğrulaması', (
     await page.locator('[data-sub-tema-btn]').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
-    // Ana Sayfa searchable metin seçici + Çalışmayı başlat -> /on-parmak-app/sinav/
-    const anaAra = page.locator('[data-ana-metin-ara]');
-    await expect(anaAra).toHaveValue(/^\d+ - /, { timeout: 15000 });
-    await anaAra.click();
-    await anaAra.fill('3 -');
-    const anaEslesen = page.locator('[data-ana-metin-liste] .op-metin-liste__item').first();
-    await expect(anaEslesen).toContainText('3 -');
-    await anaEslesen.dispatchEvent('mousedown');
-    await page.locator('[data-ana-sure]').selectOption('60');
-    await page.locator('[data-ana-kb="q"]').click();
-    await page.locator('[data-ana-baslat]').click();
-
-    await expect(page).toHaveURL(/\/on-parmak-app\/sinav\/\?/);
+    // Ana sayfadaki kısayol metin seçiminin yapıldığı sınav sayfasına götürür
+    await page.getByRole('navigation', { name: 'Site içi kısayollar' }).getByRole('link', { name: 'Kişisel çalışma' }).click();
+    await expect(page).toHaveURL(/\/sinav\/$/);
+    await page.goto('/on-parmak-app/sinav/?grup=pgm-2026&metin=3&sure=60&klavye=q&baslat=1');
     await expect(page.locator('[data-op-yukleniyor]')).toBeHidden({ timeout: 15000 });
     await expect(page.locator('[data-op-metin]')).toHaveValue('2');
     await expect(page.locator('[data-op-kalan]')).toHaveText('01:00');
     await expect(page.locator('[data-op-klavye-duzen="q"]')).toHaveAttribute('aria-pressed', 'true');
 
-    // Ana sayfadan Çalışmayı başlat -> sınavdaki Çalışmayı başlat gibi başlangıç modalını açmalı
     const baslangicModal = page.locator('[data-op-tamekran-onay]');
     await expect(baslangicModal).toBeVisible();
     await baslangicModal.getByRole('button', { name: 'Çalışma Modunda Kal' }).click();

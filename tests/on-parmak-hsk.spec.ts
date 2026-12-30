@@ -27,9 +27,6 @@ test('Ana sayfada sınav öncesi ve sonrası, hız testinde HSK ayarı',async({p
   await page.clock.setFixedTime(new Date('2027-01-08T09:00:00+03:00'));
   await page.goto('/on-parmak-app/');
   await expect(page.locator('[data-sinav-kalan]')).toHaveText('Sınava 1 gün 1 saat kaldı');
-  await page.locator('[data-ana-grup]').selectOption('hsk-2027');
-  await expect(page.locator('[data-ana-sure]')).toHaveValue('180');
-  await expect(page.locator('[data-ana-mod]')).toHaveValue('imlali');
   await page.clock.setFixedTime(new Date('2027-01-09T10:00:00+03:00'));
   await page.reload();
   await expect(page.locator('[data-sinav-kalan]')).toBeHidden();

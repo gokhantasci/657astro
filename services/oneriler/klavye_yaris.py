@@ -498,7 +498,7 @@ def register_klavye_yaris(app, db, limited):
                     SELECT kimlik, dogru, yanlis, duzen FROM klavye_skor WHERE sure = ? AND t >= ?
                     UNION ALL
                     SELECT kimlik, dogru, yanlis, duzen FROM klavye_metin_skor WHERE sure = ? AND t >= ?)
-                GROUP BY kimlik ORDER BY puan DESC, kimlik LIMIT 10
+                GROUP BY kimlik ORDER BY puan DESC, kimlik LIMIT 25
             ''', (sure, donem_baslangici(donem, simdi)) * 2).fetchall() for donem in donemler}
             adlar = gorunen_adlar(conn, [r['kimlik'] for liste in liderler.values() for r in liste])
             sayilar = dict(conn.execute('SELECT duzen, COUNT(*) FROM klavye_duzen WHERE t >= ? GROUP BY duzen',

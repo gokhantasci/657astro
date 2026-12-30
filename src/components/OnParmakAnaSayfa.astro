@@ -1,6 +1,5 @@
 ---
 import OnParmakMetinLiderlik from './OnParmakMetinLiderlik.astro';
-import OnParmakLiderlikKartlari from './OnParmakLiderlikKartlari.astro';
 import SubdomainLayout from '../layouts/SubdomainLayout.astro';
 import klavyeOzet from '../data/klavye-ozet.json';
 import { arsivYolu } from '../lib/onparmak-arsiv-sayfalari';
@@ -82,7 +81,6 @@ const jsonLd = [
         </div>
         <div class="op-hero__tiles" aria-label="Klavye dersleri hızlı erişim">
           <button type="button" class="op-btn-primary" data-hd-ac hidden>Denemeyi başlat</button>
-          <a class="op-kb-btn op-hero-liderlik" href="#liderlik">Liderlik tablosu</a>
           <a class="op-ogrenme-ico op-ogrenme-ico--f" href="/dersler/f-klavye/" title="F Klavye Dersleri">F</a>
           <a class="op-ogrenme-ico op-ogrenme-ico--q" href="/dersler/q-klavye/" title="Q Klavye Dersleri">Q</a>
           <a class="op-ogrenme-ico op-ogrenme-ico--e" href="/dersler/e-klavye/" title="E Klavye Dersleri">E</a>
@@ -135,146 +133,21 @@ const jsonLd = [
       <div class="op-duello-davet__liste" id="opDuelloDavetListe"></div>
     </section>
 
+    <nav class="op-hizli" aria-label="Site içi kısayollar">
+      <a href="/sinav/">Kişisel çalışma</a>
+      <a href="/dersler/">Dersler</a>
+      <a href="/hiz-testi/">Hız testi</a>
+      <a href="/kendinle-yaris/">Kendinle yarış</a>
+      <a href="/duello/">Düello</a>
+      <a href="/gecmis/">Geçmiş ve mentör</a>
+      <a href="#liderlik">Liderlik tablosu</a>
+    </nav>
+
     <div class="op-iki-sutun">
-      <!-- Sol Sütun: Kişisel çalışma -->
-      <section class="panel op-ayarlar" aria-label="Kişisel çalışma ayarları" data-solid>
-        <div class="op-ph">
-          <span>⌨ Kişisel çalışma</span>
-          <small>{SINAV_METNI} sınav · {CALISMA_METNI} çalışma metni</small>
-        </div>
-        <div class="op-card-body">
-          <div class="op-alan">
-            <label for="op-ana-grup">Metin grubu</label>
-            <select id="op-ana-grup" data-ana-grup aria-label="Metin grubu">
-              {klavyeOzet.gruplar.map((g) => (
-                <option value={g.id}>{g.baslik} ({g.adet} metin)</option>
-              ))}
-            </select>
-          </div>
-
-          <div class="op-alan">
-            <label for="op-ana-metin-ara">Çalışma metni</label>
-            <div class="op-metin-secici">
-              <button type="button" class="btn btn--quiet btn--kucuk op-step-btn" data-ana-onceki aria-label="Önceki metin" title="Önceki metin">◀</button>
-              <div class="op-metin-ara-kap">
-                <input
-                  id="op-ana-metin-ara"
-                  type="search"
-                  class="op-metin-ara"
-                  data-ana-metin-ara
-                  role="combobox"
-                  aria-autocomplete="list"
-                  aria-expanded="false"
-                  aria-controls="op-ana-metin-liste"
-                  aria-label="Çalışma metni ara veya seç"
-                  autocomplete="off"
-                  spellcheck="false"
-                  placeholder="Metin ara (no veya kelime)..."
-                />
-                <ul id="op-ana-metin-liste" class="op-metin-liste" role="listbox" data-ana-metin-liste hidden></ul>
-              </div>
-              <button type="button" class="btn btn--quiet btn--kucuk op-step-btn" data-ana-sonraki aria-label="Sonraki metin" title="Sonraki metin">▶</button>
-              <button type="button" class="btn btn--quiet btn--kucuk op-step-btn" data-ana-rastgele aria-label="Rastgele metin" title="Rastgele metin">↻</button>
-            </div>
-            <small class="op-tekrar" data-ana-tekrar hidden></small>
-          </div>
-
-          <div class="op-two">
-            <div class="op-alan">
-              <label for="op-ana-sure">Süre</label>
-              <select id="op-ana-sure" data-ana-sure aria-label="Süre">
-                <option value="30">30 saniye</option>
-                <option value="60">1 dakika</option>
-                <option value="120">2 dakika</option>
-                <option value="180" selected>3 dakika (Resmî)</option>
-                <option value="240">4 dakika</option>
-                <option value="300">5 dakika</option>
-                <option value="600">10 dakika</option>
-              </select>
-            </div>
-            <div class="op-alan">
-              <label for="op-ana-mod">Yazım biçimi</label>
-              <select id="op-ana-mod" data-ana-mod aria-label="Yazım biçimi">
-                <option value="imlasiz" selected>İmlasız (Resmî)</option>
-                <option value="imlasiz-ozel">İmlasız (Özel)</option>
-                <option value="imlali">İmlalı (Yargıtay / Danıştay / HSK)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="op-alan">
-            <label>Klavye düzeni</label>
-            <div class="op-kb-row" role="group" aria-label="Klavye düzeni">
-              <button type="button" class="op-kb-btn" data-ana-kb="f" aria-pressed="true">F Klavye</button>
-              <button type="button" class="op-kb-btn" data-ana-kb="q" aria-pressed="false">Q Klavye</button>
-              <button type="button" class="op-kb-btn" data-ana-kb="e" aria-pressed="false">E Klavye</button>
-            </div>
-          </div>
-
-          <details class="op-ana-gelismis">
-            <summary data-ana-gelismis-ozet>Gelişmiş seçenekler · 657 Klasik (varsayılan)</summary>
-            <div class="op-ana-gelismis__ic">
-              <div class="op-two">
-                <div class="op-alan">
-                  <label for="op-ana-ekran">Yazma stili</label>
-                  <select id="op-ana-ekran" data-ana-ekran>
-                    <option value="klasik" selected>657 Klasik (varsayılan)</option>
-                    <option value="akis">Canlı Harf Takibi</option>
-                    <option value="satirici">Satır İçi Odak</option>
-                    <option value="tek-kelime">Tek Kelime</option>
-                    <option value="kayan-satir">Kayan Satır</option>
-                    <option value="rehberli">Rehberli Yazma</option>
-                    <option value="kor">Kör Yazma</option>
-                    <option value="zen">Zen (Serbest)</option>
-                  </select>
-                </div>
-                <div class="op-alan">
-                  <label for="op-ana-yontem">Çalışma yöntemi</label>
-                  <select id="op-ana-yontem" data-ana-yontem>
-                    <option value="standart" selected>Süreli Deneme</option>
-                    <option value="tamamla">Metni Bitirme ↑</option>
-                    <option value="blok">Parça Parça (15)</option>
-                    <option value="zor">Zor Kelimeler</option>
-                    <option value="sik-kelime">Sık Kelime Akışı</option>
-                    <option value="zayif-tus">Zayıf Tuşlarım</option>
-                    <option value="yavas-harf">Yavaş Harflerim</option>
-                    <option value="zayif-ikili">Zayıf İkililer (Bigram)</option>
-                    <option value="adaptif-koc">Adaptif Koç (Harf + İkili)</option>
-                    <option value="hece">Hece &amp; Ritim</option>
-                    <option value="hatasiz">Hatasız Ritim</option>
-                    <option value="dikte">Sesli Dikte</option>
-                    <option value="en-sik-200">En Sık 200 Kelime</option>
-                    <option value="en-zor-karma">En Zor Karma</option>
-                  </select>
-                </div>
-              </div>
-              <label class="op-ana-chk">
-                <input type="checkbox" data-ana-sinav />
-                <span>Sınav simülasyonu (resmî klasik görünüm, 5 sn geri sayım)</span>
-              </label>
-              <label class="op-ana-chk">
-                <input type="checkbox" data-ana-sanal-klavye checked />
-                <span>Sanal klavye rehberini göster (Kısayol: Alt+V)</span>
-              </label>
-              <div class="op-alan">
-                <label for="op-ana-ozel">Özel metin (isteğe bağlı)</label>
-                <textarea id="op-ana-ozel" rows="3" data-ana-ozel placeholder="Kendi çalışma metninizle başlamak için buraya yapıştırın (en az 5 kelime)..."></textarea>
-              </div>
-            </div>
-          </details>
-
-          <div class="op-sep"></div>
-          <div class="op-card-foot">
-            <small class="op-ana-not">Ücretsiz · Tarayıcıda saklanır</small>
-            <button type="button" class="op-btn-primary" data-ana-baslat>Çalışmayı başlat →</button>
-            <button type="button" class="btn btn--quiet" data-op-liderlik-ac aria-haspopup="dialog">Metin sıralaması</button>
-          </div>
-          <p data-ml-kimlik hidden aria-live="polite"></p>
-          <section data-ml-onizleme aria-label="Seçili metnin sıralaması">
-            <OnParmakLiderlikKartlari />
-          </section>
-        </div>
-      </section>
+      <!-- Sol Sütun: liderlik tablosu -->
+      <div class="op-sol-sutun">
+        <OnParmakGenelLiderlik />
+      </div>
 
       <!-- Sağ Sütun: Öğrenme ve gelişim + Resmî sınav metinleri -->
       <div class="op-sag-sutun">
@@ -370,7 +243,6 @@ const jsonLd = [
 
   </div>
 
-  <OnParmakGenelLiderlik />
 
   <section class="container op-sss" aria-labelledby="op-sss-baslik">
     <h2 id="op-sss-baslik">On parmak klavye, F ve Q klavye ve kâtiplik sınavı hakkında</h2>
@@ -667,5 +539,10 @@ const jsonLd = [
   })();
 </script>
 <style>
-  @media (max-width: 640px) { .op-hero { flex-direction: column; align-items: flex-start; } .op-hero-liderlik { display: none; } }
+  .op-sol-sutun { display: flex; flex-direction: column; min-width: 0; align-self: stretch; }
+  .op-hizli { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; margin-bottom: 14px; }
+  .op-hizli a { display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 14px; border: 1px solid var(--op-line, var(--color-rule)); border-radius: 8px; background: var(--op-panel, var(--color-paper-2)); color: var(--color-ink); font-size: .85rem; font-weight: 600; text-decoration: none; }
+  .op-hizli a { flex: 1 0 auto; justify-content: center; }
+  .op-hizli a:hover { border-color: var(--op-accent, var(--color-accent)); }
+  @media (max-width: 640px) { .op-hero { flex-direction: column; align-items: flex-start; } }
 </style>

@@ -6,7 +6,7 @@ test('kişi ilk üçün dışında kalan sırasını seçili dönemle birlikte g
     const req = route.request();
     if (new URL(req.url()).pathname.endsWith('/metin-liderlik/ben')) {
       expect(req.method()).toBe('POST');
-      // Ana sayfa en son ilanın (HSK 2027) ilk metniyle açılır.
+      // HSK 2027 grubunun ilk metni.
       expect(req.postDataJSON().metinIdx).toBe(231);
       return route.fulfill({ json: {
         ad: 'Sakin Kumru 41',
@@ -21,8 +21,7 @@ test('kişi ilk üçün dışında kalan sırasını seçili dönemle birlikte g
     } });
   });
   await page.addInitScript(() => { Math.random = () => 0; });
-  await page.goto('/on-parmak-app/');
-  await page.waitForFunction(() => Boolean((document.querySelector('[data-ana-metin-ara]') as HTMLInputElement)?.value));
+  await page.goto('/on-parmak-app/sinav/?grup=hsk-2027&metin=1');
   await page.getByRole('button', { name: 'Metin sıralaması', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Metin sıralaması' });
   const kisisel = dialog.locator('[data-ml-kisisel]');
