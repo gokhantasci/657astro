@@ -137,10 +137,12 @@ const socialImage = 'https://657.com.tr/paylasim.png';
     try{
      var v=document.documentElement.dataset.subTema;
      var t=localStorage.getItem('657:sub-tema');
-     var resolved=(t==='dark')?'dark':(t==='nord'&&(v==='onparmak'||v==='gys')?'nord':'light');
+     // Seçim yapılmadıysa sistem tercihi izlenir ve sistem değişince sayfa da değişir.
+     var sistem=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
+     var resolved=(t==='dark')?'dark':(t==='nord'&&(v==='onparmak'||v==='gys')?'nord':(!t&&sistem&&sistem.matches?'dark':'light'));
      document.documentElement.dataset.theme=resolved;
      var mc=document.querySelector('meta[name="color-scheme"]');
-     if(mc&&t)mc.content=resolved==='light'?'light':'dark';
+     if(mc&&(t||resolved==='dark'))mc.content=resolved==='light'?'light':'dark';
     }catch(e){document.documentElement.dataset.theme='light';}
    })();
   </script>
@@ -336,6 +338,11 @@ const socialImage = 'https://657.com.tr/paylasim.png';
      if(mc)mc.content=t==='light'?'light':'dark';
     }
     guncelle();
+    window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){
+     try{if(localStorage.getItem('657:sub-tema'))return;}catch(x){}
+     document.documentElement.dataset.theme=e.matches?'dark':'light';
+     guncelle();
+    });
     btn?.addEventListener('click',function(){
      var cur=document.documentElement.dataset.theme||'light';
      var next=order[(order.indexOf(cur)+1)%order.length];

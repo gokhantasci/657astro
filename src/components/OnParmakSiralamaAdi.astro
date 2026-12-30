@@ -57,7 +57,7 @@
         if (!['/', '/on-parmak-app/'].includes(location.pathname) || bilinen || !ilkZiyaret() || !veri.sifatlar?.length || !veri.isimler?.length ||
             new URLSearchParams(location.search).get('baslat') === '1' ||
             new URLSearchParams(location.search).get('egzersiz') === '1' ||
-            document.querySelector('dialog[open], [data-hd]') || document.fullscreenElement ||
+            document.querySelector('dialog[open], [data-hd]:not([hidden])') || document.fullscreenElement ||
             document.activeElement !== document.body) return;
         document.dispatchEvent(new CustomEvent('op:ilk-ad', { detail: veri }));
       })

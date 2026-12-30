@@ -390,3 +390,16 @@ test('sesli dikte hazır kaydı parça parça ister ve imlasız modda aynı dosy
   expect(istek[0]).toMatch(/^[0-9a-f]{16}\.mp3$/);
   expect(istek.at(-1)).toBe(istek[0]);
 });
+
+test('ikinci ziyarette deneme düğmeyle geri gelir; tema sistem tercihini izler', async ({ page }) => {
+  await page.route('**/_657-servis/api/**', route => route.fulfill({ json: {} }));
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.addInitScript(() => localStorage.setItem('657:onparmak:hemen-dene-bitti', '1'));
+  await page.goto('/on-parmak-app/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('[data-hd]')).toBeHidden();
+  await page.getByRole('button', { name: 'Denemeyi başlat' }).click();
+  await expect(page.locator('[data-hd-giris]')).toBeFocused();
+});
