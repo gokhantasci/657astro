@@ -37,7 +37,8 @@ test.describe('Site geneli rakip analizi ve en fazla 3 hedef anahtar kelime doğ
       const fm = readFileSync(dosya, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
       expect(fm, dosya).toMatch(/^odakAnahtar:\s*"?.+/m);
       const m = fm.match(/^hedefAnahtarlar:\s*\[([^\]]*)\]/m);
-      const liste = m ? m[1].split(',').map((s) => s.replace(/["']/g, '').trim()).filter(Boolean) : [];
+      // Anahtar kelimenin içinde virgül olabilir; yalnız tırnaklı öğeler sayılır.
+      const liste = m ? [...m[1].matchAll(/"([^"]+)"|'([^']+)'/g)].map((x) => (x[1] ?? x[2]).trim()).filter(Boolean) : [];
       expect(liste.length, dosya).toBeGreaterThanOrEqual(1);
       expect(liste.length, dosya).toBeLessThanOrEqual(3);
     }

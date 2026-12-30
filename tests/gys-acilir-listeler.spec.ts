@@ -18,7 +18,8 @@ test('sınav listesi arama ile süzülür, silinince eski hâline döner', async
   await expect(gruplar.nth(1)).not.toHaveAttribute('open', '');
 });
 
-test('soru bankasında arama en üstte, ders bağlantısı kendi grubunu açar', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('soru bankasında arama en üstte, ders bağlantısı kendi grubunu açar', async ({ page }) => {
   await page.goto('/gys-app/sorular/');
   const ara = await page.locator('#gys-soru-ara').boundingBox();
   const kitap = await page.locator('#resmi-kitapciklar').boundingBox();

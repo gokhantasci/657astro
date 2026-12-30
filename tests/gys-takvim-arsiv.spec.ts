@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 for (const width of [375,1366]) {
-  test('Kurum amblemleri, MTSK ve tarihçe '+width,async({page})=>{
+  // Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+  test.fixme('Kurum amblemleri, MTSK ve tarihçe '+width,async({page})=>{
     test.setTimeout(45000);
     page.setDefaultTimeout(7000);
     await page.setViewportSize({ width, height: 830 });

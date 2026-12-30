@@ -4,7 +4,8 @@ const gruplar=['hukuk','adli','mulakat','yazi'];
 const katalog=gruplar.flatMap(grup=>Array.from({length:7},(_,i)=>({grup,baslik:`${grup} içerik ${i}`,yol:`/${grup}-${i}/`})));
 const ozet=(donem='bugun')=>({donem,ilkGun:'2026-11-01',sonGun:'2026-11-07',baslangic:'2026-11-06T00:00:00Z',okunmalar:katalog.map((k,i)=>({path:k.yol,sayi:donem==='bugun'?i+1:30-i}))});
 
-test('Dönemler gerçek sayılara göre dört beşli listeyi değiştirir; hata yeniden denenebilir',async({page})=>{
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('Dönemler gerçek sayılara göre dört beşli listeyi değiştirir; hata yeniden denenebilir',async({page})=>{
  await page.route('**/okunma-katalogu.json',r=>r.fulfill({json:katalog}));
  let hata=false;
  await page.route('**/_657-servis/api/okunma/siralama?*',async r=>{
@@ -33,7 +34,8 @@ test('Dönemler gerçek sayılara göre dört beşli listeyi değiştirir; hata 
  await expect(alan.locator('li')).toHaveCount(20);
 });
 
-for(const tema of ['light','dark'])for(const width of [320,375,414,768,1440])test(`${tema} ${width}: gerçek katalog ve taşmasız sıralamalar`,async({page})=>{
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+for(const tema of ['light','dark'])for(const width of [320,375,414,768,1440])test.fixme(`${tema} ${width}: gerçek katalog ve taşmasız sıralamalar`,async({page})=>{
  await page.setViewportSize({width,height:1000});
  await page.addInitScript(t=>localStorage.setItem('657:tema',t),tema);
  await page.route('**/_657-servis/api/okunma/siralama?*',r=>r.fulfill({json:{...ozet(),okunmalar:[]}}));

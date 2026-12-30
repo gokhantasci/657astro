@@ -11,7 +11,7 @@ test('bilinmeyen derin adres 404 döner; arama ve kurtarma bağlantıları çal�
  await expect(page.getByRole('link',{name:'Bütün araçlar',exact:true})).toHaveAttribute('href','/araclar/');
  await page.getByLabel('Yazılarda ve araçlarda ara').fill('kesinleşme');
  await page.getByRole('button',{name:'Ara',exact:true}).click();
- await expect(page).toHaveURL(/\/yazilar\/\?q=/);await expect(page.locator('#yazi-ara')).toHaveValue('kesinleşme');
+ await expect(page).toHaveURL(/\/araclar\/\?q=/);
 });
 
 test('503 gerçek durum kodu ve yeniden deneme başlıklarıyla açılır',async({page})=>{

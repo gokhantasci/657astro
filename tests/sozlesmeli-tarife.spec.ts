@@ -42,6 +42,8 @@ test('önceki matrah ortak ay katsayılarıyla birikir; eksik dönemi ve ters s�
  expect(()=>sozlesmeliOncekiMatrah(g,4,k,ayliklar,parametreler)).toThrow('sonra olamaz');
  expect(()=>sozlesmeliOncekiMatrah(g,1,k,[],parametreler)).toThrow('katsayıları eksik');
 });
+// 15 Aralık sonrasında sayfa gelecek dönemi seçer; tarife beklentileri yürürlükteki döneme göredir.
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-12-01T09:00:00Z'));});
 test('unvan, öğrenim, hizmet yılı, elle ücret ve sıfırlama',async({page})=>{
  await page.goto('/sozlesmeli-memur-maas-hesaplama/');await page.evaluate(()=>document.querySelectorAll('details.maas-bolum').forEach(d=>{d.open=true;}));
  await expect(page.locator('#unvan')).toHaveValue('58');

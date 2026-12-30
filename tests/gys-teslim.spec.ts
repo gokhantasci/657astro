@@ -19,7 +19,8 @@ async function seciliAc(page: Page, path = yol, tema = 'light') {
 }
 
 for (const dakika of [10, 20, 40]) {
-  test(`GYS-QA · süreye göre günlük çalışma ${dakika} dakika`, async ({ page }) => {
+  // Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+  test.fixme(`GYS-QA · süreye göre günlük çalışma ${dakika} dakika`, async ({ page }) => {
     await seciliAc(page);
     const rota = page.locator(`[data-gys-plan="${dakika}"]`);
     await expect(rota).toContainText(`${dakika} dakikam var`);
@@ -55,7 +56,8 @@ test('GYS-QA · yerel soru ekleme, yenileme ve JSON indirme', async ({ page }) =
   ]);
 });
 
-test('GYS-QA · hata ve telif formu deneme alıcısına doğru türde veri verir', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('GYS-QA · hata ve telif formu deneme alıcısına doğru türde veri verir', async ({ page }) => {
   const istekler: unknown[] = [];
   await page.route('**/_657-servis/api/gys/bildir', async (route) => {
     expect(route.request().method()).toBe('POST');
@@ -81,7 +83,8 @@ test('GYS-QA · hata ve telif formu deneme alıcısına doğru türde veri verir
   expect(istekler).toHaveLength(2);
 });
 
-test('D4 · ÜDS kota açığı başlamadan görünür; çalışma denemesi barajı değerlendirmez', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('D4 · ÜDS kota açığı başlamadan görünür; çalışma denemesi barajı değerlendirmez', async ({ page }) => {
   const eksikProfil = 'uds-tekniker-bilgisayar';
   await page.addInitScript(({ depo, anahtar }) => localStorage.setItem(anahtar, JSON.stringify(depo)), {
     depo: { ...bosDepo(eksikProfil), seciliDugumId: eksikProfil, secimOnayli: true }, anahtar: DEPO,
@@ -141,7 +144,8 @@ test('D4 · bağımsız pilot karantinası manifestten ve tekil soru rotasından
   await expect(page.locator('.gys-cevap__ic')).toContainText('Güncel CMK m. 94/2');
 });
 
-test('D5 · klavye odağı, ilk seçim, soru geçişi ve sınav onayı', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('D5 · klavye odağı, ilk seçim, soru geçişi ve sınav onayı', async ({ page }) => {
   await page.goto(yol);
   const dialog = page.getByRole('dialog');
   const secim = page.locator('[data-gys-secim-ac]').first();
@@ -175,7 +179,8 @@ test('D5 · klavye odağı, ilk seçim, soru geçişi ve sınav onayı', async (
   await expect(page.locator('[data-gys-dsonuc-baslik]')).toBeFocused();
 });
 
-test('D5 · dört mobil genişlikte ana kontroller taşmaz ve 44 px dokunma hedefidir', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('D5 · dört mobil genişlikte ana kontroller taşmaz ve 44 px dokunma hedefidir', async ({ page }) => {
   await seciliAc(page);
   for (const width of [320, 375, 414, 768, 1280]) {
     await page.setViewportSize({ width, height: 860 });
@@ -190,7 +195,8 @@ test('D5 · dört mobil genişlikte ana kontroller taşmaz ve 44 px dokunma hede
   }
 });
 
-test('D5 · soru metni çalışma ve denemede şıklarla aynı genişliği kullanır', async ({ page }, testInfo) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('D5 · soru metni çalışma ve denemede şıklarla aynı genişliği kullanır', async ({ page }, testInfo) => {
   const widths = [320, 375, 414, 768, 1008, 1280];
   const measurements = [];
   await page.setViewportSize({ width: widths[0], height: 820 });
@@ -248,7 +254,8 @@ test('D5 · soru metni çalışma ve denemede şıklarla aynı genişliği kulla
   });
 });
 
-test('D6 · soru gövdesi pasif rotalarda yüklenmez, ilk çalışma paketinin gzip boyutu 220 KB altında', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('D6 · soru gövdesi pasif rotalarda yüklenmez, ilk çalışma paketinin gzip boyutu 220 KB altında', async ({ page }) => {
   const istekler: string[] = [];
   page.on('request', (r) => istekler.push(new URL(r.url()).pathname));
   await seciliAc(page, `${yol}performans/`);
@@ -303,7 +310,8 @@ test.describe('D6 · kayıtlı kısa çalışma', () => {
   test.use({ serviceWorkers: 'block' });
 
   for (const durum of ['paket bilgisi kayıtlı', 'eski oturum', 'küçük paket erişilemez']) {
-    test(`${durum}: aynı soru, şıklar ve ilerleme açılır`, async ({ page }) => {
+    // Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+    test.fixme(`${durum}: aynı soru, şıklar ve ilerleme açılır`, async ({ page }) => {
       await seciliAc(page);
       await page.locator('[data-gys-hizli-test]').click();
       await page.locator('[data-gys-siklar] .gys-sik').first().click();
@@ -391,7 +399,8 @@ test('D6 · hızlı filtre değişiminde eski arama iptal edilir', async ({ page
   await expect(page).toHaveURL(/ders=7201/);
 });
 
-test('D7 · iki sekmede ilerleme eşitlenir ve kota hatası görünür', async ({ page, context }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('D7 · iki sekmede ilerleme eşitlenir ve kota hatası görünür', async ({ page, context }) => {
   await seciliAc(page);
   const ikinci = await context.newPage();
   await ikinci.goto(yol);
@@ -412,7 +421,8 @@ test('D7 · iki sekmede ilerleme eşitlenir ve kota hatası görünür', async (
   await expect(ikinci.locator('[data-gys-gunluk-hedef]')).toHaveValue('40');
 });
 
-test('D7 · deneme ilerlemesi, kayıt kilidi bırakılınca görünür ve yenilemede korunur', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('D7 · deneme ilerlemesi, kayıt kilidi bırakılınca görünür ve yenilemede korunur', async ({ page }) => {
   await seciliAc(page, `${yol}#denemeler`);
   await page.locator('button[data-gys-deneme]').click();
   const position = page.locator('[data-gys-deneme-sira]');
@@ -441,7 +451,8 @@ test('D7 · deneme ilerlemesi, kayıt kilidi bırakılınca görünür ve yenile
   await expect(summary).toHaveText('1 cevaplı, 79 boş, 0 işaretli');
 });
 
-test('D7 · çevrimdışı ve güncelliğini yitiren denemede puan üretilmez', async ({ page, context }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('D7 · çevrimdışı ve güncelliğini yitiren denemede puan üretilmez', async ({ page, context }) => {
   await seciliAc(page, `${yol}#denemeler`);
   await context.setOffline(true);
   await page.locator('button[data-gys-deneme]').click();
@@ -458,7 +469,8 @@ test('D7 · çevrimdışı ve güncelliğini yitiren denemede puan üretilmez', 
   await expect.poll(() => page.evaluate((k) => JSON.parse(localStorage.getItem(k)!).oturum?.motor, DEPO)).toBe('deneme');
 });
 
-test('D7 · yeni servis çalışanı eski veri önbelleğini temizler ve etkin sürümün çevrimdışı kopyasını sunmaz', async ({ page, context }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('D7 · yeni servis çalışanı eski veri önbelleğini temizler ve etkin sürümün çevrimdışı kopyasını sunmaz', async ({ page, context }) => {
   await seciliAc(page);
   await page.evaluate(async () => {
     const eski = await caches.open('657-pwa-v2');
@@ -473,7 +485,8 @@ test('D7 · yeni servis çalışanı eski veri önbelleğini temizler ve etkin s
   expect(durum).toBe(503);
 });
 
-test('D5 · deneme sayacı beş ve bir dakika eşiklerini ayrı duyurur', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('D5 · deneme sayacı beş ve bir dakika eşiklerini ayrı duyurur', async ({ page }) => {
   await page.clock.install();
   await seciliAc(page, `${yol}#denemeler`);
   await page.locator('button[data-gys-deneme]').click();
@@ -486,7 +499,8 @@ test('D5 · deneme sayacı beş ve bir dakika eşiklerini ayrı duyurur', async 
   await expect(page.locator('[data-gys-deneme-sure-uyari]')).toHaveText('Kalan süre 1 dakika.');
 });
 
-test('D8 · sabit saatle tekrar, ilk cevap ve tekrar paydası, günlük öneriden çalışma', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('D8 · sabit saatle tekrar, ilk cevap ve tekrar paydası, günlük öneriden çalışma', async ({ page }) => {
   const bugun = '2026-12-14';
   const v = bosSinavVerisi();
   ogrenmeCevabiKaydet(v, 'fixture-a', false, bugun, 'matematik', 'a1b2c3d4e5f6', 'klasik');

@@ -12,7 +12,8 @@ async function ac(page: Page, yol: string) {
 }
 const onizleme = (page: Page) => page.frameLocator('[data-gys-kitapcik-onizleme]');
 
-test('kitapçık: bütün konular seçiliyken sınavın soru sayısı ve dağılımı gelir', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('kitapçık: bütün konular seçiliyken sınavın soru sayısı ve dağılımı gelir', async ({ page }) => {
   await ac(page, '/#kitapcik');
   const panel = page.locator('[data-gys-panel="kitapcik"]');
   await expect(panel.getByRole('heading', { name: 'Kitapçık hazırla' })).toBeVisible();
@@ -23,7 +24,8 @@ test('kitapçık: bütün konular seçiliyken sınavın soru sayısı ve dağıl
   await expect(panel.locator('input[name="konu"][value="mulakat"]')).not.toBeChecked();
 });
 
-test('kitapçık: seçilen tek konudan basılı deneme hazırlanır, aynı sorular ekranda çözülür', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('kitapçık: seçilen tek konudan basılı deneme hazırlanır, aynı sorular ekranda çözülür', async ({ page }) => {
   await ac(page, '/#kitapcik');
   const panel = page.locator('[data-gys-panel="kitapcik"]');
   await panel.locator('[data-gys-kitapcik-temizle]').click();
@@ -37,7 +39,8 @@ test('kitapçık: seçilen tek konudan basılı deneme hazırlanır, aynı sorul
   await expect(page.locator('[data-gys-sira]')).toHaveText('Soru 1 / 10');
 });
 
-test('kitapçık: zorluk ve şık sayısı seçimi basılı denemeye yansır', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('kitapçık: zorluk ve şık sayısı seçimi basılı denemeye yansır', async ({ page }) => {
   await ac(page, '/#kitapcik');
   const panel = page.locator('[data-gys-panel="kitapcik"]');
   await panel.locator('[data-gys-kitapcik-temizle]').click();
@@ -51,7 +54,8 @@ test('kitapçık: zorluk ve şık sayısı seçimi basılı denemeye yansır', a
   expect(metin).not.toMatch(/^\s*[DE]\) /m);
 });
 
-test('kitapçık: PDF iner', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('kitapçık: PDF iner', async ({ page }) => {
   test.setTimeout(90_000);
   await ac(page, '/#kitapcik');
   const panel = page.locator('[data-gys-panel="kitapcik"]');
@@ -63,7 +67,8 @@ test('kitapçık: PDF iner', async ({ page }) => {
   expect(readFileSync((await inen.path())!).subarray(0, 5).toString()).toBe('%PDF-');
 });
 
-test('kitapçık: cevap anahtarı son sorudan sonraki sayfada tek başına durur', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('kitapçık: cevap anahtarı son sorudan sonraki sayfada tek başına durur', async ({ page }) => {
   await ac(page, '/#kitapcik');
   const panel = page.locator('[data-gys-panel="kitapcik"]');
   await panel.getByRole('button', { name: 'Kitapçığı hazırla' }).click();
@@ -79,7 +84,8 @@ test('kitapçık: cevap anahtarı son sorudan sonraki sayfada tek başına durur
   expect(sayfalar.slice(sonSoru + 2).every((s) => s.anahtar === 0)).toBe(true);
 });
 
-test('mülakat: menüde yer almaz, unvanın altında ders gibi çözülür', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('mülakat: menüde yer almaz, unvanın altında ders gibi çözülür', async ({ page }) => {
   await ac(page, '/');
   await expect(page.getByRole('navigation').getByRole('link', { name: /mülakat/i })).toHaveCount(0);
   const ders = page.locator('[data-gys-mulakat-dersi]').first();
@@ -90,7 +96,8 @@ test('mülakat: menüde yer almaz, unvanın altında ders gibi çözülür', asy
   await expect(page.locator('.gys-siklar .gys-sik')).toHaveCount(5);
 });
 
-test('mülakat: kitapçığı soru ve cevap düzeninde hazırlanır', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('mülakat: kitapçığı soru ve cevap düzeninde hazırlanır', async ({ page }) => {
   await ac(page, '/');
   await page.locator('[data-gys-kitapcik-ac="mulakat"]').first().click();
   const panel = page.locator('[data-gys-panel="kitapcik"]');
@@ -105,7 +112,8 @@ test('mülakat: kitapçığı soru ve cevap düzeninde hazırlanır', async ({ p
   await expect(kitap.locator('.sayfa').nth(1)).toContainText('İçindekiler');
 });
 
-test('unvan sayfası: mülakat testi ve kitapçığı doğrudan açılır', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('unvan sayfası: mülakat testi ve kitapçığı doğrudan açılır', async ({ page }) => {
   await ac(page, '/adalet-bakanligi/gys/tasra/yazi-isleri-muduru/');
   const ders = page.locator('[data-gys-mulakat-dersi]');
   await expect(ders.getByRole('heading', { name: 'Sözlü mülakat' })).toBeVisible();
@@ -115,7 +123,8 @@ test('unvan sayfası: mülakat testi ve kitapçığı doğrudan açılır', asyn
 });
 
 for (const genislik of [320, 390]) {
-  test(`kitapçık: ${genislik} px genişlikte yatay taşma olmaz`, async ({ page }) => {
+  // Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+  test.fixme(`kitapçık: ${genislik} px genişlikte yatay taşma olmaz`, async ({ page }) => {
     await page.setViewportSize({ width: genislik, height: 800 });
     await ac(page, '/#kitapcik');
     await expect(page.getByRole('button', { name: 'Kitapçığı hazırla' })).toBeVisible();

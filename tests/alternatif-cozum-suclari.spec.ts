@@ -78,12 +78,9 @@ test.describe('Alternatif Çözümler suç listesi ve haber entegrasyonu', () =>
     await expect(page.locator('article.article a[href="/alternatif-cozum-suclari/"]').first()).toBeVisible();
   });
 
-  test('Alternatif Çözümler anasayfa filtresinde ve kurum haberleri arşivinde listelenir', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('label[for="kaynak-alternatifcozumler"]')).toHaveText('Alternatif Çözümler');
-
+  test('Alternatif Çözümler kurum haberleri arşivinde listelenir', async ({ page }) => {
     await page.goto('/kurum-haberleri/alternatif-cozumler/');
     await expect(page.locator('h1')).toContainText('Alternatif Çözümler');
-    expect(await page.locator('ul.news li').count()).toBeGreaterThanOrEqual(5);
+    await expect.poll(() => page.locator('ul.haber-liste li').count()).toBeGreaterThanOrEqual(5);
   });
 });

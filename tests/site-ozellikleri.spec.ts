@@ -109,7 +109,7 @@ test('kurumsal sayfalar, analitik, bayrak ve site haritası', async ({ page, req
   await page.goto('/');
   await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute('content', /.+/);
   expect(await page.content()).toContain('GTM-KPCCB5FP');
-  await expect(page.locator('.bar__bayrak')).toBeVisible();
+  await expect(page.locator('.footer .mast-bayrak')).toBeVisible();
   const footerLogo = page.locator('.footer .wordmark');
   await footerLogo.hover();
   await expect(footerLogo).toHaveCSS('text-decoration-line', 'none');

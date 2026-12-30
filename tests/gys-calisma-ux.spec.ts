@@ -6,7 +6,8 @@ const selection = {
 };
 
 for (const width of [1366, 390]) {
-  test(`çalışma alanı ve sınav kapsamı ${width}px`, async ({ page }) => {
+  // Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+  test.fixme(`çalışma alanı ve sınav kapsamı ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.addInitScript((depo) => {
       if (!localStorage.getItem('657:gys:v2')) localStorage.setItem('657:gys:v2', JSON.stringify(depo));

@@ -374,6 +374,9 @@ const jsonLd = [
       });
     });
     activate(Math.max(0, tabs.findIndex(t => t.hash === location.hash)));
+    // Doğrudan bağlantıyla (/#duyurular) gelen klavye kullanıcısı hedef bölümden devam eder.
+    const hedefPanel = panels[tabs.findIndex(t => t.hash === location.hash)];
+    if (hedefPanel) { hedefPanel.tabIndex = -1; hedefPanel.focus({ preventScroll: true }); }
     window.addEventListener('hashchange', () => {
       const i = tabs.findIndex(t => t.hash === location.hash);
       if (i >= 0) {

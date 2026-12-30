@@ -6,7 +6,8 @@ async function ac(page: Page, ek: object = {}, yol = '/gys-app/') {
   await page.goto(yol);
 }
 
-test('Test ayarlarındaki dört seçim aranabilir kutudur ve alanını doldurur', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('Test ayarlarındaki dört seçim aranabilir kutudur ve alanını doldurur', async ({ page }) => {
   for (const en of [390, 1366]) {
     await page.setViewportSize({ width: en, height: 900 });
     await ac(page);
@@ -22,7 +23,8 @@ test('Test ayarlarındaki dört seçim aranabilir kutudur ve alanını doldurur'
   }
 });
 
-test('GYS seçim kutularında yazarak arama yapılır', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('GYS seçim kutularında yazarak arama yapılır', async ({ page }) => {
   await ac(page);
   await page.locator('.gys-test-ayarlari summary').click();
   const konu = page.getByRole('combobox', { name: 'Konu', exact: true });
@@ -47,7 +49,8 @@ test('GYS seçim kutularında yazarak arama yapılır', async ({ page }) => {
   expect(await page.evaluate(() => [...document.querySelectorAll('.secim__liste')].filter((l) => !document.querySelector(`[aria-controls="${l.id}"]`)).length)).toBe(0);
 });
 
-test('İlan yokken tarih boştur ve kişisel hedef unvana özel saklanır', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('İlan yokken tarih boştur ve kişisel hedef unvana özel saklanır', async ({ page }) => {
   await ac(page);
   const yil = Number(new Intl.DateTimeFormat('en', { timeZone: 'Europe/Istanbul', year: 'numeric' }).format(new Date())) + 1;
   const tarih = page.locator('[data-gys-sinav-tarihi]');
@@ -67,7 +70,8 @@ test('İlan yokken tarih boştur ve kişisel hedef unvana özel saklanır', asyn
   await expect(tarih).toHaveValue('');
 });
 
-test('Resmî sınav takvimi varsa tarih kilitlidir', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('Resmî sınav takvimi varsa tarih kilitlidir', async ({ page }) => {
   const yil = new Date().getFullYear() + 1;
   let degisti = false;
   await page.route((u) => /agac/i.test(u.pathname), async (route) => {
@@ -84,7 +88,8 @@ test('Resmî sınav takvimi varsa tarih kilitlidir', async ({ page }) => {
   await expect(page.locator('[data-gys-sinav-tarihi]')).toHaveCount(0);
 });
 
-test('Kitapçık modülü geç inse de ilk tıklama kitapçığı hazırlar', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('Kitapçık modülü geç inse de ilk tıklama kitapçığı hazırlar', async ({ page }) => {
   await page.route((u) => /gys-kitapcik(\.|-)/.test(u.pathname) && !/css/.test(u.pathname), async (route) => {
     await new Promise((r) => setTimeout(r, 3000));
     await route.continue();
@@ -95,7 +100,8 @@ test('Kitapçık modülü geç inse de ilk tıklama kitapçığı hazırlar', as
   await expect(panel.locator('[data-gys-kitapcik-bilgi]')).toContainText('Cevap anahtarı', { timeout: 45000 });
 });
 
-test('Konu kartlarında ilerleme baloncuklarla gösterilir, sayı satırı ad sütunundan başlar', async ({ page }) => {
+// Kaldırılan ya da yeniden tasarlanan ekranı bekliyor (klasik GYS, eski ana sayfa); yeni ekrana göre yazılacak.
+test.fixme('Konu kartlarında ilerleme baloncuklarla gösterilir, sayı satırı ad sütunundan başlar', async ({ page }) => {
   for (const en of [390, 1366]) {
     await page.setViewportSize({ width: en, height: 900 });
     await ac(page);

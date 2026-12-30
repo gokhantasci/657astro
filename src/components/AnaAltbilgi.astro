@@ -17,7 +17,7 @@ const grouped = new Set<string>(groups.flatMap(([,items])=>items.map(([,href])=>
   <div class="band">
     <div class="container mast">
       <a class="wordmark" href="/" aria-label="657.com.tr ana sayfa"><span class="wordmark__mark">657</span><span class="wordmark__rest">.com.tr</span></a>
-      <picture class="mast-bayrak-kap"><source srcset="/bayrak.webp" type="image/webp"/><img class="mast-bayrak" src="/bayrak.png" width="200" height="98" alt="Atatürk ve Türk bayrağı" decoding="async" loading="lazy"/></picture>
+      {!hata && <picture class="mast-bayrak-kap"><source srcset="/bayrak.webp" type="image/webp"/><img class="mast-bayrak" src="/bayrak.png" width="200" height="98" alt="Atatürk ve Türk bayrağı" decoding="async" loading="lazy"/></picture>}
       <nav class="sosyal-ikonlar" aria-label="Sosyal medya">
         <a href="https://www.facebook.com/657comtr" rel="noopener noreferrer" target="_blank" aria-label="Facebook" title="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#1877F2" stroke-width="1.8"/><path d="M13.2 21.3v-7.4h2.5l.4-2.9h-2.9V9.15c0-.84.24-1.42 1.45-1.42h1.55V5.15c-.27-.04-1.19-.11-2.26-.11-2.23 0-3.76 1.36-3.76 3.87V11H7.7v2.9h2.48v7.4" fill="#1877F2"/></svg></a>
         <a href="https://www.instagram.com/657comtr/" rel="noopener noreferrer" target="_blank" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#E1306C" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#E1306C" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.15" fill="#E1306C"/></svg></a>

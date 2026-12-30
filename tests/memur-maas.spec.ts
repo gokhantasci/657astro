@@ -64,6 +64,8 @@ test('Ankara kâtibi: dış kaynakta aynı görev yeri ve BES profili',()=>{
 });
 
 test('sayfa: başlangıç, şablon, eksik unvan, öğretmen, fark ve geçersiz tutar',async({page})=>{
+ // 15 Aralık sonrasında sayfa gelecek ödeme dönemini seçer; karşılaştırma için gün sabitlenir.
+ await page.clock.setFixedTime(new Date('2026-12-01T09:00:00Z'));
  await page.goto('/memur-maas-hesaplama/'); await page.locator('details.maas-bolum--hesap summary').click();
  // Form açılışı: 3/1 yazı işleri müdürü, 16 yıl, lisans, eş ve 72 ay üstü bir çocuk; ay bugünün ayıdır.
  const r=memurMaas({...formGirdisi,ay:buAy(donem)},maasKatsayilari(donem,'maas'),parametreler,dereceler);
@@ -109,7 +111,7 @@ test('açık ve koyu temada dar ekranlar taşmaz',async({page})=>{
 });
 
 test('tahmini Ocak 2027 dönemi: uyarı kutusu, tahmini rozetleri ve senaryo oranı canlı çalışır',async({page})=>{
- await page.goto('/memur-maas-hesaplama/'); await page.locator('details.maas-bolum--hesap summary').click();
+ await page.clock.setFixedTime(new Date('2026-12-01T09:00:00Z')); await page.goto('/memur-maas-hesaplama/'); await page.locator('details.maas-bolum--hesap summary').click();
  const resmiNet=await page.locator('[data-m-net]').textContent();
 
  // Tahmini dönemi seç
@@ -149,6 +151,7 @@ test('tahmini Ocak 2027 dönemi: uyarı kutusu, tahmini rozetleri ve senaryo ora
 });
 
 test('Hesaplama seçenekleri kapalı gelir; ocak ve temmuzda Maaş + 14 günlük fark otomatik seçilir',async({page})=>{
+ await page.clock.setFixedTime(new Date('2026-12-01T09:00:00Z'));
  await page.goto('/memur-maas-hesaplama/');
  const bolum=page.locator('details.maas-bolum--hesap');
  await expect(bolum).not.toHaveAttribute('open','');

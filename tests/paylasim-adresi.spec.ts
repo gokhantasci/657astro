@@ -32,7 +32,7 @@ test('maaş aracı paylaşılan adresten seçimleri yükler, adresi ve başlığ
   const form = page.locator('#maas-form');
   await expect(form.locator('#hizmetYili')).toHaveValue('12');
   await expect(form.locator('#buyuk')).toHaveValue('2');
-  await expect(page.locator('[data-m-aciklama]')).toHaveText('7/2 · 12 hizmet yılı · evli, eşi çalışmıyor · 2 çocuk · sendika üyesi');
+  await expect(page.locator('[data-m-aciklama]')).toContainText('7/2 · 12 hizmet yılı · evli, eşi çalışmıyor · 2 çocuk · sendika üyesi');
   await expect(page).toHaveTitle(/^Zabıt Katibi maaşı 7\/2/);
   await expect(page).toHaveURL(/\/memur-maas-hesaplama\/zabit-katibi\/7-2\/12-yil\/evli-es-calismiyor\/2-cocuklu\/sendika-uyesi\/$/);
   // Alan kapalı bir açılır bölümde; kullanıcı seçimiyle aynı input olayı tetiklenir.

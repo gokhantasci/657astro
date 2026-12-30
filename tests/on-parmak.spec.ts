@@ -537,6 +537,6 @@ test('bilgisayar başka klavye düzeninde kalmışsa uyarır', async ({ page }) 
   await page.locator('[data-hd-giris]').focus();
   await page.keyboard.type('qwert');
   await expect(uyari).toHaveCount(0);
-  await page.keyboard.type('qwert');
+  await page.keyboard.type('xxxxxxxxxx'); // metinde bulunmayan harf: seri kesin dolar
   await expect(uyari).toContainText('Art arda hatalı');
 });

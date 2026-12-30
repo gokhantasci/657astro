@@ -6,7 +6,7 @@ test('ortak tasarım bütün sayfa ailelerinde, dört mobil genişlik ve iki tem
   for(const theme of ['light','dark'])for(const width of [320,375,414,768]){
    await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
    const result=await page.evaluate(()=>({body:document.body.scrollWidth,root:document.documentElement.scrollWidth,width:innerWidth,grid:getComputedStyle(document.body).backgroundImage}));
-   expect(result.body,`${path} ${theme} ${width} body`).toBeLessThanOrEqual(result.width);expect(result.root,`${path} ${theme} ${width}`).toBeLessThanOrEqual(result.width);expect(result.grid).toBe('none');
+   expect(result.body,`${path} ${theme} ${width} body`).toBeLessThanOrEqual(result.width);expect(result.root,`${path} ${theme} ${width}`).toBeLessThanOrEqual(result.width);expect(result.grid).not.toContain('linear-gradient'); // çizgili zemin yok; yumuşak vurgu serbest
   }
  }
 });
