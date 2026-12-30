@@ -32,7 +32,7 @@ kaynak: "https://657.com.tr/dosyalar/"
 | Güncel sürüm | **v1.7.12** |
 | Dosya boyutu | **4,81 MiB** (`5.040.128 bayt`) |
 | Gereksinim | Windows 10 / 11 (.NET Framework 4.7.2) |
-| İndirme | [dolap.exe indir](https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.7.12) |
+| İndirme | [dolap.exe indir](https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.7.12-2) |
 | SHA-256 | `9c4a643dfeee2424c50f74f39eb88e2d98179abb196b6b2e0e3aa280e1f18776` |
 
 ## Diğer özellikler
@@ -46,4 +46,4 @@ kaynak: "https://657.com.tr/dosyalar/"
 
 ## İndirme ve Başlatma
 
-[dolap.exe](https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.7.12) dosyasını doğrudan indirebilir veya **[657 Başlat](https://657.com.tr/657-baslat-masaustu-uygulama-merkezi/)** üzerinden kurup tek tıkla güncel tutabilirsiniz.
+[dolap.exe](https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.7.12-2) dosyasını doğrudan indirebilir veya **[657 Başlat](https://657.com.tr/657-baslat-masaustu-uygulama-merkezi/)** üzerinden kurup tek tıkla güncel tutabilirsiniz.
