@@ -4,10 +4,12 @@ import {test,expect} from '@playwright/test';
 test('yarış sonucu toplam kelimeyi ve yanlış kelimeyi gösterir',async({page})=>{
  await page.route('http://127.0.0.1:3025/**',r=>r.abort());
  await page.goto('/on-parmak-app/duello/');
- const metin=(await page.locator('#duText').inputValue()).trim();
- await page.locator('#duCreateBtn').click();
+  await page.locator('#duCreateBtn').click();
  await page.locator('#rmStartBtn').click();
  await expect(page.locator('#rmInput')).toBeEditable({timeout:20_000});
+ // Oda metni süreye yetecek kadar tekrarlanır; yazılacak metin ekrandan alınır.
+ await expect(page.locator('#rmPrompt')).toContainText(/\S \S/, { timeout: 20_000 });
+ const metin=(await page.locator('#rmPrompt').textContent())!.trim();
  // İlk kelimenin ilk harfi bozulur: 1 yanlış kelime, 1 harf hatası.
  await page.locator('#rmInput').fill('x'+metin.slice(1));
  const hucre=page.locator('#rmResultBody tr').first().locator('td');

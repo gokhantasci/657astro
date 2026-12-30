@@ -162,6 +162,7 @@ if (root) {
     if (tur === 'sinav') return 'Sınav';
     if (tur === 'ders') return 'Ders';
     if (tur === 'oyun') return 'Oyun';
+    if (tur === 'deneme') return 'Yarım deneme';
     return 'Çalışma';
   }
 

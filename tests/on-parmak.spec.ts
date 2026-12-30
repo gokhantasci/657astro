@@ -480,3 +480,27 @@ test('süreli testlerde yazılacak metin bitmez', async ({ page }) => {
     }
   }
 });
+
+test('imleç atlanan ya da fazladan harfte yazanın gerisinde kalmaz', async () => {
+  const { hizala } = await import('../src/lib/onparmak-tekrar-video');
+  expect(hizala('kalem masa', 'klem').imlec).toBe(5);
+  expect(hizala('kalem masa', 'kaalem').imlec).toBe(5);
+  expect(hizala('kalem masa', 'kqlem').imlec).toBe(5);
+  expect(hizala('kalem masa', 'kale').imlec).toBe(4);
+});
+
+test('yarım bırakılan deneme geçmişe ve bugünkü metin sayacına işlenir', async ({ page }) => {
+  await page.route('**/_657-servis/api/**', (r) => r.fulfill({ status: 503 }));
+  await page.goto('/on-parmak-app/kendinle-yaris/');
+  const giris = page.locator('[data-ky-giris]');
+  await expect(page.locator('[data-ky-hedef]')).toContainText(/\S \S/);
+  const metin = (await page.locator('[data-ky-hedef]').textContent())!.split(' ').slice(0, 4).join(' ') + ' ';
+  await giris.pressSequentially(metin);
+  await page.goto('/on-parmak-app/gecmis/');
+  const depo = await page.evaluate(() => ({
+    gecmis: JSON.parse(localStorage.getItem('657:onparmak:gecmis') || '[]'),
+    sayac: JSON.parse(localStorage.getItem('657:onparmak:metin-istatistik') || '[]'),
+  }));
+  expect(depo.gecmis[0]).toMatchObject({ tur: 'deneme', grup: 'Kendinle Yarış', yazilanKelime: 4 });
+  expect(depo.sayac.map((k: { metinId: string }) => k.metinId)).toEqual(['kendinle-yaris:1']);
+});

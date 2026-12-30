@@ -62,8 +62,11 @@ function ciz() {
       notlar.push({ onem: 2, yazi: `Bu haftaki ${bu} çalışman en çok iki güne yığıldı. Her gün kısa bir tur daha kalıcı olur.` });
     else if (bu > gecen) notlar.push({ onem: 2, yazi: `Düzenin güzel: bu hafta ${bu} çalışma, geçen hafta ${gecen}. Aynı ritmi koru.` });
 
+    const yarim = tum.filter((r) => r.tur === 'deneme' && simdi - Date.parse(r.tarih) < 7 * GUN).length;
+    if (yarim >= 5 && yarim * 2 > bu) notlar.push({ onem: 2, yazi: `Bu hafta ${yarim} denemeyi yarıda bıraktın. Süreyi kısaltıp her denemeyi sonuna kadar yaz; ilerlemeni ancak biten çalışmalar gösterir.`, baglanti: ['/kendinle-yaris/', 'Kendinle yarış (30 sn)'] });
+
     const hizlar = liste
-      .filter((r) => (r.sure ?? 0) >= 30 && (r.dogru ?? 0) > 0 && r.tur !== 'ders' && r.tur !== 'oyun')
+      .filter((r) => (r.sure ?? 0) >= 30 && (r.dogru ?? 0) > 0 && r.tur !== 'ders' && r.tur !== 'oyun' && r.tur !== 'deneme')
       .sort((a, b) => Date.parse(b.tarih) - Date.parse(a.tarih))
       .map((r) => (r.dogru! * 60) / (r.gecenSn || r.sure!));
     if (hizlar.length >= 6) {

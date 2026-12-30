@@ -903,7 +903,7 @@ if (root) {
     const renk = harfRengi(klavyeDuzeni, ch);
     if (!renk) return;
     el.dataset.parmakCizgisi = '';
-    el.style.borderBottom = `3px solid ${renk}`;
+    el.style.boxShadow = `0 3px 0 ${renk}`; // yalnız boyama: sayfa düzeni yeniden hesaplanmaz
   }
 
   function siradakiTusuVurgula() {
@@ -1764,6 +1764,17 @@ if (root) {
     return Math.max(1, sureSaniye - kalanSaniye);
   }
 
+  /** Yapısı aynı olan düğümün yalnız öznitelikleri güncellenir; düğüm değişimi sayfayı yeniden dizdirir. */
+  function dugumEsitle(ana: Node, a: Node, b: Node) {
+    if (a.isEqualNode(b)) return;
+    const ayni = a instanceof Element && b instanceof Element && a.textContent === b.textContent
+      && a.childNodes.length === b.childNodes.length && (a.firstElementChild === null) === (b.firstElementChild === null);
+    if (!ayni) { ana.replaceChild(b, a); return; }
+    for (const ad of a.getAttributeNames()) if (!b.hasAttribute(ad)) a.removeAttribute(ad);
+    for (const ad of b.getAttributeNames()) if (a.getAttribute(ad) !== b.getAttribute(ad)) a.setAttribute(ad, b.getAttribute(ad)!);
+    if (a.firstElementChild) [...b.childNodes].forEach((c, i) => dugumEsitle(a, a.childNodes[i], c));
+  }
+
   function hedefEkraniCiz() {
     const yazilan = elGiris.value;
     const sinavModu = oturumModu === 'sinav';
@@ -1847,11 +1858,14 @@ if (root) {
             span.append(chSpan);
           }
         } else if ((yardim === 'surekli' || yardim === 'azalarak') && aktifYazilan.length < w.length) {
-          // Yalnız sıradaki harfin altı çizilir; yazılanların görünümü değişmez.
-          const siradaki = document.createElement('span');
-          siradaki.textContent = w[aktifYazilan.length];
-          parmakCizgisi(siradaki, w[aktifYazilan.length]);
-          span.append(w.slice(0, aktifYazilan.length), siradaki, w.slice(aktifYazilan.length + 1));
+          // Yalnız sıradaki harfin altı çizilir; yazılanların görünümü değişmez. Harfler baştan ayrı
+          // durur ki her tuşta yalnız çizginin yeri boyansın.
+          for (let ci = 0; ci < w.length; ci++) {
+            const harf = document.createElement('span');
+            harf.textContent = w[ci];
+            if (ci === aktifYazilan.length) parmakCizgisi(harf, w[ci]);
+            span.append(harf);
+          }
         } else {
           span.textContent = w;
         }
@@ -1864,7 +1878,7 @@ if (root) {
     const yeni = [...frag.childNodes];
     const eski = elMetinAlani.childNodes;
     if (eski.length === yeni.length) {
-      yeni.forEach((d, i) => { if (!eski[i].isEqualNode(d)) elMetinAlani.replaceChild(d, eski[i]); });
+      yeni.forEach((d, i) => dugumEsitle(elMetinAlani, eski[i], d));
     } else elMetinAlani.replaceChildren(frag);
 
     // Aktif kelimeyi görünür alanda tut (Sınav modunda M5 #sg4 kaydırma kuralı uygulanır)
@@ -2424,8 +2438,9 @@ if (root) {
     }
     elGecmisTemizle.hidden = false;
     if (elGecmisIndir) elGecmisIndir.hidden = false;
-    const enIyiNet = Math.max(...liste.map((k) => k.net));
-    const enIyiDks = Math.max(...liste.map((k) => k.dks));
+    const bitenler = liste.filter((k) => (k.tur as string) !== 'deneme'); // yarım denemeler rekor sayılmaz
+    const enIyiNet = Math.max(0, ...bitenler.map((k) => k.net));
+    const enIyiDks = Math.max(0, ...bitenler.map((k) => k.dks));
     const basariSayisi = liste.filter((k) => k.basarili).length;
 
     elGecmisListe.innerHTML = `
@@ -3990,7 +4005,7 @@ if (root) {
     const baslik = 'Tarih;Grup;Metin;Sure(sn);Net;Dogru;Hatali;Atlanan;DKS;Dogruluk(%);Durum';
     const satirlar = liste.map(
       (k) =>
-        `${tarihBicimle(k.tarih)};"${k.grup}";"${k.metin}";${k.sure};${k.net};${k.dogru};${k.hatali};${k.atlanan};${k.dks};${k.dogruluk};${k.basarili ? 'Basarili' : 'Baraj Alti'}`
+        `${tarihBicimle(k.tarih)};"${k.grup}";"${k.metin}";${k.sure};${k.net};${k.dogru};${k.hatali};${k.atlanan};${k.dks};${k.dogruluk ?? ''};${k.basarili ? 'Basarili' : 'Baraj Alti'}`
     );
     const blob = new Blob(['\uFEFF' + [baslik, ...satirlar].join('\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
@@ -4301,7 +4316,7 @@ if (root) {
       };
     }
     const gecmis = gecmisOku();
-    const son = gecmis[0];
+    const son = gecmis.find((k) => (k.tur as string) !== 'deneme');
     if (!son) return null;
     return {
       skor: son.net,

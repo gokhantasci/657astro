@@ -1709,4 +1709,5 @@ html[data-sub-tema="onparmak"] .sub-bar .op-brand-dot { color: #FFF; }
 @media (prefers-reduced-motion: reduce) { .op-yaz-ayar input::before { transition: none; } }
 .op-yaz-metin .ok { color: var(--op-good); }
 .op-yaz-metin .hata { color: var(--op-accent); text-decoration: underline wavy; background: var(--op-tint); }
-.op-yaz-metin .sira { border-bottom: 3px solid var(--op-accent); color: var(--op-heading); }
+/* Yalnız boyama özellikleri: imleç ilerlerken sayfa düzeni yeniden hesaplanmaz. */
+.op-yaz-metin .sira { box-shadow: 0 3px 0 var(--op-accent); color: var(--op-heading); }

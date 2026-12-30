@@ -33,15 +33,21 @@ export function hizala(hedef: string, yazilan: string) {
     const t = yazilan ? y[w] : undefined;
     if (t !== undefined) {
       const bitti = w < y.length - 1;
-      for (let n = 0; n < k.length; n++) {
-        if (n < t.length) durum[bas + n] = t[n] === k[n] ? 1 : 2;
-        else if (bitti) durum[bas + n] = 2;
+      // Kelime içinde bir harf atlanınca ya da fazladan basılınca imleç yazanla birlikte kalır.
+      let n = 0;
+      for (let j = 0; j < t.length && n < k.length; j++) {
+        if (t[j] === k[n]) durum[bas + n++] = 1;
+        else if (t[j] === k[n + 1] && (t[j + 1] === undefined || t[j + 1] === k[n + 2])) { durum[bas + n++] = 2; durum[bas + n++] = 1; }
+        else if (t[j + 1] === k[n]) continue;
+        else durum[bas + n++] = 2;
       }
+      const yazildigi = n;
+      if (bitti) while (n < k.length) durum[bas + n++] = 2;
       if (bitti && t.length > k.length && k) durum[bas + k.length - 1] = 2;
       if (bitti && bas + k.length < hedef.length) durum[bas + k.length] = 1;
       if (t === k) dogruKelime++;
       else if (bitti) yanlisKelime++;
-      if (w === y.length - 1) imlec = bas + Math.min(t.length, k.length);
+      if (w === y.length - 1) imlec = bas + yazildigi;
     }
     bas += k.length + 1;
   });

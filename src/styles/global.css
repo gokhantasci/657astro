@@ -315,7 +315,7 @@ html:not(.js) [data-dir-filter], html:not(.js) .dir__search kbd { display: none;
 .grid tbody tr { transition: background-color var(--dur-micro) var(--ease-out); }
 .grid tbody tr:hover { background: var(--color-paper-3); }
 /* Dizinde satırın tamamı aracı açar; taşınmamış araç soluk ve tıklanamaz. */
-[data-row]:has(th a) { cursor: pointer; }
+tr[data-row] { cursor: pointer; }
 [data-row].is-yakinda, .app.is-yakinda { opacity: .55; cursor: not-allowed; }
 [data-row].is-yakinda:hover, .app.is-yakinda:hover { background: transparent; }
 [data-row].is-yakinda .chip, .app.is-yakinda .chip { margin-left: var(--space-2xs); font-size: var(--text-xs); }

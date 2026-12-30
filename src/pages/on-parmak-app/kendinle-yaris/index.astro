@@ -114,10 +114,17 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
 
     const rakip = () => rakipler[Number(secim.value)] ?? rakipler[0];
     // Hayalet, seçilen temponun kişinin kendi tuş ritmi ve hatalarıyla yazan klonudur.
-    const klonla = () => { klon = klonKur(hedef, telemetriOku(localStorage, ayar.duzen), rakip()?.hiz ?? 20, ayar.sure); };
+    const klonla = () => {
+      const hiz = rakip()?.hiz ?? 20;
+      // Klonun yazacağı kelimeler baştan hazır olmalı; sonradan eklenen metin hayaletin hızını değiştirmez.
+      uzat(Math.ceil((hiz * ayar.sure) / 60) * 10 + 400);
+      klon = klonKur(hedef, telemetriOku(localStorage, ayar.duzen), hiz, ayar.sure);
+    };
     const hayaletCiz = (sn: number) => {
+      const yeni = hayaletKutu.checked && klon ? harfler[klonHarf(klon, sn * 1000)] : undefined;
+      if (yeni === klonIzi) return;
       klonIzi?.removeAttribute('data-hayalet');
-      klonIzi = hayaletKutu.checked && klon ? harfler[klonHarf(klon, sn * 1000)] : undefined;
+      klonIzi = yeni;
       klonIzi?.setAttribute('data-hayalet', '');
     };
     const yazilanlar = () => giris.value.split(/\s+/).filter(Boolean);
@@ -141,7 +148,7 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
     // Harf renkleri ve klavyedeki sıradaki tuş, Hemen dene ile aynı.
     function boya() {
       const h = hizala(hedef, giris.value);
-      harfler.forEach((el, i) => { el.className = h.durum[i] === 1 ? 'ok' : h.durum[i] === 2 ? 'hata' : i === h.imlec ? 'sira' : ''; });
+      harfler.forEach((el, i) => { const s = h.durum[i] === 1 ? 'ok' : h.durum[i] === 2 ? 'hata' : i === h.imlec ? 'sira' : ''; if (el.className !== s) el.className = s; });
       const simdiki = harfler[Math.min(h.imlec, harfler.length - 1)];
       if (simdiki) hedefEl.scrollTop = Math.max(0, simdiki.offsetTop - harfler[0].offsetTop - simdiki.offsetHeight * 1.4);
       sahne.goster(h.imlec < hedef.length ? hedef[h.imlec] : '');
@@ -149,8 +156,8 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
 
     // Metin hiç bitmez: sona yaklaşınca havuzdan yenileri eklenir, havuz biterse baştan alınır.
     let sirada: string[] = [], siradaki = 0;
-    function uzat() {
-      while (hedef.length - giris.value.length < 400 && sirada.length) {
+    function uzat(enAz = 0) {
+      while ((hedef.length - giris.value.length < 400 || hedef.length < enAz) && sirada.length) {
         const parca = metinHazirla(sirada[siradaki++ % sirada.length], ayar.mod).replace(/\s+/g, ' ').trim();
         const ek = hedef ? ` ${parca}` : parca;
         hedef += ek;
@@ -218,6 +225,13 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
           if (gecen >= ayar.sure) { bitir(); secim.disabled = false; }
         }, 200);
         durum.textContent = 'Yarış başladı.';
+        // Hayalet her karede ilerler; 200 ms'lik sayaçla sıçrayarak gitmez.
+        const akit = () => {
+          if (!basla || giris.disabled) return;
+          hayaletCiz((Date.now() - basla) / 1000);
+          requestAnimationFrame(akit);
+        };
+        requestAnimationFrame(akit);
       }
       const v = giris.value;
       if (v.length > onceki && sesKutu.checked) {
@@ -299,7 +313,7 @@ import { ONPARMAK_MORE_NAV, ONPARMAK_NAV } from '../../../lib/onparmak-nav';
   .ky-sure { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .ky-metin { display: block; position: relative; padding: 14px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--op-bg); font: 500 1.35rem/1.7 Consolas, 'Cascadia Mono', monospace; color: var(--op-muted); cursor: text; }
   .ky-metin:focus-within { border-color: var(--op-accent); }
-  .ky-pencere { display: block; position: relative; height: 5.1em; overflow: hidden; font-variant-ligatures: none; white-space: pre-wrap; }
+  .ky-pencere { display: block; contain: layout paint; position: relative; height: 5.1em; overflow: hidden; font-variant-ligatures: none; white-space: pre-wrap; }
   .ky .op-yaz-ayar { margin: 0; }
   .ky-metin input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
 </style>

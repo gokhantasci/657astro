@@ -112,7 +112,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
     const boya = () => {
       const v = giris.value, hedef = hedefMetin();
       const h = hizala(hedef, v);
-      harfler.forEach((s, i) => { s.className = h.durum[i] === 1 ? 'ok' : h.durum[i] === 2 ? 'hata' : i === h.imlec ? 'sira' : ''; });
+      harfler.forEach((el, i) => { const s = h.durum[i] === 1 ? 'ok' : h.durum[i] === 2 ? 'hata' : i === h.imlec ? 'sira' : ''; if (el.className !== s) el.className = s; });
       // Yazılan satır ikinci sırada kalsın.
       const simdiki = harfler[Math.min(h.imlec, harfler.length - 1)];
       if (simdiki) hedefEl.scrollTop = Math.max(0, simdiki.offsetTop - harfler[0].offsetTop - simdiki.offsetHeight * 1.4);
@@ -290,7 +290,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
   .hd-govde { padding: 16px 20px; }
   .hd-metin { display: block; position: relative; cursor: text; font: 500 1.45rem/1.7 Consolas, 'Cascadia Mono', monospace; padding: 14px; border: 1px solid var(--op-line); border-radius: 8px; background: var(--op-bg); color: var(--op-muted); white-space: pre-wrap; }
   .hd-metin:focus-within { border-color: var(--op-accent); }
-  .hd-pencere { display: block; position: relative; max-height: 5.1em; overflow: hidden; }
+  .hd-pencere { display: block; contain: layout paint; position: relative; max-height: 5.1em; overflow: hidden; }
   .hd-kaynak { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font-size: .9rem; color: var(--op-muted); }
   .hd-kaynak span { font-weight: 700; color: var(--op-accent); white-space: nowrap; }
   .hd-metin input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }

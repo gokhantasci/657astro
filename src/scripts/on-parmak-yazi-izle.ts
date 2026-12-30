@@ -4,22 +4,25 @@ import { GECMIS_KAYIT_SINIRI } from '../lib/onparmak-gecmis-yedek';
 import { tercihOku } from '../lib/onparmak-depo';
 import { telemetriVuruslariKaydet } from '../lib/onparmak-telemetri';
 import { sesProfiliOku, tusVurusSesiCal } from '../lib/onparmak-ses';
+import { yazmaBaslangicKaydet, yerelKayitlariOku } from '../lib/onparmak-istatistik';
 
-type Yuzey = { giris: string; hedef?: string; ad: string; birikimli?: boolean; olcum?: boolean; ses?: boolean };
+type Yuzey = { giris: string; kimlik: string; hedef?: string; ad: string; birikimli?: boolean; olcum?: boolean; ses?: boolean };
 const YUZEYLER: Yuzey[] = [
-  { giris: '[data-op-giris]', hedef: '[data-op-hedef]', ad: 'Klavye çalışması', birikimli: true },
-  { giris: '[data-hd-giris]', hedef: '[data-hd-hedef]', ad: 'Hemen Dene', birikimli: true, olcum: true },
-  { giris: '[data-ky-giris]', hedef: '[data-ky-hedef]', ad: 'Kendinle Yarış', birikimli: true, olcum: true },
-  { giris: '#rmInput', hedef: '#rmPrompt', ad: 'Düello', birikimli: true, olcum: true, ses: true },
-  { giris: '#htInput, #htCapture', ad: 'Hız Testi' },
-  { giris: '[data-d-giris]', ad: 'Ders' },
-  { giris: '[data-oyun-giris]', ad: 'Oyun', ses: true },
+  { giris: '[data-op-giris]', kimlik: 'klavye-calismasi:1', hedef: '[data-op-hedef]', ad: 'Klavye çalışması', birikimli: true },
+  { giris: '[data-hd-giris]', kimlik: 'hemen-dene:1', hedef: '[data-hd-hedef]', ad: 'Hemen Dene', birikimli: true, olcum: true },
+  { giris: '[data-ky-giris]', kimlik: 'kendinle-yaris:1', hedef: '[data-ky-hedef]', ad: 'Kendinle Yarış', birikimli: true, olcum: true },
+  { giris: '#rmInput', kimlik: 'duello:1', hedef: '#rmPrompt', ad: 'Düello', birikimli: true, olcum: true, ses: true },
+  { giris: '#htInput, #htCapture', kimlik: 'hiz-denemesi:1', ad: 'Hız Testi' },
+  { giris: '[data-d-giris]', kimlik: 'ders-denemesi:1', ad: 'Ders' },
+  { giris: '[data-oyun-giris]', kimlik: 'oyun-denemesi:1', ad: 'Oyun', ses: true },
 ];
 
 type Vurus = { key: string; beklenen?: string; dtMs: number; dogru: boolean; sn: number };
-type Oturum = { yuzey: Yuzey; alan: HTMLInputElement; basla: number; son: number; bas: string; kelime: number; harf: number; deger: string; hedef: string; vurus: Vurus[] };
+type Oturum = { yuzey: Yuzey; alan: HTMLInputElement; basla: number; son: number; bas: string; kelime: number; harf: number; sayac: string; deger: string; hedef: string; vurus: Vurus[] };
 let oturum: Oturum | null = null;
 
+// Sayfanın kendi sayaç kaydı açıp açmadığı buradan anlaşılır.
+const sonSayac = () => yerelKayitlariOku().at(-1)?.id ?? '';
 const ilkKayit = () => { try { return JSON.parse(localStorage.getItem('657:onparmak:gecmis') || '[]')[0]?.tarih ?? ''; } catch { return ''; } };
 
 function kapat() {
@@ -27,6 +30,8 @@ function kapat() {
   oturum = null;
   if (!o || o.harf < 10) return;
   if (o.yuzey.olcum && o.vurus.length) telemetriVuruslariKaydet(localStorage, tercihOku().klavye, o.vurus);
+  // "Bugün yazılan metin" kartları: sayacı kendisi artırmayan ekranlar ve yarım denemeler burada sayılır.
+  if (sonSayac() === o.sayac) yazmaBaslangicKaydet(o.yuzey.kimlik);
   // Sayfa bu çalışmayı kendisi kaydettiyse ikinci kez yazılmaz.
   if (ilkKayit() !== o.bas) return;
   const yazilan = o.deger.split(/\s+/).filter(Boolean);
@@ -54,7 +59,7 @@ document.addEventListener('input', (olay) => {
   if (!yuzey) return;
   const simdi = performance.now();
   if (oturum && oturum.alan !== alan) kapat();
-  oturum ??= { yuzey, alan, basla: simdi, son: simdi, bas: ilkKayit(), kelime: 0, harf: 0, deger: '', hedef: '', vurus: [] };
+  oturum ??= { yuzey, alan, basla: simdi, son: simdi, bas: ilkKayit(), sayac: sonSayac(), kelime: 0, harf: 0, deger: '', hedef: '', vurus: [] };
   const o = oturum, v = alan.value;
   if (v.length > o.deger.length || (!yuzey.birikimli && v.length)) {
     o.harf++;
