@@ -2,7 +2,8 @@
 title: "Ocak 2027'de memur ve emekli zammı ne kadar olacak? Beklenti ve gerçekleşen tablosu"
 description: "AA Finans aralık beklentisi %0,75. Gerçekleşirse memur ve memur emeklisi zammı %8,26, SSK ve Bağ-Kur emeklisi zammı %10,31 olacak."
 date: "2026-12-31"
-kategori: ["Ekonomi","Enflasyon","Maaş"]
+kategori: ["Haberler","Ekonomi","Enflasyon","Maaş"]
+instagramKartSayisi: 2
 odakAnahtar: "ocak 2027 memur emekli zammı"
 hedefAnahtarlar: ["memur zammı","emekli zammı","enflasyon beklentisi"]
 etiketler: ["enflasyon farkı","emekli maaşı","toplu sözleşme"]

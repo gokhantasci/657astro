@@ -2,7 +2,8 @@
 title: "2027 lojman kirası ne kadar oldu? Metrekare bedelleri belli oldu"
 description: "Kaloriferli kamu konutunda aylık metrekare kira bedeli 26,81 TL oldu. Yeni bedeller 15 Ocak 2027'de yürürlüğe girecek."
 date: "2026-12-31"
-kategori: ["Mevzuat","Faydalı"]
+kategori: ["Haberler","Mevzuat","Faydalı"]
+instagramKartSayisi: 2
 odakAnahtar: "2027 lojman kira bedelleri"
 hedefAnahtarlar: ["lojman kirası","kamu konutu kira bedeli","milli emlak genel tebliği"]
 etiketler: ["kamu mevzuatı","lojman"]
