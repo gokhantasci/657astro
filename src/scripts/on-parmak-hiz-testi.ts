@@ -819,7 +819,7 @@ if (root) {
             if (wi < aw) color = u[ci] === ch ? 'color:var(--op-good)' : 'color:var(--op-bad);background:rgba(200,70,85,.12)';
             else if (cur) {
               if (ci < u.length) color = u[ci] === ch ? 'color:var(--op-good)' : 'color:var(--op-bad);background:rgba(200,70,85,.12)';
-              else if (ci === u.length) color = 'border-left:2px solid var(--op-accent);padding-left:1px;margin-left:-1px';
+              else if (ci === u.length) color = 'box-shadow:-2px 0 0 var(--op-accent)';
             }
             return `<span data-ht-ci="${idxAttr}" style="${color}">${esc(ch)}</span>`;
           }).join('');
@@ -836,7 +836,7 @@ if (root) {
       if (box) {
         box.innerHTML = ws.words.slice(ws.pageStart, ws.pageStart + 24).map((w, j) => {
           const i = ws.pageStart + j;
-          const sty = i === ws.idx ? 'background:var(--op-tint);color:var(--op-accent);outline:1px solid var(--op-accent);font-weight:650' : (i < ws.idx ? (ws.statuses[i] ? 'color:var(--op-good)' : 'color:var(--op-bad)') : '');
+          const sty = i === ws.idx ? 'background:var(--op-tint);color:var(--op-accent);outline:1px solid var(--op-accent)' : (i < ws.idx ? (ws.statuses[i] ? 'color:var(--op-good)' : 'color:var(--op-bad)') : '');
           return `<span data-ht-wi="${i}" style="padding:2px 7px;border-radius:4px;font-size:1.25rem;${sty}">${esc(w)}</span>`;
         }).join('');
         updatePaceCaret();
@@ -853,7 +853,7 @@ if (root) {
         const pos = run.typed.length, begin = Math.max(0, pos - 14);
         tr.innerHTML = [...run.target].slice(begin, pos + 44).map((c, j) => {
           const p = begin + j;
-          const sty = p < pos ? (run.typed[p] === c ? 'color:var(--op-good)' : 'color:var(--op-bad)') : (p === pos ? 'border-left:2px solid var(--op-accent)' : '');
+          const sty = p < pos ? (run.typed[p] === c ? 'color:var(--op-good)' : 'color:var(--op-bad)') : (p === pos ? 'box-shadow:-2px 0 0 var(--op-accent)' : '');
           return `<span style="${sty}">${esc(c)}</span>`;
         }).join('');
       }
@@ -863,7 +863,7 @@ if (root) {
         const tw = run.target.split(/\s+/), uw = run.typed.split(/\s+/);
         const idx = Math.min(Math.max(0, uw.length - 1), tw.length - 1);
         src.innerHTML = tw.map((w, i) => {
-          const sty = i === idx ? 'background:var(--op-tint);color:var(--op-accent);outline:1px solid var(--op-accent);font-weight:650' : (i < idx ? (uw[i] === w ? 'color:var(--op-good)' : 'color:var(--op-bad)') : '');
+          const sty = i === idx ? 'background:var(--op-tint);color:var(--op-accent);outline:1px solid var(--op-accent)' : (i < idx ? (uw[i] === w ? 'color:var(--op-good)' : 'color:var(--op-bad)') : '');
           return `<span data-ht-wi="${i}" style="display:inline-block;padding:1px 4px;border-radius:4px;margin:0 1px;${sty}">${esc(w)}</span>`;
         }).join(' ');
         // Kutu kendiliğinden kaymaz: yazılan kelimenin satırı üstten ikinci sırada tutulur.

@@ -7,7 +7,7 @@ export type KartVeri = {
   filtre: string;
   kb: { k: 'f' | 'q' | 'e'; ad: string } | null;
   toplam: number;
-  /** En az, ortalama, en fazla. */
+  /** Dakikadaki kelime: en az, ortalama, en fazla. */
   uc: number[];
   ortHiz: number;
   adet: number;
@@ -61,8 +61,7 @@ export function kartCiz(kart: HTMLCanvasElement, v: KartVeri) {
   const aralik = ilk === son ? ilk : ilk + ' – ' + son;
   const tercih = kb ? kb.k.toUpperCase() + ' klavye' : '';
   const ozet = (kb ? kb.ad+' '+tercih+'. ' : '') + aralik + ' · ' + filtre + '. ' + adet + ' çalışmada toplam ' + toplam + ' ' + birim +
-    '. En az ' + degerler[0] + ', ortalama ' + degerler[1] + ', en fazla ' + degerler[2] +
-    '. Ortalama hız ' + sayi.format(v.ortHiz) + ' kelime/dk.';
+    '. Dakikada kelime: en az ' + degerler[0] + ', ortalama ' + degerler[1] + ', en fazla ' + degerler[2] + '.';
   kart.setAttribute('aria-label', ozet);
   const bordo='#911539', kagit='#fffaf1', koyu='#251e28', gri='#685b61', mercan='#ffb49e';
   function yazi(metin:string,x:number,y:number,px:number,agirlik=600,renk=koyu,hiza:CanvasTextAlign='left',en=940) {
@@ -110,7 +109,7 @@ export function kartCiz(kart: HTMLCanvasElement, v: KartVeri) {
   }));
   kutu(61,141,239,40,'#ad3856',10);
   c.restore();
-  yazi('Çalışma başına ' + birim,70,563,37,700);
+  yazi('Dakikada kelime',70,563,37,700);
   ['En az','Ortalama','En fazla'].forEach((ad,i)=>{
     const x=70+325*i;
     yazi(ad,x,632,32,500,gri);
@@ -126,6 +125,16 @@ export function kartCiz(kart: HTMLCanvasElement, v: KartVeri) {
     kutu(151,y,858,2,'#e4d8cf');
     yazi(String(tavan*(2-i)/2),131,y+9,26,600,gri,'right',65);
   }
+  // Kesikli çizgi dakikadaki ortalamadır.
+  c.save();
+  c.setLineDash([18,14]);
+  c.lineWidth=3;
+  c.strokeStyle=gri;
+  c.beginPath();
+  c.moveTo(151,1070-182*v.ortHiz/tavan);
+  c.lineTo(1009,1070-182*v.ortHiz/tavan);
+  c.stroke();
+  c.restore();
   const nokta = seri.map((v,i)=>({x:n===1?580:164+832*i/(n-1),y:1070-182*v/tavan}));
   c.lineWidth=7;
   c.strokeStyle=bordo;

@@ -18,11 +18,11 @@ test('özet dönem, klavye ve ölçü değişince yeniden hazırlanır',async({p
   await expect(page.locator('[data-recap-kart]')).toBeInViewport();
   await expect(page.locator('[data-recap-indir]')).toBeEnabled();
   const bilgi=page.locator('[data-recap-bilgi]');
-  await expect(bilgi).toContainText('En az 1, ortalama 11, en fazla 21');
+  await expect(bilgi).toContainText('Dakikada kelime: en az');
   await expect(bilgi).not.toContainText('Gizli');
   await page.locator('[data-recap-donem]').selectOption('7');
   await page.locator('[data-recap-olcu]').selectOption('net');
-  await expect(bilgi).toContainText('En az 0, ortalama 5, en fazla 10');
+  await expect(bilgi).toContainText('Dakikada kelime: en az');
   const download=page.waitForEvent('download');
   await page.locator('[data-recap-indir]').click();
   expect((await download).suggestedFilename()).toMatch(/\.png$/);

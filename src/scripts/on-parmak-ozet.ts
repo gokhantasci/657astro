@@ -31,7 +31,8 @@ function kartVerisi(liste: GecmisKayit[], net: boolean, filtre: string): KartVer
   return {
     net, filtre, kb: kartKlavyesi(liste),
     toplam: kelime.reduce((a,b) => a+b, 0),
-    uc: [Math.min(...kelime), ort(kelime), Math.max(...kelime)],
+    // Süreler farklı olduğundan karşılaştırma hep dakikadaki hızla yapılır.
+    uc: [Math.min(...hizlar), ort(hizlar), Math.max(...hizlar)],
     ortHiz: ort(hizlar),
     adet: liste.length,
     aktif: new Set(liste.map(r => gun.format(new Date(r.tarih)))).size,

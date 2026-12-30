@@ -75,6 +75,8 @@ const keywords = hizmetAnahtarKelimeleri('onparmak');
     pointer-events: none;
     will-change: transform;
   }
+  /* Canlı skor satırı dar ekranda iki satıra çıkınca metin aşağı kaymasın. */
+  @media (max-width: 640px) { .op-ph:has(#htLive) { flex-wrap: wrap; } #htLive { display: block; flex: 0 0 100%; min-height: 3em; } }
   .ht-word--pace {
     box-shadow: inset 0 -2px 0 var(--op-accent);
   }
