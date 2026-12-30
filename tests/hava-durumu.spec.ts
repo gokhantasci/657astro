@@ -95,3 +95,13 @@ test('manzara, cetvel ve tarih etiketleri dar ve geniş ekrana sığar', async (
     expect(sorunlar, String(width)).toEqual([]);
   }
 });
+
+test('harita sıcaklık ile hava durumu görünümü arasında geçer ve seçimi saklar', async ({ page }) => {
+  await page.goto('/hava-durumu/');
+  await page.locator('[data-hv-gorunum="hava"]').click();
+  await expect(page.locator('#hv-harita-baslik')).toHaveText('Türkiye 81 İl Hava Durumu Haritası');
+  await expect(page.locator('[data-hv-lejant="hava"] span').first()).toBeVisible();
+  await expect(page.locator('[data-hv-lejant="sicaklik"]')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('[data-hv-gorunum="hava"]')).toHaveAttribute('aria-pressed', 'true');
+});

@@ -173,7 +173,12 @@ const hizliIller = hizliPlakalar
     <section class="panel" data-solid aria-labelledby="hv-harita-baslik">
       <div class="panel__head">
         <h2 id="hv-harita-baslik">Türkiye 81 İl Sıcaklık Haritası</h2>
-        <div class="hv-legend" aria-label="Sıcaklık ölçeği">
+        <div class="hv-gorunum" role="group" aria-label="Harita görünümü">
+          <button type="button" data-hv-gorunum="sicaklik" aria-pressed="true">Sıcaklık</button>
+          <button type="button" data-hv-gorunum="hava" aria-pressed="false">Hava durumu</button>
+        </div>
+        <div class="hv-legend" data-hv-lejant="hava" aria-label="Hava durumu renkleri" hidden></div>
+        <div class="hv-legend" data-hv-lejant="sicaklik" aria-label="Sıcaklık ölçeği">
           <span><i style="background:#1d4ed8"></i>&lt;0°</span>
           <span><i style="background:#0284c7"></i>0–5°</span>
           <span><i style="background:#0d9488"></i>6–12°</span>
@@ -423,6 +428,10 @@ const hizliIller = hizliPlakalar
 
   .hv-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--color-ink-2); }
   .hv-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .hv-legend[hidden] { display: none; }
+  .hv-gorunum { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--color-rule); border-radius: 10px; }
+  .hv-gorunum button { min-height: 34px; padding: 4px 14px; border: 0; border-radius: 7px; background: transparent; color: var(--color-ink-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .hv-gorunum button[aria-pressed='true'] { background: var(--color-accent); color: var(--color-accent-ink, #fff); }
   .hv-legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 
   .hv-harita-wrap {

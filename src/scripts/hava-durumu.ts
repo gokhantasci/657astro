@@ -170,13 +170,56 @@ if (el) {
     haritaOlcekUygula();
   }
 
+  // Harita iki görünüm sunar: sıcaklık ölçeği ya da anlık hava olayı.
+  const HAVA_GRUPLARI = [
+    { id: 'acik', ad: 'Açık', simge: '☀', renk: '#d97706', kodlar: [0, 1] },
+    { id: 'parcali', ad: 'Parçalı bulutlu', simge: '⛅', renk: '#8a7a55', kodlar: [2] },
+    { id: 'bulutlu', ad: 'Kapalı', simge: '☁', renk: '#64748b', kodlar: [3] },
+    { id: 'sis', ad: 'Sisli', simge: '≡', renk: '#94a3b8', kodlar: [45, 48] },
+    { id: 'yagmur', ad: 'Yağmurlu', simge: '☂', renk: '#0e7490', kodlar: [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82] },
+    { id: 'kar', ad: 'Karlı', simge: '❄', renk: '#6366f1', kodlar: [71, 73, 75, 77, 85, 86] },
+    { id: 'firtina', ad: 'Gök gürültülü', simge: '⚡', renk: '#7e22ce', kodlar: [95, 96, 99] },
+  ];
+  const havaGrubu = (kod: number) => HAVA_GRUPLARI.find((g) => g.kodlar.includes(kod)) ?? HAVA_GRUPLARI[2];
+  const GORUNUM_AYAR = '657:hava:harita';
+  let haritaGorunum: 'sicaklik' | 'hava' = 'sicaklik';
+  try { if (localStorage.getItem(GORUNUM_AYAR) === 'hava') haritaGorunum = 'hava'; } catch {}
+  const haritaBaslik = document.querySelector<HTMLElement>('#hv-harita-baslik')!;
+  const sicaklikLejant = document.querySelector<HTMLElement>('[data-hv-lejant="sicaklik"]')!;
+  const havaLejant = document.querySelector<HTMLElement>('[data-hv-lejant="hava"]')!;
+  const gorunumDugmeleri = [...document.querySelectorAll<HTMLButtonElement>('[data-hv-gorunum]')];
+  gorunumDugmeleri.forEach((d) => d.addEventListener('click', () => {
+    haritaGorunum = d.dataset.hvGorunum === 'hava' ? 'hava' : 'sicaklik';
+    try { localStorage.setItem(GORUNUM_AYAR, haritaGorunum); } catch {}
+    haritaCiz();
+  }));
+
+  function lejantCiz() {
+    const hava = haritaGorunum === 'hava';
+    gorunumDugmeleri.forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.hvGorunum === haritaGorunum)));
+    haritaBaslik.textContent = `Türkiye 81 İl ${hava ? 'Hava Durumu' : 'Sıcaklık'} Haritası`;
+    hvSvg.setAttribute('aria-label', `Türkiye 81 il ${hava ? 'hava durumu' : 'sıcaklık'} haritası`);
+    sicaklikLejant.hidden = hava;
+    havaLejant.hidden = !hava;
+    // Yalnız o anda haritada bulunan hava olayları, il sayısıyla listelenir.
+    havaLejant.replaceChildren(...HAVA_GRUPLARI.flatMap((g) => {
+      const adet = init.iller.filter((il) => havaGrubu(il.anlik.weather_code) === g).length;
+      if (!adet) return [];
+      const kalem = document.createElement('span'), renk = document.createElement('i');
+      renk.style.background = g.renk;
+      kalem.append(renk, `${g.simge} ${g.ad} (${adet})`);
+      return [kalem];
+    }));
+  }
+
   function haritaCiz() {
+    lejantCiz();
     const { ax, bx, ay, by } = init.proj;
     const byPlaka = new Map(init.iller.map((x) => [x.plaka, x]));
     hvSvg.querySelectorAll<SVGPathElement>('.hv-il').forEach((p) => {
       const il = byPlaka.get(p.dataset.plaka || '');
       if (!il) return;
-      p.setAttribute('fill', sicaklikRenk(il.anlik.temperature_2m));
+      p.setAttribute('fill', haritaGorunum === 'hava' ? havaGrubu(il.anlik.weather_code).renk : sicaklikRenk(il.anlik.temperature_2m));
       if (il.plaka === seciliPlaka) p.dataset.secili = '1';
       else delete p.dataset.secili;
       const ttl = p.querySelector('title');
@@ -193,7 +236,7 @@ if (el) {
       t.setAttribute('y', y.toFixed(1));
       t.setAttribute('class', 'hv-pin-txt');
       t.setAttribute('font-size', fontSize.toFixed(1));
-      t.textContent = `${Math.round(il.anlik.temperature_2m)}°`;
+      t.textContent = `${haritaGorunum === 'hava' ? `${havaGrubu(il.anlik.weather_code).simge} ` : ''}${Math.round(il.anlik.temperature_2m)}°`;
       etiketGrup.append(t);
     }
   }
