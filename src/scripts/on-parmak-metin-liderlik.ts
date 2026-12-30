@@ -54,7 +54,7 @@ if (dialog) {
           izle.type = 'button';
           izle.className = 'ml-izle';
           izle.textContent = '▶ İzle';
-          izle.addEventListener('click', () => void siralamaTekrariAc(lider.tekrar!, lider.ad));
+          izle.addEventListener('click', () => void siralamaTekrariAc(lider.tekrar!, lider.ad, sure));
           satir.append(izle);
         }
         return satir;

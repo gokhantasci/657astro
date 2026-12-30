@@ -8,7 +8,7 @@ export interface Kare { t: number; v: string; h?: string }
 export interface Ekran { ac: () => void; ciz: (kare: Kare) => void; kapat: () => void; sessiz?: () => boolean }
 /** Denemenin tamamının özeti; telefona yalnız ilk bölümün vuruşlarıyla birlikte bu gider. */
 export interface Ozet { sure: number; karakter: number; dogruKelime: number; yanlisKelime: number; egri: number[] }
-export interface Tekrar { kayit: Kare[]; hedef: string; duzen: KlavyeDuzeni; wpm: number; dogruluk: number | null; ozet?: Ozet }
+export interface Tekrar { kayit: Kare[]; hedef: string; duzen: KlavyeDuzeni; wpm: number; dogruluk: number | null; ozet?: Ozet; net?: number }
 
 // Reels her zaman 30 saniyedir: denemenin başı, sona sarma efekti, sonuç.
 const REELS = 30_000;
@@ -50,6 +50,8 @@ export function hizala(hedef: string, yazilan: string) {
 /** Dakikada doğru yazılan gerçek kelime sayısı. */
 export const netHiz = (dogruKelime: number, sureMs: number) => Math.round(dogruKelime * 60000 / Math.max(1000, sureMs));
 export const standartNotu = (wpm: number) => `(5 vuruş = 1 kelime standardına göre ${wpm})`;
+/** Çağıranın kendi süresiyle hesapladığı net hız; yoksa kayıttan. */
+const netSayisi = (d: Tekrar, o: Ozet) => d.net ?? netHiz(o.dogruKelime, o.sure);
 
 /** Özet: süre, sayılar ve son 3 saniyedeki ilerlemeden eşit aralıklı hız eğrisi (karakter/dk). */
 export function ozetle(d: Tekrar): Ozet {
@@ -108,11 +110,11 @@ function sonucCiz(c: CanvasRenderingContext2D, d: Tekrar, o: Ozet, tema: ReturnT
   c.fillStyle = tema.vurgu; c.font = '800 260px "Red Hat Text", system-ui, sans-serif';
   const sn = Math.round(o.sure / 1000);
   // Büyük sayı gerçekten doğru yazılan kelimedir; 5 vuruş standardı altında küçük verilir.
-  c.fillText(String(netHiz(o.dogruKelime, o.sure)), 540, 960);
+  c.fillText(String(netSayisi(d, o)), 540, 960);
   c.fillStyle = tema.yazi; c.font = '600 46px "Red Hat Text", system-ui, sans-serif';
   c.fillText('net kelime/dk', 540, 1030);
   c.fillStyle = tema.soluk; c.font = '600 32px "Red Hat Text", system-ui, sans-serif';
-  c.fillText(standartNotu(d.wpm), 540, 1085);
+  if (d.wpm !== netSayisi(d, o)) c.fillText(standartNotu(d.wpm), 540, 1085);
   const satir: [string, string][] = [
     ['Doğru kelime', String(o.dogruKelime)],
     ['Yanlış kelime', String(o.yanlisKelime)],
@@ -426,6 +428,6 @@ export function tekrarBolumu(kap: HTMLElement, d: Tekrar, secenek: { karekodsuz?
   }
   paylas.onclick = async () => {
     if (!dosya) return;
-    try { await navigator.share({ files: [dosya], text: `${netHiz(ozetle(d).dogruKelime, ozetle(d).sure)} net kelime/dk ${standartNotu(d.wpm)} · onparmak.657.com.tr` }); } catch { /* kullanıcı vazgeçti */ }
+    try { await navigator.share({ files: [dosya], text: `${netSayisi(d, ozetle(d))} net kelime/dk ${standartNotu(d.wpm)} · onparmak.657.com.tr` }); } catch { /* kullanıcı vazgeçti */ }
   };
 }

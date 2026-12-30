@@ -15,7 +15,7 @@ export function kareler(k: string, d: string) {
   });
 }
 
-export async function siralamaTekrariAc(id: string, ad: string) {
+export async function siralamaTekrariAc(id: string, ad: string, sure = 180) {
   const pencere = document.createElement('dialog');
   pencere.className = 'op-liderlik op-tekrar-pencere';
   const baslik = document.createElement('h2');
@@ -38,7 +38,8 @@ export async function siralamaTekrariAc(id: string, ad: string) {
     alan.textContent = '';
     tekrarBolumu(alan, {
       kayit: kareler(y.k, y.d), hedef: y.hedef, duzen: y.duzen,
-      wpm: Math.round(y.dogru / 3), dogruluk: Math.round((100 * y.dogru) / Math.max(1, y.dogru + y.yanlis)),
+      // Sıralamada puan kelime sayısıdır; kendi süresine bölünür, ayrıca 5 vuruş hesabı yoktur.
+      wpm: Math.round((y.dogru * 60) / sure), net: Math.round((y.dogru * 60) / sure), dogruluk: Math.round((100 * y.dogru) / Math.max(1, y.dogru + y.yanlis)),
     });
   } catch {
     alan.textContent = 'Tekrar şu anda alınamıyor.';

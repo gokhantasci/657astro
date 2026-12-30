@@ -123,7 +123,7 @@ const veri = { grup: son.id, baslik: son.baslik, metinler: son.ogeler.map((o) =>
       siraGoster(v, gecen / 1000);
       onerileriGoster(wpm, dogruluk);
       const son = giris.value;
-      tekrarBolumu(tekrarKap, { kayit: kayit.slice(), hedef, duzen, wpm, dogruluk }, { ekran: {
+      tekrarBolumu(tekrarKap, { kayit: kayit.slice(), hedef, duzen, wpm, dogruluk, net: netHiz(hizala(hedef, v).dogruKelime, gecen) }, { ekran: {
         sessiz: () => !sesKutu.checked,
         // Oynatma sırasında öneriler çekilir; metin ve klavye yan yana izlenir.
         ac: () => { oneriEl.hidden = true; sahneKap.hidden = false; hedefEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); },

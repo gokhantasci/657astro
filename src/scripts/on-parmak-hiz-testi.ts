@@ -1045,6 +1045,7 @@ if (root) {
       hedef: st === 'zen' ? '' : run.wordsState ? run.wordsState.words.join(' ') : run.target,
       duzen: state.kb,
       wpm: m.wpm,
+      net: run.target ? netHiz(hizala(run.target, m.typedText).dogruKelime, m.sec * 1000) : undefined,
       dogruluk: m.acc,
     }, { ekran: {
       ac: () => {

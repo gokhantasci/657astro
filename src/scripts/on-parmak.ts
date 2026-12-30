@@ -9,7 +9,7 @@ import { canliSinavBagla } from './canli-sinav';
 import { gunlukKelimeSay, gunlukMetinGirisiniOlc } from '../lib/onparmak-gunluk';
 import { konus, sus, sesSeciciKur } from '../lib/onparmak-dikte-ses';
 import { harfRengi, sahneOlustur } from '../lib/onparmak-sahne';
-import { tekrarBolumu, type Ekran, type Kare } from '../lib/onparmak-tekrar-video';
+import { netHiz, hizala, tekrarBolumu, type Ekran, type Kare } from '../lib/onparmak-tekrar-video';
 import { SIRALAMA_SURELERI, siralamaSuresiniSec, sureAdi, siralamaDenemesiAc, siralamaDenemesiGonder, type SiralamaDenemesi } from '../lib/onparmak-siralama';
 import { platformSayacYenile } from './platform-sayac';
 import {
@@ -2466,7 +2466,7 @@ if (root) {
     void metinIstatistikKaydet(sonuc);
     sonucTutanaginiGoster(sonuc, gecenSn, analiz);
     const tekrarKap = elSonuc.querySelector<HTMLElement>('[data-op-kendi-tekrar]');
-    if (tekrarKap) tekrarBolumu(tekrarKap, { kayit: kendiKaydi.slice(), hedef: tamHedefMetniAl(), duzen: klavyeDuzeni, wpm: sonuc.dks, dogruluk: sonuc.dogrulukYuzdesi }, { ekran: ekranTekrari() });
+    if (tekrarKap) tekrarBolumu(tekrarKap, { kayit: kendiKaydi.slice(), hedef: tamHedefMetniAl(), duzen: klavyeDuzeni, wpm: sonuc.dks, net: netHiz(hizala(tamHedefMetniAl(), kendiKaydi.at(-1)?.v ?? '').dogruKelime, gecenSn * 1000), dogruluk: sonuc.dogrulukYuzdesi }, { ekran: ekranTekrari() });
     if (params.get('plan') === '1') {
       const kok = location.pathname.startsWith('/on-parmak-app') ? '/on-parmak-app' : '';
       elSonuc.insertAdjacentHTML('afterbegin', planDevamHtml(gunlukPlan({
