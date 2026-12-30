@@ -1,6 +1,6 @@
 ---
-title: "Dolap v1.7.11 ile adliye dosyalarını, tarafları ve tebligatları takip edin"
-description: "Dolap 1.7.11 ile tarafları ve vekilleri tek tabloda görün. Karar tebliğini, istinaf ve temyiz dilekçelerini dosya bazında takip edin."
+title: "Dolap v1.7.12 ile adliye dosyalarını, tarafları ve tebligatları takip edin"
+description: "Dolap 1.7.12 ile tarafları ve vekilleri tek tabloda görün. Karar tebliğini, istinaf ve temyiz dilekçelerini dosya bazında takip edin."
 date: "2026-12-13"
 kategori: ["Programlar", "Araçlar", "Haberler"]
 odakAnahtar: "dolap dosya takip"
@@ -9,7 +9,11 @@ etiketler: ["dolap", "windows uygulaması", "dosya takibi"]
 kaynak: "https://657.com.tr/dosyalar/"
 ---
 
-**Dolap** (Müdürün Dolabı), adliye birimlerinde dosyaları, duruşmaları ve hatırlatmaları takip etmek için geliştirilen bir Windows uygulamasıdır. **1.7.11 sürümünde** dosya numarasının yanındaki **Taraflar** düğmesiyle tarafları, vekilleri ve tebliğ tarihlerini aynı tabloda görebilirsiniz.
+**Dolap** (Müdürün Dolabı), adliye birimlerinde dosyaları, duruşmaları ve hatırlatmaları takip etmek için geliştirilen bir Windows uygulamasıdır. **1.7.12 sürümünde** dosya numarasının yanındaki **Taraflar** düğmesiyle tarafları, vekilleri ve tebliğ tarihlerini aynı tabloda görebilirsiniz.
+
+## 1.7.12 sürümündeki yenilikler
+
+- **UYAP menüleri:** UYAP'ta açtığınız menü ya da açılır liste bir Dolap penceresinin altına denk gelirse pencere menü kapanana kadar çekilir.
 
 ## 1.7.11 sürümündeki yenilikler
 
@@ -25,11 +29,11 @@ kaynak: "https://657.com.tr/dosyalar/"
 | Bilgi | Değer |
 |---|---|
 | Ürün | Dolap |
-| Güncel sürüm | **v1.7.11** |
-| Dosya boyutu | **4,80 MiB** (`5.035.008 bayt`) |
+| Güncel sürüm | **v1.7.12** |
+| Dosya boyutu | **4,81 MiB** (`5.040.128 bayt`) |
 | Gereksinim | Windows 10 / 11 (.NET Framework 4.7.2) |
-| İndirme | [dolap.exe indir](https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.7.11) |
-| SHA-256 | `80c19bd141c8ed7b3878a7ac1adfaaf3d0c414c0f0b9fe6c39e0fe09088105cd` |
+| İndirme | [dolap.exe indir](https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.7.12) |
+| SHA-256 | `9c4a643dfeee2424c50f74f39eb88e2d98179abb196b6b2e0e3aa280e1f18776` |
 
 ## Diğer özellikler
 
@@ -42,4 +46,4 @@ kaynak: "https://657.com.tr/dosyalar/"
 
 ## İndirme ve Başlatma
 
-[dolap.exe](https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.7.11) dosyasını doğrudan indirebilir veya **[657 Başlat](https://657.com.tr/657-baslat-masaustu-uygulama-merkezi/)** üzerinden kurup tek tıkla güncel tutabilirsiniz.
+[dolap.exe](https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.7.12) dosyasını doğrudan indirebilir veya **[657 Başlat](https://657.com.tr/657-baslat-masaustu-uygulama-merkezi/)** üzerinden kurup tek tıkla güncel tutabilirsiniz.
