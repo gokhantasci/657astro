@@ -403,3 +403,16 @@ test('ikinci ziyarette deneme düğmeyle geri gelir; tema sistem tercihini izler
   await page.getByRole('button', { name: 'Denemeyi başlat' }).click();
   await expect(page.locator('[data-hd-giris]')).toBeFocused();
 });
+
+test('yazdırma sayfasında seçilen metin bağlantıyla paylaşılır ve aynı metin açılır', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/on-parmak-app/metin-yazdir/');
+  await page.locator('[data-my-sonraki]').click();
+  await page.getByRole('button', { name: 'Bağlantıyı paylaş' }).click();
+  await expect(page.locator('[data-my-durum]')).toHaveText('Metin bağlantısı kopyalandı.');
+  const bag = await page.evaluate(() => navigator.clipboard.readText());
+  expect(bag).toContain('?grup=pgm-2026&metin=2');
+  const baslik = await page.locator('[data-my-kagit-baslik]').textContent();
+  await page.goto(bag);
+  await expect(page.locator('[data-my-kagit-baslik]')).toHaveText(baslik!);
+});

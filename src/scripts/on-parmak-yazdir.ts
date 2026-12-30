@@ -44,6 +44,17 @@ if (root) {
   const elRastgele = q<HTMLButtonElement>('[data-my-rastgele]');
   const elRastgeleTumu = q<HTMLButtonElement>('[data-my-rastgele-tumu]');
   const elYazdir = q<HTMLButtonElement>('[data-my-yazdir]');
+  const elPaylas = q<HTMLButtonElement>('[data-my-paylas]');
+  elPaylas.addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) return await navigator.share({ title: document.title, url });
+      await navigator.clipboard.writeText(url);
+      elDurum.textContent = 'Metin bağlantısı kopyalandı.';
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') elDurum.textContent = `Bağlantı: ${url}`;
+    }
+  });
   const elOzelBaslik = q<HTMLInputElement>('[data-my-ozel-baslik]');
   const elOzelMetin = q<HTMLTextAreaElement>('[data-my-ozel-metin]');
 
@@ -162,8 +173,11 @@ if (root) {
         altBaslik = secili.grupAd;
         tekrar = tekrarYazisi(secili.grupId, secili.idx + 1);
         ham = veri.metinler[secili.metinIdx] ?? '';
+        // Adres çubuğu seçili metnin bağlantısıdır; kendi metni adrese hiç yazılmaz.
+        history.replaceState(history.state, '', `?grup=${encodeURIComponent(secili.grupId)}&metin=${secili.idx + 1}`);
       }
     }
+    elPaylas.hidden = aktifMod !== 'arsiv';
 
     const islenen = tercih.imla === 'imlasiz' ? imlasizYap(ham) : ham.trim();
     const kelimeler = islenen ? islenen.split(/\s+/).filter(Boolean).length : 0;
