@@ -21,7 +21,8 @@ const faaliyetBekleniyor = s ? adliyeFaaliyetiBekleniyor(s) : undefined;
 const site = Astro.site!;
 // Arama başlığı: "hangi adliyeye bağlı" sayfalarında tıklama düşüktü; sayfadaki ek bilgiyi söyler.
 const bagliSayfa = Boolean(s) && s!.durum !== 'Faal';
-const sekmeBasligi = bagliSayfa ? `${kayit.baslik} Ağır Ceza, İstinaf, İdare` : `${kayit.baslik} | 657.com.tr`;
+// Eski adres yönlendirmelerinde kayıt yoktur (hedef).
+const sekmeBasligi = bagliSayfa ? `${kayit.baslik} Ağır Ceza, İstinaf, İdare` : `${kayit?.baslik} | 657.com.tr`;
 const aciklama = bagliSayfa
   ? `${s!.mahal} (${s!.il}): yetkili adliye, ağır ceza merkezi, bölge adliye ve idare mahkemesi tek tabloda. Adli teşkilat durumu da yazılı.`
   : (s
