@@ -7754,31 +7754,34 @@
     "kanun": "4734",
     "bolum": "6245:harcirah",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-06",
+    "tur": "vaka",
+    "surum": "2026-12-30",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "6245 m. 2",
+    "madde": "6245 sayılı Harcırah Kanunu Ek Madde 2",
     "maddeler": [
       {
         "kanun": "6245",
-        "madde": "2"
+        "madde": "Ek Madde 2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
+    "kaynak": "6245 sayılı Harcırah Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
-    "mevzuatAlinti": "Madde 2 – Reisicumhurun memleket iç ve dışındaki seyahatleri dolayısiyle vâkı bilcümle masrafları bu kanun hükümlerine tabi tutulmaksızın ödenir.",
-    "soru": "6245 sayılı Harcırah Kanunu’na göre; düzenleyici ve denetleyici kurumlarda mevzuatı uyarınca \"inceleme, denetim veya soruşturma\" göreviyle memuriyet mahalli dışına gönderilenlere, konaklama gideri olarak ödenecek tutarın tavan sınırı nedir?",
+    "mevzuatAlinti": "Bu kurumların personelinden mevzuatı uyarınca inceleme, ön araştırma, denetim veya soruşturma göreviyle yetkili olanların, bu görevleri nedeniyle memuriyet mahalli dışına yurt içi geçici görevlendirmelerinde 33 üncü maddenin (b) fıkrası hükümleri uygulanır.\nBu kurumların başkan ve üyeleri ile personelinden memuriyet mahalli dışına yapılan yurt içi geçici görevlendirilmelerinde, konaklama gideri için ödedikleri ücretleri belgelendirenlere, belge bedelini aşmamak ve 33 üncü maddenin (a) fıkrasına göre müstahak oldukları gündelik tutarının, ikinci fıkra kapsamındaki görevlendirmelerde beş katını, diğerlerinde dört katını geçmemek üzere görevlendirme süresince konaklama gideri ödenir.",
+    "soru": "Düzenleyici ve denetleyici bir kurumda ön araştırma yetkisi olan personel ön araştırma için memuriyet mahalli dışında geçici olarak görevlendirilmiştir. Yurt içindeki bu görevde hesaplamaya esas gündelik 800 TL, bir gecelik konaklama faturası 4.600 TL’dir.\n\n**6245 sayılı Harcırah Kanunu’na göre bu gece için ödenebilecek __en yüksek__ konaklama gideri ne kadardır?**",
     "dogru": [
-      "Müstahak oldukları gündelik tutarının 5 katı."
+      "4.000 TL"
     ],
     "yanlis": [
-      "Müstahak oldukları gündelik tutarının 2 katı.",
-      "Müstahak oldukları gündelik tutarının 3 katı.",
-      "Müstahak oldukları gündelik tutarının 4 katı.",
-      "Müstahak oldukları gündelik tutarının 10 katı."
+      "3.200 TL",
+      "3.800 TL",
+      "4.600 TL",
+      "4.800 TL"
     ],
-    "aciklama": "İlgili madde: Ek Madde 2.\nİlgili mevzuat hükmü: \"...gündelik tutarının, ikinci fıkra kapsamındaki görevlendirmelerde (denetim/soruşturma) beş katını, diğerlerinde dört katını geçmemek üzere..\nkonaklama gideri ödenir.\"\nNeden doğru: Üst kurullar (SPK, BDDK, RTÜK vb.) için harcırah kanununa eklenen bu madde ile özel bir konaklama tavanı belirlenmiştir .\nEğer görev denetim veya soruşturma amaçlı ise konaklama bedeli gündeliğin 5 katına kadar çıkabilir; genel görevlendirmelerde ise bu sınır 4 katıdır .\nNerede karışır: Madde 33/d'deki genel kural (gündeliğin tamamı kadar ödeme) ile karıştırılmamalıdır .\nÜst kurullar için bu sınır çok daha geniştir (4 veya 5 kat) .\nAklında kalsın: Üst Kurul Denetçisi konaklama tavanı = 5 Kat; Diğer personel = 4 Kat.\n---.",
-    "guven": 94
+    "aciklama": "6245 sayılı Harcırah Kanunu’nun ek 2. maddesi ön araştırma görevi için belgelenen gideri gündeliğin beş katıyla sınırlar. Beş günlük tutar 4.000 TL olduğundan fatura bu miktara kadar karşılanır. Dört kat üzerinden bulunan 3.200 TL diğer görevlendirmelerin sınırıdır.",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6245.json",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   },
   {
     "id": "eh-adl-09193",
@@ -8765,31 +8768,34 @@
     "kanun": "4734",
     "bolum": "6245:harcirah",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-06",
+    "tur": "vaka",
+    "surum": "2026-12-30",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "6245 m. 2",
+    "madde": "6245 sayılı Harcırah Kanunu Ek Madde 2",
     "maddeler": [
       {
         "kanun": "6245",
-        "madde": "2"
+        "madde": "Ek Madde 2"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
+    "kaynak": "6245 sayılı Harcırah Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
-    "mevzuatAlinti": "Madde 2 – Reisicumhurun memleket iç ve dışındaki seyahatleri dolayısiyle vâkı bilcümle masrafları bu kanun hükümlerine tabi tutulmaksızın ödenir.",
-    "soru": "6245 sayılı Harcırah Kanunu’nun Ek 2. maddesi kapsamında; düzenleyici ve denetleyici kurumlarda çalışanlardan, memuriyet mahalli dışına \"inceleme, denetim veya soruşturma\" dışında genel bir görevle gönderilenlere ödenecek konaklama bedeli tavanı nedir?",
+    "mevzuatAlinti": "Bu kurumların personelinden mevzuatı uyarınca inceleme, ön araştırma, denetim veya soruşturma göreviyle yetkili olanların, bu görevleri nedeniyle memuriyet mahalli dışına yurt içi geçici görevlendirmelerinde 33 üncü maddenin (b) fıkrası hükümleri uygulanır.\nBu kurumların başkan ve üyeleri ile personelinden memuriyet mahalli dışına yapılan yurt içi geçici görevlendirilmelerinde, konaklama gideri için ödedikleri ücretleri belgelendirenlere, belge bedelini aşmamak ve 33 üncü maddenin (a) fıkrasına göre müstahak oldukları gündelik tutarının, ikinci fıkra kapsamındaki görevlendirmelerde beş katını, diğerlerinde dört katını geçmemek üzere görevlendirme süresince konaklama gideri ödenir.",
+    "soru": "Düzenleyici ve denetleyici bir kurumda denetim yetkisi bulunan görevli, bu kez yalnızca eğitim seminerine katılmak üzere yurt içinde memuriyet mahalli dışına gönderilmiştir. Hesaba esas gündeliği 900 TL, iki gece için ayrı ayrı belgelediği konaklama ücretleri 3.100 TL ve 4.200 TL’dir.\n\n**6245 sayılı Harcırah Kanunu’na göre her gece için ayrı hesap yapıldığında ödenecek konaklama giderleri __sırasıyla__ ne kadardır?**",
     "dogru": [
-      "Gündelik tutarının 4 katı."
+      "3.100 TL ve 3.600 TL"
     ],
     "yanlis": [
-      "Gündelik tutarının 1,5 katı.",
-      "Gündelik tutarının 3 katı.",
-      "Gündelik tutarının 5 katı.",
-      "Gündelik tutarının tamamı (1 katı)."
+      "3.600 TL ve 3.600 TL",
+      "3.100 TL ve 4.200 TL",
+      "3.600 TL ve 4.200 TL",
+      "3.100 TL ve 4.500 TL"
     ],
-    "aciklama": "İlgili madde: Ek Madde 2 - Düzenleyici ve denetleyici kurumlar .\nİlgili mevzuat hükmü: \"...belge bedelini aşmamak..\ngündelik tutarının, ikinci fıkra kapsamındaki görevlendirmelerde (denetim vb.) beş katını, diğerlerinde dört katını geçmemek üzere..\nödenir.\"\nNeden doğru: Üst kurullar için harcırah tavanları esnetilmiştir .\nEğer personel denetim/soruşturma yapıyorsa 5 kata kadar konaklama alabilir; ancak toplantı, seminer veya genel idari görevle gidiyorsa (diğer görevlendirmeler) tavan 4 kat olarak uygulanır .\nNerede karışır: Madde 33/d'deki genel memur kuralı (1 kat) ile üst kurulların bu genişletilmiş yetkisi karıştırılmamalıdır .\nÜst kurullarda asgari tavan 4 kattır .\nAklında kalsın: Üst Kurul: Denetimse 5 kat, değilse 4 kat konaklama hakkı .\n---.",
-    "guven": 87
+    "aciklama": "6245 sayılı Harcırah Kanunu’nun ek 2. maddesine göre seminer görevi için günlük tavan 900 TL’nin dört katı olan 3.600 TL’dir. İlk gece belgelenen 3.100 TL, ikinci gece ise tavan tutarı ödenir. Personelin denetim yetkisi taşıması semineri denetim görevine dönüştürmez.",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6245.json",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   },
   {
     "id": "eh-adl-09223",
@@ -8797,31 +8803,34 @@
     "kanun": "4734",
     "bolum": "6245:harcirah",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-06",
+    "tur": "vaka",
+    "surum": "2026-12-30",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "6245 m. 3",
+    "madde": "6245 sayılı Harcırah Kanunu Ek Madde 3",
     "maddeler": [
       {
         "kanun": "6245",
-        "madde": "3"
+        "madde": "Ek Madde 3"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
+    "kaynak": "6245 sayılı Harcırah Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3",
-    "mevzuatAlinti": "Madde 3 – (Değişik: 11/12/1981-2562/1 md.) Bu Kanunda geçen;",
-    "soru": "6245 sayılı Harcırah Kanunu uyarınca; yurt dışına tedavi amacıyla gönderilen bir sigortalının \"refakatçisine\" yapılacak konaklama ödemesi ile ilgili aşağıdakilerden hangisi doğrudur?",
+    "mevzuatAlinti": "31/5/2006 tarihli ve 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanununun 4 üncü maddesinin birinci fıkrasının (c) bendi kapsamındaki sigortalıların kendileri ve anılan Kanuna göre belirlenecek bakmakla yükümlü oldukları kişilerden, yurt içinde tedavilerinin yapılamaması nedeniyle usulüne uygun olarak tedavi amacıyla yurt dışına gönderilenlerin refakatçilerine, yurt dışında tedavi süresi ile sınırlı olmak üzere ve belgelendirmeleri koşuluyla ödemiş oldukları konaklama bedelleri, 5510 sayılı Kanunun 66 ncı maddesi gereğince Sosyal Güvenlik Kurumunca ödenecek gündeliklere ilave olarak ve anılan Kurum tarafından her bir gün için ödenecek yurt dışı gündelik tutarını geçmemek üzere, ilgililerin görevli oldukları kurumları tarafından ayrıca ödenir.",
+    "soru": "5510 sayılı Kanunun 4/1-c kapsamındaki bir memur, yurt içinde tedavi edilemediği için usulüne uygun biçimde yurt dışına gönderilmiştir. Refakatçi tedavi süresindeki bir gece için 140 avro konaklama gideri belgelemiştir. Sosyal Güvenlik Kurumunun o gün için ödeyeceği yurt dışı gündeliği 100 avrodur.\n\n**6245 sayılı Harcırah Kanunu’na göre gündeliğe ek konaklama ödemesini hangi kurum ne kadar yapar?**",
     "dogru": [
-      "Ödeme, SGK’nın o gün için ödeyeceği yurt dışı gündelik tutarını aşamaz."
+      "Memurun görevli olduğu kurum 100 avro öder."
     ],
     "yanlis": [
-      "Ödeme Sosyal Güvenlik Kurumu (SGK) tarafından doğrudan yapılır.",
-      "Refakatçinin konaklama bedeli sadece 10 günle sınırlı olarak ödenir.",
-      "Refakatçiye hiçbir şekilde konaklama bedeli ödenmez, sadece yol masrafı verilir.",
-      "Ödeme için refakatçinin de memur olması şarttır."
+      "Sosyal Güvenlik Kurumu 100 avro öder.",
+      "Memurun görevli olduğu kurum 140 avro öder.",
+      "Sosyal Güvenlik Kurumu 140 avro öder.",
+      "Memurun görevli olduğu kurum fark olan 40 avroyu öder."
     ],
-    "aciklama": "İlgili madde: Ek Madde 3 - Yurt dışı tedavi refakatçileri .\nİlgili mevzuat hükmü: \"...anılan Kurum (SGK) tarafından her bir gün için ödenecek yurt dışı gündelik tutarını geçmemek üzere, ilgililerin görevli oldukları kurumları tarafından ayrıca ödenir.\"\nNeden doğru: Yurt dışı tedavide refakatçinin konaklama gideri \"personelin kendi kurumu\" tarafından karşılanır .\nAncak bu ödemenin üst sınırı, SGK'nın o kişi için belirlediği yevmiye (gündelik) tutarı kadardır .\nBelge karşılığı ve bu tavanla ödeme yapılır .\nNerede karışır: Ödemeyi SGK'nın yapacağı sanılır .\nOysa SGK sadece gündelik miktarını belirler, fiili ödemeyi memurun kendi dairesi yapar .\nAklında kalsın: Tedavi refakatçisi konaklama = Max SGK gündeliği kadar (Kendi kurumunca ödenir) .\n---.",
-    "guven": 91
+    "aciklama": "6245 sayılı Harcırah Kanunu’nun ek 3. maddesi ek ödemeyi memurun çalıştığı kuruma yükler. Belgeli giderin karşılanabileceği üst sınır o günkü yurt dışı gündeliğidir. Sosyal Güvenlik Kurumunun ödediği gündelik sınırı belirler, 140 avroluk faturanın tamamı karşılanmaz.",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/6245.json",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   },
   {
     "id": "eh-adl-09224",
@@ -16038,33 +16047,34 @@
     "kanun": "4734",
     "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-06",
+    "tur": "vaka",
+    "surum": "2026-12-30",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4735 m. 13, 21, 27, 28, 29, 31, Ek m. 2",
+    "madde": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m. 29",
     "maddeler": [
       {
         "kanun": "4735",
-        "madde": "13"
+        "madde": "29"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 13 – Taahhüdün, sözleşme ve ihale dokümanı hükümlerine uygun olarak yerine getirildiği ve yüklenicinin bu işten dolayı idareye herhangi bir borcunun olmadığı tespit edildikten sonra alınmış olan kesin teminat ve varsa ek kesin teminatların; a) Yapım işlerinde; varsa eksik ve kusurların giderilerek geçici kabul tutanağının onaylanmasından sonra yarısı, Sosyal Sigortalar Kurumundan ilişiksiz belgesi getirilmesi ve kesin kabul tutanağının onaylanmasından sonra kalanı,",
-    "soru": "Öncüller normal ağırlıkta üstte, \"**numaralanmış yargılardan hangileri __yanlıştır__?**\" soru kökü en altta",
+    "mevzuatAlinti": "Madde 29 – Bu Kanunun uygulanmasında görevliler ile danışmanlık hizmeti sunanlar; yüklenicilerin iş ve işlemlerine, teknik ve mali yapılarına ilişkin olarak gizli kalması gereken bilgi ve belgeleri ifşa edemezler, kendilerinin veya üçüncü şahısların yararına kullanamazlar. Aksine hareket edenler hakkında ilgisine göre 26 veya 28 inci maddede belirtilen müeyyideler uygulanır.",
+    "soru": "Bir kamu görevlisi, sözleşmenin uygulanması sırasında yüklenicinin mali yapısına ilişkin gizli bilgileri öğrenmiştir. Belgeleri kimseye göstermemiş, ancak bu bilgileri kendi yatırım kararında menfaat sağlamak amacıyla kullanmıştır.\n\n**4735 sayılı Kamu İhale Sözleşmeleri Kanunu’na göre görevlinin davranışı nasıl değerlendirilir?**",
     "dogru": [
-      "III, IV ve VI"
+      "Kendi yararına kullanım gizlilik yasağını ihlal eder."
     ],
     "yanlis": [
-      "I, II ve III",
-      "II, IV ve V",
-      "I, III ve V",
-      "IV, V ve VI"
+      "Bilgi üçüncü kişiye aktarılmadığı için ihlal oluşmaz.",
+      "Yüklenicinin zararı kesinleştiğinde ihlal oluşur.",
+      "Teknik bilgiler kullanılmadığı için ihlal oluşmaz.",
+      "İhlal için bilgilerin bir danışmana da verilmesi gerekir."
     ],
-    "aciklama": "İlgili madde: Madde 13, 21, 27, 29, 31 ve Ek Madde 2 (Karma Öncüller).\nİlgili mevzuat hükmü: Ceza sorumluluğu (Md.27): Mükerrer ceza hükmolunanlar sürekli olarak kamu ihalelerine katılmaktan yasaklanır.\nİtiraz süreci (Ek Md.2): İtirazlar idareler tarafından en geç 30 gün içinde Kurula gönderilir, Kurul 60 gün içinde karara bağlar.\nGörevli sorumluluğu (Md.28-29): İlgili mevzuatları gereğince disiplin cezası uygulanır.\nNeden doğru: I, II ve V numaralı öncüller tamamen doğrudur.\nYanlış olanlar III, IV ve VI numaralı öncüllerdir.\nIII.\nöncülde \"mükerrer ceza alanlar\" için 3 yıl yasaklama denmiştir; doğrusu \"sürekli yasaklama\"dır.\nIV.\nöncülde gizliliği ihlal eden memura disiplin uygulanmayacağı iddia edilmiştir; doğrusu hem adli hem disiplin süreci işletilir.\nVI.\nöncülde idarenin dosyayı Fen Kuruluna gönderme süresi 60 gün denmiştir; doğrusu idare 30 günde gönderir, Fen Kurulu ise 60 günde karar verir (süreler ters yazılmıştır).\nNerede karışır: Özellikle Ek madde 2'deki itiraz prosedüründeki 30 ve 60 günlük sürelerin yer değiştirmesi, adayların sınav stresinde en çok yanıldığı okuma hatalarından biridir.\nAyrıca mükerrer suça verilen \"sürekli\" yasaklama, rakamsal bir limit içermediği için gözden kaçar.\nAklında kalsın: Mükerrer ceza = Sürekli İhraç/Yasak.\nİdare dosyayı yollar = 30 Gün.\nFen Kurulu çözer = 60 Gün.",
-    "guven": 80,
+    "aciklama": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu’nun 29. maddesi yüklenicinin gizli mali bilgilerini korur. Görevlinin bu bilgiden kendisi için yararlanması başlı başına yasaktır. Belgeyi kimseye göstermemesi ifşayı önlese de kişisel kullanımı hukuka uygun hâle getirmez.",
     "pasif": true,
-    "pasifNeden": "guven-esigi-altinda"
+    "pasifNeden": "puanlama-bekliyor",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "eh-adl-09444",
@@ -16072,32 +16082,33 @@
     "kanun": "4734",
     "bolum": "4735:ihale-sozlesme",
     "seviye": "orta",
-    "tur": "madde",
-    "surum": "2026-12-06",
+    "tur": "vaka",
+    "surum": "2026-12-30",
     "kaynakTuru": "arsiv-uyarlama",
-    "madde": "4735 m. 11, 15, 19, 23, 25, 32",
+    "madde": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m. 11",
     "maddeler": [
       {
         "kanun": "4735",
         "madde": "11"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 11 – Teslim edilen mal, hizmet, yapım veya yapılan işin muayene ve kabul işlemleri, idarelerce kurulacak en az üç kişilik muayene ve kabul komisyonları tarafından yapılır. Mal veya yapılan iş yüklenici tarafından idareye teslim edilmedikçe muayene ve kabul işlemleri yapılamaz. Ancak sözleşmesinde hüküm bulunması halinde; imalat veya üretim süreci gerektiren işler, muayene ve kabul komisyonlarının yetki ve sorumluluğunu kaldırmaması şartıyla, ihale dokümanında belirtilen kalite ve özellikle",
-    "soru": "Öncüller normal ağırlıkta üstte, \"**numaralanmış yargılardan hangileri __yanlıştır__?**\" soru kökü en altta",
+    "mevzuatAlinti": "Madde 11 – Teslim edilen mal, hizmet, yapım veya yapılan işin muayene ve kabul işlemleri, idarelerce kurulacak en az üç kişilik muayene ve kabul komisyonları tarafından yapılır. Mal veya yapılan iş yüklenici tarafından idareye teslim edilmedikçe muayene ve kabul işlemleri yapılamaz.\nAncak sözleşmesinde hüküm bulunması halinde; imalat veya üretim süreci gerektiren işler, muayene ve kabul komisyonlarının yetki ve sorumluluğunu kaldırmaması şartıyla, ihale dokümanında belirtilen kalite ve özelliklere göre yapılıp yapılmadığı hususunda, ilgili idare tarafından belirli aşamalarda ve aralıklarla denetlenebilir.",
+    "soru": "İdare, sözleşmedeki yetkisine dayanarak sipariş ettiği makineleri üretim sırasında denetlemiştir. Makineler teslim edildiğinde yüklenici, olumlu fabrika raporlarının kabul işlemi için yeterli olduğunu ileri sürmüştür.\n\n**4735 sayılı Kamu İhale Sözleşmeleri Kanunu’na göre idare teslimden sonra hangi yolu izlemelidir?**",
     "dogru": [
-      "I ve III"
+      "En az üç kişilik komisyonla muayene ve kabul yapmalıdır."
     ],
     "yanlis": [
-      "II ve IV",
-      "I, III ve V",
-      "III, V ve VI",
-      "IV, V ve VI"
+      "Üretim raporunu kesin kabul belgesi olarak onaylamalıdır.",
+      "İki kişilik komisyonla imalat raporlarını teyit etmelidir.",
+      "Kabulü üretimi denetleyen görevlinin tek imzasıyla tamamlamalıdır.",
+      "Komisyonu ancak raporlar arasında çelişki varsa kurmalıdır."
     ],
-    "aciklama": "İlgili madde: Madde 11, 15, 19, 23, 25 ve 32 (Karma Öncüller).\nİlgili mevzuat hükmü: Kabul komisyonu (Md.11): Denetim yapılması, komisyonun yetki ve sorumluluğunu kaldırmaması şartıyla mümkündür.\nYüklenicinin feshi (Md.19): Mali acz bildiriminde ayrıca protesto çekmeye gerek kalmaksızın kesin teminatlar gelir kaydedilir ve feshedilir.\nNeden doğru: II, IV, V ve VI öncülleri kanundaki meşru hak ve yasakların doğrudan doğru ifadeleridir.\nAncak I.\nöncül yanlıştır; idarenin üretim esnasında (örneğin fabrikada) ara denetim yapması, son imzayı atacak olan \"Kabul Komisyonu\"nun yasal sorumluluğunu asla kaldırmaz.\nIII.\nöncül de yanlıştır; müteahhit \"param bitti yapamıyorum (mali acz)\" derse devlet merhamet etmez, teminatı asla iade etmez, protesto dahi çekmeden doğrudan hazineye ceza olarak gelir kaydeder.\nYanlışlar I ve III'tür.\nNerede karışır: Öğrenciler \"Mali Acz\" durumunu bir nevi mücbir sebep (isteyerek olmayan durum) gibi düşünüp müteahhidin korunacağını ve teminatını kurtaracağını düşünebilir.\nKamu sözleşmelerinde mali risk tamamen yükleniciye aittir, acz durumu teminatı yakar.\nAklında kalsın: Fabrikadaki ara denetim, ana komisyonun sırtındaki yükü (sorumluluğu) kaldırmaz.\nParası biten (mali acze düşen) müteahhidin teminatı DEVLETE KALIR, geri verilmez.",
-    "guven": 80,
+    "aciklama": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu’nun 11. maddesi üretim denetimi yapılsa da kabul komisyonunun sorumluluğunu korur. Mal teslim edilince en az üç üyeli komisyon görev yapar. Fabrika raporunun olumlu olması bu aşamanın yerine geçmez.",
     "pasif": true,
-    "pasifNeden": "guven-esigi-altinda"
+    "pasifNeden": "puanlama-bekliyor",
+    "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+    "uretenModel": "gpt-6-codex"
   }
 ]

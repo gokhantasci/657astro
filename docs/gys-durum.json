@@ -1,28 +1,28 @@
 {
-  "tarih": "2026-12-29",
+  "tarih": "2026-12-30",
   "testNotu": null,
   "toplam": {
-    "toplam": 38968,
-    "aktif": 18053,
-    "pasif": 20915,
+    "toplam": 39475,
+    "aktif": 18410,
+    "pasif": 21065,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18053
+    "benzersizAktif": 18410
   },
   "paketDogrulama": {
-    "aktif": 18053,
-    "kaynakSha256": "28574b36b75fbd030c43e0426825531696ec6a2d00b4d667761b58c1a3c31a2c",
-    "paketSha256": "28574b36b75fbd030c43e0426825531696ec6a2d00b4d667761b58c1a3c31a2c"
+    "aktif": 18410,
+    "kaynakSha256": "4e79e2cbe3bf4117d1fb49d7fbe3330f868fedb75c1455e4ee3c1c589def7faa",
+    "paketSha256": "4e79e2cbe3bf4117d1fb49d7fbe3330f868fedb75c1455e4ee3c1c589def7faa"
   },
   "pasifNedenler": {
-    "guven-esigi-altinda": 1112,
-    "(belirtilmemiş)": 1593,
+    "guven-esigi-altinda": 1109,
+    "(belirtilmemiş)": 1592,
     "dot-soru-denetim-duzenleme-gerekli-104f": 13,
-    "puanlama-bekliyor": 1427,
-    "sistemde-tekrar": 418,
-    "kapsam-disi": 167,
+    "puanlama-bekliyor": 1593,
+    "sistemde-tekrar": 555,
+    "kapsam-disi": 170,
     "yeniden-inceleme-bekliyor": 588,
     "tekrar": 2,
-    "ham-kaynak-resmi-dogrulama-bekliyor": 14270,
+    "ham-kaynak-resmi-dogrulama-bekliyor": 14118,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 33,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
     "dot-soru-denetim-karantina-7573": 5,
@@ -130,24 +130,25 @@
     },
     {
       "dosya": "gys-sorular-aktarim-2577-iyuk.json",
-      "toplam": 65,
+      "toplam": 120,
       "aktif": 31,
-      "pasif": 34,
+      "pasif": 89,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 5,
-        "puanlama-bekliyor": 29
+        "puanlama-bekliyor": 84
       }
     },
     {
       "dosya": "gys-sorular-aktarim-4734.json",
-      "toplam": 94,
+      "toplam": 99,
       "aktif": 78,
-      "pasif": 16,
+      "pasif": 21,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "guven-esigi-altinda": 14,
-        "sistemde-tekrar": 2
+        "sistemde-tekrar": 2,
+        "puanlama-bekliyor": 5
       }
     },
     {
@@ -163,12 +164,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-5271-cmk.json",
-      "toplam": 5,
+      "toplam": 7,
       "aktif": 0,
-      "pasif": 5,
+      "pasif": 7,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 1,
+        "puanlama-bekliyor": 3,
         "sistemde-tekrar": 4
       }
     },
@@ -190,6 +191,16 @@
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "puanlama-bekliyor": 40
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-6245.json",
+      "toplam": 3,
+      "aktif": 0,
+      "pasif": 3,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 3
       }
     },
     {
@@ -225,12 +236,12 @@
     },
     {
       "dosya": "gys-sorular-aktarim-adalet-5237.json",
-      "toplam": 176,
+      "toplam": 178,
       "aktif": 0,
-      "pasif": 176,
+      "pasif": 178,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 176
+        "puanlama-bekliyor": 178
       }
     },
     {
@@ -264,14 +275,24 @@
       }
     },
     {
-      "dosya": "gys-sorular-aktarim-anayasa.json",
-      "toplam": 14,
+      "dosya": "gys-sorular-aktarim-adli-yazi.json",
+      "toplam": 40,
       "aktif": 0,
-      "pasif": 14,
+      "pasif": 40,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 40
+      }
+    },
+    {
+      "dosya": "gys-sorular-aktarim-anayasa.json",
+      "toplam": 37,
+      "aktif": 0,
+      "pasif": 37,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "sistemde-tekrar": 6,
-        "guven-esigi-altinda": 1,
+        "puanlama-bekliyor": 24,
         "kapsam-disi": 7
       }
     },
@@ -297,12 +318,13 @@
     },
     {
       "dosya": "gys-sorular-aktarim-cte-5275.json",
-      "toplam": 51,
+      "toplam": 55,
       "aktif": 0,
-      "pasif": 51,
+      "pasif": 55,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "puanlama-bekliyor": 51
+        "puanlama-bekliyor": 52,
+        "kapsam-disi": 3
       }
     },
     {
@@ -368,12 +390,13 @@
     },
     {
       "dosya": "gys-sorular-aktarim-hat-5018.json",
-      "toplam": 12,
+      "toplam": 14,
       "aktif": 10,
-      "pasif": 2,
+      "pasif": 4,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "tekrar": 2
+        "tekrar": 2,
+        "puanlama-bekliyor": 2
       }
     },
     {
@@ -396,6 +419,16 @@
       "pasif": 0,
       "ajanKuyruk": 0,
       "pasifNedenler": {}
+    },
+    {
+      "dosya": "gys-sorular-aktarim-idari-yazi.json",
+      "toplam": 10,
+      "aktif": 0,
+      "pasif": 10,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {
+        "puanlama-bekliyor": 10
+      }
     },
     {
       "dosya": "gys-sorular-aktarim-segbis-hukuk.json",
@@ -592,12 +625,13 @@
     {
       "dosya": "gys-sorular-eh-mali-ihale.json",
       "toplam": 476,
-      "aktif": 468,
-      "pasif": 8,
+      "aktif": 465,
+      "pasif": 11,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "guven-esigi-altinda": 6,
+        "guven-esigi-altinda": 4,
         "aciklama-yer-tutucu-incelemede": 1,
+        "puanlama-bekliyor": 5,
         "denetim: teyitli anahtar/şık hatası, düzeltme kuyruğunda": 1
       }
     },
@@ -701,10 +735,11 @@
       "pasif": 14199,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "ham-kaynak-resmi-dogrulama-bekliyor": 14170,
+        "ham-kaynak-resmi-dogrulama-bekliyor": 14018,
+        "puanlama-bekliyor": 14,
         "guncel-mevzuatla-celisiyor": 3,
-        "kapsam-disi-2828-dogrulama-bekliyor": 23,
-        "sistemde-tekrar": 3
+        "sistemde-tekrar": 141,
+        "kapsam-disi-2828-dogrulama-bekliyor": 23
       }
     },
     {
@@ -817,7 +852,8 @@
         "yeniden-inceleme-bekliyor": 6,
         "guven-esigi-altinda: Devlet Personel Başkanlığı kaldırıldı; bildirim merciinin güncelliği kanıtlanamadı.": 1,
         "guven-esigi-altinda: #6 ile yinelenen; stem bozuk (\"aşağıdakilerden hangisi\" iki kez).": 1,
-        "sistemde-tekrar": 5,
+        "sistemde-tekrar": 4,
+        "puanlama-bekliyor": 1,
         "guven-esigi-altinda: #58 ile yinelenen; çeldiriciler (\"İhale teklif usulü\" vb.) uydurma terimler.": 1,
         "guven-esigi-altinda: Çevre ve Şehircilik Bakanlığı adı değişti; güncellik kanıtlanamadı, stemde madde metni olduğu gibi kopya.": 1,
         "guven-esigi-altinda: Yeni Türk Lirası tutarı ezber sorusu; tutar güncel eşik/değerlemeye tabi olabilir, güncellik kanıtlanamadı.": 1,
@@ -936,12 +972,13 @@
     {
       "dosya": "gys-sorular-mevzuat-detay.json",
       "toplam": 1306,
-      "aktif": 257,
-      "pasif": 1049,
+      "aktif": 256,
+      "pasif": 1050,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 925,
+        "(belirtilmemiş)": 924,
         "kapsam-disi": 115,
+        "puanlama-bekliyor": 2,
         "guven-esigi-altinda": 1,
         "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8
       }
@@ -966,6 +1003,14 @@
       "pasifNedenler": {
         "(belirtilmemiş)": 30
       }
+    },
+    {
+      "dosya": "gys-sorular-ozgun-adalet-2026.json",
+      "toplam": 361,
+      "aktif": 361,
+      "pasif": 0,
+      "ajanKuyruk": 0,
+      "pasifNedenler": {}
     },
     {
       "dosya": "gys-sorular-ozgun-icra-iik-a.json",

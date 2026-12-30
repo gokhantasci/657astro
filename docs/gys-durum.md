@@ -2,30 +2,30 @@
 
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
-Son üretim: 2026-12-29
+Son üretim: 2026-12-30
 
 ## Özet
 
-- Toplam kayıt (dosyalar arası kopya dahil): **38968**
-- Benzersiz etkin soru kimliği: **18053**
-- Aktif (`pasif` değil): **18053**
-- Pasif (karantina/bekleyen dâhil): **20915**
+- Toplam kayıt (dosyalar arası kopya dahil): **39475**
+- Benzersiz etkin soru kimliği: **18410**
+- Aktif (`pasif` değil): **18410**
+- Pasif (karantina/bekleyen dâhil): **21065**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18053 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 18410 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
 | pasifNeden | Adet |
 |---|---|
-| `ham-kaynak-resmi-dogrulama-bekliyor` | 14270 |
-| `(belirtilmemiş)` | 1593 |
-| `puanlama-bekliyor` | 1427 |
-| `guven-esigi-altinda` | 1112 |
+| `ham-kaynak-resmi-dogrulama-bekliyor` | 14118 |
+| `puanlama-bekliyor` | 1593 |
+| `(belirtilmemiş)` | 1592 |
+| `guven-esigi-altinda` | 1109 |
 | `yeniden-inceleme-bekliyor` | 588 |
-| `sistemde-tekrar` | 418 |
+| `sistemde-tekrar` | 555 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
 | `kaynak-yeniden-kullanim-izni-bekliyor` | 179 |
-| `kapsam-disi` | 167 |
+| `kapsam-disi` | 170 |
 | `sistemde-tekrar: aynı Genelge hükmü resmî kaynakla doğrulanmış aktif soruda temsil ediliyor` | 149 |
 | `tebligat-yonetmeligi-kaynak-incelemede` | 141 |
 | `sistemde-tekrar: 127 sayılı Genelgenin aynı hükmünü temsil eden resmî kaynakla doğrulanmış soru mevcut` | 67 |
@@ -115,32 +115,35 @@ Son üretim: 2026-12-29
 |---|---|---|---|---|
 | `gys-sorular-adalet-alan.json` | 38 | 7 | 31 | 0 |
 | `gys-sorular-akdeniz-657-uyarlanmis.json` | 40 | 38 | 2 | 0 |
-| `gys-sorular-aktarim-2577-iyuk.json` | 65 | 31 | 34 | 0 |
-| `gys-sorular-aktarim-4734.json` | 94 | 78 | 16 | 0 |
+| `gys-sorular-aktarim-2577-iyuk.json` | 120 | 31 | 89 | 0 |
+| `gys-sorular-aktarim-4734.json` | 99 | 78 | 21 | 0 |
 | `gys-sorular-aktarim-4982-3071.json` | 13 | 8 | 5 | 0 |
-| `gys-sorular-aktarim-5271-cmk.json` | 5 | 0 | 5 | 0 |
+| `gys-sorular-aktarim-5271-cmk.json` | 7 | 0 | 7 | 0 |
 | `gys-sorular-aktarim-5302.json` | 99 | 0 | 99 | 0 |
 | `gys-sorular-aktarim-5393.json` | 40 | 0 | 40 | 0 |
+| `gys-sorular-aktarim-6245.json` | 3 | 0 | 3 | 0 |
 | `gys-sorular-aktarim-6331.json` | 40 | 16 | 24 | 0 |
 | `gys-sorular-aktarim-657.json` | 2 | 0 | 2 | 0 |
 | `gys-sorular-aktarim-7201.json` | 24 | 15 | 9 | 0 |
-| `gys-sorular-aktarim-adalet-5237.json` | 176 | 0 | 176 | 0 |
+| `gys-sorular-aktarim-adalet-5237.json` | 178 | 0 | 178 | 0 |
 | `gys-sorular-aktarim-adalet-atama.json` | 90 | 0 | 90 | 0 |
 | `gys-sorular-aktarim-adalet-kultur.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-adalet-matematik.json` | 12 | 0 | 12 | 0 |
-| `gys-sorular-aktarim-anayasa.json` | 14 | 0 | 14 | 0 |
+| `gys-sorular-aktarim-adli-yazi.json` | 40 | 0 | 40 | 0 |
+| `gys-sorular-aktarim-anayasa.json` | 37 | 0 | 37 | 0 |
 | `gys-sorular-aktarim-cbk-devlet.json` | 146 | 0 | 146 | 0 |
 | `gys-sorular-aktarim-cte-4675.json` | 45 | 0 | 45 | 0 |
-| `gys-sorular-aktarim-cte-5275.json` | 51 | 0 | 51 | 0 |
+| `gys-sorular-aktarim-cte-5275.json` | 55 | 0 | 55 | 0 |
 | `gys-sorular-aktarim-cte-gozlem.json` | 196 | 0 | 196 | 0 |
 | `gys-sorular-aktarim-cte-isyurtlari.json` | 126 | 0 | 126 | 0 |
 | `gys-sorular-aktarim-cte-odul.json` | 64 | 0 | 64 | 0 |
 | `gys-sorular-aktarim-hat-2577.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-aktarim-hat-2709.json` | 13 | 0 | 13 | 0 |
 | `gys-sorular-aktarim-hat-4734.json` | 7 | 7 | 0 | 0 |
-| `gys-sorular-aktarim-hat-5018.json` | 12 | 10 | 2 | 0 |
+| `gys-sorular-aktarim-hat-5018.json` | 14 | 10 | 4 | 0 |
 | `gys-sorular-aktarim-hat-5271.json` | 53 | 0 | 53 | 0 |
 | `gys-sorular-aktarim-hat-6100.json` | 7 | 7 | 0 | 0 |
+| `gys-sorular-aktarim-idari-yazi.json` | 10 | 0 | 10 | 0 |
 | `gys-sorular-aktarim-segbis-hukuk.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-amator-telsiz.json` | 202 | 0 | 202 | 0 |
 | `gys-sorular-cikmis-2023.json` | 438 | 264 | 174 | 0 |
@@ -156,7 +159,7 @@ Son üretim: 2026-12-29
 | `gys-sorular-eh-eksik-dersler.json` | 756 | 492 | 264 | 0 |
 | `gys-sorular-eh-genelge.json` | 1759 | 948 | 811 | 0 |
 | `gys-sorular-eh-magdur-aile.json` | 1902 | 1632 | 270 | 0 |
-| `gys-sorular-eh-mali-ihale.json` | 476 | 468 | 8 | 0 |
+| `gys-sorular-eh-mali-ihale.json` | 476 | 465 | 11 | 0 |
 | `gys-sorular-eh-ortak.json` | 1984 | 1771 | 213 | 0 |
 | `gys-sorular-eh-tebligat.json` | 201 | 93 | 108 | 0 |
 | `gys-sorular-eh-uyap-segbis.json` | 443 | 372 | 71 | 0 |
@@ -184,9 +187,10 @@ Son üretim: 2026-12-29
 | `gys-sorular-mali-uds-derin.json` | 135 | 44 | 91 | 0 |
 | `gys-sorular-mbsts.json` | 27 | 0 | 27 | 0 |
 | `gys-sorular-meb8-inkilap-uyarlanmis.json` | 45 | 45 | 0 | 0 |
-| `gys-sorular-mevzuat-detay.json` | 1306 | 257 | 1049 | 0 |
+| `gys-sorular-mevzuat-detay.json` | 1306 | 256 | 1050 | 0 |
 | `gys-sorular-mevzuat-ozgun.json` | 406 | 340 | 66 | 0 |
 | `gys-sorular-ortak.json` | 41 | 11 | 30 | 0 |
+| `gys-sorular-ozgun-adalet-2026.json` | 361 | 361 | 0 | 0 |
 | `gys-sorular-ozgun-icra-iik-a.json` | 137 | 137 | 0 | 0 |
 | `gys-sorular-ozgun-icra-iik-b.json` | 151 | 151 | 0 | 0 |
 | `gys-sorular-ozgun-icra-tbk.json` | 120 | 120 | 0 | 0 |

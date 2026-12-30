@@ -2417,7 +2417,8 @@
     "id": "ks-resmi-60540",
     "kaynakSoruId": "60540",
     "kaynakSoruIds": [
-      "60540"
+      "60540",
+      "86599"
     ],
     "kaynakHavuzlari": [
       "kamusinav_sorular.txt"
@@ -2425,38 +2426,38 @@
     "kanun": "5237",
     "bolum": "5237:birinci-kitap",
     "seviye": "orta",
-    "tur": "cikmis-benzeri",
-    "surum": "2026-12-08",
-    "kaynakTuru": "kamusinav-resmi-metin-eslesmesi",
-    "madde": "5237 m. 6",
+    "tur": "capraz-madde",
+    "surum": "2026-12-30",
+    "kaynakTuru": "eski-havuz-aktarim",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 6, 58",
     "maddeler": [
       {
         "kanun": "5237",
         "madde": "6"
+      },
+      {
+        "kanun": "5237",
+        "madde": "58"
       }
     ],
-    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
     "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-    "mevzuatAlinti": "Madde 6 – (1) Ceza kanunlarının uygulanmasında;\nj) Örgüt mensubu suçlu deyiminden; bir suç örgütünü kuran, yöneten, örgüte katılan veya örgüt adına diğerleriyle birlikte veya tek başına suç işleyen kişi,",
+    "mevzuatAlinti": "j) Örgüt mensubu suçlu deyiminden; bir suç örgütünü kuran, yöneten, örgüte katılan veya örgüt adına diğerleriyle birlikte veya tek başına suç işleyen kişi,\nanlaşılır.\n(9) Mükerrirlere özgü infaz rejiminin ve cezanın infazından sonra denetimli serbestlik tedbirinin, itiyadi suçlu, suçu meslek edinen kişi veya örgüt mensubu suçlu hakkında da uygulanmasına hükmedilir.",
     "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/5237.json",
-    "mevzuatAlintiSurum": "2026-12-08",
-    "soru": "5237 sayılı Türk Ceza Kanunun uygulamasında, Bir suç örgütünü kuran, yöneten, örgüte katılan veya örgüt adına diğerleriyle birlikte veya tek başına suç işleyen kişi deyimi, aşağıdaki hangisi ile ilgilidir?",
+    "soru": "Bir suç örgütünü yönettiği sabit görülen yetişkin sanık ilk kez hapis cezasına mahkûm edilmiştir. Müdafi, sanığın sabıkası bulunmadığı için mükerrirlere özgü infaz rejiminin uygulanamayacağını savunmuştur.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme infaz rejimi ve infaz sonrasındaki tedbir yönünden hangi kararı vermelidir?**",
     "dogru": [
-      "Örgüt mensubu suçlu"
+      "Mükerrirlere özgü rejime ve infaz sonrası denetimli serbestliğe hükmetmelidir."
     ],
     "yanlis": [
-      "Örgüt kasası suçlu",
-      "Örgüt lideri suçlu",
-      "Örgüt grupları suçlu",
-      "Örgüt faaliyeti suçlu"
+      "Genel infaz rejimini uygulamalı ve infaz bitince denetimli serbestlik başlatmalıdır.",
+      "Mükerrirlere özgü rejime hükmetmeli ve denetimi cezaevinde geçen süreyle sınırlamalıdır.",
+      "Genel infaz rejimini uygulamalı ve denetim için ikinci mahkûmiyeti beklemelidir.",
+      "Mükerrirlere özgü rejimi uygulamalı ve denetimi infaz başlamadan tamamlatmalıdır."
     ],
-    "aciklama": "İlgili madde: 5237 m. 6.\nHükmün özü: j) Örgüt mensubu suçlu deyiminden; bir suç örgütünü kuran, yöneten, örgüte katılan veya örgüt adına diğerleriyle birlikte veya tek başına suç işleyen kişi,\nNeden doğru: Doğru seçenek, yürürlükteki resmî madde metnindeki hükümle örtüşmektedir.\nNerede karışır: Diğer seçenekler aynı alandaki yakın kavram, merci veya süreleri değiştirerek kurulmuştur.\nAklında kalsın: Sorudaki işlem ile resmî hükmün özne, koşul ve sonucunu birlikte eşleştir.",
-    "guven": 70,
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 6. maddesi örgüt yöneticisini örgüt mensubu suçlu sayar. 58. maddenin dokuzuncu fıkrası bu kişiler için özel infaz rejimiyle birlikte ceza bittikten sonra denetimli serbestlik uygulanmasını da öngörür. Önceki bir mahkûmiyet aramak, bu özel düzenlemeyi genel tekerrür koşuluyla karıştırır.",
     "pasif": true,
-    "pasifNeden": "sistemde-tekrar",
-    "cevapEslemeSkoru": 0.682,
-    "cevapEslemeFarki": 0.682,
-    "tekrarAsliId": "ks-resmi-40064"
+    "pasifNeden": "puanlama-bekliyor",
+    "uretenModel": "gpt-6-codex"
   },
   {
     "id": "ks-resmi-60643",

@@ -1172,7 +1172,8 @@
   "pasif": true,
   "pasifNeden": "puanlama-bekliyor",
   "kaynakSoruIds": [
-   "KS:85114"
+   "KS:85114",
+   "KS:86583"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"
@@ -2200,6 +2201,162 @@
   "kaynakSoruIds": [
    "KS:85163",
    "KS:85164"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-052",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 16",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "16"
+   }
+  ],
+  "soru": "Hapis cezasının hastalık nedeniyle geri bırakılması için Adalet Bakanlığının belirlediği tam teşekküllü bir hastanenin sağlık kurulu rapor düzenlemiştir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre bu raporu onaylayacak kurum ve geri bırakma kararını verecek merci __sırasıyla__ hangileridir?**",
+  "dogru": [
+   "Adlî Tıp Kurumu ve infazın yapıldığı yer Cumhuriyet Başsavcılığı"
+  ],
+  "yanlis": [
+   "Adlî Tıp Kurumu ve hükmü veren mahkemenin bulunduğu yer infaz hâkimliği",
+   "Adalet Bakanlığı ve infazın yapıldığı yer Cumhuriyet Başsavcılığı",
+   "İnfazın yapıldığı yer Cumhuriyet Başsavcılığı ve Adlî Tıp Kurumu",
+   "Sağlık Bakanlığı ve hükümlünün tedavi gördüğü yer infaz hâkimliği"
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 16. maddesi hastane kurulunun raporunu Adlî Tıp Kurumunun onayına bağlar. İnfazı erteleme kararı ise infaz yerindeki başsavcılığa aittir. Bakanlığın hastaneyi belirlemesi, raporu da Bakanlığın onaylayacağı anlamına gelmez.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(3) Yukarıdaki fıkralarda belirtilen geri bırakma kararı, Adlî Tıp Kurumunca düzenlenen ya da Adalet Bakanlığınca belirlenen tam teşekküllü hastanelerin sağlık kurullarınca düzenlenip Adlî Tıp Kurumunca onaylanan rapor üzerine, infazın yapıldığı yer Cumhuriyet Başsavcılığınca verilir. Geri bırakma kararı, mahkûmun tâbi olacağı yükümlülükler belirtilmek suretiyle kendisine ve yasal temsilcisine tebliğ edilir. Mahkûmun geri bırakma süresi içinde bulunacağı yer, kendisi veya yasal temsilcisi tarafından ilgili Cumhuriyet Başsavcılığına bildirilir. Mahkûmun sağlık durumu, geri bırakma kararını veren Cumhuriyet Başsavcılığınca veya onun istemi üzerine, bulunduğu veya tedavisinin yapıldığı yer Cumhuriyet Başsavcılığınca, sağlık raporunda belirtilen sürelere, bir süre bulunmadığı takdirde birer yıllık dönemlere göre bu fıkrada yazılı usule uygun olarak incelettirilir. İnceleme sonuçlarına göre geri bırakma kararını veren Cumhuriyet Başsavcılığınca, geri bırakmanın devam edip etmeyeceğine karar verilir. Geri bırakma kararını veren Cumhuriyet Başsavcılığının istemi üzerine, mahkûmun izlenmesine yönelik tedbirler, bildirimin yapıldığı yerde bulunan kolluk makam ve memurlarınca yerine getirilir. Bu fıkrada yazılı yükümlülüklere aykırı hareket edilmesi hâlinde geri bırakma kararı, kararı veren Cumhuriyet Başsavcılığınca kaldırılır. Bu karara karşı infaz hâkimliğine başvurulabilir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86582"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-053",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 34",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "34"
+   }
+  ],
+  "soru": "Kapalı ceza infaz kurumunda bir hükümlü duruşmaya gönderilecektir. Başka bir hükümlü ise bu sırada komşu odadaki arkadaşına kendi isteğiyle uğramak istemektedir. İdare bu ikinci temas için bir gereklilik görmemiştir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre oda ve koridor kapılarının açılması bakımından hangi işlem uygundur?**",
+  "dogru": [
+   "Duruşma için kapılar açılır, diğer odaya kişisel ziyaret talebi kabul edilmez."
+  ],
+  "yanlis": [
+   "Duruşma için kapılar açılır, aynı koridordaki odalar arasında kişisel ziyarete izin verilir.",
+   "Duruşma için sevk saatinde kapılar açılınca diğer hükümlü de komşu odaya geçebilir.",
+   "Duruşmaya gönderme için ayrıca kurul çağrısı aranır, komşu odaya geçiş serbest bırakılır.",
+   "Duruşma için kapılar sayım saatine kadar kapalı tutulur, komşu odaya geçiş sayımda sağlanır."
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 34. maddesi duruşmaya sevki kapıların açılacağı hâller arasında sayar. Diğer odadaki hükümlülerle temas için ayrıca kanunda öngörülen bir neden bulunmalıdır. Bir kişinin sevki, diğerleri açısından serbest dolaşım imkânı doğurmaz.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 34 – (1) Kapalı ceza infaz kurumlarında oda ve koridor kapıları kapalı tutulur. Kapılar aşağıdaki hâllerde açılır: a) Kurum hekimine, revir, hamam ve berbere gitme, başka odaya nakil. b) Hastane ve duruşmaya gönderme ve başka kuruma nakil. c) Tahliye, ziyaret, arama, sayım, denetim, eğitim, öğretim, spor ve iyileştirme çalışmaları, kurumda çalıştırma. d) Kurullara çağrılma. e) Ölüm, deprem veya yangın gibi olağanüstü hâller. f) Cezaevi idaresince gerekli görülen hâller. (2) Hükümlüler, yukarıda sayılan hâller dışında, diğer odalardaki hükümlüler ve kurum görevlileri ile temasta bulunamazlar.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "kapsam-disi",
+  "kaynakSoruIds": [
+   "KS:86584"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-054",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 43",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "43"
+   }
+  ],
+  "soru": "Sayım yapılmasına karşı çıkan yetişkin bir hükümlüye iki ay ziyaretçi kabulünden yoksun bırakma cezası verilmiştir. Hükümlünün avukatı cezanın ilk haftasında müvekkiliyle görüşmek istemektedir.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre uygulanan süre ve avukat görüşmesi bakımından hangi değerlendirme doğrudur?**",
+  "dogru": [
+   "İki ay süre sınırları içindedir, ceza avukat görüşmesine uygulanmaz."
+  ],
+  "yanlis": [
+   "İki ay süre sınırları içindedir, avukat görüşmesi cezanın bitimine ertelenir.",
+   "İki ay alt sınırın altındadır, ceza avukat görüşmesine uygulanmaz.",
+   "İki ay üst sınırı aşmaktadır, avukat görüşmesi ilk ay boyunca engellenir.",
+   "İki ay süre sınırları içindedir, avukat görüşmesi için cezanın kaldırılması gerekir."
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 43. maddesi sayıma karşı çıkmayı bu disiplin cezasının nedenlerinden biri olarak belirler. İki ay, bir ay ile üç ay arasındaki aralığa girer. Avukatla görüşme istisna kapsamında olduğundan cezanın bitmesi beklenmez.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 43 – (1) Ziyaretçi kabulünden yoksun bırakma cezası, hükümlünün bir aydan üç aya kadar ziyaretçi görüşüne çıkarılmamasıdır. (2) Ziyaretçi kabulünden yoksun bırakma cezasını gerektiren eylemler şunlardır: a) Sayım yapılmasına karşı çıkmak. (3) Resmî ve yetkili merciler ile avukatlar ve yasal temsilcilerle görüşmelerde bu madde hükmü uygulanmaz.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "kapsam-disi",
+  "kaynakSoruIds": [
+   "KS:86585"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-cte-5275-055",
+  "kanun": "5275",
+  "bolum": "5275:infaz",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun m. 51",
+  "maddeler": [
+   {
+    "kanun": "5275",
+    "madde": "51"
+   }
+  ],
+  "soru": "Bir ceza infaz kurumunda çocuk hükümlülerin teşvik amaçlı ödüllerden yararlanamayacağı ve ödül koşullarını her kurumun kendi iç kararıyla belirleyebileceği ileri sürülmüştür.\n\n**5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’a göre ödüllerin kapsamı ve uygulanma koşulları hakkında hangi bilgi doğrudur?**",
+  "dogru": [
+   "Çocuk hükümlüler de kapsamdadır, şartlar suç türleri gözetilerek yönetmelikle belirlenir."
+  ],
+  "yanlis": [
+   "Çocuk hükümlüler de kapsamdadır, şartlar kurumların kendi idare ve gözlem kurulu kararlarıyla belirlenir.",
+   "Çocuk hükümlüler kapsam dışındadır, şartlar suç türleri gözetilerek yönetmelikle belirlenir.",
+   "Çocuk hükümlüler de kapsamdadır, yararlanma şartlarını her hükümlü için infaz hâkimi düzenler.",
+   "Çocuk hükümlüler kapsam dışındadır, yararlanma koşulları Bakanlık genelgesiyle düzenlenir."
+  ],
+  "aciklama": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun’un 51. maddesi teşvik sistemini çocuk hükümlülere de açar. Suç türlerini gözeten düzenleme yönetmelikle yapılır. Kurumun bireysel değerlendirme yapması, ödüle hak kazanma koşullarını serbestçe belirleyebileceği anlamına gelmez.",
+  "kaynak": "5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5275&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(1) Hükümlüler, kurum içindeki veya dışındaki genel durumları, eğitim ve iyileştirme faaliyetlerine etkin katılımları, kurum düzenine karşı tutumları ve kendilerine verilen işlerdeki gayretleri dikkate alınarak teşvik esaslı ödüllerden yararlandırılabilirler. (2) Bu madde hükümleri, çocuk hükümlüler için de geçerlidir. (4) Ödüllendirme sisteminin usul ve esasları ile bu ödüllerden yararlanmanın kapsam ve şartları, suç türleri dikkate alınarak yönetmelikle belirlenir.",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "kapsam-disi",
+  "kaynakSoruIds": [
+   "KS:86586"
   ],
   "kaynakHavuzlari": [
    "kamusinav_sorular.txt"

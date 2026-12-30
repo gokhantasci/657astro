@@ -70271,7 +70271,8 @@
     "aciklama": "İlgili madde: İYUK m.17/5.\nHükmün özü: Duruşma davetiyeleri duruşma gününden en az otuz gün önce taraflara gönderilir.\nNeden doğru: Doğru seçenek, duruşma davetiyesinin gönderilmesi gereken asgari süreyi doğru vermektedir.\nNerede karışır: Bu süre cevap süresi olan otuz günle aynı sayıdır; fakat konu farklıdır: biri cevap süresi, diğeri duruşma davetiyesi süresidir.\nAklında kalsın: Duruşma davetiyesi en az 30 gün önce gönderilir.",
     "guven": 100,
     "kaynakSoruIds": [
-      "20091"
+      "20091",
+      "85969"
     ],
     "kaynakHavuzlari": [
       "kamusinav_sorular.txt",
@@ -70312,7 +70313,13 @@
       "Genel ahlak veya kamu güvenliği gerekçesi bulunmasa da tarafların ortak yazılı talebi gizlilik kararı için yeterlidir."
     ],
     "aciklama": "İlgili madde: İYUK m.18/1.\nHükmün özü: Duruşmalar açık yapılır. Genel ahlak veya kamu güvenliği gerekli kılıyorsa görevli daire veya mahkeme kararıyla duruşmanın bir kısmı veya tamamı gizli yapılabilir.\nNeden doğru: Doğru seçenek, duruşmanın açıklığı kuralını ve gizlilik istisnasını doğru göstermektedir.\nNerede karışır: Gizlilik tarafların isteğiyle otomatik doğmaz; genel ahlak veya kamu güvenliği gerekçesi ve mahkeme/daire kararı gerekir.\nAklında kalsın: Duruşma açık; genel ahlak/kamu güvenliği varsa gizlilik mümkündür.",
-    "guven": 97
+    "guven": 97,
+    "kaynakSoruIds": [
+      "85974"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-04204",
@@ -70388,7 +70395,11 @@
       "35246"
     ],
     "kaynakHavuzlari": [
-      "sorular.txt"
+      "sorular.txt",
+      "kamusinav_sorular.txt"
+    ],
+    "kaynakSoruIds": [
+      "85973"
     ]
   },
   {
@@ -70423,7 +70434,13 @@
     "aciklama": "<b>İlgili madde:</b> İYUK m.18/3.<br><b>Hükmün özü:</b> Duruşmaya taraflardan yalnız biri gelirse onun açıklamaları dinlenir. Hiçbiri gelmezse duruşma açılmaz ve inceleme evrak üzerinden yapılır.<br><b>Neden doğru:</b> C seçeneği tarafların duruşmaya gelmemesi hâlindeki iki farklı sonucu doğru vermektedir.<br><b>Nerede karışır:</b> Tarafların gelmemesi davanın kendiliğinden reddi veya kabulü sonucunu doğurmaz; inceleme evrak üzerinden sürebilir.<br><b>Aklında kalsın:</b> Bir taraf gelirse dinlenir; kimse gelmezse evrak üzerinden inceleme.",
     "guven": 95,
     "pasif": false,
-    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi"
+    "denetimDurumu": "master-cevap-ve-cozumle-dogrulandi",
+    "kaynakSoruIds": [
+      "85971"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-04207",
@@ -70455,7 +70472,13 @@
       "Danıştay duruşmalarında önce taraflara son sözleri sorulur; savcı yazılı düşüncesini karar aşamasında sunar."
     ],
     "aciklama": "İlgili madde: İYUK m.18/4.\nHükmün özü: Danıştayda görülen davaların duruşmalarında savcının bulunması şarttır. Savcı yazılı düşüncesini açıklar ve sonra taraflara son sözleri sorulur.\nNeden doğru: Doğru seçenek, Danıştay duruşmasında savcının konumunu doğru göstermektedir.\nNerede karışır: Savcının yazılı düşüncesi ile tarafların son sözleri sıralaması sınavda karıştırılabilir.\nAklında kalsın: Danıştay duruşmasında savcı bulunur, düşüncesini açıklar, sonra taraflara son söz sorulur.",
-    "guven": 100
+    "guven": 100,
+    "kaynakSoruIds": [
+      "85972"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-04208",
@@ -70652,7 +70675,13 @@
     "guven": 70,
     "pasif": true,
     "pasifNeden": "sistemde-tekrar",
-    "denetimDurumu": "ayni-kok:2577-birincibolum-0100-bc98f462"
+    "denetimDurumu": "ayni-kok:2577-birincibolum-0100-bc98f462",
+    "kaynakSoruIds": [
+      "85977"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-04214",
@@ -70684,7 +70713,13 @@
       "İlk inceleme sonunda verilen dilekçe reddi kararlarına karşı yapılan başvurularda"
     ],
     "aciklama": "İlgili madde: İYUK m.20/A.\nHükmün özü: İvedi yargılama usulü, kanunda sınırlı sayılan bazı işlemlerden doğan uyuşmazlıklarda uygulanır; örneğin ihaleden yasaklama hariç ihale işlemleri, acele kamulaştırma, özelleştirme, turizm teşvik, ÇED sonucu kararları ve 6306 sayılı Kanun kapsamındaki Cumhurbaşkanı kararları.\nNeden doğru: Doğru seçenek, ivedi yargılama usulünün uygulanacağı işlem gruplarını doğru vermektedir.\nNerede karışır: Her idari dava ivedi yargılama usulüne tabi değildir; bu usul yalnız kanunda sayılan özel uyuşmazlıklarda uygulanır.\nAklında kalsın: İvedi yargılama özel ve hızlı usuldür; her idari davaya uygulanmaz.",
-    "guven": 97
+    "guven": 97,
+    "kaynakSoruIds": [
+      "85983"
+    ],
+    "kaynakHavuzlari": [
+      "kamusinav_sorular.txt"
+    ]
   },
   {
     "id": "eh-adl-04215",

@@ -3901,5 +3901,201 @@
   "pasif": true,
   "pasifNeden": "guven-esigi-altinda",
   "guven": 72
+ },
+ {
+  "id": "akt-4734-0095",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "4734 sayılı Kamu İhale Kanunu m. 13",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "13"
+   }
+  ],
+  "soru": "Bir yapım işinin ön ilan taslağında ihalenin yapılacağı yer yazılıdır. İnşaatın hangi ilçede yapılacağı ve kullanılacak yapı tekniği ise yalnız proje dosyasında gösterilmiştir.\n\n**4734 sayılı Kamu İhale Kanunu’na göre bu iki bilgi yönünden ön ilan taslağına ne eklenmelidir?**",
+  "dogru": [
+   "İşin yapılacağı yer ve yapı tekniği"
+  ],
+  "yanlis": [
+   "İşin yapılacağı yer ile yer teslim tarihi",
+   "Yapı tekniği ile kesin kabul tarihi",
+   "İhalenin yapılacağı salon ile teklif saati",
+   "Yapı ruhsatının tarihi ile ihale kayıt numarası"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 13. maddesi yapım işinin yerini ve yapı tekniğini ön ilanda zorunlu bilgiler arasında sayar. İhalenin yapıldığı salon, inşaatın yürütüleceği yeri göstermez. Bu iki yer farklı olabileceğinden ihale adresini yazmakla eksiklik giderilemez.",
+  "kaynak": "4734 sayılı Kamu İhale Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek fıkra: 20/11/2008-5812/5 md.) Ön ilanda aşağıdaki hususların belirtilmesi zorunludur:\na) İdarenin adı, adresi, telefon ve faks numarası ile elektronik posta adresi.\nb) İhalenin adı, niteliği, türü ile mal ve hizmet alımlarında kalemler ve tahmini miktarlar, yapım işlerinde ise işin yapılacağı yer, yapı tekniği ve ihtiyaç programına göre tahmin edilen fiziki miktarı veya kapsamı.\nc) Çerçeve anlaşma yapılıp yapılmayacağı.\nd) İhalenin yapılacağı yer.\ne) İhale ilanının yılın hangi çeyreğinde yayımlanacağı.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86627"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-4734-0096",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "4734 sayılı Kamu İhale Kanunu m. 13, 19",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "13"
+   },
+   {
+    "kanun": "4734",
+    "madde": "19"
+   }
+  ],
+  "soru": "İdare, ön ilan verdiği bir alım için ihaleye çıkmaya karar vermiştir. Ön yeterlik sonucunda bir davet listesi oluşturmak istememekte, teklif verme imkânını bütün isteklilere tanımayı planlamaktadır.\n\n**4734 sayılı Kamu İhale Kanunu’na göre idare hangi usulü seçmelidir?**",
+  "dogru": [
+   "Açık ihale usulünü"
+  ],
+  "yanlis": [
+   "Pazarlık usulünü",
+   "Belli istekliler arasında ihale usulünü",
+   "Doğrudan temin yöntemini",
+   "Tasarım yarışması yöntemini"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 13. maddesi ön ilandan sonra ihale yapılacaksa seçimi açık ihale ile belli istekliler arasındaki ihaleyle sınırlar. 19. madde uyarınca teklif verme olanağını herkese açan seçenek açık ihaledir. Ön ilan verilmesi tek başına davetli usulü zorunlu kılmaz.",
+  "kaynak": "4734 sayılı Kamu İhale Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek fıkra: 20/11/2008-5812/5 md.) Ön ilan yapılan hallerde ihalenin açık ihale veya belli istekliler arasında ihale usullerinden biriyle gerçekleştirilmesi zorunludur.\nMadde 19 – Açık ihale usulü, bütün isteklilerin teklif verebildiği usuldür.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86628"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-4734-0097",
+  "kanun": "4734",
+  "bolum": "4734:kamu-ihale",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "4734 sayılı Kamu İhale Kanunu m. 13",
+  "maddeler": [
+   {
+    "kanun": "4734",
+    "madde": "13"
+   }
+  ],
+  "soru": "Eşik değeri aşan bir ihalede idare, ön ilandan 35 gün sonra ihale ilanını yayımlamayı ve yalnız ön ilana dayanarak kırk günlük ilan süresini kısaltmayı planlamaktadır.\n\n**4734 sayılı Kamu İhale Kanunu’na göre süre indiriminden yararlanmak için ilan __en az__ kaç gün daha ertelenmeli ve ilan süresi __en az__ kaç gün olmalıdır?**",
+  "dogru": [
+   "5 gün erteleme, 24 gün ilan süresi"
+  ],
+  "yanlis": [
+   "5 gün erteleme, 20 gün ilan süresi",
+   "10 gün erteleme, 24 gün ilan süresi",
+   "4 gün erteleme, 30 gün ilan süresi",
+   "7 gün erteleme, 28 gün ilan süresi"
+  ],
+  "aciklama": "4734 sayılı Kamu İhale Kanunu’nun 13. maddesi indirim için ön ilanla ihale ilanı arasında en az kırk gün bırakılmasını ister. Geçen 35 güne 5 gün eklemek yeterlidir. İndirimli ilan süresi ise 24 güne kadar inebilir, bu süre iki duyuru arasındaki bekleme süresiyle karıştırılmamalıdır.",
+  "kaynak": "4734 sayılı Kamu İhale Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "(Ek fıkra: 20/11/2008-5812/5 md.) İdareler, yaklaşık maliyeti 8 inci maddede belirtilen eşik değerlere eşit veya bu değerleri aşan ihaleler için Kamu İhale Bülteninde ön ilan yapabilirler. Uluslararası ilan yapılan haller dahil ön ilan yapılması halinde kırk günlük ilan ve davet süresi yirmidört güne kadar indirilebilir.\n(Ek fıkra: 20/11/2008-5812/5 md.) Ön ilan yapılan hallerde, dördüncü fıkrada belirtilen süre indiriminden faydalanılabilmesi için ihale ilanının ön ilan tarihinden itibaren en az kırk gün sonra yayımlanması gerekir. Ön ilan yapılmış olması idareye ihale yapma yükümlülüğü getirmez.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4734.json",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
+ },
+ {
+  "id": "akt-4734-0098",
+  "kanun": "4734",
+  "bolum": "4735:ihale-sozlesme",
+  "seviye": "orta",
+  "tur": "vaka",
+  "surum": "2026-12-30",
+  "madde": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m. 5",
+  "maddeler": [
+   {
+    "kanun": "4735",
+    "madde": "5"
+   }
+  ],
+  "soru": "Bir idare, hizmet alımı ile yapım işi için iki ayrı sözleşme hazırlamaktadır. Her iki sektörde de sözleşme metnini isteklilerin hazırlaması alışılmış bir uygulamadır. İdare, Kamu İhale Kurumunun uygun görüşünü alarak bu metinleri kullanmak istemektedir.\n\n**4735 sayılı Kamu İhale Sözleşmeleri Kanunu’na göre tip sözleşme esasından ayrılma imkânı bu iki iş için nasıl uygulanır?**",
+  "dogru": [
+   "Hizmette kullanılabilir, yapımda tip sözleşme esas alınır."
+  ],
+  "yanlis": [
+   "Yapımda kullanılabilir, hizmette tip sözleşme esas alınır.",
+   "İki işte de Kurumun uygun görüşüyle bu metinler kullanılabilir.",
+   "İki işte de ancak ihale komisyonu onaylarsa bu metinler kullanılabilir.",
+   "Hizmette de yapımda da tip sözleşmeden ayrılamaz."
+  ],
+  "aciklama": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu’nun 5. maddesi uygulamada birlik için tip sözleşmeleri esas alır. İsteklilerin hazırlaması alışılmış metinlere Kurumun uygun görüşüyle tanınan istisna mal ve hizmet alımlarını kapsar. Yapım sektöründe aynı alışkanlığın bulunması istisnayı genişletmez.",
+  "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 5 – Bu Kanunun uygulanmasında uygulama birliğini sağlamak üzere mal veya hizmet alımları ile yapım işlerine ilişkin Tip Sözleşmeler Resmi Gazetede yayımlanır.\n(Değişik ikinci fıkra: 20/11/2008-5812/31 md.) İdarelerce yapılacak sözleşmeler Tip Sözleşme hükümleri esas alınarak düzenlenir. Mal ve hizmet alımlarında, Kurumun uygun görüşü alınmak kaydıyla istekliler tarafından hazırlanması mutat olan sözleşmeler kullanılabilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+  "kaynakTuru": "eski-havuz-aktarim",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor",
+  "kaynakSoruIds": [
+   "KS:86631"
+  ],
+  "kaynakHavuzlari": [
+   "kamusinav_sorular.txt"
+  ]
+ },
+ {
+  "id": "akt-4734-0099",
+  "kanun": "4734",
+  "bolum": "4735:ihale-sozlesme",
+  "seviye": "orta",
+  "tur": "capraz-madde",
+  "surum": "2026-12-30",
+  "madde": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu m. 20, 22",
+  "maddeler": [
+   {
+    "kanun": "4735",
+    "madde": "20"
+   },
+   {
+    "kanun": "4735",
+    "madde": "22"
+   }
+  ],
+  "soru": "Yüklenicinin sözleşmenin uygulanması sırasında yasak bir davranışta bulunduğu tespit edilmiştir. İdare henüz fesih kararı almamıştır.\n\n**4735 sayılı Kamu İhale Sözleşmeleri Kanunu’na göre tespiti izleyen karar süresi ile kararı izleyen bildirim süresi __sırasıyla__ kaç gündür?**",
+  "dogru": [
+   "7 gün ve 5 gün"
+  ],
+  "yanlis": [
+   "5 gün ve 7 gün",
+   "7 gün ve 10 gün",
+   "10 gün ve 5 gün",
+   "5 gün ve 10 gün"
+  ],
+  "aciklama": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu’nun 20. maddesi uygulama sırasındaki yasak davranışı fesih sebebi sayar. 22. maddeye göre tespitten sonra karar için yedi gün, karardan sonra bildirim için beş gün vardır. On günlük ihtar ise işin zamanında veya gereği gibi tamamlanmamasıyla ilgilidir.",
+  "kaynak": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+  "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4735&MevzuatTur=1&MevzuatTertip=5",
+  "mevzuatAlinti": "Madde 20 – Aşağıda belirtilen hallerde idare sözleşmeyi fesheder:\na) Yüklenicinin taahhüdünü ihale dokümanı ve sözleşme hükümlerine uygun olarak yerine getirmemesi veya işi süresinde bitirmemesi üzerine, ihale dokümanında belirlenen oranda gecikme cezası uygulanmak üzere, idarenin en az on gün süreli ve nedenleri açıkça belirtilen ihtarına rağmen aynı durumun devam etmesi,\nb) Sözleşmenin uygulanması sırasında yüklenicinin 25 inci maddede sayılan yasak fiil veya davranışlarda bulunduğunun tespit edilmesi,\nMadde 22 – 19 uncu maddeye göre yüklenicinin fesih talebinin idareye intikali, 20 nci maddenin (a) bendine göre belirlenen sürenin bitimi, 20 nci maddenin (b) bendi ile 21 inci maddeye göre ise tespit tarihi itibariyle sözleşme feshedilmiş sayılır. Bu tarihleri izleyen yedi gün içinde idare tarafından fesih kararı alınır. Bu karar, karar tarihini izleyen beş gün içinde yükleniciye bildirilir.",
+  "mevzuatAlintiKaynak": "public/dosyalar/gys-mevzuat/4735.json",
+  "kaynakTuru": "ozgun",
+  "uretenModel": "gpt-6-codex",
+  "pasif": true,
+  "pasifNeden": "puanlama-bekliyor"
  }
 ]

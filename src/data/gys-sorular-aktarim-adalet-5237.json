@@ -6970,5 +6970,75 @@
     "pasif": true,
     "pasifNeden": "puanlama-bekliyor",
     "mevzuatDegisiklikTarihi": "2025-12-25"
+  },
+  {
+    "id": "akt-adalet-5237-177",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "capraz-madde",
+    "surum": "2026-12-30",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 38, 48",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "38"
+      },
+      {
+        "kanun": "5237",
+        "madde": "48"
+      }
+    ],
+    "soru": "Müebbet hapis gerektiren bir suçun faili, soruşturmada kimliği bilinmeyen azmettirenin ortaya çıkarılmasını sağlamıştır. Mahkeme bu katkı nedeniyle müebbet hapis yerine süreli hapis uygulamaya karar vermiştir.\n\n**5237 sayılı Türk Ceza Kanunu’na göre mahkeme cezayı hangi aralıkta belirleyebilir?**",
+    "dogru": [
+      "15 yıldan 20 yıla kadar"
+    ],
+    "yanlis": [
+      "10 yıldan 15 yıla kadar",
+      "12 yıldan 18 yıla kadar",
+      "18 yıldan 24 yıla kadar",
+      "20 yıldan 25 yıla kadar"
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 48. maddesine göre müebbet hapis ömür boyu sürer. Ancak 38. maddenin üçüncü fıkrası, azmettirenin belirlenmesini sağlayan faile bu ceza yerine 15 ile 20 yıl arasında hapis verilmesine imkân tanır. 20 ile 25 yıllık aralık ağırlaştırılmış müebbet için geçerlidir.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(3) Azmettirenin belli olmaması halinde, kim olduğunun ortaya çıkmasını sağlayan fail veya diğer suç ortağı hakkında ağırlaştırılmış müebbet hapis cezası yerine yirmi yıldan yirmibeş yıla kadar, müebbet hapis cezası yerine onbeş yıldan yirmi yıla kadar hapis cezasına hükmolunabilir. Diğer hallerde verilecek cezada, üçte bir oranında indirim yapılabilir.\nMadde 48 – (1) Müebbet hapis cezası, hükümlünün hayatı boyunca devam eder.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
+  },
+  {
+    "id": "akt-adalet-5237-178",
+    "kanun": "5237",
+    "bolum": "5237:birinci-kitap",
+    "seviye": "orta",
+    "tur": "vaka",
+    "surum": "2026-12-30",
+    "madde": "5237 sayılı Türk Ceza Kanunu m. 38",
+    "maddeler": [
+      {
+        "kanun": "5237",
+        "madde": "38"
+      }
+    ],
+    "soru": "Bir yetişkin, aralarında akrabalık bulunmayan 16 yaşındaki komşusuna suç işleme kararı verdirmiştir. Çocuk suçu tamamlamış, mahkeme de yetişkinin azmettiren olduğunu saptamıştır.\n\n**5237 sayılı Türk Ceza Kanunu’na göre azmettirenin cezası belirlenirken çocuğun yaşı nasıl dikkate alınır?**",
+    "dogru": [
+      "Ceza üçte birden yarısına kadar artırılır."
+    ],
+    "yanlis": [
+      "Ceza altıda birden üçte birine kadar artırılır.",
+      "Ceza yarısından bir katına kadar artırılır.",
+      "Akrabalık bağı bulunmadığı için temel ceza korunur.",
+      "Nüfuz kullanımı kanıtlanırsa ceza dörtte bir artırılır."
+    ],
+    "aciklama": "5237 sayılı Türk Ceza Kanunu’nun 38. maddesinin ikinci fıkrası çocuk azmettirildiğinde cezanın üçte bir ile yarı arasında artırılmasını gerektirir. Çocuğun azmettirenin altsoyu olması aranmaz. Bu yüzden komşuluk ilişkisi artırımın önüne geçmez.",
+    "kaynak": "5237 sayılı Türk Ceza Kanunu",
+    "mevzuatUrl": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+    "mevzuatAlinti": "(2) Üstsoy ve altsoy ilişkisinden doğan nüfuz kullanılmak suretiyle suça azmettirme halinde, azmettirenin cezası üçte birden yarısına kadar artırılır. Çocukların suça azmettirilmesi halinde, bu fıkra hükmüne göre cezanın artırılabilmesi için üstsoy ve altsoy ilişkisinin varlığı aranmaz.",
+    "kaynakTuru": "ozgun",
+    "uretenModel": "gpt-6-codex",
+    "pasif": true,
+    "pasifNeden": "puanlama-bekliyor"
   }
 ]

@@ -4,9 +4,51 @@
 
 Bu dosya, bir ajanın yarım bıraktığı GYS işini başka bir ajanın kaldığı yerden sürdürebilmesi için tutulur.
 Sayılar için önce `docs/gys-durum.md` (otomatik üretilir), ayrıntı ve karar için bu dosya okunur.
-Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
+Son güncelleme: 2026-12-30 (Adalet, harcırah ve disiplin)
 
 ## 1. Eklendi (aktif, güven ≥ 85)
+
+- 30.12.2026 · Üç harcırah sorusu yeniden yazılıp pasife alındı. 18.410 etkin, 21.065 pasif soru var.
+
+- 30.12.2026 · Etkin paket değişmedi. 18.413 etkin, 21.059 pasif soru var.
+
+- 30.12.2026 · 18.413 etkin ve 21.057 pasif soru var. Etkin paket değişmedi.
+
+- 30.12.2026 · Etkin sayı değişmedi. 18.413 etkin, 21.052 pasif kayıt var.
+
+- 30.12.2026 · md-0851 yeniden yazılıp pasife alındı. 18.413 etkin, 21.048 pasif kayıt var.
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. 21.039 soru pasif.
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. 21.026 soru pasif.
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. 21.019 soru pasif.
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. 21.013 soru pasif.
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. 21.008 soru pasif.
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. 21.003 soru pasif.
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. Pasif toplam 20.998 oldu.
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. gys-sorular-eh-yazi-isleri.json içinde 10 mevcut soruya 11 kaynak bağlantısı eklendi.
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. gys-sorular-eh-yazi-isleri.json içinde 11 mevcut soruya kaynak bağlantısı eklendi.
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. gys-sorular-eh-yazi-isleri.json içinde 15 mevcut soruya kaynak bağlantısı eklendi.
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. Dört mevcut İYUK sorusuna arşiv bağlantısı eklendi.
+
+- 30.12.2026 · Etkin toplam 18.414 olarak kaldı. Altı arşiv kaydı beş mevcut soruyla eşleştirildi.
+
+- 30.12.2026 · KS 85967–85995 sonrasında 18.414 etkin soru korundu. Mevcut sekiz soruya kaynak bağlantısı eklendi.
+
+- 30.12.2026 · Birleşmeyle gelen 361 etkin Adalet sorusu pakete yansıdı. Etkin toplam 18.414. Bu turda etkinleştirme yapılmadı.
+
+- 30.12.2026 · KS 85927–85946 incelemesinden sonra etkin sayı 18.053 olarak kaldı.
+
+- 29.12.2026 · KS 85907–85926 incelemesinden sonra etkin sayı 18.053 olarak kaldı.
 
 - 29.12.2026 · KS 85887–85906 incelemesinden sonra etkin sayı 18.053 olarak kaldı.
 
@@ -200,6 +242,48 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 
 ## 2. Karantina (pasif tutuldu, yayına girmez)
 
+- 30.12.2026 · [KS 86641–86653 ve 2596–2597](gys-daimi/2026-12-30-harcirah-disiplin-86641-86653.md) için 15 eski soru puanlandı. 126 harcırah kaydı taşındı. Üç ekleme ve yedi yeniden yazım pasif.
+
+- 30.12.2026 · [KS 86632–86640](gys-daimi/2026-12-30-ihale-mali-tebligat-86632-86640.md) içinde dokuz soru puanlandı. 29 pasif ihale kaydının kapsamı düzeltildi. İki yeni soru ve beş yeniden yazım pasif.
+
+- 30.12.2026 · [KS 86608–86631](gys-daimi/2026-12-30-cte-ihale-86608-86631.md) kapsamında 23 arşiv sorusu puanlandı. Beş ekleme ve dört yeniden yazım pasif. KS 86605–86607 teyit edildi.
+
+- 30.12.2026 · [KS 86589–86607](gys-daimi/2026-12-30-cte-cmk-tck-86589-86607.md) için 19 arşiv sorusu puanlandı. Dört yeni vaka ve dört yeniden yazım pasif.
+
+- 30.12.2026 · [KS 86453–86588](gys-daimi/2026-12-30-bam-cte-86453-86588.md) içinde 13 soru puanlandı. Sekiz yeni vaka ve iki düzeltme pasif. 5275 kayıtlarından 053–055 kapsam dışı.
+
+- 30.12.2026 · [KS 86433–86452](gys-daimi/2026-12-30-bam-hukuk-86433-86452.md) aralığında 20 soru puanlandı. 19 kaynak 12 vakada işlendi, biri st-p3-003 ile eşleşti. Bir özgün vaka eklendi.
+
+- 30.12.2026 · [KS 86281–86432](gys-daimi/2026-12-30-anayasa-bam-86281-86432.md) aralığında 11 ayrı soru puanlandı, 50 tekrar eşleştirildi. 91 yangın yönetmeliği kaydı kapsam dışında kaldı. Altı uyarlama ve bir özgün vaka eklendi.
+
+- 30.12.2026 · [KS 86269–86280](gys-daimi/2026-12-30-anayasa-86269-86280.md) aralığında 12 arşiv sorusu puanlandı. Yedi mevcut soruya kaynak eklendi, beş uyarlama ve bir özgün vaka üretildi.
+
+- 30.12.2026 · [KS 86257–86268](gys-daimi/2026-12-30-anayasa-86257-86268.md) aralığında 12 arşiv sorusu puanlandı. Yedi mevcut soruya kaynak eklendi, dört uyarlama ve bir özgün vaka üretildi. Kamulaştırma sorusu aynı kimlikle yenilendi.
+
+- 30.12.2026 · [KS 86245–86256](gys-daimi/2026-12-30-anayasa-86245-86256.md) aralığında 12 arşiv sorusu puanlandı. Sekiz bağlantı, dört uyarlama ve bir özgün vaka eklendi.
+
+- 30.12.2026 · [UYAP ve Anayasa incelemesi](gys-daimi/2026-12-30-uyap-anayasa-86116-86244.md) kapsamında 12 arşiv sorusu puanlandı. Sekiz bağlantı, dört uyarlama ve bir özgün vaka eklendi. KS 86118–86234 Belediye Kanunu grubudur, Adalet havuzuna alınmadı.
+
+- 30.12.2026 · [KS 86096–86115](gys-daimi/2026-12-30-uyap-86096-86115.md) aralığında 20 kayıt puanlandı. 12 yeni kaynak bağlantısı eklendi, iki bağlantı korundu. Altı kaynak beş vakaya dönüştürüldü. Bir özgün karşı oy sorusu eklendi.
+
+- 30.12.2026 · [KS 86076–86095](gys-daimi/2026-12-30-yazi-isleri-86076-86095.md) aralığındaki 20 arşiv kaydı puanlandı. Adlî ve idari yazı işleri aktarım dosyalarında altı uyarlama ve iki özgün vaka pasif.
+
+- 30.12.2026 · [KS 86056–86075](gys-daimi/2026-12-30-adli-yazi-86056-86075.md) aralığındaki 20 arşiv kaydı puanlandı. gys-sorular-aktarim-adli-yazi.json içinde beş uyarlama ve iki özgün vaka pasif.
+
+- 30.12.2026 · [KS 86036–86055](gys-daimi/2026-12-30-adli-yazi-86036-86055.md) aralığındaki 20 arşiv kaydı puanlandı. gys-sorular-aktarim-adli-yazi.json içinde iki uyarlama ve beş özgün vaka pasif.
+
+- 30.12.2026 · [KS 86017–86035](gys-daimi/2026-12-30-2577-86017-86035.md) aralığındaki 19 arşiv kaydı puanlandı. Yedi uyarlama ve iki özgün vaka pasif.
+
+- 30.12.2026 · [KS 85996–86016](gys-daimi/2026-12-30-2577-85996-86016.md) aralığında 20 arşiv kaydı puanlandı. KS 86000 kaynakta yok. Altı uyarlama ve iki özgün vaka pasif.
+
+- 30.12.2026 · [KS 85967–85987](gys-daimi/2026-12-30-2577-85967-85987.md) ve [KS 85988–85995](gys-daimi/2026-12-30-2577-85988-85995.md) için 28 arşiv kaydı puanlandı. KS 85976 kaynakta yok. Sekiz uyarlama ve üç özgün vaka pasif.
+
+- 30.12.2026 · [KS 85947–85966 incelemesi](gys-daimi/2026-12-30-2577-85947-85966.md) tamamlandı. Beş uyarlama ve üç özgün vaka pasif eklendi. Altı arşiv kimliği mevcut sorulara bağlandı.
+
+- 30.12.2026 · [KS 85927–85946 incelemesi](gys-daimi/2026-12-30-2577-85927-85946.md) tamamlandı. Dört uyarlama ve dört özgün vaka pasif eklendi. KS 85927 mevcut pasif akt-hat-2577-0006 ile eşleştirildi.
+
+- 29.12.2026 · [KS 85907–85926 incelemesi](gys-daimi/2026-12-29-2577-85907-85926.md) tamamlandı. Üç bağlantı korundu. Üç kaynak mevcut pasif sorulara bağlandı. Dokuz uyarlama ve iki özgün vaka pasif.
+
 - 29.12.2026 · [KS 85887–85906 incelemesi](gys-daimi/2026-12-29-5302-2577-85887-85906.md) tamamlandı. Altı bağlantı korundu. On dört kaynaktan on bir uyarlama ve ayrıca üç özgün vaka pasif.
 
 - 29.12.2026 · [KS 85866–85886 incelemesi](gys-daimi/2026-12-29-5302-85866-85886.md) tamamlandı. Üç bağlantı korundu. On sekiz kaynaktan on bir uyarlama ve ayrıca iki özgün vaka pasif.
@@ -384,6 +468,48 @@ Son güncelleme: 2026-12-28 (Adalet İcra, ÜDS, CTE ve Anayasa)
 Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif yapılır. Doğrulanamayan kayıt pasif kalır ve `pasifNeden` boş bırakılmaz.
 
 ## 3. Bekleyen (işlenmedi)
+
+- 30.12.2026 · KS 86654 ortak derslerle devam et. 86682’de 5275 başlıyor. 15 harcırah kaydı, 86647 genelgesi, 86611 tanımı ve 86553–86580 bekliyor.
+
+- 30.12.2026 · KS 86641 sosyal güvenlik prim borcu belgesinden devam et. 2596 ve 2597 karma öncülleri, KS 86611 geniş tanımı ve 86553–86580 ortak dersleri bekliyor.
+
+- 30.12.2026 · KS 86632 ile 5018’den devam et. 86624 arşivde yok. 86611 geniş tanım, 86553–86580 ortak dersler ve 657 disiplin altında kalan 4735 kayıtları incelenecek.
+
+- 30.12.2026 · KS 86608 mazeret izinleriyle devam et. 86605–86607 resmî metin, 86553–86580 ortak ders incelemesi bekliyor. Sekiz soru farklı model tarafından incelenecek.
+
+- 30.12.2026 · KS 86589 ile infaz yönetmeliğinden devam et. KS 86553–86580 ortak ders incelemesi bekliyor. BAM 0037–0040, CTE 5275 052 ve md-0851–0852 bağımsız inceleme bekliyor.
+
+- 30.12.2026 · KS 86453 ile kanun yoluna başvurudan devam et. akt-adli-yazi-bam-0024–0036 farklı sağlayıcı incelemesi bekliyor.
+
+- 30.12.2026 · KS 86433 ile hukuk dairesi istinabe kaydından devam et. akt-anayasa-0036–0037 ve akt-adli-yazi-bam-0019–0023 farklı sağlayıcı incelemesi bekliyor.
+
+- 30.12.2026 · KS 86281 ile ispat hakkından devam et. akt-anayasa-0030–0035 farklı sağlayıcı incelemesi bekliyor.
+
+- 30.12.2026 · KS 86269 ile Cumhurbaşkanının cezai sorumluluğundan devam et. akt-anayasa-0003 ve 0025–0029 farklı sağlayıcı incelemesi bekliyor.
+
+- 30.12.2026 · KS 86257 ile hakların sınırlanmasından devam et. akt-anayasa-0020–0024 farklı sağlayıcı incelemesi bekliyor. 0024 için sermaye oranı hesabı inceleme notunda.
+
+- 30.12.2026 · KS 86245 ile vatandaşlık sorularından devam et. akt-anayasa-0015–0019 farklı sağlayıcı incelemesi bekliyor.
+
+- 30.12.2026 · KS 86116 ile devam et. akt-idari-yazi-bim-0005–0010 farklı sağlayıcı incelemesi bekliyor.
+
+- 30.12.2026 · KS 86096 ile bölge idare mahkemesi komisyon kararlarından devam et. akt-adli-yazi-bam-0015–0018 ve akt-idari-yazi-bim-0001–0004 farklı sağlayıcı incelemesi bekliyor.
+
+- 30.12.2026 · KS 86076 ile icra kâtipliği sınavlarından devam et. akt-adli-yazi-bam-0008–0014 farklı sağlayıcı incelemesi bekliyor.
+
+- 30.12.2026 · KS 86056 ile adalet komisyonunun görevlerinden devam et. akt-adli-yazi-bam-0001–0007 farklı sağlayıcı incelemesi bekliyor.
+
+- 30.12.2026 · KS 86036 ile bölge adliye mahkemesi adalet komisyonu yazı işleri kayıtlarından devam et. akt-2577-iyuk-0112–0120 farklı sağlayıcı incelemesi bekliyor.
+
+- 30.12.2026 · KS 86017 ile devam et. akt-2577-iyuk-0104–0111 farklı sağlayıcı incelemesi bekliyor. 0104 için biçim motoru düşük sözcük eşleşmesi bildirdi. Sınıf bilgisi ve amire teslim m. 20/C f. 2–3 ile birlikte kontrol edilmeli.
+
+- 30.12.2026 · KS 85996 ile devam et. akt-2577-iyuk-0093–0103 farklı sağlayıcı incelemesi bekliyor.
+
+- 30.12.2026 · KS 85967 ile devam et. akt-2577-iyuk-0085–0092 farklı sağlayıcı incelemesi bekliyor.
+
+- 30.12.2026 · KS 85947 ile devam et. akt-2577-iyuk-0077–0084 farklı sağlayıcı incelemesi bekliyor.
+
+- 29.12.2026 · KS 85927 ile devam et. Önce akt-2577-iyuk-0073 ile karşılaştır. akt-2577-iyuk-0066–0076 farklı sağlayıcı incelemesi bekliyor.
 
 - 29.12.2026 · KS 85907 ile devam et. akt-5302-088–099 ve akt-2577-iyuk-0064–0065 farklı sağlayıcı incelemesi bekliyor.
 
@@ -576,6 +702,48 @@ Karantina kuralı: bir kayıt **yalnızca kaynağı doğrulandığında** aktif 
 - **Kapsam dışı:** 125 kategori, 69.396 kimlik (SGK 5510, muhasebe yönetmelikleri, 4 sayılı CBK, sözel mantık, genel kültür, MEB, İçişleri, ihale genel tebliği vb.). Müfredatta olmadıkları için K17 gereği aktif havuza alınmaz; başka bir sınav ailesi eklenirse yeniden değerlendirilir.
 
 ## 4. Testler (son koşu: temel veri doğrulamaları geçti)
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve genel doğrulama hataları değişmedi. Merkezi denetim bağlantısı kurulamadı, alternatif araç onay gerektirdi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve genel doğrulama hataları değişmedi. Merkezi denetim bağlantısı kurulamadı, alternatif araç onay gerektirdi.
+
+- 30.12.2026 · 86 test ve 8 ek kontrol geçti. Paket eşleşti. 845 kapsam ihlali ve genel doğrulama hataları değişmedi. Merkezi denetim bağlantısı kurulamadı, alternatif araç onay gerektirdi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve genel doğrulama hataları değişmedi. Merkezi denetim API erişimi kurulamadı, alternatif araç onay gerektirdi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve gys-dogrula hataları sürüyor. Merkezi denetim API bağlantısı kurulamadı, panel aracı onay gerektirdi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve gys-dogrula hata çıktısı önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve gys-dogrula hata çıktısı önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve gys-dogrula hata çıktısı önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve gys-dogrula hata çıktısı önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve gys-dogrula hata çıktısı önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. 845 kapsam ihlali ve gys-dogrula çıktısı önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları önceki turla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Birleşmeden sonra paket ve iki durum dosyası yeniden üretildi. İkinci üretimde üç dosyanın da içeriği değişmedi. 86 test ve 8 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları tur başıyla aynı. Merkezi denetime erişilemedi.
+
+- 30.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları değişmedi. Yerel kurallar.mjs eksik olduğu için ortak biçim motoru doğrudan çalıştırıldı. Merkezi denetime erişilemedi.
+
+- 29.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları değişmedi. Yerel kurallar.mjs eksik olduğu için ortak biçim motoru doğrudan çalıştırıldı. Merkezi denetime erişilemedi.
 
 - 29.12.2026 · Paket eşleşti. 86 test ve 7 ek kontrol geçti. Kapsam denetimi (845 ihlal) ve gys-dogrula hata çıktıları değişmedi. Yerel kurallar.mjs eksik olduğu için ortak biçim motoru doğrudan çalıştırıldı. Merkezi denetime erişilemedi.
 
