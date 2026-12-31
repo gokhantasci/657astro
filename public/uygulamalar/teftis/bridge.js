@@ -6,10 +6,13 @@
  // Kaynak motorların HTML ile çizdiği hücrelerde dosya içeriği kod olamaz.
  const handlers={"document.getElementById('excelInput').click()":'excel-pick','openToplamModal()':'toplam','cellClickHandler(this)':'cell','window.kesinlestirmeExportToExcel()':'infaz-excel'};
  let cleaning=false;
- const clean=value=>{if(cleaning)return value;cleaning=true;try{return DOMPurify.sanitize(String(value??'').replace(/\sonclick="([^"]*)"/gi,(_,code)=>handlers[code]?' data-teftis-action="'+handlers[code]+'"':''),{FORBID_TAGS:['script','iframe','object','embed','style','link','meta','img','svg','math'],ADD_ATTR:['target','download'],RETURN_TRUSTED_TYPE:false});}finally{cleaning=false;}};
+ // Tablo parçaları tablo içinde temizlenir; yoksa <tr> ve <td> atılır, değerler düz yazı olarak dökülür.
+ const tablo=['<table><tbody>','</tbody></table>','tbody'],sarmal={TABLE:['<table>','</table>','table'],THEAD:tablo,TBODY:tablo,TFOOT:tablo,TR:['<table><tbody><tr>','</tr></tbody></table>','tr']};
+ const ayar={FORBID_TAGS:['script','iframe','object','embed','style','link','meta','img','svg','math'],ADD_ATTR:['target','download'],RETURN_TRUSTED_TYPE:false};
+ const clean=(value,etiket)=>{if(cleaning)return value;cleaning=true;try{const ham=String(value??'').replace(/\sonclick="([^"]*)"/gi,(_,code)=>handlers[code]?' data-teftis-action="'+handlers[code]+'"':''),w=sarmal[etiket];return w?DOMPurify.sanitize(w[0]+ham+w[1],{...ayar,RETURN_DOM:true}).querySelector(w[2])?.innerHTML??'':DOMPurify.sanitize(ham,ayar);}finally{cleaning=false;}};
  const inner=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
- Object.defineProperty(Element.prototype,'innerHTML',{...inner,set(value){inner.set.call(this,clean(value));}});
- const adjacent=Element.prototype.insertAdjacentHTML;Element.prototype.insertAdjacentHTML=function(position,value){return adjacent.call(this,position,clean(value));};
+ Object.defineProperty(Element.prototype,'innerHTML',{...inner,set(value){inner.set.call(this,clean(value,this.tagName));}});
+ const adjacent=Element.prototype.insertAdjacentHTML;Element.prototype.insertAdjacentHTML=function(position,value){const baglam=/^(beforebegin|afterend)$/i.test(position)?this.parentElement:this;return adjacent.call(this,position,clean(value,baglam?.tagName));};
  const memory=new Map();window.teftisStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,String(v)),removeItem:k=>memory.delete(k)};
  const pending=new Map();let id=0;
  window.fetch=async(url,options={})=>{
