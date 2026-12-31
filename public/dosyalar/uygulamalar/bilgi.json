@@ -1048,6 +1048,14 @@
   ],
   "dolap": [
    {
+    "surum": "1.8.3",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "UYAP otomasyon sihirbazı (deneme): tıklanacak yerleri siz gösterin, Dolap tekrarlasın",
+     "Dosya taraması: Sorgula, Tamam, Dosya Ayrıntı Bilgileri ve Kapat adımları düzeltildi"
+    ]
+   },
+   {
     "surum": "1.8.2",
     "tarih": "2026-12-31",
     "notlar": [
@@ -1195,13 +1203,6 @@
     "tarih": "2026-12-25",
     "notlar": [
      "Kişi adı içeren dilekçe satırı başka dosyalarda öneri olarak çıkmaz"
-    ]
-   },
-   {
-    "surum": "1.6.5",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "İş listesindeki istinaf başvuru dilekçesi safahata yazılır ve İstinaf var notu eklenir"
     ]
    }
   ],
