@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T09:18:28.330Z",
+  "updatedAt": "2026-12-31T11:25:53.018Z",
   "hubVersion": "1.2.7",
   "hubUrl": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.2.7",
   "hubSha256": "3cd251d33f5260e723e37228b4ef5070b15255c0af4bc1cfe2adcb4846335c61",
@@ -115,11 +115,11 @@
       "name": "Dolap",
       "shortCode": "Dl",
       "accent": "#8e1b30",
-      "version": "1.8.3",
+      "version": "1.8.4",
       "fileName": "dolap.exe",
-      "url": "https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.8.3&kaynak=657-baslat",
-      "sha256": "5959862b4b07f399e36746fd621a1176b720930ee8676f22b95fbceeabbadb15",
-      "bytes": 5127680,
+      "url": "https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.8.4&kaynak=657-baslat",
+      "sha256": "c1b1664ef1bd556ab8cf6f5dd5ba636b4bde61b0ff93b4ae99a58192d9c1d883",
+      "bytes": 5131264,
       "description": "Adliye dosya, hatırlatma ve takvim takip aracı. Koyu ve açık tema, canlı 657 tatil/tebligat senkronu, otomatik günlük yedek.",
       "articleUrl": "https://657.com.tr/dolap-adliye-dosya-ve-hatirlatma-uygulamasi/"
     },
@@ -161,6 +161,19 @@
       "bytes": 1815552,
       "description": "UDF ve Word belgelerini dönüştürün, birleştirin veya kişisel verileri maskeleyin. Kopyayı kaydetmeden önce sayfa düzenini kontrol edin.",
       "articleUrl": "https://udf.657.com.tr/"
+    },
+    {
+      "id": "uyap-otomasyon-masaustu-uygulamasi",
+      "name": "UYAP Otomasyon",
+      "shortCode": "UO",
+      "accent": "#8e1b30",
+      "version": "1.0.0",
+      "fileName": "uyap-otomasyon.exe",
+      "url": "https://657.com.tr/dosyalar/uygulamalar/uyap-otomasyon.exe?v=1.0.0&kaynak=657-baslat",
+      "sha256": "5dae3962b818db14c93eaa23e2b8323c06f79a9f8dd28e1c11d7e88b044fb2fa",
+      "bytes": 141824,
+      "description": "UYAP ekranlarında kendi belirlediğiniz tıklama ve yazma adımlarını tekrarlayan otomasyon aracı. Eğer/değilse koşulları, döngü, dosyayla paylaşım.",
+      "articleUrl": "https://657.com.tr/dosyalar/"
     }
   ]
 }

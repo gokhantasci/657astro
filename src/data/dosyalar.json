@@ -115,13 +115,13 @@
     },
     {
         "id":  "dolap-masaustu-uygulamasi",
-        "baslik":  "Dolap (v1.8.3): Adliye Dosya ve Hatırlatma Takip Uygulaması",
+        "baslik":  "Dolap (v1.8.4): Adliye Dosya ve Hatırlatma Takip Uygulaması",
         "kaynakYazi":  "/dolap-adliye-dosya-ve-hatirlatma-uygulamasi/",
         "orijinal":  "Dolap.exe",
         "dosya":  "dolap.exe",
-        "boyut":  5127680,
-        "sha256":  "5959862b4b07f399e36746fd621a1176b720930ee8676f22b95fbceeabbadb15",
-        "indirme":  "https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.8.3-2",
+        "boyut":  5131264,
+        "sha256":  "c1b1664ef1bd556ab8cf6f5dd5ba636b4bde61b0ff93b4ae99a58192d9c1d883",
+        "indirme":  "https://657.com.tr/dosyalar/uygulamalar/dolap.exe?v=1.8.4",
         "aciklama":  "Adliye dosya, hatırlatma ve takvim takip aracı. Koyu/açık tema, canlı 657 tatil/tebligat senkronu, otomatik günlük yedek.",
         "webAraci":  "/dosyalar/"
     },
@@ -163,5 +163,18 @@
         "aciklama":  "UDF ve Word belgelerini dönüştürün, birleştirin veya kişisel verileri maskeleyin. Kopyayı kaydetmeden önce sayfa düzenini kontrol edin.",
         "tarih":  "2026-12-24",
         "webAraci":  "https://udf.657.com.tr/"
+    },
+    {
+        "id":  "uyap-otomasyon-masaustu-uygulamasi",
+        "baslik":  "UYAP Otomasyon (v1.0.0): UYAP Tıklama ve Yazma Adımlarını Tekrarlayan Araç",
+        "kaynakYazi":  "/dosyalar/",
+        "orijinal":  "UyapOtomasyon.exe",
+        "dosya":  "uyap-otomasyon.exe",
+        "boyut":  141824,
+        "sha256":  "5dae3962b818db14c93eaa23e2b8323c06f79a9f8dd28e1c11d7e88b044fb2fa",
+        "indirme":  "https://657.com.tr/dosyalar/uygulamalar/uyap-otomasyon.exe?v=1.0.0",
+        "aciklama":  "UYAP ekranlarında kendi belirlediğiniz tıklama ve yazma adımlarını tekrarlayan otomasyon aracı. Eğer/değilse koşulları, döngü, dosyayla paylaşım.",
+        "webAraci":  "/dosyalar/",
+        "tarih":  "2026-12-31"
     }
 ]
