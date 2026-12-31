@@ -2,16 +2,16 @@
 
 Bu dosya `node scripts/gys-durum.mjs` ile üretilir; elle düzenlemeyin. Diğer ajanlar işe başlamadan önce okuyun.
 
-Son üretim: 2026-12-30
+Son üretim: 2027-01-01
 
 ## Özet
 
 - Toplam kayıt (dosyalar arası kopya dahil): **39475**
-- Benzersiz etkin soru kimliği: **18410**
-- Aktif (`pasif` değil): **18410**
-- Pasif (karantina/bekleyen dâhil): **21065**
+- Benzersiz etkin soru kimliği: **17423**
+- Aktif (`pasif` değil): **17423**
+- Pasif (karantina/bekleyen dâhil): **22052**
 - `durum: ajan_kuyruk` olan: **0**
-- Yerel yayın paketindeki 18410 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
+- Yerel yayın paketindeki 17423 kayıt etkin kaynak kayıtlarıyla bayt düzeyinde aynı.
 
 ## Pasif nedenlere göre
 
@@ -21,6 +21,7 @@ Son üretim: 2026-12-30
 | `puanlama-bekliyor` | 1593 |
 | `(belirtilmemiş)` | 1592 |
 | `guven-esigi-altinda` | 1109 |
+| `Dayanak yönetmelik 31.12.2026 tarihli 33477 sayılı RG 6. mükerrer ile yürürlükten kalktı (01.01.2027).` | 987 |
 | `yeniden-inceleme-bekliyor` | 588 |
 | `sistemde-tekrar` | 555 |
 | `semantik-cevap-dogrulamasi-bekliyor` | 213 |
@@ -147,7 +148,7 @@ Son üretim: 2026-12-30
 | `gys-sorular-aktarim-segbis-hukuk.json` | 14 | 0 | 14 | 0 |
 | `gys-sorular-amator-telsiz.json` | 202 | 0 | 202 | 0 |
 | `gys-sorular-cikmis-2023.json` | 438 | 264 | 174 | 0 |
-| `gys-sorular-cikmis-2025.json` | 529 | 478 | 51 | 0 |
+| `gys-sorular-cikmis-2025.json` | 529 | 467 | 62 | 0 |
 | `gys-sorular-cikmis-ortak.json` | 110 | 69 | 41 | 0 |
 | `gys-sorular-cmk-yakalama.json` | 10 | 9 | 1 | 0 |
 | `gys-sorular-denizcilik-adb.json` | 135 | 0 | 135 | 0 |
@@ -162,9 +163,9 @@ Son üretim: 2026-12-30
 | `gys-sorular-eh-mali-ihale.json` | 476 | 465 | 11 | 0 |
 | `gys-sorular-eh-ortak.json` | 1984 | 1771 | 213 | 0 |
 | `gys-sorular-eh-tebligat.json` | 201 | 93 | 108 | 0 |
-| `gys-sorular-eh-uyap-segbis.json` | 443 | 372 | 71 | 0 |
+| `gys-sorular-eh-uyap-segbis.json` | 443 | 165 | 278 | 0 |
 | `gys-sorular-eh-yargi.json` | 2531 | 2184 | 347 | 0 |
-| `gys-sorular-eh-yazi-isleri.json` | 742 | 702 | 40 | 0 |
+| `gys-sorular-eh-yazi-isleri.json` | 742 | 0 | 742 | 0 |
 | `gys-sorular-eski-havuz-5271_sayili_ceza_muhakemesi_kanunu-01.json` | 37 | 37 | 0 | 0 |
 | `gys-sorular-eski-havuz-denetlenen.json` | 395 | 395 | 0 | 0 |
 | `gys-sorular-eski-havuz-imported.json` | 14199 | 0 | 14199 | 0 |
@@ -180,17 +181,17 @@ Son üretim: 2026-12-30
 | `gys-sorular-kamusinav-resmi-eslesme.json` | 292 | 213 | 79 | 0 |
 | `gys-sorular-kamusinav-resmi-uretim.json` | 81 | 78 | 3 | 0 |
 | `gys-sorular-kamusinav-semantik.json` | 585 | 0 | 585 | 0 |
-| `gys-sorular-kamusinav-uyarlanmis.json` | 204 | 199 | 5 | 0 |
+| `gys-sorular-kamusinav-uyarlanmis.json` | 204 | 184 | 20 | 0 |
 | `gys-sorular-kamusinav-verified.json` | 1 | 1 | 0 | 0 |
 | `gys-sorular-kamusinav-yargi-tebligat.json` | 50 | 0 | 50 | 0 |
 | `gys-sorular-kurum-cikmis-uyarlanmis.json` | 22 | 20 | 2 | 0 |
 | `gys-sorular-mali-uds-derin.json` | 135 | 44 | 91 | 0 |
 | `gys-sorular-mbsts.json` | 27 | 0 | 27 | 0 |
 | `gys-sorular-meb8-inkilap-uyarlanmis.json` | 45 | 45 | 0 | 0 |
-| `gys-sorular-mevzuat-detay.json` | 1306 | 256 | 1050 | 0 |
-| `gys-sorular-mevzuat-ozgun.json` | 406 | 340 | 66 | 0 |
+| `gys-sorular-mevzuat-detay.json` | 1306 | 248 | 1058 | 0 |
+| `gys-sorular-mevzuat-ozgun.json` | 406 | 316 | 90 | 0 |
 | `gys-sorular-ortak.json` | 41 | 11 | 30 | 0 |
-| `gys-sorular-ozgun-adalet-2026.json` | 361 | 361 | 0 | 0 |
+| `gys-sorular-ozgun-adalet-2026.json` | 361 | 359 | 2 | 0 |
 | `gys-sorular-ozgun-icra-iik-a.json` | 137 | 137 | 0 | 0 |
 | `gys-sorular-ozgun-icra-iik-b.json` | 151 | 151 | 0 | 0 |
 | `gys-sorular-ozgun-icra-tbk.json` | 120 | 120 | 0 | 0 |
@@ -235,7 +236,7 @@ Son üretim: 2026-12-30
 | `gys-sorular-sorutxt-mevzuat.json` | 50 | 50 | 0 | 0 |
 | `gys-sorular-sorutxt-ortak.json` | 50 | 48 | 2 | 0 |
 | `gys-sorular-sorutxt-parti2.json` | 40 | 39 | 1 | 0 |
-| `gys-sorular-sorutxt-parti3.json` | 40 | 40 | 0 | 0 |
+| `gys-sorular-sorutxt-parti3.json` | 40 | 22 | 18 | 0 |
 | `gys-sorular-sorutxt-resmi-uretim.json` | 988 | 936 | 52 | 0 |
 | `gys-sorular-uds-gida-mimar-ozgun.json` | 96 | 96 | 0 | 0 |
 | `gys-sorular-uds-insan-hizmetleri-ozgun.json` | 98 | 98 | 0 | 0 |

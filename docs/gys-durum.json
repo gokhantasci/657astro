@@ -1,17 +1,17 @@
 {
-  "tarih": "2026-12-30",
+  "tarih": "2027-01-01",
   "testNotu": null,
   "toplam": {
     "toplam": 39475,
-    "aktif": 18410,
-    "pasif": 21065,
+    "aktif": 17423,
+    "pasif": 22052,
     "ajanKuyruk": 0,
-    "benzersizAktif": 18410
+    "benzersizAktif": 17423
   },
   "paketDogrulama": {
-    "aktif": 18410,
-    "kaynakSha256": "4e79e2cbe3bf4117d1fb49d7fbe3330f868fedb75c1455e4ee3c1c589def7faa",
-    "paketSha256": "4e79e2cbe3bf4117d1fb49d7fbe3330f868fedb75c1455e4ee3c1c589def7faa"
+    "aktif": 17423,
+    "kaynakSha256": "869e2c6cbf0f9b1eb7eb0d78b03388150342a3b670b95051172f43c3e208202e",
+    "paketSha256": "869e2c6cbf0f9b1eb7eb0d78b03388150342a3b670b95051172f43c3e208202e"
   },
   "pasifNedenler": {
     "guven-esigi-altinda": 1109,
@@ -22,6 +22,7 @@
     "kapsam-disi": 170,
     "yeniden-inceleme-bekliyor": 588,
     "tekrar": 2,
+    "Dayanak yönetmelik 31.12.2026 tarihli 33477 sayılı RG 6. mükerrer ile yürürlükten kalktı (01.01.2027).": 987,
     "ham-kaynak-resmi-dogrulama-bekliyor": 14118,
     "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 33,
     "dot-soru-denetim-duzenleme-gerekli-7573": 4,
@@ -464,11 +465,12 @@
     {
       "dosya": "gys-sorular-cikmis-2025.json",
       "toplam": 529,
-      "aktif": 478,
-      "pasif": 51,
+      "aktif": 467,
+      "pasif": 62,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 51
+        "(belirtilmemiş)": 51,
+        "Dayanak yönetmelik 31.12.2026 tarihli 33477 sayılı RG 6. mükerrer ile yürürlükten kalktı (01.01.2027).": 11
       }
     },
     {
@@ -667,11 +669,12 @@
     {
       "dosya": "gys-sorular-eh-uyap-segbis.json",
       "toplam": 443,
-      "aktif": 372,
-      "pasif": 71,
+      "aktif": 165,
+      "pasif": 278,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "denetim: atıf/anahtar hatası, düzeltme bağımsız doğrulama bekliyor": 3,
+        "Dayanak yönetmelik 31.12.2026 tarihli 33477 sayılı RG 6. mükerrer ile yürürlükten kalktı (01.01.2027).": 207,
         "guven-esigi-altinda": 1,
         "sistemde-tekrar": 55,
         "mukerrer-soru": 4,
@@ -703,10 +706,11 @@
     {
       "dosya": "gys-sorular-eh-yazi-isleri.json",
       "toplam": 742,
-      "aktif": 702,
-      "pasif": 40,
+      "aktif": 0,
+      "pasif": 742,
       "ajanKuyruk": 0,
       "pasifNedenler": {
+        "Dayanak yönetmelik 31.12.2026 tarihli 33477 sayılı RG 6. mükerrer ile yürürlükten kalktı (01.01.2027).": 702,
         "guven-esigi-altinda": 4,
         "sistemde-tekrar": 31,
         "kaynak-cevap-anlam-denetimi-bekliyor": 5
@@ -904,11 +908,12 @@
     {
       "dosya": "gys-sorular-kamusinav-uyarlanmis.json",
       "toplam": 204,
-      "aktif": 199,
-      "pasif": 5,
+      "aktif": 184,
+      "pasif": 20,
       "ajanKuyruk": 0,
       "pasifNedenler": {
-        "(belirtilmemiş)": 5
+        "(belirtilmemiş)": 5,
+        "Dayanak yönetmelik 31.12.2026 tarihli 33477 sayılı RG 6. mükerrer ile yürürlükten kalktı (01.01.2027).": 15
       }
     },
     {
@@ -972,13 +977,14 @@
     {
       "dosya": "gys-sorular-mevzuat-detay.json",
       "toplam": 1306,
-      "aktif": 256,
-      "pasif": 1050,
+      "aktif": 248,
+      "pasif": 1058,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "(belirtilmemiş)": 924,
         "kapsam-disi": 115,
         "puanlama-bekliyor": 2,
+        "Dayanak yönetmelik 31.12.2026 tarihli 33477 sayılı RG 6. mükerrer ile yürürlükten kalktı (01.01.2027).": 8,
         "guven-esigi-altinda": 1,
         "konu-siniri-ve-kaynak-atfi-duzeltmesi-bekliyor": 8
       }
@@ -986,11 +992,12 @@
     {
       "dosya": "gys-sorular-mevzuat-ozgun.json",
       "toplam": 406,
-      "aktif": 340,
-      "pasif": 66,
+      "aktif": 316,
+      "pasif": 90,
       "ajanKuyruk": 0,
       "pasifNedenler": {
         "(belirtilmemiş)": 65,
+        "Dayanak yönetmelik 31.12.2026 tarihli 33477 sayılı RG 6. mükerrer ile yürürlükten kalktı (01.01.2027).": 24,
         "guven-esigi-altinda": 1
       }
     },
@@ -1007,10 +1014,12 @@
     {
       "dosya": "gys-sorular-ozgun-adalet-2026.json",
       "toplam": 361,
-      "aktif": 361,
-      "pasif": 0,
+      "aktif": 359,
+      "pasif": 2,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "Dayanak yönetmelik 31.12.2026 tarihli 33477 sayılı RG 6. mükerrer ile yürürlükten kalktı (01.01.2027).": 2
+      }
     },
     {
       "dosya": "gys-sorular-ozgun-icra-iik-a.json",
@@ -1395,10 +1404,12 @@
     {
       "dosya": "gys-sorular-sorutxt-parti3.json",
       "toplam": 40,
-      "aktif": 40,
-      "pasif": 0,
+      "aktif": 22,
+      "pasif": 18,
       "ajanKuyruk": 0,
-      "pasifNedenler": {}
+      "pasifNedenler": {
+        "Dayanak yönetmelik 31.12.2026 tarihli 33477 sayılı RG 6. mükerrer ile yürürlükten kalktı (01.01.2027).": 18
+      }
     },
     {
       "dosya": "gys-sorular-sorutxt-resmi-uretim.json",

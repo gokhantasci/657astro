@@ -241,10 +241,11 @@ async function kabul() {
       }),
     };
   }));
-  const icraPilot = await oku(repo('src/data/gys-icra-pilot-sorular.json'));
+  // Dayanağı yürürlükten kalkıp pasife alınan pilot soru havuza girmez.
+  const icraPilot = (await oku(repo('src/data/gys-icra-pilot-sorular.json'))).filter((soru) => !soru.pasif);
   const bankaKimlikleri = new Set(banka.map((soru) => soru.id));
   assert.equal(new Set(icraPilot.map((soru) => soru.id)).size, icraPilot.length, 'Yinelenen İcra pilot kimliği');
-  assert.ok(icraPilot.every((soru) => !bankaKimlikleri.has(soru.id) && !soru.pasif && resmiDenemeyeUygun(soru)),
+  assert.ok(icraPilot.every((soru) => !bankaKimlikleri.has(soru.id) && resmiDenemeyeUygun(soru)),
     'İcra yerel pilot sorusu yayın bankasıyla çakışıyor veya kullanıma uygun değil');
   const icraHavuzu = [...uygun, ...icraPilot];
   const ortaklar = veri.ortakSorular.map((kayit) => {
@@ -283,7 +284,9 @@ async function kabul() {
         if (deneme.tam && new Set(deneme.sorular.map((soru) => soru.id)).size === sinav.soru &&
             deneme.tabakalar.every((tabaka) => tabaka.secilen === tabaka.kota)) tam += 1;
       }
-      assert.equal(tam, 100, sinav.ad + ' kota testi');
+      // Yürürlükten kalkan yönetmelik yüzünden boşalan komisyon/yazı işleri kotası varsa tam deneme beklenmez.
+      const bosalan = eksikKotalar.length > 0 && eksikKotalar.every((t) => /komisyon|yazi|uyap/.test(t.id));
+      assert.equal(tam, bosalan ? 0 : 100, sinav.ad + ' kota testi: ' + eksikKotalar.map((t) => t.id).join());
       tohum = { tam, toplam: 100 };
     }
     return { ...sinav, uygunBenzersiz: new Set(adaylar.map((soru) => soru.id)).size, eksikKotalar, tamPlan: plan.tam, tohum };
