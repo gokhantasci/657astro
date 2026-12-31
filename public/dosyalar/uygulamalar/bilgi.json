@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30",
+ "guncelleme": "2026-12-31",
  "duyurular": [
   {
    "id": "2026-12-24-dolap-1.3.0",
@@ -1048,6 +1048,14 @@
   ],
   "dolap": [
    {
+    "surum": "1.8.0",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "UYAP kesinleşme ekranında tebliğe göre tarih önerisi",
+     "Karar ve suçların dosyaya işlenmesi hızlandırıldı"
+    ]
+   },
+   {
     "surum": "1.7.12",
     "tarih": "2026-12-30",
     "notlar": [
@@ -1191,29 +1199,6 @@
     "tarih": "2026-12-25",
     "notlar": [
      "JSON aktarımında tanınmayan durum adları yine sorulur"
-    ]
-   },
-   {
-    "surum": "1.6.2",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Basit yargılama ve seri muhakeme dosyalarına not ve renk",
-     "JSON robot aktarımı yeni durum adlarında da kayıtlı dosyaları kendiliğinden günceller"
-    ]
-   },
-   {
-    "surum": "1.6.1",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Mahkûmiyet verilen suçlar da dosya notuna yazılır"
-    ]
-   },
-   {
-    "surum": "1.6.0",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "“Zaten güncel” uyarısı artık çıkmıyor",
-     "Listede değişecek bir şey yoksa kart açılmıyor"
     ]
    }
   ],
