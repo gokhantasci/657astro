@@ -1,14 +1,14 @@
 {
   "product": "657 Başlat",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "fileName": "657-baslat.exe",
-  "url": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.2.7",
+  "url": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe?v=1.2.8",
   "checksumUrl": "https://657.com.tr/dosyalar/uygulamalar/657-baslat.exe.sha256",
-  "bytes": 1230336,
-  "mib": 1.17,
-  "sha256": "3cd251d33f5260e723e37228b4ef5070b15255c0af4bc1cfe2adcb4846335c61",
-  "releasedAt": "2026-12-25",
+  "bytes": 1238016,
+  "mib": 1.18,
+  "sha256": "f4e86a271769f3d19193322011fb4de9719172c006a59e69036cbde36f58c323",
+  "releasedAt": "2026-12-31",
   "runtime": ".NET Framework 4.6.2 (WPF)",
   "minWindows": "Windows 7 SP1 / 10 / 11",
-  "notes": "UYAP'taki telefonla barkod okutma penceresi iş yerindeki vekil sunucu arkasında da bağlanır; bağlanamazsa nedeni yazar"
+  "notes": "UYAP'ta telefonla barkod okutmada telefon, bilgisayarda Onayla'ya basılmadan bağlanmaz"
 }

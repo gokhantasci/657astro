@@ -61,6 +61,13 @@
  "gecmis": {
   "657-baslat": [
    {
+    "surum": "1.2.8",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "UYAP'ta telefonla barkod okutmada telefon, bilgisayarda Onayla'ya basılmadan bağlanmaz"
+    ]
+   },
+   {
     "surum": "1.2.7",
     "tarih": "2026-12-25",
     "notlar": [
@@ -652,6 +659,14 @@
   ],
   "yargilama-gideri": [
    {
+    "surum": "3.9.3",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "UYAP'ta telefonla barkod okutmada telefon, bilgisayarda Onayla'ya basılmadan bağlanmaz",
+     "Tebligat gideri penceresinde karardan önce ve sonrası ayrı gösterilir ve dökümü alınır"
+    ]
+   },
+   {
     "surum": "3.9.2",
     "tarih": "2026-12-25",
     "notlar": [
@@ -803,13 +818,6 @@
      "Pencere kapatıldığı yer ve boyutta açılır",
      "Tam ekranda alt bilgi görev çubuğunun arkasında kalmaz"
     ]
-   },
-   {
-    "surum": "3.5.0",
-    "tarih": "2026-12-23",
-    "notlar": [
-     "Döküm 657.com.tr ile birebir aynı. UYAP tebligat listesi (.xls, .xlsx) sayılıp tarihine göre eklenir. Başlamamış tarife gününe kadar gizlenir. Pencere boyutu değişince alttaki dönemler artık kesilmez."
-    ]
    }
   ],
   "mevzuat-657": [
@@ -933,6 +941,13 @@
   ],
   "barkod": [
    {
+    "surum": "2.2.9",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "Telefon, bilgisayarda Onayla'ya basılmadan bağlanmaz; iki ekranda aynı numara görünür"
+    ]
+   },
+   {
     "surum": "2.2.8",
     "tarih": "2026-12-25",
     "notlar": [
@@ -1047,6 +1062,13 @@
    }
   ],
   "dolap": [
+   {
+    "surum": "1.8.7",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "UYAP'ta telefonla barkod okutmada telefon, bilgisayarda Onayla'ya basılmadan bağlanmaz"
+    ]
+   },
    {
     "surum": "1.8.6",
     "tarih": "2026-12-31",
@@ -1199,14 +1221,6 @@
     "tarih": "2026-12-25",
     "notlar": [
      "İş listesindeki istinaf cevap dilekçesi de safahata yazılır"
-    ]
-   },
-   {
-    "surum": "1.6.9",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Zarf ekranında Hatırlatma ekle düğmesi hızlandı",
-     "Not girilen dosyanın son işlem tarihi güncellenir"
     ]
    }
   ],
