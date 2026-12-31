@@ -22,6 +22,10 @@ const gruplar = [
     ))}
   </nav>
 </details>
+<script>
+  // Dar ekranda menü kapalı gelir; hesap formu en üstte kalır.
+  if (matchMedia('(max-width: 959px)').matches) document.querySelector('.hukuk-menu')?.removeAttribute('open');
+</script>
 <style>
   .hukuk-menu {
     background: var(--color-paper-2);

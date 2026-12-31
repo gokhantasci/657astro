@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HukukMenu from './HukukMenu.astro';
 import Alan from './MaasAlan.astro';
 import {yardimciAraclar} from '../lib/hukuk-katalog';
 import {hukukTarifeleri,hukukTarifeSec,hukukVarsayilanTarih} from '../lib/hukuk-veri';
@@ -15,7 +16,7 @@ const r=yardimciHesap(tur,g,h,v,kisiler),parasalTarife=['nispi-vekalet','islah-h
 <Layout title={`${arac.ad} | 657.com.tr`} description={arac.aciklama} path={arac.path} jsonLd={[{'@context':'https://schema.org','@type':'WebApplication',name:arac.ad,url:new URL(arac.path,Astro.site).href,applicationCategory:'FinanceApplication',isAccessibleForFree:true}]}>
  <header class="portal-sayfa-basligi"><div class="container"><nav class="crumbs" aria-label="Konum"><a href="/">Anasayfa</a><span>/</span><a href="/hukuk-mahkemeleri/">Hukuk mahkemeleri</a></nav><div class="portal-sayfa-basligi__satir"><div class="dir__head"><h1>{arac.ad}</h1><p>{arac.aciklama}</p></div></div></div></header>
  <div class="container page">
- <div class="arac"><section class="panel" data-solid><div class="panel__head"><h2>Hesap bilgileri</h2><button class="btn btn--quiet btn--kucuk" type="button" data-hy-sifirla>Sıfırla</button></div><form id="hukuk-yardimci" class="maas-form">
+ <div class="arac"><HukukMenu path={arac.path}/><section class="panel" data-solid><div class="panel__head"><h2>Hesap bilgileri</h2><button class="btn btn--quiet btn--kucuk" type="button" data-hy-sifirla>Sıfırla</button></div><form id="hukuk-yardimci" class="maas-form">
  {parasalTarife&&<div class="maas-alan"><label for="tarih">Karar / işlem tarihi</label><input type="date" id="tarih" name="tarih" value={tarih} min="2024-01-01" max={hDonem.bitis!} required/></div>}
  <div class="maas-form__grid">{alanlar.map(a=><Alan id={a.id} label={a.ad} value={a.deger} type="text" options={a.secenekler}/>)}</div>
  {tur==='paylasim'&&<><div data-hy-kisiler>{kisiler.map(k=><div class="maas-form__grid" data-hy-kisi><div class="maas-alan"><label>Kişi / kurum<input data-k-ad type="text" value={k.ad} maxlength="100"/></label></div><div class="maas-alan"><label>Yüzde / tutar<input data-k-pay type="text" inputmode="decimal" value={k.pay} required/></label></div><button type="button" class="btn btn--quiet" data-k-sil>Çıkar</button></div>)}</div><button type="button" class="btn btn--quiet" data-hy-ekle>Kişi ekle</button></>}
