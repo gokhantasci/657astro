@@ -1048,6 +1048,15 @@
   ],
   "dolap": [
    {
+    "surum": "1.8.1",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "UYAP'tan dosyaları güncelle (deneme): kayıtlı dosyalar arama ekranında sırayla açılıp okunur",
+     "Taraflar penceresine elle tarih girişi ve yeni UYAP ekran okumaları",
+     "İstinaf var notunda dosya listesi hemen yenilenir"
+    ]
+   },
+   {
     "surum": "1.8.0",
     "tarih": "2026-12-31",
     "notlar": [
@@ -1192,13 +1201,6 @@
     "tarih": "2026-12-25",
     "notlar": [
      "JSON aktarımında durum adı denetimi sıkılaştırıldı"
-    ]
-   },
-   {
-    "surum": "1.6.3",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "JSON aktarımında tanınmayan durum adları yine sorulur"
     ]
    }
   ],
