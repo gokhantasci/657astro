@@ -6,7 +6,6 @@ kategori: ["Adliye","Mevzuat","Haberler"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M6-1.htm"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı mevzuat değişikliğini temsil eden 657.com.tr kapak görseli"
-taslak: true
 ---
 Adliyelerde, adalet komisyonlarında ve idari yargıda yazı işlerini düzenleyen yeni yönetmelikler 31 Aralık 2026 tarihli ve 33477 sayılı Resmî Gazete’nin 6. mükerrer sayısında yayımlandı ve yayımı tarihinde yürürlüğe girdi.
 
