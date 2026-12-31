@@ -6,7 +6,7 @@ kategori: ["Ekonomi","Tarifeler","Haberler"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2027 harç ve değerli kâğıt bedellerini temsil eden 657.com.tr kapak görseli"
-taslak: true
+instagram: "2027 belge ücretleri: B sınıfı ehliyet 10.794,40 TL, araç tescil belgesi 1.932 TL, 10 yıllık pasaport 18.869,50 TL, kimlik yenileme 281 TL, yurt dışı çıkış harcı 1.590 TL. 1 Ocak 2027’den itibaren. Ayrıntılar 657.com.tr’de.\n\n#2027 #ehliyet #pasaport #ruhsat #yurtdışıçıkışharcı #657comtr"
 ---
 [100 Seri No.lu Harçlar Kanunu Genel Tebliği](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf) ile [değerli kâğıt bedellerine ilişkin tebliğ](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-8.pdf) 31 Aralık 2026’da yayımlandı. Yeni tutarlar 1 Ocak 2027’den itibaren uygulanıyor.
 
