@@ -8,6 +8,15 @@ from unittest.mock import patch
 from app import create_app
 from klavye_yaris import insan_yazimi
 from klavye_yaris import puanla
+from klavye_yaris import kopya_kayit
+
+
+def _b36(n):
+    s = ''
+    while n:
+        n, r = divmod(n, 36)
+        s = '0123456789abcdefghijklmnopqrstuvwxyz'[r] + s
+    return s or '0'
 
 ORIGIN = 'http://127.0.0.1:4322'
 KIMLIK = 'test-kimlik-0000000001'
@@ -64,6 +73,20 @@ class KlavyeYarisTest(unittest.TestCase):
     def liste(self, at, donem='gun'):
         with patch('klavye_yaris.time.time', return_value=at):
             return self.client.get('/api/klavye/liderlik?donem=' + donem).get_json()['liste']
+
+    def test_rastgele_bot_ve_kopya_zamanlama_taninir(self):
+        rng = random.Random(7)
+        yazi = 'a' * 300
+        akis = lambda d: {'k': yazi, 'd': ','.join(map(_b36, d)), 'duzen': 'f'}
+        for d in ([0] + [max(30, int(rng.gauss(120, 40))) for _ in range(299)], [0] + [rng.randint(60, 190) for _ in range(299)]):
+            self.assertFalse(insan_yazimi(akis(d), yazi, 80))
+        kurban = [0] + [int(rng.lognormvariate(5, 0.5)) for _ in range(299)]
+        baska = [0] + [int(rng.lognormvariate(5, 0.5)) for _ in range(299)]
+        self.assertTrue(insan_yazimi(akis(kurban), yazi, 80))
+        self.assertFalse(kopya_kayit(baska, [kurban]))
+        for kopya in (kurban, [int(x * rng.uniform(0.85, 1.15)) for x in kurban], kurban[5:] + kurban[1:6],
+                      [0] + rng.sample(kurban[1:], 299)):
+            self.assertTrue(kopya_kayit(kopya, [kurban]))
 
     def test_skipped_word_does_not_spoil_the_rest(self):
         self.assertEqual(puanla('a b c d e', 'a c d x'), (3, 1))
@@ -209,7 +232,7 @@ class InsanYazimiTest(unittest.TestCase):
     def test_yalniz_insan_gibi_yazim_listeye_girer(self):
         zar = random.Random(1)
         n = len(self.METIN)
-        insan = [0] + [zar.randint(70, 320) for _ in range(n - 1)]
+        insan = [0] + [min(int(zar.lognormvariate(5, 0.5)), 1200) for _ in range(n - 1)]  # elle yazım sağa çarpıktır
         self.assertTrue(insan_yazimi(self.akis(self.METIN, insan), self.METIN, sum(insan) / 1000 + 1))
         for bot in ([0] + [100] * (n - 1), [0] * n, [0] + [zar.randint(5, 30) for _ in range(n - 1)]):
             self.assertFalse(insan_yazimi(self.akis(self.METIN, bot), self.METIN, 600))

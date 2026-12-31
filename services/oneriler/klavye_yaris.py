@@ -15,6 +15,7 @@ import sqlite3
 import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
+from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -233,7 +234,45 @@ def insan_yazimi(veri, yazilan, gecen):
         return False
     ortalama = sum(ara) / len(ara)
     sapma = (sum((x - ortalama) ** 2 for x in ara) / len(ara)) ** 0.5
-    return len(set(ara)) >= min(10, len(ara) // 3) and sapma >= ortalama * 0.25
+    # Elle yazımda aralıklar sağa çarpıktır (ortalama ortancanın üstünde) ve geniş yayılır. Çan eğrisi ya da
+    # eşit dağılımlı rastgele bekleme bunu taklit etmez. 101 gerçek kayıtta en düşük oran 1,10, yayılma 0,47.
+    ortanca = sorted(ara)[len(ara) // 2]
+    return (len(set(ara)) >= min(10, len(ara) // 3) and sapma >= ortalama * 0.38
+            and (len(ara) < 40 or ortalama >= ortanca * 1.04))
+
+
+KOPYA_KORELASYON = 0.75  # farklı yazımlar arasında ölçülen en yüksek değer 0,49
+KOPYA_KAYMA = 8
+
+
+def _korelasyon(a, b):
+    n = min(len(a), len(b))
+    if n < 40:
+        return 0.0
+    a, b = a[:n], b[:n]
+    ma, mb = sum(a) / n, sum(b) / n
+    payda = (sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b)) ** 0.5
+    return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / payda if payda else 0.0
+
+
+def kopya_kayit(araliklar, eskiler):
+    """Vuruş zamanlaması daha önce gönderilmiş bir denemeden mi türetilmiş?
+
+    Aynen, küçük oynamalarla ya da kaydırarak yeniden oynatma korelasyonla; sırası karıştırılmış kopya
+    aynı süre değerlerinin neredeyse tamamının yinelenmesiyle yakalanır.
+    """
+    yeni = [min(x, 1000) for x in araliklar[1:]]
+    sayim = Counter(yeni)
+    for eski in eskiler:
+        eski = [min(x, 1000) for x in eski[1:]]
+        if any(_korelasyon(yeni[max(k, 0):], eski[max(-k, 0):]) > KOPYA_KORELASYON
+               for k in range(-KOPYA_KAYMA, KOPYA_KAYMA + 1)):
+            return True
+        # Kaba saatli tarayıcıda (az sayıda farklı değer) bu ölçüt kullanılmaz.
+        if (len(sayim) >= 60 and abs(len(eski) - len(yeni)) <= len(yeni) * 0.1
+                and sum((sayim & Counter(eski)).values()) > len(yeni) * 0.9):
+            return True
+    return False
 
 
 def register_klavye_yaris(app, db, limited):
@@ -288,6 +327,7 @@ def register_klavye_yaris(app, db, limited):
             CREATE TABLE IF NOT EXISTS klavye_tekrar (id TEXT PRIMARY KEY, kod TEXT NOT NULL, kimlik TEXT NOT NULL,
                 dogru INTEGER NOT NULL, yanlis INTEGER NOT NULL, veri TEXT NOT NULL);
             CREATE INDEX IF NOT EXISTS klavye_tekrar_kisi ON klavye_tekrar(kod, kimlik, dogru, yanlis);
+            CREATE TABLE IF NOT EXISTS klavye_iz (t REAL NOT NULL, d TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS klavye_ad (kimlik TEXT PRIMARY KEY, sifat TEXT NOT NULL, isim TEXT NOT NULL,
                 numara TEXT NOT NULL, t REAL NOT NULL, UNIQUE (sifat, isim, numara));''')
         # Süre sütunundan önceki kayıtların tümü 3 dakikalıktır.
@@ -415,6 +455,20 @@ def register_klavye_yaris(app, db, limited):
             if listede and app.config['KLAVYE_AKIS_ZORUNLU'] and (
                     veri.get('otomasyon') is True or not insan_yazimi(akis, veri['yazilan'], simdi - satir['t0'])):
                 listede, neden = False, 'dogrulanmadi'
+            if listede and app.config['KLAVYE_AKIS_ZORUNLU']:
+                araliklar = akis_cozumle(akis)[1]
+                # Herkese açık tekrar kayıtları ve listeye giren son denemelerle karşılaştırılır.
+                acik = conn.execute('SELECT veri FROM klavye_tekrar WHERE kod = ? ORDER BY rowid DESC LIMIT 100',
+                                    (kayit['kod'] if kayit else '',)).fetchall()
+                acik += conn.execute('SELECT veri FROM klavye_tekrar ORDER BY rowid DESC LIMIT 100').fetchall()
+                eskiler = [[int(x, 36) for x in json.loads(r['veri'])['d'].split(',')] for r in acik]
+                eskiler += [[int(x, 36) for x in r['d'].split(',')] for r in conn.execute(
+                    'SELECT d FROM klavye_iz ORDER BY rowid DESC LIMIT 100')]
+                if kopya_kayit(araliklar, eskiler):
+                    listede, neden = False, 'dogrulanmadi'
+                else:
+                    conn.execute('DELETE FROM klavye_iz WHERE t < ?', (simdi - 62 * 86400,))
+                    conn.execute('INSERT INTO klavye_iz VALUES (?, ?)', (simdi, akis['d']))
             if duzen and not neden:
                 conn.execute('INSERT OR REPLACE INTO klavye_duzen VALUES (?, ?, ?)', (kimlik, duzen, simdi))
             if erken:
