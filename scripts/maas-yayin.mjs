@@ -180,8 +180,8 @@ const sozBody = [
 
 await yaz(
   `${yil}-${donemSlug}-sozlesmeli-personel-maaslari`,
-  `${etiket} 4/B Sözleşmeli Personel Maaşları: ${sozlesmeliYazilari.length} Ünvan Net Maaş Örnekleri`,
-  `${etiket} dönemi katsayılarına göre ${sozlesmeliYazilari.length} adet 4/B sözleşmeli personel ünvanının 0 ve 25 yıl net maaş örnekleri.`,
+  `4/B Sözleşmeli Maaşları ${yil}: ${sozlesmeliYazilari.length} Ünvanın Net Tablosu`,
+  `${etiket} net maaş örnekleri ${tl(uc(sozSatirlar, 'minNet', -1).minNet)} ile ${tl(uc(sozSatirlar, 'maxNet', 1).maxNet)} arasında. Ünvanınızı tabloda bulun, 0 ve 25 yıl tutarını görün.`,
   sozBody,
   [
     katsayiSorusu,

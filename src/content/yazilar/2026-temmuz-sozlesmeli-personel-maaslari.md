@@ -1,10 +1,10 @@
 ---
 title: "4/B Sözleşmeli Maaşları 2026: 60 Ünvanın Net Tablosu"
-description: "Temmuz–Aralık 2026 net maaş örnekleri 57.732 TL ile 97.295 TL arasında. Ünvanınızı tabloda bulun, 0 ve 25 yıl tutarını görün."
+description: "Temmuz–Aralık 2026 net maaş örnekleri 57.731,83 TL ile 97.295,41 TL arasında. Ünvanınızı tabloda bulun, 0 ve 25 yıl tutarını görün."
 date: "2026-07-01"
 kategori: ["Maaş","Haberler"]
-odakAnahtar: "2026 memur maaşı hesaplama"
-hedefAnahtarlar: ["2026 memur maaşı hesaplama", "memur maaşı", "sözleşmeli personel"]
+odakAnahtar: "4/b sözleşmeli maaşları 2026"
+hedefAnahtarlar: ["4/b sözleşmeli maaşları 2026", "memur maaşı", "sözleşmeli personel"]
 etiketler: ["memur maaşı", "sözleşmeli personel", "uygulama rehberi"]
 kaynak: "https://ms.hmb.gov.tr/uploads/2026/07/2026-Yili-Temmuz-Ayina-Ait-Mali-ve-Sosyal-Haklara-Iliskin-Genelge-9b5304ed658d77cb.pdf"
 gorsel: "./gorseller/kapak-maas.jpg"
