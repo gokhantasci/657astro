@@ -1,6 +1,6 @@
 ---
-title: "UYAP Aralık 2026 güncellemesi: adres gizleme, mobil imza, bilirkişi"
-description: "UYAP'ta adres bilgilerinin korunması, Web-Editör'de mobil imza, PDF'de OCR, bilirkişi tevzi işlemleri ve yeni sorgular yayına alındı."
+title: "UYAP Aralık 2026 güncellemesi: Celse Avukat Mobil, portallar, mobil imza"
+description: "Celse Avukat Mobil yenilendi; Vatandaş ve e-Satış Portal'a yeni özellikler geldi. Adres gizleme, mobil imza, OCR ve bilirkişi işlemleri."
 date: "2026-12-31"
 kategori: ["Haberler"]
 instagramKartSayisi: 4
@@ -12,7 +12,30 @@ gorsel: "./gorseller/kapak-uyap-aralik-2026.webp"
 gorselAlt: "Dizüstü bilgisayar, dosya klasörleri ve büyüteç görseli ile UYAP Aralık 2026 güncellemesi başlığı"
 ---
 
-Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü, **UYAP Aralık 2026 olağan güncellemesinde** planlanan değişikliklerin yayına alındığını duyurdu. Portal ve mobil uygulamalardaki yeniliklerin yanında açıklanan diğer güncellemeler konularına göre aşağıda toplandı.
+Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü, **UYAP Aralık 2026 olağan güncellemesinde** planlanan değişikliklerin yayına alındığını duyurdu. Müdürlüğün ayrı ayrı duyurduğu avukat mobil uygulaması, Vatandaş Portal, e-Satış Portal ve diğer güncellemeler aşağıda bir arada.
+
+## Celse Avukat Mobil yeni arayüzle yayında
+
+Uygulama yeni yazılım teknolojisiyle yeniden kodlandı ve arayüzü yenilendi.
+
+- **Bildirimlerim:** Anlık bildirimler ana ekranda görülebiliyor.
+- **Ajandam:** Günlük ve haftalık duruşma programı ana ekrana eklendi.
+- **Taraflar:** Dosya ayrıntısında taraflar rollerine göre gruplanıyor, taraflar içinde arama yapılabiliyor.
+- **Evrakta arama:** Dosyadaki evraklar arama ile bulunup görüntülenebiliyor.
+- **Dosya sorgulama ve karanlık mod:** Dosya sorgulama ekranı yenilendi, karanlık mod desteği geldi.
+
+Uygulama Google Play ve App Store'dan indirilebiliyor.
+
+## UYAP Vatandaş Portal
+
+- **SMS aboneliği iptali:** 4060 UYAP SMS aboneliği Vatandaş Portal üzerinden iptal edilebiliyor.
+- **İletişim formu:** Talep, öneri ve şikâyetler portaldan iletilebiliyor, geçmiş talepler de incelenebiliyor.
+
+## e-Satış Portal ve satış memurlukları
+
+- **Adi ortaklığın tasfiyesi:** Asliye hukuk mahkemelerinden satış memurluğuna elektronik ortamda dosya gönderilebiliyor.
+- **Gelen evrak kaydı:** Satış memurluğu uygulamasındaki ekrana yeni evrak türleri eklendi.
+- **Yeni sorgular:** İlgili yargı birimlerinin web ekranlarına Artırma İşlem Kaydı Sorgulama ve İhale Kesinti Sorgulama menüleri eklendi.
 
 ## Ceza mahkemeleri ve Cumhuriyet başsavcılıkları
 
@@ -53,4 +76,4 @@ Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü, **UYAP Aralık 2026 ola�
 
 Duyuruya göre ilam kaydı ve kâtiplere iş atama ekranları ile adli para cezalarının elektronik ödenmesi **şimdilik Ankara Batı Cumhuriyet Başsavcılığında pilot** uygulanıyor. Diğer yerlere ne zaman yaygınlaştırılacağı duyuruda belirtilmedi.
 
-**Kaynak:** [Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğünün duyurusu](https://www.instagram.com/p/DhmrPS4gskl/) (31 Aralık 2026).
+**Kaynaklar (Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü):** [diğer güncellemeler](https://x.com/abbilgiislem/status/2138535231384637660) ve [Instagram duyurusu](https://www.instagram.com/p/DhmrPS4gskl/) (31 Aralık 2026), [Vatandaş Portal](https://x.com/abbilgiislem/status/2138152154372178144) (30 Aralık), [Celse Avukat Mobil](https://x.com/abbilgiislem/status/2137767702563267018) (29 Aralık), [e-Satış Portal](https://x.com/abbilgiislem/status/2137215886528295303) (27 Aralık).

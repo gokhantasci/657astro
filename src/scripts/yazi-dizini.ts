@@ -1,12 +1,17 @@
 import { normalize } from '../lib/normalize';
 
 type DonemId = 'bugun' | 'hafta' | 'ay' | 'yil' | 'toplam';
-interface KatalogOgesi { yol: string; ad: string; dk: number; taban: number }
 interface SiralamaYaniti {
   donem: DonemId;
   ilkGun?: string;
   sonGun?: string;
   okunmalar: { path: string; sayi: number }[];
+}
+
+declare global {
+  interface Window {
+    __yaziSiralama?: Partial<Record<DonemId, Promise<SiralamaYaniti>>>;
+  }
 }
 
 const root = document.querySelector<HTMLElement>('[data-yazi-dizini]');
@@ -107,57 +112,16 @@ if (root) {
   render();
 
   // Bugün / Bu Hafta / Bu Ay / Bu Yıl / Tüm Zamanlar canlı okunma sıralamaları
-  const katalogEl = root.querySelector<HTMLScriptElement>('[data-yazi-katalog]');
-  const katalog: KatalogOgesi[] = katalogEl ? JSON.parse(katalogEl.textContent || '[]') : [];
-  const katalogHaritasi = new Map(katalog.map((k) => [k.yol, k]));
   const durumEl = root.querySelector<HTMLElement>('[data-yazi-siralama-durum]');
   const toplamOkunmaEl = root.querySelector<HTMLElement>('[data-yazi-toplam-okunma]');
-
-  const donemListesiCiz = (donem: DonemId) => {
-    const listeEl = root.querySelector<HTMLElement>(`[data-yazi-donem-liste="${donem}"]`);
-    if (!listeEl) return;
-    const harita = donemHaritalari[donem];
-
-    const adaylar =
-      donem === 'toplam'
-        ? katalog.map((k) => ({ ...k, sayi: k.taban + (harita.get(k.yol) ?? 0) }))
-        : katalog
-            .map((k) => ({ ...k, sayi: harita.get(k.yol) ?? 0 }))
-            .filter((k) => k.sayi > 0);
-
-    const sirali = adaylar.sort((a, b) => b.sayi - a.sayi || b.taban - a.taban).slice(0, 6);
-    if (!sirali.length) {
-      listeEl.innerHTML = '<li class="donem-liste__bos">Bu dönem için henüz okuma kaydı yok.</li>';
-      return;
-    }
-
-    const frag = document.createDocumentFragment();
-    for (const item of sirali) {
-      const li = document.createElement('li');
-      const adSpan = document.createElement('span');
-      adSpan.className = 'donem-liste__ad';
-      const link = document.createElement('a');
-      link.href = item.yol;
-      link.textContent = item.ad;
-      link.title = item.ad;
-      const meta = document.createElement('small');
-      meta.textContent = `${item.dk} dk okuma`;
-      adSpan.append(link, meta);
-
-      const sayiSpan = document.createElement('span');
-      sayiSpan.className = 'donem-liste__sayi num';
-      sayiSpan.textContent = item.sayi.toLocaleString('tr-TR');
-
-      li.append(adSpan, sayiSpan);
-      frag.append(li);
-    }
-    listeEl.replaceChildren(frag);
-  };
 
   void (async () => {
     const donemler: DonemId[] = ['bugun', 'hafta', 'ay', 'yil', 'toplam'];
     const sonuclar = await Promise.allSettled(
       donemler.map(async (donem) => {
+        // Sıralama kutularını YaziSiralamalari.astro içindeki betik ister ve çizer; aynı yanıt burada da kullanılır.
+        const hazir = window.__yaziSiralama?.[donem];
+        if (hazir) return hazir;
         const r = await fetch(`/_657-servis/api/okunma/siralama?donem=${donem}`, {
           signal: AbortSignal.timeout(8000),
         });
@@ -176,10 +140,6 @@ if (root) {
         for (const entry of res.value.okunmalar) {
           harita.set(entry.path, Number(entry.sayi) || 0);
         }
-        donemListesiCiz(donem);
-      } else if (donem !== 'toplam') {
-        const listeEl = root.querySelector<HTMLElement>(`[data-yazi-donem-liste="${donem}"]`);
-        if (listeEl) listeEl.innerHTML = '<li class="donem-liste__bos">Canlı sayaç alınamadı.</li>';
       }
     });
 
@@ -205,7 +165,7 @@ if (root) {
     }
     if (durumEl) {
       durumEl.textContent =
-        basariliSayisi > 0 && katalogHaritasi.size >= 0
+        basariliSayisi > 0
           ? 'Bugün, bu hafta, bu ay, bu yıl ve tüm zamanlar ayrı ayrı güncellendi.'
           : 'Canlı sayaç alınamadı; Tüm Zamanlar için arşiv verileri gösteriliyor.';
     }

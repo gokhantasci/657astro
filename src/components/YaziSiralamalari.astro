@@ -64,6 +64,30 @@ const katalog=yazilar.map(y=>({yol:y.yol,ad:y.ad,dk:y.dk,taban:y.taban}));
   ))}
  </div>
  <script type="application/json" data-yazi-katalog set:html={JSON.stringify(katalog).replace(/</g,'\\u003c')}/>
+ <!-- Sayfanın kalanı (binlerce satır) okunmadan çalışır: kutular, verisi geldikçe tek tek dolar. -->
+ <script is:inline>
+  (()=>{
+   const kok=document.querySelector('.donem-siralama'),katalog=JSON.parse(kok.querySelector('[data-yazi-katalog]').textContent);
+   const ciz=(donem,okunmalar)=>{
+    const liste=kok.querySelector(`[data-yazi-donem-liste="${donem}"]`),harita=new Map(okunmalar.map(o=>[o.path,Number(o.sayi)||0]));
+    const sirali=katalog.map(k=>({...k,sayi:(donem==='toplam'?k.taban:0)+(harita.get(k.yol)||0)})).filter(k=>donem==='toplam'||k.sayi>0).sort((a,b)=>b.sayi-a.sayi||b.taban-a.taban).slice(0,6);
+    const ogeler=sirali.map(k=>{
+     const li=document.createElement('li'),ad=document.createElement('span'),a=document.createElement('a'),dk=document.createElement('small'),sayi=document.createElement('span');
+     ad.className='donem-liste__ad';a.href=k.yol;a.textContent=k.ad;a.title=k.ad;dk.textContent=`${k.dk} dk okuma`;ad.append(a,dk);
+     sayi.className='donem-liste__sayi num';sayi.textContent=k.sayi.toLocaleString('tr-TR');li.append(ad,sayi);return li;
+    });
+    if(ogeler.length)liste.replaceChildren(...ogeler);else liste.innerHTML='<li class="donem-liste__bos">Bu dönem için henüz okuma kaydı yok.</li>';
+   };
+   window.__yaziSiralama=Object.fromEntries(['bugun','hafta','ay','yil','toplam'].map(donem=>{
+    const istek=fetch(`/_657-servis/api/okunma/siralama?donem=${donem}`,{signal:AbortSignal.timeout(8000)}).then(async r=>{
+     if(!r.ok)throw new Error(`HTTP ${r.status}`);
+     const veri=await r.json();ciz(donem,veri.okunmalar);return veri;
+    });
+    istek.catch(()=>{if(donem!=='toplam')kok.querySelector(`[data-yazi-donem-liste="${donem}"]`).innerHTML='<li class="donem-liste__bos">Canlı sayaç alınamadı.</li>';});
+    return [donem,istek];
+   }));
+  })();
+ </script>
 </section>
 
 <div class="yazi-siralamalari">
