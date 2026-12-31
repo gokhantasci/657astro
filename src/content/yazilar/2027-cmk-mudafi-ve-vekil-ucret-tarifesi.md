@@ -10,7 +10,6 @@ kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M6-6.htm"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "2027 yılı CMK müdafi ve vekil ücret tarifesini temsil eden 657.com.tr kapak görseli"
 sorular: [{"soru":"2027 CMK soruşturma ücreti ne kadar?","cevap":"2027 tarifesinde soruşturma aşaması için müdafi ve vekile 5.148,00 TL ödenir."},{"soru":"2027 CMK asliye ceza ücreti ne kadar?","cevap":"2027 tarifesinde asliye ceza aşaması için müdafi ve vekile 8.825,00 TL ödenir."},{"soru":"2027 CMK ağır ceza ücreti ne kadar?","cevap":"2027 tarifesinde ağır ceza aşaması için müdafi ve vekile 15.834,00 TL ödenir."}]
-taslak: true
 ---
 Ceza Muhakemesi Kanunu (CMK) gereğince görevlendirilen müdafi ve vekillere ödenecek **2027 yılı CMK ücret tarifesi** yürürlüğe girdi.
 
@@ -25,7 +24,7 @@ Ceza Muhakemesi Kanunu (CMK) gereğince görevlendirilen müdafi ve vekillere ö
 | Ağır Ceza Mahkemesi takibi | 12.387,00 TL | **15.834,00 TL** |
 | Çocuk Mahkemesi takibi | 6.904,00 TL | **8.825,00 TL** |
 | Çocuk Ağır Ceza Mahkemesi takibi | 12.387,00 TL | **15.834,00 TL** |
-| İcra Ceza / Fikri ve Sınai Haklar Ceza | 6.904,00 TL | **8.825,00 TL** |
+| İcra Ceza, Fikrî ve Sınaî Haklar Ceza Mahkemeleri ve İnfaz Hâkimlikleri | 6.904,00 TL | **8.825,00 TL** |
 | Bölge Adliye Mahkemesi (İstinaf) duruşmalı | 12.387,00 TL | **15.834,00 TL** |
 | Yargıtay duruşmalı işler | 13.945,00 TL | **17.826,00 TL** |
 
