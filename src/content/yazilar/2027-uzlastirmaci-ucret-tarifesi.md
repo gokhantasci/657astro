@@ -6,7 +6,6 @@ kategori: ["Tarifeler","Hukuk","Haberler"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M6-5.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2027 uzlaştırmacı ücret tarifesini temsil eden 657.com.tr kapak görseli"
-taslak: true
 ---
 2027 Yılı Uzlaştırmacı Asgari Ücret Tarifesi 31 Aralık 2026 tarihli Resmî Gazete’de yayımlandı ve yayımı tarihinde yürürlüğe girdi. Ücret takdirinde uzlaştırma raporunun tamamlandığı tarihte yürürlükte olan tarife esas alınır.
 
