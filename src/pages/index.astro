@@ -868,6 +868,8 @@ const jsonLd = [
   .sade-art { flex:0 0 100%; min-width:0; scroll-snap-align:start; scroll-snap-stop:always; text-decoration:none; color:var(--color-ink); }
   .manset-kapak { width:100%; height:auto; aspect-ratio:2/1; object-fit:cover; display:block; }
   .manset { container-type:inline-size; }
+  /* Haber şeridi yüksekliği etkin karta göre ayarlanır; uzun komşu kart şeridi dikeyde kaydırıp görseli kırpmasın. */
+  .manset:has(.sade-art) { overflow-y:hidden; }
 
   :is([data-x-serit],[data-duyuru-serit]) { flex:1; }
   :is([data-x-serit],[data-duyuru-serit]) :global(.x-kart) { flex:0 0 100%; scroll-snap-align:start; scroll-snap-stop:always; }
