@@ -111,6 +111,39 @@ Komisyon işleri artık kendi yönetmeliğinde toplandı.
 - **Toplantı:** En az ayda iki defa; gündem toplantıdan en az bir gün önce üyelere dağıtılır. Tamamlanamayan işler sonraki gündemde ilk sıraya alınır.
 - **Müdürlük:** Yazı işleri müdürü Bakanlıkça, personel komisyonun teklifi üzerine Bakanlıkça görevlendirilir. Müdür başkana; personel müdüre ve başkana karşı sorumludur.
 
+### Oluşum (bölge adliye ve bölge idare)
+
+- **Bölge adliye:** Bölge adliye mahkemesi başkanı, Kurulca daire başkanları arasından belirlenen bir asıl üye ve bölge adliye Cumhuriyet başsavcısı; ayrıca bir yedek üye.
+- **Bölge idare:** Bölge idare mahkemesi başkanı ile Kurulca daire başkanları arasından belirlenen iki asıl üye; ayrıca iki yedek üye.
+
+### Atama ve görevlendirme
+
+- Merkezî sınavı kazananların sözlü ve gerektiğinde uygulamalı sınavını komisyon yapar, atanmalarını teklif eder.
+- Yetki alanı içindeki naklen atama ve adliye içi görevlendirmede ilgili mahkeme başkanı, hâkim veya Cumhuriyet savcısının görüşü alınır.
+- Yetki alanı içinde geçici görevlendirme altı ayı geçemez.
+- Müdür görevde bulunmadığında 30 günü geçmeyen görevlendirmeler Personel Genel Müdürlüğüne bildirilir; 30 günü aşanlar teklif edilir. Tedviren görevlendirmede de aynı ayrım uygulanır.
+- Bu görevlendirme ve atama hükümleri, ataması doğrudan Bakanlıkça yapılan personeli kapsamaz.
+
+### İcra daireleri
+
+- Daha önce uyarma ve kınama dışında disiplin cezası almayan zabıt kâtibi, mübaşir ve hizmetliler Personel Genel Müdürlüğünün uygun görüşüyle icra dairelerinde görevlendirilir; sonradan bunlardan ağır ceza alan başka birimde görevlendirilir.
+- Bir ayı geçen daireler arası görevlendirmeler karar tarihinden itibaren yedi gün içinde İcra İşleri Dairesi Başkanlığına bildirilir.
+
+### İzin, çalışma ve diğer personel işleri
+
+- Komisyon, yönetmelikte sayılan memur, sözleşmeli ve işçi izinlerini verir; yarım zamanlı ve kısmi süreli çalışma taleplerini değerlendirir.
+- Sürekli işçi disiplin kurullarında Bakanlığı temsil edecek iki asıl ve iki yedek üyeyi belirler.
+- Hukuk yargılamasında sesli ve görüntülü duruşmaya katılacak taraf, tanık, bilirkişi ve diğer ilgililerin kimlik tespiti için yazı işleri müdürü veya zabıt kâtibi görevlendirir.
+- Ceza muhakemesindeki tercüman listesini düzenler, yemin verdirir ve listeden çıkarma işlemlerini yürütür.
+- 2015 tarihli metinde yer alan bilirkişi listesi düzenleme hükümlerine yeni yönetmelikte yer verilmedi; bu iş 6754 sayılı Kanunla bilirkişilik bölge kurullarına geçmişti.
+
+### Komisyon başkanının görevleri
+
+- Daire başkanı, mahkeme başkanı ve hâkimlerin acil ve zorunlu hâllerde üç güne kadar mazeret iznini verir.
+- Birim amirlerince onaylanan fazla çalışma ve nöbet ücreti cetvellerinin uygunluğunu denetler.
+- Ön büro ve mahkeme veznesi denetiminde görevli hâkimleri belirler.
+- İddianame, dava, istinabe ve diğer işlerin tevziinden doğan uyuşmazlıkları kesin olarak karara bağlar.
+
 ### Komisyon yazı işleri müdürü
 
 - İş bölümünü başkanın onayını alarak yapmak, personeli yetiştirmek.
