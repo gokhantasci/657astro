@@ -1048,6 +1048,14 @@
   ],
   "dolap": [
    {
+    "surum": "1.8.6",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "Dosya Ayrıntı Bilgileri düğmesi arama ekranının içinde de aranır",
+     "Ayrıntı açılamazsa bildirim ekranda görülen düğmeleri yazar"
+    ]
+   },
+   {
     "surum": "1.8.5",
     "tarih": "2026-12-31",
     "notlar": [
@@ -1199,13 +1207,6 @@
     "notlar": [
      "Zarf ekranında Hatırlatma ekle düğmesi hızlandı",
      "Not girilen dosyanın son işlem tarihi güncellenir"
-    ]
-   },
-   {
-    "surum": "1.6.8",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Zarf ekranında tebligat hazırlanınca dosya Dolap'ta yoksa da eklenir"
     ]
    }
   ],
