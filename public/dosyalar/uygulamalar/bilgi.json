@@ -1048,6 +1048,14 @@
   ],
   "dolap": [
    {
+    "surum": "1.8.5",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "Dosya ayrıntısı açılışı: çift tıklama, araç çubuğu düğmesi ve Genel İşler menüsü sırayla denenir",
+     "Açılamazsa takılan adım pencereye yazılır"
+    ]
+   },
+   {
     "surum": "1.8.4",
     "tarih": "2026-12-31",
     "notlar": [
@@ -1198,13 +1206,6 @@
     "tarih": "2026-12-25",
     "notlar": [
      "Zarf ekranında tebligat hazırlanınca dosya Dolap'ta yoksa da eklenir"
-    ]
-   },
-   {
-    "surum": "1.6.7",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Mahkûmiyet notunda uygulama maddesi yerine verilen ceza yazar"
     ]
    }
   ],
