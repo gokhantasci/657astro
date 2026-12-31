@@ -61,6 +61,13 @@
  "gecmis": {
   "657-baslat": [
    {
+    "surum": "1.2.9",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "UYAP’ta telefonla barkod okutmada numaraları yeniden gönderme düğmesi eklendi."
+    ]
+   },
+   {
     "surum": "1.2.8",
     "tarih": "2026-12-31",
     "notlar": [
@@ -659,6 +666,13 @@
   ],
   "yargilama-gideri": [
    {
+    "surum": "3.9.4",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "UYAP’ta telefonla barkod okutmada numaraları yeniden gönderme düğmesi eklendi."
+    ]
+   },
+   {
     "surum": "3.9.3",
     "tarih": "2026-12-31",
     "notlar": [
@@ -809,15 +823,6 @@
     "notlar": [
      "Açık ve koyu temada zemin rengi UDF Dönüştürücü ile aynı oldu"
     ]
-   },
-   {
-    "surum": "3.6.0",
-    "tarih": "2026-12-23",
-    "notlar": [
-     "Kısa kullanım rehberi, duyurular, sürüm geçmişi ve kullanım sayacı eklendi",
-     "Pencere kapatıldığı yer ve boyutta açılır",
-     "Tam ekranda alt bilgi görev çubuğunun arkasında kalmaz"
-    ]
    }
   ],
   "mevzuat-657": [
@@ -941,6 +946,15 @@
   ],
   "barkod": [
    {
+    "surum": "2.3.0",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "Okunan barkodları “Yeniden gönder” düğmesiyle tekrar yazdırabilirsiniz.",
+     "Okuma listesi program kapansa da saklanır.",
+     "Telefonda bilgisayarsız okutup sonradan aktarabilirsiniz."
+    ]
+   },
+   {
     "surum": "2.2.9",
     "tarih": "2026-12-31",
     "notlar": [
@@ -1062,6 +1076,13 @@
    }
   ],
   "dolap": [
+   {
+    "surum": "1.8.8",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "UYAP’ta telefonla barkod okutmada numaraları yeniden gönderme düğmesi eklendi."
+    ]
+   },
    {
     "surum": "1.8.7",
     "tarih": "2026-12-31",
@@ -1214,13 +1235,6 @@
     "tarih": "2026-12-25",
     "notlar": [
      "Ayarlar'da İş listesi türleri ekranı: her tür için safahat, not ya da yazma"
-    ]
-   },
-   {
-    "surum": "1.7.0",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "İş listesindeki istinaf cevap dilekçesi de safahata yazılır"
     ]
    }
   ],
