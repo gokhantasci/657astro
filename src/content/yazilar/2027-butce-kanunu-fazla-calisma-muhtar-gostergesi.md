@@ -6,7 +6,6 @@ kategori: ["Maaş","Haberler"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M1-1.htm"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "2027 yılı bütçe kanunu ödemelerini temsil eden 657.com.tr kapak görseli"
-taslak: true
 ---
 7600 sayılı 2027 Yılı Merkezi Yönetim Bütçe Kanunu 31 Aralık 2026 tarihli mükerrer Resmî Gazete’de yayımlandı. K cetvelinde öne çıkanlar:
 
