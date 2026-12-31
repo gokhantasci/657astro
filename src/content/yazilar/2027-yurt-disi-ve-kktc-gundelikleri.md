@@ -6,7 +6,6 @@ kategori: ["Maaş","Tarifeler","Haberler"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-14.pdf"
 gorsel: "./gorseller/kapak-kesif-harcirahi.webp"
 gorselAlt: "Görev yolluğu ve gündelikleri temsil eden 657.com.tr kapak görseli"
-taslak: true
 ---
 KKTC ile yurt dışı görevlerinde verilecek gündeliklere ilişkin 12196 sayılı Cumhurbaşkanı Kararı 31 Aralık 2026 tarihli Resmî Gazete’de yayımlandı. Kararlar 1 Ocak 2027’de yürürlüğe girdi.
 
