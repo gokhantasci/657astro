@@ -215,7 +215,8 @@ async function ozel(gorsel, aciklamaDosyasi) {
     const mevcut = son.data.find(x => x.caption?.trim() === aciklama);
     if (mevcut) return console.log('Zaten yayımlanmış:', mevcut.permalink);
   }
-  const yay = await bir({ gorsel: kartlar[0], kartlar, aciklama }, kullanici, token);
+  // Elle paylaşımda adı -hikaye.jpg ile biten tek görsel hikâye olarak yayımlanır.
+  const yay = await bir({ gorsel: kartlar[0], kartlar, aciklama, hikaye: kartlar.length === 1 && kartlar[0].endsWith('-hikaye.jpg') }, kullanici, token);
   console.log(`Paylaşıldı: ${gorsel} (${yay.id})`);
   const fields = kartlar.length > 1 ? 'permalink,media_type,children{id}' : 'permalink';
   const gonderi = await graph(`/${yay.id}?fields=${fields}`, { access_token: token }, 'GET').catch(() => null);
