@@ -54,7 +54,9 @@ Görev maddeleri tek tek karşılaştırıldığında bir unvandan alınan ya da
 
 - Kararların tebliğine ilişkin işlemleri yapmak **veya ilgili personelce yapılmasını sağlamak** olarak yeniden yazıldı.
 - Ceza infaz edildikten sonra **yerine getirme fişini** düzenleyip Cumhuriyet savcısının onayına sunmak görev listesine girdi.
-- Ses ve Görüntü Bilişim Sistemi (SEGBİS) Yönetmeliğindeki görevler listeye eklendi.
+- Ses ve Görüntü Bilişim Sistemi (SEGBİS) Yönetmeliğindeki görevler listeye eklendi. Bu yönetmelikte yazı işleri müdürünün adı yalnız [16. maddenin 3. fıkrasında](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15315&MevzuatTur=7&MevzuatTertip=5) geçiyor: talep eden makam ayrıca belirtmedikçe, SEGBİS ile dinlenecek kişinin kimliği dinlemeden önce adliyelerde **yazı işleri müdürü veya hâkimin görevlendireceği personel** eliyle tespit edilir. Müdüre düşen iş bu personeli görevlendirmektir.
+  - Yükümlülük yeni değil, 2011’den beri SEGBİS Yönetmeliğinde yer alıyor; yeni olan, müdürün görev listesinde açıkça anılması.
+  - Kimlik tespit tutanağı zorunluluk nedeniyle sistem dışında tutulduysa taranır, aslı ile aynı olduğuna dair ibare eklenip elektronik imzayla imzalanır ve UYAP üzerinden talep eden makama gönderilir; aslı yerinde saklanır (20. madde).
 
 ### Hukuk tarafı
 
