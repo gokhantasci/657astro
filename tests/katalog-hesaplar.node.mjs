@@ -71,9 +71,9 @@ test('Kredi planında faiz, vergi ve anapara kalemleri tutarlı', () => {
 test('Gecikme faizi, tarife geçişi ve işsizlik tavanı doğru kalemi kullanır', () => {
   const kart=kartFaizi(10000,2000,1500,3,4,20,15,30);
   assert.deepEqual(kart,{kalan:8500,akdiFaiz:160,gecikmeFaizi:10,gecikmeMatrahi:500,ek:51,toplam:221});
-  const ortak={onceki:'0',matrah:'1200000'};
+  const ortak={onceki:'0',matrah:'1500000',yil:'2027'};
   assert.notEqual(hesapla('gelir-vergisi',{...ortak,tur:'ucret'}).ana,hesapla('gelir-vergisi',{...ortak,tur:'diger'}).ana);
-  assert.match(hesapla('gelir-vergisi',{tur:'ucret',onceki:'180000',matrah:'20000'}).ana,/3\.500,00/);
+  assert.match(hesapla('gelir-vergisi',{yil:'2026',tur:'ucret',onceki:'180000',matrah:'20000'}).ana,/3\.500,00/);
   assert.equal(issizlikOdenegi(500000,120,33030).brut,26424);
   assert.deepEqual(issizlikOdenegi(33030*4,120,33030),{brut:13212,damga:100.28,net:13111.72});
   assert.deepEqual(issizlikOdenegi(42965.88*4,120,42965.88),{brut:17186.35,damga:130.44,net:17055.91});

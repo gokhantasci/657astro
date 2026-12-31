@@ -1,5 +1,6 @@
 ---
 import vergi from '../data/vergi.json';
+import vergi2026 from '../data/vergi-arsivleri/2026.json';
 import asgari2027 from '../data/asgari-ucret-2027.json';
 
 const yuvarla = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -10,14 +11,11 @@ const hesaplaOrnek = (asgariBrut: number, aylikKazanc: number) => {
   return { brut, damga, net: yuvarla(brut - damga) };
 };
 
-const sonrakiAsgariVar = vergi.yil < asgari2027.yil;
 const ornekler: [string, number, ReturnType<typeof hesaplaOrnek>][] = [
-  [`${vergi.yil} en düşük (asgari ücret)`, vergi.asgariBrut, hesaplaOrnek(vergi.asgariBrut, vergi.asgariBrut)],
-  [`${vergi.yil} en yüksek (%80 tavan)`, vergi.asgariBrut, hesaplaOrnek(vergi.asgariBrut, vergi.asgariBrut * 5)],
-  ...(sonrakiAsgariVar ? [
-    [`${asgari2027.yil}* en düşük (hesaplanan asgari)`, asgari2027.brut, hesaplaOrnek(asgari2027.brut, asgari2027.brut)] as [string, number, ReturnType<typeof hesaplaOrnek>],
-    [`${asgari2027.yil}* en yüksek (%80 tavan)`, asgari2027.brut, hesaplaOrnek(asgari2027.brut, asgari2027.brut * 5)] as [string, number, ReturnType<typeof hesaplaOrnek>],
-  ] : []),
+  [`${asgari2027.yil}* en düşük (asgari ücret)`, asgari2027.brut, hesaplaOrnek(asgari2027.brut, asgari2027.brut)],
+  [`${asgari2027.yil}* en yüksek (%80 tavan)`, asgari2027.brut, hesaplaOrnek(asgari2027.brut, asgari2027.brut * 5)],
+  [`${vergi2026.yil} en düşük (asgari ücret)`, vergi2026.asgariBrut, hesaplaOrnek(vergi2026.asgariBrut, vergi2026.asgariBrut)],
+  [`${vergi2026.yil} en yüksek (%80 tavan)`, vergi2026.asgariBrut, hesaplaOrnek(vergi2026.asgariBrut, vergi2026.asgariBrut * 5)],
 ];
 
 const hizliKodlar = [
@@ -53,8 +51,8 @@ const ilkAyFmt = vergi.asgariBrut.toLocaleString('tr-TR', { minimumFractionDigit
           <label>
             Dönem / asgari ücret tavanı
             <select id="is-donem">
-              <option value="2026">{vergi.yil} (brüt {tl(vergi.asgariBrut)})</option>
-              {sonrakiAsgariVar && <option value="2027">{asgari2027.yil}* (hesaplanan brüt {tl(asgari2027.brut)})</option>}
+              <option value="2027">{asgari2027.yil}* (hesaplanan brüt {tl(asgari2027.brut)})</option>
+              <option value="2026">{vergi2026.yil} (brüt {tl(vergi2026.asgariBrut)})</option>
               <option value="ozel">Özel brüt asgari ücret</option>
             </select>
           </label>
@@ -187,7 +185,7 @@ const ilkAyFmt = vergi.asgariBrut.toLocaleString('tr-TR', { minimumFractionDigit
 </div>
 
 <script type="application/json" id="issizlik-veri" set:html={JSON.stringify({
-  asgariBrut2026: vergi.asgariBrut,
+  asgariBrut2026: vergi2026.asgariBrut,
   asgariBrut2027: asgari2027.brut,
   damgaOrani: vergi.damgaOrani,
 })} />

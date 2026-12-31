@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {kamuHesapla,type Degerler} from '../src/lib/kamu-hesaplari';
 import {kamuAraclari} from '../src/lib/kamu-katalog';
 import kurallar from '../src/data/kamu-kurallari.json' with {type:'json'};
-import vergi from '../src/data/vergi.json' with {type:'json'};
+import vergi from '../src/data/vergi-arsivleri/2026.json' with {type:'json'};
 const k={seyyanenGosterge:15965,aylik:1.575512,asgariNet:28075.50,muhtarGosterge:14750,vergi,kurallar};
 function hesap(id:string,patch:Degerler={},baglam=k){
  const a=kamuAraclari.find(a=>a.id===id)!;

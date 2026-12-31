@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {aylikVergi,vergiIstisnasi,birikimliVergi} from '../src/lib/vergi';
-import v from '../src/data/vergi.json' with {type:'json'};
+import v from '../src/data/vergi-arsivleri/2026.json' with {type:'json'};
 test('2026 ücret tarifesinde ay içinde dilim geçişi',()=>{
  expect(aylikVergi(20000,180000,v)).toBe(3500); // 10.000 × %15 + 10.000 × %20
  expect(birikimliVergi(400000,v)).toBe(70500);

@@ -11,7 +11,8 @@ gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2026 yılı harcırah ve yolluk gündelikleri H-Cetveli kapak görseli"
 sorular: [{"soru":"2026 memur harcırahı günlük ne kadar?","cevap":"Yurt içi gündelik, kadro ve ek göstergeye göre 850,00 TL ile 925,00 TL arasındadır."},{"soru":"Geçici görevde konaklama için ne kadar ödenir?","cevap":"İlk 10 gün için, belgelendirilen konaklama giderinin gündeliğin 1,6 katına kadar olan kısmı ödenir."}]
 ---
-<!-- 657:yillik-otomatik -->
+
+> **2027 gündelikleri yayımlandı:** [2027 harcırah tutarları ve örnek hesap](/2027-harcirah-ve-yolluk-gundelikleri-h-cetveli/)
 
 2026 Yılı Merkezi Yönetim Bütçe Kanunu’na bağlı **H-Cetveli** uyarınca kamu personelinin yurt içi geçici ve sürekli görev yolluklarında esas alınan gündelik tutarları belirlendi.
 

@@ -1,5 +1,5 @@
 import ayarlar from '../../data/ayarlar.json' with { type: 'json' };
-import vergi from '../../data/vergi.json' with { type: 'json' };
+import vergi2026 from '../../data/vergi-arsivleri/2026.json' with { type: 'json' };
 import { gunEkle, ayEkle, gunFarki, isoTarihDogrula, yilAyGunFarki } from '../kamu-hesaplar.ts';
 
 export { gunEkle, ayEkle, gunFarki, isoTarihDogrula, yilAyGunFarki };
@@ -51,9 +51,9 @@ export const SABIT_2026 = {
   tabanKatsayi: sonDonem.taban_aylik_katsayi,
   yanOdemeKatsayi: sonDonem.yan_odeme_katsayi,
   asgariNet: sonDonem.asgari_ucret,
-  asgariBrut: vergi.asgariBrut,
-  damgaBinde: vergi.damgaOrani,
-  damgaBindeFmt: String(vergi.damgaOrani).replace('.', ','),
+  asgariBrut: vergi2026.asgariBrut,
+  damgaBinde: vergi2026.damgaOrani,
+  damgaBindeFmt: String(vergi2026.damgaOrani).replace('.', ','),
   damgaIstisna: sonDonem.damga_vergisi_istisna,
   gvIstisna: sonDonem.gelir_vergisi_istisna,
   maasGosterge: mp.maas_hesaplama_gosterge,
@@ -61,8 +61,8 @@ export const SABIT_2026 = {
   kidemGosterge: mp.kidem_ayligi_gosterge,
   seyyanenGosterge: ayarlar.sabitler.seyyanen_zam_gosterge,
   tayinGosterge: mp.memur_tayin_bedeli_gosterge,
-  ucretDilimleri: vergi.dilimler,
-  ucretDisiDilimleri: vergi.dilimler.map(d => d.oran === 27 ? { ...d, sinir: 1_000_000 } : d),
+  ucretDilimleri: vergi2026.dilimler,
+  ucretDisiDilimleri: vergi2026.dilimler.map(d => d.oran === 27 ? { ...d, sinir: 1_000_000 } : d),
   enYuksekMemur: mp.maas_hesaplama_gosterge * sonDonem.memur_maas_aylik_katsayi,
 };
 

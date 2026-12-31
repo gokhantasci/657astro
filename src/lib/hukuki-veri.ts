@@ -1,4 +1,5 @@
-import vergi from '../data/vergi.json' with {type:'json'};
+// Brüt–net ve işçilik araçları 2026 tarihleri için hesaplar; 2027 kıdem tavanı açıklanınca güncellenecek.
+import vergi from '../data/vergi-arsivleri/2026.json' with {type:'json'};
 import isci from '../data/isci-kurallari.json' with {type:'json'};
 import kidem from '../data/kidem-tavanlari.json' with {type:'json'};
 import arsiv from '../data/tarife-arsivi.json' with {type:'json'};

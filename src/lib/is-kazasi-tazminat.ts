@@ -56,6 +56,7 @@ const GECMIS_ASGARI_UCRET: AsgariUcretDonemi[] = [
   { bas: '2023-07-01', brut: 13414.5 },
   { bas: '2024-01-01', brut: 20002.5 },
   { bas: '2025-01-01', brut: 26005.5 },
+  { bas: '2026-01-01', brut: 33030 },
 ];
 const guncelAsgariBas = `${vergi.yil}-01-01`;
 const guncelAsgariIdx = GECMIS_ASGARI_UCRET.findIndex((d) => d.bas === guncelAsgariBas);

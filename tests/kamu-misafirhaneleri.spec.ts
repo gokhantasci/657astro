@@ -142,7 +142,7 @@ test.describe('Türkiye Kamu Misafirhaneleri Haritası, İl Sayfaları ve Veri D
     expect(await page.locator('.kmi-kart').count()).toBeGreaterThanOrEqual(5);
     await expect(page.locator('main')).toContainText('Sakarya Polisevi');
     await expect(page.locator('main')).toContainText('Sakarya Büyükşehir Öğretmenevi');
-    await expect(page.locator('main')).toContainText('120,00 TL');
+    await expect(page.locator('main')).toContainText('153,00 TL');
     await expect(page.locator('a[href*="sakaryaogretmenevi.meb.k12.tr"]').first()).toBeVisible();
     await expect(page.locator('a[href*="yandex.com.tr/maps"]').first()).toBeVisible();
 

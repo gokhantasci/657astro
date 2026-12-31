@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { asgariIstisnaCetveli } from '../src/lib/asgari-istisna';
 import { vergiIstisnasi } from '../src/lib/vergi';
-import t from '../src/data/vergi.json' with {type:'json'};
+import t from '../src/data/vergi-arsivleri/2026.json' with {type:'json'};
 test('2026: temmuz dilim geçişi ve tüm ayların maaş motoruyla tutarlılığı',()=>{
  const rows=asgariIstisnaCetveli(t);
  expect(rows[0]).toMatchObject({prim:4954.5,net:28075.5,gelir:4211.33,damga:250.7});
@@ -17,9 +17,9 @@ test('ara zam: önceki aylardaki gerçek matrah korunur',()=>{
 test('eski adres: ortak veriden açılır, ara zam yeniden hesaplanır',async({page})=>{
  await page.goto('/asgari-ucret-istisna-oranlari/');
  await expect(page.locator('#ai-rows tr')).toHaveCount(12);
- await expect(page.locator('#ai-rows tr').first()).toContainText('4.211,33 TL');
+ await expect(page.locator('#ai-rows tr').first()).toContainText('5.478,15 TL');
  await page.locator('#araAy').selectOption('7');await page.locator('#araBrut').fill('40.000');
- await expect(page.locator('#ai-rows tr').nth(6)).toContainText('5.722,65 TL');
+ await expect(page.locator('#ai-rows tr').nth(6)).toContainText('5.756,30 TL');
 });
 test('iki tema ve mobil: tablo kendi alanında kayar',async({page})=>{
  for(const path of ['/asgari-ucret-istisna-oranlari/','/tapu-harci-hesaplama-2/']) {

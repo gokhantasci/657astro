@@ -12,7 +12,7 @@ const misafirhaneAnahtarlari = hizmetAnahtarKelimeleri('kamu-misafirhaneleri');
 const site = ayarlar.site.url;
 const path = '/kamu-misafirhaneleri/';
 const title = 'Türkiye Kamu Misafirhaneleri Haritası 2026: 81 İl Fiyat, Telefon ve Resmî Adresler | 657.com.tr';
-const description = `Türkiye haritası üzerinden 81 ilin kamu misafirhaneleri (Polisevi, Öğretmenevi, Hakimevi, DSİ, Orman). 2026 HMB Tebliğ taban tarifeleri, örnek oda fiyatları, resmî web adresleri ve Google Maps puanları.`;
+const description = `Türkiye haritası üzerinden 81 ilin kamu misafirhaneleri (Polisevi, Öğretmenevi, Hakimevi, DSİ, Orman). 2027 HMB Tebliğ taban tarifeleri, örnek oda fiyatları, resmî web adresleri ve Google Maps puanları.`;
 
 const ilMap = new Map(veri.iller.map((x) => [x.plaka, x]));
 const svgRaw = readFileSync(resolve('src/data/tr-yargi.svg'), 'utf8').replace(
@@ -108,14 +108,14 @@ const jsonLd = [
       <button type="button" class="btn btn--quiet" data-km-devam hidden>Daha fazla göster</button>
     </section>
 
-    <!-- 2026 Resmî HMB Tebliğ Özeti -->
+    <!-- 2027 Resmî HMB Tebliğ Özeti -->
     <section class="panel" data-solid aria-labelledby="km-teblig-baslik">
       <div class="panel__head">
-        <h2 id="km-teblig-baslik">2026 Resmî Taban Tarife ({veri.teblig2026.ad})</h2>
-        <span class="km-muted">{veri.teblig2026.resmiGazete}</span>
+        <h2 id="km-teblig-baslik">2027 Resmî Taban Tarife ({veri.teblig.ad})</h2>
+        <span class="km-muted">{veri.teblig.resmiGazete}</span>
       </div>
       <div class="km-teblig-govde">
-        <p class="km-teblig-not"><strong>Genel Misafirhaneler Asgari Konaklama Ücreti:</strong> {veri.teblig2026.misafirhaneAsgari}. İdareler tesisin standardı, konumu ve maliyetine göre bu alt sınırın üzerinde tarife belirleyebilir.</p>
+        <p class="km-teblig-not"><strong>Genel Misafirhaneler Asgari Konaklama Ücreti:</strong> {veri.teblig.misafirhaneAsgari}. İdareler tesisin standardı, konumu ve maliyetine göre bu alt sınırın üzerinde tarife belirleyebilir.</p>
         <div class="km-tablo-sar">
           <table class="km-tablo">
             <thead>
@@ -126,7 +126,7 @@ const jsonLd = [
               </tr>
             </thead>
             <tbody>
-              {veri.teblig2026.egitimDinlenme.map((e) => (
+              {veri.teblig.egitimDinlenme.map((e) => (
                 <tr>
                   <td>{e.kategori}</td>
                   <td class="num">{e.yemek}</td>
@@ -136,7 +136,7 @@ const jsonLd = [
             </tbody>
           </table>
         </div>
-        <p class="km-teblig-alt"><strong>Ek Donanım Alt Sınırları:</strong> {veri.teblig2026.ekDonanim}</p>
+        <p class="km-teblig-alt"><strong>Ek Donanım Alt Sınırları:</strong> {veri.teblig.ekDonanim}</p>
       </div>
     </section>
 
