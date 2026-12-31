@@ -1048,6 +1048,14 @@
   ],
   "dolap": [
    {
+    "surum": "1.8.2",
+    "tarih": "2026-12-31",
+    "notlar": [
+     "İstinaftan gelen dosyalarda BAM karar türü dosyaya işlenir; iş listesinden sırayla açma (deneme)",
+     "Dosya taraması arama ekranını kendisi açar, numarayı doğru kutulara yazar"
+    ]
+   },
+   {
     "surum": "1.8.1",
     "tarih": "2026-12-31",
     "notlar": [
@@ -1194,13 +1202,6 @@
     "tarih": "2026-12-25",
     "notlar": [
      "İş listesindeki istinaf başvuru dilekçesi safahata yazılır ve İstinaf var notu eklenir"
-    ]
-   },
-   {
-    "surum": "1.6.4",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "JSON aktarımında durum adı denetimi sıkılaştırıldı"
     ]
    }
   ],
