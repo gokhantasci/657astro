@@ -23,4 +23,8 @@ taslak: true
 
 Kimlik kartı yenileme bedeli 281 TL, kayıp nedeniyle düzenlemede 562 TL, aile cüzdanı 1.537 TL oldu. Yurt dışından getirilen telefonun kayıt harcı 69.358 TL olarak belirlendi.
 
+Motorlu araç tescil belgesi 1.932 TL, iş makinesi tescil belgesi 1.612 TL, sürücü çalışma belgesi (karne) 2.160 TL oldu. Noter kâğıdı ve beyanname 190 TL; protesto, vekâletname ve resen senet kâğıdı 380 TL’dir. Tescil belgesi tutarı yalnızca belge bedelidir; plaka, muayene ve noter ücretleri ayrıca ödenir.
+
+Yurt dışına çıkış harcı da [ayrı bir tebliğle](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-9.pdf) 1.250 TL’den 1.590 TL’ye yükseldi.
+
 Hesap için [pasaport ve ehliyet harcı aracını](/pasaport-ehliyet-harci-hesaplama/) kullanabilirsiniz.

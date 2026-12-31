@@ -31,6 +31,10 @@ function oncekiAyKey(iso: string): string {
 }
 
 // 4760 SK. (II) sayılı liste 31.07.2026 sürümü — binek otomobil (87.03)
+// 2027 gelir vergisi tarifesi (GVGT 337).
+const DILIM_2027_UCRET_DISI = [{ sinir: 240000, oran: 15 }, { sinir: 500000, oran: 20 }, { sinir: 1270000, oran: 27 }, { sinir: 6700000, oran: 35 }, { sinir: null, oran: 40 }];
+const DILIM_2027_UCRET = DILIM_2027_UCRET_DISI.map((d) => d.oran === 27 ? { ...d, sinir: 1900000 } : d);
+
 function binekOtvOrani(tahrik: string, cc: number, kw: number, matrah: number): { satir: string; oran: number; minOtv: number } {
   if (tahrik === 'ev') {
     if (kw <= 160) {
@@ -140,6 +144,22 @@ const MTV_2027_2017_ONCESI: Record<string, number[]> = {
   '1801-2000': [35662, 27455, 16137, 9600, 3781],
   '2001-2500': [53484, 38824, 24258, 14486, 5725],
   '2501-3000': [74584, 64878, 40527, 21787, 7995],
+  '3001-3500': [113588, 102206, 61560, 30718, 11265],
+  '3501-4000': [178605, 154223, 90820, 40527, 16137],
+  '4001+': [292322, 219209, 129817, 58331, 22632],
+};
+
+// 59 Seri No.lu Tebliğ (I) sayılı tarife: 2018 ve sonrası. esik = taşıt değeri dilim sınırları (TL).
+const MTV_2027_2018_SONRASI: Record<string, { esik: number[]; satir: number[][] }> = {
+  '0-1300': { esik: [395100, 692100], satir: [[7350, 5125, 2860, 2159, 758], [8077, 5636, 3143, 2378, 837], [8822, 6144, 3442, 2597, 902]] },
+  '1301-1600': { esik: [395100, 692100], satir: [[12803, 9600, 5565, 3933, 1509], [14090, 10563, 6128, 4314, 1649], [15375, 11520, 6672, 4710, 1799]] },
+  '1601-1800': { esik: [990800], satir: [[24891, 19463, 11438, 6976, 2701], [27165, 21219, 12495, 7623, 2949]] },
+  '1801-2000': { esik: [990800], satir: [[39216, 30199, 17750, 10563, 4151], [42789, 32959, 19362, 11520, 4534]] },
+  '2001-2500': { esik: [1237500], satir: [[58836, 42711, 26683, 15934, 6302], [64192, 46591, 29104, 17392, 6874]] },
+  '2501-3000': { esik: [2476700], satir: [[82034, 71376, 44584, 23978, 8788], [89504, 77854, 48643, 26161, 9591]] },
+  '3001-3500': { esik: [2476700], satir: [[124946, 112431, 67719, 33802, 12379], [136319, 122640, 73874, 36864, 13521]] },
+  '3501-4000': { esik: [3965000], satir: [[196454, 169645, 99901, 44584, 17750], [214333, 185059, 109001, 48643, 19362]] },
+  '4001+': { esik: [4708200], satir: [[321561, 241121, 142804, 64178, 24891], [350784, 263049, 155790, 70011, 27165]] },
 };
 
 // Bölgesel yaşam maliyeti endeksleri (İstanbul=1.35, Ankara=1.00 referans, Kasım 2026)
@@ -349,7 +369,7 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
     baslik: 'Motorlu Taşıtlar Vergisi (MTV) Hesaplama',
     kisa: 'MTV hesaplama',
     aciklama: '197 sayılı MTV Kanunu (2027 tarifesi) kapsamında otomobilin silindir hacmi, yaş ve tescil dönemine göre yıllık MTV tutarını, taksitlerini ve gecikme zammını hesaplar.',
-    yontem: 'Yıllık MTV iki eşit taksitle (Ocak ve Temmuz) ödenir. 2018 ve sonrası tescillerde taşıt değeri dilimine göre yaklaşık %10 veya %20 artış uygulanır. Gecikmede 6183 m.51 aylık %4,5 gecikme zammı işler.',
+    yontem: 'Yıllık MTV iki eşit taksitle (Ocak ve Temmuz) ödenir. 2018 ve sonrası tescillerde tutar, Tebliğdeki taşıt değeri dilimine göre belirlenir. Gecikmede 6183 m.51 aylık %4,5 gecikme zammı işler.',
     ornek: '2017 ve öncesi tescilli 0–1.300 cm³ (1–3 yaş) otomobil için 2027 yıllık MTV 7.350,00 TL, taksit başına 3.675,00 TL’dir.',
     sinir: 'Elektrikli otomobillerde standart MTV’nin %25’i uygulanır. Kesin tahakkuk ve taşıt değeri dilimi GİB İnteraktif Vergi Dairesinden teyit edilmelidir.',
     dayanak: '197 s. MTV Kanunu · 59 Seri No.lu Tebliğ · 6183 m.51',
@@ -366,23 +386,28 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
         ['1801-2000', '1.801 – 2.000 cm³'],
         ['2001-2500', '2.001 – 2.500 cm³'],
         ['2501-3000', '2.501 – 3.000 cm³'],
+        ['3001-3500', '3.001 – 3.500 cm³'],
+        ['3501-4000', '3.501 – 4.000 cm³'],
+        ['4001+', '4.001 cm³ ve üstü'],
       ]),
       secAlan('yas', 'Araç yaşı', [['0', '1–3 yaş'], ['1', '4–6 yaş'], ['2', '7–11 yaş'], ['3', '12–15 yaş'], ['4', '16 ve üstü']]),
       secAlan('tescil', 'İlk tescil / değer dilimi', [
         ['2017', '2017 ve öncesi tescil'],
-        ['alt', '2018+ · alt taşıt değeri dilimi'],
-        ['orta', '2018+ · orta taşıt değeri dilimi (+%10)'],
-        ['ust', '2018+ · üst taşıt değeri dilimi (+%20)'],
+        ['alt', '2018+ · 1. taşıt değeri dilimi (en düşük)'],
+        ['orta', '2018+ · 2. taşıt değeri dilimi'],
+        ['ust', '2018+ · 3. dilim (1.600 cm³ ve altı; üstünde 2. dilim sayılır)'],
       ]),
       secAlan('elektrikli', 'Tam elektrikli araç mı?', [['0', 'Hayır (içten yanmalı / hibrit)'], ['1', 'Evet (%25 indirimli tarife)']]),
       numAlan('gecikmeAy', 'Gecikme ayı (varsa, 6183 m.51)', '0'),
     ],
     hesapla(v) {
-      const dizi = MTV_2027_2017_ONCESI[v.hacim] ?? MTV_2027_2017_ONCESI['0-1300'];
+      const yeni = MTV_2027_2018_SONRASI[v.hacim] ?? MTV_2027_2018_SONRASI['0-1300'];
+      const dilim = Math.min(v.tescil === 'ust' ? 2 : v.tescil === 'orta' ? 1 : 0, yeni.satir.length - 1);
+      const dizi = v.tescil === '2017' ? (MTV_2027_2017_ONCESI[v.hacim] ?? MTV_2027_2017_ONCESI['0-1300']) : yeni.satir[dilim];
       const baz = dizi[Number(v.yas) || 0] ?? dizi[0];
-      const carpan = v.tescil === 'ust' ? 1.2 : v.tescil === 'orta' ? 1.1 : 1.0;
+      const sinirlar = yeni.esik.map((e) => e.toLocaleString('tr-TR') + ' TL').join(' ve ');
       const elektrikCarpan = v.elektrikli === '1' ? 0.25 : 1.0;
-      const yillik = r2(baz * carpan * elektrikCarpan);
+      const yillik = r2(baz * elektrikCarpan);
       const taksit = r2(yillik / 2);
       const ay = tamSayiOku(v.gecikmeAy, 0, 120, 'Gecikme ayı');
       const gecikme = r2(taksit * 0.045 * ay);
@@ -391,8 +416,8 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
         etiket: '2027 yıllık MTV tutarı',
         not: `Taksit (Ocak / Temmuz): ${tl(taksit)}${ay > 0 ? ` · ${ay} ay gecikme zammı ${tl(gecikme)}` : ''}`,
         satirlar: [
-          ['Baz cetvel tutarı (2017 ve öncesi)', tl(baz)],
-          ['Tescil/değer çarpanı', `×${carpan.toFixed(2).replace('.', ',')}`],
+          ['Cetvel tutarı', tl(baz)],
+          ['Taşıt değeri dilim sınırı', v.tescil === '2017' ? 'Uygulanmaz' : sinirlar],
           ['Tahrik tipi', v.elektrikli === '1' ? 'Elektrikli (%25)' : 'Standart (%100)'],
           ['1. taksit (Ocak)', tl(taksit)],
           ['2. taksit (Temmuz)', tl(taksit)],
@@ -516,7 +541,7 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
     yol: '/deger-artis-kazanci-vergisi-hesaplama/',
     baslik: 'Değer Artış Kazancı Vergisi Hesaplama (Ev Satış)',
     kisa: 'Değer artış kazancı',
-    aciklama: 'GVK mükerrer m.80 ve m.81 uyarınca 5 yıl içinde satılan gayrimenkullerde TÜİK Yİ-ÜFE endekslemesi, 2026 istisnası (150.000 TL) ve gelir vergisini hesaplar.',
+    aciklama: 'GVK mükerrer m.80 ve m.81 uyarınca 5 yıl içinde satılan gayrimenkullerde TÜİK Yİ-ÜFE endekslemesi, satış yılına göre istisna (2026: 150.000 TL, 2027: 190.000 TL) ve gelir vergisini hesaplar.',
     yontem: '5 yıl dolmadan satılan taşınmazda Yİ-ÜFE artışı ≥ %10 ise alış bedeli endekslenir. Kazanç = Satış − Endekslenmiş maliyet − Giderler. Matrah = Kazanç − 150.000 TL istisna.',
     ornek: 'Kasım 2024 endeksi 3.731,43, Kasım 2026 endeksi 6.076,82 (+%62,85). 3M TL alış → 4,88M TL maliyet; 6M TL satışta 964.350 TL matrahtan 222.874,57 TL vergi doğar.',
     sinir: 'Miras veya bağış yoluyla edinilenler ile 5 yıl sonrası satışlar vergiden muaftır. Veri kaynağı depodaki TÜİK Yİ-ÜFE serisidir (Kasım 2026 dahil).',
@@ -533,7 +558,7 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
       numAlan('satisBedel', 'Satış bedeli (TL)', '6000000'),
       numAlan('gider', 'Satış giderleri / tapu harcı (TL)', '0'),
       secAlan('miras', 'Edinim şekli', [['satin', 'Satın alma'], ['miras', 'Miras veya bağış (vergisiz)']]),
-      secAlan('tarife', 'Vergi tarifesi', [['disi', 'Ücret dışı gelir tarifesi (2026)'], ['ucret', 'Ücret gelir tarifesi (2026)']]),
+      secAlan('tarife', 'Vergi tarifesi', [['disi', 'Ücret dışı gelir tarifesi'], ['ucret', 'Ücret gelir tarifesi']]),
     ],
     hesapla(v) {
       isoTarihDogrula(v.alisTarih);
@@ -560,20 +585,21 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
       const endeksli = artisOrani >= 10;
       const maliyet = endeksli ? r2(alis * (sEndeks / aEndeks)) : alis;
       const kazanc = Math.max(0, r2(satis - maliyet - gider));
-      const istisna = 150_000;
+      const y2027 = String(v.satisTarih) >= '2027-01-01';
+      const istisna = y2027 ? 190_000 : 150_000;
       const matrah = Math.max(0, r2(kazanc - istisna));
-      const dilimler = v.tarife === 'ucret' ? SABIT_2026.ucretDilimleri : SABIT_2026.ucretDisiDilimleri;
+      const dilimler = y2027 ? (v.tarife === 'ucret' ? DILIM_2027_UCRET : DILIM_2027_UCRET_DISI) : v.tarife === 'ucret' ? SABIT_2026.ucretDilimleri : SABIT_2026.ucretDisiDilimleri;
       const vergi = dilimliGelirVergisi(matrah, dilimler);
       return {
         ana: tl(vergi),
-        etiket: 'Ödenecek gelir vergisi (2026)',
+        etiket: `Ödenecek gelir vergisi (${y2027 ? 2027 : 2026})`,
         not: `Matrah: ${tl(matrah)} · Yİ-ÜFE artışı ${yuzde(artisOrani)} ${endeksli ? '(endekslendi)' : '(<%10, endeksleme yok)'}`,
         satirlar: [
           [`Alıştan önceki ay Yİ-ÜFE (${aKey})`, sayi(aEndeks, 2)],
           [`Satıştan önceki ay Yİ-ÜFE (${sKey})`, sayi(sEndeks, 2)],
           ['Endekslenmiş maliyet', tl(maliyet)],
           ['Değer artış kazancı', tl(kazanc)],
-          ['2026 yıllık istisna', `−${tl(Math.min(kazanc, istisna))}`],
+          [`${y2027 ? 2027 : 2026} yıllık istisna`, `−${tl(Math.min(kazanc, istisna))}`],
           ['Vergiye tabi matrah', tl(matrah)],
           ['Mart/Temmuz 2 eşit taksit', tl(r2(vergi / 2))],
         ],
@@ -585,8 +611,8 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
     yol: '/kira-geliri-vergisi-hesaplama/',
     baslik: 'Kira Geliri Vergisi Hesaplama (GMSİ)',
     kisa: 'Kira geliri vergisi',
-    aciklama: '193 sayılı GVK m.21, m.70–74 ve m.103 uyarınca 2026 konut kira istisnası (58.000 TL), işyeri beyan sınırı (400.000 TL), %15 götürü veya gerçek gider ile kira vergisini hesaplar.',
-    yontem: 'Konut istisnası 58.000 TL (yıllık toplam geliri 1.500.000 TL’yi aşanlarda uygulanmaz). Götürü giderde istisna sonrası hasılatın %15’i indirilir; işyeri kirası > 400.000 TL ise %20 stopaj vergiden mahsup edilir.',
+    aciklama: '193 sayılı GVK m.21, m.70–74 ve m.103 uyarınca 2026 (konut istisnası 58.000 TL) veya 2027 (74.000 TL) kira geliri için götürü ya da gerçek gider yöntemiyle kira vergisini hesaplar.',
+    yontem: 'Konut istisnası 2026 için 58.000, 2027 için 74.000 TL (yıllık toplam geliri sırasıyla 1.500.000 ve 1.900.000 TL’yi aşanlarda uygulanmaz). Götürü giderde istisna sonrası hasılatın %15’i indirilir; işyeri kirası > 400.000 TL ise %20 stopaj vergiden mahsup edilir.',
     ornek: 'Yıllık 180.000 TL konut kirasında (58.000 istisna → 122.000, %15 götürü → 103.700 TL matrah) 2026 tarifesiyle 15.555,00 TL vergi çıkar (2 taksit 7.777,50 TL).',
     sinir: 'Götürü gider yöntemini seçen mükellefler 2 yıl geçmeden gerçek gidere dönemez. Beyanname Mart ayında verilir.',
     dayanak: '193 s. GVK m.21, m.70–74, m.86, m.94, m.103',
@@ -596,6 +622,7 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
     hedefAnahtarlar: ['kira geliri vergisi 2026', '58000 tl konut istisnası', 'gmsi hesaplama'],
     keywords: 'kira geliri vergisi 2026, konut istisnası 58000, götürü gider %15, kira beyanname',
     alanlar: [
+      secAlan('yil', 'Gelirin elde edildiği yıl', [['2026', '2026 (Mart 2027 beyanı)'], ['2027', '2027 (Mart 2028 beyanı)']]),
       numAlan('konutKira', 'Yıllık konut kira geliri (hissenize düşen, TL)', '180000'),
       numAlan('isyeriKira', 'Yıllık brüt işyeri kira geliri (varsa, TL)', '0'),
       secAlan('giderTipi', 'Gider yöntemi', [['goturu', 'Götürü gider (%15)'], ['gercek', 'Gerçek gider (belgeli)']]),
@@ -606,9 +633,10 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
       const konut = aralikOku(v.konutKira, 0, 50_000_000, 'Konut kirası', 0);
       const isyeri = aralikOku(v.isyeriKira, 0, 50_000_000, 'İşyeri kirası', 0);
       const diger = aralikOku(v.digerGelir, 0, 50_000_000, 'Diğer gelir', 0);
-      const ISTISNA = 58_000;
-      const ISYERI_SINIR = 400_000;
-      const TOPLAM_SINIR = 1_500_000;
+      const y2027 = v.yil === '2027';
+      const ISTISNA = y2027 ? 74_000 : 58_000;
+      const ISYERI_SINIR = y2027 ? 500_000 : 400_000;
+      const TOPLAM_SINIR = y2027 ? 1_900_000 : 1_500_000;
       const istisnaHakki = (konut + isyeri + diger) <= TOPLAM_SINIR;
       const konutBeyan = konut > ISTISNA;
       const isyeriBeyan = isyeri > ISYERI_SINIR;
@@ -627,12 +655,12 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
         gider = toplamKira > 0 ? r2(belge * (toplamHasilat / toplamKira)) : 0;
       }
       const matrah = Math.max(0, r2(toplamHasilat - gider));
-      const hesapVergi = dilimliGelirVergisi(matrah, SABIT_2026.ucretDisiDilimleri);
+      const hesapVergi = dilimliGelirVergisi(matrah, y2027 ? DILIM_2027_UCRET_DISI : SABIT_2026.ucretDisiDilimleri);
       const stopaj = isyeriBeyan ? r2(isyeri * 0.20) : 0;
       const netVergi = r2(hesapVergi - stopaj);
       return {
         ana: netVergi >= 0 ? tl(netVergi) : `İade: ${tl(Math.abs(netVergi))}`,
-        etiket: '2026 kira gelir vergisi',
+        etiket: `${y2027 ? 2027 : 2026} kira gelir vergisi`,
         not: `Matrah ${tl(matrah)} · Mart/Temmuz 2 taksit: ${tl(Math.max(0, r2(netVergi / 2)))}`,
         satirlar: [
           ['Uygulanan konut istisnası', istisnaHakki ? tl(uygulananIstisna) : '0,00 TL (1.500.000 TL eşiği aşıldı)'],
