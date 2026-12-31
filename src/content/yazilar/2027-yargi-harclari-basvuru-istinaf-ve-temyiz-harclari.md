@@ -3,6 +3,9 @@ title: "2027 Yargı Harçları: Dava Başvuru, Maktu, İstinaf ve Temyiz Harcı 
 description: "2027 yılı 492 sayılı Harçlar Kanunu yargı harçları: Asliye ve Sulh başvuru, maktu karar, istinaf ve temyiz harçları karşılaştırması."
 date: "2027-01-01"
 kategori: ["Tarifeler","Hukuk","Haberler"]
+odakAnahtar: "2027 yargı harçları"
+hedefAnahtarlar: ["2027 yargı harçları", "yargı harçları", "kesinleşme"]
+etiketler: ["yargı harçları", "kesinleşme", "aile ve medeni hukuk", "uygulama rehberi"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2027 yılı yargı harçları ve mahkeme tarifelerini temsil eden 657.com.tr kapak görseli"

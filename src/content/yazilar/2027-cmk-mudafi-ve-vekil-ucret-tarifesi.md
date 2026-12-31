@@ -3,6 +3,9 @@ title: "2027 CMK Müdafi ve Vekil Ücret Tarifesi: Soruşturma, Asliye ve Ağır
 description: "2027 yılı CMK zorunlu müdafi ve vekil görevlendirme ücretleri ile önceki yıl karşılaştırma tablosu."
 date: "2027-01-01"
 kategori: ["Tarifeler","Hukuk","Haberler"]
+odakAnahtar: "2027 cmk müdafi ücret tarifesi"
+hedefAnahtarlar: ["2027 cmk müdafi ücret tarifesi", "hsk kararları", "avukatlık ücret tarifesi"]
+etiketler: ["hsk kararları", "avukatlık ücret tarifesi", "yargı harçları", "ceza infaz"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M6-6.htm"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "2027 yılı CMK müdafi ve vekil ücret tarifesini temsil eden 657.com.tr kapak görseli"
