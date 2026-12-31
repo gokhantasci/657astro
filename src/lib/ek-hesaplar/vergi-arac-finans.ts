@@ -34,53 +34,53 @@ function oncekiAyKey(iso: string): string {
 function binekOtvOrani(tahrik: string, cc: number, kw: number, matrah: number): { satir: string; oran: number; minOtv: number } {
   if (tahrik === 'ev') {
     if (kw <= 160) {
-      if (matrah <= 1_650_000) return { satir: 'Tam elektrikli (≤160 kW)', oran: 0.25, minOtv: 100_000 };
-      return { satir: 'Tam elektrikli (≤160 kW)', oran: 0.55, minOtv: 100_000 };
+      if (matrah <= 1_650_000) return { satir: 'Tam elektrikli (≤160 kW)', oran: 0.25, minOtv: 127_800 };
+      return { satir: 'Tam elektrikli (≤160 kW)', oran: 0.55, minOtv: 127_800 };
     }
-    if (matrah <= 1_650_000) return { satir: 'Tam elektrikli (>160 kW)', oran: 0.65, minOtv: 100_000 };
-    return { satir: 'Tam elektrikli (>160 kW)', oran: 0.75, minOtv: 100_000 };
+    if (matrah <= 1_650_000) return { satir: 'Tam elektrikli (>160 kW)', oran: 0.65, minOtv: 127_800 };
+    return { satir: 'Tam elektrikli (>160 kW)', oran: 0.75, minOtv: 127_800 };
   }
   if (tahrik === 'phev') {
     if (cc <= 1600) {
       return matrah <= 1_350_000
-        ? { satir: 'Şarj edilebilir hibrit (≤1.600 cm³)', oran: 0.45, minOtv: 100_000 }
-        : { satir: 'Şarj edilebilir hibrit (≤1.600 cm³)', oran: 0.75, minOtv: 100_000 };
+        ? { satir: 'Şarj edilebilir hibrit (≤1.600 cm³)', oran: 0.45, minOtv: 127_800 }
+        : { satir: 'Şarj edilebilir hibrit (≤1.600 cm³)', oran: 0.75, minOtv: 127_800 };
     }
     if (cc <= 1800 && matrah <= 1_350_000) {
-      return { satir: 'Şarj edilebilir hibrit (1.601–1.800 cm³)', oran: 0.85, minOtv: 100_000 };
+      return { satir: 'Şarj edilebilir hibrit (1.601–1.800 cm³)', oran: 0.85, minOtv: 127_800 };
     }
   }
   if (tahrik === 'hev') {
     if (cc > 1600 && cc <= 1800 && kw > 50) {
       return matrah <= 1_250_000
-        ? { satir: 'Hibrit (1.601–1.800 cm³, >50 kW)', oran: 0.70, minOtv: 100_000 }
-        : { satir: 'Hibrit (1.601–1.800 cm³, >50 kW)', oran: 0.80, minOtv: 100_000 };
+        ? { satir: 'Hibrit (1.601–1.800 cm³, >50 kW)', oran: 0.70, minOtv: 127_800 }
+        : { satir: 'Hibrit (1.601–1.800 cm³, >50 kW)', oran: 0.80, minOtv: 127_800 };
     }
     if (cc > 2000 && cc <= 2500 && kw > 100) {
       return matrah <= 1_500_000
-        ? { satir: 'Hibrit (2.001–2.500 cm³, >100 kW)', oran: 1.50, minOtv: 100_000 }
-        : { satir: 'Hibrit (2.001–2.500 cm³, >100 kW)', oran: 1.70, minOtv: 100_000 };
+        ? { satir: 'Hibrit (2.001–2.500 cm³, >100 kW)', oran: 1.50, minOtv: 127_800 }
+        : { satir: 'Hibrit (2.001–2.500 cm³, >100 kW)', oran: 1.70, minOtv: 127_800 };
     }
   }
   // İçten yanmalı / standart hibrit satırı (31.07.2026)
   if (cc <= 1400) {
-    if (matrah <= 650_000) return { satir: '1.400 cm³ ve altı', oran: 0.70, minOtv: 100_000 };
-    if (matrah <= 900_000) return { satir: '1.400 cm³ ve altı', oran: 0.75, minOtv: 100_000 };
-    if (matrah <= 1_100_000) return { satir: '1.400 cm³ ve altı', oran: 0.80, minOtv: 100_000 };
-    return { satir: '1.400 cm³ ve altı', oran: 0.90, minOtv: 100_000 };
+    if (matrah <= 650_000) return { satir: '1.400 cm³ ve altı', oran: 0.70, minOtv: 127_800 };
+    if (matrah <= 900_000) return { satir: '1.400 cm³ ve altı', oran: 0.75, minOtv: 127_800 };
+    if (matrah <= 1_100_000) return { satir: '1.400 cm³ ve altı', oran: 0.80, minOtv: 127_800 };
+    return { satir: '1.400 cm³ ve altı', oran: 0.90, minOtv: 127_800 };
   }
   if (cc <= 1600) {
-    if (matrah <= 850_000) return { satir: '1.401–1.600 cm³', oran: 0.75, minOtv: 100_000 };
-    if (matrah <= 1_100_000) return { satir: '1.401–1.600 cm³', oran: 0.80, minOtv: 100_000 };
-    if (matrah <= 1_650_000) return { satir: '1.401–1.600 cm³', oran: 0.90, minOtv: 100_000 };
-    return { satir: '1.401–1.600 cm³', oran: 1.00, minOtv: 100_000 };
+    if (matrah <= 850_000) return { satir: '1.401–1.600 cm³', oran: 0.75, minOtv: 127_800 };
+    if (matrah <= 1_100_000) return { satir: '1.401–1.600 cm³', oran: 0.80, minOtv: 127_800 };
+    if (matrah <= 1_650_000) return { satir: '1.401–1.600 cm³', oran: 0.90, minOtv: 127_800 };
+    return { satir: '1.401–1.600 cm³', oran: 1.00, minOtv: 127_800 };
   }
   if (cc <= 2000) {
     return matrah <= 1_650_000
-      ? { satir: '1.601–2.000 cm³', oran: 1.50, minOtv: 100_000 }
-      : { satir: '1.601–2.000 cm³', oran: 1.70, minOtv: 100_000 };
+      ? { satir: '1.601–2.000 cm³', oran: 1.50, minOtv: 127_800 }
+      : { satir: '1.601–2.000 cm³', oran: 1.70, minOtv: 127_800 };
   }
-  return { satir: '2.000 cm³ üstü', oran: 2.20, minOtv: 100_000 };
+  return { satir: '2.000 cm³ üstü', oran: 2.20, minOtv: 127_800 };
 }
 
 function anahtarTeslimdenMatrah(fiyat: number, tahrik: string, cc: number, kw: number): { matrah: number; info: ReturnType<typeof binekOtvOrani> } {
@@ -94,7 +94,7 @@ function anahtarTeslimdenMatrah(fiyat: number, tahrik: string, cc: number, kw: n
     const info = binekOtvOrani(tahrik, cc, kw, m);
     if (Math.abs(info.oran - oran) < 1e-9) return { matrah: r2(m), info };
   }
-  const mMin = (fiyat / 1.2) - 100_000;
+  const mMin = (fiyat / 1.2) - 127_800;
   return { matrah: r2(Math.max(0, mMin)), info: binekOtvOrani(tahrik, cc, kw, Math.max(0, mMin)) };
 }
 
@@ -132,14 +132,14 @@ const TAKSIT_GRUPLARI: [string, string, number | 'tv'][] = [
   ['dogrudan-pazarlama', 'Doğrudan pazarlama', 0],
 ];
 
-// 2026 MTV örnek cetveli (197 SK. 58 Seri No.lu Tebliğ; 2018 sonrası orta dilim ve 2017 öncesi)
-const MTV_2026_2017_ONCESI: Record<string, number[]> = {
-  '0-1300': [5750, 4012, 2247, 1693, 594],
-  '1301-1600': [10016, 7511, 4357, 3082, 1180],
-  '1601-1800': [17706, 13831, 8141, 4969, 1923],
-  '1801-2000': [27885, 21463, 12615, 7511, 2956],
-  '2001-2500': [41827, 30379, 18983, 11343, 4496],
-  '2501-3000': [58335, 50741, 31691, 17034, 6254],
+// 2027 MTV örnek cetveli (197 SK. 59 Seri No.lu Tebliğ; 2018 sonrası orta dilim ve 2017 öncesi)
+const MTV_2027_2017_ONCESI: Record<string, number[]> = {
+  '0-1300': [7350, 5125, 2860, 2159, 758],
+  '1301-1600': [12803, 9600, 5565, 3933, 1509],
+  '1601-1800': [22632, 17677, 10411, 6336, 2450],
+  '1801-2000': [35662, 27455, 16137, 9600, 3781],
+  '2001-2500': [53484, 38824, 24258, 14486, 5725],
+  '2501-3000': [74584, 64878, 40527, 21787, 7995],
 };
 
 // Bölgesel yaşam maliyeti endeksleri (İstanbul=1.35, Ankara=1.00 referans, Kasım 2026)
@@ -240,8 +240,8 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
     yol: '/arac-otv-hesaplama/',
     baslik: 'Araç ÖTV ve Anahtar Teslim Fiyat Hesaplama',
     kisa: 'Araç ÖTV hesaplama',
-    aciklama: '4760 sayılı ÖTV Kanunu (II) sayılı liste (31.07.2026) ve 7590 SK. 100.000 TL asgari maktu ÖTV kuralıyla vergisiz veya anahtar teslim fiyatı çift yönlü hesaplar.',
-    yontem: 'ÖTV = max(Matrah × Oran, 100.000 TL binek). KDV = (Matrah + ÖTV) × %20. Anahtar teslim fiyat = Matrah + ÖTV + KDV.',
+    aciklama: '4760 sayılı ÖTV Kanunu (II) sayılı liste (31.07.2026) ve 2027 için 127.800 TL asgari maktu ÖTV kuralıyla vergisiz veya anahtar teslim fiyatı çift yönlü hesaplar.',
+    yontem: 'ÖTV = max(Matrah × Oran, 127.800 TL binek). KDV = (Matrah + ÖTV) × %20. Anahtar teslim fiyat = Matrah + ÖTV + KDV.',
     ornek: '1.000.000 TL vergisiz fiyatlı 1.401–1.600 cm³ benzinli araçta %80 ÖTV (800.000 TL) + %20 KDV (360.000 TL) = 2.160.000 TL.',
     sinir: 'Özel donanım, bayi kârı ve tescil masrafları hariçtir. Hibrit/PHEV satırlarında emisyon ve elektrik menzil şartlarını ruhsattan teyit edin.',
     dayanak: '4760 s. ÖTV Kanunu (II) sayılı liste · 7590 s.K. m.14',
@@ -249,7 +249,7 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
     kaynakEtiket: '4760 sayılı ÖTV Kanunu',
     category: 'kaynak',
     hedefAnahtarlar: ['araç ötv hesaplama 2026', 'ötv dilimleri 2026', 'anahtar teslim fiyat'],
-    keywords: 'araç ötv hesaplama 2026, 100000 tl asgari ötv, elektrikli ötv %25 %55, binek ötv',
+    keywords: 'araç ötv hesaplama 2027, 127800 tl asgari ötv, elektrikli ötv %25 %55, binek ötv',
     alanlar: [
       secAlan('yon', 'Hesaplama yönü', [['vergisiz', 'Vergisiz fiyattan → Anahtar teslim'], ['anahtar', 'Anahtar teslim fiyattan → Vergisiz']]),
       numAlan('fiyat', 'Fiyat (TL)', '1000000'),
@@ -276,7 +276,7 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
       return {
         ana: v.yon === 'anahtar' ? tl(matrah) : tl(anahtar),
         etiket: v.yon === 'anahtar' ? 'Vergisiz fiyat (ÖTV matrahı)' : 'Anahtar teslim fiyat',
-        not: `${info.satir} · ÖTV ${yuzde(info.oran * 100, 0)}${oransalOtv < info.minOtv ? ' (asgari 100.000 TL uygulandı)' : ''}`,
+        not: `${info.satir} · ÖTV ${yuzde(info.oran * 100, 0)}${oransalOtv < info.minOtv ? ' (asgari 127.800 TL uygulandı)' : ''}`,
         satirlar: [
           ['Vergisiz fiyat (matrah)', tl(matrah)],
           [`ÖTV (${yuzde(info.oran * 100, 0)})`, tl(otv)],
@@ -292,7 +292,7 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
     yol: '/engelli-tasit-otv-hesaplama/',
     baslik: 'Engelli Taşıt ÖTV Muafiyeti Hesaplama',
     kisa: 'Engelli taşıt ÖTV',
-    aciklama: '4760 sayılı Kanun m.7/1-(2) ve GİB II/C/1 Tebliği (2026 üst sınır: 2.873.900 TL, %40 yerli katkı şartı) kapsamında ÖTV’siz araç bedelini ve tasarrufu hesaplar.',
+    aciklama: '4760 sayılı Kanun m.7/1-(2) ve GİB II/C/1 Tebliği (2027 üst sınır: 3.673.700 TL, %40 yerli katkı şartı) kapsamında ÖTV’siz araç bedelini ve tasarrufu hesaplar.',
     yontem: 'ÖTV matrahı M = Standart fiyat ÷ (1,20 × (1 + ÖTV oranı)). Engelli ödemesi = M × 1,20 (KDV dahil, ÖTV hariç). Tasarruf = Standart fiyat − Engelli ödemesi.',
     ornek: '1.500.000 TL’lik 1.400 cm³ (%75 ÖTV) araçta matrah 714.285,71 TL, engelli ödemesi 857.142,85 TL, tasarruf 642.857,15 TL’dir.',
     sinir: 'Muafiyet 10 yılda bir kullanılabilir; alınan araç 5 yıl satılamaz. En az %40 yerli katkı oranı şartı aranır.',
@@ -300,17 +300,17 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
     kaynakUrl: 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4760&MevzuatTur=1&MevzuatTertip=5',
     kaynakEtiket: '4760 sayılı Kanun m.7',
     category: 'kaynak',
-    hedefAnahtarlar: ['engelli araç ötv muafiyeti', '2026 ötv muafiyet sınırı', '2873900 tl ötv'],
-    keywords: 'engelli taşıt ötv 2026, 2873900 tl üst sınır, yerli katkı %40, engelli araç hesaplama',
+    hedefAnahtarlar: ['engelli araç ötv muafiyeti', '2027 ötv muafiyet sınırı', '3673700 tl ötv'],
+    keywords: 'engelli taşıt ötv 2027, 3673700 tl üst sınır, yerli katkı %40, engelli araç hesaplama',
     alanlar: [
-      numAlan('fiyat', 'Vergili liste fiyatı (TL)', '1500000', '2026 üst sınırı: 2.873.900,00 TL'),
+      numAlan('fiyat', 'Vergili liste fiyatı (TL)', '1500000', '2027 üst sınırı: 3.673.700,00 TL'),
       secAlan('tahrik', 'Tahrik tipi', [['icten', 'Benzinli / dizel'], ['hev', 'Hibrit'], ['phev', 'Şarj edilebilir hibrit'], ['ev', 'Tam elektrikli']]),
       numAlan('cc', 'Motor silindir hacmi (cm³)', '1400'),
       numAlan('kw', 'Elektrik motor gücü (kW)', '0'),
       secAlan('yerli', 'Yerli katkı oranı en az %40 mı?', [['1', 'Evet (şart sağlanıyor)'], ['0', 'Hayır (muafiyet uygulanmaz)']]),
     ],
     hesapla(v) {
-      const UST_SINIR = 2_873_900;
+      const UST_SINIR = 3_673_700;
       const fiyat = aralikOku(v.fiyat, 1, 50_000_000, 'Liste fiyatı', 1500000);
       if (v.yerli !== '1') {
         return { ana: 'Uygulanmaz', etiket: 'ÖTV muafiyeti', not: 'En az %40 yerli katkı oranı şartı sağlanmalıdır (CBK 9321).' };
@@ -319,7 +319,7 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
         return {
           ana: 'Sınır aşılıyor',
           etiket: 'ÖTV muafiyeti',
-          not: `Liste fiyatı 2026 üst sınırını (${tl(UST_SINIR)}) ${tl(r2(fiyat - UST_SINIR))} aşıyor.`,
+          not: `Liste fiyatı 2027 üst sınırını (${tl(UST_SINIR)}) ${tl(r2(fiyat - UST_SINIR))} aşıyor.`,
         };
       }
       const cc = aralikOku(v.cc, 0, 10000, 'Silindir hacmi', 1400);
@@ -333,7 +333,7 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
         etiket: 'Engelli ÖTV muafiyetli ödeme',
         not: `Tasarruf: ${tl(tasarruf)} · ÖTV dilimi ${yuzde(info.oran * 100, 0)}`,
         satirlar: [
-          ['2026 üst sınır', tl(UST_SINIR)],
+          ['2027 üst sınır', tl(UST_SINIR)],
           ['Standart liste fiyatı', tl(fiyat)],
           ['ÖTV matrahı (vergisiz)', tl(matrah)],
           ['Muaf tutulan ÖTV', tl(otv)],
@@ -348,16 +348,16 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
     yol: '/motorlu-tasit-vergisi-hesaplama/',
     baslik: 'Motorlu Taşıtlar Vergisi (MTV) Hesaplama',
     kisa: 'MTV hesaplama',
-    aciklama: '197 sayılı MTV Kanunu (2026 tarifesi) kapsamında otomobilin silindir hacmi, yaş ve tescil dönemine göre yıllık MTV tutarını, taksitlerini ve gecikme zammını hesaplar.',
+    aciklama: '197 sayılı MTV Kanunu (2027 tarifesi) kapsamında otomobilin silindir hacmi, yaş ve tescil dönemine göre yıllık MTV tutarını, taksitlerini ve gecikme zammını hesaplar.',
     yontem: 'Yıllık MTV iki eşit taksitle (Ocak ve Temmuz) ödenir. 2018 ve sonrası tescillerde taşıt değeri dilimine göre yaklaşık %10 veya %20 artış uygulanır. Gecikmede 6183 m.51 aylık %4,5 gecikme zammı işler.',
-    ornek: '2017 ve öncesi tescilli 0–1.300 cm³ (1–3 yaş) otomobil için 2026 yıllık MTV 5.750,00 TL, taksit başına 2.875,00 TL’dir.',
+    ornek: '2017 ve öncesi tescilli 0–1.300 cm³ (1–3 yaş) otomobil için 2027 yıllık MTV 7.350,00 TL, taksit başına 3.675,00 TL’dir.',
     sinir: 'Elektrikli otomobillerde standart MTV’nin %25’i uygulanır. Kesin tahakkuk ve taşıt değeri dilimi GİB İnteraktif Vergi Dairesinden teyit edilmelidir.',
-    dayanak: '197 s. MTV Kanunu · 58 Seri No.lu Tebliğ · 6183 m.51',
+    dayanak: '197 s. MTV Kanunu · 59 Seri No.lu Tebliğ · 6183 m.51',
     kaynakUrl: 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=197&MevzuatTur=1&MevzuatTertip=4',
     kaynakEtiket: '197 sayılı MTV Kanunu',
     category: 'kaynak',
-    hedefAnahtarlar: ['mtv hesaplama 2026', 'motorlu taşıtlar vergisi', 'mtv gecikme zammı'],
-    keywords: 'mtv hesaplama 2026, motorlu taşıtlar vergisi taksit, 5750 tl mtv, gecikme zammı',
+    hedefAnahtarlar: ['mtv hesaplama 2027', 'motorlu taşıtlar vergisi', 'mtv gecikme zammı'],
+    keywords: 'mtv hesaplama 2027, motorlu taşıtlar vergisi taksit, 7350 tl mtv, gecikme zammı',
     alanlar: [
       secAlan('hacim', 'Motor silindir hacmi', [
         ['0-1300', '0 – 1.300 cm³'],
@@ -378,7 +378,7 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
       numAlan('gecikmeAy', 'Gecikme ayı (varsa, 6183 m.51)', '0'),
     ],
     hesapla(v) {
-      const dizi = MTV_2026_2017_ONCESI[v.hacim] ?? MTV_2026_2017_ONCESI['0-1300'];
+      const dizi = MTV_2027_2017_ONCESI[v.hacim] ?? MTV_2027_2017_ONCESI['0-1300'];
       const baz = dizi[Number(v.yas) || 0] ?? dizi[0];
       const carpan = v.tescil === 'ust' ? 1.2 : v.tescil === 'orta' ? 1.1 : 1.0;
       const elektrikCarpan = v.elektrikli === '1' ? 0.25 : 1.0;
@@ -388,7 +388,7 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
       const gecikme = r2(taksit * 0.045 * ay);
       return {
         ana: tl(yillik),
-        etiket: '2026 yıllık MTV tutarı',
+        etiket: '2027 yıllık MTV tutarı',
         not: `Taksit (Ocak / Temmuz): ${tl(taksit)}${ay > 0 ? ` · ${ay} ay gecikme zammı ${tl(gecikme)}` : ''}`,
         satirlar: [
           ['Baz cetvel tutarı (2017 ve öncesi)', tl(baz)],
@@ -445,16 +445,16 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
     yol: '/pasaport-ehliyet-harci-hesaplama/',
     baslik: 'Pasaport, Ehliyet, Kimlik ve IMEI Harç Hesaplama',
     kisa: 'Pasaport / ehliyet harcı',
-    aciklama: '492 sayılı Harçlar Kanunu ve 2026 değerli kağıt bedelleriyle pasaport, sürücü belgesi, kimlik kartı, aile cüzdanı ve IMEI kayıt ücretlerini hesaplar.',
-    yontem: 'Toplam = Harç tutarı + Değerli kağıt bedeli (pasaport defteri 1.351,00 TL, ehliyet kartı 1.690,00 TL). Hususi/hizmet pasaportunda harç alınmaz.',
-    ornek: '2026’da 10 yıllık bordo pasaport 13.410,40 TL harç + 1.351,00 TL defter = 14.761,40 TL; B sınıfı ehliyet 6.754,60 + 1.690,00 = 8.444,60 TL’dir.',
+    aciklama: '492 sayılı Harçlar Kanunu ve 2027 değerli kâğıt bedelleriyle pasaport, sürücü belgesi, kimlik kartı, aile cüzdanı ve IMEI kayıt ücretlerini hesaplar.',
+    yontem: 'Toplam = Harç tutarı + Değerli kağıt bedeli (pasaport defteri 1.727,00 TL, ehliyet kartı 2.160,00 TL). Hususi/hizmet pasaportunda harç alınmaz.',
+    ornek: '2027’de 10 yıllık bordo pasaport 17.142,50 TL harç + 1.727,00 TL defter = 18.869,50 TL; B sınıfı ehliyet 8.634,40 + 2.160,00 = 10.794,40 TL’dir.',
     sinir: 'Sürücü kursu ve sağlık raporu bedelleri hariçtir. Harçlar her yıl yeniden değerleme oranıyla güncellenir.',
     dayanak: '492 sayılı Harçlar Kanunu (6), (8), (9) sayılı tarifeler',
     kaynakUrl: 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=4',
     kaynakEtiket: '492 sayılı Harçlar Kanunu',
     category: 'kaynak',
-    hedefAnahtarlar: ['pasaport harcı 2026', 'ehliyet harcı 2026', 'imei kayıt ücreti 2026'],
-    keywords: 'pasaport ücreti 2026, ehliyet ücreti 2026, kimlik kartı bedeli, imei 54258',
+    hedefAnahtarlar: ['pasaport harcı 2027', 'ehliyet harcı 2027', 'imei kayıt ücreti 2027'],
+    keywords: 'pasaport ücreti 2027, ehliyet ücreti 2027, kimlik kartı bedeli, imei 69358',
     alanlar: [
       secAlan('belge', 'Belge / işlem türü', [
         ['p-10yil', 'Pasaport · 3 yıldan fazla (10 yıl)'],
@@ -477,21 +477,21 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
     ],
     hesapla(v) {
       const tablo: Record<string, [string, number, number]> = {
-        'p-10yil': ['10 yıllık bordo pasaport', 13410.4, 1351],
-        'p-3yil': ['3 yıllık bordo pasaport', 9516.0, 1351],
-        'p-2yil': ['2 yıllık bordo pasaport', 6698.5, 1351],
-        'p-1yil': ['1 yıllık bordo pasaport', 4103.0, 1351],
-        'p-6ay': ['6 aya kadar bordo pasaport', 2806.5, 1351],
-        'p-yesil': ['Yeşil / gri pasaport (harçsız)', 0, 1351],
-        'e-b': ['B sınıfı sürücü belgesi', 6754.6, 1690],
-        'e-a': ['A / F / H sürücü belgesi', 2239.9, 1690],
-        'e-c': ['C / D / BE / CE / DE / G ehliyet', 11271.2, 1690],
-        'e-yenile': ['Ehliyet yenileme / kayıp', 0, 1690],
-        'e-ulus': ['Uluslararası sürücü belgesi', 4500.1, 1690],
-        'k-yenile': ['Kimlik kartı yenileme', 0, 220],
-        'k-kayip': ['Kimlik kartı kayıp', 0, 440],
-        aile: ['Aile cüzdanı', 0, 1202],
-        imei: ['IMEI kayıt harcı', 54258, 0],
+        'p-10yil': ['10 yıllık bordo pasaport', 17142.5, 1727],
+        'p-3yil': ['3 yıllık bordo pasaport', 12164.3, 1727],
+        'p-2yil': ['2 yıllık bordo pasaport', 8562.6, 1727],
+        'p-1yil': ['1 yıllık bordo pasaport', 5244.8, 1727],
+        'p-6ay': ['6 aya kadar bordo pasaport', 3587.5, 1727],
+        'p-yesil': ['Yeşil / gri pasaport (harçsız)', 0, 1727],
+        'e-b': ['B sınıfı sürücü belgesi', 8634.4, 2160],
+        'e-a': ['A / F / H sürücü belgesi', 2863.2, 2160],
+        'e-c': ['C / D / BE / CE / DE / G ehliyet', 14407.9, 2160],
+        'e-yenile': ['Ehliyet yenileme / kayıp', 0, 2160],
+        'e-ulus': ['Uluslararası sürücü belgesi', 5752.4, 2160],
+        'k-yenile': ['Kimlik kartı yenileme', 0, 281],
+        'k-kayip': ['Kimlik kartı kayıp', 0, 562],
+        aile: ['Aile cüzdanı', 0, 1537],
+        imei: ['IMEI kayıt harcı', 69358, 0],
       };
       const [ad, harc, kagit] = tablo[v.belge] ?? tablo['p-10yil'];
       const kisi = tamSayiOku(v.kisi, 1, 50, 'Adet');
@@ -499,7 +499,7 @@ export const VERGI_ARAC_FINANS_HESAPLARI: EkHesapTanim[] = [
       const toplam = r2(birimToplam * kisi);
       return {
         ana: tl(toplam),
-        etiket: `${ad} (2026)`,
+        etiket: `${ad} (2027)`,
         not: kisi > 1 ? `${kisi} adet × ${tl(birimToplam)}` : `Harç ${tl(harc)} + değerli kağıt ${tl(kagit)}`,
         satirlar: [
           ['Birim harç tutarı', tl(harc)],

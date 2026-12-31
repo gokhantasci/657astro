@@ -27,6 +27,7 @@ export const sabitlerSchema = z.object({
   bedelli_askerlik_gosterge: z.number().positive(),
   yeni_bedelli_askerlik_gosterge: z.number().positive(),
   muhtar_gosterge: z.number().positive(),
+  sonraki_muhtar_gosterge: z.number().positive().optional(),
   seyyanen_zam_gosterge: z.number().positive(),
 });
 

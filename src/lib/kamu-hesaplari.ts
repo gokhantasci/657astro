@@ -110,7 +110,7 @@ export function kamuHesapla(tur:string,v:Degerler,k:HesapBaglami):HesapSonucu{
  }
  if(tur==='belediye-baskani'){
   const b=k.kurallar.belediye,sinirlar=[...b.nufusSinirlari,Infinity];
-  if(k.vergi.yil!==b.kCetveliYil)throw new Error('Bu yılın belediye başkanı K cetveli ilavesi doğrulanmadı.');
+  if(k.vergi.yil!==b.kCetveliYil&&k.vergi.yil!==b.kCetveliYil+1)throw new Error('Bu yılın belediye başkanı K cetveli ilavesi doğrulanmadı.');
   let g=b.gostergeler[sinirlar.findIndex(s=>v.nufus<=s)];if((v.ilMerkezi===1||v.belediyeTuru===2)&&v.nufus<50001)g=Math.max(g,b.ilMerkeziAsgariGosterge);
   const brut=yuvarla((g+b.kCetveliIlave)*k.aylik),ilave=yuvarla((k.seyyanenGosterge??0)*k.aylik);
   if(!k.seyyanenGosterge)throw new Error('Ortak seyyanen ödeme göstergesi eksik.');
@@ -120,7 +120,7 @@ export function kamuHesapla(tur:string,v:Degerler,k:HesapBaglami):HesapSonucu{
   const ist=aylikVergi(k.vergi.asgariBrut*(1-k.vergi.isciPrimOrani/100),v.oncekiAsgariMatrah??0,k.vergi);
   const gv=yuvarla(Math.max(0,aylikVergi(matrah,v.oncekiMatrah,k.vergi)-Math.max(0,ist-v.kullanilanGv)));
   const dv=Math.max(0,yuvarla((brut+ilave)*k.vergi.damgaOrani/1000-Math.max(0,k.vergi.asgariBrut*k.vergi.damgaOrani/1000-v.kullanilanDv)));
-  return {deger:yuvarla(brut+ilave-prim-gv-dv),birim:'TL',satirlar:[row('5393/39 gösterge',g,'gösterge'),row('2026 K cetveli ilavesi',b.kCetveliIlave,'gösterge'),row('Brüt ödenek',brut),row('375 ek 40 ilave ödemesi',ilave),row('Brüt gelir toplamı',brut+ilave),row('Girilen çalışan prim/kesenek',prim),row('Gelir vergisi matrahı',matrah),row('Gelir vergisi',gv),row('Damga vergisi',dv)],not:'Nüfus göstergesine 2026 K cetvelindeki 2.280 eklenir; 15.965 göstergeli ilave ödeme yalnız damga vergisine tabidir. Otomatik prim, seçili belediye türünün 1/1, 5510 ve 0 yıl hizmet kaynak örneğidir; katsayı oranında güncellenir. Derece, kıdem ve sigortalılık geçmişiniz farklıysa kendi bordronuzdaki primi girme yöntemini seçin. Önceki vergi matrahları sıfırsa yılın ilk ücret ödemesi varsayılır. Aile/dil yardımı, rapor ve kıst ödeme bu örneğe dahil değildir.'};
+  return {deger:yuvarla(brut+ilave-prim-gv-dv),birim:'TL',satirlar:[row('5393/39 gösterge',g,'gösterge'),row('K cetveli ilavesi',b.kCetveliIlave,'gösterge'),row('Brüt ödenek',brut),row('375 ek 40 ilave ödemesi',ilave),row('Brüt gelir toplamı',brut+ilave),row('Girilen çalışan prim/kesenek',prim),row('Gelir vergisi matrahı',matrah),row('Gelir vergisi',gv),row('Damga vergisi',dv)],not:'Nüfus göstergesine K cetvelindeki (2026 ve 2027) 2.280 eklenir; 15.965 göstergeli ilave ödeme yalnız damga vergisine tabidir. Otomatik prim, seçili belediye türünün 1/1, 5510 ve 0 yıl hizmet kaynak örneğidir; katsayı oranında güncellenir. Derece, kıdem ve sigortalılık geçmişiniz farklıysa kendi bordronuzdaki primi girme yöntemini seçin. Önceki vergi matrahları sıfırsa yılın ilk ücret ödemesi varsayılır. Aile/dil yardımı, rapor ve kıst ödeme bu örneğe dahil değildir.'};
  }
  throw new Error('Desteklenmeyen hesap.');
 }

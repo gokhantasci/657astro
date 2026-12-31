@@ -21,6 +21,7 @@ export interface Sabitler {
   yeni_bedelli_askerlik_gosterge: number;
   sonraki_bedelli_askerlik_gosterge?: number;
   muhtar_gosterge: number;
+  sonraki_muhtar_gosterge?: number;
   seyyanen_zam_gosterge: number;
 }
 
@@ -48,7 +49,7 @@ export function enflasyonFarki(g: EnflasyonGirdi, k: KatsayiSeti, s: Sabitler) {
   const carpan = 1 + yukariYuvarla(kumulatifZam, 2) / 100;
   const aylik = k.memur_maas_aylik_katsayi;
   const yeniAylik=Number((aylik*carpan).toFixed(6)),yeniTaban=Number((k.taban_aylik_katsayi*carpan).toFixed(6)),yeniYan=Number((k.yan_odeme_katsayi*carpan).toFixed(6));
-  const muhtarNet=(a:number)=>{const brut=Math.round(s.muhtar_gosterge*a*100)/100;return brut-Math.round(brut*(k.damga_orani_binde??vergi.damgaOrani)/1000*100)/100;};
+  const muhtarNet=(a:number,g=s.muhtar_gosterge)=>{const brut=Math.round(g*a*100)/100;return brut-Math.round(brut*(k.damga_orani_binde??vergi.damgaOrani)/1000*100)/100;};
   return {
     sonEndeks: endeks,
     aylikEndeksler,
@@ -63,8 +64,8 @@ export function enflasyonFarki(g: EnflasyonGirdi, k: KatsayiSeti, s: Sabitler) {
       yanOdeme: yeniYan,
       bedelli: (s.sonraki_bedelli_askerlik_gosterge??s.bedelli_askerlik_gosterge) * yeniAylik,
       yeniBedelli: s.yeni_bedelli_askerlik_gosterge * yeniAylik,
-      muhtar: Math.max(muhtarNet(yeniAylik), k.asgari_ucret),
-      muhtarAsgaride: muhtarNet(yeniAylik) < k.asgari_ucret,
+      muhtar: Math.max(muhtarNet(yeniAylik, s.sonraki_muhtar_gosterge), k.asgari_ucret),
+      muhtarAsgaride: muhtarNet(yeniAylik, s.sonraki_muhtar_gosterge) < k.asgari_ucret,
       seyyanen: s.seyyanen_zam_gosterge * yeniAylik,
     },
     mevcut: {

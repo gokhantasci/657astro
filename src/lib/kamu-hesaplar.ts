@@ -172,7 +172,7 @@ export const KAMU_HESAPLARI: KamuHesapTanim[] = [
     dayanak: '657 s.K. m.178 · Merkezî Yönetim Bütçe Kanunu K Cetveli',
     kaynakUrl: 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5',
     hedefAnahtarlar: ['memur fazla çalışma ücreti', 'k cetveli fazla mesai', 'saatlik fazla çalışma'],
-    keywords: 'memur fazla çalışma ücreti 2026, k cetveli 16.55 tl, damga vergisi',
+    keywords: 'memur fazla çalışma ücreti 2027, k cetveli 19.85 tl, damga vergisi',
     grup: 'hak',
   },
   {

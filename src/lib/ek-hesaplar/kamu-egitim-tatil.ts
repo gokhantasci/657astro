@@ -69,9 +69,9 @@ const OHT_TABLO: [string, string, number][] = [
   ['ozel', 'Özel oran gir (aşağıdaki % alanını kullan)', 0],
 ];
 
-// 2026 Yurt Dışı Gündelik Tablosu (CBK 10928, RG 31.01.2026 — 7. sütun, 5–15. derece)
+// 2027 Yurt Dışı Gündelik Tablosu (CBK 12196, RG 31.12.2026 — 7. sütun, 5–15. derece)
 const YURTDISI_ULKE: [string, string, number, string][] = [
-  ['KKTC', 'KKTC (TL özel cetvel)', 1045, 'TL'],
+  ['KKTC', 'KKTC (TL özel cetvel)', 1422, 'TL'],
   ['ABD', 'ABD', 102, 'USD'],
   ['Almanya', 'Almanya', 89, 'EUR'],
   ['Avustralya', 'Avustralya', 158, 'AUD'],
@@ -879,20 +879,20 @@ export const KAMU_EGITIM_TATIL_HESAPLARI: EkHesapTanim[] = [
     yol: '/yurtdisi-gundelik-hesaplama/',
     baslik: 'Yurt Dışı Gündelik ve Harcırah Hesaplama',
     kisa: 'Yurt dışı gündeliği',
-    aciklama: '6245 sayılı Harcırah Kanunu m.33 ve 10928 sayılı CBK (RG 31/01/2026) uyarınca 27 ülke/satır için ilk 10 gün %50 artırımlı yurt dışı gündeliği ve gider indirimini hesaplar.',
+    aciklama: '6245 sayılı Harcırah Kanunu m.33 ve 12196 sayılı CBK (RG 31/12/2026) uyarınca 27 ülke/satır için ilk 10 gün %50 artırımlı yurt dışı gündeliği ve gider indirimini hesaplar.',
     yontem: 'Yabancı ülkelerde ilk 10 gün × gündelik × 1,5 + kalan gün × gündelik (karşılanan yemek/konaklama oranıyla). KKTC’de TL bazlı ayrı karar uygulanır (artırım/öğün indirimi yok).',
     ornek: 'Almanya 5 gün (7. sütun, 89 EUR): 5 × 133,50 EUR = 667,50 EUR.',
     sinir: 'TL çevriminde ödeme günündeki TCMB döviz satış kuru kullanılır. Otel faturasının artırımlı gündeliğin %40’ını aşan kısmının %70’i ayrıca ödenebilir.',
-    dayanak: '6245 s.K. m.33 · 10928 s. CBK (RG 31.01.2026)',
+    dayanak: '6245 s.K. m.33 · 12196 s. CBK (RG 31.12.2026)',
     kaynakUrl: 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3',
     kaynakEtiket: '6245 sayılı Kanun',
     category: 'maas',
-    hedefAnahtarlar: ['yurt dışı gündelik 2026', 'yurt dışı harcırah hesaplama', '10928 cbk gündelik'],
-    keywords: 'yurt dışı gündelik 2026, kktc gündelik 1045 1527, almanya abd harcırah',
+    hedefAnahtarlar: ['yurt dışı gündelik 2027', 'yurt dışı harcırah hesaplama', '12196 cbk gündelik'],
+    keywords: 'yurt dışı gündelik 2027, kktc gündelik 1422 2078, almanya abd harcırah',
     alanlar: [
       secAlan('ulke', 'Görev ülkesi', YURTDISI_ULKE.map(([k, ad, t, b]) => [k, `${ad} (${t} ${b})`]), 'Almanya'),
       numAlan('gun', 'Görev süresi (gün)', '5'),
-      secAlan('derece', 'Kadro derecesi', [['7', '5–15. derece (7. sütun)'], ['6', '1–4. derece (~+%18)'], ['kktc1', 'KKTC 1. derece (1.527 TL)'], ['kktc2', 'KKTC 2–4. derece (1.285 TL)']]),
+      secAlan('derece', 'Kadro derecesi', [['7', '5–15. derece (7. sütun)'], ['6', '1–4. derece (~+%18)'], ['kktc1', 'KKTC 1. derece (2.078 TL)'], ['kktc2', 'KKTC 2–4. derece (1.749 TL)']]),
       secAlan('karsilanan', 'Karşılanan giderler', [
         ['1', 'Hiçbiri karşılanmıyor (%100)'],
         ['0.6', 'Yalnız konaklama (%60)'],
@@ -916,7 +916,7 @@ export const KAMU_EGITIM_TATIL_HESAPLARI: EkHesapTanim[] = [
       const kktc = u[0] === 'KKTC';
       if (kktc) {
         para = 'TL';
-        baz = v.derece === 'kktc1' ? 1527 : v.derece === 'kktc2' ? 1285 : 1045;
+        baz = v.derece === 'kktc1' ? 2078 : v.derece === 'kktc2' ? 1749 : 1422;
       } else if (v.derece === '6') {
         baz = r2(baz * 1.18);
       }

@@ -10,7 +10,7 @@ export interface HukukiKurallar {
  vekalet:(VekaletTarifesi&{baslangic:string;bitis:string|null})[];faiz:FaizVeri;
  arabulucu:{baslangic:string;bitis:string;asgari:number;ticariAsgari:number;seri:number;seriTicari:number;saatler:Record<string,number[]>;dilimler:{miktar:number|null;tek:number;cok:number}[]};
  arabulucu2027:{baslangic:string;bitis:string;ilk:number;saat:number;ek:number;asgari:number;seri:number;dilimler:{miktar:number|null;tek:number;cok:number}[]};
- icra:{baslangic:string;bitis:string;basvuru:number;suret:number;pul:number;pesinYuzde:number;cezaeviYuzde:number;oranlar:Record<string,number>};
+ icra:{baslangic:string;bitis:string;basvuru:number;suret:number;pul:number;pesinYuzde:number;cezaeviYuzde:number;oranlar:Record<string,number>;onceki?:{baslangic:string;bitis:string;basvuru:number;suret:number;pul:number}[]};
 }
 export interface HesapSatiri {ad:string;deger:number|string;birim?:'TL'|'gün'|'saat'|'%'}
 export interface HukukiSonuc {etiket:string;ana:number;birim:'TL'|'gün';satirlar:HesapSatiri[];notlar:string[]}
@@ -198,7 +198,7 @@ export function hukukiHesap(tur:HukukiTur,g:Girdiler,k:HukukiKurallar):HukukiSon
   }
   satirlar.push(satir('Arabulucu başına ücret',ana/adet));
  }else if(tur==='icra'){
-  const t=k.icra;aralik(s('tarih'),t.baslangic,t.bitis);tarihOku(s('aautTarih'));
+  const t={...k.icra,...k.icra.onceki?.find(x=>s('tarih')>=x.baslangic&&s('tarih')<=x.bitis)};aralik(s('tarih'),t.baslangic,t.bitis);tarihOku(s('aautTarih'));
   const v=[...k.vekalet].reverse().find(v=>v.baslangic<=s('aautTarih')&&(!v.bitis||v.bitis>=s('aautTarih')));if(!v)throw new Error('İşlem tarihine ait AAÜT bulunamadı.');
   const asil=n('anapara'),islemis=n('islemisFaiz'),faizTuru=sec(g,'faizTuru',['yok','elle','kanuni','ticari','avans','ttk']);
   const faiz=faizTuru==='yok'?0:faizHesap({anapara:asil,baslangic:s('faizBaslangic'),bitis:s('tarih'),tur:faizTuru as 'elle'|'kanuni'|'ticari'|'avans'|'ttk',oran:n('oran',1000),yilEsasi:n('yilEsasi') as 360|365},k.faiz).faiz;

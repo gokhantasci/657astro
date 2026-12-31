@@ -56,16 +56,16 @@ test('SGK ve sosyal yardım hesapları 2026 mevzuat değerleriyle eşleşiyor', 
   assert.match(cal('yipranma-payi', { grup: '14', yil: '20', gun: '0' }).ana, /1\.800/);
 });
 
-test('Araç, vergi ve finans hesapları 2026 örnekleriyle eşleşiyor', () => {
+test('Araç, vergi ve finans hesapları güncel örneklerle eşleşiyor', () => {
   assert.match(cal('arac-muayene-ucreti', { tur: 'oto', gecikmeAy: '0' }).ana, /3\.288,00/);
   assert.match(cal('arac-muayene-ucreti', { tur: 'oto', gecikmeAy: '1' }).ana, /3\.452,40/);
   assert.match(cal('arac-otv', { yon: 'vergisiz', fiyat: '1000000', tahrik: 'icten', cc: '1500' }).ana, /2\.160\.000,00/);
   assert.match(cal('engelli-tasit-otv', { fiyat: '1500000', tahrik: 'icten', cc: '1400', yerli: '1' }).ana, /857\.142,85/);
-  assert.equal(cal('engelli-tasit-otv', { fiyat: '3000000', yerli: '1' }).ana, 'Sınır aşılıyor');
-  assert.match(cal('motorlu-tasit-vergisi', { hacim: '0-1300', yas: '0', tescil: '2017', elektrikli: '0' }).ana, /5\.750,00/);
+  assert.equal(cal('engelli-tasit-otv', { fiyat: '4000000', yerli: '1' }).ana, 'Sınır aşılıyor');
+  assert.match(cal('motorlu-tasit-vergisi', { hacim: '0-1300', yas: '0', tescil: '2017', elektrikli: '0' }).ana, /7\.350,00/);
   assert.match(cal('trafik-cezasi', { ihlal: 'ozel', ozelTutar: '6000' }).ana, /4\.500,00/);
-  assert.match(cal('pasaport-ehliyet-harci', { belge: 'p-10yil', kisi: '1' }).ana, /14\.761,40/);
-  assert.match(cal('pasaport-ehliyet-harci', { belge: 'e-b', kisi: '1' }).ana, /8\.444,60/);
+  assert.match(cal('pasaport-ehliyet-harci', { belge: 'p-10yil', kisi: '1' }).ana, /18\.869,50/);
+  assert.match(cal('pasaport-ehliyet-harci', { belge: 'e-b', kisi: '1' }).ana, /10\.794,40/);
   assert.match(cal('deger-artis-kazanci-vergisi', { alisTarih: '2024-12-10', alisBedel: '3000000', satisTarih: '2026-12-10', satisBedel: '6000000', miras: 'satin', tarife: 'disi' }).ana, /222\.874,57/);
   assert.match(cal('kira-geliri-vergisi', { konutKira: '180000', isyeriKira: '0', giderTipi: 'goturu', digerGelir: '0' }).ana, /15\.555,00/);
   assert.match(cal('kredi-karti-asgari-odeme', { limit: '50000', borc: '20000' }).ana, /4\.000,00/);

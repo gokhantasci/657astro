@@ -1,0 +1,32 @@
+---
+title: "2027 Yargı Harçları: Dava Başvuru, Maktu, İstinaf ve Temyiz Harcı Tablosu"
+description: "2027 yılı 492 sayılı Harçlar Kanunu yargı harçları: Asliye ve Sulh başvuru, maktu karar, istinaf ve temyiz harçları karşılaştırması."
+date: "2027-01-01"
+kategori: ["Tarifeler","Hukuk","Haberler"]
+kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf"
+gorsel: "./gorseller/kapak-tarifeler.jpg"
+gorselAlt: "2027 yılı yargı harçları ve mahkeme tarifelerini temsil eden 657.com.tr kapak görseli"
+sorular: [{"soru":"2027 dava açma başvuru harcı ne kadar?","cevap":"Başvuru harcı asliye ve idare mahkemelerinde 935,70 TL, sulh mahkemelerinde 428,40 TL. Karar ve ilam harcı ile gider avansı ayrıca yatırılır."},{"soru":"2027 maktu karar ve ilam harcı ne kadar?","cevap":"Maktu karar ve ilam harcı 935,70 TL. Konusu parayla ölçülen davalarda binde 68,31 oranında nispi harç uygulanır."},{"soru":"2027 istinaf başvuru harcı ne kadar?","cevap":"İstinaf kanun yoluna başvurma harcı 2.559,10 TL. Karar harcı ayrıca hesaplanır."},{"soru":"2027 temyiz başvuru harcı ne kadar?","cevap":"Temyiz kanun yoluna başvurma harcı 4.612,70 TL. Karar harcı ayrıca hesaplanır."}]
+taslak: true
+---
+492 sayılı Harçlar Kanunu uyarınca **2027 yılı** yargı harçları (2027-01-01 – 2027-12-31) yürürlüğe girdi. Başvuru, maktu karar, istinaf ve temyiz harçlarındaki güncel tutarlar aşağıdaki tabloda özetlenmiştir.
+
+## 2027 Yılı Yargı Harçları Karşılaştırma Tablosu
+
+| Harç Kalemi | 2026 | 2027 Güncel |
+|---|---:|---:|
+| Asliye / İdare Mahkemesi Başvuru Harcı | 732,00 TL | **935,70 TL** |
+| Sulh Mahkemesi Başvuru Harcı | 335,20 TL | **428,40 TL** |
+| Maktu Karar ve İlam Harcı | 732,00 TL | **935,70 TL** |
+| İstinaf Kanun Yolu Başvuru Harcı | 2.002,00 TL | **2.559,10 TL** |
+| Temyiz Kanun Yolu Başvuru Harcı | 3.608,50 TL | **4.612,70 TL** |
+| Temyiz Maktu Karar Harcı | 1.526,20 TL | **1.950,90 TL** |
+| Nispi Karar ve İlam Harcı Oranı | Binde 68.31 | **Binde 68.31** |
+| Nafaka Nispi Harç Oranı | Binde 11.38 | **Binde 11.38** |
+
+## İlgili 657.com.tr Hesaplama Araçları
+
+- [Dava Açma Masrafları Hesaplama](/dava-acma-masraflari/)
+- [İstinaf ve Temyiz Harcı Hesaplama](/istinaf-temyiz-harci-hesaplama/)
+- [Islah Harcı Hesaplama](/islah-harci-hesaplama/)
+- [Yargılama Gideri Hesaplama](/yargilamagideri/)
