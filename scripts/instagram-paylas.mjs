@@ -27,8 +27,10 @@ const YAZILAR = fileURLToPath(new URL('../src/content/yazilar/', import.meta.url
 const DURUM = new URL('../src/data/instagram-paylasilan.json', import.meta.url);
 const GRAPH = 'https://graph.facebook.com/v21.0';
 
-const GUNLUK_SINIR = 10;         // bir günde en çok bu kadar paylaşım (taşkın koruması)
-const TUR_BASINA = 3;            // bir çalışmada en çok bu kadar haber; kalanı sonraki turda gider
+// Operatör kararı: 01.01.2027'de sınırlar uygulanmaz (toplu yeni yıl haberleri); ertesi gün kendiliğinden eski değerler geçerli.
+const SINIRSIZ_GUN = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date()) === '2027-01-01';
+const GUNLUK_SINIR = SINIRSIZ_GUN ? 40 : 10;   // bir günde en çok bu kadar paylaşım (taşkın koruması)
+const TUR_BASINA = SINIRSIZ_GUN ? 30 : 3;      // bir çalışmada en çok bu kadar haber; kalanı sonraki turda gider
 const HABER_YASI_GUN = Number(process.env.IG_HABER_YASI_GUN) || 3;        // tarihi bundan eski haber paylaşılmaz (geçmiş yazılar toplu gitmesin)
 const ARA_SANIYE = 30;           // aynı turdaki paylaşımlar arası bekleme
 
