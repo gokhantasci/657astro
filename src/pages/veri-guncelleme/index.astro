@@ -15,16 +15,21 @@ const sonDonem = [...ayarlar.donemler].sort((a, b) => b.baslangic.localeCompare(
 const sonKidem = [...kidem.tavanlar].sort((a, b) => b.baslangic.localeCompare(a.baslangic))[0];
 const sonTcmb = [...mali.faiz.tcmb].sort((a, b) => b.baslangic.localeCompare(a.baslangic))[0];
 const sonTufe = [...enflasyon.aylar].filter((a) => typeof a.degisim === 'number').at(-1);
+const bugun = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
+const donemDurumu = (bitis: string) => (bitis < bugun ? 'Yeni dönem bekleniyor' : 'Güncel');
+const yeniAsgari = vergi.yil >= asgari2027.yil;
+const asgariNet = yeniAsgari ? asgari2027.net : sonDonem.asgari_ucret;
+const damgaIstisna = yeniAsgari ? Math.round(vergi.asgariBrut * vergi.damgaOrani / 10) / 100 : sonDonem.damga_vergisi_istisna;
 const fmtTl = (n: number) => `${n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL`;
 
 const parametreler = [
-  ['Memur aylık katsayısı', sonDonem.memur_maas_aylik_katsayi.toFixed(6).replace('.', ','), `${sonDonem.baslangic} – ${sonDonem.bitis}`, 'src/data/ayarlar.json', 'HMB 03.07.2026 Genelgesi (Sıra No: 5)', 'Güncel'],
-  ['Taban aylık katsayısı', sonDonem.taban_aylik_katsayi.toFixed(6).replace('.', ','), `${sonDonem.baslangic} – ${sonDonem.bitis}`, 'src/data/ayarlar.json', 'HMB 03.07.2026 Genelgesi (Sıra No: 5)', 'Güncel'],
-  ['Yan ödeme katsayısı', sonDonem.yan_odeme_katsayi.toFixed(6).replace('.', ','), `${sonDonem.baslangic} – ${sonDonem.bitis}`, 'src/data/ayarlar.json', 'HMB 03.07.2026 Genelgesi (Sıra No: 5)', 'Güncel'],
-  ['Kıdem tazminatı tavanı', fmtTl(sonKidem.tutar), `${sonKidem.baslangic} – ${sonKidem.bitis}`, 'src/data/kidem-tavanlari.json', 'HMB 03.07.2026 Genelgesi', 'Güncel'],
-  ['Asgari ücret (brüt / net)', `${fmtTl(vergi.asgariBrut)} / ${fmtTl(sonDonem.asgari_ucret)}`, `${vergi.yil}`, 'src/data/vergi.json · ayarlar.json', 'Asgari Ücret Tespit Komisyonu', 'Güncel'],
+  ['Memur aylık katsayısı', sonDonem.memur_maas_aylik_katsayi.toFixed(6).replace('.', ','), `${sonDonem.baslangic} – ${sonDonem.bitis}`, 'src/data/ayarlar.json', 'HMB 03.07.2026 Genelgesi (Sıra No: 5)', donemDurumu(sonDonem.bitis)],
+  ['Taban aylık katsayısı', sonDonem.taban_aylik_katsayi.toFixed(6).replace('.', ','), `${sonDonem.baslangic} – ${sonDonem.bitis}`, 'src/data/ayarlar.json', 'HMB 03.07.2026 Genelgesi (Sıra No: 5)', donemDurumu(sonDonem.bitis)],
+  ['Yan ödeme katsayısı', sonDonem.yan_odeme_katsayi.toFixed(6).replace('.', ','), `${sonDonem.baslangic} – ${sonDonem.bitis}`, 'src/data/ayarlar.json', 'HMB 03.07.2026 Genelgesi (Sıra No: 5)', donemDurumu(sonDonem.bitis)],
+  ['Kıdem tazminatı tavanı', fmtTl(sonKidem.tutar), `${sonKidem.baslangic} – ${sonKidem.bitis}`, 'src/data/kidem-tavanlari.json', 'HMB 03.07.2026 Genelgesi', donemDurumu(sonKidem.bitis)],
+  ['Asgari ücret (brüt / net)', `${fmtTl(vergi.asgariBrut)} / ${fmtTl(asgariNet)}`, `${vergi.yil}`, 'src/data/vergi.json · ayarlar.json', 'Asgari Ücret Tespit Komisyonu', 'Güncel'],
   ...(vergi.yil < asgari2027.yil ? [['Asgari ücret 2027 (brüt* / net)', `${fmtTl(asgari2027.brut)}* / ${fmtTl(asgari2027.net)}`, `${asgari2027.yururluk} itibarıyla`, 'src/data/asgari-ucret-2027.json', 'ÇSGB açıklaması (22.12.2026) · *brüt %15 primle hesaplandı', 'Güncellendi'] as const] : []),
-  ['Damga vergisi / istisnası', `binde ${String(vergi.damgaOrani).replace('.', ',')} · ${fmtTl(sonDonem.damga_vergisi_istisna)}`, `${vergi.yil}`, 'src/data/vergi.json · ayarlar.json', 'GİB / 488 s. DVK', 'Güncel'],
+  ['Damga vergisi / istisnası', `binde ${String(vergi.damgaOrani).replace('.', ',')} · ${fmtTl(damgaIstisna)}`, `${vergi.yil}`, 'src/data/vergi.json · ayarlar.json', 'GİB / 488 s. DVK', 'Güncel'],
   ['Ücret GV ilk dilim & tavan', `%${vergi.dilimler[0].oran} (${vergi.dilimler[0].sinir?.toLocaleString('tr-TR')} TL) → %${vergi.dilimler.at(-1)?.oran}`, `${vergi.yil}`, 'src/data/vergi.json', 'GİB / 193 s. GVK m.103', 'Güncel'],
   ['Son resmî TÜFE (aylık)', sonTufe ? `%${String(sonTufe.degisim).replace('.', ',')} (endeks ${String(sonTufe.endeks).replace('.', ',')})` : '—', sonTufe ? `${sonTufe.ay}.${sonTufe.yil}` : '—', 'src/data/enflasyon.json', 'TÜİK (2025=100)', 'Güncel'],
   ['TCMB reeskont / avans faizi', `%${String(sonTcmb.reeskont).replace('.', ',')} / %${String(sonTcmb.avans).replace('.', ',')}`, `${sonTcmb.baslangic} itibarıyla`, 'src/data/mali-kurallar.json', 'TCMB Tebliği · 17.12.2026 RG 33463', 'Güncellendi'],
@@ -97,7 +102,7 @@ const sayacOrnek = JSON.stringify(
         <section class="panel vg-panel" data-solid aria-labelledby="vg-denetim-baslik">
           <div class="panel__head">
             <h2 id="vg-denetim-baslik">Yürürlükteki ortak parametreler (Resmî kaynak denetimi)</h2>
-            <span class="vg-tarih">Son denetim: 22.12.2026</span>
+            <span class="vg-tarih">Son denetim: 01.01.2027</span>
           </div>
           <div class="vg-tablo-sar">
             <table class="vg-tablo">
@@ -123,7 +128,7 @@ const sayacOrnek = JSON.stringify(
               </tbody>
             </table>
           </div>
-          <p class="vg-not"><strong>Not:</strong> 22 Aralık 2026 tarihli ÇSGB açıklamasıyla <strong>1 Ocak 2027 net asgari ücret {fmtTl(asgari2027.net)}</strong> olarak duyuruldu ve <code>src/data/asgari-ucret-2027.json</code> dosyasına işlendi (brüt <strong>{fmtTl(asgari2027.brut)}*</strong>, %15 işçi primiyle hesaplanmıştır; Resmî Gazete kararı yayımlandığında kesinleştirilecektir). 2026 yılı memur maaş ve vergi istisnaları bozulmaması için <code>ayarlar.json</code> ve <code>vergi.json</code> içindeki 2026 değerleri korunmuştur. Ayrıca 17 Aralık 2026 tarihli 33463 sayılı Resmî Gazete ile TCMB reeskont (%38,75 → %36,75) ve avans (%39,75 → %37,75) oranları <code>src/data/mali-kurallar.json</code> dosyasına işlenmiştir.</p>
+          <p class="vg-not"><strong>Not:</strong> 22 Aralık 2026 tarihli ÇSGB açıklamasıyla <strong>1 Ocak 2027 net asgari ücret {fmtTl(asgari2027.net)}</strong> olarak duyuruldu ve <code>src/data/asgari-ucret-2027.json</code> dosyasına işlendi (brüt <strong>{fmtTl(asgari2027.brut)}*</strong>, %15 işçi primiyle hesaplanmıştır; Resmî Gazete kararıyla teyit edilecektir). Ocak–Haziran 2027 memur maaş katsayıları ve kıdem tavanı, Aralık TÜFE verisi ile Hazine ve Maliye Bakanlığı genelgesi yayımlanınca işlenecektir. Ayrıca 17 Aralık 2026 tarihli 33463 sayılı Resmî Gazete ile TCMB reeskont (%38,75 → %36,75) ve avans (%39,75 → %37,75) oranları <code>src/data/mali-kurallar.json</code> dosyasına işlenmiştir.</p>
         </section>
 
         <!-- Dönem Güncelleme Kontrol Listesi -->
