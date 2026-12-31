@@ -126,7 +126,7 @@ Komisyon işleri artık kendi yönetmeliğinde toplandı.
 
 ### İcra daireleri
 
-- Daha önce uyarma ve kınama dışında disiplin cezası almayan zabıt kâtibi, mübaşir ve hizmetliler Personel Genel Müdürlüğünün uygun görüşüyle icra dairelerinde görevlendirilir; sonradan bunlardan ağır ceza alan başka birimde görevlendirilir.
+- Daha önce uyarma ve kınama dışında disiplin cezası almayan zabıt kâtibi, mübaşir ve hizmetliler Personel Genel Müdürlüğünün uygun görüşüyle icra dairelerinde görevlendirilir; bunlardan sonradan uyarma veya kınama dışında disiplin cezası alan, icra dairesi dışındaki birimlerde görevlendirilir.
 - Bir ayı geçen daireler arası görevlendirmeler karar tarihinden itibaren yedi gün içinde İcra İşleri Dairesi Başkanlığına bildirilir.
 
 ### İzin, çalışma ve diğer personel işleri
