@@ -52,7 +52,7 @@ Kredi desteğinin temel koşulu **ilk iki yıl ödemesiz ve faizsiz (sıfır fai
 
 ## İlgili 657.com.tr Haber ve Araçları
 
-- [2027 Asgari Ücret Açıklandı: Net 36.521,00 TL](/2027-asgari-ucret-aciklandi/)
+- [2027 Asgari Ücret Açıklandı: Net 36.521,10 TL](/2027-asgari-ucret-aciklandi/)
 - [Doğum Yardımı Hesaplama](/dogum-yardimi-hesaplama/)
 - [Aile ve Çocuk Yardımı Hesaplama](/aile-ve-cocuk-yardimi-hesaplama/)
 - [Evde Bakım Maaşı Hesaplama](/evde-bakim-maasi-hesaplama/)

@@ -28,7 +28,7 @@ const parametreler = [
   ['Yan ödeme katsayısı', sonDonem.yan_odeme_katsayi.toFixed(6).replace('.', ','), `${sonDonem.baslangic} – ${sonDonem.bitis}`, 'src/data/ayarlar.json', 'HMB 03.07.2026 Genelgesi (Sıra No: 5)', donemDurumu(sonDonem.bitis)],
   ['Kıdem tazminatı tavanı', fmtTl(sonKidem.tutar), `${sonKidem.baslangic} – ${sonKidem.bitis}`, 'src/data/kidem-tavanlari.json', 'HMB 03.07.2026 Genelgesi', donemDurumu(sonKidem.bitis)],
   ['Asgari ücret (brüt / net)', `${fmtTl(vergi.asgariBrut)} / ${fmtTl(asgariNet)}`, `${vergi.yil}`, 'src/data/vergi.json · ayarlar.json', 'Asgari Ücret Tespit Komisyonu', 'Güncel'],
-  ...(vergi.yil < asgari2027.yil ? [['Asgari ücret 2027 (brüt* / net)', `${fmtTl(asgari2027.brut)}* / ${fmtTl(asgari2027.net)}`, `${asgari2027.yururluk} itibarıyla`, 'src/data/asgari-ucret-2027.json', 'ÇSGB açıklaması (22.12.2026) · *brüt %15 primle hesaplandı', 'Güncellendi'] as const] : []),
+  ...(vergi.yil < asgari2027.yil ? [['Asgari ücret 2027 (brüt / net)', `${fmtTl(asgari2027.brut)} / ${fmtTl(asgari2027.net)}`, `${asgari2027.yururluk} itibarıyla`, 'src/data/asgari-ucret-2027.json', 'Resmî Gazete 25.12.2026 / 33471', 'Güncellendi'] as const] : []),
   ['Damga vergisi / istisnası', `binde ${String(vergi.damgaOrani).replace('.', ',')} · ${fmtTl(damgaIstisna)}`, `${vergi.yil}`, 'src/data/vergi.json · ayarlar.json', 'GİB / 488 s. DVK', 'Güncel'],
   ['Ücret GV ilk dilim & tavan', `%${vergi.dilimler[0].oran} (${vergi.dilimler[0].sinir?.toLocaleString('tr-TR')} TL) → %${vergi.dilimler.at(-1)?.oran}`, `${vergi.yil}`, 'src/data/vergi.json', 'GİB / 193 s. GVK m.103', 'Güncel'],
   ['Son resmî TÜFE (aylık)', sonTufe ? `%${String(sonTufe.degisim).replace('.', ',')} (endeks ${String(sonTufe.endeks).replace('.', ',')})` : '—', sonTufe ? `${sonTufe.ay}.${sonTufe.yil}` : '—', 'src/data/enflasyon.json', 'TÜİK (2025=100)', 'Güncel'],
@@ -128,7 +128,7 @@ const sayacOrnek = JSON.stringify(
               </tbody>
             </table>
           </div>
-          <p class="vg-not"><strong>Not:</strong> 22 Aralık 2026 tarihli ÇSGB açıklamasıyla <strong>1 Ocak 2027 net asgari ücret {fmtTl(asgari2027.net)}</strong> olarak duyuruldu ve <code>src/data/asgari-ucret-2027.json</code> dosyasına işlendi (brüt <strong>{fmtTl(asgari2027.brut)}*</strong>, %15 işçi primiyle hesaplanmıştır; Resmî Gazete kararıyla teyit edilecektir). Ocak–Haziran 2027 memur maaş katsayıları ve kıdem tavanı, Aralık TÜFE verisi ile Hazine ve Maliye Bakanlığı genelgesi yayımlanınca işlenecektir. Ayrıca 17 Aralık 2026 tarihli 33463 sayılı Resmî Gazete ile TCMB reeskont (%38,75 → %36,75) ve avans (%39,75 → %37,75) oranları <code>src/data/mali-kurallar.json</code> dosyasına işlenmiştir.</p>
+          <p class="vg-not"><strong>Not:</strong> 25 Aralık 2026 tarihli Resmî Gazete’deki Asgari Ücret Tespit Komisyonu kararıyla <strong>1 Ocak 2027 net asgari ücret {fmtTl(asgari2027.net)}</strong> olarak belirlendi ve <code>src/data/asgari-ucret-2027.json</code> dosyasına işlendi (brüt <strong>{fmtTl(asgari2027.brut)}</strong>, günlük 1.432,20 TL). Ocak–Haziran 2027 memur maaş katsayıları ve kıdem tavanı, Aralık TÜFE verisi ile Hazine ve Maliye Bakanlığı genelgesi yayımlanınca işlenecektir. Ayrıca 17 Aralık 2026 tarihli 33463 sayılı Resmî Gazete ile TCMB reeskont (%38,75 → %36,75) ve avans (%39,75 → %37,75) oranları <code>src/data/mali-kurallar.json</code> dosyasına işlenmiştir.</p>
         </section>
 
         <!-- Dönem Güncelleme Kontrol Listesi -->

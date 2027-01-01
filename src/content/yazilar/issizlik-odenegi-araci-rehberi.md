@@ -18,16 +18,16 @@ Aracı doğrudan kullanmak için [İşsizlik ödeneği hesaplama](/hesaplamalar/
 
 Resmî açıklama: [İŞKUR – İşsizlik ödeneği miktarı nasıl hesaplanmaktadır?](https://www.iskur.gov.tr/sikca-sorulan-sorular/issizlik-sigortasi/issizlik-odenegi-miktari-nasil-hesaplanmaktadir/)
 
-## Asgari Ücret Örnekleri (2026 ve 2027\*)
+## Asgari Ücret Örnekleri (2026 ve 2027)
 
 | Dönem / Sınır | Brüt Ödenek | Damga Vergisi | Net Ödenek |
 |---|---:|---:|---:|
 | **2026** en düşük (brüt 33.030,00 TL) | 13.212,00 TL | 100,28 TL | **13.111,72 TL** |
 | **2026** en yüksek (%80 tavan) | 26.424,00 TL | 200,56 TL | **26.223,44 TL** |
-| **2027\*** en düşük (brüt 42.965,88 TL\*) | 17.186,35 TL | 130,44 TL | **17.055,91 TL** |
-| **2027\*** en yüksek (%80 tavan) | 34.372,70 TL | 260,89 TL | **34.111,81 TL** |
+| **2027** en düşük (brüt 42.966,00 TL) | 17.186,40 TL | 130,44 TL | **17.055,96 TL** |
+| **2027** en yüksek (%80 tavan) | 34.372,80 TL | 260,89 TL | **34.111,91 TL** |
 
-*\* 2027 yılı net asgari ücret 36.521,00 TL olarak açıklanmıştır; brüt 42.965,88 TL %15 işçi primi üzerinden hesaplanmış olup Resmî Gazete kararı yayımlandığında kesinleştirilecektir.*
+*2027 tutarları 25 Aralık 2026 tarihli ve 33471 sayılı Resmî Gazete’de yayımlanan Asgari Ücret Tespit Komisyonu kararına göredir: günlük brüt 1.432,20 TL, aylık brüt 42.966,00 TL, net 36.521,10 TL.*
 
 ## Prim Gününe Göre Ödenek Süresi
 
@@ -41,6 +41,6 @@ Resmî açıklama: [İŞKUR – İşsizlik ödeneği miktarı nasıl hesaplanmak
 
 1. [İşsizlik ödeneği hesaplama](/hesaplamalar/issizlik-odenegi/) sayfasına gidin (varsayılan örnek 2026 asgari ücreti olarak gelir).
 2. Son 4 aylık toplam prime esas kazancınızı, son 4 aylık prim gününüzü ve son 3 yıllık işsizlik sigortası prim gününüzü girin.
-3. 2027 senaryosu için brüt asgari ücret alanına `42965,88` yazarak yeni alt/üst sınırı anında görün.
+3. 2027 senaryosu için brüt asgari ücret alanına `42966` yazarak yeni alt/üst sınırı anında görün.
 
 *Bilgilendirme: Bu araç ön hesaplama ve rehberlik amaçlıdır. Kendi istek ve kusuru dışında işsiz kalma, son 120 gün hizmet akdi ve 30 gün içinde başvuru şartlarının değerlendirilmesi İŞKUR’a aittir.*

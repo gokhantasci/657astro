@@ -1,62 +1,62 @@
 ---
-title: "2027 Asgari Ücret Açıklandı: Net 36.521,00 TL — Değişen Tüm Ücretler ve Ödemeler"
-description: "1 Ocak 2027 itibarıyla geçerli olacak net 36.521,00 TL asgari ücretle birlikte işsizlik maaşı, GSS, Bağ-Kur, isteğe bağlı sigorta, BES, ev hizmetleri, borçlanma ve stajyer maaşı tutarları. Canlı hesaplayıcı ve tam tablo."
+title: "2027 Asgari Ücret Açıklandı: Net 36.521,10 TL — Değişen Tüm Ücretler ve Ödemeler"
+description: "1 Ocak 2027 itibarıyla geçerli olacak net 36.521,10 TL asgari ücretle birlikte işsizlik maaşı, GSS, Bağ-Kur, isteğe bağlı sigorta, BES, ev hizmetleri, borçlanma ve stajyer maaşı tutarları. Canlı hesaplayıcı ve tam tablo."
 date: "2026-12-22"
 kategori: ["Ekonomi", "Maaş", "Haberler"]
 odakAnahtar: "2027 asgari ücret"
-hedefAnahtarlar: ["2027 asgari ücret", "asgari ücretle değişen ödemeler 2027", "net asgari ücret 36521"]
+hedefAnahtarlar: ["2027 asgari ücret", "asgari ücretle değişen ödemeler 2027", "net asgari ücret 36521,10"]
 etiketler: ["2027 asgari ücret", "maaş", "duyuru", "işsizlik maaşı"]
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2027 yılı asgari ücret tutarı ve zamla değişen 21 ödeme kalemi tablosu"
 sorular:
   - soru: "2027 asgari ücret net ne kadar?"
-    cevap: "2027 yılında net asgari ücret 36.521,00 TL. Tutar 1 Ocak 2027’den itibaren geçerli."
+    cevap: "2027 yılında net asgari ücret 36.521,10 TL. Tutar 1 Ocak 2027’den itibaren geçerli."
   - soru: "2027 asgari ücret zammı yüzde kaç?"
-    cevap: "Net asgari ücret 28.075,50 TL’den 36.521,00 TL’ye çıktı. Artış 8.445,50 TL, yani yüzde 30,08."
+    cevap: "Net asgari ücret 28.075,50 TL’den 36.521,10 TL’ye çıktı. Artış 8.445,50 TL, yani yüzde 30,08."
   - soru: "Yeni asgari ücret ne zaman yatacak?"
     cevap: "Yeni tutar 1 Ocak 2027’den itibaren yapılan çalışma için geçerli. Ocak 2027 ücreti yeni tutar üzerinden hesaplanır."
 ---
 
-Çalışma ve Sosyal Güvenlik Bakanı Vedat Işıkhan tarafından yapılan açıklamayla **1 Ocak 2027** tarihinden itibaren geçerli olacak yeni asgari ücret **net 36.521,00 TL** olarak belirlendi. Aşağıdaki tablo yeni asgari ücretle değişen **21 yasal kalemi** otomatik olarak hesaplar.
+Çalışma ve Sosyal Güvenlik Bakanı Vedat Işıkhan tarafından yapılan açıklamayla **1 Ocak 2027** tarihinden itibaren geçerli olacak yeni asgari ücret **net 36.521,10 TL** olarak belirlendi. Aşağıdaki tablo yeni asgari ücretle değişen **21 yasal kalemi** otomatik olarak hesaplar.
 
 <!-- ASGARI-TABLO:BASLA -->
 ## 2026 – 2027 Asgari Ücret Karşılaştırması
 
 | Kalem | 2026 | 2027 | Değişim |
 |---|---:|---:|---:|
-| Net Asgari Ücret | 28.075,50 TL | **36.521,00 TL** | +8.445,50 TL (%30,08) |
-| Brüt Asgari Ücret | 33.030,00 TL | **42.965,88 TL\*** | +9.935,88 TL (%30,08) |
-| İşçi Primi (%14 SGK + %1 İşsizlik) | 4.954,50 TL | 6.444,88 TL\* | Hesaplanan tutar |
+| Net Asgari Ücret | 28.075,50 TL | **36.521,10 TL** | +8.445,60 TL (%30,08) |
+| Brüt Asgari Ücret | 33.030,00 TL | **42.966,00 TL** | +9.936,00 TL (%30,08) |
+| İşçi Primi (%14 SGK + %1 İşsizlik) | 4.954,50 TL | 6.444,90 TL | Kesin tutar |
 
-*\* Brüt tutar ve işçi primi, %15 toplam işçi primi (%14 SGK + %1 işsizlik) üzerinden hesaplanmıştır. Asgari Ücret Tespit Komisyonu kararı Resmî Gazete’de yayımlandığında tüm kalemler otomatik olarak kesin brüt tutarla güncellenecektir.*
+*Tutarlar Resmî Gazete’de yayımlanan kesin asgari ücret üzerinden hesaplanmıştır.*
 
 ## Asgari Ücret Zammıyla Değişen Ücretler ve Ödemeler (2027)
 
-Yeni asgari ücret (**net 36.521,00 TL / brüt 42.965,88 TL\***) esas alınarak hesaplanan 21 yasal kalem aşağıdadır. Kendi belirlediğiniz tutara veya farklı bir zam oranına göre anlık hesap yapmak için [**Asgari Ücrete Göre Değişen Ödemeler Hesaplayıcısı**](/asgari-ucret-degisen-odemeler/) aracını açabilirsiniz.
+Yeni asgari ücret (**net 36.521,10 TL / brüt 42.966,00 TL**) esas alınarak hesaplanan 21 yasal kalem aşağıdadır. Kendi belirlediğiniz tutara veya farklı bir zam oranına göre anlık hesap yapmak için [**Asgari Ücrete Göre Değişen Ödemeler Hesaplayıcısı**](/asgari-ucret-degisen-odemeler/) aracını açabilirsiniz.
 
 | Ücret ve Ödeme Kalemi | 2026 Mevcut (TL) | Gelen Zam (TL) | 2027 Tutarı (TL) |
 |---|---:|---:|---:|
-| **Kıdem Tazminatı** — Asgari ücretlinin 1 yıllık brüt kıdem tazminatı | 33.030,00 | +9.935,88 (%30,08) | **42.965,88** |
-| **İşsizlik Maaşı** — En düşük | 13.111,72 | +3.944,19 (%30,08) | **17.055,91** |
-| **İşsizlik Maaşı** — En yüksek | 26.223,44 | +7.888,38 (%30,08) | **34.111,82** |
-| **GSS Primi** — Aylık | 1.981,80 | +596,15 (%30,08) | **2.577,95** |
-| **GSS Primi** — Yıllık | 23.781,60 | +7.153,83 (%30,08) | **30.935,43** |
-| **İsteğe Bağlı Sigorta Primi** — En düşük | 10.899,90 | +3.278,84 (%30,08) | **14.178,74** |
-| **İsteğe Bağlı Sigorta Primi** — En yüksek | 98.099,10 | +29.509,56 (%30,08) | **127.608,66** |
-| **Bağ-Kur Primi (Tarım Dahil)** — En düşük | 11.808,23 | +3.552,07 (%30,08) | **15.360,30** |
+| **Kıdem Tazminatı** — Asgari ücretlinin 1 yıllık brüt kıdem tazminatı | 33.030,00 | +9.936,00 (%30,08) | **42.966,00** |
+| **İşsizlik Maaşı** — En düşük | 13.111,72 | +3.944,24 (%30,08) | **17.055,96** |
+| **İşsizlik Maaşı** — En yüksek | 26.223,44 | +7.888,47 (%30,08) | **34.111,91** |
+| **GSS Primi** — Aylık | 1.981,80 | +596,16 (%30,08) | **2.577,96** |
+| **GSS Primi** — Yıllık | 23.781,60 | +7.153,92 (%30,08) | **30.935,52** |
+| **İsteğe Bağlı Sigorta Primi** — En düşük | 10.899,90 | +3.278,88 (%30,08) | **14.178,78** |
+| **İsteğe Bağlı Sigorta Primi** — En yüksek | 98.099,10 | +29.509,92 (%30,08) | **127.609,02** |
+| **Bağ-Kur Primi (Tarım Dahil)** — En düşük | 11.808,23 | +3.552,12 (%30,08) | **15.360,35** |
 | **BES Kesintisi** — Brüt asgari ücretin %3’ü | 990,90 | +298,08 (%30,08) | **1.288,98** |
 | **Ev Hizmetinde Çalışan Primleri** — 10 günden fazla çalışanlar günlük | 426,64 | +128,34 (%30,08) | **554,98** |
 | **Ev Hizmetinde Çalışan Primleri** — 10 günden az çalışanlar günlük | 22,02 | +6,62 (%30,06) | **28,64** |
-| **Ev Hizmetinde Çalışan Primleri** — Aylık prim | 12.799,13 | +3.850,15 (%30,08) | **16.649,28** |
+| **Ev Hizmetinde Çalışan Primleri** — Aylık prim | 12.799,13 | +3.850,20 (%30,08) | **16.649,33** |
 | **Doğum Borçlanması** — Günlük en düşük | 352,32 | +105,98 (%30,08) | **458,30** |
-| **Doğum Borçlanması** — Aylık en düşük | 10.569,60 | +3.179,48 (%30,08) | **13.749,08** |
-| **Doğum Borçlanması** — Günlük en yüksek | 3.170,88 | +953,84 (%30,08) | **4.124,72** |
-| **Doğum Borçlanması** — Aylık en yüksek | 95.126,40 | +28.615,33 (%30,08) | **123.741,73** |
+| **Doğum Borçlanması** — Aylık en düşük | 10.569,60 | +3.179,52 (%30,08) | **13.749,12** |
+| **Doğum Borçlanması** — Günlük en yüksek | 3.170,88 | +953,86 (%30,08) | **4.124,74** |
+| **Doğum Borçlanması** — Aylık en yüksek | 95.126,40 | +28.615,68 (%30,08) | **123.742,08** |
 | **Askerlik, Avukatlık Stajı, Doktora vb. Borçlanma** — Günlük en düşük | 495,45 | +149,04 (%30,08) | **644,49** |
-| **Askerlik, Avukatlık Stajı, Doktora vb. Borçlanma** — Aylık en düşük | 14.863,50 | +4.471,15 (%30,08) | **19.334,65** |
-| **Askerlik, Avukatlık Stajı, Doktora vb. Borçlanma** — Günlük en yüksek | 4.459,05 | +1.341,34 (%30,08) | **5.800,39** |
-| **Askerlik, Avukatlık Stajı, Doktora vb. Borçlanma** — Aylık en yüksek | 133.771,50 | +40.240,31 (%30,08) | **174.011,81** |
-| **Stajyer Maaşı** — En az (netin %30’u) | 8.422,65 | +2.533,65 (%30,08) | **10.956,30** |
+| **Askerlik, Avukatlık Stajı, Doktora vb. Borçlanma** — Aylık en düşük | 14.863,50 | +4.471,20 (%30,08) | **19.334,70** |
+| **Askerlik, Avukatlık Stajı, Doktora vb. Borçlanma** — Günlük en yüksek | 4.459,05 | +1.341,36 (%30,08) | **5.800,41** |
+| **Askerlik, Avukatlık Stajı, Doktora vb. Borçlanma** — Aylık en yüksek | 133.771,50 | +40.240,80 (%30,08) | **174.012,30** |
+| **Stajyer Maaşı** — En az (netin %30’u) | 8.422,65 | +2.533,68 (%30,08) | **10.956,33** |
 
 ### Kullanılan Yasal Oranlar ve Doğrulanmış Dayanaklar
 
@@ -88,7 +88,7 @@ Farklı bir net veya brüt asgari ücret ya da ara zam senaryosu girdiğinizde y
 
 - **2026 yılı hesaplamaları korunmuştur:** 2026 yılı memur maaşları, damga/gelir vergisi istisnaları ve geçmiş bordro hesaplarının hatalı çıkmaması için `2026` dönem değerleri (net 28.075,50 TL / brüt 33.030,00 TL) yerinde tutulmuştur.
 - **2027 geçişi ve otomatik haber:** Bundan sonra `src/data/asgari-ucret-donemleri.json` (veya `asgari-ucret-2027.json`) içine yeni bir asgari ücret ya da ara zam dönemi girildiğinde bu tablo ve yeni dönem haberi **otomatik olarak hesaplanıp yayımlanır**.
-- **İşveren maliyeti ve destek:** ÇSGB açıklamasına göre 2027 yılı aylık işveren maliyeti yaklaşık **53.170 TL**, asgari ücret desteği ise aylık **2.270 TL** olarak duyurulmuştur (kesin tutarlar Resmî Gazete kararı sonrası güncellenecektir).
+- **Asgari ücret desteği:** [Asgari Ücret Tespit Komisyonu kararında](https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf) (RG 25.12.2026, 33471) 2027 yılı için aylık **2.270 TL** desteğin sürdürülmesi önerilmiştir.
 
 ## İlgili 657.com.tr Araçları
 
