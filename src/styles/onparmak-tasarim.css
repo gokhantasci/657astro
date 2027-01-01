@@ -1711,3 +1711,7 @@ html[data-sub-tema="onparmak"] .sub-bar .op-brand-dot { color: #FFF; }
 .op-yaz-metin .hata { color: var(--op-accent); text-decoration: underline wavy; background: var(--op-tint); }
 /* Yalnız boyama özellikleri: imleç ilerlerken sayfa düzeni yeniden hesaplanmaz. */
 .op-yaz-metin .sira { box-shadow: 0 3px 0 var(--op-accent); color: var(--op-heading); }
+
+/* Koyu temada sınav metni: yukarıdaki beyaz zemin, açık renge dönen yazıyı görünmez yapıyordu. */
+html[data-theme="dark"][data-sub-tema="onparmak"] .panel.op-sahne[data-oturum-modu="sinav"] .op-hedef-kap { background: #222222; border-color: #2b2b2b; }
+html[data-theme="dark"][data-sub-tema="onparmak"] .panel.op-sahne[data-oturum-modu="sinav"] .op-hedef { background: #222222; color: #f5f5f5; }
