@@ -248,6 +248,16 @@
   ],
   "kesinlesme": [
    {
+    "surum": "3.5.6",
+    "tarih": "2027-01-01",
+    "notlar": [
+     "Süre hesabı 657.com.tr ve Dolap ile aynı tarihi verir",
+     "Hukukta adli tatil içindeki tebliğ 01.09 tarihine taşınmaz; tatile rastlayan süre 07.09 tarihinde biter",
+     "Hukukta yarım gün tatilde süre uzamaz",
+     "Tatil üst üste gelince süre iş gününe kadar uzar"
+    ]
+   },
+   {
     "surum": "3.5.5",
     "tarih": "2026-12-24",
     "notlar": [
@@ -1077,6 +1087,18 @@
   ],
   "dolap": [
    {
+    "surum": "1.9.0",
+    "tarih": "2027-01-01",
+    "notlar": [
+     "Dosya ayrıntıda dosya ağacındaki tebligatlar okunup Taraflar ve safahata işlenir",
+     "Suçların kanun maddeleri nota yazılır",
+     "Arşiv imha listesi hazırlanır (128/1 sayılı Genelge)",
+     "Süre hesabı 657.com.tr ile aynı tarihi verir: tatildeki ceza tebliği, hukukta 07.09 ve yarım gün",
+     "Yapı gezgini, karar öncesi ve sonrası tebligat tutarları, kesinleşme önerisi",
+     "Tatil listesi 2035 yılına kadar hazır gelir; elle tatil ekleme sürer"
+    ]
+   },
+   {
     "surum": "1.8.9",
     "tarih": "2027-01-01",
     "notlar": [
@@ -1233,13 +1255,6 @@
      "Ayarlar'da masraf yazılacak durumlar ekranı",
      "Masraf satırı safahat önerilerinde çıkmaz",
      "Karar tarihi yoksa uyarı"
-    ]
-   },
-   {
-    "surum": "1.7.2",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Tebligat ve suç okuma daha kısa aralıklarla yapılır"
     ]
    }
   ],
