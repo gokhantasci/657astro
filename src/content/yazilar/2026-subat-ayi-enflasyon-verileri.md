@@ -35,7 +35,7 @@ Memur ve memur emeklilerinde dönem başında verilen %11,00 oranındaki toplu s
 
 Bu artış oranı katsayılara yansıtıldığında; memur aylık katsayısının 1,485022, taban aylık katsayısının 24,313389, yan ödeme katsayısının ise 0,470951 olması bekleniyor.
 
-Yeni katsayılarla birlikte bedelli askerlik ücretinin 445.506,60 TL, 375 sayılı KHK kapsamındaki seyyanen ilave ödemenin ise 23.708,38 TL düzeyine çıkacağı hesaplanıyor. Muhtar aylığı ise 28.075,50 TL olarak görülüyor (damga vergisi sonrası mevcut asgari ücretin altında kaldığı için asgari ücrete tamamlanıyor).
+Yeni katsayılarla birlikte bedelli askerlik ücretinin 445.506,60 TL, 375 sayılı KHK kapsamındaki seyyanen ilave ödemenin ise 23.708,38 TL düzeyine çıkacağı hesaplanıyor. Muhtar aylığı ise 36.521,10 TL olarak görülüyor (damga vergisi sonrası mevcut asgari ücretin altında kaldığı için asgari ücrete tamamlanıyor).
 
 Altı aylık dönem henüz tamamlanmadı; açıklanmayan aylar için girdiğiniz oranlar kendi beklenti senaryonuz olarak hesaplanır. Resmî TÜİK verileri açıklandıkça tablo otomatik olarak güncellenir.
 
@@ -50,7 +50,7 @@ Oluşan artış oranı maaş katsayılarına uygulandığında ortaya çıkan me
 | Yan ödeme katsayısı | 0.440141 | 0.470951 |
 | Bedelli askerlik (240.000 gösterge) | 333.089,04 TL | 445.506,60 TL |
 | Seyyanen ilave ödeme (brüt) | 22.157,36 TL | 23.708,38 TL |
-| Muhtar aylığı | 28.075,50 TL | 28.075,50 TL |
+| Muhtar aylığı | 28.075,50 TL | 36.521,10 TL |
 
 Bedelli askerlik ücreti, yürürlükteki **240.000** gösterge rakamının memur aylık katsayısıyla çarpılmasıyla belirleniyor (17/04/2026 tarihli 7577 sayılı Kanun ile 240.000’den 300.000’e çıkarılmıştır). Muhtar aylığı ise damga vergisi sonrası mevcut asgari ücretin altında kaldığında asgari ücret düzeyine tamamlanıyor.
 
