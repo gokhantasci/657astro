@@ -3,6 +3,9 @@ title: "2027 Bütçe Kanunu: Fazla Çalışma Saat Ücreti 19,85 TL"
 description: "2027 K cetveli: memur fazla çalışma saat ücreti 19,85 TL, özel kalem ve makam personelinde 21,15 TL; muhtar ödeneği göstergesi 14.640."
 date: "2027-01-01"
 kategori: ["Maaş","Haberler"]
+odakAnahtar: "2027 bütçe kanunu"
+hedefAnahtarlar: ["2027 bütçe kanunu", "uygulama rehberi", "kamu mevzuatı"]
+etiketler: ["uygulama rehberi", "kamu mevzuatı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M1-1.htm"
 gorsel: "./gorseller/kapak-maas.jpg"
 gorselAlt: "2027 yılı bütçe kanunu ödemelerini temsil eden 657.com.tr kapak görseli"

@@ -3,6 +3,9 @@ title: "2027 Pasaport, Ehliyet ve Kimlik Kartı Ücretleri Açıklandı"
 description: "10 yıllık pasaport toplam 18.869,50 TL, B sınıfı ehliyet 10.794,40 TL, kimlik yenileme 281 TL. 1 Ocak 2027’den itibaren."
 date: "2027-01-01"
 kategori: ["Ekonomi","Tarifeler","Haberler"]
+odakAnahtar: "yargı harçları"
+hedefAnahtarlar: ["yargı harçları", "kamu mevzuatı"]
+etiketler: ["yargı harçları", "kamu mevzuatı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2027 harç ve değerli kâğıt bedellerini temsil eden 657.com.tr kapak görseli"

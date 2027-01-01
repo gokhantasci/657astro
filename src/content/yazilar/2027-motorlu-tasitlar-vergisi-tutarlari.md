@@ -3,6 +3,9 @@ title: "2027 Motorlu Taşıtlar Vergisi (MTV) Tutarları Yayımlandı"
 description: "2027 MTV %27,83 artışla belirlendi. Otomobil ve motosikletlerde motor hacmi, yaş ve taşıt değerine göre tutarlar."
 date: "2027-01-01"
 kategori: ["Ekonomi","Tarifeler","Haberler"]
+odakAnahtar: "kamu mevzuatı"
+hedefAnahtarlar: ["kamu mevzuatı"]
+etiketler: ["kamu mevzuatı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-15.pdf"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2027 motorlu taşıtlar vergisini temsil eden 657.com.tr kapak görseli"

@@ -3,6 +3,9 @@ title: "Yazı İşleri Yönetmelikleri Yenilendi: Ceza, Hukuk, Adalet Komisyonla
 description: "Ceza ve hukuk mahkemeleri, adalet komisyonları ve idari yargı için yeni yönetmelikler: unvan unvan görevler, el değiştiren işler ve süreler."
 date: "2027-01-01"
 kategori: ["Adliye","Mevzuat","Haberler"]
+odakAnahtar: "yazı işleri yönetmelikleri yenilendi"
+hedefAnahtarlar: ["yazı işleri yönetmelikleri yenilendi", "hsk kararları", "adalet bakanlığı"]
+etiketler: ["hsk kararları", "adalet bakanlığı"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M6-1.htm"
 gorsel: "./gorseller/kapak-adalet-mevzuat.jpg"
 gorselAlt: "Adalet Bakanlığı mevzuat değişikliğini temsil eden 657.com.tr kapak görseli"

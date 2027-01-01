@@ -3,6 +3,9 @@ title: "2027 Uzlaştırmacı Asgari Ücret Tarifesi Yayımlandı"
 description: "2027 uzlaştırmacı ücretleri: teklif aşaması, olumlu ve olumsuz sonuçlanan uzlaştırmalarda alt ve üst sınırlar."
 date: "2027-01-01"
 kategori: ["Tarifeler","Hukuk","Haberler"]
+odakAnahtar: "2027 uzlaştırmacı ücret tarifesi"
+hedefAnahtarlar: ["2027 uzlaştırmacı ücret tarifesi", "uzlaştırmacı tarifesi", "yargı harçları"]
+etiketler: ["uzlaştırmacı tarifesi", "yargı harçları"]
 kaynak: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M6-5.htm"
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2027 uzlaştırmacı ücret tarifesini temsil eden 657.com.tr kapak görseli"
