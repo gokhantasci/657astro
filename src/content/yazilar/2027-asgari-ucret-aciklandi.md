@@ -4,7 +4,7 @@ description: "1 Ocak 2027 itibarıyla geçerli olacak net 36.521,10 TL asgari ü
 date: "2026-12-22"
 kategori: ["Ekonomi", "Maaş", "Haberler"]
 odakAnahtar: "2027 asgari ücret"
-hedefAnahtarlar: ["2027 asgari ücret", "asgari ücretle değişen ödemeler 2027", "net asgari ücret 36521,10"]
+hedefAnahtarlar: ["2027 asgari ücret", "maaş", "duyuru"]
 etiketler: ["2027 asgari ücret", "maaş", "duyuru", "işsizlik maaşı"]
 gorsel: "./gorseller/kapak-tarifeler.jpg"
 gorselAlt: "2027 yılı asgari ücret tutarı ve zamla değişen 21 ödeme kalemi tablosu"
