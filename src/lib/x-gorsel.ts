@@ -61,8 +61,24 @@ export function xTarihSaat(date: string, createdAt?: string) {
   return m ? `${m[3]}.${m[2]}.${m[1]}` : date;
 }
 
-// Uzun bağlantılar yerine metni göster. Yalnız bağlantı içeren gönderiyi boş bırakma.
-export function xMetni(h: { title: string; summary?: string }) {
+// Bağlantılar X'teki gibi kısaltılıp tıklanır gösterilir; yalnız medya ve gönderi adresleri (t.co, x.com) gizlenir.
+// Windows bayrak simgesini çizemez ("TR" yazar); Türk bayrağı stille gösterilir.
+export type XParca = string | { url: string; etiket: string } | { bayrak: string };
+export function xParcalar(h: { title: string; summary?: string }): XParca[] {
   const metin = h.summary || h.title;
-  return metin.replace(/https?:\/\/\S+/gi, '').replace(/[ \t]+\n/g, '\n').trim() || metin;
+  const parcalar: XParca[] = metin.split(/(https?:\/\/\S+|🇹🇷)/i).map((p, i) => {
+    if (!(i % 2)) return p.replace(/[ \t]+\n/g, '\n');
+    if (p === '🇹🇷') return { bayrak: p };
+    try {
+      const u = new URL(p), alan = u.hostname.replace(/^www\./, '');
+      if (/^(t\.co|x\.com|twitter\.com|pic\.twitter\.com)$/.test(alan)) return '';
+      const yol = (u.pathname + u.search).replace(/\/$/, '');
+      return { url: u.href, etiket: alan + (yol.length > 15 ? yol.slice(0, 15) + '…' : yol) };
+    } catch { return p; }
+  });
+  const ilk = parcalar[0] as string, son = parcalar[parcalar.length - 1] as string;
+  parcalar[0] = ilk.trimStart();
+  parcalar[parcalar.length - 1] = (parcalar.length > 1 ? son : ilk.trimStart()).trimEnd();
+  const dolu = parcalar.filter(p => p !== '');
+  return dolu.length ? dolu : [metin];
 }

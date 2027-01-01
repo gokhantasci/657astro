@@ -1,4 +1,4 @@
-import { mediaCandidates, xGorseli, xAvatar, xHesap, xSayi, xZaman, xTarihSaat, xMetni } from '../lib/x-gorsel';
+import { mediaCandidates, xGorseli, xAvatar, xHesap, xSayi, xZaman, xTarihSaat, xParcalar } from '../lib/x-gorsel';
 import { gun } from '../lib/bicim';
 import type { KurumHaberi } from '../lib/kurum-haberleri';
 
@@ -16,7 +16,17 @@ export function xKarti(h: Partial<KurumHaberi> & Pick<KurumHaberi,'url'|'date'|'
   timeEl.textContent = h.createdAt ? xTarihSaat(h.date, h.createdAt) : gun(h.date);
   timeEl.dateTime = h.createdAt || h.date;
   timeEl.title = h.createdAt ? xZaman(h.createdAt) : gun(h.date);
-  set('.x-metin', xMetni(h));
+  a.querySelector('.x-metin')!.replaceChildren(...xParcalar(h).map(p => {
+    if (typeof p === 'string') return p;
+    if ('bayrak' in p) {
+      const bayrak = document.createElement('span');
+      bayrak.className = 'x-bayrak'; bayrak.textContent = p.bayrak;
+      return bayrak;
+    }
+    const bag = document.createElement('a');
+    bag.href = p.url; bag.target = '_blank'; bag.rel = 'noopener noreferrer'; bag.textContent = p.etiket;
+    return bag;
+  }));
   set('.x-alt small', xZaman(h.metricsAt));
   for (const [sel, n] of [['.x-yanit', h.replies], ['.x-rt', h.retweets], ['.x-begeni', h.likes], ['.x-gorunum', h.views]] as const) {
     const el = a.querySelector<HTMLElement>(sel);

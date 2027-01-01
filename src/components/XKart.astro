@@ -1,7 +1,7 @@
 ---
 import type { KurumHaberi } from '../lib/kurum-haberleri';
 import { gun } from '../lib/bicim';
-import { xAvatar, xGorseli, xHesap, xSayi, xZaman, xTarihSaat, xMetni } from '../lib/x-gorsel';
+import { xAvatar, xGorseli, xHesap, xSayi, xZaman, xTarihSaat, xParcalar } from '../lib/x-gorsel';
 interface Props { h: Omit<KurumHaberi,'personel' | 'tags'>; }
 const { h } = Astro.props;
 const { isim, kullanici, harf } = xHesap(h.institution || h.source, h.url);
@@ -15,7 +15,7 @@ const gosterilenTarih = h.createdAt ? xTarihSaat(h.date, h.createdAt) : gun(h.da
     <span class="x-kimlik"><strong>{isim}</strong><span>{kullanici}</span></span>
     <time datetime={h.createdAt || h.date} title={h.createdAt ? xZaman(h.createdAt) : gun(h.date)}>{gosterilenTarih}</time>
   </span>
-  <span class="x-metin">{xMetni(h)}</span>
+  <span class="x-metin">{xParcalar(h).map(p => typeof p === 'string' ? p : 'bayrak' in p ? <span class="x-bayrak">{p.bayrak}</span> : <a href={p.url} target="_blank" rel="noopener noreferrer">{p.etiket}</a>)}</span>
   <button type="button" class="x-daha" aria-haspopup="dialog" hidden>Daha</button>
   {src && <img data-x-gorsel={h.media} src={src} alt="" loading="lazy" referrerpolicy="no-referrer" />}
   <span class="x-alt">
@@ -55,6 +55,12 @@ const gosterilenTarih = h.createdAt ? xTarihSaat(h.date, h.createdAt) : gun(h.da
   .x-kart .x-kimlik span, .x-kart time, .x-kart small { font-size:12px; color:var(--color-muted); }
   .x-kart time { margin-left:auto; white-space:nowrap; }
   .x-kart .x-metin { font-size:15px; line-height:1.5; white-space:pre-line; }
+  .x-kart .x-metin a { position:relative; z-index:1; color:var(--color-info); text-decoration:none; }
+  .x-kart .x-metin a:hover { text-decoration:underline; }
+  .x-kart .x-bayrak {
+    display:inline-block; width:1.35em; height:.9em; overflow:hidden; color:transparent; vertical-align:-.08em; border-radius:2px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath fill='%23e30a17' d='M0 0h30v20H0z'/%3E%3Ccircle fill='%23fff' cx='10' cy='10' r='5'/%3E%3Ccircle fill='%23e30a17' cx='11.25' cy='10' r='4'/%3E%3Cpath fill='%23fff' d='M14.5 10 19.02 8.53 16.23 12.38V7.62L19.02 11.47z'/%3E%3C/svg%3E") center / cover;
+  }
   .x-kart img[data-x-gorsel] { width:100%; object-fit:contain; max-height:330px; background:transparent; border-radius:8px; }
   .x-kart .x-alt {
     margin-top:auto; display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; padding-top:10px;
