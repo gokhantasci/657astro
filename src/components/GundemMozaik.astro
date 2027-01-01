@@ -44,8 +44,11 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
   const kok = document.querySelector<HTMLElement>('[data-mozaik]');
   if (kok) {
     const seritler = [...kok.querySelectorAll<HTMLElement>('[data-x-serit]')];
-    const kutular = [...kok.querySelectorAll<HTMLAnchorElement>('.mz-kutu')];
-    type Oge = { url: string; ad: string; zaman: string; yazi: string; gorsel: string; tur: string };
+    // İki kutu da manşetin altında durur (index.astro).
+    const alan = kok.closest<HTMLElement>('.portal-split')!;
+    const kutular = [...alan.querySelectorAll<HTMLAnchorElement>('.mz-kutu')];
+    type Oge = { url: string; ad: string; zaman: string; yazi: string; gorsel: string; tur: string; kart: HTMLElement };
+    const kartlar = new WeakMap<HTMLElement, HTMLElement>();
     let havuz: Oge[] = [];
     let sira = 0;
     const saat = (z: string) => z.includes('T')
@@ -63,6 +66,7 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
           yazi: metin?.textContent?.trim() ?? '',
           gorsel: k.querySelector<HTMLImageElement>('img[data-x-gorsel]')?.getAttribute('src') ?? '',
           tur: n ? 'Kurum gönderisi' : 'X haberi',
+          kart: k,
         };
       }));
       // Bir haber, bir kurum gönderisi: iki kaynak da mozaikte görünür.
@@ -89,6 +93,8 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
       ic.append(ust, yazi);
       kutu.replaceChildren(ic);
       kutu.href = oge.url;
+      kartlar.set(kutu, oge.kart);
+      kutu.setAttribute('aria-haspopup', 'dialog');
       kutu.dataset.tur = oge.tur === 'X haberi' ? 'haber' : 'kurum';
       kutu.classList.remove('gorselli');
       if (gorselli && oge.gorsel) {
@@ -110,16 +116,24 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
       kutular.forEach(doldur);
     }
     ciz();
+    // İlk tık gönderiyi pencerede açar; Ctrl/orta tık X'e gider.
+    alan.addEventListener('click', e => {
+      const kutu = (e.target as HTMLElement).closest<HTMLAnchorElement>('.mz-kutu');
+      const dugme = kutu && kartlar.get(kutu)?.querySelector<HTMLButtonElement>('.x-daha');
+      if (!dugme || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      dugme.click();
+    });
     seritler.forEach(s => s.addEventListener('657:x-yenilendi', ciz));
 
     // Her turda tek kutu yenilenir; üzerinde fare ya da odak varken durur.
     const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
     let uzerinde = false;
     let tur = 0;
-    kok.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') uzerinde = true; });
-    kok.addEventListener('pointerleave', () => { uzerinde = false; });
+    alan.addEventListener('pointerover', e => { uzerinde = e.pointerType === 'mouse' && !!(e.target as Element).closest('.mozaik, .mz-kutu'); });
+    alan.addEventListener('pointerleave', () => { uzerinde = false; });
     setInterval(() => {
-      if (uzerinde || azHareket.matches || document.hidden || kok.matches(':focus-within') || havuz.length <= kutular.length) return;
+      if (uzerinde || azHareket.matches || document.hidden || alan.querySelector('.mozaik :focus-visible, .mz-kutu:focus-visible') || havuz.length <= kutular.length) return;
       const kutu = kutular[tur++ % kutular.length];
       doldur(kutu);
       kutu.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 600, easing: 'ease-out' });
@@ -135,36 +149,37 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
   .mozaik { display:flex; flex-direction:column; gap:8px; min-width:0; scroll-margin-top:90px; }
   .mz-izgara { flex:1; display:grid; gap:8px; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(6,minmax(0,1fr));
     grid-template-areas:"a a d d" "a a d d" "a a d d" "b b c c" "b b e f" "b b e f"; min-height:560px; }
-  .mz-kutu { position:relative; overflow:hidden; min-width:0; min-height:0; display:flex; flex-direction:column; justify-content:space-between;
-    border-radius:12px; color:#fff; text-decoration:none; background:linear-gradient(145deg,#1f3a68,#0d1526 75%); }
-  .mz-kutu[hidden] { display:none; }
-  .mz-kutu:global([data-tur="kurum"]) { background:linear-gradient(145deg,#0f5c5a,#08201f 75%); }
-  .mz-kutu:focus-visible { outline:3px solid var(--color-accent); outline-offset:2px; }
-  .mz-kutu[data-alan="a"] { grid-area:a; } .mz-kutu[data-alan="b"] { grid-area:b; } .mz-kutu[data-alan="c"] { grid-area:c; }
-  .mz-kutu[data-alan="e"] { grid-area:e; } .mz-kutu[data-alan="f"] { grid-area:f; }
-  .mz-kutu :global(img) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .mz-kutu:global(.gorselli) { justify-content:flex-end; }
-  .mz-kutu:global(.gorselli)::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.94)); }
-  .mz-kutu :global(span) { position:relative; z-index:1; display:grid; align-content:start; gap:4px; padding:10px 12px; min-height:0; }
-  .mz-kutu :global(small) { font-size:10.5px; opacity:.8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .mz-kutu :global(b) { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; line-height:1.35; overflow-wrap:anywhere; font-size:12px; font-weight:600; }
-  .mz-kutu[data-alan="a"] :global(b) { font-size:18px; font-weight:700; -webkit-line-clamp:4; }
-  .mz-kutu[data-alan="b"] :global(b) { font-size:15px; font-weight:700; -webkit-line-clamp:4; }
-  .mz-kutu[data-alan="c"] :global(b) { font-size:14px; -webkit-line-clamp:3; }
+  :global(.mz-kutu) { --ton:#2563eb; position:relative; overflow:hidden; min-width:0; min-height:0; display:flex; flex-direction:column;
+    border:1px solid color-mix(in srgb, var(--ton) 22%, var(--color-rule)); border-radius:12px; color:var(--color-ink); text-decoration:none;
+    background:color-mix(in srgb, var(--ton) 7%, var(--color-paper-2)); }
+  :global(.mz-kutu[hidden]) { display:none; }
+  :global(.mz-kutu[data-tur="kurum"]) { --ton:#0f766e; }
+  :global(.mz-kutu:hover) { border-color:var(--ton); }
+  :global(.mz-kutu:focus-visible) { outline:3px solid var(--color-accent); outline-offset:2px; }
+  :global(.mz-kutu[data-alan="a"]) { grid-area:a; } :global(.mz-kutu[data-alan="b"]) { grid-area:b; }  .mz-kutu[data-alan="c"] { grid-area:c; }
+  :global(.mz-kutu[data-alan="e"]) { grid-area:e; } :global(.mz-kutu[data-alan="f"]) { grid-area:f; } 
+  :global(.mz-kutu img) { flex:1 1 0; min-height:0; width:100%; object-fit:cover; object-position:50% 30%; }
+  :global(.mz-kutu span) { display:grid; align-content:start; gap:4px; padding:10px 12px; min-height:0; }
+  :global(.mz-kutu small) { font-size:10.5px; color:var(--color-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  :global(.mz-kutu b) { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; line-height:1.35; overflow-wrap:anywhere; font-size:12px; font-weight:600; }
+  :global(.mz-kutu[data-alan="a"] b) { font-size:18px; font-weight:700; -webkit-line-clamp:4; }
+  :global(.mz-kutu[data-alan="b"] b) { font-size:15px; font-weight:700; -webkit-line-clamp:4; }
+  :global(.mz-kutu[data-alan="c"] b) { font-size:14px; -webkit-line-clamp:2; }
 
   .mz-duyuru { grid-area:d; min-height:0; overflow:hidden; display:flex; flex-direction:column; border-radius:12px; padding:10px 12px 4px;
-    color:#fff; background:linear-gradient(160deg,#8f1b31,#2a0910 80%); scroll-margin-top:90px; }
-  .mz-duyuru h2 { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:0 0 4px; font:700 15px/1.2 var(--font-display); color:#fff; }
-  .mz-duyuru h2 a { color:#fff; opacity:.8; font-size:11px; white-space:nowrap; }
+    border:1px solid color-mix(in srgb, var(--color-accent) 22%, var(--color-rule)); color:var(--color-ink);
+    background:color-mix(in srgb, var(--color-accent) 6%, var(--color-paper-2)); scroll-margin-top:90px; }
+  .mz-duyuru h2 { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:0 0 4px; font:700 15px/1.2 var(--font-display); color:var(--color-accent-text); }
+  .mz-duyuru h2 a { color:var(--color-accent-text); font-size:11px; white-space:nowrap; }
   .sade-notices { flex:1; min-height:0; display:flex; flex-direction:column; counter-reset:duyuru; border:0; border-radius:0; background:none; }
   .sade-notices :global(.sade-notice) { flex:1 1 0; min-height:0; overflow:hidden; display:flex; align-items:center; gap:9px; padding:3px 0;
-    border:0; border-top:1px solid rgba(255,255,255,.14); color:#fff; text-decoration:none; background:none; counter-increment:duyuru; }
-  .sade-notices :global(.sade-notice)::before { content:counter(duyuru); font:400 22px/1 Georgia,serif; opacity:.8; min-width:12px; }
-  .sade-notices :global(.sade-notice:hover) { background:rgba(255,255,255,.07); }
+    border:0; border-top:1px solid var(--color-rule); color:var(--color-ink); text-decoration:none; background:none; counter-increment:duyuru; }
+  .sade-notices :global(.sade-notice)::before { content:counter(duyuru); font:400 22px/1 Georgia,serif; color:var(--color-accent-text); min-width:12px; }
+  .sade-notices :global(.sade-notice:hover) { background:color-mix(in srgb, var(--color-accent) 7%, transparent); }
   .sade-notices :global(.sade-notice__left) { display:block; min-width:0; }
-  .sade-notices :global(.sade-badge) { display:block; padding:0; background:none; border:0; color:#fff; opacity:.75; font-size:10px; font-weight:600; text-align:left; }
+  .sade-notices :global(.sade-badge) { display:block; padding:0; background:none; border:0; color:var(--color-muted); font-size:10px; font-weight:600; text-align:left; }
   .sade-notices :global(.sade-notice__title) { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; white-space:normal;
-    color:#fff; font-size:12px; font-weight:600; line-height:1.3; overflow-wrap:anywhere; }
+    color:var(--color-ink); font-size:12px; font-weight:600; line-height:1.3; overflow-wrap:anywhere; }
   .sade-notices :global(.sade-notice__date) { display:none; }
 
   .mz-tumu { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px 16px; margin:0; font-size:12.5px; font-weight:600; }
@@ -173,9 +188,9 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
   @media (min-width:901px) { .mz-izgara { contain:size; } }
   @media (max-width:900px) {
     .mz-izgara { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"d d" "a a" "b b" "c c" "e f";
-      grid-template-rows:auto 220px 200px 120px 160px; min-height:0; }
+      grid-template-rows:auto 240px 220px 130px 170px; min-height:0; }
     .mz-duyuru { padding-bottom:6px; }
     .sade-notices :global(.sade-notice) { flex:none; padding:7px 0; }
-    .mz-kutu[data-alan="a"] :global(b) { font-size:16px; }
+    :global(.mz-kutu[data-alan="a"] b) { font-size:16px; }
   }
 </style>

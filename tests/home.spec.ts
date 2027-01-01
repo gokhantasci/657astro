@@ -10,11 +10,12 @@ test.fixme('ana sayfa düzeni düello şeridiyle birlikte gündem ve araçları 
  await page.goto('/');
  await expect(page.locator('#homeDuelloStrip #homeDuelloAll')).toHaveCount(1);
  await expect(page.locator('main > .sade-hero + .sade-main > .portal-split')).toHaveCount(1);
- await expect(page.locator('.sade-main > #homeDuelloStrip + .portal-split')).toHaveCount(1);
+ await expect(page.locator('.sade-main > #homeDuelloStrip + .serit + .portal-split')).toHaveCount(1);
  await expect(page.locator('[data-home-arama-form]')).toBeVisible();
- await expect(page.locator('.sade-chips a:not(.tum-sayfalar):visible').first()).toBeVisible();
+ await expect(page.locator('.serit-arac:visible')).toHaveCount(4);
+ await expect(page.locator('.serit-veri:visible')).toHaveCount(1);
  await expect(page.locator('[data-sade-sayaclar]')).toHaveCount(1);
- await expect(page.locator('.portal-araclar .sade-cat')).toHaveCount(6);
+ await expect(page.locator('.portal-araclar .sade-cat')).toHaveCount(8);
  for (const key of ['vitrin', 'web', 'plat']) await expect(page.locator(`[data-${key}-sonraki]:visible`).first()).toBeVisible();
  const news = page.locator('.manset .sade-art');
  await expect(news).toHaveCount(10);
@@ -341,7 +342,7 @@ test('portal 657 manşet klavyesi ve aranabilir tümü', async ({page})=>{
  await page.locator('#yazilar .manset').press('t');
  await expect(page).toHaveURL(/yazilar\/kategori\/haberler\//);
  await page.goto('/');
- await page.locator('.tum-sayfalar').click();
+ await page.goto('/tum-sayfalar/');
  await expect(page.locator('#sayfa-listesi li')).toHaveCount(100,{timeout:30000});
  await page.locator('#daha').click();
  await expect(page.locator('#sayfa-listesi li')).toHaveCount(200);
@@ -386,21 +387,10 @@ test('portal 657 kısayolları, arama örnekleri ve dizin yazı ağırlığı', 
  await input.fill('Sakarya');
  await expect(input).toHaveAttribute('placeholder','Araç veya yazı ara…');
  await input.blur();
- const counts = [];
- for (const width of [1510, 890, 390, 320, 1510]) {
+ for (const width of [1510, 890, 390, 320]) {
    await page.setViewportSize({width,height:900});
-   await page.evaluate(() => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
-   const info = await page.locator('.sade-chips').evaluate(el=>{
-     const links=[...el.querySelectorAll('a')].filter(a=>!a.hidden);
-     return [links.length, new Set(links.map(a=>a.offsetTop)).size, el.scrollWidth-el.clientWidth];
-   });
-   counts.push(info[0]);
-   expect(info.slice(1)).toEqual([1,0]);
-   await expect(page.locator('.tum-sayfalar')).toBeVisible();
+   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
  }
- expect(counts[0]).toBeGreaterThan(9);
- expect(counts[0]).toBeGreaterThan(counts[2]);
- expect(counts[4]).toBeGreaterThan(9);
  await expect(input).toHaveValue('Sakarya');
  await page.emulateMedia({reducedMotion:'reduce'});
  await input.clear(); await input.blur();
@@ -413,14 +403,17 @@ test('ana sayfa mozaiği duyuruları ve X kutularını gösterir, kutular döner
  await page.addInitScript(()=>localStorage.setItem('657:cerez','ret'));
  await page.goto('/');
  const kutular=page.locator('.mz-kutu');
- await expect(kutular).toHaveCount(5);
- await expect(page.locator('.mz-kutu[href*="x.com/"]')).toHaveCount(5);
+ await expect(kutular).toHaveCount(7);
+ await expect(page.locator('.mz-kutu[href*="x.com/"]')).toHaveCount(7);
  await expect(page.locator('#duyurular a[href*="x.com/"]')).toHaveCount(0);
  const adresler=()=>kutular.evaluateAll(l=>l.map(k=>k.getAttribute('href')));
  const once=await adresler();
- expect(new Set(once).size).toBe(5);
+ expect(new Set(once).size).toBe(7);
  await page.mouse.move(0,0);
  await expect.poll(adresler,{timeout:12000}).not.toEqual(once);
+ await kutular.first().click();
+ await expect(page.locator('dialog.x-detay')).toBeVisible();
+ await page.locator('dialog.x-detay header button').click();
  await expect(page.locator('.mz-tumu a[href="/x-haberleri/"]')).toBeVisible();
  await page.locator('.mz-tumu a[href="/kurum-haberleri/x/"]').click();
  await expect(page).toHaveURL(/\/kurum-haberleri\/x\//);

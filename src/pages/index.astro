@@ -1,12 +1,12 @@
 ---
 import { enCokOkunan } from '../lib/sozluk';
-import { sonSira } from '../lib/sayfa-sirasi';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { yeniOnce } from '../lib/yazi-sirasi';
 import Layout from '../layouts/Layout.astro';
 import { donemAraligi, gun } from '../lib/bicim';
 import Icon from '../components/Icon.astro';
+import AracSeridi from '../components/AracSeridi.astro';
 import UygulamaVitrin from '../components/UygulamaVitrin.astro';
 import YaziKapagi from '../components/YaziKapagi.astro';
 import GundemMozaik from '../components/GundemMozaik.astro';
@@ -56,6 +56,11 @@ const jsonLd = [
     },
   },
 ];
+// Altı alan + iki kısayol: ızgara 4 × 2.
+const ekAlanlar = [
+  { href: '/bolum/hesaplamalar/', ikon: 'calculator', baslik: 'Hesaplamalar', ozet: 'Günlük ve resmî işlemler için bütün hesaplama araçları.' },
+  { href: '/bolum/tarifeler/', ikon: 'receipt', baslik: 'Tarifeler', ozet: 'Güncel resmî ücret tarifeleri ve geçmiş dönem arşivi.' },
+] as const;
 ---
 
 <Layout title={title} description={description} path="/" jsonLd={jsonLd} keywords={anasayfaAnahtarlari}>
@@ -82,18 +87,6 @@ const jsonLd = [
         <div id="portal-ara-liste" class="portal-oneri" role="listbox" aria-label="Arama önerileri" data-home-arama-liste hidden></div>
       </form>
 
-      <nav class="sade-chips" aria-label="En çok ziyaret edilen sayfalar">
-        {sonSira.map(([href, label],i) => <a href={href} hidden={i > 0}>{label}</a>)}
-        <a class="tum-sayfalar" href="/tum-sayfalar/">Tümü →</a>
-      </nav>
-
-      <nav class="sade-recent" aria-label="Son ziyaret edilen veya bugün en çok okunan sayfalar" data-son-ziyaretler hidden></nav>
-
-      <p class="sade-quiet">
-        <strong>{araclar.length}</strong> araç · <strong>{haberAkisi.kaynaklar.length}</strong> resmî kaynak<span class="sade-quiet__sayac" data-sayac-oge="islem" hidden> · <strong class="num" data-sayac-deger="islem">0</strong> hesaplama</span><span class="sade-quiet__sayac" data-sayac-oge="gys" hidden> · <strong class="num" data-sayac-deger="gys">0</strong> GYS soru</span><span class="sade-quiet__sayac" data-sayac-oge="onparmak" hidden> · <strong class="num" data-sayac-deger="onparmak">0</strong> klavye sınavı</span><span class="sade-quiet__sayac" data-sayac-oge="barkod" hidden> · <strong class="num" data-sayac-deger="barkod">0</strong> barkod</span><span class="sade-quiet__sayac" data-sayac-oge="dikte-kelime" hidden> · <strong class="num" data-sayac-deger="dikte-kelime">0</strong> dikte kelimesi</span> · Kayıt gerektirmez
-      </p>
-
-      <span data-sade-sayaclar hidden></span>
     </div>
   </section>
 
@@ -111,7 +104,10 @@ const jsonLd = [
     </section>
 
     <!-- Ana sayfa sözleşmesi: docs/anasayfa-tasarim.md -->
+    <AracSeridi aracSayisi={araclar.length} kaynakSayisi={haberAkisi.kaynaklar.length} />
+
     <div class="portal-split">
+      <div class="sol">
       <div class="gundem" data-gundem>
         <section id="yazilar" aria-label="Haberler">
           <div class="manset" tabindex="0" role="group" aria-label="Manşetler" aria-roledescription="kaydırmalı haberler">
@@ -146,6 +142,10 @@ const jsonLd = [
           </div>
         </section>
       </div>
+      <div class="mz-ek">
+        {['g','h'].map(alan => <a class="mz-kutu" data-alan={alan} target="_blank" rel="noopener noreferrer" hidden></a>)}
+      </div>
+      </div>
       <GundemMozaik duyurular={sonDuyurular} haberler={xHaberleri} gonderiler={sonGonderiler} sonTarama={haberAkisi.kontrolTarihi} />
     </div>
 
@@ -175,6 +175,13 @@ const jsonLd = [
                 </a>
               );
             })}
+            {ekAlanlar.map((e) => (
+              <a class="sade-cat" href={e.href}>
+                <div class="sade-cat__top"><span class="sade-cat__ico" aria-hidden="true"><Icon name={e.ikon} size={18} /></span></div>
+                <h3>{e.baslik}</h3>
+                <p>{e.ozet}</p>
+              </a>
+            ))}
           </div>
         </section>
       </div>
@@ -401,67 +408,6 @@ const jsonLd = [
   .portal-oneri :global(.portal-oneri__bos) { padding: 12px; font-size: 13px; color: var(--color-muted); }
   .portal-oneri :global(.portal-oneri__tumu) { display: block; padding: 9px 12px; border-top: 1px solid var(--color-rule); font-size: 12.5px; font-weight: 600; color: var(--color-accent-text); text-align: center; text-decoration: none; }
 
-  .sade-chips {
-    margin: 16px auto 0;
-    display: flex;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-    overflow: clip;
-    justify-content: center;
-    gap: 8px;
-  }
-  .sade-chips a {
-    flex: none;
-    padding: 6px 12px;
-    border: 1px solid var(--color-rule);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--color-paper-2) 85%, transparent);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--color-ink-2);
-    text-decoration: none;
-    transition: border-color 140ms ease, color 140ms ease;
-  }
-  .sade-chips a.tum-sayfalar { color:var(--color-accent-text); font-weight:700; }
-  .sade-chips a:hover {
-    border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-rule));
-    color: var(--color-accent-text);
-  }
-  .sade-recent {
-    margin: 12px auto 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 6px 10px;
-    font-size: 12.5px;
-    color: var(--color-muted);
-  }
-  .sade-recent[hidden] { display: none; }
-  .sade-recent :global(.sade-recent__label) {
-    font-weight: 600;
-    color: var(--color-muted);
-  }
-  .sade-recent :global(a) {
-    color: var(--color-ink-2);
-    text-decoration: underline;
-    text-decoration-color: var(--color-rule);
-    text-underline-offset: 3px;
-    transition: color 120ms ease, text-decoration-color 120ms ease;
-  }
-  .sade-recent :global(a:hover) {
-    color: var(--color-accent-text);
-    text-decoration-color: currentColor;
-  }
-  .sade-quiet {
-    margin: 22px 0 0;
-    font-size: 13px;
-    color: var(--color-muted);
-  }
-  /* Sayaçlar sonradan yazıldığında satır eklenip sayfa kaymasın */
-  @media (max-width: 640px) { .sade-quiet { min-height: 4.7em; } }
-  .sade-quiet strong { color: var(--color-ink-2); font-weight: 600; }
-  .sade-quiet__sayac strong { color: var(--color-accent-text); font-weight: 700; font-variant-numeric: tabular-nums; }
   .sade-counters-wrap {
     margin: 14px auto 0;
     display: grid;
@@ -669,7 +615,9 @@ const jsonLd = [
     border-radius: 999px;
   }
   .portal-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:stretch; }
-  .gundem { display:flex; flex-direction:column; min-width:0; border:1px solid var(--color-rule); border-radius:14px; background:var(--color-paper-2); }
+  .sol { display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .mz-ek { flex:1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; min-height:150px; }
+  .gundem { display:flex; flex-direction:column; min-width:0; overflow:clip; border:1px solid var(--color-rule); border-radius:14px; background:var(--color-paper-2); }
   .gundem > section { display:flex; flex-direction:column; min-width:0; }
   .gundem .manset-alt { margin-top:auto; }
   .portal-araclar { display:flex; flex-direction:column; }
@@ -713,17 +661,17 @@ const jsonLd = [
   .portal-araclar .sade-head { align-items:center; margin:18px 0 10px; gap:8px; }
   .portal-araclar .sade-head h2 { font-size:17px; }
   .portal-araclar .sade-head p { display:none; }
-  .portal-araclar .sade-cat-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .portal-araclar .sade-cat-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
   .portal-araclar { margin-top:20px; }
-  @media(max-width:700px) { .portal-araclar .sade-cat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:1000px) { .portal-araclar .sade-cat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .portal-araclar .sade-cat { padding:11px 12px; min-height:0; display:grid; grid-template-columns:32px 1fr; column-gap:9px; align-content:center; }
   .portal-araclar .sade-cat__top { display:contents; }
   .portal-araclar .sade-cat__ico { width:32px; height:32px; grid-row:1/3; align-self:center; }
   .portal-araclar .sade-cat h3 { grid-row:1; grid-column:2; margin:0; font:700 14px/1.3 var(--font-display); }
   .portal-araclar .sade-cat__count { grid-row:2; grid-column:2; }
   .portal-araclar .sade-cat p { display:none; }
-  .portal-araclar :global(.vitrin-grid) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0; }
-  .portal-araclar :global(.vitrin) { grid-column:1/-1; }
+  .portal-araclar :global(.vitrin-grid) { grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr); gap:10px; margin:0; }
+  @media(max-width:760px) { .portal-araclar :global(.vitrin-grid) { grid-template-columns:repeat(2,minmax(0,1fr)); } .portal-araclar :global(.vitrin) { grid-column:1/-1; } }
   .portal-araclar :global(.vitrin__kart) { padding:14px 16px; height:auto; min-height:155px; }
   .portal-araclar :global(.vitrin__baslik) { margin:5px 0; font-size:21px; }
   .portal-araclar :global(.vitrin__ozet) { font-size:13px; -webkit-line-clamp:2; margin-bottom:8px; }
@@ -822,40 +770,7 @@ const jsonLd = [
 
 <script>
   import '../scripts/anasayfa-arama';
-  import { ad, sayfaSirasi } from '../lib/sayfa-sirasi';
-  const kisayollar = document.querySelector<HTMLElement>('.sade-chips')!;
-  const tumu = kisayollar.querySelector<HTMLAnchorElement>('.tum-sayfalar')!;
-  const adaylar = [...kisayollar.querySelectorAll<HTMLAnchorElement>('a:not(.tum-sayfalar)')];
-  function yerlestir() {
-    for (const a of adaylar) a.hidden = false;
-    const gap = parseFloat(getComputedStyle(kisayollar).columnGap);
-    let kalan = kisayollar.clientWidth - tumu.getBoundingClientRect().width;
-    const genislikler = adaylar.map(a => a.getBoundingClientRect().width);
-    adaylar.forEach((a,i) => {
-      kalan -= genislikler[i] + gap;
-      a.hidden = kalan < 0;
-    });
-  }
-  new ResizeObserver(yerlestir).observe(kisayollar);
-  document.fonts.ready.then(yerlestir);
-  yerlestir();
-  sayfaSirasi().then(sira => {
-    if (sira.size < 8) return;
-    const urls = [...sira.keys()].slice(0,24);
-    while (adaylar.length < urls.length) {
-      const a = adaylar[0].cloneNode(false) as HTMLAnchorElement;
-      tumu.before(a);
-      adaylar.push(a);
-    }
-    for (const a of adaylar.splice(urls.length)) a.remove();
-    urls.forEach((url,i) => {
-      adaylar[i].href = url;
-      adaylar[i].textContent = ad(url);
-    });
-    yerlestir();
-  }).catch(() => { /* Son doğrulanmış yerel sıralama korunur. */ });
   import '../scripts/duyuru-guncelle';
-  import '../scripts/canli-sayac-satir';
 
   const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
   const DUEL_API = isLocal ? 'http://127.0.0.1:3025' : 'https://duello.657.com.tr';
