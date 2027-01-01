@@ -32,7 +32,13 @@ export function hukukiSure(g:SureGirdisi,tatiller:Tatil[]){
   const yeni=gunEkle(teblig,7);
   notlar.push({metin:`İlanen tebligat, son ilan tarihinden (${noktali(teblig)}) yedi gün sonra yapılmış sayılır (Tebligat K. m.31); tebliğ tarihi ${noktali(yeni)} alınmıştır.`});teblig=yeni;
  }
- let son=g.birim==='ay'?ayEkle(teblig,g.sayi):gunEkle(teblig,g.birim==='hafta'?7*g.sayi:g.sayi);
+ // Ceza yargısında tatil içinde yapılan tebliğde süre tatil bitince işlemeye başlar (kesinleşme hesabıyla aynı kural).
+ let bas=teblig;
+ if(g.adliTatil&&g.yargi==='ceza'&&adliTatildeMi(teblig)){
+  bas=new Date(Date.UTC(teblig.getUTCFullYear(),8,1));
+  notlar.push({metin:`${noktali(teblig)} günü yapılan tebliğ adli tatile (20 Temmuz - 31 Ağustos) rastladığından süre işlemez (CMK m.331/4); süre ${noktali(bas)} esas alınarak hesaplanmıştır.`});
+ }
+ let son=g.birim==='ay'?ayEkle(bas,g.sayi):gunEkle(bas,g.birim==='hafta'?7*g.sayi:g.sayi);
  const adliHedef=g.yargi==='ceza'?3:7;
  for(let tur=0;tur<60;tur++){
   const once=son.getTime();
