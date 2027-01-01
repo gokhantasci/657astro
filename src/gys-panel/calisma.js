@@ -14,8 +14,11 @@ try{saved=localStorage.getItem(key)||'';if(!all.some(p=>p.id===saved))saved=''}c
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i').replace(/[^a-z0-9]+/g,' ').trim()
 const seal=i=>'<img class="seal" src="'+orgs[i].img+'" alt="">'
 const list=i=>all.filter(p=>p.inst===i),find=id=>all.find(x=>x.id===id)
-function theme(){document.body.classList.toggle('dark');$('theme').innerHTML=icon(document.body.classList.contains('dark')?'sun':'moon')}
-$('help').innerHTML=icon('help')+'<span class="helptext">Yardım</span>';$('theme').innerHTML=icon('moon')
+// Tema seçimi gys'in diğer sayfalarıyla ortak: 657:sub-tema (light → dark → nord).
+function temaUygula(t){const b=document.body.classList;b.toggle('dark',t!=='light');b.toggle('nord',t==='nord');$('theme').innerHTML=icon(t==='light'?'moon':'sun')}
+function temaOku(){let t=null;try{t=localStorage.getItem('657:sub-tema')}catch{}return t==='dark'||t==='nord'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+function theme(){const s=['light','dark','nord'],b=document.body.classList,t=s[(s.indexOf(b.contains('nord')?'nord':b.contains('dark')?'dark':'light')+1)%3];try{localStorage.setItem('657:sub-tema',t)}catch{}temaUygula(t)}
+$('help').innerHTML=icon('help')+'<span class="helptext">Yardım</span>';temaUygula(temaOku())
 function help(){dlg.innerHTML='<div class="row"><h2>Sınavınızı nasıl seçersiniz?</h2><button class="close" onclick="closePage()">✕</button></div><p>Adalet Bakanlığının sınavlarını ve unvanlarını seçebilir ya da adlarıyla arayabilirsiniz. Diğer kurumlar geçici olarak pasif. Aramada Türkçe karakter kullanmanız gerekmez.</p><p>Tercihleriniz ve yeni çalışmalarınız bu tarayıcıda saklanır. Önceki kayıtlarınıza Ayarlar bölümündeki Eski çalışmalarım bağlantısından ulaşabilirsiniz.</p><button class="primary" onclick="closePage()">Anladım</button>';openPage()}
 function home(){document.title='657 GYS · Sınav hazırlık platformu';if(location.hash)history.replaceState(null,'',location.pathname);if(find(saved))dashboard(find(saved));else select()}
 function reset(){saved='';try{localStorage.removeItem(key)}catch{}select()}

@@ -1715,3 +1715,14 @@ html[data-sub-tema="onparmak"] .sub-bar .op-brand-dot { color: #FFF; }
 /* Koyu temada sınav metni: yukarıdaki beyaz zemin, açık renge dönen yazıyı görünmez yapıyordu. */
 html[data-theme="dark"][data-sub-tema="onparmak"] .panel.op-sahne[data-oturum-modu="sinav"] .op-hedef-kap { background: #222222; border-color: #2b2b2b; }
 html[data-theme="dark"][data-sub-tema="onparmak"] .panel.op-sahne[data-oturum-modu="sinav"] .op-hedef { background: #222222; color: #f5f5f5; }
+
+/* Kontrast ölçümünde 4,5:1 altında kalanlar (02.01.2027). */
+html[data-sub-tema="onparmak"] .op-ph small { opacity: 1; }
+html[data-sub-tema="onparmak"][data-theme="light"] .op-ph--q small { color: #175a74; }
+html[data-sub-tema="onparmak"][data-theme="nord"] .op-ph small, html[data-sub-tema="onparmak"][data-theme="nord"] #op-plan-baslik small { color: #e5e9f0; }
+html[data-sub-tema="onparmak"] .panel.op-sahne[data-oturum-modu="sinav"] .op-uygulama-etiket { background: #16707c; }
+html[data-sub-tema="onparmak"][data-theme="nord"] strong.num { color: #eceff4; }
+html[data-sub-tema="onparmak"][data-theme="nord"] a.btn.btn--kucuk:not(.btn--quiet) { color: #ffffff !important; }
+html[data-sub-tema="onparmak"][data-theme="nord"] .panel.op-sahne[data-oturum-modu="sinav"] :is(.op-hedef-kap, .op-hedef, textarea.op-giris) { background: #3b4252; color: #eceff4; }
+html[data-sub-tema="onparmak"][data-theme="nord"] .panel.op-sahne[data-oturum-modu="sinav"] .op-hedef-kap { border-color: #4c566a; }
+html[data-sub-tema="onparmak"][data-theme="nord"] .ky-pencere .sira { background: #4c566a; color: #eceff4; }

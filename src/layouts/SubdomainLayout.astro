@@ -390,6 +390,10 @@ html[data-sub-tema][data-theme="nord"] {
   --sub-accent: #88C0D0;
   --sub-accent-soft: #434C5E;
 }
+/* İpucu yazıları: tarayıcının sabit grisi koyu ve Nord zeminde okunmuyordu (ölçüm: 2,2:1). */
+html[data-sub-tema] :is(input,textarea)::placeholder { color: #5b6472 !important; opacity: 1; }
+html[data-sub-tema][data-theme="dark"] :is(input,textarea)::placeholder { color: #9c9c9c !important; }
+html[data-sub-tema][data-theme="nord"] :is(input,textarea)::placeholder { color: #c2cada !important; }
 html[data-sub-tema] body {
   min-block-size: 100vh;
   min-block-size: 100dvb;

@@ -786,3 +786,4 @@ body:has(.quizNav) #eskiKayit{display:none}
  .deckHeading{flex-direction:column;font-size:12px}
  .deckFace{min-height:236px;padding:20px 14px}
 }
+body.dark.nord{--bg:#2e3440;--card:#3b4252;--ink:#eceff4;--muted:#d8dee9;--line:#4c566a;--wine:#ffb3c1;--pale:#434c5e;--sky:#3b4252;--drawing:#d8dee9;--teal:#9adfd0;--sea:#2f4a4c;--banner:#2b3a4a}
