@@ -47,7 +47,7 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
     // İki kutu da manşetin altında durur (index.astro).
     const alan = kok.closest<HTMLElement>('.portal-split')!;
     const kutular = [...alan.querySelectorAll<HTMLAnchorElement>('.mz-kutu')];
-    type Oge = { url: string; ad: string; zaman: string; yazi: string; gorsel: string; tur: string; kart: HTMLElement };
+    type Oge = { url: string; ad: string; zaman: string; yazi: string; gorsel: string; kart: HTMLElement };
     const kartlar = new WeakMap<HTMLElement, HTMLElement>();
     let havuz: Oge[] = [];
     let sira = 0;
@@ -56,7 +56,7 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
       : z.split('-').reverse().join('.');
 
     function oku() {
-      const [haber, gonderi] = seritler.map((serit, n) => [...serit.querySelectorAll<HTMLElement>('x-gonderi')].map(k => {
+      const [haber, gonderi] = seritler.map(serit => [...serit.querySelectorAll<HTMLElement>('x-gonderi')].map(k => {
         const metin = k.querySelector('.x-metin')?.cloneNode(true) as HTMLElement | undefined;
         metin?.querySelectorAll('.x-bayrak').forEach(b => b.remove());
         return {
@@ -65,7 +65,6 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
           zaman: k.querySelector('time')?.getAttribute('datetime') ?? '',
           yazi: metin?.textContent?.trim() ?? '',
           gorsel: k.querySelector<HTMLImageElement>('img[data-x-gorsel]')?.getAttribute('src') ?? '',
-          tur: n ? 'Kurum gönderisi' : 'X haberi',
           kart: k,
         };
       }));
@@ -102,7 +101,16 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
       }
       if (!oge) return;
       const ust = document.createElement('small');
-      ust.textContent = [oge.tur, oge.ad, saat(oge.zaman)].join(' · ');
+      const simge = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      simge.setAttribute('viewBox', '0 0 24 24');
+      simge.setAttribute('role', 'img');
+      simge.setAttribute('aria-label', 'X gönderisi');
+      const yol = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      yol.setAttribute('d', 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z');
+      simge.append(yol);
+      const kunye = document.createElement('i');
+      kunye.textContent = [oge.ad, saat(oge.zaman)].join(' · ');
+      ust.append(simge, kunye);
       const yazi = document.createElement('b');
       yazi.textContent = oge.yazi;
       const ic = document.createElement('span');
@@ -111,7 +119,6 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
       kutu.href = oge.url;
       kartlar.set(kutu, oge.kart);
       kutu.setAttribute('aria-haspopup', 'dialog');
-      kutu.dataset.tur = oge.tur === 'X haberi' ? 'haber' : 'kurum';
       kutu.classList.remove('gorselli');
       if (gorselli && oge.gorsel) {
         const img = new Image();
@@ -167,20 +174,24 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
   .mz-izgara { flex:1; display:grid; gap:8px; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)) auto repeat(3,minmax(0,1fr));
     grid-template-areas:"a a d d" "a a d d" "a a d d" "t t t t" "b b c c" "b b e f" "b b e f"; min-height:560px; }
   :global(.mz-kutu) { --ton:#2563eb; contain:size; position:relative; overflow:hidden; min-width:0; min-height:0; display:flex; flex-direction:column;
-    border:1px solid color-mix(in srgb, var(--ton) 22%, var(--color-rule)); border-radius:12px; color:var(--color-ink); text-decoration:none;
-    background:color-mix(in srgb, var(--ton) 7%, var(--color-paper-2)); }
+    border:1px solid color-mix(in srgb, var(--ton) 22%, var(--color-rule)); border-radius:12px; color:color-mix(in srgb, var(--color-ink) 68%, var(--color-muted)); text-decoration:none;
+    background:color-mix(in srgb, var(--ton) 9%, var(--color-paper-2)); }
   :global(.mz-kutu[hidden]) { display:none; }
-  :global(.mz-kutu[data-tur="kurum"]) { --ton:#0f766e; }
+  :global(.mz-kutu[data-alan="b"]) { --ton:#0f766e; } :global(.mz-kutu[data-alan="c"]) { --ton:#b45309; }
+  :global(.mz-kutu[data-alan="e"]) { --ton:#7c3aed; } :global(.mz-kutu[data-alan="f"]) { --ton:#be185d; }
+  :global(.mz-kutu[data-alan="g"]) { --ton:#0369a1; } :global(.mz-kutu[data-alan="h"]) { --ton:#4d7c0f; }
   :global(.mz-kutu:hover) { border-color:var(--ton); }
   :global(.mz-kutu:focus-visible) { outline:3px solid var(--color-accent); outline-offset:2px; }
   :global(.mz-kutu[data-alan="a"]) { grid-area:a; } :global(.mz-kutu[data-alan="b"]) { grid-area:b; }  .mz-kutu[data-alan="c"] { grid-area:c; }
   :global(.mz-kutu[data-alan="e"]) { grid-area:e; } :global(.mz-kutu[data-alan="f"]) { grid-area:f; } 
   :global(.mz-kutu img) { flex:1 1 0; min-height:0; width:100%; object-fit:cover; object-position:50% 30%; }
   :global(.mz-kutu span) { display:grid; align-content:start; gap:4px; padding:10px 12px; min-height:0; }
-  :global(.mz-kutu small) { font-size:10.5px; color:var(--color-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  :global(.mz-kutu b) { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; line-height:1.35; overflow-wrap:anywhere; font-size:12px; font-weight:600; }
-  :global(.mz-kutu[data-alan="a"] b) { font-size:18px; font-weight:700; -webkit-line-clamp:4; }
-  :global(.mz-kutu[data-alan="b"] b) { font-size:15px; font-weight:700; -webkit-line-clamp:4; }
+  :global(.mz-kutu small) { display:flex; align-items:center; gap:5px; min-width:0; font-size:10.5px; color:var(--color-muted); }
+  :global(.mz-kutu small svg) { flex:none; width:11px; height:11px; fill:currentColor; }
+  :global(.mz-kutu small i) { font-style:normal; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  :global(.mz-kutu b) { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; line-height:1.4; overflow-wrap:anywhere; font-size:12px; font-weight:500; }
+  :global(.mz-kutu[data-alan="a"] b) { font-size:17px; font-weight:600; -webkit-line-clamp:4; }
+  :global(.mz-kutu[data-alan="b"] b) { font-size:15px; font-weight:600; -webkit-line-clamp:4; }
   :global(.mz-kutu[data-alan="c"] b) { font-size:14px; -webkit-line-clamp:2; }
 
   .mz-duyuru { grid-area:d; min-height:0; overflow:hidden; display:flex; flex-direction:column; border-radius:12px; padding:10px 12px 4px;
