@@ -1087,6 +1087,16 @@
   ],
   "dolap": [
    {
+    "surum": "1.9.1",
+    "tarih": "2027-01-01",
+    "notlar": [
+     "İmha listesi cezası okunamayan dosyayı incelenmeli olarak ayırır",
+     "Dışa aktarılan listede yalnız karar türü yazar",
+     "Kilit ekranındayken soru penceresi açılmaz",
+     "Rapor ve UYAP okuma güvenliği artırıldı"
+    ]
+   },
+   {
     "surum": "1.9.0",
     "tarih": "2027-01-01",
     "notlar": [
@@ -1246,15 +1256,6 @@
     "notlar": [
      "Aramaya 2024914 yazmak 2024/914 gibidir",
      "Karar tarihi Yargılama Gideri penceresine geçer"
-    ]
-   },
-   {
-    "surum": "1.7.3",
-    "tarih": "2026-12-25",
-    "notlar": [
-     "Ayarlar'da masraf yazılacak durumlar ekranı",
-     "Masraf satırı safahat önerilerinde çıkmaz",
-     "Karar tarihi yoksa uyarı"
     ]
    }
   ],
