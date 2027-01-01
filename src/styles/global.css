@@ -758,3 +758,10 @@ button.kesin-chip.kesin-chip--aktif { border-color: var(--color-accent); backgro
   .sgk-sekmeler, .sgk-eylem { display: none !important; }
   .sgk-kaydir { max-height: none; overflow: visible; }
 }
+
+/* Kontrast ölçümünde 4,5:1 altında kalanlar (02.01.2027). */
+:where(input,textarea)::placeholder { color: #5b6472; opacity: 1; }
+:where(:root[data-theme="dark"]) :where(input,textarea)::placeholder { color: #9c9c9c; }
+.sonuc__ana p.is-sonuc-alt, .sonuc__ana p.gb-usno-not { color: var(--color-banner-muted); }
+.btn kbd { color: #fff; opacity: 1; }
+:root[data-theme="dark"] .et-mini-btn.is-danger { color: #f87171 !important; }

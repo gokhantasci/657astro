@@ -291,7 +291,7 @@ const items = dosyalar.map(parseItem);
     font-size: 11.5px;
     font-weight: 700;
     background: color-mix(in srgb, var(--dos-vurgu) 12%, transparent);
-    color: var(--dos-vurgu);
+    color: color-mix(in srgb, var(--dos-vurgu) 72%, var(--color-ink));
     font-variant-numeric: tabular-nums;
   }
   :global(html[data-theme="dark"]) .dos-pill,
@@ -345,7 +345,7 @@ const items = dosyalar.map(parseItem);
     transition: opacity 140ms ease, border-color 140ms ease;
   }
   .dos-btn--ana {
-    background: var(--dos-vurgu);
+    background: color-mix(in srgb, var(--dos-vurgu) 82%, #000);
     color: #ffffff;
   }
   .dos-btn--ana:hover {
