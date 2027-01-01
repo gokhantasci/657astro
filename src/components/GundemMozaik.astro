@@ -74,6 +74,22 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
         .flat().filter((o): o is Oge => !!o?.url && o.yazi.length >= 25);
     }
 
+    // Görselsiz kutuda yazı kutuya sığar: kısaysa büyür, uzunsa sığan satır kadar kesilir.
+    function sigdir(kutu: HTMLAnchorElement) {
+      const b = kutu.querySelector('b');
+      if (!b || kutu.hidden || kutu.querySelector('img')) return;
+      const yer = () => kutu.clientHeight - b.offsetTop - 10;
+      for (const px of [17, 16, 15, 14, 13, 12]) {
+        b.style.fontSize = `${px}px`;
+        b.style.webkitLineClamp = 'unset';
+        if (b.scrollHeight <= yer()) return;
+      }
+      b.style.webkitLineClamp = String(Math.max(1, Math.floor(yer() / parseFloat(getComputedStyle(b).lineHeight))));
+    }
+    const boyut = new ResizeObserver(l => requestAnimationFrame(() => l.forEach(g => sigdir(g.target as HTMLAnchorElement))));
+    kutular.forEach(k => boyut.observe(k));
+    document.fonts.ready.then(() => kutular.forEach(sigdir));
+
     function doldur(kutu: HTMLAnchorElement) {
       const gorselli = 'ab'.includes(kutu.dataset.alan!);
       const dolu = new Set(kutular.map(k => k.getAttribute('href')));
@@ -101,12 +117,13 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
         const img = new Image();
         img.alt = '';
         img.referrerPolicy = 'no-referrer';
-        img.onerror = () => { img.remove(); kutu.classList.remove('gorselli'); };
+        img.onerror = () => { img.remove(); kutu.classList.remove('gorselli'); sigdir(kutu); };
         img.src = oge.gorsel;
         kutu.prepend(img);
         kutu.classList.add('gorselli');
       }
       kutu.hidden = false;
+      sigdir(kutu);
     }
 
     function ciz() {
@@ -149,7 +166,7 @@ const kisa = (ad = '') => ad.trim().replace(/\s*Bilirkişilik Bölge Kurulu$/i, 
   .mozaik { display:flex; flex-direction:column; gap:8px; min-width:0; scroll-margin-top:90px; }
   .mz-izgara { flex:1; display:grid; gap:8px; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)) auto repeat(3,minmax(0,1fr));
     grid-template-areas:"a a d d" "a a d d" "a a d d" "t t t t" "b b c c" "b b e f" "b b e f"; min-height:560px; }
-  :global(.mz-kutu) { --ton:#2563eb; position:relative; overflow:hidden; min-width:0; min-height:0; display:flex; flex-direction:column;
+  :global(.mz-kutu) { --ton:#2563eb; contain:size; position:relative; overflow:hidden; min-width:0; min-height:0; display:flex; flex-direction:column;
     border:1px solid color-mix(in srgb, var(--ton) 22%, var(--color-rule)); border-radius:12px; color:var(--color-ink); text-decoration:none;
     background:color-mix(in srgb, var(--ton) 7%, var(--color-paper-2)); }
   :global(.mz-kutu[hidden]) { display:none; }
