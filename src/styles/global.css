@@ -457,6 +457,7 @@ html:not(.js) .kartlar { display: none; }
 .ay-alan small { font-size: var(--text-xs); color: var(--color-muted); }
 .ay-alan--resmi small { color: var(--color-green); }
 .sonuc { position: sticky; top: calc(64px + var(--space-md)); }
+.sonuc__ana[hidden] { display: none; }
 .sonuc__ana { display: grid; gap: var(--space-2xs); padding: var(--space-xl) var(--space-lg) var(--space-lg); border-bottom: 1px solid var(--color-grid); }
 .sonuc__etiket { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
 .sonuc__deger { font: 600 var(--text-display-s) / 1 var(--font-display); letter-spacing: -0.03em; color: var(--color-ink); }

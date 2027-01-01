@@ -98,5 +98,5 @@ test('ek ders: Türkçe ondalık, hesap güncelleme ve betiksiz başlangıç',as
  await page.screenshot({path:'artifacts/kamu-dark-desktop.png',fullPage:true});
  const c=await browser.newContext({javaScriptEnabled:false});const p=await c.newPage();
  await p.goto((process.env.PLAYWRIGHT_BASE_URL||'http://127.0.0.1:4321')+'/muhtar-maasi-hesaplama/');
- await expect(p.locator('[data-kamu-deger]')).toHaveText('28.075,50 TL');await c.close();
+ await expect(p.locator('[data-kamu-deger]')).toHaveText('36.521,10 TL');await c.close();
 });

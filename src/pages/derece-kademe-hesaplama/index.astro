@@ -32,25 +32,25 @@ const olgu = arac ? aracOlgusu(arac) : null;
 const katsayilar = maasKatsayilari(donem, 'maas');
 const donemAdi = donemAraligi(donem);
 
-// Sayfa açılışında sade, kafa karıştırmayan standart kadrolu memur profili
+// Sayfa açılışındaki örnek: lise ile girip memurken ön lisans bitiren Yazı İşleri Müdürü.
 const varsayilanGirdi: DereceKademeGirdisi = {
   calismaTuru: 'kadrolu',
   sozlesmeliBaslamaTarihi: '2017-03-01',
   kadroyaGecisDayanagi: '7433',
   sozlesmeliBosluk: { ay: 0, gun: 0 },
-  ogrenim: 'yuksek-4',
-  ustOgrenimMemuriyette: false,
+  ogrenim: 'yuksek-2',
+  ustOgrenimMemuriyette: true,
   ilkOgrenim: 'lise',
-  ustBitirmeTarihi: '2022-07-01',
-  altMezuniyetYili: 2012,
+  ustBitirmeTarihi: '2016-07-01',
+  altMezuniyetYili: 2002,
   lisansustu: 'yok',
   meslek: 'yok',
   ogretmenKariyer: 'yok',
   yeterlik: false,
   hafiz: false,
-  baslamaTarihi: '2018-09-01',
+  baslamaTarihi: '2011-05-03',
   hesapTarihi: '2026-12-01',
-  askerlik: { ay: 0, gun: 0 },
+  askerlik: { ay: 12, gun: 0 },
   oncekiHizmetler: [],
   ayliksizIzin: { ay: 0, gun: 0 },
   durdurmaYili: 0,
@@ -66,7 +66,7 @@ const varsayilanGirdi: DereceKademeGirdisi = {
 
 const ilkSonuc = hesaplaDereceKademe(varsayilanGirdi);
 const varsayilanUnvan =
-  secenekler.unvanlar.find(u => u.ad === 'Veri Hazırlama ve Kontrol İşletmeni') ??
+  secenekler.unvanlar.find(u => u.ad === 'Yazı İşleri Müdürü') ??
   secenekler.unvanlar.find(u => u.kod === 2) ??
   secenekler.unvanlar[0];
 
@@ -147,6 +147,7 @@ const veri = {
   dereceler,
   unvanlar: secenekler.unvanlar,
   varsayilanUnvanKod: varsayilanUnvan.kod,
+  varsayilanUnvanKosulu: 'k80111',
   varsayilanGirdi,
 };
 ---
@@ -205,7 +206,7 @@ const veri = {
               <span>
                 <strong>Temel Bilgiler (Standart Hesap)</strong>
                 <small data-dk-bolum-ozet="1">
-                  Kadrolu memur · 4 yıl lisans · {varsayilanUnvan.ad} · Başlama {tarihTr(varsayilanGirdi.baslamaTarihi)}
+                  Kadrolu memur · 2 yıl ön lisans · {varsayilanUnvan.ad} · Başlama {tarihTr(varsayilanGirdi.baslamaTarihi)}
                 </small>
               </span>
             </summary>

@@ -92,6 +92,13 @@ export function kamuHesapla(tur:string,v:Degerler,k:HesapBaglami):HesapSonucu{
   const gelir=l.gelirKati*Math.floor(v.digerGelir/k.asgariNet),satirlar=[row('Başarı/sicil',v.basari*l.basari,'puan'),row('Kamu hizmeti',hizmet,'puan'),row('Önceki konut kullanımı',oturma,'puan'),row('Eş',v.es*l.es,'puan'),row('Çocuklar',v.cocuk*l.cocuk,'puan'),row('Diğer aile fertleri',v.aile*l.digerAile,'puan'),row('Diğer gelirler',gelir,'puan'),row('Bekleme süresi',v.beklemeYil*l.beklemeYil,'puan'),row('Aynı yerdeki konutlar',l.yakinKonut*v.yakinKonut,'puan'),row('Diğer konutlar',l.uzakKonut*v.uzakKonut,'puan')];
   return {deger:yuvarla(satirlar.reduce((s,r)=>s+r.deger,0)),birim:'puan',satirlar,not:'Kamu Konutları Yönetmeliği sıra tahsisli konut cetveli temel alınır. Kuruma özgü ek puanlar ve mahkeme kararları bu genel hesaba dahil değildir.'};
  }
+ if((tur==='surekli-yolluk'||tur==='gecici-yolluk')&&v.cetvel){
+  // Aynı görev iki yılın H cetveliyle hesaplanır; seçilen sonuç olur, öteki karşılaştırma satırıdır.
+  const {cetvel,...girdi}=v,eskiYil=yollukTarife.onceki.yil,sira=yollukTarife.gundelikler.findIndex(g=>g.tutar===v.gundelik);
+  const yeni=kamuHesapla(tur,girdi,k),eski=kamuHesapla(tur,{...girdi,gundelik:yollukTarife.onceki.tutarlar[sira]??v.gundelik},k);
+  const secilen=cetvel===eskiYil?eski:yeni;
+  return {...secilen,satirlar:[...secilen.satirlar,row(`${eskiYil} cetveliyle toplam`,eski.deger),row(`${yollukTarife.yil} cetveliyle toplam`,yeni.deger),row('İki cetvel arasındaki fark',yuvarla(yeni.deger-eski.deger))]};
+ }
  if(tur==='surekli-yolluk'){
   const y=k.kurallar.yolluk,kisi=v.aile+1,ulasim=v.tasit*kisi,gundelik=v.gundelik*v.yolGun*kisi,sabit=v.gundelik*(y.kisiSabitKat+Math.min(y.aileAzamiKat,y.aileSabitKat*v.aile)),degisken=v.km*v.gundelik*y.mesafeOrani*(v.esDurumu===1?.5:1),damga=yuvarla(v.dvMatrah*k.vergi.damgaOrani/1000);
   return {deger:yuvarla(ulasim+gundelik+sabit+degisken-damga),birim:'TL',satirlar:[row('Taşıt gideri',ulasim),row('Yol gündeliği',gundelik),row('Yer değiştirme sabit unsuru',sabit),row('Mesafeye bağlı unsur',degisken),row('Bildirilen matrahın damga vergisi',damga)],not:'Gündelik tutarı ve hak sahibi aile sayısı görevlendirme belgenizden girilir. Eşin değişken unsurunda yarım ödeme yalnızca 6245/45 kapsamındaki aynı güzergâh durumunda seçilir.'};

@@ -113,18 +113,18 @@ test('/derece-kademe-hesaplama/ arayüzü standart/gelişmiş akışı, 4/B geç
   const takvimVeMaas = page.locator('section[aria-labelledby="dk-takvim-baslik"] + section[data-dk-maas-panel]');
   await expect(takvimVeMaas).toBeVisible();
 
-  // Açılışta sade standart profil: Bölüm 1 açık, Bölüm 2 ve 3 kapalı (6/1, gösterge 760)
+  // Açılış örneği (ön lisans Yazı İşleri Müdürü): Bölüm 1 açık, Bölüm 2 ve 3 kapalı
   await expect(page.locator('[data-dk-bolum="1"]')).toHaveAttribute('open', '');
   await expect(page.locator('[data-dk-bolum="2"]')).not.toHaveAttribute('open', '');
   await expect(page.locator('[data-dk-bolum="3"]')).not.toHaveAttribute('open', '');
-  await expect(page.locator('[data-dk-derece]')).toHaveText('6 / 1');
-  await expect(page.locator('[data-dk-gosterge]')).toHaveText('760');
+  await expect(page.locator('[data-dk-derece]')).toHaveText('3 / 1');
+  await expect(page.locator('#dk-unvan-kosulu')).toHaveValue('k80111');
   await expect(page.locator('[data-dk-gecis-panel]')).toBeHidden();
-  await expect(page.locator('[data-dk-cetvel-tbody] td.is-secili')).toHaveAttribute('data-dk-hucre', '6/1');
+  await expect(page.locator('[data-dk-cetvel-tbody] td.is-secili')).toHaveAttribute('data-dk-hucre', '3/1');
 
   // Kariyer & üst öğrenim önerileri paneli aylık ve yıllık TL katkılarıyla görünmeli
   await expect(page.locator('[data-dk-oneri-panel]')).toBeVisible();
-  await expect(page.locator('[data-dk-oneri-tbody]')).toContainText('Doktora');
+  await expect(page.locator('[data-dk-oneri-tbody]')).toContainText('Lisans');
   await expect(page.locator('[data-dk-oneri-tbody]')).toContainText('/ay');
   await expect(page.locator('[data-dk-oneri-tbody]')).toContainText('/yıl');
 

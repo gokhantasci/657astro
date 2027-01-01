@@ -1,3 +1,4 @@
+import { guncelAsgari } from './asgari-ucret.ts';
 // Enflasyon farkı hesabı. Saf fonksiyon: derlemede (betiksiz sonuç için) ve tarayıcıda aynı kod çalışır.
 // Mantık canlı sitedeki assets/js/enflasyon-farki.js ile aynıdır; tek fark aşağıdaki "farkUygulanan" notudur.
 
@@ -64,8 +65,8 @@ export function enflasyonFarki(g: EnflasyonGirdi, k: KatsayiSeti, s: Sabitler) {
       yanOdeme: yeniYan,
       bedelli: (s.sonraki_bedelli_askerlik_gosterge??s.bedelli_askerlik_gosterge) * yeniAylik,
       yeniBedelli: s.yeni_bedelli_askerlik_gosterge * yeniAylik,
-      muhtar: Math.max(muhtarNet(yeniAylik, s.sonraki_muhtar_gosterge), k.asgari_ucret),
-      muhtarAsgaride: muhtarNet(yeniAylik, s.sonraki_muhtar_gosterge) < k.asgari_ucret,
+      muhtar: Math.max(muhtarNet(yeniAylik, s.sonraki_muhtar_gosterge), guncelAsgari.net),
+      muhtarAsgaride: muhtarNet(yeniAylik, s.sonraki_muhtar_gosterge) < guncelAsgari.net,
       seyyanen: s.seyyanen_zam_gosterge * yeniAylik,
     },
     mevcut: {

@@ -2,7 +2,8 @@
  "yil":2027,
  "kaynak":"https://www.resmigazete.gov.tr/eskiler/2026/12/202612-B232.pdf",
  "canliKaynak":"https://657.com.tr/wp-content/themes/teftis/657/assets/veriler.json",
- "gundelikler":[
+ "onceki": { "yil": 2026, "tutarlar": [850, 860, 870, 880, 890, 900, 925] },
+  "gundelikler":[
   {"ad":"Aylık/kadro derecesi 5–15, ek gösterge 3600 altı","tutar":1160},
   {"ad":"Aylık/kadro derecesi 1–4, ek gösterge 3600 altı","tutar":1170},
   {"ad":"Ek gösterge 3600–6399","tutar":1190},

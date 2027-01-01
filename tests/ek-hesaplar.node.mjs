@@ -39,20 +39,20 @@ test('46 yeni araç benzersiz, katalogda ve sayaç kaydında tanımlı ve varsay
   }
 });
 
-test('SGK ve sosyal yardım hesapları 2026 mevzuat değerleriyle eşleşiyor', () => {
-  assert.match(cal('askerlik-dogum-borclanmasi', { tur: 'askerlik', gun: '540', gunlukKazanc: '1101,00' }).ana, /267\.543,00/);
-  assert.match(cal('askerlik-dogum-borclanmasi', { tur: 'dogum', gun: '720', gunlukKazanc: '1101,00' }).ana, /253\.670,40/);
+test('SGK ve sosyal yardım hesapları güncel asgari ücret değerleriyle eşleşiyor', () => {
+  assert.match(cal('askerlik-dogum-borclanmasi', { tur: 'askerlik', gun: '540', gunlukKazanc: '1432,20' }).ana, /348\.024,60/);
+  assert.match(cal('askerlik-dogum-borclanmasi', { tur: 'dogum', gun: '720', gunlukKazanc: '1432,20' }).ana, /329\.976,00/);
   assert.match(cal('dul-yetim-ayligi', { aylik: '23552', es: 'calismiyor', cocuk: '0', anababa: '0' }).ana, /17\.664,00/);
   assert.equal(cal('engel-orani', { oranlar: '40, 20', yas65: '0' }).ana, '%52');
   assert.match(cal('engelli-ve-yasli-ayligi', { tur: 'engelli70', haneGelir: '15000', kisi: '3' }).ana, /8\.276,16/);
   assert.match(cal('engelli-ve-yasli-ayligi', { tur: 'yas65', haneGelir: '15000', kisi: '3' }).ana, /6\.911,77/);
   assert.match(cal('evde-bakim-maasi', { haneGelir: '50000', kisi: '4', engelliSayisi: '1' }).ana, /15\.755,12/);
-  assert.match(cal('gss-gelir-testi-prim', { haneGelir: '50000', kisi: '4' }).ana, /1\.981,80/);
+  assert.match(cal('gss-gelir-testi-prim', { haneGelir: '60000', kisi: '4' }).ana, /2\.577,96/);
   assert.match(cal('gss-gelir-testi-prim', { haneGelir: '30000', kisi: '4' }).ana, /0,00/);
   assert.match(cal('kisa-calisma-odenegi', { ortBrut: '45000', oran: '1', primGun: '600' }).ana, /26\.795,07/);
   assert.match(cal('rapor-parasi', { tur: 'hastalik', tedavi: 'ayakta', raporGun: '7', ortBrut: '45000', primGun12: '360' }).ana, /5\.000,00/);
   assert.match(cal('sehit-yakini-gazi-ayligi', { durum: 'teror-gazi', bakim: '0' }).ana, /55\.769,97/);
-  assert.match(cal('yarim-calisma-odenegi', { dogumSira: '60', cogul: '0', engelli: '0', gecikme: '0' }).ana, /32\.779,30/);
+  assert.match(cal('yarim-calisma-odenegi', { dogumSira: '60', cogul: '0', engelli: '0', gecikme: '0' }).ana, /42\.639,89/);
   assert.match(cal('yipranma-payi', { grup: '14', yil: '20', gun: '0' }).ana, /1\.800/);
 });
 

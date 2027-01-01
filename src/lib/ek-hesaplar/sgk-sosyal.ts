@@ -20,8 +20,8 @@ import {
 } from './turler.ts';
 
 const EN_DUSUK_EMEKLI_2026 = 23552;
-const GUNLUK_ASGARI_BRUT = r2(SABIT_2026.asgariBrut / 30); // 1101,00 TL
-const GUNLUK_TAVAN_BRUT = GUNLUK_ASGARI_BRUT * 9; // 9909,00 TL
+const GUNLUK_ASGARI_BRUT = r2(SABIT_2026.asgariBrut / 30); 
+const GUNLUK_TAVAN_BRUT = GUNLUK_ASGARI_BRUT * 9; 
 
 // 506 geçici m.81 SSK EYT kademeli prim tablosu (1999 öncesi)
 const EYT_KADIN_PRIM: [string, number][] = [
@@ -103,7 +103,7 @@ export const SGK_SOSYAL_HESAPLARI: EkHesapTanim[] = [
         ['diger', 'Diğer borçlanma / aylıksız izin (%45)'],
       ]),
       numAlan('gun', 'Borçlanılacak gün sayısı', '540', 'Doğumda 1 doğum en çok 720, 3 doğum en çok 2.160 gün.'),
-      numAlan('gunlukKazanc', 'Seçilen günlük prime esas kazanç (TL)', '1101,00', `2026 alt: ${tl(GUNLUK_ASGARI_BRUT)} · üst: ${tl(GUNLUK_TAVAN_BRUT)}`),
+      numAlan('gunlukKazanc', 'Seçilen günlük prime esas kazanç (TL)', GUNLUK_ASGARI_BRUT.toFixed(2).replace('.', ','), `${SABIT_2026.asgariYil} alt: ${tl(GUNLUK_ASGARI_BRUT)} · üst: ${tl(GUNLUK_TAVAN_BRUT)}`),
     ],
     hesapla(v) {
       const tur = v.tur || 'askerlik';
@@ -510,7 +510,7 @@ export const SGK_SOSYAL_HESAPLARI: EkHesapTanim[] = [
           ['Hak kazanıldığında aylık tutar', tl(aylik)],
           ['Yıllık toplam (12 ay)', tl(r2(aylik * 12))],
           ['Kişi başı gelir', tl(kisiBasi)],
-          ['2026 gelir sınırı (net asgari / 3)', tl(sinir)],
+          [`${SABIT_2026.asgariYil} gelir sınırı (net asgari / 3)`, tl(sinir)],
         ],
       };
     },
@@ -550,7 +550,7 @@ export const SGK_SOSYAL_HESAPLARI: EkHesapTanim[] = [
         not: uygun ? `Gelir şartı sağlanıyor (efektif ${hesapKisi} kişi)` : `Gelir sınırı aşılıyor (${tl(kisiBasi)} ≥ ${tl(sinir)})`,
         satirlar: [
           ['Kişi başı gelir (bayram ikramiyesi hariç)', tl(kisiBasi)],
-          ['2026 gelir sınırı (net asgari × 2/3)', tl(sinir)],
+          [`${SABIT_2026.asgariYil} gelir sınırı (net asgari × 2/3)`, tl(sinir)],
           ['Engelli başına aylık tutar', tl(aylik)],
           ['Yıllık toplam (12 ay)', tl(r2(aylik * engelli * 12))],
         ],
@@ -562,16 +562,16 @@ export const SGK_SOSYAL_HESAPLARI: EkHesapTanim[] = [
     yol: '/gss-gelir-testi-prim-hesaplama/',
     baslik: 'GSS Gelir Testi ve Prim Hesaplama',
     kisa: 'GSS gelir testi / prim',
-    aciklama: '5510 sayılı Kanun m.60, m.80 ve m.81 uyarınca G0 / G1 gelir testi grubunu ve 2026 aylık GSS primini (brüt asgari ücretin %6’sı) hesaplar.',
+    aciklama: '5510 sayılı Kanun m.60, m.80 ve m.81 uyarınca G0 / G1 gelir testi grubunu ve güncel aylık GSS primini (brüt asgari ücretin %6’sı) hesaplar.',
     yontem: `Eşik = brüt asgari ücret ÷ 3 (${tl(r2(SABIT_2026.asgariBrut / 3))}). Kişi başı aylık hane geliri eşik altındaysa G0 (devlet öder, 0 TL), eşik veya üstündeyse G1 (aylık prim = ${tl(SABIT_2026.asgariBrut)} × %6 = ${tl(r2(SABIT_2026.asgariBrut * 0.06))}).`,
-    ornek: `4 kişilik hanede 50.000 TL gelirde kişi başı 12.500 TL olduğundan G1 grubuna girer ve aylık ${tl(r2(SABIT_2026.asgariBrut * 0.06))} prim ödenir.`,
+    ornek: `4 kişilik hanede 60.000 TL gelirde kişi başı 15.000 TL olduğundan G1 grubuna girer ve aylık ${tl(r2(SABIT_2026.asgariBrut * 0.06))} prim ödenir.`,
     sinir: '18 yaş altı çocukların GSS primi devlet tarafından karşılanır. Kesin test sonucu ikamet edilen SYDV tarafından verilir.',
     dayanak: '5510 sayılı Kanun m.60, m.80, m.81',
     kaynakUrl: 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5',
     kaynakEtiket: '5510 sayılı Kanun m.60',
     category: 'maas',
     hedefAnahtarlar: ['gss primi 2026', 'gss gelir testi', 'g0 g1 hesaplama'],
-    keywords: 'gss primi hesaplama 2026, gss gelir testi sınırı 11010, 1981,80 tl',
+    keywords: 'gss primi hesaplama 2026, gss gelir testi sınırı, gss primi tutarı',
     alanlar: [
       numAlan('haneGelir', 'Hanenin aylık toplam geliri (TL)', '50000'),
       numAlan('kisi', 'Hanedeki kişi sayısı', '4'),
@@ -588,7 +588,7 @@ export const SGK_SOSYAL_HESAPLARI: EkHesapTanim[] = [
         etiket: g1 ? 'G1 grubu · aylık GSS primi' : 'G0 grubu · primsiz',
         not: `Kişi başı gelir ${tl(kisiBasi)} · Eşik ${tl(esik)}`,
         satirlar: [
-          ['2026 brüt asgari ücret', tl(SABIT_2026.asgariBrut)],
+          [`${SABIT_2026.asgariYil} brüt asgari ücret`, tl(SABIT_2026.asgariBrut)],
           ['Gelir testi eşiği (1/3)', tl(esik)],
           ['Kişi başı aylık gelir', tl(kisiBasi)],
           ['Aylık GSS primi (%6)', tl(prim)],
@@ -758,7 +758,7 @@ export const SGK_SOSYAL_HESAPLARI: EkHesapTanim[] = [
     kaynakEtiket: '3713 sayılı Kanun',
     category: 'maas',
     hedefAnahtarlar: ['gazi aylığı 2026', 'şehit yakını aylığı', 'şeref aylığı ne kadar'],
-    keywords: 'gazi aylığı 2026, şehit yakını aylığı, 3713 ek madde 3, şeref aylığı 28075',
+    keywords: 'gazi aylığı 2026, şehit yakını aylığı, 3713 ek madde 3, şeref aylığı asgari ücret',
     alanlar: [
       secAlan('durum', 'Hak sahipliği durumu', Object.entries(SEHIT_GAZI_GOSTERGE).map(([k, x]) => [k, x.ad])),
       secAlan('bakim', 'Başkasının bakımına muhtaç mı?', [['0', 'Hayır'], ['1', 'Evet (+2,5 × net asgari bakım ödemesi)']]),
@@ -817,7 +817,7 @@ export const SGK_SOSYAL_HESAPLARI: EkHesapTanim[] = [
         etiket: 'Toplam net yarım çalışma ödeneği',
         not: `${temel} gün yarım çalışma · ${sayi(odenekGunu)} ödenek günü`,
         satirlar: [
-          ['Günlük brüt ödenek (2026)', tl(GUNLUK_ASGARI_BRUT)],
+          [`Günlük brüt ödenek (${SABIT_2026.asgariYil})`, tl(GUNLUK_ASGARI_BRUT)],
           ['Yarım çalışma süresi', `${temel} gün`],
           ['Ödenek günü', `${sayi(odenekGunu)} gün`],
           ['Toplam brüt ödenek', tl(brut)],

@@ -24,6 +24,7 @@ interface DkVeri {
   dereceler: DereceSatiri[];
   unvanlar: { kod: number; ad: string }[];
   varsayilanUnvanKod: number;
+  varsayilanUnvanKosulu: string;
   varsayilanGirdi: DereceKademeGirdisi;
 }
 
@@ -712,7 +713,7 @@ function init(kok: HTMLElement) {
       birDereceSelect.value = 'otomatik';
       disiplinSelect.value = 'tumu';
       unvanSelect.value = String(veri.varsayilanUnvanKod);
-      unvanKosullariniGuncelle();
+      unvanKosullariniGuncelle(veri.varsayilanUnvanKosulu);
       bolum1.open = true;
       bolum2.open = false;
       bolum3.open = false;
@@ -903,7 +904,7 @@ function init(kok: HTMLElement) {
   });
 
   if (!sorgudanYukle()) {
-    unvanKosullariniGuncelle();
+    unvanKosullariniGuncelle(veri.varsayilanUnvanKosulu);
   }
   hesapla(false);
 }

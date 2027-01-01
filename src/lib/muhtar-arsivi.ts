@@ -4,6 +4,7 @@ import kurallar from '../data/kamu-kurallari.json' with { type: 'json' };
 import { ayarlar } from './settings';
 import { kamuHesapla } from './kamu-hesaplari';
 import { vergiTarifesi } from './vergi-veri';
+import { guncelAsgari } from './asgari-ucret.ts';
 
 // Muhtar ödeneğinin dönem tablosu: Memurlar.net'ten alınan geçmiş dönemler + ayarlar.json'daki her katsayı dönemi.
 // Yeni dönem ayarlar.json'a girildiğinde satırı derlemede kendiliğinden eklenir; aynı dönemin arşiv satırının yerine geçer.
@@ -26,6 +27,10 @@ for (const a of arsiv.donemler) {
 for (const d of ayarlar.donemler) {
   const yil = Number(d.baslangic.slice(0, 4)), ay = Number(d.baslangic.slice(5, 7)) < 7 ? 1 : 7;
   donemler.set(anahtar(yil, ay), { yil, ay, ...hesap(d.memur_maas_aylik_katsayi, d.asgari_ucret, yil), kaynak: 'hesap' });
+}
+// Yeni yılın katsayısı açıklanmadan yeni asgari ücret yürürlüğe girdiyse net ödenek asgari ücrettir.
+if (guncelAsgari.yil > Number(ayarlar.donemler.map((d) => d.bitis).sort().at(-1)!.slice(0, 4))) {
+  donemler.set(anahtar(guncelAsgari.yil, 1), { yil: guncelAsgari.yil, ay: 1, net: guncelAsgari.net, kaynak: 'hesap', not: 'Net asgari ücrete tamamlanır.' });
 }
 export const muhtarDonemleri = [...donemler.values()].sort((a, b) => b.yil - a.yil || b.ay - a.ay);
 export const muhtarArsivKaynagi = arsiv.kaynak;

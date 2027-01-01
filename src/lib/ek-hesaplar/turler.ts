@@ -1,4 +1,5 @@
 import ayarlar from '../../data/ayarlar.json' with { type: 'json' };
+import { guncelAsgari } from '../asgari-ucret.ts';
 import vergi2026 from '../../data/vergi-arsivleri/2026.json' with { type: 'json' };
 import { gunEkle, ayEkle, gunFarki, isoTarihDogrula, yilAyGunFarki } from '../kamu-hesaplar.ts';
 
@@ -50,8 +51,9 @@ export const SABIT_2026 = {
   katsayiFmt: sonDonem.memur_maas_aylik_katsayi.toFixed(6).replace('.', ','),
   tabanKatsayi: sonDonem.taban_aylik_katsayi,
   yanOdemeKatsayi: sonDonem.yan_odeme_katsayi,
-  asgariNet: sonDonem.asgari_ucret,
-  asgariBrut: vergi2026.asgariBrut,
+  asgariNet: guncelAsgari.net,
+  asgariBrut: guncelAsgari.brut,
+  asgariYil: guncelAsgari.yil,
   damgaBinde: vergi2026.damgaOrani,
   damgaBindeFmt: String(vergi2026.damgaOrani).replace('.', ','),
   damgaIstisna: sonDonem.damga_vergisi_istisna,

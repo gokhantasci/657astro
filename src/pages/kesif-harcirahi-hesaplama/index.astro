@@ -7,6 +7,7 @@ import { donem } from '../../lib/maas-veri';
 import { kesif, kesifDonemleri, damgaBinde } from '../../lib/kesif-veri';
 import { kesifTazminati } from '../../lib/kesif-tazminati';
 import { tl, katsayi, yuzde, donemAraligi } from '../../lib/bicim';
+import { varsayilanMaasTahmini as tahmin } from '../../lib/maas-tahmini-veri';
 
 const site = ayarlar.site.url;
 const path = '/kesif-harcirahi-hesaplama/';
@@ -17,7 +18,12 @@ const secili = kesif.gorevler.find(g => g.id === 'katip')!;
 const hesap = (gosterge: number, d: typeof guncel, adet = 1) => kesifTazminati(gosterge, d.aylik, adet, kesif.enYuksekAylikGostergesi, damgaBinde(d.baslangic));
 const r = hesap(secili.gosterge, guncel);
 const tersten = [...kesifDonemleri].reverse();
-const istemci = { gorevler: kesif.gorevler, donemler: kesifDonemleri.map(d => ({ baslangic: d.baslangic, aylik: d.aylik, damga: damgaBinde(d.baslangic) })), enYuksek: kesif.enYuksekAylikGostergesi };
+// Yeni yılın katsayısı açıklanana kadar maaş araçlarındaki enflasyon senaryosu "Tahmini" dönem olarak seçilebilir.
+const tahminiBaslangic = `${tahmin.hedefYil}-${String(tahmin.hedefAy).padStart(2, '0')}-01`;
+const tahminiDonem = tahminiBaslangic > kesifDonemleri.at(-1)!.bitis
+  ? { baslangic: tahminiBaslangic, bitis: `${tahmin.hedefYil}-${tahmin.hedefAy < 7 ? '06-30' : '12-31'}`, aylik: tahmin.yeni.aylik } : undefined;
+const secilebilir = tahminiDonem ? [tahminiDonem, ...tersten] : tersten;
+const istemci = { gorevler: kesif.gorevler, donemler: secilebilir.slice().reverse().map(d => ({ baslangic: d.baslangic, aylik: d.aylik, damga: damgaBinde(d.baslangic) })), enYuksek: kesif.enYuksekAylikGostergesi };
 const binde = String(kesif.damgaBinde.oran).replace('.', ',');
 const sorular = [
   ['Keşif harcırahı nasıl hesaplanır?', `Göreve göre belirlenen gösterge rakamı memur aylık katsayısıyla çarpılır. Hâkim, savcı ve icra müdürü için 275, zabıt kâtibi ve yazı işleri müdürü için 200, mübaşir ve hizmetli için 150 gösterge uygulanır. ${donemAraligi(guncel)} döneminde katsayı ${katsayi(guncel.aylik)}’dir.`],
@@ -44,9 +50,10 @@ const jsonLd = [
     <form class="maas-form" id="kesif-form">
      <Alan id="gorev" label="Görev" value={secili.id} options={kesif.gorevler.map(g => ({ value: g.id, label: `${g.ad} (${g.gosterge})` }))}/>
      <div class="maas-form__grid">
-      <Alan id="donem" label="Dönem" value={guncel.baslangic} options={tersten.map(d => ({ value: d.baslangic, label: donemAraligi(d) }))}/>
+      <Alan id="donem" label="Dönem" value={guncel.baslangic} options={secilebilir.map(d => ({ value: d.baslangic, label: `${donemAraligi(d)}${d === tahminiDonem ? ' (Tahmini)' : ''}` }))}/>
       <Alan id="adet" label="Aydaki keşif sayısı" value={1} min={1} max={500}/>
      </div>
+     {tahminiDonem && <p class="maas-not">{tahmin.hedefYil} katsayısı henüz açıklanmadı; “Tahmini” dönem enflasyon senaryosudur ({katsayi(tahminiDonem.aylik)}). Resmî tutar değildir.</p>}
      <p class="arac__hata" role="alert" data-kesif-hata hidden></p>
      <button class="btn" type="submit">Hesapla</button>
      <noscript><p>Seçiminize göre hesaplamak için JavaScript'i etkinleştirin. Bütün dönemlerin tutarları aşağıdaki tabloda yer alır.</p></noscript>

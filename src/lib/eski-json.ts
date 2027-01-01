@@ -1,3 +1,4 @@
+import { guncelAsgari } from './asgari-ucret.ts';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import yollar from '../data/eski-json-manifest.json' with {type:'json'};
@@ -30,7 +31,7 @@ export function eskiJson(yol:string){
  if(yol.endsWith('/katsayilar.json')){
   const d=[...ayarlar.donemler].sort((a,b)=>b.baslangic.localeCompare(a.baslangic))[0];
   const suan=raw.find((r:{durum:string})=>r.durum==='suan');
-  Object.assign(suan,{aylik_katsayi:d.memur_maas_aylik_katsayi,taban_ayligi_katsayi:d.taban_aylik_katsayi,yan_odeme_katsayi:d.yan_odeme_katsayi,gelir_vergisi_istisna:d.gelir_vergisi_istisna,damga_vergisi_istisna:d.damga_vergisi_istisna,asgari_ucret:d.asgari_ucret});
+  Object.assign(suan,{aylik_katsayi:d.memur_maas_aylik_katsayi,taban_ayligi_katsayi:d.taban_aylik_katsayi,yan_odeme_katsayi:d.yan_odeme_katsayi,gelir_vergisi_istisna:d.gelir_vergisi_istisna,damga_vergisi_istisna:d.damga_vergisi_istisna,asgari_ucret:guncelAsgari.net});
  }
  return raw;
 }

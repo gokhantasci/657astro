@@ -1,3 +1,4 @@
+import { guncelAsgari } from './asgari-ucret.ts';
 import { tatilGunleri } from './tatil-veri';
 import { tebligat } from './tebligat-veri';
 import { ayarlar } from './settings';
@@ -34,7 +35,7 @@ export const katsayilarYaniti = () => {
   const fark = d.fark14 ? { aylik_katsayi: d.fark14.aylik_katsayi, taban_ayligi_katsayi: d.fark14.taban_ayligi_katsayi, yan_odeme_katsayi: d.fark14.yan_odeme_katsayi } : k;
   return json([
     { durum: 'eski', enflasyon: 1, aylik_katsayi: 0, taban_ayligi_katsayi: 0, yan_odeme_katsayi: 0, gelir_vergisi_istisna: 0, damga_vergisi_istisna: 0, asgari_ucret: 0 },
-    { durum: 'suan', enflasyon: 1, ...k, gelir_vergisi_istisna: d.gelir_vergisi_istisna, damga_vergisi_istisna: d.damga_vergisi_istisna, asgari_ucret: d.asgari_ucret },
+    { durum: 'suan', enflasyon: 1, ...k, gelir_vergisi_istisna: d.gelir_vergisi_istisna, damga_vergisi_istisna: d.damga_vergisi_istisna, asgari_ucret: guncelAsgari.net },
     bos('fark'), bos('toplu_sozlesme_1'), bos('toplu_sozlesme_2'), bos('toplu_sozlesme_3'), bos('toplu_sozlesme_4'), bos('beklenti', '33'),
     { durum: 'farkkatsayilar', enflasyon: 1, ...fark, gelir_vergisi_istisna: 0, damga_vergisi_istisna: 0 },
     { durum: 'farkkatsayilarenf', enflasyon: 1, ...fark, gelir_vergisi_istisna: 0, damga_vergisi_istisna: 0 },
