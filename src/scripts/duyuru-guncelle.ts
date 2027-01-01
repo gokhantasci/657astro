@@ -194,7 +194,7 @@ async function yenile() {
         const z = Date.parse(aday.kontrolTarihi);
         if (Number.isFinite(z) && z <= Date.now() + aralik &&
             Number.isInteger(aday.toplam) && Number.isInteger(aday.adet) && aday.toplam >= 1 &&
-            aday.adet <= aday.toplam && aday.adet * 100 >= aday.toplam * 95 &&
+            aday.adet <= aday.toplam && aday.adet * 100 >= aday.toplam * 70 &&
             Array.isArray(aday.haberler) && aday.haberler.length === 5 && aday.haberler.every(uygun)) {
           ozet = aday;
           aktifTaban = t;
