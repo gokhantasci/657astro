@@ -86,5 +86,9 @@ export function getKatsayilar(tarih: string) {
   if (!donem) throw new Error(`${tarih} için doğrulanmış katsayı kaydı yok.`);
   return donem;
 }
-// Derleme günündeki dönem; o gün için kayıt yoksa açık hata verir (eski ya da tahmini katsayı kullanılmaz).
-export const guncelKatsayilar = (bugun = new Date().toISOString().slice(0, 10)) => getKatsayilar(bugun);
+// Derleme günündeki dönem. Yeni dönem henüz işlenmediyse (ör. 1 Ocak, katsayı açıklanmadan) son doğrulanmış
+// dönem döner; dönem tarihleri ekranda yazdığından eski değer yeni gibi görünmez. Tahmini katsayı kullanılmaz.
+export const guncelKatsayilar = (bugun = new Date().toISOString().slice(0, 10)) => {
+  const sonBitis = ayarlar.donemler.map(d => d.bitis).sort().at(-1)!;
+  return getKatsayilar(bugun > sonBitis ? sonBitis : bugun);
+};
