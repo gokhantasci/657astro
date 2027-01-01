@@ -25,6 +25,7 @@ if (kok) {
     const metin = hukumMetni(k, t);
     hukum.textContent = metin || BOS;
     kopyala.disabled = !metin;
+    $<HTMLButtonElement>('[data-p-udf]').disabled = !metin;
     if(metin&&[...kok!.querySelectorAll<HTMLInputElement>('input')].every(i=>!i.value.trim()||i.hasAttribute('data-p-ad')||Number.isFinite(sayiOku(i.value))&&sayiOku(i.value)>=0))aracSonucu(kok!,[k,t.map(x=>[x.ad,x.miktar])]);
   };
 
