@@ -38,19 +38,16 @@ test.fixme('ana sayfa düzeni düello şeridiyle birlikte gündem ve araçları 
  await expect(news.first().locator('img')).toHaveJSProperty('complete', true);
  await expect.poll(() => news.first().locator('img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
  const left = await page.locator('.gundem').boundingBox();
- const right = await page.locator('.portal-araclar').boundingBox();
+ const right = await page.locator('.mozaik').boundingBox();
+ const araclar = await page.locator('.portal-araclar').boundingBox();
  if (page.viewportSize()!.width > 900) {
    expect(Math.abs(left!.width - right!.width)).toBeLessThan(2);
    expect(left!.x + left!.width).toBeLessThan(right!.x);
-   const last = await page.locator('.sade-cat').last().boundingBox();
-   expect(Math.abs(left!.y+left!.height-last!.y-last!.height)).toBeLessThan(2);
  } else expect(left!.y + left!.height).toBeLessThanOrEqual(right!.y);
+ expect(right!.y + right!.height).toBeLessThanOrEqual(araclar!.y);
  await page.locator('[data-gecis] button').last().click();
  await expect.poll(() => news.nth(1).evaluate(el => Math.abs(el.getBoundingClientRect().left - el.parentElement!.getBoundingClientRect().left))).toBeLessThan(2);
- await page.locator('#duyurular-baslik').click();
- await expect(page.locator('#duyurular [data-duyuru-serit] .duyuru-kart')).toHaveCount(10);
- await page.locator('#yazilar-baslik').click();
- await expect(page.locator('[data-gecis] button[aria-current]')).toHaveText('2');
+ await expect(page.locator('#duyurular .sade-notice')).toHaveCount(5);
  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
  expect(errors).toEqual([]);
 });
@@ -341,7 +338,7 @@ test('portal 657 manşet klavyesi ve aranabilir tümü', async ({page})=>{
  const input=page.locator('#portal-ara');
  await input.press('t');
  await expect(input).toHaveValue('t');
- await page.locator('#yazilar-baslik').press('t');
+ await page.locator('#yazilar .manset').press('t');
  await expect(page).toHaveURL(/yazilar\/kategori\/haberler\//);
  await page.goto('/');
  await page.locator('.tum-sayfalar').click();
@@ -412,28 +409,20 @@ test('portal 657 kısayolları, arama örnekleri ve dizin yazı ağırlığı', 
  await expect(page.locator('#sayfa-listesi a').first()).toHaveCSS('font-weight','400');
 });
 
-test('portal 657 X ve duyurular ayrıdır, sekme ve manşet geçişinde yükseklik sabittir',async ({page})=>{
+test('ana sayfa mozaiği duyuruları ve X kutularını gösterir, kutular döner',async ({page})=>{
  await page.addInitScript(()=>localStorage.setItem('657:cerez','ret'));
- await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/');
- await page.evaluate(()=>document.fonts.ready);
- const panel=page.locator('.gundem');
- const height = async ()=> (await panel.boundingBox())!.height;
- const initial = await height();
- await page.locator('#duyurular-baslik').click();
- expect(await height()).toBeCloseTo(initial,0);
+ const kutular=page.locator('.mz-kutu');
+ await expect(kutular).toHaveCount(5);
+ await expect(page.locator('.mz-kutu[href*="x.com/"]')).toHaveCount(5);
  await expect(page.locator('#duyurular a[href*="x.com/"]')).toHaveCount(0);
- await page.locator('#duyurular-baslik').press('ArrowRight');
- await expect(page.locator('#x-baslik')).toHaveAttribute('aria-selected','true');
- await expect(page.locator('#x-gonderileri [data-x-serit] a')).toHaveCount(10);
- const buttons=page.locator('#x-gonderileri [data-x-gecis]');
- for (const n of [3,10,1]) {
-   await buttons.getByRole('button',{name:n+'. gönderi',exact:true}).click();
-   await expect(buttons.locator('[aria-current]')).toHaveText(String(n));
-   expect(await height()).toBeCloseTo(initial,0);
- }
- await expect(page.locator('.x-kart img[data-x-gorsel]').first()).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
- await buttons.locator('a').click();
+ const adresler=()=>kutular.evaluateAll(l=>l.map(k=>k.getAttribute('href')));
+ const once=await adresler();
+ expect(new Set(once).size).toBe(5);
+ await page.mouse.move(0,0);
+ await expect.poll(adresler,{timeout:12000}).not.toEqual(once);
+ await expect(page.locator('.mz-tumu a[href="/x-haberleri/"]')).toBeVisible();
+ await page.locator('.mz-tumu a[href="/kurum-haberleri/x/"]').click();
  await expect(page).toHaveURL(/\/kurum-haberleri\/x\//);
  await expect(page.locator('.x-arsiv .x-kart .x-ac').first()).toBeVisible();
  await page.locator('[data-haber-arama] input').fill('Adalet');

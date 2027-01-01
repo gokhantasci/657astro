@@ -7,6 +7,6 @@ for(const [ad,fark,beklenen] of [['X işi akışı daha sonra yenilemiş',6*6000
   await page.route('**/duyuru-ozeti.json*',r=>r.fulfill({json:{kontrolTarihi:new Date(ozetZamani).toISOString(),adet:297,toplam:297,uygun:true,haberler:haberler.slice(0,5)}}));
   await page.route('**/haber-akisi.json*',r=>r.fulfill({json:{kontrolTarihi:new Date(ozetZamani+fark).toISOString(),kaynaklar:[],haberler,xHaberleri:xler}}));
   await page.goto('/');
-  const kart=page.locator('#x-haberleri .manset a[href*="/trthaber/status/10"]');
+  const kart=page.locator('#x-haberleri [data-x-serit] a[href*="/trthaber/status/10"]');
   if(beklenen)await expect(kart).toHaveCount(beklenen);else{await page.waitForTimeout(2500);await expect(kart).toHaveCount(0);}
  });

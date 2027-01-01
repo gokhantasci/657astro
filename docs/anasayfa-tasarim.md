@@ -7,7 +7,7 @@
 Ortak menü, etkin geri sayım, haber şeridi ve site altbilgisi Layout içinde kalır. Ana içerik iki ana bölüm etrafında düzenlenir. Mevcut işlevler ve koşullu alanlar korunur.
 
 1. Arama kutusu ve / kısayolu, toplam görüntülenmeye göre tek satıra sığan hızlı bağlantılar ve aranabilir Tümü dizini, mevcutsa son ziyaretler ve kullanım sayaçları. Ziyaret ve sayaç değerleri gerçek veriden gelir. Kapanan ilan veya gelmeyen sayaç için örnek sayı gösterilmez.
-2. Tek satırda iki eşit sütun. Solda Haberler, Resmî kurum duyuruları, X gönderileri ve X haberleri sekmeleri. Sağda önce masaüstü uygulaması, altında yan yana web aracı ve platform, ardından altı araç grubu ve tüm araçlara bağlantı. Arama ile bu bölüm arasındaki canlı düello şeridi, bekleyen oda olduğunda görünür. Oda sayısı, katılım bağlantıları, tüm odalar bağlantısı ve 15 saniyelik yenileme korunur. Şerit boşken alan kaplamaz.
+2. (02.01.2027, kullanıcı onaylı maket) Tek satırda iki eşit sütun: solda Haberler manşeti, sağda mozaik (resmî duyuruların son beşi ve dört saniyede bir sırayla yenilenen beş X kutusu; görselli olanlar büyük). Sekmeler kalktı; uygulama, web aracı, platform ve araç grupları altta tam genişlikte. Eski sekmeli düzen: Solda Haberler, Resmî kurum duyuruları, X gönderileri ve X haberleri sekmeleri. Sağda önce masaüstü uygulaması, altında yan yana web aracı ve platform, ardından altı araç grubu ve tüm araçlara bağlantı. Arama ile bu bölüm arasındaki canlı düello şeridi, bekleyen oda olduğunda görünür. Oda sayısı, katılım bağlantıları, tüm odalar bağlantısı ve 15 saniyelik yenileme korunur. Şerit boşken alan kaplamaz.
 
 ## Davranış ve görünüm
 
