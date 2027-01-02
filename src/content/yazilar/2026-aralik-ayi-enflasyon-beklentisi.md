@@ -46,7 +46,7 @@ Açıklanan ilk **5 ay** resmî TÜİK verisi ile kalan aylara ait güncel piyas
 | Yan ödeme katsayısı | 0.499649 | 0.540920 |
 | Bedelli askerlik (300.000 gösterge) | 472.653,60 TL | 511.694,70 TL |
 | Seyyanen ilave ödeme | 25.153,05 TL | 27.230,69 TL |
-| Muhtar aylığı | 28.075,50 TL | 28.075,50 TL |
+| Muhtar aylığı | 28.075,50 TL | 36.521,10 TL |
 
 ## TCMB Piyasa Katılımcıları Anketi Makro Beklentileri (Aralık 2026)
 
