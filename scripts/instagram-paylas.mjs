@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 // Sitenin kendi yayın filtresi (kişisel görevlendirme listeleri ve kararname haberleri yayımlanmaz); kural tek yerde kalır.
 import { yayinDisi } from '../src/lib/yayin-filtresi.ts';
 import { facebookaGonder, sayfaGonderileri, gonderiSil } from './facebook-sayfa.mjs';
+import { metinKaydet } from './instagram-metin-kaydi.mjs';
 import { arkaSvg, kartSvg, temaSec, kapakHazirla, KAPAK } from './instagram-kart-sablon.mjs';
 
 const SITE = 'https://657.com.tr';
@@ -153,7 +154,9 @@ async function bir(h, kullanici, token) {
     icerik = { image_url: h.gorsel, ...(h.hikaye ? { media_type: 'STORIES' } : { caption }) };
   }
   const creation_id = await hazirla(icerik, kullanici, token);
-  return graph(`/${kullanici}/media_publish`, { creation_id, access_token: token });
+  const yay = await graph(`/${kullanici}/media_publish`, { creation_id, access_token: token });
+  if (!h.hikaye) metinKaydet(yay.id, caption);
+  return yay;
 }
 
 function haberKartlari(h) {

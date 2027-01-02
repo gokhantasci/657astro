@@ -21,6 +21,7 @@ import { facebookaGonder, facebookaHikaye } from './facebook-sayfa.mjs';
 import { yeniDonem, donemVerisi, haberBasligi, haberOzeti } from './kesif-donem-haberi.mjs';
 import { aksamVerisi, AKSAM_KAYNAK } from './instagram-aksam-veri.mjs';
 import { depremVerisi, DEPREM_KAYNAK } from './instagram-deprem-veri.mjs';
+import { metinKaydet } from './instagram-metin-kaydi.mjs';
 import { CAROUSEL_SLAYTLAR, CAROUSEL_ACIKLAMA } from './instagram-personel-carousel.mjs';
 import { pgmBekleyenCarouselVerisi, pgmBugunCarouselVerisi } from './instagram-pgm-bekleyen-carousel.mjs';
 
@@ -73,12 +74,16 @@ async function instagramaGonder({ tur, gorsel, gorseller, aciklama }, kullanici,
     }
     const kap = await graph(`/${kullanici}/media`, { media_type: 'CAROUSEL', children: cocuklar.join(','), caption: aciklama, access_token: token });
     await kapsayiciBekle(kap.id, token);
-    return graph(`/${kullanici}/media_publish`, { creation_id: kap.id, access_token: token });
+    const yay = await graph(`/${kullanici}/media_publish`, { creation_id: kap.id, access_token: token });
+    metinKaydet(yay.id, aciklama);
+    return yay;
   }
   const govde = { image_url: gorsel, access_token: token, ...(tur === 'hikaye' ? { media_type: 'STORIES' } : { caption: aciklama }) };
   const kap = await graph(`/${kullanici}/media`, govde);
   await kapsayiciBekle(kap.id, token);
-  return graph(`/${kullanici}/media_publish`, { creation_id: kap.id, access_token: token });
+  const yay = await graph(`/${kullanici}/media_publish`, { creation_id: kap.id, access_token: token });
+  if (tur !== 'hikaye') metinKaydet(yay.id, aciklama);
+  return yay;
 }
 const git = (...a) => execFileSync('git', a, { cwd: KOK, encoding: 'utf8' }).trim();
 
