@@ -2,13 +2,13 @@
  "smm":{"stopaj":20,"kdv":20,"kaynak":"https://ebelge.gib.gov.tr/dosyalar/ELEKTRONIK_SERBEST_MESLEK_MAKBUZU.pdf"},
  "dava":{"baslangic":"2027-01-01","bitis":"2027-12-31","tarafTebligat":5,"diger":700,"vekaletSuret":132.9,"kaynak":"https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-7.htm"},
  "faiz":{
-  "veriSonu":"2026-12-22",
+  "veriSonu":"2027-01-02",
   "baslangic":"2024-01-01",
   "yeniKanunBaslangici":"2026-07-31",
   "reeskontCarpani":0.8,
   "yariyilFarkEsigi":5,
   "kanuniEski":[{"baslangic":"2024-01-01","oran":9},{"baslangic":"2024-06-01","oran":24}],
-  "ttk":[{"baslangic":"2024-01-01","oran":48,"giderim":1310},{"baslangic":"2025-01-01","oran":53.25,"giderim":1475},{"baslangic":"2026-01-01","oran":43,"giderim":2020}],
+  "ttk":[{"baslangic":"2024-01-01","oran":48,"giderim":1310},{"baslangic":"2025-01-01","oran":53.25,"giderim":1475},{"baslangic":"2026-01-01","oran":43,"giderim":2020},{"baslangic":"2027-01-01","oran":41,"giderim":2190}],
   "tcmb":[
    {"baslangic":"2023-12-23","reeskont":43.25,"avans":44.25},
    {"baslangic":"2024-04-01","reeskont":50.75,"avans":51.75},
