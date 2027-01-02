@@ -6356,33 +6356,33 @@
   "kaynak": "https://www.tcmb.gov.tr/kurlar/today.xml"
  },
  "hava": {
-  "guncelleme": "2027-01-02T03:08:59.544Z",
+  "guncelleme": "2027-01-02T03:34:34.163Z",
   "kaynak": "https://open-meteo.com/",
   "iller": [
    {
     "ad": "Sakarya",
-    "time": "2027-01-02T06:00",
+    "time": "2027-01-02T06:30",
     "interval": 900,
     "temperature_2m": 11,
     "weather_code": 3
    },
    {
     "ad": "İstanbul",
-    "time": "2027-01-02T06:00",
+    "time": "2027-01-02T06:30",
     "interval": 900,
-    "temperature_2m": 12.5,
+    "temperature_2m": 12.4,
     "weather_code": 3
    },
    {
     "ad": "Ankara",
-    "time": "2027-01-02T06:00",
+    "time": "2027-01-02T06:30",
     "interval": 900,
-    "temperature_2m": 0.7,
+    "temperature_2m": 0.4,
     "weather_code": 3
    },
    {
     "ad": "İzmir",
-    "time": "2027-01-02T06:00",
+    "time": "2027-01-02T06:30",
     "interval": 900,
     "temperature_2m": 13.8,
     "weather_code": 3
@@ -6390,7 +6390,7 @@
   ]
  },
  "piyasa": {
-  "guncelleme": "2027-01-02T03:08:59.544Z",
+  "guncelleme": "2027-01-02T03:34:34.163Z",
   "kaynaklar": [
    "https://www.tcmb.gov.tr/kurlar/today.xml",
    "https://finance.yahoo.com/",
@@ -6442,23 +6442,23 @@
    {
     "id": "btc",
     "ad": "BTC",
-    "deger": 47195,
+    "deger": 47239,
     "birim": "$",
-    "degisim": -4.31
+    "degisim": -4.22
    },
    {
     "id": "sol",
     "ad": "SOL/USDT",
-    "deger": 57.9,
+    "deger": 57.85,
     "birim": "$",
-    "degisim": -3.11
+    "degisim": -3.2
    },
    {
     "id": "xrp",
     "ad": "XRP/USDT",
-    "deger": 0.722,
+    "deger": 0.7213,
     "birim": "$",
-    "degisim": -2.31
+    "degisim": -2.41
    }
   ]
  },
