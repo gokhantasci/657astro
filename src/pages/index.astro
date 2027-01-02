@@ -25,9 +25,15 @@ const description = `Memur maaş hesaplama, enflasyon farkı, yargı harcı, vek
 const kat = guncelKatsayilar();
 const tarih = (v: string | Date) => gun(new Date(v).toISOString());
 
-const sonYazilar = (await getCollection('yazilar', y => !y.data.taslak && y.data.kategori?.includes('Haberler')))
-  .sort(yeniOnce)
-  .slice(0, 10);
+const haberYazilari = (await getCollection('yazilar', y => !y.data.taslak && y.data.kategori?.includes('Haberler')))
+  .sort(yeniOnce);
+// Personel alımı ilanları manşette değil, uygulama kartlarının üstündeki ince şeritte.
+const sonYazilar = haberYazilari.filter(y => !y.data.kategori?.includes('Personel Alımı')).slice(0, 10);
+const bugun = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+// Son başvurusu geçen ilan şeritten düşer.
+const alimIlanlari = haberYazilari
+  .filter(y => y.data.kategori?.includes('Personel Alımı') && (y.data.anasayfaOneCikanSon ?? bugun) >= bugun)
+  .slice(0, 8);
 
 // Resmî kurum duyuruları: tekil kaynaklardan en güncel 5 kayıt (liste görünümü)
 const sonDuyurular = kurumHaberleri.filter(h => !xKaynagiMi(h.source)).slice(0, 5);
@@ -150,6 +156,15 @@ const ekAlanlar = [
     </div>
 
       <div class="portal-araclar">
+        {alimIlanlari.length > 0 && (
+          <nav class="alim-serit" aria-label="Personel alımı ilanları">
+            <strong>İşe alım ilanları</strong>
+            <ul>
+              {alimIlanlari.map(y => <li><a href={`/${y.id}/`}>{y.data.title}</a></li>)}
+            </ul>
+            <a class="alim-serit__tum" href="/yazilar/etiket/personel-alimi/">Tümü →</a>
+          </nav>
+        )}
         <UygulamaVitrin />
 
         <!-- Alanlara göre araçlar -->
@@ -621,6 +636,13 @@ const ekAlanlar = [
   .gundem > section { display:flex; flex-direction:column; min-width:0; }
   .gundem .manset-alt { margin-top:auto; }
   .portal-araclar { display:flex; flex-direction:column; }
+  .alim-serit { display:flex; align-items:center; gap:12px; min-width:0; margin-bottom:10px; padding:0 14px; min-height:40px; border:1px solid var(--color-rule); border-radius:var(--radius-card); background:var(--color-sheet); font-size:13px; }
+  .alim-serit strong { flex:none; color:var(--color-accent-text); }
+  .alim-serit ul { flex:1; min-width:0; display:flex; gap:22px; margin:0; padding:0; list-style:none; overflow-x:auto; scrollbar-width:none; mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent); }
+  .alim-serit li { flex:none; white-space:nowrap; }
+  .alim-serit li a { display:inline-block; padding:10px 0; color:var(--color-ink); }
+  .alim-serit li a:hover { color:var(--color-accent-text); }
+  .alim-serit__tum { flex:none; white-space:nowrap; font-weight:600; }
   .portal-araclar > .sade-block { flex:1; display:flex; flex-direction:column; margin-bottom:0; }
   .portal-araclar .sade-cat-grid { flex:1; }
   .manset { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; }
