@@ -3,10 +3,11 @@ import { readFile } from 'node:fs/promises';
 
 const assets = new URL('../public/instagram-657/', import.meta.url);
 const types: Record<string, string> = {
-  'davet-v3.js': 'text/javascript; charset=utf-8',
+  'davet-v4.js': 'text/javascript; charset=utf-8',
   'davet-v3.css': 'text/css; charset=utf-8',
   'qr.png': 'image/png',
   'youtube.png': 'image/png',
+  'x.png': 'image/png',
 };
 
 test('haftalık ayrı davetler kapanınca footer ve sayfa akışı temiz kalır', async ({ page, context }) => {
@@ -17,7 +18,7 @@ test('haftalık ayrı davetler kapanınca footer ve sayfa akışı temiz kalır'
     } else {
       await route.fulfill({
         contentType: 'text/html; charset=utf-8',
-        body: '<!doctype html><html data-theme="dark"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body><div hidden><section aria-modal="true"></section></div><footer>Altbilgi</footer><script defer src="/instagram-657/davet-v3.js"></script></body></html>',
+        body: '<!doctype html><html data-theme="dark"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body><div hidden><section aria-modal="true"></section></div><footer>Altbilgi</footer><script defer src="/instagram-657/davet-v4.js"></script></body></html>',
       });
     }
   });
@@ -28,10 +29,10 @@ test('haftalık ayrı davetler kapanınca footer ve sayfa akışı temiz kalır'
     await page.setViewportSize({ width: index % 2 ? 1440 : 320, height: 820 });
     await page.goto('https://' + host + '/');
     await page.clock.runFor(4500);
-    if (index < 2) {
+    if (index < 3) {
       await expect(card).toHaveCount(1);
       await expect(card).toHaveCSS('position', 'fixed');
-      await expect(card.locator('h2')).toContainText(index === 0 ? 'Instagram' : 'YouTube');
+      await expect(card.locator('h2')).toContainText(['Instagram', 'YouTube', 'X ·'][index]);
       const height = await page.evaluate(() => document.documentElement.scrollHeight);
       if (index === 0) await card.getByRole('button', { name: 'QR kartını kapat' }).click();
       else await page.keyboard.press('Escape');
